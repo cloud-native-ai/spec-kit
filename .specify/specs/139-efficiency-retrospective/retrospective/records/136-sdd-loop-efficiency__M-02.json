@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "136-sdd-loop-efficiency#M-02",
+  "source_spec": "136-sdd-loop-efficiency",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D1",
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Driver context budget: do not read raw logs/evidence; hand off via state-spine fence at 80% window or compaction, then re-enter from the spine (FR-005, FR-006, FR-008).",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-006",
+      "reading": "Driver context budget: do not read raw logs/evidence; hand off via state-spine fence at 80% window or compaction, then re-enter from the spine (FR-005, FR-006, ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "state-awareness.md owns the 80% threshold, forbidden raw reads and reentry handoff keys; guard pins them; SKILL.md points to the owner.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/state-awareness.md",
+      "locator": "§ 驱动者生命周期与 watchbeat 写入契约",
+      "reading": "context budget, 80% threshold and spine reentry fence keys declared",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record of an 80%/compaction reentry handoff executing from a real driver session was found in the worktree stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+    "locator": "FR-006",
+    "reading": "Driver context budget: do not read raw logs/evidence; hand off via state-spine fence at 80% window or compaction, then re-enter from the spine (FR-005, FR-006, ",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/mutation-drills.md",
+    "locator": "Direction 2",
+    "reading": "80% literal guard red (1 failed/25 passed) then green (26 passed); no runtime handoff record found",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; main worktree stores",
+    "unblock": "capture a real 80%/compaction handoff with spine_schema v1 keys and observe resumed execution"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

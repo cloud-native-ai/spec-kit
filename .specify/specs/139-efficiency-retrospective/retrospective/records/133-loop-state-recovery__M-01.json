@@ -1,0 +1,51 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "133-loop-state-recovery#M-01",
+  "source_spec": "133-loop-state-recovery",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "A read-only state-spine validator (check-spine) enforces machine-readable fence rules and returns machine-readable violations with a documented exit-code ladder (FR-002, FR-003).",
+    "pointer": {
+      "source": ".specify/specs/133-loop-state-recovery/requirements.md",
+      "locator": "FR-002",
+      "reading": "A read-only state-spine validator (check-spine) enforces machine-readable fence rules and returns machine-readable violations with a documented exit-code ladder",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "loop-state.py implements check-spine with fence/key/state validation and violations[] output; contract and unit guards pin exit codes and rule matrix.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+      "locator": "check-spine action",
+      "reading": "read-only spine validator emitting result/violations[] and exit code ladder",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "The check-spine contract and spine-recovery unit suite ran green with 21 passed using the shipped loop-state.py engine.",
+    "pointer": {
+      "source": ".specify/specs/133-loop-state-recovery/test-evidence/us2-check-spine.txt",
+      "locator": "Command and result",
+      "reading": "run-tests.sh tests/contract/test_loop_state_check_spine_contract.py tests/unit/test_loop_state_spine_recovery.py rc=0, 21 passed in 7.20s",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": {
+    "relation": "slice",
+    "ref": "065-loop-interruption-recovery"
+  },
+  "as_of": "2026-12-24"
+}

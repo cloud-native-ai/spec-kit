@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "067-loop-efficiency-hardening#M-02",
+  "source_spec": "067-loop-efficiency-hardening",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "The driver appends a dispatch log per part (task ids, turn count when obtainable, test delta, commit, outcome, elapsed/token proxy); unavailable metrics are recorded not_evaluated (FR-007).",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/requirements.md",
+      "locator": "FR-007",
+      "reading": "The driver appends a dispatch log per part (task ids, turn count when obtainable, test delta, commit, outcome, elapsed/token proxy); unavailable metrics are rec",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Dispatch log format is defined in the driver documents and referenced by decomposition-model; guards pin the fields.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/decomposition-model.md",
+      "locator": "line 93",
+      "reading": "one brief format and one dispatch log declared; WP dispatch event carries 067 fields",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No per-part dispatch log record was found in the reviewed spec's test-evidence or in session/feedback stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/067-loop-efficiency-hardening/requirements.md",
+    "locator": "FR-007",
+    "reading": "The driver appends a dispatch log per part (task ids, turn count when obtainable, test delta, commit, outcome, elapsed/token proxy); unavailable metrics are rec",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/067-loop-efficiency-hardening/test-evidence",
+    "locator": "test-evidence listing",
+    "reading": "test-evidence holds timing/measurement records and read-only ledger, not a persisted dispatch log with per-part metric fields",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/specs/067-loop-efficiency-hardening/test-evidence; .specify/session",
+    "unblock": "persist dispatch-log entries with per-part outcome and turn/metric readings for a real staged run"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "094-goal-team-parallel#M-02",
+  "source_spec": "094-goal-team-parallel",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Spec (SDD) and goal+team are parallel delivery lines: either can deliver without the other existing; crossing the declared task-count threshold produces a handoff contract consumed by implement, with write-back to spec side (FR-014, FR-016, FR-018, FR-035, FR-039).",
+    "pointer": {
+      "source": ".specify/specs/094-goal-team-parallel/requirements.md",
+      "locator": "FR-014",
+      "reading": "Spec (SDD) and goal+team are parallel delivery lines: either can deliver without the other existing; crossing the declared task-count threshold produces a hando",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "goal-definitions and declaration facts define parallel lines, the handoff contract path and threshold; driver/command templates reference the model.",
+    "pointer": {
+      "source": "shared/definitions/goal-definitions.md",
+      "locator": "Scope / handoff",
+      "reading": "parallel-line and handoff contract model declared; spec side owns design artifacts",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record of a real handoff-mode spec run (threshold crossed, handoff contract produced, team executes and writes back) was found in existing stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/094-goal-team-parallel/requirements.md",
+    "locator": "FR-014",
+    "reading": "Spec (SDD) and goal+team are parallel delivery lines: either can deliver without the other existing; crossing the declared task-count threshold produces a hando",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/094-goal-team-parallel/test-evidence",
+    "locator": "test-evidence listing",
+    "reading": "migration/binding and guard records exist; grep of session/feedback stores shows no recorded handoff-contract runtime execution",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/feedback",
+    "unblock": "record a real threshold-crossed handoff run with contract file, team execution and verifiable write-back to spec side"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

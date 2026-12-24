@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "061-subagent-cli-config#M-02",
+  "source_spec": "061-subagent-cli-config",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Per-dispatch agent quantification uses the collect-dispatch action with unit_id=agent:<slug> and dispatch label as run_id, schema_version 2 and idempotent (unit_id, run_id), invoked after each external dispatch (FR-011, FR-012, FR-019, SC-003).",
+    "pointer": {
+      "source": ".specify/specs/061-subagent-cli-config/requirements.md",
+      "locator": "FR-012",
+      "reading": "Per-dispatch agent quantification uses the collect-dispatch action with unit_id=agent:<slug> and dispatch label as run_id, schema_version 2 and idempotent (unit",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "partial",
+    "summary": "collect-dispatch action exists in exec-quant.py with agent unit-type support and idempotency checks, but no caller exists in dispatch skills/scripts and no agent records exist in the store.",
+    "pointer": {
+      "source": "scripts/python/exec-quant.py",
+      "locator": "collect-dispatch action",
+      "reading": "collect-dispatch implemented for agent:<slug> with snapshot/config-id/idempotency validation",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Exec-quant store holds 895 records: skill 388 / command 502 / custom-unit 5 / agent 0; config group is not_evaluated in all 895 records; no caller of collect-dispatch found outside exec-quant.py.",
+    "pointer": {
+      "source": ".specify/exec-quant/records",
+      "locator": "unit_type distribution",
+      "reading": "895 records: unit_type skill 388, command 502, custom-unit 5, agent 0; config fields not_evaluated in all records",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "not_effective",
+  "mismatch_kind": "unwired",
+  "repairability": "repairable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/061-subagent-cli-config/requirements.md",
+    "locator": "FR-012",
+    "reading": "exec-quant collect-dispatch action; per-dispatch agent quantification; idempotent key (unit_id, run_id)",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": "scripts/python/exec-quant.py",
+    "locator": "ACTIONS / collect-dispatch",
+    "reading": "collect-dispatch action defined; grep over scripts/skills/shared/templates finds no dispatch caller; store has 0 agent records",
+    "as_of": "2026-12-24"
+  },
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

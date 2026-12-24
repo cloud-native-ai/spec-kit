@@ -1,0 +1,49 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "070-subagent-task-teams#M-01",
+  "source_spec": "070-subagent-task-teams",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D3",
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Stages decompose into bounded Work Packages with a package graph and decomposition gate; ready packages dispatch through run-agent with a WP brief and each keeps a fresh-context verifier (FR-001, FR-003, FR-009, FR-010, FR-011, FR-013).",
+    "pointer": {
+      "source": ".specify/specs/070-subagent-task-teams/requirements.md",
+      "locator": "FR-010",
+      "reading": "Stages decompose into bounded Work Packages with a package graph and decomposition gate; ready packages dispatch through run-agent with a WP brief and each keep",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "WP schema, decomposition gate, package dispatch and independent verification live in decomposition-model/run-agent plus wp-gate; 067 part brief projected into WP brief.",
+    "pointer": {
+      "source": "skills/internal/run-agent/SKILL.md",
+      "locator": "WP dispatch",
+      "reading": "run-agent dispatches one bounded Work Package via WP brief",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real 136 implement run dispatched packages in parallel waves with fresh-context verifiers and conflict-free integration.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/wp-wave-readings.md",
+      "locator": "Wave 1 / Wave 2",
+      "reading": "wave effective=2; two fresh-context fork verifiers pass 6/6 each; topological integration conflict=false; part commits preserved",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

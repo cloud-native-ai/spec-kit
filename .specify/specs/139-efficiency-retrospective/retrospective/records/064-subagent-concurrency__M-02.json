@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "064-subagent-concurrency#M-02",
+  "source_spec": "064-subagent-concurrency",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Each write line uses its own git worktree/branch with an Ownership Manifest (owned/read-only/forbidden paths); write-write overlap is rejected or serialized and integration order is deterministic (FR-018, FR-020, FR-021, FR-025).",
+    "pointer": {
+      "source": ".specify/specs/064-subagent-concurrency/requirements.md",
+      "locator": "FR-018",
+      "reading": "Each write line uses its own git worktree/branch with an Ownership Manifest (owned/read-only/forbidden paths); write-write overlap is rejected or serialized and",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "line-registry, integrate-lines.py and driver references implement worktree-per-write-line, manifest normalization and FIFO integration.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/integrate-lines.py",
+      "locator": "main",
+      "reading": "deterministic integration queue for completed lines with archive and worktree removal",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real 136 run used child worktrees/branches for parallel write packages with disjoint owned_paths and conflict-free topological integration.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/wp-wave-readings.md",
+      "locator": "Wave 1 / Wave 2 / WP05",
+      "reading": "write_isolation: worktree (child branches); disjoint owned_paths; conflict=false; topological integration preserving all part commits",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "086-efficient-test-execution#M-03",
+  "source_spec": "086-efficient-test-execution",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Explicit parallel full-suite runs are classified as full runs by the budget ledger and the two-slot accountability is preserved with named out-of-slot exceptions (SC-005).",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/requirements.md",
+      "locator": "SC-005",
+      "reading": "Explicit parallel full-suite runs are classified as full runs by the budget ledger and the two-slot accountability is preserved with named out-of-slot exception",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "budget-ledger parsing recognizes parallel switches; the feature accounts every full-suite run against the two-slot model with named exceptions.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/audit-test-budget.py",
+      "locator": "parser",
+      "reading": "budget ledger parser recognizes parallel switches and preserves existing records' parse result",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "The feature completed with exactly two slots spent (slot-1 baseline, slot-2 closure), five named out-of-slot-exception runs and one documented in-slot rerun attempt; no unaccounted run.",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/test-evidence/full-run-budget.md",
+      "locator": "The account",
+      "reading": "two slots spent (slot-1-baseline, slot-2-closure), five named out-of-slot-exception runs, one in-slot rerun attempt, nothing outside the table was a full-suite invocation",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

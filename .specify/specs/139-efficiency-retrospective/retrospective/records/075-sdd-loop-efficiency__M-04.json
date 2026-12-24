@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "075-sdd-loop-efficiency#M-04",
+  "source_spec": "075-sdd-loop-efficiency",
+  "mechanism_id": "M-04",
+  "dimension": [
+    "D2",
+    "D6"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Stage runners detach with nohup by default, stream compact progress from raw JSON events and let the driver watch/reenter with --once snapshots (FR-026, FR-027, FR-031, FR-032).",
+    "pointer": {
+      "source": ".specify/specs/075-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-031",
+      "reading": "Stage runners detach with nohup by default, stream compact progress from raw JSON events and let the driver watch/reenter with --once snapshots (FR-026, FR-027,",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "stage-runner.sh and driver references implement stream-json derivation and nohup detach; tests pin the runner contract.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/stage-runner.sh",
+      "locator": "main",
+      "reading": "detached runner with stream-json derivation and heartbeat support",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record of an actual detached stage-runner execution and reentry snapshot was found in the worktree stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/075-sdd-loop-efficiency/requirements.md",
+    "locator": "FR-031",
+    "reading": "Stage runners detach with nohup by default, stream compact progress from raw JSON events and let the driver watch/reenter with --once snapshots (FR-026, FR-027,",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/075-sdd-loop-efficiency/test-evidence",
+    "locator": "test-evidence listing",
+    "reading": "stage gate evidence records exist (jsonl); no runtime detach/reentry trace found",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/state (authorized read-only)",
+    "unblock": "capture a real detached stage run with pid/status/log/heartbeat and --once reentry snapshot"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

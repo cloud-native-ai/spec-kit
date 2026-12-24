@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "075-sdd-loop-efficiency#M-01",
+  "source_spec": "075-sdd-loop-efficiency",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Medium features may use an explicitly opted-in fast lane that replaces the checklist stage under measured admission criteria; without the literal opt-in the full chain runs (FR-001, FR-002, FR-003).",
+    "pointer": {
+      "source": ".specify/specs/075-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-002",
+      "reading": "Medium features may use an explicitly opted-in fast lane that replaces the checklist stage under measured admission criteria; without the literal opt-in the ful",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "efficiency-model §1 owns fast-lane admission; real state spines record the fast_lane decision and full-chain fallback when not opted in.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/efficiency-model.md",
+      "locator": "§1 快车道",
+      "reading": "fast-lane opt-in entry, seven admission criteria and fail-closed fallback declared",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "Main state spines show fast_lane off and full-chain decisions; no opted-in fast-lane run with checklist=skipped was found.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/075-sdd-loop-efficiency/requirements.md",
+    "locator": "FR-002",
+    "reading": "Medium features may use an explicitly opted-in fast lane that replaces the checklist stage under measured admission criteria; without the literal opt-in the ful",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": "/storage/project/cloud-native-ai/spec-kit/.specify/state/125-gitignore-discipline.md",
+    "locator": "line 195",
+    "reading": "快车道裁决点: no fast-lane=opt-in -> decision=full-chain, no E1 record; 0 of 249 main spines contain decision fast-lane or checklist=skipped(fast-lane)",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/state (authorized read-only); .specify/session",
+    "unblock": "record a real opted-in fast-lane run with full admission record and checklist=skipped marker to observe its effect"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "075-sdd-loop-efficiency#M-03",
+  "source_spec": "075-sdd-loop-efficiency",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Plan minor-fix constraint: downstream stages may make only minor plan-owned edits; substantive edits halt with an explicit anomaly and are classified by U4 (FR-020, FR-021, FR-022).",
+    "pointer": {
+      "source": ".specify/specs/075-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-020",
+      "reading": "Plan minor-fix constraint: downstream stages may make only minor plan-owned edits; substantive edits halt with an explicit anomaly and are classified by U4 (FR-",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "efficiency-model §3 owns the minor-fix constraint and classification rules; stage prompts inject it.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/efficiency-model.md",
+      "locator": "§3 Plan 只小修",
+      "reading": "minor-fix constraint, PLAN-EDIT declaration and classification branches defined",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real line recorded PLAN-EDIT declarations all classified as minor during its repair wave.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/repair-r1-plan-edits.txt",
+      "locator": "PLAN-EDIT lines",
+      "reading": "14 PLAN-EDIT declarations recorded with reason and 分类=minor; no substantive plan rewrite",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "088-speckit-visualization#M-02",
+  "source_spec": "088-speckit-visualization",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "/speckit.measure is a thin command backed by a deterministic read-only analysis engine over the exec-quant store that reports window/selection, record counts, elapsed/token/invocation figures with provenance, exclusions and deterministic exit codes (FR-026, FR-027).",
+    "pointer": {
+      "source": ".specify/specs/088-speckit-visualization/requirements.md",
+      "locator": "FR-026",
+      "reading": "/speckit.measure is a thin command backed by a deterministic read-only analysis engine over the exec-quant store that reports window/selection, record counts, e",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "templates/commands/measure.md ships the command; scripts/python/measure.py implements summary/json faces over the exec-quant store with declared window/selection and cap.",
+    "pointer": {
+      "source": "templates/commands/measure.md",
+      "locator": "command",
+      "reading": "thin /speckit.measure command backed by measure.py analysis engine",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Captured real measure.py runs over a fixture store produced summary and JSON with per-unit records/elapsed/tokens/invocations and provenance, exclusions (unreadable=1, legacy-format=1), window/cap, and exit codes 0/2/3.",
+    "pointer": {
+      "source": ".specify/specs/088-speckit-visualization/test-evidence/us5-measure.txt",
+      "locator": "§1 summary / §2 json / §6-§9 exit codes",
+      "reading": "measure.py summary exit=0 lists unit figures with provenance and excluded counts; json output structured; absent store exit=3; invalid window/unknown unit exit=2; cap 1 omits over-cap records",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

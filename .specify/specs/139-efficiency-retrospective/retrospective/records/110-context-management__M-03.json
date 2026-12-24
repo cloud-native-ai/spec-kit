@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "110-context-management#M-03",
+  "source_spec": "110-context-management",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Context composition protocol (baseline once per session/line; per-task selection; pointers not content) is delivered through the ambient instructions section (FR-012, FR-013, FR-025).",
+    "pointer": {
+      "source": ".specify/specs/110-context-management/requirements.md",
+      "locator": "FR-012",
+      "reading": "Context composition protocol (baseline once per session/line; per-task selection; pointers not content) is delivered through the ambient instructions section (F",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Ambient Context Management section exists in the instructions template and live instructions in pointer shape.",
+    "pointer": {
+      "source": ".specify/instructions.md",
+      "locator": "§ Context Management(上下文管理)",
+      "reading": "ambient section present with owner/audit pointers and no layout table or cap literals",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime context manifest/composition record was found in existing session or feedback stores; token/context reduction not measured.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/110-context-management/requirements.md",
+    "locator": "FR-012",
+    "reading": "Context composition protocol (baseline once per session/line; per-task selection; pointers not content) is delivered through the ambient instructions section (F",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/instructions.md",
+    "locator": "§ Context Management(上下文管理)",
+    "reading": "ambient pointer section is present; no runtime composition or consumption record found",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/exec-quant/records",
+    "unblock": "capture a real manifest/composition run and its context/token consumption to evaluate the protocol's effect"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

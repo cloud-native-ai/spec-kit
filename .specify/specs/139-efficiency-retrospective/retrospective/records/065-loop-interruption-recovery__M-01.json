@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "065-loop-interruption-recovery#M-01",
+  "source_spec": "065-loop-interruption-recovery",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "The read-only snapshot classifies interruption forms from a closed set and recommends one closed recovery action (none/watch/verify/resume/retry/stop) without writing or killing (FR-003, FR-009).",
+    "pointer": {
+      "source": ".specify/specs/065-loop-interruption-recovery/requirements.md",
+      "locator": "FR-009",
+      "reading": "The read-only snapshot classifies interruption forms from a closed set and recommends one closed recovery action (none/watch/verify/resume/retry/stop) without w",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "state-awareness.md owns the interruption forms and recovery action contract; loop-state.py implements snapshot classification.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/state-awareness.md",
+      "locator": "## Interruption forms / recovery action",
+      "reading": "closed interruption forms and recovery action recommendation declared",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime snapshot record showing a classified interruption list and recommended recovery action for a real line was found.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/065-loop-interruption-recovery/requirements.md",
+    "locator": "FR-009",
+    "reading": "The read-only snapshot classifies interruption forms from a closed set and recommends one closed recovery action (none/watch/verify/resume/retry/stop) without w",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+    "locator": "snapshot classification",
+    "reading": "interruption/recovery logic implemented; no runtime snapshot output record found in session/feedback/retention stores",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/feedback",
+    "unblock": "capture a real interrupted line snapshot with interruptions[] and recovery_action fields"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

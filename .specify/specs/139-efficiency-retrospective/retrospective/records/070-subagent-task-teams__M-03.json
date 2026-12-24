@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "070-subagent-task-teams#M-03",
+  "source_spec": "070-subagent-task-teams",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Decomposed plan/review stages deliver a materially faster benchmark than the 2026-10-24 serial baseline (declared wall-clock target in SC-001).",
+    "pointer": {
+      "source": ".specify/specs/070-subagent-task-teams/requirements.md",
+      "locator": "SC-001",
+      "reading": "Decomposed plan/review stages deliver a materially faster benchmark than the 2026-10-24 serial baseline (declared wall-clock target in SC-001).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "partial",
+    "summary": "Decomposition and stage-team machinery landed, but no comparable decomposed-vs-serial stage wall-clock benchmark record was found in test-evidence.",
+    "pointer": {
+      "source": ".specify/specs/070-subagent-task-teams/test-evidence/baseline-full-run-2026-10-24.txt",
+      "locator": "baseline suite",
+      "reading": "baseline full-suite record exists (test suite, not a decomposed stage benchmark)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No measured decomposed plan/review stage wall-clock comparison against the serial baseline was found.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/070-subagent-task-teams/requirements.md",
+    "locator": "SC-001",
+    "reading": "Decomposed plan/review stages deliver a materially faster benchmark than the 2026-10-24 serial baseline (declared wall-clock target in SC-001).",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/070-subagent-task-teams/test-evidence",
+    "locator": "test-evidence listing",
+    "reading": "records are suite baselines/closure and gate outputs; no decomposed-vs-serial stage wall-clock comparison",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/specs/070-subagent-task-teams/test-evidence",
+    "unblock": "run and record a decomposed vs serial stage wall-clock benchmark on the same host and topology"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

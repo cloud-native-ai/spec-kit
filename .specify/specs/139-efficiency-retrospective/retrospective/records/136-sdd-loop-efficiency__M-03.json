@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "136-sdd-loop-efficiency#M-03",
+  "source_spec": "136-sdd-loop-efficiency",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Write-package parallel admission (WG-19): disjoint ready write packages must be dispatched concurrently under worktree isolation with requested/effective readings; serial requires a closed reason code (FR-009, FR-010, FR-011).",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-009",
+      "reading": "Write-package parallel admission (WG-19): disjoint ready write packages must be dispatched concurrently under worktree isolation with requested/effective readin",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "decomposition-model §13 plus wp-gate WG-19 implement parallel admission and serial-unjustified rejection; guard tests and mutation recorded.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/decomposition-model.md",
+      "locator": "§13 调度",
+      "reading": "parallel admission rule and WG-19 pointer declared",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real 136 implement run dispatched two waves with measured effective=2 and recorded one serial package with a closed dependency-edge reason.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/wp-wave-readings.md",
+      "locator": "Wave 1 / Wave 2 / WP05",
+      "reading": "wave effective=2 (requested=2 wave / requested=24 run-level, effective_reason=write-domain-disjoint-worktree); WP05 serial with dependency-edge and verdict pointer",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

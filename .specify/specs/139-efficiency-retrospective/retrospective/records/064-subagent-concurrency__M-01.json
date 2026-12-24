@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "064-subagent-concurrency#M-01",
+  "source_spec": "064-subagent-concurrency",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "A single environment-level Line Registry keeps one atomic record per line (lock + os.replace) with identity, state and ownership; registration happens before dispatch and status/recovery read it (FR-001, FR-002, FR-005, FR-006).",
+    "pointer": {
+      "source": ".specify/specs/064-subagent-concurrency/requirements.md",
+      "locator": "FR-001",
+      "reading": "A single environment-level Line Registry keeps one atomic record per line (lock + os.replace) with identity, state and ownership; registration happens before di",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "line-registry.py implements the per-line registry, atomic registration and state validation; registry facts are declared.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/line-registry.py",
+      "locator": "main",
+      "reading": "per-line atomic registry records, lock handling and state validation implemented",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real driver feedback shows line-registry registration in use but rejecting the driver's sanctioned worktree path, leaving worktree lines unregistered.",
+    "pointer": {
+      "source": ".specify/feedback/20261126T071947Z-skill-sdd-loop-driver.md",
+      "locator": "Review line 19",
+      "reading": "line-registry.py register --write-line --worktree-path <repo>/.specify/.tmp/... exits 2 'worktree_path must be outside repo_root'; line 107 registered without write-line fields; registry-driven status/recovery cannot see worktree lines",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "partially_effective",
+  "mismatch_kind": "activated-no-effect",
+  "repairability": "repairable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/064-subagent-concurrency/requirements.md",
+    "locator": "FR-001",
+    "reading": "unique environment Line Registry; each line registers before first dispatch and status/recovery consume it",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback/20261126T071947Z-skill-sdd-loop-driver.md",
+    "locator": "line 19",
+    "reading": "registry rejects sanctioned worktree root and worktree lines are not recorded in registry; status/recovery rely on spine prose instead",
+    "as_of": "2026-12-24"
+  },
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

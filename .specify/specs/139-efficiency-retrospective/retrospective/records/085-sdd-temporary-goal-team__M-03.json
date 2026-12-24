@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "085-sdd-temporary-goal-team#M-03",
+  "source_spec": "085-sdd-temporary-goal-team",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Per-stage effective concurrency is resolved from requested/host/stage max_parallel/ready packages and each stage records requested/effective with a named reason; at least one stage dispatches >1 agent (FR-019, FR-022, SC-004).",
+    "pointer": {
+      "source": ".specify/specs/085-sdd-temporary-goal-team/requirements.md",
+      "locator": "FR-019",
+      "reading": "Per-stage effective concurrency is resolved from requested/host/stage max_parallel/ready packages and each stage records requested/effective with a named reason",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Checkpoint/dispatch records carry requested, team_effective, stage_effective and named reasons; actual concurrency is observed from dispatch records.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/decomposition-model.md",
+      "locator": "concurrency reading",
+      "reading": "per-stage effective concurrency and named reason recorded in checkpoints",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real 086 dogfood record reports requested 24 / team_effective 18 and actual_concurrency_max > 1 for three stages, with named reasons per stage.",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/test-evidence/dogfood-record.md",
+      "locator": "Summary / table",
+      "reading": "requested 24, team_effective 18, per-stage stage_effective and named reasons; actual_concurrency_max > 1 holds for three stages (waves 1-3)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

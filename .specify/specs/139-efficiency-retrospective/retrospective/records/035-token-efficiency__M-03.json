@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "035-token-efficiency#M-03",
+  "source_spec": "035-token-efficiency",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Consumption Observation: wrap-up feedback-step self-assesses avoidable token spend and records findings with the stable token-efficiency marker, retrievable by the feedback engine (FR-007, FR-008).",
+    "pointer": {
+      "source": ".specify/specs/035-token-efficiency/requirements.md",
+      "locator": "FR-008",
+      "reading": "Consumption Observation: wrap-up feedback-step self-assesses avoidable token spend and records findings with the stable token-efficiency marker, retrievable by ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "feedback-step workflow includes Token efficiency self-assessment line with the literal token-efficiency marker; owner doc ambient.",
+    "pointer": {
+      "source": ".specify/shared/workflow/feedback-step.md",
+      "locator": "line 96",
+      "reading": "Token efficiency self-assessment marks findings with literal token-efficiency",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Feedback store contains token-efficiency marked entries and feedback-utils list --contains retrieves them.",
+    "pointer": {
+      "source": ".specify/feedback",
+      "locator": "feedback-utils.py --action list --contains token-efficiency",
+      "reading": "334 of 1022 feedback entries contain literal token-efficiency; list action returns them (sample 20261013T063920Z-speckit-requirements.md line 24)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

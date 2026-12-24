@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "064-subagent-concurrency#M-03",
+  "source_spec": "064-subagent-concurrency",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Each subagent CLI has a capability profile under references/cli/<cli>.md; dispatch consumes the profile and observations update it with a stable cli-profile:<cli> feedback marker (FR-033, FR-037, FR-038, FR-040).",
+    "pointer": {
+      "source": ".specify/specs/064-subagent-concurrency/requirements.md",
+      "locator": "FR-033",
+      "reading": "Each subagent CLI has a capability profile under references/cli/<cli>.md; dispatch consumes the profile and observations update it with a stable cli-profile:<cl",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "CLI profile reference files exist for claude, codex, hermes, opencode and qodercli; driver dispatch references profiles.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/cli/qodercli.md",
+      "locator": "profile",
+      "reading": "qodercli capability profile present with known/unknown provenance fields",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "Runtime feedback records CLI observations (e.g. qodercli version/model behavior) but no cli-profile:<cli> marked feedback entry was found; profile-update path is not evidenced.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/064-subagent-concurrency/requirements.md",
+    "locator": "FR-033",
+    "reading": "Each subagent CLI has a capability profile under references/cli/<cli>.md; dispatch consumes the profile and observations update it with a stable cli-profile:<cl",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback/20261216T122357Z-skill-sdd-loop-driver.md",
+    "locator": "Optimization point 3",
+    "reading": "qodercli 1.1.113 model alias observation recorded in feedback; grep of feedback found 0 files carrying cli-profile: marker",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/feedback",
+    "unblock": "record a dispatch/observation cycle with cli-profile:qodercli feedback and profile provenance update"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

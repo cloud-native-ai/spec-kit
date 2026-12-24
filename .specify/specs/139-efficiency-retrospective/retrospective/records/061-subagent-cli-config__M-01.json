@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "061-subagent-cli-config#M-01",
+  "source_spec": "061-subagent-cli-config",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "A deterministic execution-config engine resolves the default/project/inline layers into effective config, config_id, source_chain, cli_args and quantification method; validation rejects illegal combinations (FR-001, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010).",
+    "pointer": {
+      "source": ".specify/specs/061-subagent-cli-config/requirements.md",
+      "locator": "FR-001",
+      "reading": "A deterministic execution-config engine resolves the default/project/inline layers into effective config, config_id, source_chain, cli_args and quantification m",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "scripts/python/execution-config.py implements resolve/validate/list-configs with the CLI capability matrix; execution config is wired into driver and run-agent preflight.",
+    "pointer": {
+      "source": "scripts/python/execution-config.py",
+      "locator": "resolve / validate",
+      "reading": "stdlib-only execution config engine with resolve/validate/list-configs actions and capability matrix",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real driver feedback shows execution-config resolution in use, but the resolved qodercli model alias hit an Ambiguous model error and required an explicit unique-key workaround.",
+    "pointer": {
+      "source": ".specify/feedback/20261216T114200Z-skill-sdd-loop-driver.md",
+      "locator": "Optimization point 1",
+      "reading": "execution-config resolved cli_args for qodercli emitted --model DeepSeek-Flash which qodercli 1.1.113 rejected as Ambiguous model (exit1); driver bypassed with explicit unique key mode-a33891f053614c0d95b3fa6f42bb43dd",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "partially_effective",
+  "mismatch_kind": "activated-no-effect",
+  "repairability": "repairable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/061-subagent-cli-config/requirements.md",
+    "locator": "FR-001",
+    "reading": "config fields and merge precedence; resolve emits effective config, config_id, source_chain and cli_args",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback/20261216T114200Z-skill-sdd-loop-driver.md",
+    "locator": "line 21 point 1",
+    "reading": "resolved cli_args hit ambiguous model alias; required workaround; suggests profile/default-layer ambiguity handling",
+    "as_of": "2026-12-24"
+  },
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

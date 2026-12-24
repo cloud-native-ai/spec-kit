@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "044-reduce-confirmation-flows#M-01",
+  "source_spec": "044-reduce-confirmation-flows",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D5"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "A framework-wide two-level classification keeps confirmation only for destructive/irreversible actions and removes blocking confirmation for reversible actions, with a scanner guarding the baseline (FR-001, FR-002, FR-007, FR-008, FR-011).",
+    "pointer": {
+      "source": ".specify/specs/044-reduce-confirmation-flows/requirements.md",
+      "locator": "FR-001",
+      "reading": "A framework-wide two-level classification keeps confirmation only for destructive/irreversible actions and removes blocking confirmation for reversible actions,",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "shared/guidelines/confirmation-gates.md owns the two-level taxonomy and destructive/kept lists; scan-confirmation-gates.py enforces it.",
+    "pointer": {
+      "source": "shared/guidelines/confirmation-gates.md",
+      "locator": "## 两级判据 / 破坏性动作清单",
+      "reading": "reversible actions MUST auto-run; destructive/irreversible actions MUST keep pre-confirmation; doubtful-strict rule",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No recorded before/after gate-count scan or blocking-interruption measurement was found for the governance effect.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/044-reduce-confirmation-flows/requirements.md",
+    "locator": "FR-001",
+    "reading": "A framework-wide two-level classification keeps confirmation only for destructive/irreversible actions and removes blocking confirmation for reversible actions,",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": "scripts/python/scan-confirmation-gates.py",
+    "locator": "scanner",
+    "reading": "scanner present; 044 test-evidence directory absent and no before/after gate-count evidence found",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/specs/044-reduce-confirmation-flows/test-evidence; .specify/feedback",
+    "unblock": "run and record scan-confirmation-gates.py before/after readings and a blocking-interruption count for team create/run/closeout"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

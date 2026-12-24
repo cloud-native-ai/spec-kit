@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "098-suite-speed-optimizations#M-01",
+  "source_spec": "098-suite-speed-optimizations",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Default tier excludes the registered slow marker; --full runs the complete selection; caller selection is respected and excluded count is disclosed (FR-005, FR-006, FR-007, FR-008, FR-009).",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/requirements.md",
+      "locator": "FR-007",
+      "reading": "Default tier excludes the registered slow marker; --full runs the complete selection; caller selection is respected and excluded count is disclosed (FR-005, FR-",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "pyproject registers the slow/serial markers; run-tests.sh defaults to fast tier excluding slow and --full restores full selection with shape line disclosure.",
+    "pointer": {
+      "source": "scripts/bash/run-tests.sh",
+      "locator": "tier selection",
+      "reading": "default fast tier excludes slow; --full disables default exclusion; caller -m/path/-k preserved",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Same-selection measurement: default parallel 73.42s vs explicit serial 692.15s = 10.6% (<=50% target), 8582 collected ids equal, excluded_slow=7; full collection removed 0 ids.",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/test-evidence/tier-measurements.txt",
+      "locator": "§2 Same-selection wall pair / §1 Selection equality",
+      "reading": "parallel wall 73.42s vs serial wall 692.15s ratio 0.1061 <= 0.50; collected 8582 both; union node-id set difference 0; excluded_slow=7 in both; full-collection-diff removed 0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

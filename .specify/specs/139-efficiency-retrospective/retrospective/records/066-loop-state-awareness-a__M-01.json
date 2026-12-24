@@ -1,0 +1,60 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "066-loop-state-awareness-a#M-01",
+  "source_spec": "066-loop-state-awareness-a",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Archived state-awareness slice: one read-only call aggregates line state and recommends recovery action without executing recovery side effects (archived slice FR-001, FR-003).",
+    "pointer": {
+      "source": ".specify/archive/specs/066-loop-state-awareness-a/requirements.md",
+      "locator": "FR-001",
+      "reading": "Archived state-awareness slice: one read-only call aggregates line state and recommends recovery action without executing recovery side effects (archived slice ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "partial",
+    "summary": "Archived slice files remain read-only under archive; the snapshot capability lives in the active slice (065a) and loop-state.py.",
+    "pointer": {
+      "source": ".specify/archive/specs/066-loop-state-awareness-a/requirements.md",
+      "locator": "FR-001",
+      "reading": "archived slice states deterministic read-only state aggregation; superseded duplicate-lineage slice",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No dedicated runtime evidence for the archived slice was found in its test-evidence directory (gate JSONs only).",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/archive/specs/066-loop-state-awareness-a/requirements.md",
+    "locator": "FR-001",
+    "reading": "Archived state-awareness slice: one read-only call aggregates line state and recommends recovery action without executing recovery side effects (archived slice ",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/archive/specs/066-loop-state-awareness-a/test-evidence/validate-requirements.json",
+    "locator": "gate record",
+    "reading": "archived slice test-evidence holds stage gate JSON only; no runtime snapshot record",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/archive/specs/066-loop-state-awareness-a/test-evidence",
+    "unblock": "no archived-slice runtime record exists; evaluate against the active slice 065a evidence or capture one"
+  },
+  "lineage": {
+    "relation": "slice",
+    "ref": "065-loop-interruption-recovery"
+  },
+  "as_of": "2026-12-24"
+}

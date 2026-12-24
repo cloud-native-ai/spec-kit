@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "055-conflict-free-stores#M-02",
+  "source_spec": "055-conflict-free-stores",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D8"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Memory store (session/knowledge) uses the same conflict-free per-entry layout with scan-on-read derived ordering instead of a shared index.json (FR-001, FR-002, FR-005).",
+    "pointer": {
+      "source": ".specify/specs/055-conflict-free-stores/requirements.md",
+      "locator": "FR-002",
+      "reading": "Memory store (session/knowledge) uses the same conflict-free per-entry layout with scan-on-read derived ordering instead of a shared index.json (FR-001, FR-002,",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "memory-utils.py scans entry files on read and no longer persists index.json; legacy read-only fallback preserved.",
+    "pointer": {
+      "source": "scripts/python/memory-utils.py",
+      "locator": "load_index / scan",
+      "reading": "memory index derived by scanning entry frontmatter; legacy index read-only fallback",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Session store holds 983 markdown entries and no index.json; knowledge store has no index.json either; per-entry files only.",
+    "pointer": {
+      "source": ".specify/session",
+      "locator": "directory listing",
+      "reading": "983 per-entry *.md files; index.json absent; entry frontmatter derivable on read",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

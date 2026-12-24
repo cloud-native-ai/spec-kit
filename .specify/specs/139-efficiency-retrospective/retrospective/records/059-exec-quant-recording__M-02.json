@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "059-exec-quant-recording#M-02",
+  "source_spec": "059-exec-quant-recording",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Each field carries a provenance marker (measured/carried/user/not_evaluated) or an explicit not_evaluated marker; unavailable values are never invented or left blank (FR-005, FR-006, FR-007, FR-008).",
+    "pointer": {
+      "source": ".specify/specs/059-exec-quant-recording/requirements.md",
+      "locator": "FR-008",
+      "reading": "Each field carries a provenance marker (measured/carried/user/not_evaluated) or an explicit not_evaluated marker; unavailable values are never invented or left ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "exec-quant.py records per-field provenance and explicit not_evaluated markers; schema fact owns field domains.",
+    "pointer": {
+      "source": "shared/declarations/facts/quant-record-schema.yaml",
+      "locator": "statement",
+      "reading": "quant record schema owns field groups and provenance markers",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "All 895 records carry complete field groups with explicit not_evaluated markers where unmeasured; elapsed_ms carried 212 / not_evaluated 683; tokens carried 4 / not_evaluated 891; no blank fields.",
+    "pointer": {
+      "source": ".specify/exec-quant/records",
+      "locator": "quality field distribution",
+      "reading": "895 records: elapsed_ms carried 212 / not_evaluated 683; tokens carried 4 / not_evaluated 891; satisfaction not_evaluated 895; exit_code not_evaluated 895; errors carry source lists or not_evaluated",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

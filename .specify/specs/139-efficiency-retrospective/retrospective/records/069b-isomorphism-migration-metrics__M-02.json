@@ -1,0 +1,60 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "069b-isomorphism-migration-metrics#M-02",
+  "source_spec": "069b-isomorphism-migration-metrics",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Three baselines (gate calls, manual confirmations, requirements->analyze wall clock) are frozen with existing instruments only and not-evaluated gaps disclosed where the instrument cannot measure (FR-014).",
+    "pointer": {
+      "source": ".specify/archive/specs/069b-isomorphism-migration-metrics/requirements.md",
+      "locator": "FR-014",
+      "reading": "Three baselines (gate calls, manual confirmations, requirements->analyze wall clock) are frozen with existing instruments only and not-evaluated gaps disclosed ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "The slice's expression-baseline note freezes values/instruments/source commands; gate_calls/wall_clock are not-evaluated with reasons, confirmations measured absolute 0.",
+    "pointer": {
+      "source": ".specify/archive/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md",
+      "locator": "table",
+      "reading": "three baselines frozen at commit f0df3d0b; gate_calls not-evaluated (instrument-object mismatch), confirmations absolute 0, wall_clock null, verdicts not-evaluated",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record supplies a comparable baseline for the three quantities; the frozen baseline marks all three verdicts not-evaluated.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/archive/specs/069b-isomorphism-migration-metrics/requirements.md",
+    "locator": "FR-014",
+    "reading": "Three baselines (gate calls, manual confirmations, requirements->analyze wall clock) are frozen with existing instruments only and not-evaluated gaps disclosed ",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/archive/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md",
+    "locator": "frozen table",
+    "reading": "gate_calls not-evaluated (instrument-object mismatch), confirmations 0 (not-evaluated verdict), wall_clock null (missing endpoint record)",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "not-recomputable",
+    "gap_location": ".specify/archive/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md",
+    "unblock": "provide a comparable gate-call counter and wall-clock endpoint record for expression features using existing channels"
+  },
+  "lineage": {
+    "relation": "slice",
+    "ref": "069-execution-expression-sdd"
+  },
+  "as_of": "2026-12-24"
+}

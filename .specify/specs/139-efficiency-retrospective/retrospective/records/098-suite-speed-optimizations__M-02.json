@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "098-suite-speed-optimizations#M-02",
+  "source_spec": "098-suite-speed-optimizations",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "One-shot read-only corpus traversals in coverage/clause tests are collapsed into a session-scoped read-only cache with equivalence and mutation proof (FR-012, FR-013, FR-014).",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/requirements.md",
+      "locator": "FR-012",
+      "reading": "One-shot read-only corpus traversals in coverage/clause tests are collapsed into a session-scoped read-only cache with equivalence and mutation proof (FR-012, F",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "A session-scoped cache fixture in tests/conftest.py serves coverage_receipt and clause_coverage; guard pins one build/traversal per worker and mutation red.",
+    "pointer": {
+      "source": "tests/conftest.py",
+      "locator": "session scan cache",
+      "reading": "session-scoped read-only corpus scan cache fixture",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Same-selection run dropped 45s -> 16s; failure names identical both directions; probe shows build_count=1 per worker and traversals=1 serving 4 consumers.",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/test-evidence/cache-counts.txt",
+      "locator": "§1 Equivalence / §2 probe",
+      "reading": "before wall 45s / after 16s with both 2 failed, 62 passed; comm -13 and comm -23 both empty; framework-specs-corpus build_count=1, traversals=1 served access_count=4 consumers",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

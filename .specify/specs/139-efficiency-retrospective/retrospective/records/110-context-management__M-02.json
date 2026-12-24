@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "110-context-management#M-02",
+  "source_spec": "110-context-management",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "A single read-only audit engine (context-audit.py) checks the layout/roster deterministically and honestly, with seeded violations producing exact findings (FR-021, FR-022).",
+    "pointer": {
+      "source": ".specify/specs/110-context-management/requirements.md",
+      "locator": "FR-021",
+      "reading": "A single read-only audit engine (context-audit.py) checks the layout/roster deterministically and honestly, with seeded violations producing exact findings (FR-",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "scripts/python/context-audit.py present (mirrored); registered through ambient pointer; contract tests pin the nine rules.",
+    "pointer": {
+      "source": "scripts/python/context-audit.py",
+      "locator": "main",
+      "reading": "stdlib-only read-only audit engine with check/manifest actions",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Test-evidence battery records repo-tree run and nine seeded fixtures with exact findings and byte-identical reruns.",
+    "pointer": {
+      "source": ".specify/specs/110-context-management/test-evidence/audit-fixtures.txt",
+      "locator": "§2 nine seeded rule fixtures",
+      "reading": "9 rule fixtures exact findings and exit 1; merged layer-form exactly 2 findings; ALL_OK on key order and reruns",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "070-subagent-task-teams#M-02",
+  "source_spec": "070-subagent-task-teams",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Before dispatch the adapter verifies territory disjointness for concurrently dispatched packages and Ownership Manifest coverage, mapping packages to seats (FR-006, FR-008, FR-009).",
+    "pointer": {
+      "source": ".specify/specs/070-subagent-task-teams/requirements.md",
+      "locator": "FR-009",
+      "reading": "Before dispatch the adapter verifies territory disjointness for concurrently dispatched packages and Ownership Manifest coverage, mapping packages to seats (FR-",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Stage-team preset and territory-check enforce seat mapping and per-seat territory; run-agent adapter consumes them.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/templates/stage-team-preset.md",
+      "locator": "preset",
+      "reading": "stage-team preset defines seats, pattern and config for WP dispatch",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real 136 handoff invoked territory-check for team seat paths and received allowed verdicts.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/handoff-territory-check.txt",
+      "locator": "Expected allowed (exit 0)",
+      "reading": "territory-check --team .specify/teams/136-sdd-loop-efficiency/team.md --path <seat path> returns allowed (exit 0) for workspace paths",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

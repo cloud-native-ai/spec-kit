@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "058-sdd-loop-driver#M-02",
+  "source_spec": "058-sdd-loop-driver",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D2"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Unattended stage advance: after U4 verification the driver immediately writes and dispatches the next stage prompt (loop) without waiting for a user continue (FR-007, FR-010, FR-011, FR-012).",
+    "pointer": {
+      "source": ".specify/specs/058-sdd-loop-driver/requirements.md",
+      "locator": "FR-012",
+      "reading": "Unattended stage advance: after U4 verification the driver immediately writes and dispatches the next stage prompt (loop) without waiting for a user continue (F",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "SKILL.md carries runner dispatch, backgrounding/log polling and self-iterating stage loop; references hold the operational recipes.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/SKILL.md",
+      "locator": "Loop discipline / stage advance",
+      "reading": "self-iterating loop and runner dispatch procedure defined",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real skill:sdd-loop-driver runs are recorded in session run-determination and feedback; one run completed a full SDD loop across stages.",
+    "pointer": {
+      "source": ".specify/feedback/20261019T122920Z-skill-sdd-loop-driver.md",
+      "locator": "summary",
+      "reading": "062 humanize SDD loop complete; skill:sdd-loop-driver run recorded in feedback (181 session/feedback/retention files mention sdd-loop-driver)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

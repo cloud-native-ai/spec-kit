@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "093-concurrency-by-default#M-03",
+  "source_spec": "093-concurrency-by-default",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Concurrency shape records requested, effective and effective_reason; effective is computed by interval overlap of actually dispatched units (FR-008).",
+    "pointer": {
+      "source": ".specify/specs/093-concurrency-by-default/requirements.md",
+      "locator": "FR-008",
+      "reading": "Concurrency shape records requested, effective and effective_reason; effective is computed by interval overlap of actually dispatched units (FR-008).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "concurrency-check.py and concurrency reading facts implement requested/effective/effective_reason records and interval-based effective computation.",
+    "pointer": {
+      "source": "shared/declarations/facts/effective-concurrency.yaml",
+      "locator": "statement",
+      "reading": "requested / effective / effective_reason reading shape owned; effective computed from intervals",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real create-team feedback reports the effective reading never settles: per-dispatch requested=1 effective=not_evaluated reason=single-unit while the run declared requested 24 / effective 5; max_parallel=1 cause is not expressible.",
+    "pointer": {
+      "source": ".specify/feedback/20261125T062647Z-skill-create-team.md",
+      "locator": "summary / Review",
+      "reading": "effective-concurrency reading never settles: per-dispatch triple requested=1, effective=not_evaluated, effective_reason=single-unit while U0 declared requested 24 / effective 5; real cause team max_parallel=1",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "partially_effective",
+  "mismatch_kind": "activated-no-effect",
+  "repairability": "non_repairable",
+  "repair_reason": "structural-redesign",
+  "claim_pointer": {
+    "source": ".specify/specs/093-concurrency-by-default/requirements.md",
+    "locator": "FR-008",
+    "reading": "requested / effective / effective_reason MUST be recorded together; effective is interval-overlap of actually dispatched units",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback/20261125T062647Z-skill-create-team.md",
+    "locator": "line 19 / line 22",
+    "reading": "per-dispatch reading shows effective=not_evaluated and single-unit masking a max_parallel=1 serialization; suggested fix spans closed vocabulary, reading computation and consumers",
+    "as_of": "2026-12-24"
+  },
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

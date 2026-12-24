@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "069-execution-expression-sdd#M-01",
+  "source_spec": "069-execution-expression-sdd",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Execution/expression classification has a single declarative owner with a ledger, deterministic flow-class lookup, default execution class for undeclared units and pair/internal-command checks (FR-001, FR-002, FR-007, FR-008, FR-009).",
+    "pointer": {
+      "source": ".specify/specs/069-execution-expression-sdd/requirements.md",
+      "locator": "FR-001",
+      "reading": "Execution/expression classification has a single declarative owner with a ledger, deterministic flow-class lookup, default execution class for undeclared units ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "flow-class-definitions.md owns criteria/ledger; scripts/python/flow-class-check.py implements lookup/coverage/isomorphism; declaration fact wired to spec declarations.",
+    "pointer": {
+      "source": "shared/definitions/flow-class-definitions.md",
+      "locator": "ledger",
+      "reading": "single owner declares execution/expression criteria, ledger and neutral list",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Real flow-class lookup resolved the 139 spec declaration to execution (source=declaration, marker null); engine measurements also show ledger and default lookups with invalid unit ids exiting 2.",
+    "pointer": {
+      "source": ".specify/specs/139-efficiency-retrospective/test-evidence/flow-class-lookup.txt",
+      "locator": "lookup output",
+      "reading": "unit_id spec:139-efficiency-retrospective -> flow_class=execution, source=declaration, marker=null, rc 0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

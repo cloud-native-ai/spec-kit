@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "035-token-efficiency#M-01",
+  "source_spec": "035-token-efficiency",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Program-First: fixed-rule text/data judgements MUST be executed by deterministic programs rather than in LLM context (FR-002).",
+    "pointer": {
+      "source": ".specify/specs/035-token-efficiency/requirements.md",
+      "locator": "FR-002",
+      "reading": "Program-First: fixed-rule text/data judgements MUST be executed by deterministic programs rather than in LLM context (FR-002).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Owner discipline doc present and mirrored; ambient reference in instructions template/live instructions.",
+    "pointer": {
+      "source": "shared/guidelines/token-efficiency.md",
+      "locator": "Program-First",
+      "reading": "owner doc defines Program-First; instructions ambient references it",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime measurement of token/context reduction attributable to Program-First was found in existing stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/035-token-efficiency/requirements.md",
+    "locator": "FR-002",
+    "reading": "Program-First: fixed-rule text/data judgements MUST be executed by deterministic programs rather than in LLM context (FR-002).",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/exec-quant/records",
+    "locator": "quality.tokens / quality.elapsed_ms",
+    "reading": "895 schema-v2 records: tokens carried 4 / not_evaluated 891; elapsed_ms carried 212 / not_evaluated 683 — no token/context measurement of program-first effect",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/exec-quant/records; .specify/session",
+    "unblock": "capture token/context consumption pre/post for a run that moves fixed-rule judgements to deterministic programs"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

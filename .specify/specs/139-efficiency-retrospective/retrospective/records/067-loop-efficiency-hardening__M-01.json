@@ -1,0 +1,49 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "067-loop-efficiency-hardening#M-01",
+  "source_spec": "067-loop-efficiency-hardening",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D2",
+    "D3"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Large stages are split into bounded parts with a part brief (task IDs, allowed files, target tests, budget, acceptance); the brief is the unit the subagent executes (FR-001, FR-002, FR-004).",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/requirements.md",
+      "locator": "FR-001",
+      "reading": "Large stages are split into bounded parts with a part brief (task IDs, allowed files, target tests, budget, acceptance); the brief is the unit the subagent exec",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "partial",
+    "summary": "067 part brief is preserved and projected into the 070 Work Package brief format (one brief format, one dispatch log); part discipline remains in effect.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/decomposition-model.md",
+      "locator": "§7 Implement: projection of the 067 part brief",
+      "reading": "067 part brief extended with WP identity/dependency/ownership/evidence fields; one brief format and one dispatch log",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "The 067 implement run executed named parts with targeted timing measurements under the part-brief discipline.",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/test-evidence/w2-partb-timing-2026-10-22.md",
+      "locator": "Commands actually run",
+      "reading": "Part B (T008-T012) ran targeted timings R1-R9 all within design bands; no full suite inside part; decision rule applied",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

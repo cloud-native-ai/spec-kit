@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "044-reduce-confirmation-flows#M-03",
+  "source_spec": "044-reduce-confirmation-flows",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D5"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Each retained non-intrinsic gate carries a necessity probe that records the user decision after the gate with the stable confirm-gate marker, without adding questions or blocking the host flow (FR-012, FR-013, FR-014).",
+    "pointer": {
+      "source": ".specify/specs/044-reduce-confirmation-flows/requirements.md",
+      "locator": "FR-013",
+      "reading": "Each retained non-intrinsic gate carries a necessity probe that records the user decision after the gate with the stable confirm-gate marker, without adding que",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "probe-definitions.md registers command-gate/skill-gate probe objects (insertion_type confirm-gate); feedback-step documents observation recording.",
+    "pointer": {
+      "source": "shared/definitions/probe-definitions.md",
+      "locator": "command-gate / skill-gate",
+      "reading": "gate-necessity probe objects registered with confirm-gate marker and record action",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real feedback entry records a confirm-gate observation after the user decision, non-blocking with no extra questions.",
+    "pointer": {
+      "source": ".specify/feedback/20261105T133004Z-speckit-sanitize.md",
+      "locator": "line 18",
+      "reading": "confirm-gate observation: gate-sanitize-destructive-cleanup fired; destructive archive approved-as-is; recorded after decision; no extra questions; non-blocking",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

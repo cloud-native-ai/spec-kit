@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "086-efficient-test-execution#M-01",
+  "source_spec": "086-efficient-test-execution",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "The canonical runner defaults to parallel execution when xdist is available and returns a complete run; serial is explicit (--serial), nested, or no-xdist fallback with named reason (FR-001, FR-002, FR-005, FR-006).",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/requirements.md",
+      "locator": "FR-001",
+      "reading": "The canonical runner defaults to parallel execution when xdist is available and returns a complete run; serial is explicit (--serial), nested, or no-xdist fallb",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "run-tests.sh implements parallel-by-default with --serial/--workers, nested detection, no-xdist fallback and mode disclosure; mirrored runner contract pinned.",
+    "pointer": {
+      "source": "scripts/bash/run-tests.sh",
+      "locator": "mode resolution",
+      "reading": "default -n <effective> --dist load; --serial/--workers/nested/no-xdist handling and stderr mode line",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Same-selection default-parallel run took 206.12s vs 687.41s serial reference (30% <=40% target), with declared serial exception pass 1 passed.",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/test-evidence/parallel-safety.txt",
+      "locator": "Counts / Wall clock",
+      "reading": "parallel pass 19 failed, 7533 passed, 7 skipped in 206.12s; same-selection serial reference 687.41s; ratio 30% of serial wall clock; serial pass 1 passed, 7559 deselected in 35.08s",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

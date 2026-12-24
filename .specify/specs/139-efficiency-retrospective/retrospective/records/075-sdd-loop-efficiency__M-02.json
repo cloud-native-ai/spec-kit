@@ -1,0 +1,49 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "075-sdd-loop-efficiency#M-02",
+  "source_spec": "075-sdd-loop-efficiency",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D4",
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Two-slot full-test budget: each line runs the full suite only at implement baseline and post-review closure; intermediate stages run targeted tests and evidence every applicable stage (FR-011, FR-012, FR-017).",
+    "pointer": {
+      "source": ".specify/specs/075-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-011",
+      "reading": "Two-slot full-test budget: each line runs the full suite only at implement baseline and post-review closure; intermediate stages run targeted tests and evidence",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "efficiency-model §2 owns the two-slot budget and stage-evidence rules; budget audit engine consumes the spine ledger.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/efficiency-model.md",
+      "locator": "§2 两槽位测试预算",
+      "reading": "full-suite budget limited to baseline and closure slots; stage evidence rules defined",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real line (136) audited its budget with exactly one baseline and one closure slot, zero reruns and zero exceptions.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/audit-test-budget-closure.txt",
+      "locator": "status",
+      "reading": "exit=0 slots=baseline:1 closure:1 reruns=0 exceptions=0 unknown=0 environment_failures=0 stages=6 complete=6 status=ok",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

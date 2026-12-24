@@ -1,0 +1,61 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "065a-state-awareness#M-01",
+  "source_spec": "065a-state-awareness",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "A deterministic read-only snapshot aggregates spine, registry, four-piece files, watchbeat, artifacts, git and watcher verdict into a machine-readable envelope with closure state and recovery action (FR-001, FR-002, FR-003, FR-004, FR-006, FR-007).",
+    "pointer": {
+      "source": ".specify/specs/065a-state-awareness/requirements.md",
+      "locator": "FR-001",
+      "reading": "A deterministic read-only snapshot aggregates spine, registry, four-piece files, watchbeat, artifacts, git and watcher verdict into a machine-readable envelope ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "loop-state.py implements the read-only snapshot entry; state-awareness.md owns the contract and stage artifact map; watcher verdict delegated via --once.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+      "locator": "snapshot action",
+      "reading": "read-only snapshot aggregates spine/registry/four-piece/watchbeat/artifacts/git/watcher into schema_version 1 envelope",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real driver feedback records loop-state.py snapshot returning UNKNOWN for multi-package stages (analyze/implement) with multiple or no single status, limiting usefulness on those stages.",
+    "pointer": {
+      "source": ".specify/feedback/20261216T114200Z-skill-sdd-loop-driver.md",
+      "locator": "Optimization point 9",
+      "reading": "loop-state.py snapshot returns UNKNOWN for multi-head-package/no-single-status stages (analyze/implement); full SDD line 128 otherwise recorded running",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "partially_effective",
+  "mismatch_kind": "activated-no-effect",
+  "repairability": "repairable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/065a-state-awareness/requirements.md",
+    "locator": "FR-001",
+    "reading": "deterministic read-only state aggregation entry; output loop_state and recovery action for every SDD stage",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback/20261216T114200Z-skill-sdd-loop-driver.md",
+    "locator": "Optimization point 9",
+    "reading": "snapshot outputs UNKNOWN for analyze/implement stages that have multi-head packages or no single status, so those stages cannot use the state reading",
+    "as_of": "2026-12-24"
+  },
+  "gap": null,
+  "lineage": {
+    "relation": "slice",
+    "ref": "065-loop-interruption-recovery"
+  },
+  "as_of": "2026-12-24"
+}

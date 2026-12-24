@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "088-speckit-visualization#M-01",
+  "source_spec": "088-speckit-visualization",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "A bounded efficiency dimension is carried on exactly two surfaces (status line and digest), read only from exec-quant with provenance markers, not_evaluated rendering and explicit no-measurements state (FR-023, FR-024, FR-025).",
+    "pointer": {
+      "source": ".specify/specs/088-speckit-visualization/requirements.md",
+      "locator": "FR-023",
+      "reading": "A bounded efficiency dimension is carried on exactly two surfaces (status line and digest), read only from exec-quant with provenance markers, not_evaluated ren",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "status-digest.py renders one bounded efficiency element on status line and digest from the exec-quant store with provenance/not_evaluated markers.",
+    "pointer": {
+      "source": "scripts/python/status-digest.py",
+      "locator": "efficiency element",
+      "reading": "status/digest render bounded efficiency element from exec-quant per unit with provenance and bound withdrawal",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Captured runs over a fixture store show digest efficiency=unit=step-c elapsed/tokens/invocations measured and a tight bound withdrawing values with an omitted note; status line carries the same element.",
+    "pointer": {
+      "source": ".specify/specs/088-speckit-visualization/test-evidence/us5-efficiency-element.txt",
+      "locator": "§1 digest / §3 tight bound / §4 status line",
+      "reading": "digest line includes efficiency=unit=step-c elapsed=30000ms(measured) tokens=90 tok(measured) invocations=2 calls(measured); --element-bound 40 withdraws tokens/invocations with omitted note",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

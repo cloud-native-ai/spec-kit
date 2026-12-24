@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "068-exec-quant-feedback-channel#M-02",
+  "source_spec": "068-exec-quant-feedback-channel",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Cross-project aggregation is an explicit, repeatable, auditable action producing a per-source-project and per-unit view with record counts and not_evaluated coverage (FR-011).",
+    "pointer": {
+      "source": ".specify/specs/068-exec-quant-feedback-channel/requirements.md",
+      "locator": "FR-011",
+      "reading": "Cross-project aggregation is an explicit, repeatable, auditable action producing a per-source-project and per-unit view with record counts and not_evaluated cov",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "exec-quant.py exposes the aggregate action that builds a view from aggregated envelopes; aggregated/summaries is the declared output surface.",
+    "pointer": {
+      "source": "scripts/python/exec-quant.py",
+      "locator": "aggregate action",
+      "reading": "explicit aggregate action reads aggregated envelopes and builds counter-only aggregate view",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No persisted aggregate summary/view or recorded summary invocation was found in the exec-quant store.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/068-exec-quant-feedback-channel/requirements.md",
+    "locator": "FR-011",
+    "reading": "Cross-project aggregation is an explicit, repeatable, auditable action producing a per-source-project and per-unit view with record counts and not_evaluated cov",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/exec-quant/aggregated",
+    "locator": "summaries directory",
+    "reading": "1551 aggregated record files exist but no aggregated/summaries directory or aggregate invocation record found",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/exec-quant/aggregated; .specify/session",
+    "unblock": "invoke exec-quant aggregate on the multi-project aggregated store and record the summary output/coverage"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

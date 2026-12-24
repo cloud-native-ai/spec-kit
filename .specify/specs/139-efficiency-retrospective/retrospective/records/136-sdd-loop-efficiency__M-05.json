@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "136-sdd-loop-efficiency#M-05",
+  "source_spec": "136-sdd-loop-efficiency",
+  "mechanism_id": "M-05",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Targeted test invocation convention: single node/file uses --serial, general small sets use --workers 4, full slots omit worker flags; unique runner entry and guards (FR-015, FR-016, FR-018).",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-015",
+      "reading": "Targeted test invocation convention: single node/file uses --serial, general small sets use --workers 4, full slots omit worker flags; unique runner entry and g",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "efficiency-model §2.9 owns the invocation shape; stage prompts and skills carry the operative tokens; drift guards added.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/efficiency-model.md",
+      "locator": "§2.9 定向测试调用约定",
+      "reading": "owner defines --serial / --workers 4 / full-slot invocation shapes",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Representative subset readings show default vs explicit --workers 4 giving identical result sets; budget audit records exactly baseline+closure slots.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/us5-invocation-readings.txt",
+      "locator": "Pair 1 / audit closure",
+      "reading": "default auto vs --workers 4 both 8 passed rc=0 with matching runner mode lines; audit-test-budget-closure exit=0 slots=baseline:1 closure:1 reruns=0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

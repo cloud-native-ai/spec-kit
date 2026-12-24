@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "069-execution-expression-sdd#M-02",
+  "source_spec": "069-execution-expression-sdd",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Expression-class features save gate calls >=30%, manual confirmations >=30% and requirements->analyze wall clock >=25% versus a pre-feature frozen baseline, with 3 real expression features sampled (SC-003, SC-004, SC-005, SC-006).",
+    "pointer": {
+      "source": ".specify/specs/069-execution-expression-sdd/requirements.md",
+      "locator": "SC-004",
+      "reading": "Expression-class features save gate calls >=30%, manual confirmations >=30% and requirements->analyze wall clock >=25% versus a pre-feature frozen baseline, wit",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "partial",
+    "summary": "Classification and expression gate surfaces landed; baseline measurement instruments live in slice 069b notes, but comparable pre-feature baselines are missing.",
+    "pointer": {
+      "source": "shared/workflow/expression-gates.md",
+      "locator": "faces",
+      "reading": "expression gates workflow declared for the expression class",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "The feature verification records SC-004 blocked because no comparable pre-feature frozen baseline exists; no reduced measurement or 3-feature runtime sample was recorded.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/069-execution-expression-sdd/requirements.md",
+    "locator": "SC-004",
+    "reading": "Expression-class features save gate calls >=30%, manual confirmations >=30% and requirements->analyze wall clock >=25% versus a pre-feature frozen baseline, wit",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/069-execution-expression-sdd/verification.md",
+    "locator": "SC-004_blocked_at",
+    "reading": "pre-feature frozen baseline 0 is not a comparable prior value; no reduced measurement; SC-003 deferred (0 of 3 expression-class features)",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/specs/069-execution-expression-sdd/test-evidence",
+    "unblock": "freeze comparable pre-feature baselines and measure gate calls, confirmations and wall clock on completed expression-class features"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

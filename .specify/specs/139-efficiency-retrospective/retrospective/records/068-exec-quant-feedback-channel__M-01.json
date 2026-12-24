@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "068-exec-quant-feedback-channel#M-01",
+  "source_spec": "068-exec-quant-feedback-channel",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Feedback packages include all readable exec-quant records as a payload; inbound packages are received read-only into the aggregated layer with source-project attribution and idempotent identity, preserving legacy shapes (FR-001, FR-006, FR-007, FR-008, FR-012).",
+    "pointer": {
+      "source": ".specify/specs/068-exec-quant-feedback-channel/requirements.md",
+      "locator": "FR-006",
+      "reading": "Feedback packages include all readable exec-quant records as a payload; inbound packages are received read-only into the aggregated layer with source-project at",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "feedback-utils.py implements exec-quant payload packing and ingest-exec-quant receiving into aggregated records; exec-quant.py consumes the aggregated envelopes.",
+    "pointer": {
+      "source": "scripts/python/feedback-utils.py",
+      "locator": "PAYLOAD_KIND / ingest-exec-quant",
+      "reading": "exec-quant payload pack and inbound ingest with identity/aggregation implemented",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Aggregated store holds 1551 aggregated record files across source-project groups with schema_version 1 envelopes carrying source_project, identity_key, content_hash, package_file and ingested_at.",
+    "pointer": {
+      "source": ".specify/exec-quant/aggregated",
+      "locator": "aggregated envelopes",
+      "reading": "1551 aggregated record files; envelope kind speckit.exec-quant-aggregated with source_project, identity_key, content_hash, package_file and ingested_at (e.g. cws-lib-bash-4980f5aa, xuanji-jobs-1e6e36eb)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

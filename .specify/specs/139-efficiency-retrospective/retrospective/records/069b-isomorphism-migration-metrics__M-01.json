@@ -1,0 +1,60 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "069b-isomorphism-migration-metrics#M-01",
+  "source_spec": "069b-isomorphism-migration-metrics",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "The slice declares a stage-by-face isomorphism map (8 stages x 3 faces), marks each row with its enforcing gate or declared-unenforced, adds a non-isomorphism boundary list, and ships migration/read-only probes (FR-001, FR-002, FR-003, FR-004, FR-005).",
+    "pointer": {
+      "source": ".specify/archive/specs/069b-isomorphism-migration-metrics/requirements.md",
+      "locator": "FR-001",
+      "reading": "The slice declares a stage-by-face isomorphism map (8 stages x 3 faces), marks each row with its enforcing gate or declared-unenforced, adds a non-isomorphism b",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "flow-class-check.py implements the isomorphism action that parses the owner map and boundaries; owner doc carries the map and boundary list.",
+    "pointer": {
+      "source": "scripts/python/flow-class-check.py",
+      "locator": "--action isomorphism",
+      "reading": "isomorphism action parses 8x3 cells and four non-isomorphism boundaries and judges gate references",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "The archived slice has no test-evidence directory; no runtime isomorphism check output or migration execution record was found.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/archive/specs/069b-isomorphism-migration-metrics/requirements.md",
+    "locator": "FR-001",
+    "reading": "The slice declares a stage-by-face isomorphism map (8 stages x 3 faces), marks each row with its enforcing gate or declared-unenforced, adds a non-isomorphism b",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/archive/specs/069b-isomorphism-migration-metrics",
+    "locator": "archive slice files",
+    "reading": "archive slice holds requirements/plan/notes/verification but no test-evidence dir and no runtime isomorphism output record",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/archive/specs/069b-isomorphism-migration-metrics",
+    "unblock": "capture a runtime isomorphism judgement output and a migration/probe record for the archived slice"
+  },
+  "lineage": {
+    "relation": "slice",
+    "ref": "069-execution-expression-sdd"
+  },
+  "as_of": "2026-12-24"
+}

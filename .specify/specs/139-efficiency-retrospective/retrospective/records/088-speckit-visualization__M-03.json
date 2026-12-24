@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "088-speckit-visualization#M-03",
+  "source_spec": "088-speckit-visualization",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Reading the exec-quant store for the efficiency dimension and the measure report leaves every store file byte-identical and creates no new file (FR-026 read-only property, SC-012).",
+    "pointer": {
+      "source": ".specify/specs/088-speckit-visualization/requirements.md",
+      "locator": "SC-012",
+      "reading": "Reading the exec-quant store for the efficiency dimension and the measure report leaves every store file byte-identical and creates no new file (FR-026 read-onl",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Both status-digest and measure engines open the exec-quant store read-only; a test-evidence capture compares before/after per-file digests and listing.",
+    "pointer": {
+      "source": "scripts/python/measure.py",
+      "locator": "read-only store access",
+      "reading": "measure engine reads exec-quant records read-only, writes nothing",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Before/after per-file SHA-256 digests of the fixture exec-quant store are identical around the efficiency-element and measure reads; listing unchanged.",
+    "pointer": {
+      "source": ".specify/specs/088-speckit-visualization/test-evidence/us5-readonly-store.txt",
+      "locator": "BEFORE / READ 1 / READ 2 / AFTER",
+      "reading": "per-file sha256 digest and listing before and after both reads compare equal; no new store file created",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

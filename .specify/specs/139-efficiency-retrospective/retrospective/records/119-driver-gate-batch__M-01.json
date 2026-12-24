@@ -1,0 +1,49 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "119-driver-gate-batch#M-01",
+  "source_spec": "119-driver-gate-batch",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D2",
+    "D7"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "The clause-form gate emits an advisory (not blocking) naming contract files with md-none or unprefixed legacy clauses; decision and exit code stay pass/0 (FR-001, FR-002, FR-003).",
+    "pointer": {
+      "source": ".specify/specs/119-driver-gate-batch/requirements.md",
+      "locator": "FR-001",
+      "reading": "The clause-form gate emits an advisory (not blocking) naming contract files with md-none or unprefixed legacy clauses; decision and exit code stay pass/0 (FR-00",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "sdd-loop-driver pre-analyze-check.py implements clause-form advisory; roster fact owns the check name and severity.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/pre-analyze-check.py",
+      "locator": "clause-form check",
+      "reading": "clause-form advisory implemented and driven by the roster declaration",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A recorded pre-analyze run on plan emitted clause-form advisories while keeping decision=pass, exit 0.",
+    "pointer": {
+      "source": ".specify/specs/119-driver-gate-batch/test-evidence/implement-us1.txt",
+      "locator": "pre-analyze output",
+      "reading": "pre-analyze-check: stage=plan decision=pass errors=0 advisories=2 waived=0; clause-form advisory names legacy-namespace contract",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "067-loop-efficiency-hardening#M-04",
+  "source_spec": "067-loop-efficiency-hardening",
+  "mechanism_id": "M-04",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Deleted/merged tests MUST be traceable in a consolidation ledger mapping original id to disposition and equivalent coverage; no silent deletion (FR-014, FR-015).",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/requirements.md",
+      "locator": "FR-015",
+      "reading": "Deleted/merged tests MUST be traceable in a consolidation ledger mapping original id to disposition and equivalent coverage; no silent deletion (FR-014, FR-015)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Test consolidation ledger exists in the spec's test-evidence; runner/tier contract guards remain present.",
+    "pointer": {
+      "source": "tests/contract/test_suite_tier_contract.py",
+      "locator": "suite tier contract",
+      "reading": "suite tier/runner contract tests present",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Consolidation ledger records deleted/merged test ids and equivalent coverage; closure failed-name list has 14 entries matching baseline debt.",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/test-evidence/test-consolidation-ledger.md",
+      "locator": "ledger entries",
+      "reading": "each deleted/merged test id recorded with disposition and retained equivalent coverage id",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

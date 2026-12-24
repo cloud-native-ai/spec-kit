@@ -1,0 +1,49 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "058-sdd-loop-driver#M-01",
+  "source_spec": "058-sdd-loop-driver",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D2",
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Breakpoint resume is the default: when no stage is declared the driver detects the current SDD stage and resumes from it (FR-005).",
+    "pointer": {
+      "source": ".specify/specs/058-sdd-loop-driver/requirements.md",
+      "locator": "FR-005",
+      "reading": "Breakpoint resume is the default: when no stage is declared the driver detects the current SDD stage and resumes from it (FR-005).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "SKILL.md and stage-prompt skeleton define stage-chain detection and resume; skill mirrored into .specify.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/SKILL.md",
+      "locator": "Breakpoint resume / stage chain",
+      "reading": "driver defines stage detection and resume from detected stage",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real driver run recorded in feedback was interrupted and resumed from the tasks breakpoint with exit-record/status returning FAILED.",
+    "pointer": {
+      "source": ".specify/feedback/20261019T122920Z-skill-sdd-loop-driver.md",
+      "locator": "Review line",
+      "reading": "062 humanize SDD loop complete; implement run interrupted and resumed from the tasks breakpoint; exit-record/status returned FAILED",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

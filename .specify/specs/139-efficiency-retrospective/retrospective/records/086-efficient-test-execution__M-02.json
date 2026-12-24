@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "086-efficient-test-execution#M-02",
+  "source_spec": "086-efficient-test-execution",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Parallel default must match serial by failure name; any parallel-unsafe test is a declared named serial exception, never skipped/retried, and unattributed differences are zero (FR-010, FR-011, FR-012, FR-014).",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/requirements.md",
+      "locator": "FR-010",
+      "reading": "Parallel default must match serial by failure name; any parallel-unsafe test is a declared named serial exception, never skipped/retried, and unattributed diffe",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "serial marker registered; runner runs parallel pass excluding serial and serial pass over serial; one declared exception (watch-target self-test); evidence records the exception set and zero unattributed diff.",
+    "pointer": {
+      "source": "pyproject.toml",
+      "locator": "markers serial",
+      "reading": "pytest serial marker registered and described",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Full parallel failure-name set equals the serial baseline (19/19); single declared serial exception passes serially; comm -13 empty; unattributed count 0.",
+    "pointer": {
+      "source": ".specify/specs/086-efficient-test-execution/test-evidence/parallel-safety.txt",
+      "locator": "The declared serial exception / Self-attribution",
+      "reading": "baseline 19 / parallel 19 sorted sets equal; one declared exception test_c22_watch_target_hook_selftest passes serially (1 passed); comm -13 empty; unattributed 0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

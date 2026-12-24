@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "098-suite-speed-optimizations#M-03",
+  "source_spec": "098-suite-speed-optimizations",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Fixed time.sleep ordering waits in test_client_metrics are replaced by injected clock/monotonic sequence, preserving ordering assertions (FR-015).",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/requirements.md",
+      "locator": "FR-015",
+      "reading": "Fixed time.sleep ordering waits in test_client_metrics are replaced by injected clock/monotonic sequence, preserving ordering assertions (FR-015).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "test_client_metrics ordering waits replaced with deterministic event wait; guard tests pin the removal and ordering semantics.",
+    "pointer": {
+      "source": "tests/contract/test_client_metrics.py",
+      "locator": "ordering waits",
+      "reading": "fixed sleeps replaced by injected clock/sequence ordering",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "test_client_metrics wall dropped from 8.42s to 3.63s with 16 passed before and after; eight time.sleep(1.1) waits gone; guard + scope set green.",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/test-evidence/event-wait-green.txt",
+      "locator": "C-010 directional wall pair",
+      "reading": "before wall_seconds=8.42 (16 passed) vs after wall_seconds=3.63 (16 passed); eight time.sleep(1.1) ordering waits removed; 92 passed guard+scope set",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

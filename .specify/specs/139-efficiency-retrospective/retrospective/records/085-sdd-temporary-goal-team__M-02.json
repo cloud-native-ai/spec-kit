@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "085-sdd-temporary-goal-team#M-02",
+  "source_spec": "085-sdd-temporary-goal-team",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Team config declares agent_concurrency (requested default 24) and stage_seats with max_parallel; child lines are governed by a separate agent concurrency cap (FR-008, FR-009, FR-018, FR-034).",
+    "pointer": {
+      "source": ".specify/specs/085-sdd-temporary-goal-team/requirements.md",
+      "locator": "FR-008",
+      "reading": "Team config declares agent_concurrency (requested default 24) and stage_seats with max_parallel; child lines are governed by a separate agent concurrency cap (F",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "team schema and create-team/team engine declare config.agent_concurrency and stage_seats; concurrency facts own values.",
+    "pointer": {
+      "source": "skills/internal/create-team/SKILL.md",
+      "locator": "team schema",
+      "reading": "create-team writes scope/spec_dir/goal_slug/stage_seats and config.agent_concurrency",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Live dogfood child records show agent_cap 24 on both child write lines and the two lines executed concurrently.",
+    "pointer": {
+      "source": ".specify/specs/085-sdd-temporary-goal-team/test-evidence/live-dogfood.txt",
+      "locator": "child records",
+      "reading": "two active child line records each with agent_cap 24, write_line true, separate worktree paths",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

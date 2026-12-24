@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "058-sdd-loop-driver#M-05",
+  "source_spec": "058-sdd-loop-driver",
+  "mechanism_id": "M-05",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Local topology writes the requirement context to a brief file and the subagent prompt only points to it instead of inlining all context (FR-022).",
+    "pointer": {
+      "source": ".specify/specs/058-sdd-loop-driver/requirements.md",
+      "locator": "FR-022",
+      "reading": "Local topology writes the requirement context to a brief file and the subagent prompt only points to it instead of inlining all context (FR-022).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "partial",
+    "summary": "Brief-file pointer pattern is declared in the driver dispatch recipe for local topology, but no runtime record of a local-topology brief-only dispatch was found.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/dispatch-recipes.md",
+      "locator": "本地 fork 缺省 (line 222)",
+      "reading": "local topology writes requirement context to a brief file under .specify/.tmp/sdd-loop/tmp/<line_id>/ and the stage prompt is passed via stdio/file, not inlined",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime dispatch record showing brief-file-only context handoff was found in existing stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/058-sdd-loop-driver/requirements.md",
+    "locator": "FR-022",
+    "reading": "Local topology writes the requirement context to a brief file and the subagent prompt only points to it instead of inlining all context (FR-022).",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/session",
+    "locator": "sdd-loop-driver run-determinations",
+    "reading": "skill:sdd-loop-driver run records exist but none records brief-file-only context handoff measurement",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/feedback",
+    "unblock": "capture a local-topology dispatch showing brief-file-only handoff and context size"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

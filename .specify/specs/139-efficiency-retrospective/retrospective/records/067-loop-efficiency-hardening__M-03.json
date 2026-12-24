@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "067-loop-efficiency-hardening#M-03",
+  "source_spec": "067-loop-efficiency-hardening",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Test economics: slimming keeps the complete-run wall clock <=600s on the fixed measurement command while keeping the three layers and no new failures (FR-012, SC-006, SC-008).",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/requirements.md",
+      "locator": "FR-012",
+      "reading": "Test economics: slimming keeps the complete-run wall clock <=600s on the fixed measurement command while keeping the three layers and no new failures (FR-012, S",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Test consolidation, fixture reuse and parallel work landed; fixed measurement protocol recorded; full-run closure reading captured.",
+    "pointer": {
+      "source": "scripts/bash/run-tests.sh",
+      "locator": "runner",
+      "reading": "canonical test runner used for full measurement; contract/serial handling unchanged",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Fixed-command closure full run completed in 553s wall (<=600s), 5224 passed / 14 pre-existing failures, three layers executed, no new names.",
+    "pointer": {
+      "source": ".specify/specs/067-loop-efficiency-hardening/test-evidence/full-run-2026-10-22-closure.md",
+      "locator": "E1 fields / Result",
+      "reading": "wall_seconds 553 <= 600; exit 1 with 14 pre-existing-debt failures and no new names; contract 4097 passed, unit 736 passed, integration 391 passed",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

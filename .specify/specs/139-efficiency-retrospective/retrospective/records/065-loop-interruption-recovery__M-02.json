@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "065-loop-interruption-recovery#M-02",
+  "source_spec": "065-loop-interruption-recovery",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Salvage gate, stale-signal quarantine and retry/stop recovery are deterministic; artifact-complete-without-sentinel without valid salvage requires retry (FR-007, FR-008, FR-009).",
+    "pointer": {
+      "source": ".specify/specs/065-loop-interruption-recovery/requirements.md",
+      "locator": "FR-008",
+      "reading": "Salvage gate, stale-signal quarantine and retry/stop recovery are deterministic; artifact-complete-without-sentinel without valid salvage requires retry (FR-007",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Recovery rules and salvage gate are declared in the driver references and implemented in loop-state.py.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+      "locator": "recover / salvage",
+      "reading": "salvage gate, stale-signal quarantine and closed recovery actions implemented",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record of a real salvage-gate or recovery action execution on a line was found.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/065-loop-interruption-recovery/requirements.md",
+    "locator": "FR-008",
+    "reading": "Salvage gate, stale-signal quarantine and retry/stop recovery are deterministic; artifact-complete-without-sentinel without valid salvage requires retry (FR-007",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback/20261105T094753Z-skill-sdd-loop-driver.md",
+    "locator": "line 19",
+    "reading": "real run reported line stalled/reentry-required, but no snapshot/salvage-gate recovery decision record is present",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/retention/closeout",
+    "unblock": "record a real recovery decision (dry-run and apply) with salvage gate inputs and resulting spine state"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

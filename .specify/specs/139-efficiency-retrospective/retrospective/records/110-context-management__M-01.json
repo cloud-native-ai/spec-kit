@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "110-context-management#M-01",
+  "source_spec": "110-context-management",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Context management owner defines a bounded layout table, classes/forms/layers and cap references; layout and roster must be consistent (FR-001, FR-004, FR-019).",
+    "pointer": {
+      "source": ".specify/specs/110-context-management/requirements.md",
+      "locator": "FR-004",
+      "reading": "Context management owner defines a bounded layout table, classes/forms/layers and cap references; layout and roster must be consistent (FR-001, FR-004, FR-019).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Owner doc and four declaration facts present; context-audit check on the repo tree reports zero findings.",
+    "pointer": {
+      "source": "shared/definitions/context-management-definitions.md",
+      "locator": "Layout table",
+      "reading": "owner doc carries the layout table and cap references; facts under shared/declarations/facts/context-*.yaml",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "context-audit.py --action check ran on the repository tree and reported total=0 findings=0 exit=0.",
+    "pointer": {
+      "source": ".specify/specs/110-context-management/test-evidence/audit-fixtures.txt",
+      "locator": "§1 repository tree",
+      "reading": "summary total=0 findings=0 by_rule all 0; exit=0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

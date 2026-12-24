@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "136-sdd-loop-efficiency#M-04",
+  "source_spec": "136-sdd-loop-efficiency",
+  "mechanism_id": "M-04",
+  "dimension": [
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Pure evidence/document packages may merge under a closed whitelist while each merged package keeps one fresh-context verifier (FR-012, FR-013).",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-012",
+      "reading": "Pure evidence/document packages may merge under a closed whitelist while each merged package keeps one fresh-context verifier (FR-012, FR-013).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "decomposition-model §13 and wp-gate encode the closed whitelist and direct merge; verifier semantics unchanged.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/decomposition-model.md",
+      "locator": "§13 纯证据/文档型小包合并",
+      "reading": "closed whitelist and bounded merge criteria declared",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "The real 136 plan admitted 9 packages in 7 layers; no runtime record of an actually merged package was found.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+    "locator": "FR-012",
+    "reading": "Pure evidence/document packages may merge under a closed whitelist while each merged package keeps one fresh-context verifier (FR-012, FR-013).",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/wp-gate-plan-implement.json",
+    "locator": "verdict/dispatch_layers",
+    "reading": "wp-gate plan verdict admit; 9 packages dispatched across 7 layers; no merged-package runtime record",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/specs/136-sdd-loop-efficiency/test-evidence",
+    "unblock": "record a real dispatch where two pure doc/evidence packages are merged and verifier count drops"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

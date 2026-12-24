@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "094-goal-team-parallel#M-01",
+  "source_spec": "094-goal-team-parallel",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Goal and team definitions live in the unified archive with an explicit binding record for every definition; spec-local goal/team paths are migrated archive-not-delete (FR-007, FR-009, FR-010, FR-043).",
+    "pointer": {
+      "source": ".specify/specs/094-goal-team-parallel/requirements.md",
+      "locator": "FR-007",
+      "reading": "Goal and team definitions live in the unified archive with an explicit binding record for every definition; spec-local goal/team paths are migrated archive-not-",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "goal-utils migrate-archive moves definitions into .specify/anchoring and .specify/teams with receipts and binding backfill; binding coverage check reports all definitions PASS.",
+    "pointer": {
+      "source": "scripts/python/goal-utils.py",
+      "locator": "migrate-archive",
+      "reading": "archive-not-delete migration and binding record actions implemented in goal engine",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Recorded dry-run on real repository data shows migrated decisions with archive-not-delete receipts; binding coverage reports PASS for all 34 definitions (14 goal + 20 team); unified archive holds definitions.",
+    "pointer": {
+      "source": ".specify/specs/094-goal-team-parallel/test-evidence/repairwave-binding-coverage.txt",
+      "locator": "PASS lines",
+      "reading": "PASS for every unified-archive goal.md and team.md definition (34/34: 14 goal + 20 team); archive contains 21 anchoring dirs and 26 team dirs; migration-dryrun.json decisions carry result=migrated and delete_policy=archive-not-delete",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,13 @@
+# T014 — scope criteria/dimension closed-domain and dated-snapshot check
+# Date: 2026-12-24 | Run: r20261224T151500Z-139a | Mode: read-only
+owner_model: criteria_include=['I-A', 'I-B', 'I-C'] criteria_exclude=['O-1', 'O-2', 'O-3', 'O-4'] dimensions=['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8']
+metadata: {'candidates': 140, 'active': 121, 'archive': 19, 'in': 26, 'in_active': 24, 'in_archive': 2, 'out': 114}
+rows=140 in=26 out=114 in_active=24 in_archive=2 out_active=97 out_archive=17
+closed_domain_violations: 0
+capture_date_present: True
+dated_filename: scope-decision-2026-12-24.md
+immutability_statement: True
+retrospective_files_at_scope_stage: ['scope-decision-2026-12-24.md']
+second_classification_data_file: none
+VERDICT: PASS
+rc=0

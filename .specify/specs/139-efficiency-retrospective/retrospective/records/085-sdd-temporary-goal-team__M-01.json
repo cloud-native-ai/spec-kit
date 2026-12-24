@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "085-sdd-temporary-goal-team#M-01",
+  "source_spec": "085-sdd-temporary-goal-team",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Spec-scoped Goal and team are created at stage gates, bound to the spec, and child write lines integrate through the existing line registry/integration queue (FR-001, FR-002, FR-006, FR-007, FR-035).",
+    "pointer": {
+      "source": ".specify/specs/085-sdd-temporary-goal-team/requirements.md",
+      "locator": "FR-001",
+      "reading": "Spec-scoped Goal and team are created at stage gates, bound to the spec, and child write lines integrate through the existing line registry/integration queue (F",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "goal-utils, create-team and team schema implement spec-scoped Goal/team; live dogfood record shows creation, two child lines and integration.",
+    "pointer": {
+      "source": "scripts/python/goal-utils.py",
+      "locator": "resolve-scope / create",
+      "reading": "goal engine supports spec-scoped Goal/team resolution and binding",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Live dogfood run created a spec-scoped goal and team, registered two child write lines, merged both and passed git fsck.",
+    "pointer": {
+      "source": ".specify/specs/085-sdd-temporary-goal-team/test-evidence/live-dogfood.txt",
+      "locator": "goal create / child records / integration summary",
+      "reading": "goal created; 2 active child write-line records; integration summary ok=true with 2 merged commits; fsck exit 0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

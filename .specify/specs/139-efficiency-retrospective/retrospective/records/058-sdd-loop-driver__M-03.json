@@ -1,0 +1,49 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "058-sdd-loop-driver#M-03",
+  "source_spec": "058-sdd-loop-driver",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D6",
+    "D2"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Line state MUST be persisted as a state spine so the loop does not depend on session memory and can be picked up with zero context (FR-019).",
+    "pointer": {
+      "source": ".specify/specs/058-sdd-loop-driver/requirements.md",
+      "locator": "FR-019",
+      "reading": "Line state MUST be persisted as a state spine so the loop does not depend on session memory and can be picked up with zero context (FR-019).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "SKILL.md defines state-spine persistence and the state spine format; real state spines exist under the authorized main-repo state directory.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/SKILL.md",
+      "locator": "State spine",
+      "reading": "state spine is the cross-stage memory; stage chain and evidence recorded",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Authorized main-repo state spines persist line state across stages; 249 spines exist and 125 records stage chain, fast-lane decision and evidence pointers.",
+    "pointer": {
+      "source": "/storage/project/cloud-native-ai/spec-kit/.specify/state/125-gitignore-discipline.md",
+      "locator": "header/stage chain",
+      "reading": "persisted line state spine with stage chain, fast_lane decision and evidence pointers (249 main state spines; 30 contain requested24/agent_concurrency_requested)",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

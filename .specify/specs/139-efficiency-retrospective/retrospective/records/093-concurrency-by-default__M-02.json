@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "093-concurrency-by-default#M-02",
+  "source_spec": "093-concurrency-by-default",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "A declaration-layer concurrency class covers every executor enumerated from the filesystem, with design-time drift guards and a dispatch capability check (FR-001, FR-002, FR-003, FR-004).",
+    "pointer": {
+      "source": ".specify/specs/093-concurrency-by-default/requirements.md",
+      "locator": "FR-001",
+      "reading": "A declaration-layer concurrency class covers every executor enumerated from the filesystem, with design-time drift guards and a dispatch capability check (FR-00",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "concurrency-class.yaml and concurrency-check.py classify all executor roots; contract tests pin coverage, class table, declarations and serial reasons.",
+    "pointer": {
+      "source": "scripts/python/concurrency-check.py",
+      "locator": "classify / coverage",
+      "reading": "classify and coverage actions enforce declaration-layer classes and drift detection",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "The feature's final concurrency guard subset ran to green with 96 passed covering declarations, class table, serial reason, units and dispatch capability.",
+    "pointer": {
+      "source": ".specify/specs/093-concurrency-by-default/test-evidence/wp5-acceptance-final.txt",
+      "locator": "summary",
+      "reading": "96 passed in 7.14s across concurrency declarations/class table/serial reason/units/high order/dispatch capability/disposal/real-run/reproduction/test entry guard/engine tests",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

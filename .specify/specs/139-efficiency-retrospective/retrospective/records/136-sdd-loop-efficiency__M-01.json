@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "136-sdd-loop-efficiency#M-01",
+  "source_spec": "136-sdd-loop-efficiency",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D1",
+    "D2"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Stage prompts carry the tool-batching and minimal-reading discipline (ban fragment commands, prefer batched reads, merge read-only checks, run gates once) guarded by a contract test (FR-002, FR-004).",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+      "locator": "FR-002",
+      "reading": "Stage prompts carry the tool-batching and minimal-reading discipline (ban fragment commands, prefer batched reads, merge read-only checks, run gates once) guard",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "stage-prompts.md § 第②段 carries the five discipline lines and token-efficiency owner pointer; new guard pins them and mutates red.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/stage-prompts.md",
+      "locator": "§ 第②段",
+      "reading": "batching/minimal-reading discipline lines and token-efficiency pointer present",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "Guard red/green mutation is recorded, but no runtime token/context record shows the discipline's effect on real dispatches.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+    "locator": "FR-002",
+    "reading": "Stage prompts carry the tool-batching and minimal-reading discipline (ban fragment commands, prefer batched reads, merge read-only checks, run gates once) guard",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/mutation-drills.md",
+    "locator": "Direction 1",
+    "reading": "guard red (1 failed/9 passed) then restored green (10 passed); no runtime token/context record captured",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/specs/136-sdd-loop-efficiency/test-evidence; .specify/exec-quant/records",
+    "unblock": "measure token/context spend on real dispatches with and without the stage-prompt discipline"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "119-driver-gate-batch#M-04",
+  "source_spec": "119-driver-gate-batch",
+  "mechanism_id": "M-04",
+  "dimension": [
+    "D2",
+    "D7"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Checkpoint observations carry a recurrence count; recurrence >=2 requires promotion or explicit parking recorded in the observation (FR-018, FR-019, FR-020).",
+    "pointer": {
+      "source": ".specify/specs/119-driver-gate-batch/requirements.md",
+      "locator": "FR-018",
+      "reading": "Checkpoint observations carry a recurrence count; recurrence >=2 requires promotion or explicit parking recorded in the observation (FR-018, FR-019, FR-020).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "checkpoint-protocol.md owns the recurrence field, identity rule and disposition obligation; contract tests guard it.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/checkpoint-protocol.md",
+      "locator": "## Observations and recurrence (119)",
+      "reading": "recurrence count, identity rule and promotion/parking disposition declared",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime checkpoint record carrying recurrence >= 2 with promotion/parking disposition was found in the worktree stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/119-driver-gate-batch/requirements.md",
+    "locator": "FR-018",
+    "reading": "Checkpoint observations carry a recurrence count; recurrence >=2 requires promotion or explicit parking recorded in the observation (FR-018, FR-019, FR-020).",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/119-driver-gate-batch/test-evidence/implement-us5.txt",
+    "locator": "test run",
+    "reading": "checkpoint recurrence tests ran (integration fixture), but no runtime spine/closeout record with recurrence>=2 was found",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/retention/closeout; .specify/session",
+    "unblock": "record a real checkpoint sequence reaching recurrence>=2 and its promotion/parking disposition"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

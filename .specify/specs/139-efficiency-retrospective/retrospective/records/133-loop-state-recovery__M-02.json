@@ -1,0 +1,60 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "133-loop-state-recovery#M-02",
+  "source_spec": "133-loop-state-recovery",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D6"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "The recover action implements dry-run/apply with resume/retry/stop/watch/verify/none, salvage gate, stale-signal quarantine, per-line lock and idempotent recovery records (FR-007, FR-008, FR-009, FR-014, FR-015).",
+    "pointer": {
+      "source": ".specify/specs/133-loop-state-recovery/requirements.md",
+      "locator": "FR-007",
+      "reading": "The recover action implements dry-run/apply with resume/retry/stop/watch/verify/none, salvage gate, stale-signal quarantine, per-line lock and idempotent recove",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "loop-state.py recover action implements the recovery matrix, locks, records and isolation; contract/integration guards and smoke record exist.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+      "locator": "recover action",
+      "reading": "recover dry-run/apply with closed actions, locks, salvage gate and retry isolation",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "Evidence covers fixture/contract runs only; no real interrupted line recovery execution record (dry-run or apply) was found in session/feedback/retention stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/133-loop-state-recovery/requirements.md",
+    "locator": "FR-007",
+    "reading": "The recover action implements dry-run/apply with resume/retry/stop/watch/verify/none, salvage gate, stale-signal quarantine, per-line lock and idempotent recove",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/specs/133-loop-state-recovery/test-evidence/us3-recover.txt",
+    "locator": "Command and result",
+    "reading": "recovery contract + matrix guards ran green (12 passed); fixture-only, no real-line recovery record",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/session; .specify/retention/closeout",
+    "unblock": "record a real recovered line with dry-run/apply steps, spine mutation and idempotent rerun"
+  },
+  "lineage": {
+    "relation": "slice",
+    "ref": "065-loop-interruption-recovery"
+  },
+  "as_of": "2026-12-24"
+}

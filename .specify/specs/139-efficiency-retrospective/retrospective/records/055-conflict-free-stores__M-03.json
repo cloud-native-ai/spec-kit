@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "055-conflict-free-stores#M-03",
+  "source_spec": "055-conflict-free-stores",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D8"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Scan-on-read is the sole authority for entries and introspection lists; feedback queries derive entries by scanning .md frontmatter and return matching entries without any persisted index (FR-002, FR-008).",
+    "pointer": {
+      "source": ".specify/specs/055-conflict-free-stores/requirements.md",
+      "locator": "FR-002",
+      "reading": "Scan-on-read is the sole authority for entries and introspection lists; feedback queries derive entries by scanning .md frontmatter and return matching entries ",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "feedback-utils.py list action scans per-entry markdown frontmatter and derives the list; evidence-utils consumes entry globs rather than index.json.",
+    "pointer": {
+      "source": "scripts/python/feedback-utils.py",
+      "locator": "list action",
+      "reading": "list scans per-entry .md frontmatter and derives entries/counts; no persisted entries array",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Running feedback-utils list --contains token-efficiency returned matching entries from the scanned store (e.g. 20261013T063920Z-speckit-requirements.md) with no index.json present.",
+    "pointer": {
+      "source": ".specify/feedback",
+      "locator": "feedback-utils.py --action list --contains token-efficiency",
+      "reading": "scan-on-read list returned entries (sample 20261013T063920Z-speckit-requirements.md); 1022 md files; index.json absent",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

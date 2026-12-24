@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "035-token-efficiency#M-02",
+  "source_spec": "035-token-efficiency",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D1"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Summary-First: machine-managed data files MUST NOT be injected whole; routine access consumes digests, field projections or targeted excerpts (FR-003).",
+    "pointer": {
+      "source": ".specify/specs/035-token-efficiency/requirements.md",
+      "locator": "FR-003",
+      "reading": "Summary-First: machine-managed data files MUST NOT be injected whole; routine access consumes digests, field projections or targeted excerpts (FR-003).",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "Owner discipline doc defines Summary-First and escalation ladder; mirrored and ambient-referenced.",
+    "pointer": {
+      "source": ".specify/shared/guidelines/token-efficiency.md",
+      "locator": "Summary-First",
+      "reading": "owner doc defines Summary-First, escalation ladder and small-file threshold",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record quantifies context-injection volume or token reduction under Summary-First; feedback entries hold self-assessments only.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/035-token-efficiency/requirements.md",
+    "locator": "FR-003",
+    "reading": "Summary-First: machine-managed data files MUST NOT be injected whole; routine access consumes digests, field projections or targeted excerpts (FR-003).",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/exec-quant/records",
+    "locator": "quality.tokens",
+    "reading": "tokens not_evaluated in 891/895 records; no context-injection measurement recorded",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/exec-quant/records; .specify/feedback",
+    "unblock": "record context-injection volume per run before/after Summary-First so the claim can be compared"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

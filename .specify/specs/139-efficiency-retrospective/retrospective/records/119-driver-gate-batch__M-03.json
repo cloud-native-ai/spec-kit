@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "119-driver-gate-batch#M-03",
+  "source_spec": "119-driver-gate-batch",
+  "mechanism_id": "M-03",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Test-budget records carry an append-only ordered authorization sequence (date, scope.selection, slots, source); audit-test-budget judges compliance by the latest sequence entry (FR-014, FR-015).",
+    "pointer": {
+      "source": ".specify/specs/119-driver-gate-batch/requirements.md",
+      "locator": "FR-014",
+      "reading": "Test-budget records carry an append-only ordered authorization sequence (date, scope.selection, slots, source); audit-test-budget judges compliance by the lates",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "audit-test-budget.py implements ordered authorization sequences with latest-seq resolution and named member violations.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/scripts/audit-test-budget.py",
+      "locator": "audit logic",
+      "reading": "ordered authorization sequence parsing and latest-seq compliance judgment implemented",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real line (136) audited its budget with exactly one baseline and one closure slot and zero exceptions/reruns/unknown entries.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/audit-test-budget-closure.txt",
+      "locator": "status",
+      "reading": "exit=0 slots=baseline:1 closure:1 reruns=0 exceptions=0 unknown=0 environment_failures=0 stages=6 complete=6 status=ok",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

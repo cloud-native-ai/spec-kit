@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "119-driver-gate-batch#M-02",
+  "source_spec": "119-driver-gate-batch",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D2"
+  ],
+  "criterion": "I-B",
+  "claim": {
+    "summary": "Verifier dispatches have a 12-minute wall-clock limit and a continuous-20-events-no-verdict death reading; dead dispatches stop with the U5 procedure and fall back to direct re-read with a recorded fallback rate (FR-009, FR-010, FR-011, FR-012).",
+    "pointer": {
+      "source": ".specify/specs/119-driver-gate-batch/requirements.md",
+      "locator": "FR-009",
+      "reading": "Verifier dispatches have a 12-minute wall-clock limit and a continuous-20-events-no-verdict death reading; dead dispatches stop with the U5 procedure and fall b",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "stage-prompts.md § Independent Verification owns the two death readings; test_verifier_dispatch_death guards them.",
+    "pointer": {
+      "source": "skills/external/sdd-loop-driver/references/stage-prompts.md",
+      "locator": "§ Independent Verification",
+      "reading": "12-minute wall-clock and 20-event no-verdict death readings declared once",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real analyze run recorded 12 verifier-dispatch rows with elapsed 34-107s, result=verdict and recomputable fallback rate 0/12.",
+    "pointer": {
+      "source": ".specify/feedback/20261224T061254Z-speckit-analyze.md",
+      "locator": "Review / Optimization point 3",
+      "reading": "12 verifier-dispatch rows in analyze.jsonl: requested_wall_clock_s=720, elapsed_s 34-107, events_since_last_verdict=0, result=verdict, cause=na, fallback rate 0/12",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

@@ -1,0 +1,13 @@
+# T015 — baseline closure and brief-candidate disposition check
+# Date: 2026-12-24 | Run: r20261224T151500Z-139a | Mode: read-only
+criterion_added_5_in_scope: PASS ['061-subagent-cli-config', '066-loop-state-awareness-a', '069-execution-expression-sdd', '069b-isomorphism-migration-metrics', '085-sdd-temporary-goal-team']
+brief_excluded_14_first_exclusion_code: PASS 14
+brief_excluded_codes: {'O-2'}
+brief_in_count: 21
+recomputed_counts: {'candidates': 140, 'active': 121, 'archive': 19, 'in': 26, 'in_active': 24, 'in_archive': 2, 'out': 114, 'out_active': 97, 'out_archive': 17}
+candidate_dirs_missing: []
+brief_35 = 21 IN + 14 OUT: PASS
+closure 140 = 26 + 114; active 121 = 24 + 97; archive 19 = 2 + 17: PASS
+unclassified: 0
+VERDICT: PASS
+rc=0

@@ -1,0 +1,58 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "059-exec-quant-recording#M-01",
+  "source_spec": "059-exec-quant-recording",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D7"
+  ],
+  "criterion": "I-C",
+  "claim": {
+    "summary": "Every completed covered unit execution produces exactly one execution-quant record keyed by (unit_id, run_id), written append-only into the project's durable exec-quant store (FR-001, FR-002, FR-003, FR-009).",
+    "pointer": {
+      "source": ".specify/specs/059-exec-quant-recording/requirements.md",
+      "locator": "FR-001",
+      "reading": "Every completed covered unit execution produces exactly one execution-quant record keyed by (unit_id, run_id), written append-only into the project's durable ex",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "exec-quant.py implements collect and durable record writing on the wrap-up probe; schema_version 2 and probe bindings are declared.",
+    "pointer": {
+      "source": "scripts/python/exec-quant.py",
+      "locator": "collect action",
+      "reading": "collects one execution-quant record per completed unit; durable per-entry store",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Exec-quant store holds 895 schema-v2 records with 894 unique (unit_id, run_id) pairs; one duplicate pair exists, so the exactly-one face is partially violated.",
+    "pointer": {
+      "source": ".specify/exec-quant/records",
+      "locator": "records/*.json",
+      "reading": "895 schema-v2 records; 894 unique (unit_id, run_id) pairs; duplicate pair ('skill:implement-feature', 'r20261125T022857Z-06dd') present in two files",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "partially_effective",
+  "mismatch_kind": "activated-no-effect",
+  "repairability": "repairable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/059-exec-quant-recording/requirements.md",
+    "locator": "FR-001",
+    "reading": "for every completed execution of a covered unit produce exactly one execution-quant record",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/exec-quant/records/20261125T053106506377Z-b562dd24.json",
+    "locator": "unit_id/run_id",
+    "reading": "record for skill:implement-feature run r20261125T022857Z-06dd; a second file 20261125T055147515842Z-d68672e9.json carries the same pair",
+    "as_of": "2026-12-24"
+  },
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

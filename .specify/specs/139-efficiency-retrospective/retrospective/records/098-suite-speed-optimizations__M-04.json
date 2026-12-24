@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "098-suite-speed-optimizations#M-04",
+  "source_spec": "098-suite-speed-optimizations",
+  "mechanism_id": "M-04",
+  "dimension": [
+    "D4"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Parallel correctness is judged by name-level failure-list parity: parallel and serial arms must have empty bidirectional name differences, with mutation proof (FR-002, FR-003).",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/requirements.md",
+      "locator": "FR-002",
+      "reading": "Parallel correctness is judged by name-level failure-list parity: parallel and serial arms must have empty bidirectional name differences, with mutation proof (",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "contract subset and full tier name-level comparisons ran; guard verifier excluded from its own comparison; mutation/parity records exist.",
+    "pointer": {
+      "source": "tests/contract/test_parallel_consistency_contract.py",
+      "locator": "verifier",
+      "reading": "parallel consistency contract test compares name lists bidirectionally",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "Contract subset parallel vs serial name lists each 160 names with comm -13=0 and comm -23=0; full-tier collection removed 0 ids.",
+    "pointer": {
+      "source": ".specify/specs/098-suite-speed-optimizations/test-evidence/parallel-consistency-contract.txt",
+      "locator": "machine block",
+      "reading": "parallel_names_count 160, serial_names_count 160, comm_13_count 0, comm_23_count 0",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

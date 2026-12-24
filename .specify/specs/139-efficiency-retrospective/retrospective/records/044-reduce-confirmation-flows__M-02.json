@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "044-reduce-confirmation-flows#M-02",
+  "source_spec": "044-reduce-confirmation-flows",
+  "mechanism_id": "M-02",
+  "dimension": [
+    "D5"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Reversible team create/run/closeout actions execute without blocking user confirmation and report what happened; destructive confirmations remain (FR-004, FR-005, FR-006, FR-009, FR-010).",
+    "pointer": {
+      "source": ".specify/specs/044-reduce-confirmation-flows/requirements.md",
+      "locator": "FR-004",
+      "reading": "Reversible team create/run/closeout actions execute without blocking user confirmation and report what happened; destructive confirmations remain (FR-004, FR-00",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "create-team/run-team/closeout skill guidance aligns with confirmation-gates.md; reporting three-element discipline declared.",
+    "pointer": {
+      "source": "skills/internal/create-team/SKILL.md",
+      "locator": "create flow",
+      "reading": "team creation writes definitions directly and reports them; no blocking confirmation for reversible steps",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "gap",
+    "summary": "No runtime record of a complete team create->run->closeout flow with blocking-interruption count was found in existing stores.",
+    "pointer": null
+  },
+  "verdict": "not_evaluated",
+  "mismatch_kind": "paper-only",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": {
+    "source": ".specify/specs/044-reduce-confirmation-flows/requirements.md",
+    "locator": "FR-004",
+    "reading": "Reversible team create/run/closeout actions execute without blocking user confirmation and report what happened; destructive confirmations remain (FR-004, FR-00",
+    "as_of": "2026-12-24"
+  },
+  "counter_pointer": {
+    "source": ".specify/feedback",
+    "locator": "feedback entries",
+    "reading": "feedback store has no recorded create->run->closeout interruption count; no 044 run record",
+    "as_of": "2026-12-24"
+  },
+  "gap": {
+    "gap_reason": "no-record",
+    "gap_location": ".specify/feedback; .specify/session",
+    "unblock": "record a real create->run->closeout flow counting blocking confirmation interruptions and verifying zero"
+  },
+  "lineage": null,
+  "as_of": "2026-12-24"
+}

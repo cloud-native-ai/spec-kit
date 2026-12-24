@@ -1,0 +1,48 @@
+{
+  "schema": "efficiency-retrospective.mechanism/v1",
+  "key": "093-concurrency-by-default#M-01",
+  "source_spec": "093-concurrency-by-default",
+  "mechanism_id": "M-01",
+  "dimension": [
+    "D3"
+  ],
+  "criterion": "I-A",
+  "claim": {
+    "summary": "Executors run concurrently by default when the five concurrency conditions hold; otherwise serial requires a closed serial-reason code with evidence (FR-005, FR-006, FR-007).",
+    "pointer": {
+      "source": ".specify/specs/093-concurrency-by-default/requirements.md",
+      "locator": "FR-005",
+      "reading": "Executors run concurrently by default when the five concurrency conditions hold; otherwise serial requires a closed serial-reason code with evidence (FR-005, FR",
+      "as_of": "2026-12-24"
+    }
+  },
+  "landed": {
+    "status": "landed",
+    "summary": "concurrency-class declaration, serial-reason closed set and concurrency-check engine implement default concurrency and serial reason validation.",
+    "pointer": {
+      "source": "shared/declarations/facts/concurrency-class.yaml",
+      "locator": "statement",
+      "reading": "concurrency class facts and obligation declared; serial-reason.yaml owns closed reason codes",
+      "as_of": "2026-12-24"
+    }
+  },
+  "runtime_evidence": {
+    "status": "pointer",
+    "summary": "A real 136 run dispatched parallel write-package waves with effective=2 and recorded a serial package with the closed dependency-edge reason.",
+    "pointer": {
+      "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/wp-wave-readings.md",
+      "locator": "Wave 1 / Wave 2 / WP05",
+      "reading": "effective=2 parallel waves (requested=2 wave / requested=24 run-level, effective_reason=write-domain-disjoint-worktree); WP05 serial effective=1 reason=dependency-edge with verdict pointer",
+      "as_of": "2026-12-24"
+    }
+  },
+  "verdict": "effective",
+  "mismatch_kind": "none",
+  "repairability": "not_applicable",
+  "repair_reason": null,
+  "claim_pointer": null,
+  "counter_pointer": null,
+  "gap": null,
+  "lineage": null,
+  "as_of": "2026-12-24"
+}
