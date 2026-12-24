@@ -1,0 +1,208 @@
+# command: python3 -B .specify/scripts/python/analyze-report-check.py --spec-dir .specify/specs/138-agent-support-rebalance --round 03 --repo . --json
+# rc: 0
+{
+  "delta": {
+    "carried_over": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "C-08",
+      "C-09",
+      "D-01",
+      "D-02",
+      "F-01",
+      "F-02",
+      "I-01",
+      "I-02",
+      "I-03",
+      "I-07",
+      "I-08",
+      "I-10",
+      "I-11",
+      "I-12",
+      "I-13",
+      "I-14",
+      "I-15",
+      "I-17",
+      "I-18",
+      "I-19",
+      "I-20",
+      "I-21",
+      "I-22",
+      "I-23",
+      "I-24",
+      "U-01",
+      "U-02",
+      "U-03"
+    ],
+    "excluded_rejected": [],
+    "new": [
+      "A-05",
+      "A-06",
+      "C-10",
+      "C-11",
+      "C-12",
+      "I-27",
+      "I-28",
+      "I-29",
+      "I-30",
+      "I-31",
+      "I-32",
+      "U-04",
+      "U-05"
+    ],
+    "prior_round": 2,
+    "resolved": [
+      "C-07",
+      "I-04",
+      "I-05",
+      "I-06",
+      "I-09",
+      "I-16",
+      "I-25",
+      "I-26"
+    ]
+  },
+  "digest_verdicts": {
+    "C-07": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "C-10": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-04": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-05": {
+      "closure_evidence": true,
+      "marker": "carried-authoritative",
+      "verdict": "match"
+    },
+    "I-06": {
+      "closure_evidence": true,
+      "marker": "carried-authoritative",
+      "verdict": "match"
+    },
+    "I-09": {
+      "closure_evidence": true,
+      "marker": "carried-authoritative",
+      "verdict": "match"
+    },
+    "I-16": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-25": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-26": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-27": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-28": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-29": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    }
+  },
+  "errors": [],
+  "exit_code": 0,
+  "ledger": {
+    "count": 59,
+    "ids": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "A-05",
+      "A-06",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "C-07",
+      "C-08",
+      "C-09",
+      "C-10",
+      "C-11",
+      "C-12",
+      "D-01",
+      "D-02",
+      "F-01",
+      "F-02",
+      "I-01",
+      "I-02",
+      "I-03",
+      "I-04",
+      "I-05",
+      "I-06",
+      "I-07",
+      "I-08",
+      "I-09",
+      "I-10",
+      "I-11",
+      "I-12",
+      "I-13",
+      "I-14",
+      "I-15",
+      "I-16",
+      "I-17",
+      "I-18",
+      "I-19",
+      "I-20",
+      "I-21",
+      "I-22",
+      "I-23",
+      "I-24",
+      "I-25",
+      "I-26",
+      "I-27",
+      "I-28",
+      "I-29",
+      "I-30",
+      "I-31",
+      "I-32",
+      "U-01",
+      "U-02",
+      "U-03",
+      "U-04",
+      "U-05"
+    ]
+  },
+  "repo": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance",
+  "round": 3,
+  "round_dir": ".specify/specs/138-agent-support-rebalance/analyze-reports/round-03",
+  "schema_version": 1,
+  "spec_dir": ".specify/specs/138-agent-support-rebalance",
+  "status": "ok",
+  "warnings": []
+}
