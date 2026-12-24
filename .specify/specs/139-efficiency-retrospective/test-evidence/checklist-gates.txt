@@ -1,0 +1,59 @@
+# Deterministic gates — 139-efficiency-retrospective (checklist stage)
+# Date: 2026-12-24 · stage: checklist · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+# stage_base: 2e451a4fc2b7d32e978a64300b97928d252ca7ee (checkpoint 04)
+# feature base: feae9889b6979aa201ec8d11babca171a2beb425
+# Test budget: docs-only stage (new dated checklist + stage evidence + wrap-up records) — E3 status=not-run-docs-only (test-evidence/checklist.jsonl); no pytest run, no --full.
+
+## 1. validate-checklist
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/139-efficiency-retrospective/checklists/requirements-quality-2026-12-24.md --requirements .specify/specs/139-efficiency-retrospective/requirements.md --json
+# full JSON payload in test-evidence/checklist-validator-requirements-quality-2026-12-24.json
+status=ok errors=0 warnings=0 scanned: lines=106 items=52 traceable=52 ratio=1.0
+checks: chk-contiguous=pass(0) traceability=pass(0) forbidden-leading=pass(0) file-line=pass(0) soft-cap=pass(0)
+rc=0
+
+## 2. validate-requirements (0/0 recheck)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/139-efficiency-retrospective/requirements.md
+file: .specify/specs/139-efficiency-retrospective/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 443 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## 3. flow-class-check lookup (read once at stage start, saved in test-evidence/checklist-flow-class.txt)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:139-efficiency-retrospective"
+unit_id: spec:139-efficiency-retrospective
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## 4. doc-consistency-check reader face
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/139-efficiency-retrospective/checklists/requirements-quality-2026-12-24.md
+doc-consistency-check: verify
+checked_at: 2026-12-24T16:24:33Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+
+## 5. checklist self-check (coverage / anchor / tag counts)
+$ cat test-evidence/checklist-selfcheck.txt
+items=52 contiguous_unique=True range=CHK001..CHK052
+fr_total=22 fr_referenced=22 fr_missing=[]
+sc_total=11 sc_referenced=11 sc_missing=[]
+edge_anchor_items=8 us_anchors=['US-4'] section_anchors=['Assumptions', 'Clarifications', 'Execution Premises', 'Key Entities', 'Open Questions', 'Overview', '分类取值与谓词', '判定细则', '回顾范围与分类体系']
+forbidden_leading_hits=[]
+dimension_tag_missing=[]
+
+## 6. E3
+test-evidence/checklist.jsonl: status=not-run-docs-only (stage_base=2e451a4fc2b7d32e978a64300b97928d252ca7ee); no test suite run; --full not used

@@ -1,0 +1,6 @@
+items=52 contiguous_unique=True range=CHK001..CHK052
+fr_total=22 fr_referenced=22 fr_missing=[]
+sc_total=11 sc_referenced=11 sc_missing=[]
+edge_anchor_items=8 us_anchors=['US-4'] section_anchors=['Assumptions', 'Clarifications', 'Execution Premises', 'Key Entities', 'Open Questions', 'Overview', '分类取值与谓词', '判定细则', '回顾范围与分类体系']
+forbidden_leading_hits=[]
+dimension_tag_missing=[]
