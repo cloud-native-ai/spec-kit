@@ -163,8 +163,8 @@ red_run_evidence_path=.specify/specs/138-agent-support-rebalance/test-evidence/p
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=9c5b6398f784ecbb6fd8066d29ea4b632d539d79
-HARD_GATE_END_SHA=dc739dd326cf7ee40f9289260d521d7922cdaa79
+HARD_GATE_END_SHA=419b2db1b0b9d1cf2d8e18d86438dde7dfa046f7
 
 - `HARD_GATE_BASE_SHA` 取本线 feature base `9c5b6398f784ecbb6fd8066d29ea4b632d539d79`。
-- `HARD_GATE_END_SHA` 此刻写候选收尾树 C（`CLOSURE_READING_COMMIT=dc739dd326cf7ee40f9289260d521d7922cdaa79`，`git rev-parse B^`），由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`stage-prompts.md` § 阶段增补读数（115）(6)）。
+- `HARD_GATE_END_SHA` 已由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身（`419b2db1b0b9d1cf2d8e18d86438dde7dfa046f7`；`git rev-parse B^`==候选树 C=`dc739dd326cf7ee40f9289260d521d7922cdaa79`），并复跑 `tests/contract/test_closure_hard_gate.py`（14 passed / 2 failed 均 ∈ 基线 286、new 0；owner：`stage-prompts.md` § 阶段增补读数（115）(6)）。
 - 被测树读数身份见 `test-evidence/stage-evidence-index.md`。

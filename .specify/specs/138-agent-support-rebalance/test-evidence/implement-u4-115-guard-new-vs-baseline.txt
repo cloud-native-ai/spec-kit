@@ -1,0 +1,5 @@
+guard: tests/contract/test_closure_hard_gate.py --workers 4
+result: 2 failed, 14 passed, 2 warnings in 1.22s (rc=1)
+failed: tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants; tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+both in baseline-failed.txt (286 names): yes
+new failures vs baseline: 0

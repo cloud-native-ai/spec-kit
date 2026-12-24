@@ -1,0 +1,56 @@
+{
+  "schema": "driver-u4-implement-115",
+  "line_id": "138-agent-support-rebalance",
+  "run_id": "r20261224T025726Z-138a",
+  "stage": "implement",
+  "reading_at_utc": "2026-12-24T08:25:00Z",
+  "closure_payload": {
+    "path": ".specify/specs/138-agent-support-rebalance/test-evidence/closure-verdict.json",
+    "verdict": "accept",
+    "claimed_status": "Planned",
+    "reasons": [],
+    "waived": [],
+    "final_path": {
+      "pass": 7,
+      "total": 7
+    }
+  },
+  "closure_identity": {
+    "path": ".specify/specs/138-agent-support-rebalance/test-evidence/stage-evidence-index.md",
+    "CLOSURE_READING_COMMIT": "dc739dd326cf7ee40f9289260d521d7922cdaa79",
+    "equals_B_first_parent": true,
+    "B": "419b2db1b0b9d1cf2d8e18d86438dde7dfa046f7",
+    "B_parent": "dc739dd326cf7ee40f9289260d521d7922cdaa79"
+  },
+  "independent_rerun": {
+    "path": ".specify/specs/138-agent-support-rebalance/test-evidence/u4-rerun.json",
+    "command": "python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/138-agent-support-rebalance --repo . --json-out .specify/specs/138-agent-support-rebalance/test-evidence/u4-rerun.json",
+    "exit_code": 0,
+    "verdict": "accept",
+    "claimed_status": "Implemented",
+    "reasons": [],
+    "final_path": {
+      "pass": 7,
+      "total": 7
+    }
+  },
+  "identity_match": true,
+  "verdicts_agree": true,
+  "hard_gate_guard": {
+    "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py --workers 4",
+    "rc": 1,
+    "passed": 14,
+    "failed": 2,
+    "failed_names": [
+      "tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants",
+      "tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present"
+    ],
+    "new_vs_baseline": 0,
+    "evidence": "test-evidence/implement-u4-115-guard.txt; test-evidence/implement-u4-115-guard-new-vs-baseline.txt",
+    "hard_gate_base_sha": "9c5b6398f784ecbb6fd8066d29ea4b632d539d79",
+    "hard_gate_end_sha": "419b2db1b0b9d1cf2d8e18d86438dde7dfa046f7",
+    "end_rewritten_from": "dc739dd326cf7ee40f9289260d521d7922cdaa79",
+    "end_is_close_out_commit_B": true
+  },
+  "u4_verdict": "pass"
+}
