@@ -96,7 +96,7 @@ class ExecutableLayerInvariants(unittest.TestCase):
     def test_scripts_answer_help_and_version(self):
         for name in ("check-manifest.py", "handoff.py"):
             script = SCRIPTS / name
-            self.assertTrue(script.is_file(), f"missing executable: .specify/scripts/{name}")
+            self.assertTrue(script.is_file(), f"missing executable: ${{SKILL_HOME}}/scripts/{name}")
             for flag in ("--help", "--version"):
                 proc = subprocess.run(
                     [sys.executable, str(script), flag],

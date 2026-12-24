@@ -1,4 +1,4 @@
-"""Positive/negative cases for .specify/scripts/check-readback-contract.py.
+"""Positive/negative cases for ${SKILL_HOME}/scripts/check-readback-contract.py.
 
 Per-engine native-readback.py files are supplied by the engine workers; this
 common probe owns only the interface. The tests therefore use mock

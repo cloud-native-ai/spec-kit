@@ -1,4 +1,4 @@
-"""Positive/negative cases for .specify/scripts/render-client.py (safe render transport).
+"""Positive/negative cases for ${SKILL_HOME}/scripts/render-client.py (safe render transport).
 
 A local in-process HTTP server stands in for the render service; the client is
 exercised as a real subprocess. Positive cases cover GET/POST, verbatim body

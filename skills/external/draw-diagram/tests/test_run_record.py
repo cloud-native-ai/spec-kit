@@ -1,4 +1,4 @@
-"""Positive/negative cases for .specify/scripts/check-run-record.py.
+"""Positive/negative cases for ${SKILL_HOME}/scripts/check-run-record.py.
 
 The checker exists so that transport completion, runtime identity, permission
 events, required steps and business results stay distinct. Positive cases show

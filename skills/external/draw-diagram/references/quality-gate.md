@@ -36,7 +36,7 @@
 
 ## 执行记录与验收分离（run record）
 
-一次绘图运行至少留下五条互不替代的记录轴；任何一轴的完成/pass 都不得写成另一轴，`.specify/scripts/check-run-record.py` 机械校验这一封闭结构。
+一次绘图运行至少留下五条互不替代的记录轴；任何一轴的完成/pass 都不得写成另一轴，`${SKILL_HOME}/scripts/check-run-record.py` 机械校验这一封闭结构。
 
 | 轴 | 记录什么（字段） | 不得代替 |
 |----|------------------|----------|
@@ -64,7 +64,7 @@ python3 references/types/<engine>/scripts/native-readback.py \
 - 退出码语义由引擎条目写死并遵守共同下限：`0` 仅当全部已评估项通过；硬差异必须非零；partial/unsupported/not_evaluated 不得记 pass；参数错误用 `2`（`check-readback-contract.py` 按 `2` 校验未知选项与缺参）。
 - 报告是单个自足 JSON，至少含 `engine`、`source{path,sha256}`、`actual`（实际抽取的 records）、`semantic{status,diff}`、`visual{checks,issues,limitations}`、`overall`、`unsupported`、`not_evaluated`。`actual` 必须来自原生文件/渲染产物，不得回填期望语义；`source.sha256` 必须等于实际文件哈希。
 - 解析器不支持的语法写 `unsupported/partial`，不得伪造成完整覆盖，也不得据此判图损坏；穿框、交叉、标签落点等几何量是该引擎的几何证据，不是输入断言。
-- 接口一致性用 `.specify/scripts/check-readback-contract.py` 验证（真实夹具由调用方提供）；无真实夹具时运行项记 `not_evaluated`，不算通过。
+- 接口一致性用 `${SKILL_HOME}/scripts/check-readback-contract.py` 验证（真实夹具由调用方提供）；无真实夹具时运行项记 `not_evaluated`，不算通过。
 
 ## 共享渲染访问（render-client.py）
 
@@ -86,7 +86,7 @@ python3 "${SKILL_HOME}/scripts/render-client.py" \
 
 ## 结果 manifest（每次交付一份，随产物同盘）
 
-**格式：JSON**（`manifest.json`，字段封闭、值与类型由 `.specify/scripts/check-manifest.py` 机械校验）。文件名由调用方指定，不与既有产物同名；文件内路径一律相对 manifest 所在目录，**拒绝绝对路径与 `..`**。
+**格式：JSON**（`manifest.json`，字段封闭、值与类型由 `${SKILL_HOME}/scripts/check-manifest.py` 机械校验）。文件名由调用方指定，不与既有产物同名；文件内路径一律相对 manifest 所在目录，**拒绝绝对路径与 `..`**。
 
 | 字段 | 类型 / 取值 | 含义 |
 |------|-------------|------|
@@ -143,6 +143,7 @@ python3 "${SKILL_HOME}/scripts/check-readback-contract.py" --script <references/
 
 ## 边界
 
+- 引擎层/宿主回执的必备字段与前门消费 rubric 见 [execution-receipt.md](./execution-receipt.md)（本文件仍是验收判据与 manifest schema 的 owner）。
 - 本文件不持有任何具体业务节点、用户绝对路径、模型名或固定画布；manifest 的路径在交付目录内相对书写。
 - 交叉数、线宽、字号等测量口径由各引擎条目声明，**不同引擎的数字不构成统一评分或排名**。
 - 引擎的语法、渲染命令、端口与请求 shape 归各引擎条目与 [self-deploy-render-service.md](self-deploy-render-service.md)，本文件不复写。

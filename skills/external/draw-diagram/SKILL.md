@@ -29,31 +29,34 @@ classification: external
 **例外——共享渲染后端（环境特定）**：六引擎共用的渲染服务（`xuanji-render.aliyun-inc.com:9696-9701`）
 是**跨引擎共享基础设施**，不属于任何单一引擎层，因此其**可用性 preflight 与自部署回退**由前门统一持有
 （见 Workflow Step 2 preflight + [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md)）。
-前门仍**不渲染**——请求经 `.specify/scripts/render-client.py` 发出（客户端契约见 quality-gate.md § 共享渲染访问）。
+前门仍**不渲染**——请求经 `${SKILL_HOME}/scripts/render-client.py` 发出（客户端契约见 quality-gate.md § 共享渲染访问）。
+
+派发 brief 与回执字段（状态/逐项验收证据/写态/`ANOMALY:` 行/`harness`/并发三元组）及前门消费 rubric 见 [execution-receipt.md](./references/execution-receipt.md)。
 
 ## Engine Layers（六个内置引擎层）
 
 | 引擎层 | 入口文档（L4） |
 |--------|----------------|
-| `d3js` | [./references/types/d3js/d3js.md](./references/types/d3js/d3js.md) |
-| `drawio` | [./references/types/drawio/drawio.md](./references/types/drawio/drawio.md) |
-| `echarts` | [./references/types/echarts/echarts.md](./references/types/echarts/echarts.md) |
-| `excalidraw` | [./references/types/excalidraw/excalidraw.md](./references/types/excalidraw/excalidraw.md) |
-| `mermaid` | [./references/types/mermaid/mermaid.md](./references/types/mermaid/mermaid.md) |
-| `plantuml` | [./references/types/plantuml/plantuml.md](./references/types/plantuml/plantuml.md) |
+| `d3js` | [d3js.md](./references/types/d3js/d3js.md) |
+| `drawio` | [drawio.md](./references/types/drawio/drawio.md) |
+| `echarts` | [echarts.md](./references/types/echarts/echarts.md) |
+| `excalidraw` | [excalidraw.md](./references/types/excalidraw/excalidraw.md) |
+| `mermaid` | [mermaid.md](./references/types/mermaid/mermaid.md) |
+| `plantuml` | [plantuml.md](./references/types/plantuml/plantuml.md) |
 
-各引擎层的独占长处与选型判据（独占登记、图类矩阵、tie-break）见 [./references/routing-matrix.md](./references/routing-matrix.md)；
-每个引擎层内部自带 `references/`（L5）、`.specify/scripts/`、`assets/`，相对路径与自定位脚本按引擎层根目录解释。
-一次绘图请求按 L1→L5 五层推进，**每层只读它需要的那一层**（五层定义与当前落地状态见 [./references/progressive-disclosure.md](./references/progressive-disclosure.md)）。
+各引擎层的独占长处与选型判据（独占登记、图类矩阵、tie-break）见 [routing-matrix.md](./references/routing-matrix.md)；
+每个引擎层内部自带 `scripts/`、`best-practices/`、`references/`（L5）（部分层含 `assets/`/`server/`），相对路径与自定位脚本按引擎层根目录解释。
+一次绘图请求按 L1→L5 五层推进，**每层只读它需要的那一层**（五层定义与当前落地状态见 [progressive-disclosure.md](./references/progressive-disclosure.md)）。
 
 ## Workflow
 
-顶层五段：意图识别 → 素材收集 →（可选）选型 → 两阶段绘制 → 最终输出；绘制段两阶段多迭代，细则见 [two-phase-loop.md](./references/two-phase-loop.md)。
+顶层五段：意图识别 → 素材收集 →（可选）选型 → 两阶段绘制 → 最终输出；绘制段两阶段多迭代，细则见 [two-phase-loop.md](./references/two-phase-loop.md)。遇异常先查 [hit-index.md](./references/hit-index.md) 症状表。
 
-### Step 0: 意图识别 + 迭代预算
+### Step 0: 语义卡与迭代预算
 
-1. 判意图（新建/改图/复刻/比较）与宿主；缺目标先问一句。
-2. **开工即规划迭代预算**：用户指定直接遵循，否则按复杂度×重要度选 preset（quick/medium/deep）并报一句；轮次上限/提前收敛/用尽即停见 two-phase-loop §2。
+1. 先形成**语义卡**：**目标 / 对象与范围 / 禁止项 / 可验收条件**（每条含证据来源；退出码 0 不是验收）；缺必填语义或意图歧义先问一句，不猜（易混速查与二次纠正见 [intent-guide.md](./references/intent-guide.md)）。
+2. 判意图（新建/改图/复刻/比较/格式转换）与宿主；用户后续补充或纠正先更新语义卡（禁止项优先），再决定是否重做或重新路由。
+3. **开工即规划迭代预算**：用户指定直接遵循，否则按复杂度×重要度选 preset（quick/medium/deep）并报一句；轮次上限/提前收敛/用尽即停见 two-phase-loop §2。
 
 ### Step 1: 素材收集
 
@@ -71,13 +74,12 @@ classification: external
 
 1. 依 [构建纪律](./references/semantic-model.md) 从素材建 LDM。架构图：框只命名、边标动作；说明按 ID 外置；复杂文件树不入图。
 2. 多层填 `weight_plan`，复杂图填 [`layout_blueprint`](./references/layout-blueprint.md)。颜色及框线/连线的虚实按[同一图例](./references/legend-mechanism.md)冻结。
-3. 每轮产出可检查的语义清单（元素/关系/分组+来源），**间隙把语义问题合并成一次提问**；不为美观改语义。
-   **阶段末跑布局探针**（骨架 .puml→渲染→抽 probe，见 [layout-probe](./references/layout-probe.md)）。
+3. 每轮产出可检查的语义清单（元素/关系/分组+来源），**间隙把语义问题合并成一次提问**；不为美观改语义；**阶段末跑布局探针**（骨架 .puml→渲染→抽 probe，见 [layout-probe](./references/layout-probe.md)）。
 4. **阶段末确认门**：汇总未决语义问题向用户确认，全部解决后写 `semantic-freeze.json` 才进阶段 2（two-phase-loop §3）。
 
 ### Step 4: 阶段 2 · 风格（自治）
 
-1. 分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS+[交付契约](./references/delivery-contract.md)+[质量门](./references/quality-gate.md)** 分派；只加载该引擎层。
+1. 分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS+[交付契约](./references/delivery-contract.md)+[质量门](./references/quality-gate.md)+[派发/回执契约](./references/execution-receipt.md)** 分派；只加载该引擎层。
 2. 按目标引擎重排网格、字号、配色、箭头与留白。继承已确认的结构和路由意图，不描摹初稿；按 preset 自主迭代。
 3. `layout_policy`：`preserve`（默认保留原图）/ `optimize`（仅用户明示授权）；复刻不得改语义。
 4. **视觉契约**：样式/层序/说明层隔离/同层对齐/走线空间（demand 须实测）/线线不重叠——见 [Document Map](#document-map)。
@@ -85,7 +87,7 @@ classification: external
 
 ### Step 5: 验收与回报 + 宿主交接
 
-1. 按 [./references/quality-gate.md](./references/quality-gate.md) 四轴、架构三项和 D6 验收；不以数量通过代替实物回读。
+1. 按 [./references/quality-gate.md](./references/quality-gate.md) 四轴、架构三项和 D6 验收，引擎层/宿主回执按 [execution-receipt.md](./references/execution-receipt.md) 消费；不以数量通过代替实物回读。
 2. 回报：产物路径、选定引擎层 + 路由理由、LDM 摘要、运行时条件；manifest 未过不得声称交付完成。
 3. **宿主交接**：产物交 `dingtalk-workspace`/`yuque-workspace` 写原生可编辑卡片（网页更新由 profiles-browsers）；本技能不操作宿主，验收归宿主技能。
 
@@ -95,46 +97,42 @@ classification: external
 
 | 问题 | 读哪里 |
 |------|--------|
+| 语义卡 / 意图消歧 / 用户二次纠正 | [intent-guide.md](./references/intent-guide.md) |
+| **问题时刻症状命中（异常先查）** | [hit-index.md](./references/hit-index.md) |
 | 两阶段迭代与确认门 | [two-phase-loop.md](./references/two-phase-loop.md) |
 | **布局探针**（PlantUML 布局→阶段 2 输入） | [layout-probe.md](./references/layout-probe.md) + `extract-svg-layout.py` |
 | 默认样式·图层·说明层·对齐·走线·**线不重叠** | [style-preset.md](./references/style-preset.md)(含 `line.minGap`/`labelFill`)·[visual-layering.md](./references/visual-layering.md)·[grid-and-size.md](./references/grid-and-size.md)·[routing-space.md](./references/routing-space.md)；校验 scripts/ 下同名 check-*.py |
-| 现有图读取 / 视觉兜底 | [./references/diagram-reading.md](./references/diagram-reading.md) + `scripts/read-diagram.py` |
-| 独占登记 / 图类矩阵 / tie-break / 比较模式 | [./references/routing-matrix.md](./references/routing-matrix.md) |
-| LDM schema / 构建纪律 / `weight_plan` / 构图六则 / **结构布局指导(S1 交互邻近·S2 接口外置/实现内收·S3 减少交叉)** | [./references/semantic-model.md](./references/semantic-model.md) |
-| 人↔事分工 / 责任矩阵（RACI）预设 | [./references/semantic-model.md](./references/semantic-model.md) § 责任矩阵预设 + `scripts/check-ownership.py` |
-| 复杂图布局蓝图；跨引擎颜色语义与标准图例 | [./references/layout-blueprint.md](./references/layout-blueprint.md)；[./references/legend-mechanism.md](./references/legend-mechanism.md) + `scripts/check-visual-encoding.py` |
-| 可交互图表；交付形态与面向用户的文字规则 | [./references/semantic-model.md](./references/semantic-model.md) § 交互语义与验收；[./references/delivery-contract.md](./references/delivery-contract.md) |
+| 现有图读取 / 视觉兜底 | [diagram-reading.md](./references/diagram-reading.md) + `scripts/read-diagram.py` |
+| 格式转换（已有产物→另一引擎，含必丢项） | [format-conversion.md](./references/format-conversion.md) |
+| 独占登记 / 图类矩阵 / tie-break / 比较模式 | [routing-matrix.md](./references/routing-matrix.md) |
+| LDM schema / 构建纪律 / `weight_plan` / 构图六则 / **结构布局指导(S1–S3)** | [semantic-model.md](./references/semantic-model.md) |
+| 人↔事分工 / 责任矩阵（RACI）预设 | [semantic-model.md](./references/semantic-model.md) § 责任矩阵预设 + `scripts/check-ownership.py` |
+| 复杂图布局蓝图；跨引擎颜色语义与标准图例 | [layout-blueprint.md](./references/layout-blueprint.md)；[legend-mechanism.md](./references/legend-mechanism.md) + `scripts/check-visual-encoding.py` |
+| 可交互图表；交付形态与面向用户的文字规则 | [semantic-model.md](./references/semantic-model.md) § 交互语义与验收；[delivery-contract.md](./references/delivery-contract.md) |
 | 质量门（四轴 / 硬失败 / manifest / 记录 / 回读 / 传输） | [./references/quality-gate.md](./references/quality-gate.md) |
-| 渲染后端 preflight / 自部署（环境特定） | [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md) |
+| 引擎层派发 brief / 回执字段 / 有界修正 | [execution-receipt.md](./references/execution-receipt.md) |
+| 渲染后端 preflight / 自部署（环境特定） | [self-deploy-render-service.md](./references/self-deploy-render-service.md) |
 | 引擎语法、渲染、坑位、脚本 | `references/types/<engine>/`（入口 `<engine>.md`） |
-| 能力继承与无损证据 | [./references/merge-provenance.md](./references/merge-provenance.md) |
-| 五层定义与落地状态 | [./references/progressive-disclosure.md](./references/progressive-disclosure.md) |
-| 评价单命令形态 | [./references/evaluation-form.md](./references/evaluation-form.md) |
+| 能力继承与无损证据 | [merge-provenance.md](./references/merge-provenance.md) |
+| 五层定义与落地状态 | [progressive-disclosure.md](./references/progressive-disclosure.md) |
+| 评价单命令形态 / 已处置回用 | [evaluation-form.md](./references/evaluation-form.md) |
+| 本技能自身改进（观察→修订→验证→对比） | [self-improvement.md](./references/self-improvement.md) |
 | 路由证据 | `${SKILL_WORKDIR}/.specify/knowledge/visualization-skill-selection.md` |
 
 ## Boundary Between the Two Internal Layers
 
-- 公共部分（intake 摘要纪律、语义建模、路由、验收）只在前门层维护一份；引擎层正文强调独特能力与独占图种，路由判据由前门回答，引擎层不自行声明
-- 新增引擎层的落点与联动清单：见 [./references/progressive-disclosure.md](./references/progressive-disclosure.md) § 新增引擎时
-- 引擎层不得再声明自己的 `## Feedback` / `## Evaluation Form` / `skill_id`：这些是**技能级**生命周期面，
-  合并后只有本技能一份（见下两节），引擎维度的信号由评价单与反馈条目内的**引擎名**承载
+- 公共部分（intake 摘要纪律、语义建模、路由、验收）只在前门层维护一份；引擎层正文强调独特能力与独占图种，路由判据由前门回答、引擎层不自行声明；新增引擎落点见 [progressive-disclosure.md](./references/progressive-disclosure.md) § 新增引擎时。
+- 引擎层不得声明 `## Feedback` / `## Evaluation Form` / `skill_id`（技能级生命周期面只有本技能一份，见下两节；引擎维度信号由评价单与反馈条目内的引擎名承载）。
 
 ## Self-Improvement Contract
 
-- Canonical owner: `.specify/skills/draw-diagram/`（镜像 `.specify/skills/draw-diagram/` 由 sync-mirrors 生成，不手改）
-- Own-run observation: 每次分派的路由命中（独占/矩阵/tie-break/问用户）、验收覆盖结果、重渲染次数
-- Mutation route: `improve-skills`（路由错配、矩阵缺口、LDM 字段不足、引擎层语法/坑位均走此路由修订本技能）
-- Validation route: 路由判定用 arena 账本历史案例回放；纪律类修订按 create-skills 压力测试法 RED-GREEN；
-  **合并无损性**用 `references/merge-provenance.md` 首行的复核命令（退出 0 = 六引擎能力与事实仍在本技能内）
-- Comparison signal: 同类请求的"问用户次数 ↓、重渲染次数 ↓、验收一次通过率 ↑"；语义确认一次通过率、阶段 2 语义零变化率、迭代预算遵守率
-- Escalation boundary: 引擎渲染缺陷不再外移到独立技能——记入 `skill:draw-diagram` 反馈单元，
-  并在条目中**点名引擎层**（如 `engine: plantuml`），以便处置时定位到 `references/types/<engine>/`
+- 自身改进契约（归属与镜像、运行观察、修订/验证/对比信号、升级边界）见 [self-improvement.md](./references/self-improvement.md)；修订一律经 `improve-skills`，不手改运行态。
 
 ## Evaluation Form(绘制评价单)
 
 **定位与边界。** 本节只处理用户对已交付渲染结果的主动评价；不是 `## Feedback`、不替代 agent 自省；引擎维度由条目内引擎名承载（边界详见 [./references/evaluation-form.md](./references/evaluation-form.md) § 定位与边界）。
 
-**运行模式门。** 若 `${SKILL_WORKDIR}/.specify/` 不存在（standalone 模式）：本节保留交付时的一次性非阻塞征询与「无评价 = 未评价」规则，但**跳过全部反馈引擎读写**——不执行本节 probe 记录与 `--action list` 查询，用户评价仅保留在当次运行报告中；Spec Kit 项目模式按本节原文执行。
+**运行模式门。** 若 `${SKILL_WORKDIR}/.specify/` 不存在（standalone 模式）：本节保留交付时的一次性非阻塞征询与「无评价 = 未评价」规则，但**跳过全部反馈引擎读写**——不执行本节 probe 记录与已处置评价单查询，用户评价仅保留在当次运行报告中；Spec Kit 项目模式按本节原文执行。
 
 **触发与一次性征询。** 仅在 Step 5 已验收并回报实际交付的产物路径、选定引擎层、路由理由和 LDM 摘要之后，随该次交付附上一句非阻塞征询：`已交付渲染结果（引擎:<engine>）；如愿意，请评价这张结果是否准确、清晰且适合用途，或说明希望调整之处。` 不得在路由、渲染开始或中间结果时征询；不得等待回复、重复询问或因沉默降低交付结果。
 
@@ -142,7 +140,7 @@ classification: external
 
 **有评价。** 用户一旦主动给出评价，保留其原意，将 review 内容标为 `## Evaluation Form`，**在 review 首行记明 `engine: <engine>`**（这是评价结论回用到对应引擎层的定位依据，缺失即无法回用），并从评价中提取至少一条评价要点；随后以本节的 probe 记录（不是以 `wrap-up` probe 记录）把评价条目写入 `.specify/feedback/`（命令形态与 probe 语义见 [./references/evaluation-form.md](./references/evaluation-form.md)）。不得把本节记录与同次运行的 `## Feedback` 自省共用 `run_id`，也不得把用户评价改写为 agent 自评。
 
-**处置与回用。** 条目走既有 `record→threshold→package→manual→mark-submitted` 链路，处置标记 `processed`/`ignored`（`processed` 须在 `disposition_reason` 留可执行结论）；后续执行前查询已处置评价单并按引擎名筛选回用（命令见 [./references/evaluation-form.md](./references/evaluation-form.md)）。
+**处置与回用。** 条目走既有 feedback 处置链路（标记与后续执行前按引擎名回用见 [evaluation-form.md](./references/evaluation-form.md) § 处置与回用）。
 
 本节绝不自动发送任何内容。若记录结果的既有 threshold 机制要求提示，只能按既有协议给出一次非阻塞的手动打包/提交提示；本节自身的评价征询始终只有交付时的一次。
 
