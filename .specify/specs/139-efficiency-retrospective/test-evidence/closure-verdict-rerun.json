@@ -1,6 +1,6 @@
 {
   "claimed_status": "Implemented",
-  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/.specify/features/139-efficiency-retrospective.md",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/.specify/features.md",
   "completion_conditions": {
     "every_final_path_pass": true,
     "no_open_rows": true,
