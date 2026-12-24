@@ -1,0 +1,72 @@
+# Feature Detail: Efficiency Retrospective（效率回顾）
+
+**Feature ID**: 139
+**Name**: Efficiency Retrospective（效率回顾）
+**Description**: 对 `.specify/specs/` 既往全部 spec 与归档切片中与效率相关的对象做并发回顾：以封闭判据（I-A/B/C / O-1…O-4）与效率维度（D1–D8）穷尽筛选并逐条列出纳入项；把每个纳入 spec 拆成原子「效率手段」，记录「来源声称 → 落地现状 → 实际生效证据 → 判定（effective / partially_effective / not_effective / not_evaluated）」四段证据链；按封闭失配类型判定「宣称/纸面生效」与「真实运行生效」的不匹配并附成对证据指针（证据缺位如实记 `not_evaluated`，不编造数字）；按封闭谓词机械分流——失效且可维修 → 先特性维修（逐条可追溯来源 spec 与失效证据），无失效或失效不可维修 → 从根源重新审视整个 SDD 开发流程的合理性与可行性（成本分布、合理性评估、可行性判断、必要改造路线），两类并存则先维修再审视；把「回顾 → 判决 → 处置」三段交付结构与门序固定；回顾本体按维度/切片并发复核、产出按稳定键可归并并遵守并发义务与归属规则；独立复核历史线索（138 状态脊第 380 行）而非照抄。
+**Status**: Draft
+**Created**: 2026-12-24
+**Last Updated**: 2026-12-24（requirements 落盘：FR-001…FR-022 / SC-001…SC-011 / A-01…A-15 / RS-001…RS-004 / EP-001…EP-006；范围 140 候选（121 活跃 + 19 归档）→ 26 纳入（24 活跃 + 2 归档 / brief 35 候选 = 21 纳入 + 14 排除 + 5 判据补充）；`**Input**` 逐字 207 chars / 579 bytes / SHA-256 `840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7`；`validate-requirements.py` status ok 0 error / 0 warning（395 行 / 33 definition rows / 0 shared strings）；`flow-class-check.py --action lookup` execution / - / source=declaration；`pre-analyze-check.py --stage requirements` decision=pass（0 error / 0 advisory after carriers）；`decomposition-check.py --mode plan` proceed（fr=22）；`overlap-check.py` clear；E3 `not-run-docs-only`（stage_base=`feae9889b6979aa201ec8d11babca171a2beb425`）；Total Features 132 → 133；既有行状态未动；`PLAN-EDIT: none`）
+
+**Readers**: spec-kit 维护者与框架代理（需核定过往效率提升手段是否真实生效并据证据做维修或流程再审视裁决的执行者）、以及需要追踪 Feature 139 回顾范围、判定/失配/可维修性取值域、分流规则与阶段证据的下游项目读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` 的全局基准读者判定。
+**Reading scenario**: 当需要核对 Feature 139 的回顾范围清单与判据、逐手段证据链字段与判定取值域、失配判定、分流谓词与两支交付物、并发回顾方法、阶段边界或 requirements 阶段证据时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `139-efficiency-retrospective` (2026-12-24, fixed identity 139 / slug `efficiency-retrospective`, base `feae9889b6979aa201ec8d11babca171a2beb425`).
+
+Motivation: the 2026-12-24 user commission states that SDD's own efficiency problem shakes the value foundation of the spec-kit framework and asks for a concurrent retrospective of all past efficiency-related specs — verifying from the root whether all past efficiency improvements actually took effect, whether there is a mismatch between claimed/paper effect and real runtime effect — and routes the outcome: if past efficiency improvements failed, repair those features first; otherwise re-examine the rationality and feasibility of the whole SDD development process. Feature 139 turns the commission into a decidable scope/criteria/dimension system (140 candidate dirs → 26 in-scope baseline: 24 active + 2 archived), a four-stage per-mechanism evidence chain with closed verdict/mismatch/repairability domains, a mechanically computable disposition routing predicate with both branch deliverables (repair requirement set / whole-process re-examination report), a fixed retrospective→verdict→disposition delivery structure, and a concurrent review method. The requirements stage is docs-only: it authors the specification, checklist, feature carriers (Draft) and dated evidence; the retrospective execution and disposition deliverables belong to later stages.
+
+## Latest Review
+
+Requirements 阶段（2026-12-24，无人值守自裁决；线 `139-efficiency-retrospective`，`spine_attempt=3` 续跑前次 requirements 尝试产物）：
+
+- **委托逐字承载**：`**Input**` 精确承载 brief §1 用户原文（207 字符 / UTF-8 579 字节 / SHA-256 `840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7`），复算见 `test-evidence/verbatim-check.txt`（FR-001、SC-011）。
+- **范围与分类（US1）**：封闭纳入判据 I-A/B/C、排除判据 O-1…O-4、维度 D1–D8 在本规格 § 回顾范围与分类体系 拥有；2026-12-24 基线 140 候选（活跃 121 + 归档 19）→ 纳入 26（活跃 24 + 归档 2）、排除 114；brief §3 的 35 候选 = 21 纳入 + 14 排除，另有 5 项由判据补充纳入（061/069/085 活跃 + 066/069b 归档）；全量 140 行决策表见 `test-evidence/scope-scan-2026-12-24.txt`（FR-002…FR-004、SC-001）。
+- **逐手段实效核实与失配（US2）**：每条机制记录四段证据链（claim → landed → runtime_evidence → verdict）；判定闭集 `effective` / `partially_effective` / `not_effective` / `not_evaluated`；失配闭集 `unwired` / `wired-not-activated` / `paper-only` / `activated-no-effect` / `none`（含优先级与成对证据指针）；证据缺位记 `not_evaluated` 与缺口指针，零编造；独立复核 138 状态脊第 380 行历史线索（closed outcome：`confirmed` / `partially_confirmed` / `refuted` / `not_evaluated`）（FR-005…FR-010、SC-002…SC-004）。
+- **处置分流与交付结构（US3）**：可维修性闭集 `repairable` / `non_repairable` / `not_applicable`；分流谓词与三分支 `repair` / `re-examine` / `repair-then-re-examine`（互斥穷尽、可机械复算）；维修需求集与 `F_rep` 1:1 可追溯；再审视报告覆盖整个 SDD 流程成本分布/合理性/可行性/改造路线且断言皆带证据或 `not_evaluated`；「回顾 → 判决 → 处置」门序 A→B→C 固定与闭合检查阻断（FR-011…FR-015、FR-017、SC-005…SC-008）。
+- **并发方法与边界（US4/US5）**：按维度/切片划分并发只读复核单元、稳定键可归并、冲突按证据裁定、并发读数三字段与串行原因码；阶段边界 docs-only、历史 dated 记录只读、worktree-only；Feature 139 两载体 Draft、`Total Features` 132 → 133、reuse-first 裁决记录、他行状态未动；`PLAN-EDIT: none`（FR-016、FR-018…FR-022、SC-009…SC-011）。
+- **门读数**：`validate-requirements.py` status ok（0 error / 0 warning；395 行 / 33 definition rows / 0 shared strings）；`flow-class-check.py --action lookup` → `execution` / `-` / `source=declaration`（声明前读数为脚手架模板占位导致的 `declaration-malformed`，记于 `test-evidence/flow-class-lookup-before.txt`）；`pre-analyze-check.py --stage requirements` decision=pass（0 error / 0 advisory，两载体落盘后复跑）；`decomposition-check.py --mode plan` decision=proceed（fr=22）；`overlap-check.py` decision=clear（current_paths=0；跨特性重叠归属交 plan Fact Impact Sweep）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`feae9889b6979aa201ec8d11babca171a2beb425`）。
+
+## Key Changes
+
+1. Requirements artifact landed: `.specify/specs/139-efficiency-retrospective/requirements.md` — FR-001…FR-022 / SC-001…SC-011 / A-01…A-15 / RS-001…RS-004 / EP-001…EP-006 / 5 user stories / 17 acceptance scenarios; Flow Class `execution`; commission original preserved verbatim in `**Input**`.
+2. Closed retrospective scope system: inclusion criteria I-A/I-B/I-C, exclusion criteria O-1…O-4 (first applicable), efficiency dimensions D1–D8; baseline 140 candidate dirs (121 active + 19 archived) → 26 in-scope (24 active + 2 archived); brief candidates used as a starting point only, with 14 ruled out and 5 added by criteria (FR-002…FR-004, SC-001).
+3. Per-mechanism root-cause effectiveness verification: atomic measure records with stable key and four-stage evidence chain (claim → landed → runtime evidence → verdict); closed verdict domain `effective` / `partially_effective` / `not_effective` / `not_evaluated`; evidence gaps recorded as `not_evaluated`, no fabricated numbers; existing stores only (exec-quant / session / feedback / retention / spec evidence / git / code) (FR-005…FR-008, SC-002, SC-003).
+4. Mismatch determination: separates claimed/paper vs landed/wired vs real runtime effect; closed mismatch kinds with precedence (`unwired` → `wired-not-activated` → `paper-only` → `activated-no-effect` → `none`), paired claim + counter-evidence pointers; historical 138 state-spine clue independently re-verified (FR-009, FR-010, SC-004).
+5. Disposition routing and both branches: mechanical predicates over `F_rep` / `F_non` → `repair` / `re-examine` / `repair-then-re-examine`; repair requirement set 1:1 with `F_rep` (source spec + failing evidence + target + verification + affected surfaces); re-examination report over the whole SDD process (cost distribution, rationality, feasibility judgment, transformation route) with every assertion evidence-backed or `not_evaluated` (FR-011…FR-014, SC-005…SC-007).
+6. Fixed `retrospective → verdict → disposition` delivery structure (A→B→C) with delivery index and closure gate blocking incomplete delivery (FR-015, FR-017, SC-008).
+7. Concurrent retrospective method: partition by dimension/slice, ≥2 concurrent read-only units when scope spans multiple dimensions/specs, stable-key order-independent merge with evidence-based conflict adjudication, concurrency reading three fields and closed serial reason codes, honoring the concurrency obligation owner and 093 declared facts (FR-016, SC-009).
+8. Boundaries and lifecycle: requirements stage docs-only (zero implementation changes), historical dated records read-only, worktree-only, no push/branch/worktree operations; Feature 139 Draft carriers and `Total Features` 132 → 133 in the same pass; reuse-first binding adjudication recorded; stage gates and wrap-up recorded (FR-019…FR-022, SC-010, SC-011).
+
+## Implementation Notes
+
+- 本阶段为文档型阶段：E3 `not-run-docs-only`（六字段见 `test-evidence/requirements.jsonl`），未运行测试套件、未使用 `--full`。
+- 回顾本体执行（下游阶段）必须按 FR-016 采用并发方法并记录 `requested` / `effective` / `effective_reason`；requirements 阶段自身单单元执行（requested=24 / effective=1 / effective_reason=single-unit）。
+- 全部封闭取值域与谓词以 `requirements.md` § 回顾范围与分类体系 与 § 分类取值与谓词 为唯一 owner；下游 plan/tasks/implement 只按路径引用，不得另立第二分类文件。
+- 历史线索（主仓只读状态脊 `/storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md` 第 380 行）只作待复核假设；主仓为隔离项，不写不改不提交。
+- 归档 spec 目录（含 066、069b）纳入回顾但只读不回改；同一手段跨 spec 血缘须记录 lineage，避免重复计数或丢失来源。
+- `**Input**` 的逐字节保真由 `test-evidence/verbatim-check.txt` 复算锁定（207 chars / 579 bytes / SHA-256 `840fb193…`），clarify/plan 阶段不得改写。
+- Feature reuse-first 裁决：无既有 Feature 拥有跨 spec 回顾与分流职责，新建 Feature 139；不修改 075/086/093/098/110/136/137/138 等既有行状态。
+
+## Future Evolution Suggestions
+
+- 回顾执行后可把「判定/失配/可维修性」检查器沉淀为只读确定性脚本（属 plan/implement 交付面，不在 requirements 阶段实现）。
+- 若流程再审视分支触发，产出可作为后续 `/speckit.improve` 或新特性的输入，但不在本回顾内直接改写机制。
+- 后续若引入新的效率测量存储，应遵循 One Source of Truth 与冲突无关存储规则，并回接本规格的证据来源清单（FR-008）作为 owner 指针。
+
+## Related Files
+
+- Feature Index: .specify/features.md
+- Feature Detail: .specify/features/139-efficiency-retrospective.md
+- Requirements: .specify/specs/139-efficiency-retrospective/requirements.md
+- Quality Checklist: .specify/specs/139-efficiency-retrospective/checklists/requirements.md
+- Evidence: .specify/specs/139-efficiency-retrospective/test-evidence/（scope-scan-2026-12-24.txt / pre-scan-clue-2026-12-24.txt / verbatim-check.txt / requirements-validator.txt / flow-class-lookup-before.txt / flow-class-lookup.txt / pre-analyze.txt / decomposition-plan.txt / overlap.txt / candidate-binding.txt / scaffold.txt / dirty-file-baseline.txt / gitignore-gate.txt / requirements.jsonl）
+- Historical clue (read-only reference): /storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md line 380
+- In-scope subject specs (read-only): .specify/specs/（26 个基线纳入项，见 requirements.md § 回顾范围与分类体系）；.specify/archive/specs/（066、069b）
+- Delivered surfaces (later stages, not edited here): `requirements.md` 定义的回顾记录/判决与分流通记录/处置交付物与交付索引（布局由 plan 固定）
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-24 | requirements | Draft | FR-001…FR-022 / SC-001…SC-011 / A-01…A-15 / RS-001…RS-004 / EP-001…EP-006；范围 140 候选 → 26 纳入；`**Input**` 207 chars / 579 bytes / SHA-256 `840fb193…`；validator ok 0/0（395 行 / 33 definition rows / 0 shared strings）；flow-class execution / - / source=declaration；pre-analyze --stage requirements pass（0 error / 0 advisory）；decomposition --mode plan proceed（fr=22）；overlap clear；E3 not-run-docs-only（stage_base=`feae9889b6979aa201ec8d11babca171a2beb425`）；Total Features 132 → 133；既有行状态未动；`PLAN-EDIT: none` |

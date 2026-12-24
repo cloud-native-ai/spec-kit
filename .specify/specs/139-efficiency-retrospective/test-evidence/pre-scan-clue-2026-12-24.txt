@@ -1,0 +1,82 @@
+# pre-scan — independent re-verification of the 138 state-spine clue (2026-12-24, requirements stage, read-only)
+# Clue under verification (historical record, NOT taken as conclusion): `.specify/state/138-agent-support-rebalance.md` U6 framework-feedback candidates line: "效率专题结论（历史效率手段多未接线/默认未启/无测量，建议做效率维修/流程再审视）"
+# Method: bounded, reproducible read-only static checks on named mechanisms; each reading is a dated fact, not a verdict on the mechanism. Full per-mechanism effectiveness verdicts are the deliverable of Feature 139 (FR-005..FR-012), not of this stage.
+
+## R1 owner-doc / engine presence (read-only ls)
+present .specify/shared/guidelines/token-efficiency.md
+present .specify/shared/definitions/subagent-definitions.md
+present .specify/shared/declarations/facts/concurrency-class.yaml
+present .specify/scripts/python/concurrency-check.py
+present .specify/skills/sdd-loop-driver/references/efficiency-model.md
+present .specify/skills/sdd-loop-driver/references/stage-prompts.md
+present .specify/scripts/python/context-audit.py
+present .specify/scripts/python/measure.py
+present .specify/scripts/python/exec-quant.py
+
+## R2 wiring of concurrency-check.py (grep over templates/ skills/ scripts/)
+files_referencing=2
+skills/internal/run-agent/SKILL.md
+
+## R2b wiring of context-audit.py (grep over templates/ skills/ scripts/)
+files_referencing=2
+templates/instructions-template.md
+
+## R2c wiring of measure.py / /speckit.measure (grep over templates/ skills/)
+files_referencing=1
+templates/commands/measure.md
+
+## R3 exec-quant wiring in wrap-up surfaces
+files_referencing_run-determination=87
+files_referencing_exec-quant=89
+runtime store counts (tracked files in this worktree):
+.specify/exec-quant files=2444
+.specify/session files=982
+.specify/feedback files=1040
+exec-quant records dir file count=889
+
+## R4 test runner defaults (scripts/bash/run-tests.sh + pyproject.toml)
+9:#   - The default is process parallelism (-n <effective> --dist load). The suite's cost is
+14:#     decided situations: --serial (explicit), a run already inside a parallel worker
+21:#     excludes tests marked `slow`; `full` (the --full flag) runs every collected test. A caller
+25:#     count is enumerated by the marker itself, never read from a list. When the fast tier's own
+52:        usage="[--names-out <file>] [--full] [pytest arguments...]" \
+53:        effects="runs pytest in the caller's tree with the fast tier by default (slow-marked tests excluded; a caller -m owns its selection); with --names-out also writes the sorted FAILED test-id list to that file; the flags write nothing" \
+54:        codes="0 pytest passed; pytest's own exit code otherwise; 2 an unrecognized option, a malformed --workers value, or an empty selection after tier exclusion" \
+56:        -- --names-out --full
+92:        --serial) SERIAL_REQUESTED=1; shift ;;
+93:        --full) FULL_REQUESTED=1; shift ;;
+94:        --workers) WORKERS_FLAG="${2:-}"; shift 2 ;;
+95:        --workers=*) WORKERS_FLAG="${1#--workers=}"; shift ;;
+61:    "slow: process-boundary (spawns/waits for/terminates an external process or queue) or corpus-scan (traverses the real framework corpus) tests — the runner's default fast tier excludes them; --full runs them",
+
+## R5 stage-prompts batching discipline & efficiency-model presence
+45:- 批处理纪律 (a)：禁止用 `sed`/`cat`/`grep`/`echo` 做碎片式逐文件读取；优先 `Read`/`Grep`/`Glob` 或单次脚本批量提取。
+46:- 批处理纪律 (b)：同批只读检查合并为一次工具调用。
+47:- 批处理纪律 (c)：只读任务所需行段/条款，不要整文件反复注入。
+48:- 批处理纪律 (d)：批量落笔后一次跑校验门。
+49:- 批处理纪律来源指针：纪律来源为 `.specify/shared/guidelines/token-efficiency.md` 的摘要优先（Summary-First）/升级阶梯（Escalation Ladder）；此处只按指针引用，不复制其阈值表。
+7
+7:## 1. 快车道（Fast Lane）
+83:## 2. 两槽位测试预算（Test Budget）
+178:## 3. Plan 只小修约束（Plan Constraint）
+257:## 4. 进度可见与驱动解耦（Progress & Detach）
+303:## 5. 大特性拆分门（Decomposition Gate）
+342:## 6. 确定性预检（Pre-Analyze Deterministic Gate）
+389:## 7. 跨特性重叠预检（Cross-Feature Overlap Pre-check）
+
+## R6 state-spine usage counts in main repo (read-only; .specify/state is gitignored runtime)
+state_spines_total=249
+state_spines_with_fast-lane_opt-in=10
+state_spines_with_requested24_or_agent_concurrency_requested=30
+
+## R7 token-efficiency citation surface
+files_in_templates_shared_skills_scripts_referencing_token-efficiency=47
+tests_referencing_token-efficiency=31
+
+## Readings summary (facts only; verdicts deferred to Feature 139 execution)
+- Presence: all nine named owner docs/engines exist in the tree.
+- Wiring: concurrency-check.py referenced in 1 non-script framework file (skills/internal/run-agent/SKILL.md); context-audit.py referenced in 1 non-script framework file (templates/instructions-template.md pointer); measure.py has templates/commands/measure.md entry.
+- Measurement: exec-quant store holds 889 records in this worktree; wrap-up wiring references run-determination.py in 87 command/skill files and exec-quant.py in 89.
+- Defaults: run-tests.sh has parallel default and fast tier (slow excluded) and --full slow tier; efficiency-model.md has 7 sections (fast lane, two-slot test budget, plan constraint, progress detach, decomposition gate, pre-analyze, overlap). stage-prompts.md carries batching discipline (4 rules + pointer).
+- State spines: 10/249 carry fast-lane=opt-in; 30/249 carry requested=24 / agent_concurrency_requested.
+- NOT measured here (record not_evaluated): per-mechanism runtime effectiveness (actual invocation rate, actual wall-clock/token savings, actual concurrency achieved per stage), which requires the retrospective itself. No numeric saving is claimed or estimated in this pre-scan.

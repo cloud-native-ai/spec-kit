@@ -1,0 +1,17 @@
+# scaffold record — 2026-12-24 (requirements stage, fixed identity 139)
+# live worktree check: current branch 139-efficiency-retrospective exists locally; the script's branch-scan counts top-level local branch names, so running in the live worktree would derive HIGHEST=139 -> NEXT=140 and attempt `git checkout -b 140-efficiency-retrospective`, conflicting with fixed identity 139 and the no-branch-switch constraint.
+# correction: script executed in a branch-free sandbox view (no .git) whose .specify/specs contains one placeholder dir `138-placeholder`, making max spec number 138 -> NEXT=139; --short-name efficiency-retrospective carried the fixed slug.
+# command: bash .specify/scripts/bash/create-new-requirements.sh --json --short-name efficiency-retrospective (cwd=sandbox .specify root, stdin=exact commission payload, no .git)
+--- stdout+stderr ---
+[specify] Warning: Git repository not detected; skipped branch creation for 139-efficiency-retrospective
+{"BRANCH_NAME":"139-efficiency-retrospective","SPEC_FILE":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/.specify/.tmp/sdd-loop/tmp/139-efficiency-retrospective/scaffold-139-sandbox/.specify/specs/139-efficiency-retrospective/requirements.md","FEATURE_NUM":"139"}
+rc=0
+--- payload ---
+payload_chars=207
+payload_bytes=579
+payload_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+--- placement ---
+generated_spec_file_inside_sandbox=.specify/specs/139-efficiency-retrospective/requirements.md
+copied_to=.specify/specs/139-efficiency-retrospective/requirements.md
+fixed_identity_correction=applied (script ran in sandbox with max spec number 138 -> FEATURE_NUM 139; BRANCH_NAME 139-efficiency-retrospective; no branch created or switched; sandbox is gitignored scratch under .specify/.tmp/)
+sandbox_cleanup=removed after copy

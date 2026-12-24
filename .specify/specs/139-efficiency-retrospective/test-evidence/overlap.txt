@@ -1,0 +1,2 @@
+overlap-check: current=139-efficiency-retrospective checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "139-efficiency-retrospective", "checked_specs": ["139-efficiency-retrospective"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-24T15:31:51Z"}
