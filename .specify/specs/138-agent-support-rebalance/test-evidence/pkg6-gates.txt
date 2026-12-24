@@ -33,3 +33,48 @@ gate5_names label='re-pinned tests (T010–T015)' reported=100 entries=100 sorte
 check-ignore evidence: .specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate-check-ignore.txt (pre-write all ignored rc 0)
 classify evidence: .specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate.txt (see candidate set sections)
 # finished: 2026-12-24T08:11:25Z
+
+## T067 re-validation (2026-12-24T08:13:11Z)
+### GATE-1
+command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <85 modules> --workers 4 --names-out .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-gate1-failed-names.txt
+targeted_exit_code=1
+parallel_summary: 22 failed, 1173 passed, 1 skipped
+serial_summary: 2 failed, 14 passed
+failed_names=24
+new_failures_vs_baseline=0
+evidence: test-evidence/pkg6-t067-gate1-targeted.txt; pkg6-t067-gate1-failed-names.txt; pkg6-t067-new-failures.txt
+### GATE-2
+sync_mirrors_rc=0
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+OK: all per-tool command copies match the source templates.
+regen_rc=0
+claudeignore_absent_both=yes
+specify_templates_commands_absent=yes
+### GATE-3
+open_or_in_progress=0
+closed_rows=68
+deferred_rows=0
+deferred_with_marker=0
+### GATE-4
+final_path_pass=7/7
+smoke_command_count=1
+smoke_exit0_count=1
+smoke_evidence_count=1
+smoke_evidence_nonempty=yes
+### GATE-5
+gate5_A_awk_rc=0
+gate5_B=2/2
+gate5_C=2/2
+gate5_E=2/2
+gate5_D_OK .specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-new-guards.txt
+gate5_D_OK .specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-repinned.txt
+### validate-tasks
+PASS: .specify/specs/138-agent-support-rebalance/tasks.md — 0 error(s), 0 warning(s)
+validate_tasks_rc=0
+### final scope closure recompute
+changed_total=583
+classification {'eas-member': 403, 'wrapup-record': 25, 'spec-subtree-evidence': 155} outside=0 []
+verbatim chars=310 bytes=440 sha256=e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+historical_diff_lines= 0
+final_scope_rc=0
+# finished: 2026-12-24T08:13:11Z
