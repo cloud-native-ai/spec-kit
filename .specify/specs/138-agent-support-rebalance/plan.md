@@ -21,7 +21,7 @@
 **Project Type**: single（框架源 + 同仓 `.specify/` 运行时投影，two hats；发布物 `templates/`/`shared/`/`scripts/`/`skills/`/`src/`）。
 **Performance Goals**: 无吞吐指标；确定性/幂等优先（重复 init/render 逐字节一致、排序列表、零网络、CLI 校验零写）。
 **Constraints**: 写入前拒绝（精确大小写敏感、不归一化）；cleanup 仅 unlink 文件/链接（绝不删目录/用户文件，永触碰 Qoder 共享面）；唯一 owner `AGENT_CONFIG`/派生表；镜像不手改；历史 dated 档案只读；不 push/不切分支/不建删 worktree/不写主仓/不写状态脊；Python >=3.8 与既有 CLI 语法兼容；文档事实带官方来源/2026-12-24 或 Assumption；文档不复制 vendor 正文、不引入新常驻 instructions 顶层节。
-**Scale/Scope**: 22 FR / 11 SC / 12 Shared Strings / 20 Assumptions / 3 contracts 48 clauses / 12 entities / 16 invariants / 20 validation rules / 10 quickstart scenarios；六键支持集；模板 3 修改 + canonical 33 stems（DSH 33 bundles）；文档 CLI 7→7 页（4 修改 + 3 新增，删 3；per-tool 6 页）+ skills 13→11 + 其他 ~12 页；仓库 dogfooding 删除 182 路径 + `.qoder/agents` 39 重渲染 + `.qoder/commands` 3 重生成 + manifest 28→39 entries；测试 81 modify/4 create/5 delete；镜像 shared 153 / scripts 147 / templates 23 / skills 540+163 / agents 20 对。
+**Scale/Scope**: 22 FR / 11 SC / 12 Shared Strings / 20 Assumptions / 3 contracts 48 clauses / 12 entities / 16 invariants / 20 validation rules / 10 quickstart scenarios；六键支持集；模板 3 修改 + canonical 33 stems（DSH 33 bundles）；文档 CLI 7→7 页（4 修改 + 3 新增，删 3；per-tool 6 页）+ skills 13→11 + 其他 ~12 页；仓库 dogfooding 删除 183 路径 + `.qoder/agents` 39 重渲染 + `.qoder/commands` 3 重生成 + manifest 28→39 entries；测试 81 modify/4 create/5 delete；镜像 shared 153 / scripts 147 / templates 23 / skills 540+163 / agents 20 对。
 
 ## Constitution Check
 
@@ -161,7 +161,7 @@ README.md                                    # supported agents list six-key
 .qoder/commands/                             # shared 33 command copies; 3 regenerated from changed templates
 .specify/agents/.render-manifest.json        # 39 entries after re-render
 .claude/settings.local.json, .qoder/settings.local.json  # retained local settings
-# removed dogfooding roots: CLAUDE.md, .claudeignore, .claude/{agents,commands,project_rules.md,skills}, .github/{agents,prompts,copilot-instructions.md,skills}, .opencode/*
+# removed dogfooding roots: CLAUDE.md, .claudeignore, .copilotignore, .claude/{agents,commands,project_rules.md,skills}, .github/{agents,prompts,copilot-instructions.md,skills}, .opencode/*
 tests/                                       # 82 pinned-test updates + 4 new guards + 4 removed-only deletes; fixtures/conftest
 .specify/features/138-agent-support-rebalance.md  # lifecycle carrier Draft -> Planned
 .specify/features.md                         # 138 row Draft -> Planned; Total Features 132 unchanged
@@ -361,6 +361,7 @@ tests/                                       # 82 pinned-test updates + 4 new gu
 | `.claude/project_rules.md` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |
 | `.claude/skills` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |
 | `.claudeignore` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |
+| `.copilotignore` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |
 | `.github/agents/dogfood-executor.agent.md` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |
 | `.github/agents/framework-engineer.agent.md` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |
 | `.github/agents/reporter.agent.md` | feature-delivery | modify | 删除（repo dogfooding 框架自产遗留物，FR-015；git 历史即备份） |

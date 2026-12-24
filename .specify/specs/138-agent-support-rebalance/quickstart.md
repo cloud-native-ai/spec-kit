@@ -138,7 +138,7 @@ specify migrate --workspace .specify/.tmp/qs-138-legacy --dry-run --format json;
 # 临时项目别名生成（守卫构建隔离夹具 qs-138-alias-proj，然后在其 cwd 内运行脚本）：
 # (cd .specify/.tmp/qs-138-alias-proj && bash "$REPO_ROOT/scripts/bash/generate-instructions.sh")
 # 仓库 dogfooding 收敛检查：
-for p in CLAUDE.md .claudeignore .claude/agents .claude/commands .github/agents .github/prompts .opencode; do
+for p in CLAUDE.md .claudeignore .copilotignore .claude/agents .claude/commands .github/agents .github/prompts .opencode; do
   test ! -e "$p" && echo "REMOVED $p" || echo "STILL_PRESENT $p"
 done
 test -f .claude/settings.local.json && echo KEEP_CLAUDE_SETTINGS

@@ -1,10 +1,11 @@
 # Expected Artifact Set snapshot — 138-agent-support-rebalance
 # Source: .specify/specs/138-agent-support-rebalance/plan.md § Expected Artifact Set
-# Frozen allowed-delta referent for requirements.md SC-011 ②; does not follow later plan.md edits.
-source_commit: 4fc43ced1
+# Frozen allowed-delta referent for requirements.md SC-011 ②; regenerated at analyze repair-r2 to match plan.md § Expected Artifact Set (C-07: .copilotignore delete member added; 397 -> 398 members).
+source_commit: fcb367021
+# source_commit = pre-repair base; regenerated in the same repair-r2 commit as the plan.md EAS edit.
 source_path: .specify/specs/138-agent-support-rebalance/plan.md
-member_count: 397
-list_sha256: c4496a62cff916ef49d13a4c994fa120b55213cf3493ec04632e93b1093e4425
+member_count: 398
+list_sha256: 2839deb8edf7b3f19542ea282962ed4657e4e543074e13151abc448513c7396b
 # list_sha256 = SHA-256 of the member lines below (listed order, each LF-terminated).
 # Recompute: awk '/^members:$/{f=1;next} f' <this-file> | sha256sum
 members:
@@ -192,6 +193,7 @@ docs/reference/agents/command-and-skills.md
 .claude/project_rules.md
 .claude/skills
 .claudeignore
+.copilotignore
 .github/agents/dogfood-executor.agent.md
 .github/agents/framework-engineer.agent.md
 .github/agents/reporter.agent.md
