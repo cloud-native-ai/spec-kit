@@ -1,0 +1,80 @@
+# implement repair-1 repin evidence
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py --workers 4
+started_utc: 2026-12-24T07:56:13Z
+old_hashes:
+  .specify/instructions.md=8377a0a358f89b03afff3a863fb0c6b47e6e4fb29cde6e44f082844ccfe62aad
+  templates/instructions-template.md=0b00c3979680ffdf3344d26634f9cf33bfa84e5a2f526f92aa2dec0e57fb546f
+new_hashes:
+  .specify/instructions.md=caf06cb724b3d9849868167c6e48c997d917f493bc8be2cddf71b41248097ce8
+  templates/instructions-template.md=bcd68d0923b921545e4258efa3938226f6d338acce708fc5112e579ef3ffe291
+--- output ---
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [9 items]
+
+.....F...                                                                [100%]
+=================================== FAILURES ===================================
+____________ test_existing_owners_and_existing_carriers_compatible _____________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_existing_owners_and_existing_carriers_compatible():
+        _require_new_deliverables()
+        for rel, expected in IMMUTABLE_OWNERS.items():
+            path = ROOT / rel
+            assert path.is_file(), f"missing subject: {rel}"
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, (
+                f"existing owner {rel} must stay byte-identical to the feature base")
+    
+        carrier_tokens = (
+            ("templates/verification-log-template.md", "baseline_commit="),
+            ("templates/verification-log-template.md", "smoke_command="),
+            ("shared/workflow/acceptance-hardening.md", "base..head"),
+            ("skills/external/sdd-loop-driver/references/stage-prompts.md", "REVIEW_BASE"),
+            ("skills/external/sdd-loop-driver/references/stage-prompts.md", "REVIEW_HEAD"),
+            ("skills/external/sdd-loop-driver/references/state-awareness.md", "stage_base_commit"),
+            ("scripts/python/seal-utils.py", "pinned_commit"),
+            ("shared/declarations/facts/journal-format.yaml", "pointer_kinds"),
+            ("skills/internal/collect-evidence/references/evidence-contract.md", "evidenceRefs"),
+            ("docs/concepts/documentation-model.md", "Source Pointer Grammar"),
+            ("shared/guidelines/checklist-methodology.md", "file-line"),
+            ("shared/definitions/pinning-definitions.md", "path#Heading"),
+        )
+        for rel, token in carrier_tokens:
+            text = _read(rel)
+            assert token in text, f"{rel}: existing carrier format token lost: {token!r}"
+    
+        # No retro rewrite / backfill into existing specs, other features or history stores.
+        specs = ROOT / ".specify" / "specs"
+        leaks = []
+        for path in specs.iterdir():
+            if path.name.startswith(("135-", "137-")) or not path.is_dir():
+                continue
+            for child in path.rglob("*"):
+                if child.is_file() and child.suffix in (".md", ".yaml", ".json", ".txt"):
+                    if OWNER_FILENAME in child.read_text(encoding="utf-8", errors="replace"):
+                        leaks.append(child.relative_to(ROOT).as_posix())
+>       assert not leaks, f"retro rewrite of existing specs: {leaks[:10]}"
+E       AssertionError: retro rewrite of existing specs: ['.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-new-isolation.txt', '.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-full-run-r2.txt', '.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-full-run-r1.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-tests.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-repinned.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-tests.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/e2-baseline-run.txt']
+E       assert not ['.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-new-isolation.txt', '.specify/specs/126-analyz...ce/pkg2-red-run-repinned.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-tests.txt', ...]
+
+tests/contract/test_path_time_positioning_wiring.py:629: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+========================= 1 failed, 8 passed in 1.13s ==========================
+--- summary ---
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py --workers 4
+exit_code: 1
+passed: 8
+failed: 1
+target_tests:
+  test_carrier_family_coverage_and_pointer_only_boundary: PASSED
+  test_writing_discipline_and_client_neutrality: PASSED
+remaining_failure: test_existing_owners_and_existing_carriers_compatible (pre-existing baseline failure, listed in .specify/specs/138-agent-support-rebalance/baseline-failed.txt:151; caused by test-evidence files under specs 126 and 138 that quote the 137 owner filename literal; unrelated to INSTRUCTIONS_HASHES and outside repair-1 write face)
+finished_utc: 2026-12-24T07:56:16Z

@@ -131,8 +131,8 @@ IMMUTABLE_OWNERS = {
     "shared/guidelines/checklist-methodology.md": "a078dced561cc7a4600176a64d27abe1ac1dad6ec942afd2fa7e7176fe51c6dd",
 }
 INSTRUCTIONS_HASHES = {
-    ".specify/instructions.md": "8377a0a358f89b03afff3a863fb0c6b47e6e4fb29cde6e44f082844ccfe62aad",
-    "templates/instructions-template.md": "0b00c3979680ffdf3344d26634f9cf33bfa84e5a2f526f92aa2dec0e57fb546f",
+    ".specify/instructions.md": "caf06cb724b3d9849868167c6e48c997d917f493bc8be2cddf71b41248097ce8",
+    "templates/instructions-template.md": "bcd68d0923b921545e4258efa3938226f6d338acce708fc5112e579ef3ffe291",
 }
 
 CARRIER_FAMILIES = {
