@@ -1534,10 +1534,7 @@ def test_no_state_explicit_invocation(tmp_path):
     # No new /speckit.* command or skill is introduced by this feature.
     command_dirs = [
         ROOT / "templates" / "commands",
-        ROOT / ".claude" / "commands",
-        ROOT / ".github" / "prompts",
         ROOT / ".qoder" / "commands",
-        ROOT / ".opencode" / "command",
     ]
     for directory in command_dirs:
         if not directory.is_dir():

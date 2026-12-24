@@ -155,10 +155,7 @@ class TestViewModeSection:
 DOCS = REPO_ROOT / "docs" / "reference" / "commands" / "team.md"
 
 COPY_PATHS = (
-    REPO_ROOT / ".claude" / "commands" / "speckit.team.md",
-    REPO_ROOT / ".github" / "prompts" / "speckit.team.prompt.md",
     REPO_ROOT / ".qoder" / "commands" / "speckit.team.md",
-    REPO_ROOT / ".opencode" / "command" / "speckit.team.md",
 )
 
 VIEW_TOKENS = (

@@ -1471,10 +1471,7 @@ def test_x23_surface_report_ownership_split():
 CLAUSE_BEGIN_LIT = "<!-- fast-fail-clause:begin -->"
 CLAUSE_END_LIT = "<!-- fast-fail-clause:end -->"
 AGENT_TREES = (
-    (".claude/agents", "{slug}.md"),
     (".qoder/agents", "{slug}.agent.md"),
-    (".github/agents", "{slug}.agent.md"),
-    (".opencode/agents", "{slug}.md"),
 )
 PRESET_SLUGS = tuple(p.name[:-len(".agent.md")] for p in FACTORY_PRESETS)
 DISPATCH_WRAPPER = ROOT / "skills" / "internal" / "create-team" / "scripts" / "dispatch.sh"

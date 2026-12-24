@@ -68,9 +68,6 @@ ENGINE_TOKENS = (
 )
 
 COPY_LAYOUTS = (
-    (".claude", "commands", "speckit.{stem}.md"),
-    (".github", "prompts", "speckit.{stem}.prompt.md"),
-    (".opencode", "command", "speckit.{stem}.md"),
     (".qoder", "commands", "speckit.{stem}.md"),
 )
 

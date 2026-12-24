@@ -59,10 +59,7 @@ ANALYZE_FACES = (
     ROOT / "skills/internal/analyze-artifacts/SKILL.md",
     ROOT / ".specify/skills/internal/analyze-artifacts/SKILL.md",
     ROOT / "templates/commands/analyze.md",
-    ROOT / ".claude/commands/speckit.analyze.md",
-    ROOT / ".github/prompts/speckit.analyze.prompt.md",
     ROOT / ".qoder/commands/speckit.analyze.md",
-    ROOT / ".opencode/command/speckit.analyze.md",
 )
 CONSUMER_SURFACES = (
     ROOT / "skills/internal/analyze-artifacts/SKILL.md",

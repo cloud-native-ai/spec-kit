@@ -112,8 +112,14 @@ CONJUNCTION_HALVES = ("分流裁决", "`allowed`")
 #: the total measured before it".
 PRE_CHANGE_GATE_TOTAL = 27
 
-#: C-20's four compatibility instruction paths (they are symlinks at the live file).
-COMPATIBILITY_PATHS = ("AGENTS.md", "CLAUDE.md", "QODER.md", ".github/copilot-instructions.md")
+#: C-20's compatibility instruction paths (they are symlinks at the live file).
+COMPATIBILITY_PATHS = (
+    "AGENTS.md",
+    "QODER.md",
+    "HERMES.md",
+    ".qoder/project_rules.md",
+    ".qoder/rules/instructions.md",
+)
 
 
 # ---------------------------------------------------------------------------

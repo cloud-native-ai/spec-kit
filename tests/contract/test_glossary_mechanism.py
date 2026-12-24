@@ -112,8 +112,6 @@ def test_shared_protocol_covers_all_rules():
 def test_command_templates_reference_glossary(cmd):
     surfaces = [
         ROOT / f"templates/commands/{cmd}.md",
-        ROOT / f".claude/commands/speckit.{cmd}.md",
-        ROOT / f".github/prompts/speckit.{cmd}.prompt.md",
         ROOT / f".qoder/commands/speckit.{cmd}.md",
     ]
     for p in surfaces:

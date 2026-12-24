@@ -33,10 +33,7 @@ RETIRED_MIRROR = REPO_ROOT / ".specify" / "templates" / "commands" / "migrate.md
 REGEN = REPO_ROOT / "scripts" / "python" / "regen-command-copies.py"
 
 COPIES = (
-    REPO_ROOT / ".github" / "prompts" / "speckit.migrate.prompt.md",
-    REPO_ROOT / ".claude" / "commands" / "speckit.migrate.md",
     REPO_ROOT / ".qoder" / "commands" / "speckit.migrate.md",
-    REPO_ROOT / ".opencode" / "command" / "speckit.migrate.md",
 )
 MARKER = "AUTO-GENERATED from templates/commands/migrate.md"
 SHORT_DESCRIPTION_RE = re.compile(r"^short-description:\s*(.+)$", re.MULTILINE)
@@ -63,7 +60,7 @@ def test_source_template_present_with_its_frontmatter() -> None:
     assert SHORT_DESCRIPTION_RE.search(text), "short-description key missing"
 
 
-def test_all_four_copies_carry_the_auto_generated_marker() -> None:
+def test_all_copies_carry_the_auto_generated_marker() -> None:
     missing_or_unmarked = []
     for copy in COPIES:
         if not copy.is_file():
@@ -83,7 +80,7 @@ def test_qoder_copy_description_comes_from_the_short_description() -> None:
     template = _read(TEMPLATE, "source template")
     short = SHORT_DESCRIPTION_RE.search(template)
     assert short, "the source template lost its short-description"
-    qoder_copy = COPIES[2]
+    qoder_copy = COPIES[0]
     frontmatter = QODER_FRONTMATTER_RE.match(_read(qoder_copy, "Qoder copy"))
     assert frontmatter, "the Qoder copy must carry a generated description frontmatter"
     assert frontmatter.group(1) == short.group(1).strip(), (

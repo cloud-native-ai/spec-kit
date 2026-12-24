@@ -24,9 +24,6 @@ TEMPLATE = ROOT / "templates" / "commands" / "sanitize.md"
 SKILL = ROOT / "skills" / "internal" / "sanitize-materials" / "SKILL.md"
 
 COPIES = [
-    ROOT / ".claude" / "commands" / "speckit.sanitize.md",
-    ROOT / ".github" / "prompts" / "speckit.sanitize.prompt.md",
-    ROOT / ".opencode" / "command" / "speckit.sanitize.md",
     ROOT / ".qoder" / "commands" / "speckit.sanitize.md",
 ]
 
@@ -134,7 +131,7 @@ def test_documentation_step_present():
 
 # --- per-tool copy propagation (C-1, C-15) ----------------------------------------------------
 
-def test_four_tool_copies_exist_with_same_content():
+def test_tool_copies_exist_with_same_content():
     text = template_text()
     sentinel = ".specify/skills/internal/sanitize-materials/SKILL.md"  # thin delegation block, copied verbatim
     assert sentinel in text

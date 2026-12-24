@@ -31,10 +31,7 @@ GOAL_ONLY_MODES = ("status", "goal-create")
 SCOPE_OWNER = "anchor-definitions.md"
 ARCHIVE_PATH = ".specify/anchoring/<anchor-slug>/anchor.md"
 COPIES = (
-    ".claude/commands/speckit.anchor.md",
-    ".github/prompts/speckit.anchor.prompt.md",
     ".qoder/commands/speckit.anchor.md",
-    ".opencode/command/speckit.anchor.md",
 )
 
 SCOPE_RESTATEMENT_PATTERNS = (

@@ -23,10 +23,7 @@ CMD_CANONICAL = REPO_ROOT / "templates/commands/team.md"
 # are generated straight from templates/commands/ by regen-command-copies.py.
 CMD_MIRROR = None  # sentinel; excluded from every parametrize list below
 PER_TOOL_COPIES = [
-    REPO_ROOT / ".claude/commands/speckit.team.md",
-    REPO_ROOT / ".github/prompts/speckit.team.prompt.md",
     REPO_ROOT / ".qoder/commands/speckit.team.md",
-    REPO_ROOT / ".opencode/command/speckit.team.md",
 ]
 PRESETS = sorted((REPO_ROOT / "skills/internal/create-team/templates/teams").glob("*.md"))
 

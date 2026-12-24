@@ -62,3 +62,15 @@ def test_c8_pointer_discipline_no_restatement():
     # both reference the owner
     assert "agent-definitions.md" in sym
     assert "agent-definitions.md" in sup
+
+
+def test_c8_qoder_family_shared_surface_declared_with_three_pages():
+    sym = SYMLINK_MODEL.read_text(encoding="utf-8")
+    sup = SUPPORTED_TOOLS.read_text(encoding="utf-8")
+    agent_defs = AGENT_DEFINITIONS.read_text(encoding="utf-8")
+    for text in (sym, sup, agent_defs):
+        assert "qodercli" in text and "qoder-ide" in text
+    assert ".qoder/agents" in sym or ".qoder/agents" in agent_defs
+    pages = ("qoder-cli.md", "qoder.md", "qoder-ide.md")
+    for name in pages:
+        assert (REPO_ROOT / "docs" / "reference" / "cli" / name).is_file(), name

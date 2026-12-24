@@ -28,11 +28,7 @@ LIVE_SURFACES = (
     ".specify/skills/internal/create-team/SKILL.md",
     ".specify/skills/internal/create-team/references/summary-mapping.md",
     ".specify/skills/internal/create-team/scripts/build-summary-input.py",
-    ".claude/commands/speckit.team.md",
-    ".github/prompts/speckit.team.prompt.md",
-    ".qoder/commands/speckit.team.md",
-    ".opencode/command/speckit.team.md",
-    "docs/reference/commands/team.md",
+    ".qoder/commands/speckit.team.md",    "docs/reference/commands/team.md",
     ".specify/tools/build-summary-input.py.md",
 )
 

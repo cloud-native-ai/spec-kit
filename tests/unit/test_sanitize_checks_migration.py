@@ -2,8 +2,9 @@
 
 Pins C-22 (legacy install residue: legacy skill dirs / pre-B2a git-workflow
 state files), C-23 (flat duplicates of the
-nested internal layer), the C-10 extension to .qoder/skills and .claude/skills,
-and the LEGACY_SKILL_NAMES drift guard against the CLI's _OBSOLETE_SKILLS.
+nested internal layer), the C-10 extension to .codex/skills, .hermes/skills
+and .qoder/skills, and the LEGACY_SKILL_NAMES drift guard against the CLI's
+_OBSOLETE_SKILLS.
 
 2026-11-25 (105-runtime-store-layout, A-5 / M-7): `.specify/tools/` became the single
 tools domain where tracked records and ignored inventories coexist, so the inverted
@@ -152,17 +153,18 @@ def test_tools_domain_is_not_flagged_as_legacy_residue(tmp_path):
 
 def test_agent_skills_link_form_drift(tmp_path):
     (tmp_path / ".qoder" / "skills").mkdir(parents=True)  # real dir, not a link
-    (tmp_path / ".claude").mkdir()  # tool surface present, link missing
+    (tmp_path / ".codex").mkdir()  # tool surface present, link missing
     targets = [(f["category"], f["target"])
                for f in su.check_broken_symlinks(tmp_path)]
     assert ("broken-symlink", ".qoder/skills") in targets
-    assert ("broken-symlink", ".claude/skills") in targets
+    assert ("broken-symlink", ".codex/skills") in targets
 
 
 def test_agent_skills_absent_tool_surface_not_flagged(tmp_path):
     (tmp_path / ".specify").mkdir(parents=True)
-    assert not any(f["target"] == ".claude/skills"
-                   for f in su.check_broken_symlinks(tmp_path))
+    findings = su.check_broken_symlinks(tmp_path)
+    for target in (".codex/skills", ".hermes/skills", ".qoder/skills"):
+        assert not any(f["target"] == target for f in findings)
 
 
 # --- drift guard: engine constant vs CLI registry ----------------------------------

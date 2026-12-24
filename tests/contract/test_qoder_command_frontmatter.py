@@ -67,6 +67,36 @@ def test_qoder_copies_keep_generated_marker():
         assert "AUTO-GENERATED" in head, f"{copy.name} lost AUTO-GENERATED header"
 
 
+def test_qoder_family_keys_share_one_generated_set(
+    monkeypatch, tmp_path: Path, qoder_minimal_resource_path: Path
+):
+    import specify_cli
+
+    monkeypatch.setattr(
+        specify_cli, "get_resource_path", lambda: qoder_minimal_resource_path
+    )
+    assert specify_cli._ASSISTANT_COMMAND_FRONTMATTER == {
+        "qoder",
+        "qodercli",
+        "qoder-ide",
+    }
+    collected = {}
+    for key in ("qoder", "qodercli", "qoder-ide"):
+        project = tmp_path / f"proj-{key}"
+        specify_cli.copy_local_templates(project, key, "sh")
+        commands_dir = project / ".qoder" / "commands"
+        collected[key] = {
+            path.name: path.read_bytes()
+            for path in sorted(commands_dir.glob("speckit.*.md"))
+        }
+        assert collected[key], f"{key} generated no copies"
+        for name, data in collected[key].items():
+            assert FRONTMATTER_RE.match(data.decode("utf-8")), (
+                f"{key} {name} lacks generated description frontmatter"
+            )
+    assert collected["qoder"] == collected["qodercli"] == collected["qoder-ide"]
+
+
 CLASSIFICATION_RE = re.compile(r"^classification:\s*(\S+)\s*$", re.MULTILINE)
 CLASSIFICATION_TOKEN_RE = re.compile(r"\[classification=([A-Za-z_-]+)\]")
 

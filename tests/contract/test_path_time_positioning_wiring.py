@@ -44,10 +44,7 @@ COMMAND_TEMPLATES = (
     "templates/commands/seal.md",
 )
 PER_TOOL_COPIES = (
-    ".claude/commands/speckit.{stem}.md",
-    ".github/prompts/speckit.{stem}.prompt.md",
     ".qoder/commands/speckit.{stem}.md",
-    ".opencode/command/speckit.{stem}.md",
 )
 PER_TOOL_STEMS = ("implement", "review", "seal")
 
@@ -439,7 +436,7 @@ def test_command_template_pointer_wiring_and_per_tool_copies():
             assert hits, f"{rel}: per-tool copy misses the pointer sentence"
             for _number, line in hits:
                 _assert_pointer_only(line, rel)
-    assert len(copies) == 12
+    assert len(copies) == 3
 
     proc = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "python" / "regen-command-copies.py"), "--check"],
@@ -512,7 +509,7 @@ def test_agent_templates_no_direct_time_frozen_content_claims():
     observer = _read("agents/sdd-observer.agent.md")
     assert "journal-utils.py" in observer, (
         "the observer must keep recording carrier facts through journal-utils.py")
-    for host_dir in (".claude/agents", ".qoder/agents", ".github/agents"):
+    for host_dir in (".qoder/agents",):
         base = ROOT / host_dir
         if not base.is_dir():
             continue

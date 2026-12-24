@@ -31,10 +31,7 @@ DOCS = REPO_ROOT / "docs" / "reference" / "commands" / "agents.md"
 TEAM = REPO_ROOT / "templates" / "commands" / "team.md"
 
 COPIES = (
-    REPO_ROOT / ".claude" / "commands" / "speckit.agents.md",
-    REPO_ROOT / ".github" / "prompts" / "speckit.agents.prompt.md",
     REPO_ROOT / ".qoder" / "commands" / "speckit.agents.md",
-    REPO_ROOT / ".opencode" / "command" / "speckit.agents.md",
 )
 
 STR_001 = "[create|refine|run] [agent-name] [task]"      # [[STR-001]]

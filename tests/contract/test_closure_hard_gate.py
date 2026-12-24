@@ -79,10 +79,7 @@ DECLARED_COPIES = (
     ".specify/shared/workflow/acceptance-hardening.md",
     ".specify/skills/sdd-loop-driver/references/stage-prompts.md",
     ".specify/skills/internal/implement-feature/SKILL.md",
-    ".claude/commands/speckit.implement.md",
-    ".github/prompts/speckit.implement.prompt.md",
     ".qoder/commands/speckit.implement.md",
-    ".opencode/command/speckit.implement.md",
 )
 DECLARED_ACCOUNTING_ROOTS = (
     ".specify/coaching/",

@@ -69,12 +69,7 @@ EXECUTION_GUIDE_REF = CREATE_TEAM_SKILL / "references" / "execution-guide.md"
 # Per-tool copy list is derived from the tree: the six assistant dirs the regen
 # script fans out to, filtered down to those that actually hold a copy today.
 _COPY_CANDIDATES = (
-    REPO_ROOT / ".claude/commands/speckit.team.md",
-    REPO_ROOT / ".github/prompts/speckit.team.prompt.md",
-    REPO_ROOT / ".opencode/command/speckit.team.md",
     REPO_ROOT / ".qoder/commands/speckit.team.md",
-    REPO_ROOT / ".hermes/commands/speckit.team.md",
-    REPO_ROOT / ".codex/commands/speckit.team.md",
 )
 PER_TOOL_COPIES = tuple(p for p in _COPY_CANDIDATES if p.is_file())
 

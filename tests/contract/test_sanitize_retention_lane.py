@@ -21,9 +21,6 @@ FEEDBACK_DOC = ROOT / "docs" / "reference" / "skills" / "feedback.md"
 ENGINE = ROOT / "scripts" / "python" / "record-retention.py"
 
 COPIES = [
-    ROOT / ".claude" / "commands" / "speckit.sanitize.md",
-    ROOT / ".github" / "prompts" / "speckit.sanitize.prompt.md",
-    ROOT / ".opencode" / "command" / "speckit.sanitize.md",
     ROOT / ".qoder" / "commands" / "speckit.sanitize.md",
 ]
 

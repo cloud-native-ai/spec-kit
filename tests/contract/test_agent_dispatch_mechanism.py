@@ -20,7 +20,13 @@ AGENT_DEFS = REPO_ROOT / "shared" / "definitions" / "agent-definitions.md"
 SUBAGENT_DEFS = REPO_ROOT / "shared" / "definitions" / "subagent-definitions.md"
 RECIPES = REPO_ROOT / "shared" / "workflow" / "external-dispatch-recipes.md"
 
-CLAUDE_FILES = ["AGENTS.md", "CLAUDE.md", "QODER.md", ".github/copilot-instructions.md"]
+INSTRUCTION_ALIASES = [
+    "AGENTS.md",
+    "QODER.md",
+    "HERMES.md",
+    ".qoder/project_rules.md",
+    ".qoder/rules/instructions.md",
+]
 
 
 def _read(path: Path) -> str:

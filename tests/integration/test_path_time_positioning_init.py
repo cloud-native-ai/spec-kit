@@ -50,10 +50,9 @@ DISTRIBUTED = (
 ) + WORKFLOW_RELS + SKILL_RELS
 
 ASSISTANT_COMMANDS = {
-    "claude": (".claude/commands/speckit.{stem}.md",),
-    "copilot": (".github/prompts/speckit.{stem}.prompt.md",),
-    "opencode": (".opencode/command/speckit.{stem}.md",),
     "qoder": (".qoder/commands/speckit.{stem}.md",),
+    "qodercli": (".qoder/commands/speckit.{stem}.md",),
+    "qoder-ide": (".qoder/commands/speckit.{stem}.md",),
 }
 COMMAND_STEMS = ("implement", "review", "seal")
 

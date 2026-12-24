@@ -8,6 +8,8 @@ from specify_cli import load_project_agent_definitions
 
 pytestmark = pytest.mark.contract
 
+OFFICIAL_LIST_LITERAL = "codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide"
+
 
 def _def(slug, name, extra=""):
     return (
@@ -61,35 +63,57 @@ def _invoke(args, cwd):
 
 def test_c1_subcommand_exists_and_renders(tmp_path):
     root = _project(tmp_path)
-    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+    proc = _invoke(["render-agents", "--ai", "qodercli"], cwd=root)
     assert proc.exit_code == 0, proc.output
     target = root / ".qoder" / "agents" / "alpha.agent.md"
     assert target.is_file() and not target.is_symlink()
     content = target.read_text()
     assert "name: Alpha" in content
-    # C-6: capacity fields carried by the registered type
-    assert "tools" in content and "maxTurns" in content
+    # C-6: capacity fields carried by the registered type; shared target omits
+    # maxTurns/color and reports the unmapped neutral keys by name.
+    assert "tools" in content and "maxTurns" not in content and "color:" not in content
+    assert "unmapped intents on 1 agent(s)" in proc.output
+    assert "run-turn-budget, user-invocable" in proc.output
 
 
 def test_c2_annotated_tool_rejected_with_legal_values(tmp_path):
-    root = _project(tmp_path)
-    proc = _invoke(["render-agents", "--ai", "codex"], cwd=root)
-    assert proc.exit_code != 0
-    combined = proc.output
-    for legal in ("qoder", "claude", "copilot", "opencode"):
-        assert legal in combined, f"legal value {legal} not listed: {combined}"
+    rejects = (
+        "codex",
+        "qoder",
+        "hermes",
+        "deepseek-harness",
+        "claude",
+        "copilot",
+        "opencode",
+    )
+    for value in rejects:
+        root = _project(tmp_path / f"proj-{value}")
+        proc = _invoke(["render-agents", "--ai", value], cwd=root)
+        merged = (proc.output or "") + (getattr(proc, "stderr", None) or "")
+        assert proc.exit_code == 2, f"{value}: {merged}"
+        assert value in merged, merged
+        assert OFFICIAL_LIST_LITERAL in merged, merged
+        assert "qodercli" in merged and "qoder-ide" in merged, merged
+        if value in ("claude", "copilot", "opencode"):
+            assert "removed" in merged.lower(), merged
+        elif value in ("codex", "qoder", "hermes", "deepseek-harness"):
+            assert "annotated" in merged.lower() or "non-render" in merged.lower(), merged
+        assert not (root / ".qoder" / "agents").exists()
 
 
 def test_c2_unknown_tool_rejected(tmp_path):
     root = _project(tmp_path)
+    before = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
     proc = _invoke(["render-agents", "--ai", "no-such-tool"], cwd=root)
-    assert proc.exit_code != 0
+    assert proc.exit_code == 2
+    after = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
+    assert after == before
 
 
 def test_c4_empty_layers_is_legal_success(tmp_path):
     root = tmp_path / "empty-proj"
     (root / ".specify").mkdir(parents=True)
-    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+    proc = _invoke(["render-agents", "--ai", "qodercli"], cwd=root)
     assert proc.exit_code == 0, proc.output
     assert "rendered 0" in (proc.output)
 
@@ -101,7 +125,7 @@ def test_c5_placeholder_definition_rejected(tmp_path):
         instance_slugs=("seat",),
         extra_by_slug={"seat": 'name: "{{AGENT_NAME}}"\n'},
     )
-    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+    proc = _invoke(["render-agents", "--ai", "qodercli"], cwd=root)
     assert proc.exit_code != 0
     combined = proc.output
     assert "seat" in combined and "PLACEHOLDER" in combined.upper()
@@ -111,7 +135,7 @@ def test_c5_placeholder_definition_rejected(tmp_path):
 
 def test_c3_delegates_to_renderer_stats_summary(tmp_path):
     root = _project(tmp_path)
-    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+    proc = _invoke(["render-agents", "--ai", "qodercli"], cwd=root)
     assert proc.exit_code == 0, proc.output
     assert "rendered 1" in (proc.output)
     # manifest written by the renderer itself
@@ -138,7 +162,7 @@ def test_seat_c1_team_scope_not_rendered(tmp_path):
         instance_slugs=("seat",),
         extra_by_slug={"seat": "team-scope: my-team\n"},
     )
-    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+    proc = _invoke(["render-agents", "--ai", "qodercli"], cwd=root)
     assert proc.exit_code == 0, proc.output
     content = (root / ".qoder" / "agents" / "seat.agent.md").read_text()
     assert "team-scope" not in content

@@ -106,9 +106,8 @@ EXTRA_LINKS = [
     "QODER.md",
     ".qoder/project_rules.md",
     ".qoder/rules/instructions.md",
-    ".claude/project_rules.md",
 ]
-EXPECTED_LINK_COUNT = 9
+EXPECTED_LINK_COUNT = 5
 
 
 def read(p: Path) -> str:
@@ -344,11 +343,12 @@ def test_c10_all_agent_instruction_paths_created(installed_project: Path):
 
 
 def test_c10_declared_map_shape():
-    assert len(_INSTRUCTIONS_FILE_MAP) == 6, (
-        f"_INSTRUCTIONS_FILE_MAP must declare 6 tool keys, got {len(_INSTRUCTIONS_FILE_MAP)}"
+    assert len(_INSTRUCTIONS_FILE_MAP) == 5, (
+        f"_INSTRUCTIONS_FILE_MAP must declare 5 tool keys, got {len(_INSTRUCTIONS_FILE_MAP)}"
     )
-    assert len(set(_INSTRUCTIONS_FILE_MAP.values())) == 5, (
-        "the 6 keys must dedupe to 5 distinct files (codex and qoder share AGENTS.md)"
+    assert len(set(_INSTRUCTIONS_FILE_MAP.values())) == 2, (
+        "the 5 keys must dedupe to 2 distinct files (codex, qodercli, deepseek-harness "
+        "and qoder-ide share AGENTS.md; qoder has no entry)"
     )
 
 

@@ -50,13 +50,10 @@ SCRIPT_PATH = "scripts/python/status-digest.py"
 ACTIONS = ("digest", "guard", "report")
 
 #: The generated copies, per ``_ASSISTANT_COMMAND_DIRS`` in ``src/specify_cli/__init__.py`` plus
-#: ``_ASSISTANT_EXTENSIONS``. The six configured tools are copilot / claude / hermes / opencode / qoder / codex;
-#: only the four whose command directories exist in this repository are written (tasks.md § Environment
-#: Prerequisites records the probe: `.hermes/` and `.codex/` do not exist here).
+#: ``_ASSISTANT_EXTENSIONS``. The six configured tools are codex / qodercli / deepseek-harness / hermes /
+#: qoder / qoder-ide; the three Qoder keys share one ``.qoder/commands`` copy, and only directories that
+#: exist in this repository are written.
 EXPECTED_COPIES = (
-    Path(".claude") / "commands" / "speckit.status.md",
-    Path(".github") / "prompts" / "speckit.status.prompt.md",
-    Path(".opencode") / "command" / "speckit.status.md",
     Path(".qoder") / "commands" / "speckit.status.md",
 )
 
@@ -261,7 +258,7 @@ def test_c41_the_entry_states_the_closed_exit_status_set():
 # --------------------------------------------------------------------------- #
 # C-41 / C-42 — the per-tool copies are present and match the source template
 # --------------------------------------------------------------------------- #
-def test_c42_the_four_per_tool_copies_are_present():
+def test_c42_the_per_tool_copies_are_present():
     """The copies exist exactly where ``_ASSISTANT_COMMAND_DIRS`` + ``_ASSISTANT_EXTENSIONS`` put them."""
     missing = [str(rel) for rel in EXPECTED_COPIES if not (REPO_ROOT / rel).is_file()]
     assert not missing, (
@@ -317,11 +314,14 @@ def _agent_for(rel: Path) -> str:
 
 
 def test_c42_no_copy_exists_for_a_tool_without_a_command_directory():
-    """The two configured-but-absent tools (hermes, codex) get no copy: the generator writes only real dirs."""
+    """The configured-but-absent tools get no copy: the generator writes only real dirs."""
     stray = [
         str(rel)
-        for rel in (Path(".hermes") / "commands" / "speckit.status.md",
-                    Path(".codex") / "commands" / "speckit.status.md")
+        for rel in (
+            Path(".hermes") / "commands" / "speckit.status.md",
+            Path(".codex") / "commands" / "speckit.status.md",
+            Path(".dsh") / "skills" / "speckit-status" / "SKILL.md",
+        )
         if (REPO_ROOT / rel).exists()
     ]
     assert not stray, (
@@ -330,7 +330,7 @@ def test_c42_no_copy_exists_for_a_tool_without_a_command_directory():
 
 
 def test_c42_the_generator_reports_no_drift():
-    """The framework's own check agrees with this test's per-file reading, and names the same four files."""
+    """The framework's own check agrees with this test's per-file reading."""
     proc = subprocess.run(
         [sys.executable, str(REPO_ROOT / "scripts" / "python" / "regen-command-copies.py"), "--check"],
         cwd=str(REPO_ROOT),

@@ -19,9 +19,6 @@ ENGINE = ROOT / "scripts" / "python" / "renumber-utils.py"
 MIRROR = ROOT / ".specify" / "scripts" / "python" / "renumber-utils.py"
 
 COPIES = [
-    ROOT / ".claude" / "commands" / "speckit.sanitize.md",
-    ROOT / ".github" / "prompts" / "speckit.sanitize.prompt.md",
-    ROOT / ".opencode" / "command" / "speckit.sanitize.md",
     ROOT / ".qoder" / "commands" / "speckit.sanitize.md",
 ]
 

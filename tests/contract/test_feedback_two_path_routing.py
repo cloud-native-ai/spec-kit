@@ -49,10 +49,7 @@ TEMPLATE = ROOT / "templates" / "commands" / "feedback.md"
 # agent actually reads. Post-thinning they carry only the delegation, which is
 # what TestGeneratedCopies pins on them now.
 COPIES = [
-    ROOT / ".claude" / "commands" / "speckit.feedback.md",
     ROOT / ".qoder" / "commands" / "speckit.feedback.md",
-    ROOT / ".opencode" / "command" / "speckit.feedback.md",
-    ROOT / ".github" / "prompts" / "speckit.feedback.prompt.md",
 ]
 
 # New owners of the routing content (S3 thinning): SKILL.md carries the routing

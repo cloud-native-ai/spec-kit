@@ -44,7 +44,7 @@ def _project(tmp_path, template_slugs=("alpha",), instance_slugs=()):
 
 def test_r1_outputs_are_real_files_not_symlinks(tmp_path):
     root = _project(tmp_path)
-    stats = render_agents_for_tool(root, "qoder")
+    stats = render_agents_for_tool(root, "qodercli")
     target = root / ".qoder" / "agents" / "alpha.agent.md"
     assert target.is_file() and not target.is_symlink()
     assert stats["rendered"] == 1
@@ -60,14 +60,14 @@ def test_r1_annotated_tool_renders_nothing(tmp_path):
 def test_r2_only_agent_md_from_source_layers(tmp_path):
     root = _project(tmp_path)
     (root / ".specify" / "agents" / "templates" / "notes.md").write_text("x")
-    render_agents_for_tool(root, "qoder")
+    render_agents_for_tool(root, "qodercli")
     outputs = list((root / ".qoder" / "agents").iterdir())
     assert [p.name for p in outputs] == ["alpha.agent.md"]
 
 
 def test_r3_instance_wins_on_collision(tmp_path):
     root = _project(tmp_path, template_slugs=("alpha",), instance_slugs=("alpha",))
-    render_agents_for_tool(root, "qoder")
+    render_agents_for_tool(root, "qodercli")
     content = (root / ".qoder" / "agents" / "alpha.agent.md").read_text()
     assert "description: Definition of alpha." in content
     manifest = json.loads(
@@ -78,48 +78,37 @@ def test_r3_instance_wins_on_collision(tmp_path):
 
 
 @pytest.mark.parametrize("tool, filename", [
-    ("qoder", "alpha.agent.md"),
-    ("claude", "alpha.md"),
-    ("copilot", "alpha.agent.md"),
-    ("opencode", "alpha.md"),
+    ("qodercli", "alpha.agent.md"),
+    ("qoder-ide", "alpha.agent.md"),
 ])
 def test_r1_file_naming_per_tool(tmp_path, tool, filename):
     root = _project(tmp_path)
     render_agents_for_tool(root, tool)
-    mapping_dirs = {
-        "qoder": ".qoder/agents",
-        "claude": ".claude/agents",
-        "copilot": ".github/agents",
-        "opencode": ".opencode/agents",
-    }
-    assert (root / mapping_dirs[tool] / filename).is_file()
+    assert (root / ".qoder" / "agents" / filename).is_file()
 
 
 def test_r4_deterministic_output(tmp_path):
     root = _project(tmp_path)
-    render_agents_for_tool(root, "qoder")
+    render_agents_for_tool(root, "qodercli")
     first = (root / ".qoder" / "agents" / "alpha.agent.md").read_bytes()
-    render_agents_for_tool(root, "qoder")
+    render_agents_for_tool(root, "qodercli")
     second = (root / ".qoder" / "agents" / "alpha.agent.md").read_bytes()
     assert first == second
 
 
 def test_r9_stats_report_shape(tmp_path):
     root = _project(tmp_path)
-    stats = render_agents_for_tool(root, "opencode")
+    stats = render_agents_for_tool(root, "qodercli")
     assert set(stats) == {"tool", "rendered", "backups", "unmapped"}
-    # opencode has no counterpart for skills-less run budgets? run-turn-budget
-    # maps to steps there; display-color maps; assert unmapped is a dict per slug
     assert isinstance(stats["unmapped"], dict)
+    assert stats["unmapped"]["alpha"] == sorted(set(stats["unmapped"]["alpha"]))
 
 
 def test_c6_framework_keys_never_rendered(tmp_path):
     root = _project(tmp_path)
     targets = {
-        "qoder": ".qoder/agents",
-        "claude": ".claude/agents",
-        "copilot": ".github/agents",
-        "opencode": ".opencode/agents",
+        "qodercli": ".qoder/agents",
+        "qoder-ide": ".qoder/agents",
     }
     for tool, rel in targets.items():
         render_agents_for_tool(root, tool)
@@ -137,26 +126,27 @@ def test_r10_placeholder_input_rejected(tmp_path):
         '---\nname: "{{AGENT_NAME}}"\ndescription: d\n---\nbody'
     )
     with pytest.raises(AgentMetadataError):
-        render_agents_for_tool(root, "qoder")
+        render_agents_for_tool(root, "qodercli")
 
 
-def test_qoder_output_uses_qoder_fields(tmp_path):
+def test_shared_qoder_output_uses_common_fields_only(tmp_path):
     root = _project(tmp_path)
-    render_agents_for_tool(root, "qoder")
+    stats = render_agents_for_tool(root, "qodercli")
     content = (root / ".qoder" / "agents" / "alpha.agent.md").read_text()
-    assert "maxTurns: 12" in content
-    assert "color: blue" in content
+    assert "maxTurns" not in content
+    assert "color:" not in content
     assert "model: auto" in content
     assert "tools:" in content
     assert "Body of alpha." in content
+    assert stats["unmapped"]["alpha"] == sorted(
+        set(stats["unmapped"]["alpha"])
+    )
+    for key in ("display-color", "run-turn-budget", "user-invocable"):
+        assert key in stats["unmapped"]["alpha"]
 
 
-def test_qoder_skips_a_color_outside_its_accepted_enum(tmp_path):
-    """Qoder rejects the whole agent when `color` is outside its closed set.
-
-    The renderer must omit such a value (and count it as an unmapped intent)
-    instead of emitting it; accepted values still render verbatim.
-    """
+def test_shared_qoder_never_emits_display_color(tmp_path):
+    """Shared Qoder targets omit `color` for every value and report it unmapped."""
     root = _project(tmp_path, template_slugs=("alpha", "beta"))
     templates = root / ".specify" / "agents" / "templates"
     (templates / "alpha.agent.md").write_text(
@@ -165,25 +155,10 @@ def test_qoder_skips_a_color_outside_its_accepted_enum(tmp_path):
     (templates / "beta.agent.md").write_text(
         _def("beta", "Beta").replace("display-color: blue", "display-color: pink")
     )
-    stats = render_agents_for_tool(root, "qoder")
-    alpha = (root / ".qoder" / "agents" / "alpha.agent.md").read_text()
-    beta = (root / ".qoder" / "agents" / "beta.agent.md").read_text()
-    assert "color:" not in alpha
-    assert "color: pink" in beta
-    assert "display-color" in stats["unmapped"].get("alpha", [])
-    assert "display-color" not in stats["unmapped"].get("beta", [])
-
-
-def test_claude_output_joins_tools_as_string(tmp_path):
-    root = _project(tmp_path)
-    render_agents_for_tool(root, "claude")
-    content = (root / ".claude" / "agents" / "alpha.md").read_text()
-    assert "tools: Read, Grep" in content
-
-
-def test_opencode_output_omits_name_and_sets_mode(tmp_path):
-    root = _project(tmp_path)
-    render_agents_for_tool(root, "opencode")
-    content = (root / ".opencode" / "agents" / "alpha.md").read_text()
-    assert "name:" not in content
-    assert "steps: 12" in content
+    stats = render_agents_for_tool(root, "qodercli")
+    for slug in ("alpha", "beta"):
+        content = (root / ".qoder" / "agents" / f"{slug}.agent.md").read_text()
+        assert "color:" not in content
+        assert "display-color" not in content
+        assert "display-color" in stats["unmapped"].get(slug, [])
+        assert stats["unmapped"][slug] == sorted(set(stats["unmapped"][slug]))

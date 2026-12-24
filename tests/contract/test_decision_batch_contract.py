@@ -505,10 +505,7 @@ def test_behavior_surfaces_named() -> None:
 # --------------------------------------------------------------------------- #
 
 PER_TOOL_COPIES = (
-    ".claude/commands/speckit.decide.md",
-    ".github/prompts/speckit.decide.prompt.md",
     ".qoder/commands/speckit.decide.md",
-    ".opencode/command/speckit.decide.md",
 )
 
 

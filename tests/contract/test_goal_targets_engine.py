@@ -294,10 +294,7 @@ GOAL_SKILL = REPO_ROOT / "skills/internal/manage-goal/SKILL.md"
 # manage-goal must carry neither (FR-022).
 ANCHOR_SKILL = REPO_ROOT / "skills/internal/manage-anchor/SKILL.md"
 GOAL_PER_TOOL_COPIES = (
-    REPO_ROOT / ".claude/commands/speckit.goal.md",
-    REPO_ROOT / ".github/prompts/speckit.goal.prompt.md",
     REPO_ROOT / ".qoder/commands/speckit.goal.md",
-    REPO_ROOT / ".opencode/command/speckit.goal.md",
 )
 REFERENCE_DOC = REPO_ROOT / "docs/reference/commands/goal.md"
 ENGINE_MIRROR = REPO_ROOT / ".specify/scripts/python/goal-utils.py"

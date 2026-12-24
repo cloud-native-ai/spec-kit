@@ -58,9 +58,6 @@ SKILL_SRC = REPO_ROOT / "skills" / "external" / "humanize-conclusion" / "SKILL.m
 SKILL_RUNTIME = REPO_ROOT / ".specify" / "skills" / "humanize-conclusion" / "SKILL.md"
 DOCS_PAGE = REPO_ROOT / "docs" / "reference" / "commands" / "humanize.md"
 COPIES = [
-    REPO_ROOT / ".claude" / "commands" / "speckit.humanize.md",
-    REPO_ROOT / ".github" / "prompts" / "speckit.humanize.prompt.md",
-    REPO_ROOT / ".opencode" / "command" / "speckit.humanize.md",
     REPO_ROOT / ".qoder" / "commands" / "speckit.humanize.md",
 ]
 REGISTRY = REPO_ROOT / ".specify" / "memory" / "features.md"

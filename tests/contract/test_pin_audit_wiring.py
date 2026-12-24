@@ -37,16 +37,10 @@ FACT_SLUGS = (
 )
 PER_TOOL_COPIES = {
     "plan": (
-        ".claude/commands/speckit.plan.md",
-        ".github/prompts/speckit.plan.prompt.md",
         ".qoder/commands/speckit.plan.md",
-        ".opencode/command/speckit.plan.md",
     ),
     "implement": (
-        ".claude/commands/speckit.implement.md",
-        ".github/prompts/speckit.implement.prompt.md",
         ".qoder/commands/speckit.implement.md",
-        ".opencode/command/speckit.implement.md",
     ),
 }
 MIRROR_PAIRS = (

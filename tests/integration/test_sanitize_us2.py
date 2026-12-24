@@ -44,9 +44,10 @@ def assemble(tmp_path: Path) -> Path:
     (ws / ".specify" / "features.md").write_text(
         FIXTURES.joinpath("features-index.md").read_text(encoding="utf-8"), encoding="utf-8")
     (ws / ".specify" / "features" / "098.md").write_text("# 098\n", encoding="utf-8")
-    # broken-symlink: tool surfaces exist but their compat links do not
-    (ws / ".claude").mkdir(exist_ok=True)
-    (ws / ".github").mkdir(exist_ok=True)
+    # broken-symlink: supported tool surfaces exist but their compat links do not
+    (ws / ".qoder").mkdir(exist_ok=True)
+    (ws / ".codex").mkdir(exist_ok=True)
+    (ws / ".hermes").mkdir(exist_ok=True)
     (ws / ".specify" / "instructions.md").write_text("# instructions\n", encoding="utf-8")
     # mirror-drift: unregistered + registered orphan mirror dirs
     mirror = ws / ".specify" / "skills"

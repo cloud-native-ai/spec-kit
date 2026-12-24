@@ -65,7 +65,7 @@ class TestPersistentAgentLifecycle:
             NEUTRAL_DEF, encoding="utf-8"
         )
 
-        render_agents_for_tool(tmp_path, "qoder")
+        render_agents_for_tool(tmp_path, "qodercli")
 
         tool_dir = tmp_path / ".qoder" / "agents"
         assert tool_dir.is_dir() and not tool_dir.is_symlink(), (
@@ -90,7 +90,7 @@ class TestPersistentAgentLifecycle:
         override = tool_dir / "Full-Stack Engineer.md"
         override.write_text("tool-authored override", encoding="utf-8")
 
-        render_agents_for_tool(tmp_path, "qoder")
+        render_agents_for_tool(tmp_path, "qodercli")
 
         assert override.exists() and not override.is_symlink()
         assert override.read_text(encoding="utf-8") == "tool-authored override"

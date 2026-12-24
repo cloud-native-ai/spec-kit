@@ -24,10 +24,7 @@ PATH_B_REF = (
 # regen-command-copies.py's present-dirs behavior; codex/hermes are generated
 # downstream by `specify init`, not here).
 TOOL_COPIES = [
-    (Path(".claude/commands"), "speckit.feedback.md"),
-    (Path(".github/prompts"), "speckit.feedback.prompt.md"),
     (Path(".qoder/commands"), "speckit.feedback.md"),
-    (Path(".opencode/command"), "speckit.feedback.md"),
 ]
 PRESENT_COPIES = [
     (REPO_ROOT / rel, name)

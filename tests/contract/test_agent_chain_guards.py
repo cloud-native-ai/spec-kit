@@ -44,7 +44,7 @@ def _project(tmp_path):
     return root
 
 
-def _render(root, tool="qoder"):
+def _render(root, tool="qodercli"):
     prev = os.getcwd()
     os.chdir(root)
     try:
@@ -60,7 +60,7 @@ def test_c9_chain_closure_seat_reaches_host_surface(tmp_path):
     seat = root / ".qoder" / "agents" / "stage-executor.agent.md"
     assert seat.is_file() and not seat.is_symlink()
     content = seat.read_text(encoding="utf-8")
-    assert "tools" in content and "maxTurns" in content
+    assert "tools" in content and "maxTurns" not in content
     assert "Stage Executor" in content
     # wiring half also present on the shipped surface
     skill = (REPO_ROOT / "skills" / "internal" / "create-team" / "SKILL.md").read_text(encoding="utf-8")

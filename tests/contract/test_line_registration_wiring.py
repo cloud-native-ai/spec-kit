@@ -29,7 +29,13 @@ OWNER = REPO_ROOT / "shared" / "guidelines" / "reporting-obligations.md"
 STATUS = REPO_ROOT / "templates" / "commands" / "status.md"
 TEMPLATE = REPO_ROOT / "templates" / "instructions-template.md"
 LIVE = REPO_ROOT / ".specify" / "instructions.md"
-LINKS = ("AGENTS.md", "CLAUDE.md", "QODER.md", ".github/copilot-instructions.md")
+LINKS = (
+    "AGENTS.md",
+    "QODER.md",
+    "HERMES.md",
+    ".qoder/project_rules.md",
+    ".qoder/rules/instructions.md",
+)
 
 CARRIER = "scripts/bash/line-run.sh"
 ENGINE = "line-registry.py"

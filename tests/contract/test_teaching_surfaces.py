@@ -27,9 +27,6 @@ RETIRED_SKILL_PHRASES = (
 
 AGENTS_COMMAND_COPIES = [
     REPO_ROOT / "templates" / "commands" / "agents.md",
-    REPO_ROOT / ".claude" / "commands" / "speckit.agents.md",
-    REPO_ROOT / ".github" / "prompts" / "speckit.agents.prompt.md",
-    REPO_ROOT / ".opencode" / "command" / "speckit.agents.md",
     REPO_ROOT / ".qoder" / "commands" / "speckit.agents.md",
 ]
 

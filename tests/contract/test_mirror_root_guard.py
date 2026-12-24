@@ -84,4 +84,4 @@ def test_gate_check_walkup_ignores_stray_nested_specify(tmp_path):
 
 def test_render_rejects_specify_named_project_root(tmp_path):
     with pytest.raises(AgentMetadataError):
-        render_agents_for_tool(tmp_path / ".specify", "qoder")
+        render_agents_for_tool(tmp_path / ".specify", "qodercli")

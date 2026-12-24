@@ -154,13 +154,13 @@ def make_link(ws: Path, name: str, target: str):
 
 def test_missing_symlink_reported_when_tool_surface_exists(tmp_path):
     ws = make_ws(tmp_path)
-    (ws / ".claude").mkdir(exist_ok=True)
-    (ws / ".github").mkdir(exist_ok=True)
+    (ws / ".qoder").mkdir(exist_ok=True)
+    (ws / ".codex").mkdir(exist_ok=True)
     (ws / ".specify" / "instructions.md").write_text("# instructions\n", encoding="utf-8")
     findings = su.check_broken_symlinks(ws)
     names = {f["target"] for f in findings}
-    assert "CLAUDE.md" in names and "AGENTS.md" in names
-    assert ".github/skills" in names
+    assert "QODER.md" in names and "AGENTS.md" in names
+    assert ".codex/skills" in names
 
 
 def test_missing_symlink_silent_without_tool_surface(tmp_path):
@@ -173,32 +173,32 @@ def test_missing_symlink_silent_without_tool_surface(tmp_path):
 def test_broken_symlink_target_reported(tmp_path):
     ws = make_ws(tmp_path)
     (ws / "real-target.md").write_text("# ok\n", encoding="utf-8")
-    make_link(ws, "CLAUDE.md", "real-target.md")
+    make_link(ws, "AGENTS.md", "real-target.md")
     (ws / "real-target.md").unlink()  # break the link target
     findings = su.check_broken_symlinks(ws)
-    assert any(f["target"] == "CLAUDE.md" for f in findings)
+    assert any(f["target"] == "AGENTS.md" for f in findings)
 
 
 def test_replaced_by_regular_file_reported(tmp_path):
     ws = make_ws(tmp_path)
-    make_link(ws, "CLAUDE.md", "some-target.md")
-    (ws / "CLAUDE.md").unlink()
-    (ws / "CLAUDE.md").write_text("not a symlink anymore\n", encoding="utf-8")
+    make_link(ws, "AGENTS.md", "some-target.md")
+    (ws / "AGENTS.md").unlink()
+    (ws / "AGENTS.md").write_text("not a symlink anymore\n", encoding="utf-8")
     findings = su.check_broken_symlinks(ws)
-    assert any(f["target"] == "CLAUDE.md" for f in findings)
+    assert any(f["target"] == "AGENTS.md" for f in findings)
 
 
 def test_intact_symlink_not_reported(tmp_path):
     ws = make_ws(tmp_path)
     (ws / "some-target.md").write_text("# ok\n", encoding="utf-8")
-    make_link(ws, "CLAUDE.md", "some-target.md")
+    make_link(ws, "AGENTS.md", "some-target.md")
     findings = su.check_broken_symlinks(ws)
-    assert not any(f["target"] == "CLAUDE.md" for f in findings)
+    assert not any(f["target"] == "AGENTS.md" for f in findings)
 
 
 def test_symlink_findings_delegate(tmp_path):
     ws = make_ws(tmp_path)
-    (ws / ".claude").mkdir(exist_ok=True)
+    (ws / ".codex").mkdir(exist_ok=True)
     findings = su.check_broken_symlinks(ws)
     assert findings
     for f in findings:

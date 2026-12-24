@@ -22,10 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = REPO_ROOT / "templates" / "commands" / "derive.md"
 SKILL = REPO_ROOT / "skills" / "internal" / "derive-architecture" / "SKILL.md"
 PER_TOOL_COPIES = (
-    REPO_ROOT / ".claude" / "commands" / "speckit.derive.md",
-    REPO_ROOT / ".github" / "prompts" / "speckit.derive.prompt.md",
     REPO_ROOT / ".qoder" / "commands" / "speckit.derive.md",
-    REPO_ROOT / ".opencode" / "command" / "speckit.derive.md",
 )
 REFERENCE_DOC = REPO_ROOT / "docs" / "reference" / "commands" / "derive.md"
 ENGINE = REPO_ROOT / "scripts" / "python" / "derive-utils.py"

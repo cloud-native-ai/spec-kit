@@ -58,9 +58,6 @@ GUARD_FILES = (
     "tests/integration/test_stateful_skill_fresh_init.py",
 )
 COPY_DIRS = {
-    ".claude/commands/speckit.skills.md",
-    ".github/prompts/speckit.skills.prompt.md",
-    ".opencode/command/speckit.skills.md",
     ".qoder/commands/speckit.skills.md",
 }
 

@@ -22,13 +22,7 @@ CANONICAL = REPO_ROOT / "templates/commands/session.md"
 
 #: Derived from the real per-tool copy trees (pin hygiene: no phantom paths).
 PER_TOOL_COPIES = [
-    d / name
-    for d, name in [
-        (REPO_ROOT / ".claude/commands", "speckit.session.md"),
-        (REPO_ROOT / ".github/prompts", "speckit.session.prompt.md"),
-        (REPO_ROOT / ".qoder/commands", "speckit.session.md"),
-        (REPO_ROOT / ".opencode/command", "speckit.session.md"),
-    ]
+    REPO_ROOT / ".qoder/commands/speckit.session.md",
 ]
 
 pytestmark = pytest.mark.contract

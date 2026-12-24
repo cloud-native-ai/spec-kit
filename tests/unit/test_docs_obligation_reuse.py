@@ -115,9 +115,6 @@ def test_c014_per_tool_copies_present():
     red-when: a per-tool copy of the docs command stops existing, i.e. a delivery surface silently narrowed.
     """
     copies = (
-        ".claude/commands/speckit.docs.md",
-        ".github/prompts/speckit.docs.prompt.md",
-        ".opencode/command/speckit.docs.md",
         ".qoder/commands/speckit.docs.md",
     )
     for rel in copies:

@@ -14,10 +14,8 @@ from pathlib import Path
 from specify_cli import ensure_agent_layer_dirs, render_agents_for_tool
 
 RENDER_MATRIX = {
-    "qoder": (".qoder/agents", ".agent.md"),
-    "claude": (".claude/agents", ".md"),
-    "copilot": (".github/agents", ".agent.md"),
-    "opencode": (".opencode/agents", ".md"),
+    "qodercli": (".qoder/agents", ".agent.md"),
+    "qoder-ide": (".qoder/agents", ".agent.md"),
 }
 
 

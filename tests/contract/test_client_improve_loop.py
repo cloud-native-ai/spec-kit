@@ -67,9 +67,6 @@ ENGINE = FRAMEWORK_ROOT / "scripts" / "python" / "run-determination.py"
 #: Per-tool generated copies of templates/commands/improve.md (regen source of
 #: truth: `scripts/python/regen-command-copies.py`).
 TOOL_COPIES = (
-    FRAMEWORK_ROOT / ".claude" / "commands" / "speckit.improve.md",
-    FRAMEWORK_ROOT / ".github" / "prompts" / "speckit.improve.prompt.md",
-    FRAMEWORK_ROOT / ".opencode" / "command" / "speckit.improve.md",
     FRAMEWORK_ROOT / ".qoder" / "commands" / "speckit.improve.md",
 )
 

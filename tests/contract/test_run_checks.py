@@ -51,9 +51,6 @@ QUICKSTART_RUN = (
     / "quickstart-run.md"
 )
 PER_TOOL_COPIES = (
-    ROOT / ".claude" / "commands" / "speckit.team.md",
-    ROOT / ".github" / "prompts" / "speckit.team.prompt.md",
-    ROOT / ".opencode" / "command" / "speckit.team.md",
     ROOT / ".qoder" / "commands" / "speckit.team.md",
 )
 
