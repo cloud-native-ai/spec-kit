@@ -1,0 +1,12 @@
+# Close-out Receipt — 138-agent-support-rebalance / implement (pkg6 close-out)
+
+- **Run**: `r20261224T025726Z-138a` · feature `138-agent-support-rebalance` · stage `implement`
+- **Receipt**: `.specify/retention/closeout/20261224T081402Z-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md`
+- **Close-out commit B parent (candidate tree C)**: `dc739dd326cf7ee40f9289260d521d7922cdaa79`
+- **Closure reading**: at `2026-12-24T08:13:50Z` on candidate tree C (`git status --porcelain` empty; both carriers `Planned`) — command `python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/138-agent-support-rebalance --repo . --json-out .specify/specs/138-agent-support-rebalance/test-evidence/closure-verdict.json` → exit 0, `verdict=accept`, `claimed_status=Planned`, `reasons=[]`, `waived=[]`, `final_path pass=7/7 total=7`, `tasks closed=68 open=0`, smoke present/exit 0/evidence exists.
+- **Payload**: `test-evidence/closure-verdict.json` (1341 bytes, complete engine payload).
+- **Identity**: `test-evidence/stage-evidence-index.md` (`CLOSURE_READING_COMMIT=dc739dd326cf7ee40f9289260d521d7922cdaa79`, `CLOSURE_READING_TREE_STATE=candidate-close-out-tree`, `CLOSURE_READING_AT=2026-12-24T08:13:50Z`, exit_code=0, verdict=accept, payload=closure-verdict.json, reasons=none, waived=none, claimed_status=Planned, working_tree=clean).
+- **Carriers**: `.specify/features.md` 138 row `Planned → Implemented` (+ global Last Updated / 138 row Last Updated; `**Total Features**: 132` unchanged; only 138 row touched) and `.specify/features/138-agent-support-rebalance.md` `**Status**: Implemented` (+ Status Tracking implement row + Last Updated) flipped in the same close-out commit B.
+- **Gate readings**: GATE-1 24 failed all in baseline (new 0), smoke 59 passed exit 0; GATE-2 mirrors/regen rc 0; GATE-3 68/68 closed, validate-tasks PASS 0/0; GATE-4 final-path 7/7 pass + smoke three keys; GATE-5 both red-run blocks valid (55/100); GATE-6 check-ignore/classify readings recorded (T064–T066 20/20, candidate C 7/7, close-out B 7/7 intended, denied 0).
+- **PLAN-EDIT**: none; no push; no branch switch; no worktree create/delete; `HARD_GATE_*` lines not written (left to implement-integrate / driver U4).
+- **Deviations**: see retention receipt § Deviations (GATE-2 declared projected mirror; quickstart harness ad-hoc probe corrections; lifecycle close-out).
