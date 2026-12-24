@@ -1,0 +1,42 @@
+# T064 quickstart S-9 — scope closure, EAS snapshot, verbatim and structural invariants (route a/b)
+# started_utc: 2026-12-24T08:05:51Z
+## route (a) — EAS snapshot sha
+a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3  -
+## route (a) — changed-set classification
+572 .specify/.tmp/qs-138-changed
+{'eas-member': 403, 'wrapup-record': 25, 'spec-subtree-evidence': 144} outside=0 []
+classification_rc=0
+## route (a) — verbatim Input payload
+Input payload: chars=310 bytes=440 sha256=e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+verbatim_rc=0
+## route (a) — historical archive diff (expect empty)
+historical_diff_rc=0
+## route (b) — structural invariants
+AGENT_CONFIG_OWNER_OK
+OFFICIAL_KEYS_OWNER_OK
+QODER_NO_OLD_FIELDS
+DSH_NEGATIVE_OK
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+sync_mirrors_rc=0
+OK: all per-tool command copies match the source templates.
+regen_rc=0
+registry_completeness_rc=0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/contract/test_registry_completeness.py ...                         [100%]
+
+============================== 3 passed in 0.06s ===============================
+finished_utc: 2026-12-24T08:05:53Z

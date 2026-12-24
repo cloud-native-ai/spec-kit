@@ -1,0 +1,35 @@
+# Completion Gate readings — 138-agent-support-rebalance (T065, 2026-12-24T08:11:25Z)
+## GATE-3 (T065 initial reading)
+open_or_in_progress=2
+deferred_rows=0
+deferred_with_marker=0
+closed_rows=66
+756:- [ ] T067 [blockedBy: T066] Re-validate Completion Gate GATE-1…GATE-6 and the recorded hard gate (`closure-acceptance` per the 115 rules) against the current tree; record readings; no second `--full` run beyond the T001 slot — 承载 FR-017, FR-019, SC-009
+757:- [ ] T068 [blockedBy: T067] Close-out: flip `.specify/features.md` 138 row and `.specify/features/138-agent-support-rebalance.md` `Planned → Implemented` in the same trip (`**Total Features**` stays 132; other rows untouched); write the close-out receipt in `.specify/retention/closeout/<timestamp>-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md` and `.specify/specs/138-agent-support-rebalance/test-evidence/close-out-receipt.txt`; run `gitignore-gate.py classify` on the close-out candidate set; single close-out commit; no push — 承载 FR-018, FR-020, SC-010, SC-011
+## GATE-4
+SC-001_status=pass
+SC-002_status=pass
+SC-003_status=pass
+SC-004_status=pass
+SC-005_status=pass
+SC-006_status=pass
+SC-007_status=pass
+final_path_pass_count=7
+smoke_command_count=1
+smoke_exit0_count=1
+smoke_evidence_count=1
+smoke_evidence_path=.specify/specs/138-agent-support-rebalance/test-evidence/smoke-2026-12-24.txt
+smoke_evidence_nonempty=yes
+## GATE-5
+gate5_A_awk_rc=0
+gate5_B_exit_total=2 nonzero=2
+gate5_C_count_total=2 positive=2
+gate5_E_cmd_total=2 nonempty=2
+gate5_D_OK .specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-new-guards.txt
+gate5_D_OK .specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-repinned.txt
+gate5_names label='new guards (T006–T009)' reported=55 entries=55 sorted=True unique=True exit=1
+gate5_names label='re-pinned tests (T010–T015)' reported=100 entries=100 sorted=True unique=True exit=1
+## GATE-6
+check-ignore evidence: .specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate-check-ignore.txt (pre-write all ignored rc 0)
+classify evidence: .specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate.txt (see candidate set sections)
+# finished: 2026-12-24T08:11:25Z

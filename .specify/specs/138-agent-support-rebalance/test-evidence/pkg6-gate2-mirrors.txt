@@ -1,0 +1,51 @@
+# GATE-2 mirror obligations — 138-agent-support-rebalance (2026-12-24)
+# at: 2026-12-24T08:08:31Z
+CMP_OK templates/instructions-template.md -> .specify/templates/instructions-template.md
+CMP_OK templates/plan-template.md -> .specify/templates/plan-template.md
+CMP_OK templates/tools.md -> .specify/templates/tools.md
+CMP_OK templates/skills-template.md -> .specify/templates/skills-template.md
+CMP_OK shared/workflow/agent-configuration.md -> .specify/shared/workflow/agent-configuration.md
+CMP_OK shared/workflow/symlink-model.md -> .specify/shared/workflow/symlink-model.md
+CMP_OK shared/definitions/agent-definitions.md -> .specify/shared/definitions/agent-definitions.md
+CMP_OK shared/definitions/tool-definitions.md -> .specify/shared/definitions/tool-definitions.md
+CMP_OK shared/definitions/prompt-adherence-definitions.md -> .specify/shared/definitions/prompt-adherence-definitions.md
+CMP_OK shared/definitions/dogfooding-definitions.md -> .specify/shared/definitions/dogfooding-definitions.md
+CMP_FAIL scripts/bash/generate-instructions.sh -> .specify/scripts/bash/generate-instructions.sh
+CMP_OK scripts/bash/research-project.sh -> .specify/scripts/bash/research-project.sh
+CMP_OK scripts/python/sanitize-utils.py -> .specify/scripts/python/sanitize-utils.py
+CMP_OK scripts/python/regen-command-copies.py -> .specify/scripts/python/regen-command-copies.py
+CMP_OK scripts/python/seal-utils.py -> .specify/scripts/python/seal-utils.py
+CMP_OK scripts/python/surface-interface-check.py -> .specify/scripts/python/surface-interface-check.py
+CMP_OK skills/external/sdd-project-setup/SKILL.md -> .specify/skills/sdd-project-setup/SKILL.md
+CMP_OK skills/external/sdd-project-setup/references/setup-recipes.md -> .specify/skills/sdd-project-setup/references/setup-recipes.md
+CMP_OK skills/external/sdd-project-setup/scripts/logical-framework.py -> .specify/skills/sdd-project-setup/scripts/logical-framework.py
+CMP_OK skills/external/sdd-project-setup/scripts/mechanism-inventory.py -> .specify/skills/sdd-project-setup/scripts/mechanism-inventory.py
+cmp_fail=1
+CLAUDEIGNORE_ABSENT_BOTH
+SPECIFY_TEMPLATES_COMMANDS_ABSENT
+## sync-mirrors
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+sync_mirrors_rc=0
+## regen-command-copies
+OK: all per-tool command copies match the source templates.
+regen_check_rc=0
+# finished_utc: 2026-12-24T08:08:31Z
+## projected-pair note: scripts/bash/generate-instructions.sh is a declared bash-version-guard projected mirror
+# plan.md Mirror Obligations row 6: scripts pair carries bash-version-guard / python-version-bridge projections
+# base 9c5b6398f:.specify/scripts/bash/generate-instructions.sh already carried the projection block (line 2: projected mirror: source + bash-version-guard)
+# literal cmp is intentionally non-identical for projected pairs; projection-aware verification follows and sync-mirrors --check rc=0 above
+projection_applied= True projection_equivalent= True
+projection_aware_rc=0
+GATE2_READING: sync-mirrors --check rc=0; 19/20 plain mirrors cmp rc=0; 1 declared bash-version-guard projected mirror projection-aware equivalent rc=0; claudeignore-template absent both sides; .specify/templates/commands absent (not rebuilt); regen-command-copies --check rc=0

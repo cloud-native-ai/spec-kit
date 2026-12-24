@@ -1,0 +1,17 @@
+# T064 quickstart S-10 — teardown and cleanup recompute
+# started_utc: 2026-12-24T08:06:00Z
+teardown_rc=0
+--- find qs-138-* (expect empty) ---
+find_done
+--- git status --short ---
+?? .specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate-check-ignore.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s10.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s2.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s3.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s4.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s5.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s6.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s7.txt
+?? .specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s9.txt
+finished_utc: 2026-12-24T08:06:00Z

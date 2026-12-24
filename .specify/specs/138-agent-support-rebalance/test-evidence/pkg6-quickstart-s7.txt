@@ -1,0 +1,66 @@
+# T064 quickstart S-7 — instruction aliases, repo dogfooding, mirrors (route b)
+# started_utc: 2026-12-24T08:05:40Z
+## temp alias fixture
+fixture_ready=1
+generator_rc=0
+--- generated symlinks ---
+AGENTS.md -> .specify/instructions.md
+HERMES.md -> .specify/instructions.md
+QODER.md -> .specify/instructions.md
+.qoder/project_rules.md -> ../.specify/instructions.md
+.qoder/rules/instructions.md -> ../../.specify/instructions.md
+--- supported aliases ---
+SUPPORTED_ALIAS AGENTS.md -> .specify/instructions.md
+SUPPORTED_ALIAS QODER.md -> .specify/instructions.md
+SUPPORTED_ALIAS HERMES.md -> .specify/instructions.md
+SUPPORTED_ALIAS .qoder/project_rules.md -> ../.specify/instructions.md
+SUPPORTED_ALIAS .qoder/rules/instructions.md -> ../../.specify/instructions.md
+--- removed aliases / skills dirs ---
+ABSENT_AS_EXPECTED CLAUDE.md
+ABSENT_AS_EXPECTED .github/copilot-instructions.md
+ABSENT_AS_EXPECTED .opencode/instructions.md
+ABSENT_AS_EXPECTED .claude/project_rules.md
+ABSENT_AS_EXPECTED .github/skills
+ABSENT_AS_EXPECTED .claude/skills
+ABSENT_AS_EXPECTED .opencode/skills
+ABSENT_AS_EXPECTED .codex/skills
+ABSENT_AS_EXPECTED .hermes/skills
+ABSENT_AS_EXPECTED .qoder/skills
+generated_instructions_exists=yes
+## repo dogfooding convergence
+REMOVED CLAUDE.md
+REMOVED .claudeignore
+REMOVED .copilotignore
+REMOVED .claude/agents
+REMOVED .claude/commands
+REMOVED .github/agents
+REMOVED .github/prompts
+REMOVED .opencode
+KEEP_CLAUDE_SETTINGS
+QODER_RETAINED
+tracked_claude=.claude/settings.local.json 
+tracked_github=
+tracked_opencode=
+qoder_agents_count=39
+qoder_old_fields=0
+manifest_entries 39 tool qodercli
+## mirrors
+mirror_rc=0
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+OK: all per-tool command copies match the source templates.
+regen_rc=0
+## instructions six-key check
+0
+finished_utc: 2026-12-24T08:05:41Z
+=== corrected six-key wording check (instructions.md uses backticked keys) ===
+codex: 2
+qodercli: 2
+deepseek-harness: 3
+hermes: 2
+qoder: 2
+qoder-ide: 2
+old_product_live_mentions=0
+six_key_line2=1

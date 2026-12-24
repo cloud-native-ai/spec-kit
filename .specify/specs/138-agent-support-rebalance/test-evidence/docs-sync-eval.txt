@@ -31,3 +31,39 @@ docs_diff_lines=0
 - Gate: wrap-up custody rerun reached its wrap-up; the project has a documentation space → evaluate.
 - Assess: this rerun produced only wrap-up custody evidence and a close-out receipt (duplicate lock found the existing tasks-stage records; no new record file written). Live docs convergence was delivered by T044/T050/T051; the implement-stage docs-sync evaluation is owned by T066.
 - Conclusion: 无需记录
+
+## T066 implement-stage docs-sync evaluation (implement pkg6, 2026-12-24)
+
+- Date: 2026-12-24
+- Unit: implement pkg6 T066 (`run_id r20261224T025726Z-138a`)
+- Protocol owner: `.specify/shared/workflow/docs-step.md`
+
+### 1. Gate
+
+The implement run reached wrap-up of substantial work (full feature implementation, quickstart rehearsal, verification record, gates, evidence and close-out). The project has a documentation space (root entry files + `docs/` tree). Gate passed → evaluate.
+
+### 2. Assess
+
+This run produced verification/quickstart/evidence records, not a new user-facing capability. The feature's user-facing documentation changes were already landed by T044/T050/T051 in this implement stage:
+
+- `docs/reference/cli/`: removed `claude-code.md`, `github-copilot.md`, `opencode.md`; added `deepseek-harness.md`, `qoder.md`, `qoder-ide.md`; updated `codex-cli.md`, `hermes-agent.md`, `qoder-cli.md`, `supported-agent-tools.md` (six-row matrix + Qoder differences + DSH sources/assumptions, 2026-12-24);
+- `docs/reference/skills/`: removed `claude.md`, `copilot.md`; updated `qoder.md`, `sdd-project-setup.md`;
+- `README.md`, `docs/tutorials/{installation,quickstart}.md`, `docs/concepts/*`, `docs/reference/{commands,agents}/*` converged to the six-key support set;
+- `.specify/instructions.md` refreshed to six-key wording; glossary `user` entry conflict recorded pending confirmation without silent overwrite.
+
+No additional docs-space structural/layout change or new convention was produced by T064–T068.
+
+```text
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+rc=0 (all mirror pairs byte-identical / declared projections ok)
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates. (rc=0)
+$ git diff --name-only 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 -- docs/ README.md | wc -l
+23
+```
+
+### 3. Conclusion
+
+无需记录
+
+(The implement-stage live docs convergence is already delivered and guard-verified in T044/T050/T051; pkg6 T064–T068 only adds verification/evidence/close-out records. State-Sync Notice: `implement-feature` has no `stateful: true` declaration — stateless; no status-spine write.)

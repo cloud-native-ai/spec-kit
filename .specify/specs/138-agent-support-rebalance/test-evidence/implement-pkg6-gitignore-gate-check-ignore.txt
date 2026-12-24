@@ -1,0 +1,5 @@
+# T064 pre-write gitignore check-ignore — 138-agent-support-rebalance
+# at: 2026-12-24T08:03:39Z
+# command: python3 .specify/scripts/python/gitignore-gate.py check-ignore .specify/.tmp/qs-138-init-codex .specify/.tmp/qs-138-reject-claude .specify/.tmp/qs-138-dsh .specify/.tmp/qs-138-qoder .specify/.tmp/qs-138-legacy .specify/.tmp/qs-138-alias-proj .specify/.tmp/qs-138-changed
+{"results":[{"path":".specify/.tmp/qs-138-init-codex","verdict":"ignored"},{"path":".specify/.tmp/qs-138-reject-claude","verdict":"ignored"},{"path":".specify/.tmp/qs-138-dsh","verdict":"ignored"},{"path":".specify/.tmp/qs-138-qoder","verdict":"ignored"},{"path":".specify/.tmp/qs-138-legacy","verdict":"ignored"},{"path":".specify/.tmp/qs-138-alias-proj","verdict":"ignored"},{"path":".specify/.tmp/qs-138-changed","verdict":"ignored"}]}
+rc=0

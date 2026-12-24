@@ -1,0 +1,81 @@
+# T064 quickstart S-3 — removed/unknown key pre-write rejection (route b)
+# started_utc: 2026-12-24T08:03:57Z
+## init rejections
+=== REJECT init claude ===
+Error: Invalid AI assistant 'claude': was removed.
+Supported assistants:
+codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide
+init_rc=1
+NO_WRITE
+=== REJECT init copilot ===
+Error: Invalid AI assistant 'copilot': was removed.
+Supported assistants:
+codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide
+init_rc=1
+NO_WRITE
+=== REJECT init opencode ===
+Error: Invalid AI assistant 'opencode': was removed.
+Supported assistants:
+codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide
+init_rc=1
+NO_WRITE
+=== REJECT init Claude ===
+Error: Invalid AI assistant 'Claude': is unknown.
+Supported assistants:
+codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide
+init_rc=1
+NO_WRITE
+=== REJECT init unknown-key ===
+Error: Invalid AI assistant 'unknown-key': is unknown.
+Supported assistants:
+codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide
+init_rc=1
+NO_WRITE
+## render-agents rejections
+pre_files=
+=== REJECT render-agents qoder ===
+Usage: -c render-agents [OPTIONS]
+Try '-c render-agents --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: Invalid render-agents --ai value 'qoder': is annotated        │
+│ non-render.                                                                  │
+│ Official assistants:                                                         │
+│ codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide                  │
+│ Legal render values: qodercli, qoder-ide                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+render_rc=2
+=== REJECT render-agents deepseek-harness ===
+Usage: -c render-agents [OPTIONS]
+Try '-c render-agents --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: Invalid render-agents --ai value 'deepseek-harness': is       │
+│ annotated non-render.                                                        │
+│ Official assistants:                                                         │
+│ codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide                  │
+│ Legal render values: qodercli, qoder-ide                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+render_rc=2
+=== REJECT render-agents claude ===
+Usage: -c render-agents [OPTIONS]
+Try '-c render-agents --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: Invalid render-agents --ai value 'claude': is removed.        │
+│ Official assistants:                                                         │
+│ codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide                  │
+│ Legal render values: qodercli, qoder-ide                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+render_rc=2
+=== REJECT render-agents unknown-key ===
+Usage: -c render-agents [OPTIONS]
+Try '-c render-agents --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: Invalid render-agents --ai value 'unknown-key': is unknown.   │
+│ Official assistants:                                                         │
+│ codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide                  │
+│ Legal render values: qodercli, qoder-ide                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+render_rc=2
+NO_QODER_AGENTS
+NO_MANIFEST
+post_files=
+finished_utc: 2026-12-24T08:03:58Z
