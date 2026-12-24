@@ -97,16 +97,21 @@ def test_template_and_installed_copy_are_byte_identical_with_narrow_rules():
     )
 
 
-def test_claude_and_codex_templates_release_every_store_root():
+def test_codex_template_releases_every_store_root():
     statement, label = specify_cli.store_layout()
     assert label is None, label
     stores = list(statement["stores"])
     assert len(stores) == 14, f"the declaration must describe 14 stores; got {stores}"
-    for template in (CLAUDE_TEMPLATE, CODEX_TEMPLATE):
-        body = template.read_text(encoding="utf-8")
-        rel = template.relative_to(ROOT).as_posix()
-        assert "!.specify/memory/" not in body, (
-            f"{rel} still releases the retired container instead of the store roots"
-        )
-        missing = [store for store in stores if f"!.specify/{store}/" not in body]
-        assert not missing, f"{rel} does not release these store roots: {missing}"
+    body = CODEX_TEMPLATE.read_text(encoding="utf-8")
+    rel = CODEX_TEMPLATE.relative_to(ROOT).as_posix()
+    assert "!.specify/memory/" not in body, (
+        f"{rel} still releases the retired container instead of the store roots"
+    )
+    missing = [store for store in stores if f"!.specify/{store}/" not in body]
+    assert not missing, f"{rel} does not release these store roots: {missing}"
+
+
+def test_retired_claudeignore_template_is_absent():
+    assert not CLAUDE_TEMPLATE.exists(), "templates/claudeignore-template must be deleted"
+    mirror = ROOT / ".specify" / "templates" / "claudeignore-template"
+    assert not mirror.exists(), ".specify/templates/claudeignore-template must be deleted"

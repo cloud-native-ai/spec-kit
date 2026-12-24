@@ -51,7 +51,7 @@ def test_adding_hermes_preserves_existing_specify_core(
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: ai_tools_resource_path)
 
     project_path = tmp_path / "demo"
-    copy_local_templates(project_path, "claude", "sh")
+    copy_local_templates(project_path, "codex", "sh")
 
     core_files = [
         project_path / ".specify" / "memory" / "constitution.md",

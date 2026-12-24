@@ -23,10 +23,10 @@ class TestValidationSummary:
         from specify_cli import copy_local_templates, detect_configured_assistants
 
         project = tmp_path / "detect"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "codex", "sh")
 
         configured = detect_configured_assistants(project)
-        assert "copilot" in configured, "copilot not detected after init"
+        assert "codex" in configured, "codex not detected after init"
 
     def test_multiple_configured_assistants_detected(self, monkeypatch, tmp_path: Path):
         """After adding multiple assistants, all are detected."""
@@ -39,13 +39,38 @@ class TestValidationSummary:
         from specify_cli import copy_local_templates, detect_configured_assistants
 
         project = tmp_path / "multi-detect"
-        copy_local_templates(project, "copilot", "sh")
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        copy_local_templates(project, "codex", "sh")
         copy_local_templates(project, "hermes", "sh", is_current_dir=True)
+        copy_local_templates(project, "deepseek-harness", "sh", is_current_dir=True)
 
         configured = detect_configured_assistants(project)
-        for expected in ["copilot", "claude", "hermes"]:
+        for expected in ["codex", "deepseek-harness", "hermes"]:
             assert expected in configured, f"{expected} not detected"
+        assert configured == ["codex", "deepseek-harness", "hermes"]
+
+    def test_qoder_and_dsh_folders_map_to_expected_detection(
+        self, monkeypatch, tmp_path: Path
+    ):
+        """A `.qoder/` folder yields the three Qoder keys; `.dsh/` yields deepseek-harness."""
+        resource_root = tmp_path / "resource"
+        from fixtures.ai_tools_support import make_resource_with_skills
+
+        make_resource_with_skills(resource_root)
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
+
+        from specify_cli import copy_local_templates, detect_configured_assistants
+
+        project = tmp_path / "qoder-dsh"
+        copy_local_templates(project, "qodercli", "sh")
+        copy_local_templates(project, "deepseek-harness", "sh", is_current_dir=True)
+
+        configured = detect_configured_assistants(project)
+        assert configured == [
+            "qodercli",
+            "deepseek-harness",
+            "qoder",
+            "qoder-ide",
+        ]
 
     def test_empty_project_returns_no_assistants(self, tmp_path: Path):
         """An empty project should report no configured assistants."""
@@ -71,7 +96,7 @@ class TestValidationSummary:
         )
 
         project = tmp_path / "core-detect"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "qodercli", "sh")
         copy_local_templates(project, "hermes", "sh", is_current_dir=True)
 
         initialized = detect_initialized_core_assets(project)

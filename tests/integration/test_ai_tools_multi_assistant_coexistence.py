@@ -25,7 +25,11 @@ class TestMultiAssistantCoexistence:
         make_resource_with_skills(resource_root)
         monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
 
-        from specify_cli import _OFFICIAL_ASSISTANT_KEYS, copy_local_templates
+        from specify_cli import (
+            _OFFICIAL_ASSISTANT_KEYS,
+            copy_local_templates,
+            get_assistant_profile,
+        )
 
         project = tmp_path / "all6"
         first = _OFFICIAL_ASSISTANT_KEYS[0]
@@ -34,14 +38,10 @@ class TestMultiAssistantCoexistence:
         for assistant in _OFFICIAL_ASSISTANT_KEYS[1:]:
             copy_local_templates(project, assistant, "sh", is_current_dir=True)
 
-        # All assistant roots must exist
+        # All assistant roots must exist (the three Qoder products share .qoder/).
         profile = {
-            "copilot": ".github/",
-            "claude": ".claude/",
-            "opencode": ".opencode/",
-            "qoder": ".qoder/",
-            "codex": ".codex/",
-            "hermes": ".hermes/",
+            assistant: get_assistant_profile(assistant)["folder"]
+            for assistant in _OFFICIAL_ASSISTANT_KEYS
         }
         for assistant in _OFFICIAL_ASSISTANT_KEYS:
             root_dir = project / profile[assistant]

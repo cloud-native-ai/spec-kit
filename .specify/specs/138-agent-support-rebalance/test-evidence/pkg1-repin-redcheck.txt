@@ -1,0 +1,830 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_ai_tools_support_matrix.py tests/unit/test_tier_classification.py tests/contract/test_tool_mapping.py tests/contract/test_capability_matrix_contract.py tests/contract/test_codex_init_contract.py tests/contract/test_hermes_init_contract.py tests/unit/test_init_summary_tiers.py tests/unit/test_core_workspace_asset_preservation.py tests/integration/test_ai_tools_init_all_assistants.py tests/integration/test_ai_tools_multi_assistant_coexistence.py tests/integration/test_ai_tools_instruction_preservation.py tests/integration/test_ai_tools_refresh_isolation.py tests/integration/test_ai_tools_repeat_run_idempotence.py tests/integration/test_ai_tools_validation_summary.py tests/integration/test_ai_tools_partial_core_repair.py tests/integration/test_hermes_init.py tests/integration/test_shared_dir_install.py tests/integration/test_specify_gitignore_install.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_checklist_gate.py tests/contract/test_tools_domain.py tests/contract/test_migrate_engine_contract.py tests/unit/test_migrate_planner.py tests/contract/test_skills_symlink_regression.py tests/unit/test_ensure_symlink.py tests/contract/test_surface_interface_contract.py tests/unit/test_cli_toml_command_render.py tests/unit/test_initialization_result_summary.py tests/contract/test_upgrade_end_state.py tests/contract/test_git_workflow_observe.py tests/conftest.py --workers 4 -q
+started_at: 2026-12-24T06:27:55Z
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/unit/test_ai_tools_support_matrix.py tests/unit/test_tier_classification.py tests/contract/test_tool_mapping.py tests/contract/test_capability_matrix_contract.py tests/contract/test_codex_init_contract.py tests/contract/test_hermes_init_contract.py tests/unit/test_init_summary_tiers.py tests/unit/test_core_workspace_asset_preservation.py tests/integration/test_ai_tools_init_all_assistants.py tests/integration/test_ai_tools_multi_assistant_coexistence.py tests/integration/test_ai_tools_instruction_preservation.py tests/integration/test_ai_tools_refresh_isolation.py tests/integration/test_ai_tools_repeat_run_idempotence.py tests/integration/test_ai_tools_validation_summary.py tests/integration/test_ai_tools_partial_core_repair.py tests/integration/test_hermes_init.py tests/integration/test_shared_dir_install.py tests/integration/test_specify_gitignore_install.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_checklist_gate.py tests/contract/test_tools_domain.py tests/contract/test_migrate_engine_contract.py tests/unit/test_migrate_planner.py tests/contract/test_skills_symlink_regression.py tests/unit/test_ensure_symlink.py tests/contract/test_surface_interface_contract.py tests/unit/test_cli_toml_command_render.py tests/unit/test_initialization_result_summary.py tests/contract/test_upgrade_end_state.py tests/contract/test_git_workflow_observe.py tests/conftest.py -q
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.....FF.F..F.FF..........FFF........F.FF...FF...F..FF.....F.......FFFF.. [ 34%]
+......FFF...F..F............F.......................F.....F............. [ 69%]
+FF............................................F...............           [100%]
+=================================== FAILURES ===================================
+____________ test_m8_qoder_shared_mapping_emits_common_fields_only _____________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_m8_qoder_shared_mapping_emits_common_fields_only():
+        expected_emits = {
+            "name": "name",
+            "description": "description",
+            "model-tier": "model",
+            "capability-tools": "tools",
+            "skills": "skills",
+        }
+        for tool in ("qodercli", "qoder-ide"):
+>           fields = _mapping()[tool]["fields"]
+                     ^^^^^^^^^^^^^^^^
+E           KeyError: 'qodercli'
+
+tests/contract/test_tool_mapping.py:102: KeyError
+______ TestAssistantProfileUniqueness.test_agent_config_folder_uniqueness ______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_ai_tools_support_matrix.TestAssistantProfileUniqueness object at 0x7f214dd904d0>
+
+    def test_agent_config_folder_uniqueness(self):
+        """Folders are unique except the Qoder family sharing .qoder/."""
+        folders = {k: AGENT_CONFIG[k]["folder"] for k in _OFFICIAL_ASSISTANT_KEYS}
+        qoder_family = {"qoder", "qodercli", "qoder-ide"}
+        for key in qoder_family:
+>           assert folders[key] == ".qoder/"
+                   ^^^^^^^^^^^^
+E           KeyError: 'qodercli'
+
+tests/unit/test_ai_tools_support_matrix.py:30: KeyError
+_________ test_tier_assignment_covers_exactly_the_official_assistants __________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_tier_assignment_covers_exactly_the_official_assistants():
+        """Every official assistant has a tier entry, and no stray key does.
+    
+        Derived rather than counted, so a seventh official assistant does not break it —
+        but a tier entry for a key that is not official (dead config), or a missing entry
+        for one that is, does.
+        """
+        assert set(_ASSISTANT_TIERS) == set(_OFFICIAL_ASSISTANT_KEYS)
+        tier2 = {k for k, v in _ASSISTANT_TIERS.items() if v == "tier2"}
+>       assert tier2 == TIER2_KEYS
+E       AssertionError: assert {'copilot', 'hermes'} == {'deepseek-ha..., 'qoder-ide'}
+E         
+E         Extra items in the left set:
+E         'copilot'
+E         Extra items in the right set:
+E         'deepseek-harness'
+E         'qoder-ide'
+E         'qoder'
+E         Use -v to get more diff
+
+tests/unit/test_tier_classification.py:34: AssertionError
+____________ test_official_support_set_is_closed_six_keys_in_order _____________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_official_support_set_is_closed_six_keys_in_order():
+>       assert list(_OFFICIAL_ASSISTANT_KEYS) == [
+            "codex",
+            "qodercli",
+            "deepseek-harness",
+            "hermes",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert ['claude', 'c...s', 'copilot'] == ['codex', 'qo..., 'qoder-ide']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Use -v to get more diff
+
+tests/contract/test_codex_init_contract.py:76: AssertionError
+_________ TestAssistantProfileUniqueness.test_six_official_assistants __________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_ai_tools_support_matrix.TestAssistantProfileUniqueness object at 0x7f214dd90910>
+
+    def test_six_official_assistants(self):
+        """The official list must contain exactly the six rebalanced assistants."""
+        assert len(_OFFICIAL_ASSISTANT_KEYS) == 6
+>       assert _OFFICIAL_ASSISTANT_KEYS == [
+            "codex",
+            "qodercli",
+            "deepseek-harness",
+            "hermes",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert ['claude', 'c...s', 'copilot'] == ['codex', 'qo..., 'qoder-ide']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Use -v to get more diff
+
+tests/unit/test_ai_tools_support_matrix.py:47: AssertionError
+____________ test_shared_support_maps_reflect_the_six_key_contract _____________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_shared_support_maps_reflect_the_six_key_contract():
+        from specify_cli import (
+            _ASSISTANT_TIERS,
+            _IGNORE_FILE_MAP,
+            _INSTRUCTIONS_FILE_MAP,
+            _SKILLS_SYMLINK_ASSISTANTS,
+        )
+    
+>       assert _INSTRUCTIONS_FILE_MAP == {
+            "codex": "AGENTS.md",
+            "qodercli": "AGENTS.md",
+            "deepseek-harness": "AGENTS.md",
+            "hermes": "HERMES.md",
+            "qoder-ide": "AGENTS.md",
+        }
+E       AssertionError: assert {'claude': 'C...RMES.md', ...} == {'codex': 'AG...ENTS.md', ...}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Left contains 4 more items:
+E         {'claude': 'CLAUDE.md',
+E          'copilot': '.github/copilot-instructions.md',
+E          'opencode': '.opencode/instructions.md',
+E          'qoder': 'AGENTS.md'}...
+E         
+E         ...Full output truncated (5 lines hidden), use '-vv' to show
+
+tests/contract/test_codex_init_contract.py:98: AssertionError
+______ test_audit_contains_hermes_and_deepseek_harness_for_all_dimensions ______
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw2/test_audit_contains_hermes_and0')
+
+    def test_audit_contains_hermes_and_deepseek_harness_for_all_dimensions(tmp_path: Path):
+        project = tmp_path / "audit_project"
+        project.mkdir()
+        result = audit_capability_matrix(project)
+    
+        hermes_entries = [e for e in result["entries"] if e["tool_key"] == "hermes"]
+        dsh_entries = [e for e in result["entries"] if e["tool_key"] == "deepseek-harness"]
+    
+        assert len(hermes_entries) == len(_CAPABILITY_DIMENSIONS)
+>       assert len(dsh_entries) == len(_CAPABILITY_DIMENSIONS)
+E       AssertionError: assert 0 == 6
+E        +  where 0 = len([])
+E        +  and   6 = len(['initialization', 'command_templates', 'instructions', 'ignore_config', 'skills_symlink', 'refresh_protection'])
+
+tests/contract/test_capability_matrix_contract.py:56: AssertionError
+_________ test_official_support_set_and_shared_maps_are_six_key_closed _________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_official_support_set_and_shared_maps_are_six_key_closed():
+        from specify_cli import _IGNORE_FILE_MAP
+    
+>       assert list(_OFFICIAL_ASSISTANT_KEYS) == [
+            "codex",
+            "qodercli",
+            "deepseek-harness",
+            "hermes",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert ['claude', 'c...s', 'copilot'] == ['codex', 'qo..., 'qoder-ide']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Use -v to get more diff
+
+tests/contract/test_hermes_init_contract.py:75: AssertionError
+________________ test_set_configured_assistants_populates_tiers ________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_set_configured_assistants_populates_tiers():
+        summary = InitializationResultSummary()
+        summary.set_configured_assistants(["qodercli", "codex", "deepseek-harness"])
+    
+>       assert summary.assistant_tiers == {
+            "qodercli": "tier1",
+            "codex": "tier1",
+            "deepseek-harness": "tier2",
+        }
+E       AssertionError: assert {'codex': 'ti...cli': 'tier2'} == {'codex': 'ti...cli': 'tier1'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'qodercli': 'tier2'} != {'qodercli': 'tier1'}
+E         Use -v to get more diff
+
+tests/unit/test_init_summary_tiers.py:13: AssertionError
+________________________ test_tier1_tools_profile_tier _________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_tier1_tools_profile_tier():
+        for key in TIER1_KEYS:
+>           profile = get_assistant_profile(key)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_tier_classification.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+key = 'qodercli'
+
+    def get_assistant_profile(key: str) -> dict:
+        """Return the full assistant profile dict or raise KeyError."""
+>       profile = dict(AGENT_CONFIG[key])
+                       ^^^^^^^^^^^^^^^^^
+E       KeyError: 'qodercli'
+
+src/specify_cli/__init__.py:1047: KeyError
+________________________ test_m1_render_annotated_split ________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_m1_render_annotated_split():
+        render = {t for t, r in _mapping().items() if r["mode"] == "render"}
+        annotated = {t for t, r in _mapping().items() if r["mode"] == "annotated"}
+>       assert render == RENDER_TOOLS
+E       AssertionError: assert {'claude', 'c...ode', 'qoder'} == {'qoder-ide', 'qodercli'}
+E         
+E         Extra items in the left set:
+E         'copilot'
+E         'claude'
+E         'opencode'
+E         'qoder'
+E         Extra items in the right set:...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/contract/test_tool_mapping.py:36: AssertionError
+_______ TestAssistantProfile.test_deepseek_harness_does_not_require_cli ________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_ai_tools_support_matrix.TestAssistantProfile object at 0x7f214dd93190>
+
+    def test_deepseek_harness_does_not_require_cli(self):
+>       profile = get_assistant_profile("deepseek-harness")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_ai_tools_support_matrix.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+key = 'deepseek-harness'
+
+    def get_assistant_profile(key: str) -> dict:
+        """Return the full assistant profile dict or raise KeyError."""
+>       profile = dict(AGENT_CONFIG[key])
+                       ^^^^^^^^^^^^^^^^^
+E       KeyError: 'deepseek-harness'
+
+src/specify_cli/__init__.py:1047: KeyError
+____________________ test_m2_annotated_rows_carry_rationale ____________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_m2_annotated_rows_carry_rationale():
+        for tool in ANNOTATED_TOOLS:
+>           assert _mapping()[tool].get("note"), f"{tool}: annotated row needs a note"
+                   ^^^^^^^^^^^^^^^^
+E           KeyError: 'deepseek-harness'
+
+tests/contract/test_tool_mapping.py:48: KeyError
+______ TestAssistantProfile.test_qoder_desktop_and_ide_do_not_require_cli ______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_ai_tools_support_matrix.TestAssistantProfile object at 0x7f214dd92dd0>
+
+    def test_qoder_desktop_and_ide_do_not_require_cli(self):
+        for key in ("qoder", "qoder-ide"):
+            profile = get_assistant_profile(key)
+>           assert profile.get("requires_cli") is False
+E           AssertionError: assert True is False
+E            +  where True = <built-in method get of dict object at 0x7f214dc43bc0>('requires_cli')
+E            +    where <built-in method get of dict object at 0x7f214dc43bc0> = {'arg_format': '$ARGUMENTS', 'command_directory': '.qoder/commands', 'command_format': 'md', 'folder': '.qoder/', ...}.get
+
+tests/unit/test_ai_tools_support_matrix.py:84: AssertionError
+__________________________ test_m3_target_dir_matrix ___________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_m3_target_dir_matrix():
+        for tool, expected in EXPECTED_TARGET_DIRS.items():
+>           assert _mapping()[tool]["target_dir"] == expected, tool
+                   ^^^^^^^^^^^^^^^^
+E           KeyError: 'qodercli'
+
+tests/contract/test_tool_mapping.py:53: KeyError
+________________ test_m4_every_render_key_has_an_explicit_rule _________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_m4_every_render_key_has_an_explicit_rule():
+        render_keys = {
+            k for k, (_d, _v, renders) in NEUTRAL_AGENT_METADATA_KEYS.items() if renders
+        }
+        framework_keys = {
+            k for k, (_d, _v, renders) in NEUTRAL_AGENT_METADATA_KEYS.items() if not renders
+        }
+        for tool in RENDER_TOOLS:
+>           fields = _mapping()[tool]["fields"]
+                     ^^^^^^^^^^^^^^^^
+E           KeyError: 'qoder-ide'
+
+tests/contract/test_tool_mapping.py:64: KeyError
+_________________ test_m6_unmapped_rules_are_none_not_guesses __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_m6_unmapped_rules_are_none_not_guesses():
+        for tool in RENDER_TOOLS:
+>           for key, rule in _mapping()[tool]["fields"].items():
+                             ^^^^^^^^^^^^^^^^
+E           KeyError: 'qoder-ide'
+
+tests/contract/test_tool_mapping.py:74: KeyError
+_______________ TestAssistantProfile.test_qodercli_requires_cli ________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_ai_tools_support_matrix.TestAssistantProfile object at 0x7f214dd91d50>
+
+    def test_qodercli_requires_cli(self):
+>       profile = get_assistant_profile("qodercli")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_ai_tools_support_matrix.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+key = 'qodercli'
+
+    def get_assistant_profile(key: str) -> dict:
+        """Return the full assistant profile dict or raise KeyError."""
+>       profile = dict(AGENT_CONFIG[key])
+                       ^^^^^^^^^^^^^^^^^
+E       KeyError: 'qodercli'
+
+src/specify_cli/__init__.py:1047: KeyError
+_ TestDetectConfiguredAssistants.test_qoder_folder_detects_the_family_three_keys _
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_core_workspace_asset_preservation.TestDetectConfiguredAssistants object at 0x7f214dec7c10>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw0/test_qoder_folder_detects_the_0')
+
+    def test_qoder_folder_detects_the_family_three_keys(self, tmp_path: Path):
+        (tmp_path / ".qoder").mkdir()
+        result = detect_configured_assistants(tmp_path)
+>       assert result == ["qodercli", "qoder", "qoder-ide"]
+E       AssertionError: assert ['qoder'] == ['qodercli', ..., 'qoder-ide']
+E         
+E         At index 0 diff: 'qoder' != 'qodercli'
+E         Right contains 2 more items, first extra item: 'qoder'
+E         Use -v to get more diff
+
+tests/unit/test_core_workspace_asset_preservation.py:83: AssertionError
+_____ TestDetectConfiguredAssistants.test_deepseek_harness_folder_detected _____
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_core_workspace_asset_preservation.TestDetectConfiguredAssistants object at 0x7f214dec6e90>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw0/test_deepseek_harness_folder_d0')
+
+    def test_deepseek_harness_folder_detected(self, tmp_path: Path):
+        (tmp_path / ".dsh").mkdir()
+        result = detect_configured_assistants(tmp_path)
+>       assert result == ["deepseek-harness"]
+E       AssertionError: assert [] == ['deepseek-harness']
+E         
+E         Right contains one more item: 'deepseek-harness'
+E         Use -v to get more diff
+
+tests/unit/test_core_workspace_asset_preservation.py:88: AssertionError
+_ TestDetectConfiguredAssistants.test_removed_assistant_folders_detect_no_keys _
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_core_workspace_asset_preservation.TestDetectConfiguredAssistants object at 0x7f214dec70d0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw0/test_removed_assistant_folders0')
+
+    def test_removed_assistant_folders_detect_no_keys(self, tmp_path: Path):
+        for folder in (".github", ".claude", ".opencode"):
+            (tmp_path / folder).mkdir()
+        result = detect_configured_assistants(tmp_path)
+>       assert result == []
+E       AssertionError: assert ['claude', 'o...e', 'copilot'] == []
+E         
+E         Left contains 3 more items, first extra item: 'claude'
+E         Use -v to get more diff
+
+tests/unit/test_core_workspace_asset_preservation.py:94: AssertionError
+_______ TestDetectConfiguredAssistants.test_multiple_assistants_detected _______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_core_workspace_asset_preservation.TestDetectConfiguredAssistants object at 0x7f214dec6b90>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw0/test_multiple_assistants_detec0')
+
+    def test_multiple_assistants_detected(self, tmp_path: Path):
+        (tmp_path / ".qoder").mkdir()
+        (tmp_path / ".dsh").mkdir()
+        (tmp_path / ".hermes").mkdir()
+        result = detect_configured_assistants(tmp_path)
+>       assert result == [
+            "qodercli",
+            "deepseek-harness",
+            "hermes",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert ['qoder', 'hermes'] == ['qodercli', ..., 'qoder-ide']
+E         
+E         At index 0 diff: 'qoder' != 'qodercli'
+E         Right contains 3 more items, first extra item: 'hermes'
+E         Use -v to get more diff
+
+tests/unit/test_core_workspace_asset_preservation.py:101: AssertionError
+______ TestValidationSummary.test_multiple_configured_assistants_detected ______
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <integration.test_ai_tools_validation_summary.TestValidationSummary object at 0x7fa6c1b5a590>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6c1942250>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw3/test_multiple_configured_assis0')
+
+    def test_multiple_configured_assistants_detected(self, monkeypatch, tmp_path: Path):
+        """After adding multiple assistants, all are detected."""
+        resource_root = tmp_path / "resource"
+        from fixtures.ai_tools_support import make_resource_with_skills
+    
+        make_resource_with_skills(resource_root)
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
+    
+        from specify_cli import copy_local_templates, detect_configured_assistants
+    
+        project = tmp_path / "multi-detect"
+        copy_local_templates(project, "codex", "sh")
+        copy_local_templates(project, "hermes", "sh", is_current_dir=True)
+        copy_local_templates(project, "deepseek-harness", "sh", is_current_dir=True)
+    
+        configured = detect_configured_assistants(project)
+        for expected in ["codex", "deepseek-harness", "hermes"]:
+>           assert expected in configured, f"{expected} not detected"
+E           AssertionError: deepseek-harness not detected
+E           assert 'deepseek-harness' in ['codex', 'hermes']
+
+tests/integration/test_ai_tools_validation_summary.py:48: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anchor constitution.md already exists - skipping copy to preserve existing 
+content
+Anchor features.md already exists - skipping copy to preserve existing content
+Anchor constitution.md already exists - skipping copy to preserve existing 
+content
+Anchor features.md already exists - skipping copy to preserve existing content
+______________ test_adding_hermes_preserves_existing_specify_core ______________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f36efca35d0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw1/test_adding_hermes_preserves_e0')
+ai_tools_resource_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw1/test_adding_hermes_preserves_e0/resource')
+
+    def test_adding_hermes_preserves_existing_specify_core(
+        monkeypatch, tmp_path: Path, ai_tools_resource_path: Path
+    ):
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: ai_tools_resource_path)
+    
+        project_path = tmp_path / "demo"
+        copy_local_templates(project_path, "codex", "sh")
+    
+        core_files = [
+            project_path / ".specify" / "memory" / "constitution.md",
+            project_path / ".specify" / "memory" / "features.md",
+        ]
+>       before = {str(path): _sha256(path) for path in core_files}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_hermes_init.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_hermes_init.py:60: in <dictcomp>
+    before = {str(path): _sha256(path) for path in core_files}
+                         ^^^^^^^^^^^^^
+tests/integration/test_hermes_init.py:14: in _sha256
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw1/test_adding_hermes_preserves_e0/demo/.specify/memory/constitution.md')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-agent/pytest-36957/popen-gw1/test_adding_hermes_preserves_e0/demo/.specify/memory/constitution.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+__ TestValidationSummary.test_qoder_and_dsh_folders_map_to_expected_detection __
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <integration.test_ai_tools_validation_summary.TestValidationSummary object at 0x7fa6c1b5af10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6c197a210>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw3/test_qoder_and_dsh_folders_map0')
+
+    def test_qoder_and_dsh_folders_map_to_expected_detection(
+        self, monkeypatch, tmp_path: Path
+    ):
+        """A `.qoder/` folder yields the three Qoder keys; `.dsh/` yields deepseek-harness."""
+        resource_root = tmp_path / "resource"
+        from fixtures.ai_tools_support import make_resource_with_skills
+    
+        make_resource_with_skills(resource_root)
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
+    
+        from specify_cli import copy_local_templates, detect_configured_assistants
+    
+        project = tmp_path / "qoder-dsh"
+        copy_local_templates(project, "qodercli", "sh")
+        copy_local_templates(project, "deepseek-harness", "sh", is_current_dir=True)
+    
+        configured = detect_configured_assistants(project)
+>       assert configured == [
+            "qodercli",
+            "deepseek-harness",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert [] == ['qodercli', ..., 'qoder-ide']
+E         
+E         Right contains 4 more items, first extra item: 'qodercli'
+E         Use -v to get more diff
+
+tests/integration/test_ai_tools_validation_summary.py:68: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anchor constitution.md already exists - skipping copy to preserve existing 
+content
+Anchor features.md already exists - skipping copy to preserve existing content
+__________ test_removes_legacy_removed_commands_and_keeps_user_files ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw1/test_removes_legacy_removed_co0')
+
+    @pytest.mark.contract
+    def test_removes_legacy_removed_commands_and_keeps_user_files(tmp_path):
+        """Removed-product command paths are cleaned while user commands survive."""
+        claude_commands = tmp_path / ".claude" / "commands"
+        _write(claude_commands / "speckit.specify.md")
+        _write(claude_commands / "speckit.requirements.md")
+        _write(claude_commands / "my-custom.md")
+    
+        cleanup_obsolete_framework_assets(tmp_path, "qodercli")
+    
+>       assert not (claude_commands / "speckit.specify.md").exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw1/test_removes_legacy_removed_co0/.claude/commands') / 'speckit.specify.md').exists
+
+tests/contract/test_cleanup_obsolete_assets.py:195: AssertionError
+_ TestValidationSummary.test_core_assets_detectable_in_multi_assistant_project _
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <integration.test_ai_tools_validation_summary.TestValidationSummary object at 0x7fa6c1ba5490>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6c113a4d0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw3/test_core_assets_detectable_in0')
+
+    def test_core_assets_detectable_in_multi_assistant_project(
+        self, monkeypatch, tmp_path: Path
+    ):
+        """Core asset detection works correctly in multi-assistant workspace."""
+        resource_root = tmp_path / "resource"
+        from fixtures.ai_tools_support import make_resource_with_skills
+    
+        make_resource_with_skills(resource_root)
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
+    
+        from specify_cli import (
+            copy_local_templates,
+            core_asset_relpaths,
+            detect_initialized_core_assets,
+        )
+    
+        project = tmp_path / "core-detect"
+        copy_local_templates(project, "codex", "sh")
+        copy_local_templates(project, "hermes", "sh", is_current_dir=True)
+    
+        initialized = detect_initialized_core_assets(project)
+        all_core = core_asset_relpaths()
+    
+        # After full init, most core assets should be present
+        # Note: .specify/instructions.md is generated by /speckit.instructions, not init
+        init_core = [p for p in all_core if p != ".specify/instructions.md"]
+        for path in init_core:
+>           assert path in initialized, f"Core asset {path} not detected"
+E           AssertionError: Core asset .specify/agents not detected
+E           assert '.specify/agents' in ['.specify/session', '.specify/knowledge', '.specify/templates', '.specify/scripts', '.specify/skills', '.specify/shared']
+
+tests/integration/test_ai_tools_validation_summary.py:109: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anchor constitution.md already exists - skipping copy to preserve existing 
+content
+Anchor features.md already exists - skipping copy to preserve existing content
+_________________ test_retired_claudeignore_template_is_absent _________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_retired_claudeignore_template_is_absent():
+>       assert not CLAUDE_TEMPLATE.exists(), "templates/claudeignore-template must be deleted"
+E       AssertionError: templates/claudeignore-template must be deleted
+E       assert not True
+E        +  where True = exists()
+E        +    where exists = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/templates/claudeignore-template').exists
+
+tests/contract/test_tools_domain.py:115: AssertionError
+__________ test_tool_surface_detection_is_restricted_to_existing_dirs __________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw0/test_tool_surface_detection_is0')
+
+    def test_tool_surface_detection_is_restricted_to_existing_dirs(tmp_path):
+        from specify_cli import detect_migrate_tool_surfaces
+    
+        workspace = tmp_path / "ws"
+        (workspace / ".qoder" / "commands").mkdir(parents=True)
+        (workspace / ".github" / "prompts").mkdir(parents=True)
+        surfaces = detect_migrate_tool_surfaces(workspace)
+>       assert set(surfaces) == {"qodercli", "qoder", "qoder-ide"}
+E       AssertionError: assert {'copilot', 'qoder'} == {'qoder', 'qo...', 'qodercli'}
+E         
+E         Extra items in the left set:
+E         'copilot'
+E         Extra items in the right set:
+E         'qodercli'
+E         'qoder-ide'
+E         Use -v to get more diff
+
+tests/unit/test_migrate_planner.py:298: AssertionError
+___ TestSkillsSymlinkRegression.test_qoder_family_shares_one_skills_symlink ____
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_skills_symlink_regression.TestSkillsSymlinkRegression object at 0x7f214dfa2250>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw0/test_qoder_family_shares_one_s0')
+
+    def test_qoder_family_shares_one_skills_symlink(self, tmp_path):
+        from specify_cli import _SKILLS_SYMLINK_ASSISTANTS
+    
+>       assert _SKILLS_SYMLINK_ASSISTANTS == {
+            "codex",
+            "hermes",
+            "qoder",
+            "qodercli",
+            "qoder-ide",
+        }
+E       AssertionError: assert {'claude', 'c...ode', 'qoder'} == {'codex', 'he...', 'qodercli'}
+E         
+E         Extra items in the left set:
+E         'opencode'
+E         'claude'
+E         'copilot'
+E         Extra items in the right set:
+E         'qodercli'
+E         'qoder-ide'
+E         Use -v to get more diff
+
+tests/contract/test_skills_symlink_regression.py:40: AssertionError
+__ TestRefreshIsolation.test_refresh_does_not_remove_unrelated_assistant_root __
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <integration.test_ai_tools_refresh_isolation.TestRefreshIsolation object at 0x7f818a8635d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f818a616510>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw2/test_refresh_does_not_remove_u0')
+
+    def test_refresh_does_not_remove_unrelated_assistant_root(
+        self, monkeypatch, tmp_path: Path
+    ):
+        """Refreshing one assistant must not delete another assistant's root dir."""
+        resource_root = tmp_path / "resource"
+        from fixtures.ai_tools_support import make_resource_with_skills
+    
+        make_resource_with_skills(resource_root)
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
+    
+        from specify_cli import copy_local_templates
+    
+        project = tmp_path / "keep-test"
+        copy_local_templates(project, "qodercli", "sh")
+        copy_local_templates(project, "deepseek-harness", "sh", is_current_dir=True)
+    
+>       assert (project / ".qoder").is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = (PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw2/test_refresh_does_not_remove_u0/keep-test') / '.qoder').is_dir
+
+tests/integration/test_ai_tools_refresh_isolation.py:71: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anchor constitution.md already exists - skipping copy to preserve existing 
+content
+Anchor features.md already exists - skipping copy to preserve existing content
+___ TestRefreshIsolation.test_custom_command_file_is_not_deleted_by_refresh ____
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <integration.test_ai_tools_refresh_isolation.TestRefreshIsolation object at 0x7f818a863c10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8189fc4710>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw2/test_custom_command_file_is_no0')
+
+    def test_custom_command_file_is_not_deleted_by_refresh(
+        self, monkeypatch, tmp_path: Path
+    ):
+        """A user-modified assistant command file must survive a refresh.
+    
+        Scope note: refresh regenerates command files from the templates, so the
+        *content* is overwritten by design and is deliberately not asserted here.
+        What is load-bearing is that the refresh does not remove the file (or the
+        user's customization with it) — a deletion would be silent data loss.
+        """
+        resource_root = tmp_path / "resource"
+        from fixtures.ai_tools_support import make_resource_with_skills
+    
+        make_resource_with_skills(resource_root)
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource_root)
+    
+        from specify_cli import copy_local_templates
+    
+        project = tmp_path / "workspace"
+        copy_local_templates(project, "qodercli", "sh")
+    
+        cmd_path = project / ".qoder" / "commands" / "speckit.requirements.md"
+>       assert cmd_path.exists(), "Command file not generated"
+E       AssertionError: Command file not generated
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/tmp/pytest-of-agent/pytest-36957/popen-gw2/test_custom_command_file_is_no0/workspace/.qoder/commands/speckit.requirements.md').exists
+
+tests/integration/test_ai_tools_refresh_isolation.py:105: AssertionError
+____________ test_fanout_enumeration_matches_banner_and_regen_dirs _____________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fanout_enumeration_matches_banner_and_regen_dirs():
+        from specify_cli import _ASSISTANT_COMMAND_DIRS, _ASSISTANT_EXTENSIONS
+    
+        templates = sorted((ROOT / "templates" / "commands").glob("*.md"))
+        assert templates, "no command templates found under templates/commands/"
+        compiled_templates = [
+            path for path in templates
+            if "AUTO-GENERATED by probe-utils.py" in path.read_text(encoding="utf-8")
+        ]
+        assert compiled_templates, "no command template carries the AUTO-GENERATED banner"
+    
+        skills = sorted(
+            list((ROOT / "skills" / "internal").glob("*/SKILL.md"))
+            + list((ROOT / "skills" / "external").glob("*/SKILL.md"))
+        )
+        compiled_skills = [
+            path for path in skills
+            if "AUTO-GENERATED by probe-utils.py" in path.read_text(encoding="utf-8")
+        ]
+        assert compiled_skills, "no skill SKILL.md carries the AUTO-GENERATED banner"
+    
+        live_tool_dirs = {
+            agent: ROOT / rel
+            for agent, rel in _ASSISTANT_COMMAND_DIRS.items()
+            if (ROOT / rel).is_dir()
+        }
+>       assert set(live_tool_dirs.values()) == {
+            ROOT / ".qoder" / "commands",
+        }, "regen-command-copies.py tool directories drifted"
+E       AssertionError: regen-command-copies.py tool directories drifted
+E       assert {PosixPath('/...er/commands')} == {PosixPath('/...er/commands')}
+E         
+E         Extra items in the left set:
+E         PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.github/prompts')
+E         PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.claude/commands')
+E         PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.opencode/command')
+E         Use -v to get more diff
+
+tests/contract/test_checklist_gate.py:474: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_tool_mapping.py::test_m8_qoder_shared_mapping_emits_common_fields_only
+FAILED tests/unit/test_ai_tools_support_matrix.py::TestAssistantProfileUniqueness::test_agent_config_folder_uniqueness
+FAILED tests/unit/test_tier_classification.py::test_tier_assignment_covers_exactly_the_official_assistants
+FAILED tests/contract/test_codex_init_contract.py::test_official_support_set_is_closed_six_keys_in_order
+FAILED tests/unit/test_ai_tools_support_matrix.py::TestAssistantProfileUniqueness::test_six_official_assistants
+FAILED tests/contract/test_codex_init_contract.py::test_shared_support_maps_reflect_the_six_key_contract
+FAILED tests/contract/test_capability_matrix_contract.py::test_audit_contains_hermes_and_deepseek_harness_for_all_dimensions
+FAILED tests/contract/test_hermes_init_contract.py::test_official_support_set_and_shared_maps_are_six_key_closed
+FAILED tests/unit/test_init_summary_tiers.py::test_set_configured_assistants_populates_tiers
+FAILED tests/unit/test_tier_classification.py::test_tier1_tools_profile_tier
+FAILED tests/contract/test_tool_mapping.py::test_m1_render_annotated_split - ...
+FAILED tests/unit/test_ai_tools_support_matrix.py::TestAssistantProfile::test_deepseek_harness_does_not_require_cli
+FAILED tests/contract/test_tool_mapping.py::test_m2_annotated_rows_carry_rationale
+FAILED tests/unit/test_ai_tools_support_matrix.py::TestAssistantProfile::test_qoder_desktop_and_ide_do_not_require_cli
+FAILED tests/contract/test_tool_mapping.py::test_m3_target_dir_matrix - KeyEr...
+FAILED tests/contract/test_tool_mapping.py::test_m4_every_render_key_has_an_explicit_rule
+FAILED tests/contract/test_tool_mapping.py::test_m6_unmapped_rules_are_none_not_guesses
+FAILED tests/unit/test_ai_tools_support_matrix.py::TestAssistantProfile::test_qodercli_requires_cli
+FAILED tests/unit/test_core_workspace_asset_preservation.py::TestDetectConfiguredAssistants::test_qoder_folder_detects_the_family_three_keys
+FAILED tests/unit/test_core_workspace_asset_preservation.py::TestDetectConfiguredAssistants::test_deepseek_harness_folder_detected
+FAILED tests/unit/test_core_workspace_asset_preservation.py::TestDetectConfiguredAssistants::test_removed_assistant_folders_detect_no_keys
+FAILED tests/unit/test_core_workspace_asset_preservation.py::TestDetectConfiguredAssistants::test_multiple_assistants_detected
+FAILED tests/integration/test_ai_tools_validation_summary.py::TestValidationSummary::test_multiple_configured_assistants_detected
+FAILED tests/integration/test_hermes_init.py::test_adding_hermes_preserves_existing_specify_core
+FAILED tests/integration/test_ai_tools_validation_summary.py::TestValidationSummary::test_qoder_and_dsh_folders_map_to_expected_detection
+FAILED tests/contract/test_cleanup_obsolete_assets.py::test_removes_legacy_removed_commands_and_keeps_user_files
+FAILED tests/integration/test_ai_tools_validation_summary.py::TestValidationSummary::test_core_assets_detectable_in_multi_assistant_project
+FAILED tests/contract/test_tools_domain.py::test_retired_claudeignore_template_is_absent
+FAILED tests/unit/test_migrate_planner.py::test_tool_surface_detection_is_restricted_to_existing_dirs
+FAILED tests/contract/test_skills_symlink_regression.py::TestSkillsSymlinkRegression::test_qoder_family_shares_one_skills_symlink
+FAILED tests/integration/test_ai_tools_refresh_isolation.py::TestRefreshIsolation::test_refresh_does_not_remove_unrelated_assistant_root
+FAILED tests/integration/test_ai_tools_refresh_isolation.py::TestRefreshIsolation::test_custom_command_file_is_not_deleted_by_refresh
+FAILED tests/contract/test_checklist_gate.py::test_fanout_enumeration_matches_banner_and_regen_dirs
+33 failed, 173 passed, 8 warnings in 3.31s
+finished_at: 2026-12-24T06:28:02Z
+PKG1_REPIN_REDCHECK_RC=1

@@ -121,7 +121,7 @@ def test_init_seeds_the_policy_template_when_absent(monkeypatch, tmp_path):
     resource = _resource(tmp_path)
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     seeded = project / STATE_REL
     assert seeded.is_file(), "init must seed .specify/workflow/git.md when absent"
@@ -137,7 +137,7 @@ def test_init_never_overwrites_an_existing_policy(monkeypatch, tmp_path):
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
     project = tmp_path / "proj"
     _state_file(project, "# user policy\n")
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
     assert (project / STATE_REL).read_text(encoding="utf-8") == "# user policy\n"
 
 
@@ -145,7 +145,7 @@ def test_init_without_the_template_creates_nothing(monkeypatch, tmp_path):
     resource = _resource(tmp_path, with_workflow_template=False)
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
     assert not (project / STATE_REL).exists()
 
 

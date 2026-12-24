@@ -18,8 +18,8 @@ from specify_cli import (
     get_assistant_profile,
 )
 
-TIER1_KEYS = {"claude", "codex", "qoder", "opencode"}
-TIER2_KEYS = {"hermes", "copilot"}
+TIER1_KEYS = {"codex", "qodercli"}
+TIER2_KEYS = {"deepseek-harness", "hermes", "qoder", "qoder-ide"}
 
 
 def test_tier_assignment_covers_exactly_the_official_assistants():

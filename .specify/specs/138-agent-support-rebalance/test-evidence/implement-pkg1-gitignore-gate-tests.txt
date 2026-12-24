@@ -1,0 +1,1 @@
+{"command": "gitignore-gate.py classify (pkg1 tests group)", "candidate_count": 39, "verdicts": {"intended": 39}, "denied": [], "rc": 0}

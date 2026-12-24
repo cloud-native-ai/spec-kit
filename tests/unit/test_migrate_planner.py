@@ -83,8 +83,8 @@ def test_dimension_tokens_keep_the_097_prefix_and_match_the_105_extension():
 
 
 def test_item_id_is_sha1_prefix_of_dimension_and_target():
-    item = _item(dimension="compat-links", target="CLAUDE.md")
-    expected = hashlib.sha1(b"compat-links|CLAUDE.md").hexdigest()[:12]
+    item = _item(dimension="compat-links", target="AGENTS.md")
+    expected = hashlib.sha1(b"compat-links|AGENTS.md").hexdigest()[:12]
     assert item.id == expected
 
 
@@ -146,7 +146,7 @@ def test_text_and_json_envelopes_carry_the_same_items():
             _item(dimension="templates-generated", target=".specify/templates/a.md"),
             _item(
                 dimension="compat-links",
-                target="CLAUDE.md",
+                target="AGENTS.md",
                 current="missing",
                 expected="symlink -> .specify/instructions.md",
                 disposition="write",
@@ -173,7 +173,7 @@ def test_refuse_item_requires_reason_naming_both_candidates():
     with pytest.raises(ValueError):
         MigrateItem(
             dimension="compat-links",
-            target=".github/skills",
+            target=".qoder/skills",
             current="exists-differs (regular directory)",
             expected="symlink -> .specify/skills",
             disposition="refuse",
@@ -183,7 +183,7 @@ def test_refuse_item_requires_reason_naming_both_candidates():
     with pytest.raises(ValueError):
         MigrateItem(
             dimension="compat-links",
-            target=".github/skills",
+            target=".qoder/skills",
             current="exists-differs (regular directory)",
             expected="symlink -> .specify/skills",
             disposition="refuse",
@@ -192,7 +192,7 @@ def test_refuse_item_requires_reason_naming_both_candidates():
 
     item = make_refuse_item(
         "compat-links",
-        ".github/skills",
+        ".qoder/skills",
         current="exists-differs (regular directory)",
         expected="symlink -> .specify/skills",
     )
@@ -295,9 +295,9 @@ def test_tool_surface_detection_is_restricted_to_existing_dirs(tmp_path):
     (workspace / ".qoder" / "commands").mkdir(parents=True)
     (workspace / ".github" / "prompts").mkdir(parents=True)
     surfaces = detect_migrate_tool_surfaces(workspace)
-    assert set(surfaces) == {"qoder", "copilot"}
-    assert surfaces["qoder"] == ".qoder/commands"
-    assert surfaces["copilot"] == ".github/prompts"
+    assert set(surfaces) == {"qodercli", "qoder", "qoder-ide"}
+    for assistant in ("qodercli", "qoder", "qoder-ide"):
+        assert surfaces[assistant] == ".qoder/commands"
 
 
 def test_script_variant_detected_from_existing_copies(tmp_path):

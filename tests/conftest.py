@@ -58,18 +58,6 @@ def qoder_support_surface_files(repo_root: Path) -> list[Path]:
 
 
 @pytest.fixture
-def claude_support_surface_files(repo_root: Path) -> list[Path]:
-    return [
-        repo_root / "README.md",
-        repo_root / "docs" / "tutorials" / "installation.md",
-        repo_root / ".specify" / "constitution.md",
-        repo_root / "templates" / "plan-template.md",
-        repo_root / "templates" / "instructions-template.md",
-        repo_root / "templates" / "commands" / "agents.md",
-    ]
-
-
-@pytest.fixture
 def qoder_minimal_resource_path(tmp_path: Path) -> Path:
     resource_root = tmp_path / "resource"
     (resource_root / "templates" / "commands").mkdir(parents=True)
@@ -79,37 +67,6 @@ def qoder_minimal_resource_path(tmp_path: Path) -> Path:
     )
     (resource_root / "templates" / "execution-config-defaults.yaml").write_text(
         "cli: qodercli\nmodel: fixture-model\n", encoding="utf-8"
-    )
-    (resource_root / "seed").mkdir(parents=True)
-    (resource_root / "seed" / "constitution.md").write_text(
-        "# Constitution", encoding="utf-8"
-    )
-    (resource_root / "seed" / "features.md").write_text(
-        "# Features", encoding="utf-8"
-    )
-    # The packaged seed carries the two memory-tier placeholders (Feature 105 C-7).
-    for tier in ("session", "knowledge"):
-        (resource_root / "seed" / tier).mkdir(parents=True)
-        (resource_root / "seed" / tier / ".gitkeep").touch()
-    (resource_root / "scripts").mkdir(parents=True)
-    (resource_root / "skills").mkdir(parents=True)
-    return resource_root
-
-
-@pytest.fixture
-def claude_minimal_resource_path(tmp_path: Path) -> Path:
-    resource_root = tmp_path / "resource"
-    (resource_root / "templates" / "commands").mkdir(parents=True)
-    (resource_root / "templates" / "commands" / "requirements.md").write_text(
-        "# [COMMAND_NAME]\n\nAgent: [AGENT_NAME]\nArgs: [ARGUMENTS]",
-        encoding="utf-8",
-    )
-    (resource_root / "templates" / "execution-config-defaults.yaml").write_text(
-        "cli: qodercli\nmodel: fixture-model\n", encoding="utf-8"
-    )
-    (resource_root / "templates" / "claudeignore-template").write_text(
-        "__pycache__/\n.venv/\n!.specify/specs/\n",
-        encoding="utf-8",
     )
     (resource_root / "seed").mkdir(parents=True)
     (resource_root / "seed" / "constitution.md").write_text(

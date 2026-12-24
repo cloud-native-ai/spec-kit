@@ -417,7 +417,7 @@ def test_fresh_init_distribution_receives_updated_assets(monkeypatch, tmp_path):
 
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: ROOT)
     project = tmp_path / "fresh-project"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     template = project / ".specify" / "templates" / "checklist-template.md"
     assert template.is_file(), "fresh init project lacks .specify/templates/checklist-template.md"
@@ -472,9 +472,6 @@ def test_fanout_enumeration_matches_banner_and_regen_dirs():
         if (ROOT / rel).is_dir()
     }
     assert set(live_tool_dirs.values()) == {
-        ROOT / ".claude" / "commands",
-        ROOT / ".github" / "prompts",
-        ROOT / ".opencode" / "command",
         ROOT / ".qoder" / "commands",
     }, "regen-command-copies.py tool directories drifted"
 

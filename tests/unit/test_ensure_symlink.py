@@ -16,9 +16,9 @@ def workspace(tmp_path):
 
 def test_fresh_create(workspace):
     """Symlink is created when nothing exists at the target path."""
-    ensure_specify_symlink(workspace, ".github", "skills")
+    ensure_specify_symlink(workspace, ".codex", "skills")
 
-    link = workspace / ".github" / "skills"
+    link = workspace / ".codex" / "skills"
     assert link.is_symlink()
     assert link.resolve() == (workspace / ".specify" / "skills").resolve()
 
@@ -34,11 +34,11 @@ def test_fresh_create_agents(workspace):
 
 def test_existing_correct_symlink_is_noop(workspace):
     """When the symlink already points to the right target, do nothing."""
-    ensure_specify_symlink(workspace, ".github", "skills")
-    link = workspace / ".github" / "skills"
+    ensure_specify_symlink(workspace, ".codex", "skills")
+    link = workspace / ".codex" / "skills"
     first_stat = os.lstat(link)
 
-    ensure_specify_symlink(workspace, ".github", "skills")
+    ensure_specify_symlink(workspace, ".codex", "skills")
     second_stat = os.lstat(link)
 
     assert link.is_symlink()
@@ -47,13 +47,13 @@ def test_existing_correct_symlink_is_noop(workspace):
 
 def test_existing_stale_symlink_is_relinked(workspace):
     """When symlink points to wrong target, replace it."""
-    agent_dir = workspace / ".github"
+    agent_dir = workspace / ".codex"
     agent_dir.mkdir(parents=True, exist_ok=True)
     stale_target = workspace / "elsewhere"
     stale_target.mkdir()
     (agent_dir / "skills").symlink_to(stale_target)
 
-    ensure_specify_symlink(workspace, ".github", "skills")
+    ensure_specify_symlink(workspace, ".codex", "skills")
 
     link = agent_dir / "skills"
     assert link.is_symlink()
@@ -62,12 +62,12 @@ def test_existing_stale_symlink_is_relinked(workspace):
 
 def test_existing_regular_directory_is_migrated(workspace):
     """When a regular directory exists, its content is migrated to .specify/ and replaced with a symlink."""
-    agent_dir = workspace / ".github"
+    agent_dir = workspace / ".codex"
     regular_dir = agent_dir / "agents"
     regular_dir.mkdir(parents=True)
     (regular_dir / "legacy-agent.agent.md").write_text("legacy content")
 
-    ensure_specify_symlink(workspace, ".github", "agents")
+    ensure_specify_symlink(workspace, ".codex", "agents")
 
     link = agent_dir / "agents"
     assert link.is_symlink()
@@ -79,17 +79,17 @@ def test_existing_regular_directory_is_migrated(workspace):
 
 def test_creates_parent_directories(workspace):
     """Tool directory and .specify/ subdirectory are auto-created."""
-    ensure_specify_symlink(workspace, ".opencode", "agents")
+    ensure_specify_symlink(workspace, ".hermes", "agents")
 
-    assert (workspace / ".opencode").is_dir()
+    assert (workspace / ".hermes").is_dir()
     assert (workspace / ".specify" / "agents").is_dir()
-    assert (workspace / ".opencode" / "agents").is_symlink()
+    assert (workspace / ".hermes" / "agents").is_symlink()
 
 
 def test_relative_symlink_path(workspace):
     """Symlink uses a relative path, not absolute."""
-    ensure_specify_symlink(workspace, ".github", "skills")
+    ensure_specify_symlink(workspace, ".codex", "skills")
 
-    link = workspace / ".github" / "skills"
+    link = workspace / ".codex" / "skills"
     raw_target = os.readlink(link)
     assert not os.path.isabs(raw_target)

@@ -183,16 +183,18 @@ def test_symlinked_obsolete_skill_is_not_deleted(tmp_path):
 
 
 @pytest.mark.contract
-def test_respects_agent_specific_command_extension(tmp_path):
-    """copilot commands use the speckit.<stem>.prompt.md naming under .github/prompts."""
-    prompts = tmp_path / ".github" / "prompts"
-    _write(prompts / "speckit.specify.prompt.md")
-    _write(prompts / "speckit.requirements.prompt.md")
+def test_removes_legacy_removed_commands_and_keeps_user_files(tmp_path):
+    """Removed-product command paths are cleaned while user commands survive."""
+    claude_commands = tmp_path / ".claude" / "commands"
+    _write(claude_commands / "speckit.specify.md")
+    _write(claude_commands / "speckit.requirements.md")
+    _write(claude_commands / "my-custom.md")
 
-    cleanup_obsolete_framework_assets(tmp_path, "copilot")
+    cleanup_obsolete_framework_assets(tmp_path, "qodercli")
 
-    assert not (prompts / "speckit.specify.prompt.md").exists()
-    assert (prompts / "speckit.requirements.prompt.md").exists()
+    assert not (claude_commands / "speckit.specify.md").exists()
+    assert not (claude_commands / "speckit.requirements.md").exists()
+    assert (claude_commands / "my-custom.md").exists()
 
 
 @pytest.mark.contract

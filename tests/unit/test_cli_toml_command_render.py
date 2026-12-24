@@ -54,7 +54,7 @@ def _generate_toml(
         specify_cli, "MODULE_DIR", tmp_path / "pkg" / "specify_cli"
     )
     out = tmp_path / "out"
-    specify_cli.generate_commands("claude", "toml", "$ARGUMENTS", out, "sh")
+    specify_cli.generate_commands("codex", "toml", "$ARGUMENTS", out, "sh")
     return (out / f"speckit.{name}.toml").read_text(encoding="utf-8")
 
 

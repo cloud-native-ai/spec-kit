@@ -28,7 +28,7 @@ class TestPartialCoreRepair:
         (project / ".specify" / "scripts").mkdir(parents=True)
         # templates/ is intentionally missing
 
-        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+        copy_local_templates(project, "codex", "sh", is_current_dir=True)
 
         assert (project / ".specify" / "templates").is_dir(), "templates/ not created"
 
@@ -47,7 +47,7 @@ class TestPartialCoreRepair:
         (project / ".specify" / "session").mkdir(parents=True)
         (project / ".specify" / "templates").mkdir(parents=True)
 
-        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+        copy_local_templates(project, "codex", "sh", is_current_dir=True)
 
         assert (project / ".specify" / "scripts").is_dir(), "scripts/ not created"
 
@@ -66,7 +66,7 @@ class TestPartialCoreRepair:
         (project / ".specify" / "scripts").mkdir(parents=True)
         (project / ".specify" / "templates").mkdir(parents=True)
 
-        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+        copy_local_templates(project, "codex", "sh", is_current_dir=True)
 
         assert (project / ".specify" / "session").is_dir(), "session/ not created"
 
@@ -90,7 +90,7 @@ class TestPartialCoreRepair:
         )
 
         # scripts and templates are missing
-        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+        copy_local_templates(project, "codex", "sh", is_current_dir=True)
 
         const = (project / ".specify" / "session" / "notes.md").read_text(
             encoding="utf-8"

@@ -36,18 +36,18 @@ class TestInitializationResultSummary:
 
     def test_add_conflict(self):
         s = InitializationResultSummary()
-        s.add_conflict(".claude/commands/custom.md")
-        assert ".claude/commands/custom.md" in s.conflicts
+        s.add_conflict(".qoder/commands/custom.md")
+        assert ".qoder/commands/custom.md" in s.conflicts
 
     def test_add_attention(self):
         s = InitializationResultSummary()
-        s.add_attention("Claude Code CLI not found")
-        assert "Claude Code CLI not found" in s.attention_required
+        s.add_attention("Qoder CLI not found")
+        assert "Qoder CLI not found" in s.attention_required
 
     def test_set_configured_assistants(self):
         s = InitializationResultSummary()
-        s.set_configured_assistants(["copilot", "claude"])
-        assert s.configured_assistants == ["copilot", "claude"]
+        s.set_configured_assistants(["codex", "qodercli"])
+        assert s.configured_assistants == ["codex", "qodercli"]
 
     def test_to_dict_includes_all_categories(self):
         s = InitializationResultSummary()
@@ -57,7 +57,7 @@ class TestInitializationResultSummary:
         s.add_preserved("d")
         s.add_conflict("e")
         s.add_attention("warning")
-        s.set_configured_assistants(["copilot"])
+        s.set_configured_assistants(["codex"])
 
         d = s.to_dict()
         assert d["created"] == ["a"]
@@ -66,7 +66,7 @@ class TestInitializationResultSummary:
         assert d["preserved"] == ["d"]
         assert d["conflicts"] == ["e"]
         assert d["attention_required"] == ["warning"]
-        assert d["configured_assistants"] == ["copilot"]
+        assert d["configured_assistants"] == ["codex"]
 
     def test_render_rich_contains_categories(self):
         s = InitializationResultSummary()

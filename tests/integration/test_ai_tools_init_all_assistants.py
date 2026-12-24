@@ -18,16 +18,16 @@ pytestmark = pytest.mark.integration
 
 
 def _extensions_for(assistant: str) -> list:
-    """Return the expected file extensions for a given assistant."""
+    """Return the expected command file extensions for a given assistant."""
     ext_map = {
-        "copilot": ".prompt.md",
-        "claude": ".md",
-        "opencode": ".md",
-        "qoder": ".md",
         "codex": ".md",
+        "qodercli": ".md",
+        "deepseek-harness": "SKILL.md",
         "hermes": ".md",
+        "qoder": ".md",
+        "qoder-ide": ".md",
     }
-    return [ext_map.get(assistant, ".md")]
+    return [ext_map[assistant]]
 
 
 class TestAllAssistantsInit:
@@ -107,6 +107,14 @@ class TestAllAssistantsInit:
             assert cmd_dir.is_dir(), (
                 f"[{assistant}] command directory {cmd_dir_rel} not created"
             )
+
+            if profile["command_format"] == "SKILL.md":
+                # DeepSeek Harness ships user-invocable skill bundles, not flat files.
+                bundles = sorted(cmd_dir.glob("speckit-*/SKILL.md"))
+                assert len(bundles) >= 3, (
+                    f"[{assistant}] only {len(bundles)} SKILL.md bundles in {cmd_dir_rel}"
+                )
+                continue
 
             # At least a few command files should exist
             cmd_files = list(cmd_dir.iterdir())

@@ -70,3 +70,45 @@ def test_contract_file_lists_codex():
     content = CONTRACT.read_text(encoding="utf-8")
     assert "codex" in content
     assert "/projects/init:" in content
+
+
+def test_official_support_set_is_closed_six_keys_in_order():
+    assert list(_OFFICIAL_ASSISTANT_KEYS) == [
+        "codex",
+        "qodercli",
+        "deepseek-harness",
+        "hermes",
+        "qoder",
+        "qoder-ide",
+    ]
+    assert set(AGENT_CONFIG) == set(_OFFICIAL_ASSISTANT_KEYS)
+    for removed in ("claude", "copilot", "opencode"):
+        assert removed not in AGENT_CONFIG
+        assert removed not in _OFFICIAL_ASSISTANT_KEYS
+
+
+def test_shared_support_maps_reflect_the_six_key_contract():
+    from specify_cli import (
+        _ASSISTANT_TIERS,
+        _IGNORE_FILE_MAP,
+        _INSTRUCTIONS_FILE_MAP,
+        _SKILLS_SYMLINK_ASSISTANTS,
+    )
+
+    assert _INSTRUCTIONS_FILE_MAP == {
+        "codex": "AGENTS.md",
+        "qodercli": "AGENTS.md",
+        "deepseek-harness": "AGENTS.md",
+        "hermes": "HERMES.md",
+        "qoder-ide": "AGENTS.md",
+    }
+    assert _IGNORE_FILE_MAP == {"codex": ".codexignore"}
+    assert _SKILLS_SYMLINK_ASSISTANTS == {
+        "codex",
+        "hermes",
+        "qoder",
+        "qodercli",
+        "qoder-ide",
+    }
+    assert _ASSISTANT_TIERS["codex"] == "tier1"
+    assert _ASSISTANT_TIERS["qodercli"] == "tier1"

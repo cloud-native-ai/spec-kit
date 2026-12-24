@@ -86,7 +86,7 @@ def test_upgrade_end_state_over_flat_internal_install(monkeypatch, tmp_path: Pat
     _build_old_install(project)
 
     # Real upgrade path: the engine's own copy order is exercised end-to-end.
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     skills = project / ".specify" / "skills"
 

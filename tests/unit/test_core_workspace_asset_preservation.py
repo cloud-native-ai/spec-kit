@@ -77,16 +77,31 @@ class TestDetectConfiguredAssistants:
         result = detect_configured_assistants(tmp_path)
         assert result == []
 
-    def test_copilot_folder_detected(self, tmp_path: Path):
-        (tmp_path / ".github").mkdir()
+    def test_qoder_folder_detects_the_family_three_keys(self, tmp_path: Path):
+        (tmp_path / ".qoder").mkdir()
         result = detect_configured_assistants(tmp_path)
-        assert "copilot" in result
+        assert result == ["qodercli", "qoder", "qoder-ide"]
+
+    def test_deepseek_harness_folder_detected(self, tmp_path: Path):
+        (tmp_path / ".dsh").mkdir()
+        result = detect_configured_assistants(tmp_path)
+        assert result == ["deepseek-harness"]
+
+    def test_removed_assistant_folders_detect_no_keys(self, tmp_path: Path):
+        for folder in (".github", ".claude", ".opencode"):
+            (tmp_path / folder).mkdir()
+        result = detect_configured_assistants(tmp_path)
+        assert result == []
 
     def test_multiple_assistants_detected(self, tmp_path: Path):
-        (tmp_path / ".github").mkdir()
-        (tmp_path / ".claude").mkdir()
+        (tmp_path / ".qoder").mkdir()
+        (tmp_path / ".dsh").mkdir()
         (tmp_path / ".hermes").mkdir()
         result = detect_configured_assistants(tmp_path)
-        assert "copilot" in result
-        assert "claude" in result
-        assert "hermes" in result
+        assert result == [
+            "qodercli",
+            "deepseek-harness",
+            "hermes",
+            "qoder",
+            "qoder-ide",
+        ]

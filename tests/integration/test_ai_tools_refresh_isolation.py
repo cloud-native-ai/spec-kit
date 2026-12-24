@@ -16,7 +16,7 @@ pytestmark = pytest.mark.integration
 
 
 class TestRefreshIsolation:
-    def test_refresh_claude_does_not_affect_copilot(self, monkeypatch, tmp_path: Path):
+    def test_refresh_hermes_does_not_affect_codex(self, monkeypatch, tmp_path: Path):
         """Refreshing one assistant must leave other assistant roots untouched."""
         resource_root = tmp_path / "resource"
         from fixtures.ai_tools_support import make_resource_with_skills
@@ -27,29 +27,29 @@ class TestRefreshIsolation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "refresh-test"
-        copy_local_templates(project, "copilot", "sh")
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        copy_local_templates(project, "codex", "sh")
+        copy_local_templates(project, "hermes", "sh", is_current_dir=True)
 
-        # Snapshot copilot root
-        copilot_files_before = sorted(
+        # Snapshot codex root
+        codex_files_before = sorted(
             str(p.relative_to(project))
-            for p in (project / ".github").rglob("*")
+            for p in (project / ".codex").rglob("*")
             if p.is_file()
         )
 
-        # Refresh claude
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        # Refresh hermes
+        copy_local_templates(project, "hermes", "sh", is_current_dir=True)
 
-        copilot_files_after = sorted(
+        codex_files_after = sorted(
             str(p.relative_to(project))
-            for p in (project / ".github").rglob("*")
+            for p in (project / ".codex").rglob("*")
             if p.is_file()
         )
 
-        # Copilot files must be exactly the same
-        assert copilot_files_before == copilot_files_after, (
-            f"Copilot root changed after claude refresh:\n"
-            f"before={copilot_files_before}\nafter={copilot_files_after}"
+        # Codex files must be exactly the same
+        assert codex_files_before == codex_files_after, (
+            f"Codex root changed after hermes refresh:\n"
+            f"before={codex_files_before}\nafter={codex_files_after}"
         )
 
     def test_refresh_does_not_remove_unrelated_assistant_root(
@@ -65,19 +65,19 @@ class TestRefreshIsolation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "keep-test"
-        copy_local_templates(project, "qoder", "sh")
-        copy_local_templates(project, "opencode", "sh", is_current_dir=True)
+        copy_local_templates(project, "qodercli", "sh")
+        copy_local_templates(project, "deepseek-harness", "sh", is_current_dir=True)
 
         assert (project / ".qoder").is_dir()
-        assert (project / ".opencode").is_dir()
+        assert (project / ".dsh").is_dir()
 
-        # Refresh qoder
-        copy_local_templates(project, "qoder", "sh", is_current_dir=True)
+        # Refresh qodercli
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
         # Both roots still present
-        assert (project / ".qoder").is_dir(), "qoder root removed after refresh"
-        assert (project / ".opencode").is_dir(), (
-            "opencode root removed after qoder refresh"
+        assert (project / ".qoder").is_dir(), "qodercli root removed after refresh"
+        assert (project / ".dsh").is_dir(), (
+            "deepseek-harness root removed after qodercli refresh"
         )
 
     def test_custom_command_file_is_not_deleted_by_refresh(
@@ -99,16 +99,16 @@ class TestRefreshIsolation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "workspace"
-        copy_local_templates(project, "claude", "sh")
+        copy_local_templates(project, "qodercli", "sh")
 
-        cmd_path = project / ".claude" / "commands" / "speckit.requirements.md"
+        cmd_path = project / ".qoder" / "commands" / "speckit.requirements.md"
         assert cmd_path.exists(), "Command file not generated"
         cmd_path.write_text(
             "# Custom requirements command\n\nUser customization.", encoding="utf-8"
         )
 
         # Re-run init (refresh)
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
         assert cmd_path.exists(), "Custom command was deleted"
 
@@ -133,7 +133,7 @@ class TestRefreshIsolation:
         user_file.write_text('# custom\n', encoding="utf-8")
 
         # Add another assistant - user file in original assistant dir should survive
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
         assert user_file.exists(), (
             "User file was deleted from other assistant directory"
@@ -153,24 +153,24 @@ class TestRefreshIsolation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "workspace"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "codex", "sh")
 
-        # Count files in .github/
-        github_files_before = sorted(
+        # Count files in .codex/
+        codex_files_before = sorted(
             str(p.relative_to(project))
-            for p in (project / ".github").rglob("*")
+            for p in (project / ".codex").rglob("*")
             if p.is_file()
         )
 
-        # Add qoder
-        copy_local_templates(project, "qoder", "sh", is_current_dir=True)
+        # Add qodercli
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
-        github_files_after = sorted(
+        codex_files_after = sorted(
             str(p.relative_to(project))
-            for p in (project / ".github").rglob("*")
+            for p in (project / ".codex").rglob("*")
             if p.is_file()
         )
 
-        # All original .github/ files should still exist
-        for f in github_files_before:
-            assert f in github_files_after, f"File {f} was removed from .github/"
+        # All original .codex/ files should still exist
+        for f in codex_files_before:
+            assert f in codex_files_after, f"File {f} was removed from .codex/"

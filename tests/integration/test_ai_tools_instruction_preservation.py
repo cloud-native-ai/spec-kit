@@ -31,7 +31,7 @@ class TestInstructionPreservation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "workspace"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "codex", "sh")
 
         # Create user-customized instructions
         instr_path = project / ".specify" / "instructions.md"
@@ -40,18 +40,18 @@ class TestInstructionPreservation:
             "# Custom AI Instructions\n\nUser specific content.", encoding="utf-8"
         )
 
-        # Add claude assistant
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        # Add qodercli assistant
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
         # Verify instructions preserved
         content = instr_path.read_text(encoding="utf-8")
         assert "Custom AI Instructions" in content
         assert "User specific content" in content
 
-    def test_copilot_instructions_preserved_on_assistant_add(
+    def test_supported_compat_instructions_preserved_on_assistant_add(
         self, monkeypatch, tmp_path: Path
     ):
-        """Adding a second assistant must not overwrite .github/copilot-instructions.md."""
+        """Adding a second assistant must not overwrite a supported compatibility file."""
         resource_root = tmp_path / "resource"
         from fixtures.ai_tools_support import make_resource_with_skills
 
@@ -61,19 +61,19 @@ class TestInstructionPreservation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "workspace"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "codex", "sh")
 
-        # Create user-customized copilot instructions
-        instr_path = project / ".github" / "copilot-instructions.md"
+        # Create user-customized supported compatibility instructions
+        instr_path = project / "HERMES.md"
         instr_path.parent.mkdir(parents=True, exist_ok=True)
         instr_path.write_text(
             "# Custom Copilot Instructions\n\nDo not override.", encoding="utf-8"
         )
 
-        # Add qoder
-        copy_local_templates(project, "qoder", "sh", is_current_dir=True)
+        # Add qodercli
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
-        # Verify copilot instructions preserved
+        # Verify compatibility instructions preserved
         assert instr_path.exists()
         content = instr_path.read_text(encoding="utf-8")
         assert "Do not override" in content
@@ -89,20 +89,20 @@ class TestInstructionPreservation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "workspace"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "codex", "sh")
 
-        # Create several compatibility instruction files
+        # Create several supported compatibility instruction files
         files = {
-            ".github/copilot-instructions.md": "# Copilot rules",
-            "CLAUDE.md": "# Claude rules",
+            "HERMES.md": "# Hermes rules",
+            "AGENTS.md": "# Agents rules",
         }
         for path, content in files.items():
             f = project / path
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(content, encoding="utf-8")
 
-        # Add claude - should not overwrite CLAUDE.md
-        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+        # Add qodercli - should not overwrite the compatibility files
+        copy_local_templates(project, "qodercli", "sh", is_current_dir=True)
 
         # Verify all files preserved
         for path, expected in files.items():
@@ -126,7 +126,7 @@ class TestInstructionPreservation:
         from specify_cli import copy_local_templates
 
         project = tmp_path / "workspace"
-        copy_local_templates(project, "copilot", "sh")
+        copy_local_templates(project, "codex", "sh")
 
         features_path = project / ".specify" / "features.md"
         assert features_path.exists()
@@ -135,8 +135,8 @@ class TestInstructionPreservation:
         custom_content = "# Custom Features\n\nUser-modified content.\n"
         features_path.write_text(custom_content, encoding="utf-8")
 
-        # Now add claude as second assistant
-        copy_local_templates(project, "claude", "sh")
+        # Now add qodercli as second assistant
+        copy_local_templates(project, "qodercli", "sh")
 
         # Verify features.md was preserved (not overwritten)
         preserved = features_path.read_text(encoding="utf-8")

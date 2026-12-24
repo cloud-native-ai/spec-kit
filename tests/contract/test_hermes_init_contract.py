@@ -67,3 +67,38 @@ def test_summary_reports_hermes_tier2_label():
 
     assert summary.assistant_tiers["hermes"] == "tier2"
     assert "(Tier 2)" in summary.render_rich()
+
+
+def test_official_support_set_and_shared_maps_are_six_key_closed():
+    from specify_cli import _IGNORE_FILE_MAP
+
+    assert list(_OFFICIAL_ASSISTANT_KEYS) == [
+        "codex",
+        "qodercli",
+        "deepseek-harness",
+        "hermes",
+        "qoder",
+        "qoder-ide",
+    ]
+    assert set(AGENT_CONFIG) == set(_OFFICIAL_ASSISTANT_KEYS)
+    for removed in ("claude", "copilot", "opencode"):
+        assert removed not in AGENT_CONFIG
+        assert removed not in _INSTRUCTIONS_FILE_MAP
+        assert removed not in _SKILLS_SYMLINK_ASSISTANTS
+        assert removed not in _IGNORE_FILE_MAP
+        assert removed not in _ASSISTANT_TIERS
+    assert _INSTRUCTIONS_FILE_MAP == {
+        "codex": "AGENTS.md",
+        "qodercli": "AGENTS.md",
+        "deepseek-harness": "AGENTS.md",
+        "hermes": "HERMES.md",
+        "qoder-ide": "AGENTS.md",
+    }
+    assert _IGNORE_FILE_MAP == {"codex": ".codexignore"}
+    assert _SKILLS_SYMLINK_ASSISTANTS == {
+        "codex",
+        "hermes",
+        "qoder",
+        "qodercli",
+        "qoder-ide",
+    }

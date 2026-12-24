@@ -44,7 +44,7 @@ def test_fresh_init_installs_shared_directory(monkeypatch, tmp_path: Path):
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
 
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     installed = project / ".specify" / "shared" / "workflow"
     assert installed.is_dir()
@@ -57,11 +57,11 @@ def test_reinit_retains_shared_directory(monkeypatch, tmp_path: Path):
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
 
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     sentinel = project / ".specify" / "shared" / "workflow" / ".sentinel"
     sentinel.write_text("keep", encoding="utf-8")
 
     # Re-init over the existing workspace must not wipe the shared directory.
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
     assert sentinel.exists()

@@ -60,7 +60,7 @@ def test_fresh_init_ships_specify_gitignore(monkeypatch, tmp_path: Path):
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
 
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     installed = project / ".specify" / ".gitignore"
     assert installed.is_file(), ".specify/.gitignore must be shipped on init"
@@ -76,10 +76,10 @@ def test_reinit_refreshes_specify_gitignore(monkeypatch, tmp_path: Path):
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
 
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
 
     # Re-init over the existing workspace must keep the framework-owned file current.
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
     installed = project / ".specify" / ".gitignore"
     assert installed.is_file()
     assert "teams/.work/" in installed.read_text(encoding="utf-8")
@@ -91,7 +91,7 @@ def test_fresh_init_gitignores_specify_tmp(monkeypatch, tmp_path: Path):
     monkeypatch.setattr("specify_cli.get_resource_path", lambda: resource)
 
     project = tmp_path / "proj"
-    copy_local_templates(project, "claude", "sh")
+    copy_local_templates(project, "codex", "sh")
     subprocess.run(["git", "init", "-q"], cwd=project, check=True)
 
     probe = project / ".specify" / ".tmp" / "probe"

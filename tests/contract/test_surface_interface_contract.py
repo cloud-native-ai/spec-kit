@@ -250,8 +250,8 @@ def test_copy_projection_inherits(tmp_path):
     original = specify_cli.get_resource_path
     specify_cli.get_resource_path = lambda: resource
     try:
-        out = tmp_path / "claude"
-        specify_cli.generate_commands("claude", "md", "$ARGUMENTS", out, "sh")
+        out = tmp_path / "codex"
+        specify_cli.generate_commands("codex", "md", "$ARGUMENTS", out, "sh")
         qoder = tmp_path / "qoder"
         specify_cli.generate_commands("qoder", "md", "$ARGUMENTS", qoder, "sh")
     finally:

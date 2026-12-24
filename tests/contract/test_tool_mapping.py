@@ -9,14 +9,12 @@ from specify_cli import AGENT_CONFIG, NEUTRAL_AGENT_METADATA_KEYS
 
 pytestmark = pytest.mark.contract
 
-RENDER_TOOLS = {"qoder", "claude", "copilot", "opencode"}
-ANNOTATED_TOOLS = {"codex", "hermes"}
+RENDER_TOOLS = {"qodercli", "qoder-ide"}
+ANNOTATED_TOOLS = {"codex", "hermes", "qoder", "deepseek-harness"}
 
 EXPECTED_TARGET_DIRS = {
-    "qoder": ".qoder/agents",
-    "claude": ".claude/agents",
-    "copilot": ".github/agents",
-    "opencode": ".opencode/agents",
+    "qodercli": ".qoder/agents",
+    "qoder-ide": ".qoder/agents",
 }
 
 
@@ -90,3 +88,25 @@ def test_m7_single_source_no_legacy_link_table():
 def test_m5_unmapped_policy_is_documented_at_the_source():
     src = open(specify_cli.__file__, encoding="utf-8").read()
     assert "unmapped-field policy" in src
+
+
+def test_m8_qoder_shared_mapping_emits_common_fields_only():
+    expected_emits = {
+        "name": "name",
+        "description": "description",
+        "model-tier": "model",
+        "capability-tools": "tools",
+        "skills": "skills",
+    }
+    for tool in ("qodercli", "qoder-ide"):
+        fields = _mapping()[tool]["fields"]
+        for key, emitted in expected_emits.items():
+            rule = fields[key]
+            assert isinstance(rule, dict) and rule.get("emit") == emitted, (tool, key)
+        for key in (
+            "user-invocable",
+            "disable-model-invocation",
+            "run-turn-budget",
+            "display-color",
+        ):
+            assert fields[key] is None, f"{tool}.{key} must map to None (unmapped)"

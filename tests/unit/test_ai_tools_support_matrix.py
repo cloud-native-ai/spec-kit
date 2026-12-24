@@ -23,11 +23,16 @@ class TestAssistantProfileUniqueness:
             )
 
     def test_agent_config_folder_uniqueness(self):
-        """Each assistant folder must be unique."""
-        folders = [AGENT_CONFIG[k]["folder"] for k in _OFFICIAL_ASSISTANT_KEYS]
-        assert len(folders) == len(set(folders)), (
-            f"Duplicate folders detected: {folders}"
+        """Folders are unique except the Qoder family sharing .qoder/."""
+        folders = {k: AGENT_CONFIG[k]["folder"] for k in _OFFICIAL_ASSISTANT_KEYS}
+        qoder_family = {"qoder", "qodercli", "qoder-ide"}
+        for key in qoder_family:
+            assert folders[key] == ".qoder/"
+        others = {k: v for k, v in folders.items() if k not in qoder_family}
+        assert len(others) == len(set(others.values())), (
+            f"Duplicate folders detected: {others}"
         )
+        assert ".qoder/" not in others.values()
 
     def test_agent_config_name_uniqueness(self):
         """Each assistant display name must be unique."""
@@ -37,16 +42,16 @@ class TestAssistantProfileUniqueness:
         )
 
     def test_six_official_assistants(self):
-        """The official list must contain exactly 6 assistants."""
+        """The official list must contain exactly the six rebalanced assistants."""
         assert len(_OFFICIAL_ASSISTANT_KEYS) == 6
-        assert set(_OFFICIAL_ASSISTANT_KEYS) == {
-            "copilot",
-            "claude",
-            "opencode",
-            "qoder",
+        assert _OFFICIAL_ASSISTANT_KEYS == [
             "codex",
+            "qodercli",
+            "deepseek-harness",
             "hermes",
-        }
+            "qoder",
+            "qoder-ide",
+        ]
 
     def test_get_official_assistants_returns_correct_list(self):
         """get_official_assistants() returns the canonical ordered list."""
@@ -67,12 +72,19 @@ class TestAssistantProfile:
             assert "officially_supported" in profile
             assert profile["officially_supported"] is True
 
-    def test_copilot_does_not_require_cli(self):
-        profile = get_assistant_profile("copilot")
+    def test_deepseek_harness_does_not_require_cli(self):
+        profile = get_assistant_profile("deepseek-harness")
         assert profile.get("requires_cli") is False
+        assert profile.get("command_format") == "SKILL.md"
+        assert profile.get("arg_format") is None
 
-    def test_claude_requires_cli(self):
-        profile = get_assistant_profile("claude")
+    def test_qoder_desktop_and_ide_do_not_require_cli(self):
+        for key in ("qoder", "qoder-ide"):
+            profile = get_assistant_profile(key)
+            assert profile.get("requires_cli") is False
+
+    def test_qodercli_requires_cli(self):
+        profile = get_assistant_profile("qodercli")
         assert profile.get("requires_cli") is True
 
     def test_unknown_key_raises_keyerror(self):

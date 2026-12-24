@@ -141,7 +141,7 @@ GUARD_CASES = [
     ),
     pytest.param(
         guard_second_link_roster,
-        'COMPAT = ["CLAUDE.md", "QODER.md"]\n',
+        'COMPAT = ["AGENTS.md", "QODER.md"]\n',
         id="link-roster",
     ),
     pytest.param(
