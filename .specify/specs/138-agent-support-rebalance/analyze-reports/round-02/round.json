@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "round": 2,
+  "recorded_at": "2026-12-24T05:28:45Z",
+  "mode": "full",
+  "verdict": "findings",
+  "scope": "round-02 full cross-artifact analysis of feature 138-agent-support-rebalance: full re-run across 3 disjoint read-domain workers (a1 requirements/checklists/registry/detail/brief; a2 plan/data-model/research/quickstart/feature-ref; a3 3 contracts/tasks/coverage-baseline/constitution) with cross-round continuity from round-01 (all 30 prior IDs carried), repair-r1 re-verification (I-05/I-06/I-09 fixed with matching digests) and 4 confirmed round-02 HIGH findings open.",
+  "passes_run": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "sampling": "round-02 full re-run across 3 disjoint read-domain workers (a1: requirements/checklists/registry/detail/brief, passes A-I; a2: plan/data-model/research/quickstart/feature-ref, passes A,B,C,D,E,F,G,I; a3: 3 contracts/tasks/coverage-baseline/constitution, passes A,B,C,D,E,F) — all files read in full, no sampling shortcuts; deterministic gates re-run: validate-requirements status ok, validate-tasks PASS 0 error/0 warning, clause_extract C-01..C-48 contiguous (14+16+18), account-clause-coverage status=ok claimed=48 FR 22/22 uncovered_beyond_baseline=0, decomposition-check --mode tasks proceed (22 FR / 68 tasks), EAS snapshot 397 members matched to Plan-Derived Coverage and 90 affected pinned-test paths, GATE-5 awk validator synthetic check; validation wave: 4 fresh-context read-only external validators (one per round-02 HIGH: a1-01, a3-01, a3-02, a3-03), 4 sent / 4 confirm / 0 downgrade / 0 reject; read-only proof git status --porcelain before and after the verify wave: both 0 lines (readonly-proof-before-verify-r2.txt / readonly-proof-after-verify-r2.txt).",
+  "touched_loci": [
+    ".specify/features.md:148",
+    ".specify/features.md:6",
+    ".specify/features/138-agent-support-rebalance.md:37",
+    ".specify/features/138-agent-support-rebalance.md:6",
+    ".specify/features/138-agent-support-rebalance.md:64",
+    ".specify/features/138-agent-support-rebalance.md:8",
+    ".specify/shared/workflow/acceptance-hardening.md:71",
+    ".specify/shared/workflow/acceptance-hardening.md:78",
+    ".specify/shared/workflow/acceptance-hardening.md:86",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md:110",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md:15",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md:5",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md:78",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md:83",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md:95",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements.md:21",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements.md:37",
+    ".specify/specs/138-agent-support-rebalance/checklists/requirements.md:40",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:12",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:14",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:24",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:26",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:30",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:34",
+    ".specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:40",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:12",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:14",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:28",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:34",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:40",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:42",
+    ".specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:44",
+    ".specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:12",
+    ".specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:18",
+    ".specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:22",
+    ".specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:32",
+    ".specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:34",
+    ".specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:38",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:102",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:137",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:156",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:157",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:175",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:183",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:32",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:72",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:74",
+    ".specify/specs/138-agent-support-rebalance/data-model.md:95",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:182",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:188",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:220",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:231",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:25",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:37",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:40",
+    ".specify/specs/138-agent-support-rebalance/feature-ref.md:98",
+    ".specify/specs/138-agent-support-rebalance/plan.md:106",
+    ".specify/specs/138-agent-support-rebalance/plan.md:165",
+    ".specify/specs/138-agent-support-rebalance/plan.md:19",
+    ".specify/specs/138-agent-support-rebalance/plan.md:213",
+    ".specify/specs/138-agent-support-rebalance/plan.md:218",
+    ".specify/specs/138-agent-support-rebalance/plan.md:223",
+    ".specify/specs/138-agent-support-rebalance/plan.md:23",
+    ".specify/specs/138-agent-support-rebalance/plan.md:24",
+    ".specify/specs/138-agent-support-rebalance/plan.md:37",
+    ".specify/specs/138-agent-support-rebalance/plan.md:563",
+    ".specify/specs/138-agent-support-rebalance/plan.md:590",
+    ".specify/specs/138-agent-support-rebalance/plan.md:592",
+    ".specify/specs/138-agent-support-rebalance/plan.md:596",
+    ".specify/specs/138-agent-support-rebalance/plan.md:604",
+    ".specify/specs/138-agent-support-rebalance/plan.md:672",
+    ".specify/specs/138-agent-support-rebalance/plan.md:707",
+    ".specify/specs/138-agent-support-rebalance/plan.md:791",
+    ".specify/specs/138-agent-support-rebalance/plan.md:792",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:111",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:116",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:128",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:130",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:133",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:147",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:186",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:191",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:204",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:206",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:94",
+    ".specify/specs/138-agent-support-rebalance/quickstart.md:98",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:175",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:177",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:178",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:181",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:182",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:185",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:189",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:214",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:263",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:266",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:267",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:271",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:272",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:302",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:310",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:323",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:344",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:357",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:359",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:380",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:382",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:44",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:45",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:46",
+    ".specify/specs/138-agent-support-rebalance/requirements.md:66",
+    ".specify/specs/138-agent-support-rebalance/research.md:101",
+    ".specify/specs/138-agent-support-rebalance/research.md:135",
+    ".specify/specs/138-agent-support-rebalance/research.md:147",
+    ".specify/specs/138-agent-support-rebalance/research.md:172",
+    ".specify/specs/138-agent-support-rebalance/research.md:218",
+    ".specify/specs/138-agent-support-rebalance/research.md:222",
+    ".specify/specs/138-agent-support-rebalance/research.md:86",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:11",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:15",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:27",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:28",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:31",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:37",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:41",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:437",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:50",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:539",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:540",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:541",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:545",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:56",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:58",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:614",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:623",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:630",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:639",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:650",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:670",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:671",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:686",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:708",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:711",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:713",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:714",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:732",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:733",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:736",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:737",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:738",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:751",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:752",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:821",
+    ".specify/specs/138-agent-support-rebalance/tasks.md:830",
+    ".specify/specs/138-agent-support-rebalance/test-evidence/fact-impact-sweep.txt:477",
+    "docs/reference/agents/design.md:106",
+    "docs/reference/agents/overview.md:36",
+    "scripts/python/sync-mirrors.py:120",
+    "skills/internal/manage-instructions/SKILL.md:158",
+    "skills/internal/manage-instructions/SKILL.md:161",
+    "tests/contract/test_capability_matrix_contract.py:1",
+    "tests/contract/test_tool_mapping.py:1"
+  ],
+  "reused_domains": [],
+  "carried": [
+    {
+      "id": "A-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "A-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "A-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-04",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-05",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "D-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "D-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "F-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "F-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-04",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-05",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-06",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-07",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-08",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-09",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-10",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-11",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-12",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-13",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-14",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-15",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-03",
+      "disposition": "open",
+      "reason": ""
+    }
+  ],
+  "digest_provenance": {
+    "I-05": "supplied",
+    "I-06": "supplied",
+    "I-09": "supplied"
+  },
+  "digest_authority": {
+    "I-05": 2,
+    "I-06": 2,
+    "I-09": 2
+  }
+}
