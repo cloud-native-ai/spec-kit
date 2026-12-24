@@ -1,0 +1,85 @@
+# Deterministic gates — 138-agent-support-rebalance (tasks stage)
+# Date: 2026-12-24 · stage: tasks · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+# stage_base: 0bf315d90d859a9cbe238682bde1156fe8db1688 (plan close-out checkpoint 03)
+# Test budget: docs-only stage (tasks artifacts only) — E3 status=not-run-docs-only (test-evidence/tasks.jsonl); no pytest run.
+
+## 1. Coverage baseline freeze
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/138-agent-support-rebalance --freeze > .specify/specs/138-agent-support-rebalance/coverage-baseline.txt
+rc=0
+# frozen-from: .specify/specs/*/contracts/* excluding 138-agent-support-rebalance | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 0bf315d90d85 | files: 466 (parsed 359 + named 107)
+lines=787 (2 header + 785 names)
+
+## 2. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/138-agent-support-rebalance/tasks.md
+PASS: .specify/specs/138-agent-support-rebalance/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## 3. decomposition-check --mode tasks
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/138-agent-support-rebalance/requirements.md --tasks .specify/specs/138-agent-support-rebalance/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 22, "task_count": 68, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-24T04:41:36Z"}
+rc=0
+
+## 4. pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/138-agent-support-rebalance --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=118 waived=0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib64/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib64/python3.11/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+TypeError: keys must be str, int, float, bool or None, not tuple
+{"stage": "tasks", "summary": {"errors": 0, "advisories": 118, "waived": 0, "fr": 22, "sc": 11, "tasks": 68, "clauses": 48, "files": 11}, "advisory_breakdown": {"external-clause/advisory": 38, "missing-path/advisory": 80}}
+rc=0
+# advisories are expected: missing-path for planned/example paths not yet created at tasks stage; external-clause for requirements clarification ids CL-01…CL-05; 0 error.
+
+## 5. account-clause-coverage (claim-time accounting)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/138-agent-support-rebalance
+claimed clauses (this feature): 48
+baseline: .specify/specs/138-agent-support-rebalance/coverage-baseline.txt (785 names)
+uncovered beyond baseline: 0
+FR universe: 22
+FR claimed: 22
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 48, scanned files 469, clause universe 3784, FR universe 22
+status: ok
+rc=0
+
+## 6. flow-class-check lookup (read once at stage start, saved in test-evidence/tasks-flow-class.txt)
+unit_id: spec:138-agent-support-rebalance
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+
+## 7. Mirror baselines (saved in test-evidence/tasks-baseline-mirrors.txt)
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+rc=0
+OK: all per-tool command copies match the source templates.
+rc=0
+
+## 8. Plan-Derived Coverage recompute (saved in test-evidence/plan-derived-coverage.txt)
+eas_members=397
+coverage_table_rows=487
+eas_members_uncovered=0
+affected_pinned_entries=90
+total_claims=48 unique=48
+
+## 9. clause_extract
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/138-agent-support-rebalance/contracts/*.contract.md | grep -E 'form=|clauses='
+command-and-render.contract.md	form=md-bold-closed	clauses=16
+rejection-cleanup-and-closeout.contract.md	form=md-bold-closed	clauses=18
+support-set-and-profiles.contract.md	form=md-bold-closed	clauses=14

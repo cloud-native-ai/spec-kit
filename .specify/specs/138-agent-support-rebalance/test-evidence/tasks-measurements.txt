@@ -1,0 +1,51 @@
+# 138-agent-support-rebalance tasks-stage premise measurements (2026-12-24)
+HEAD=0bf315d90d859a9cbe238682bde1156fe8db1688
+branch=138-agent-support-rebalance
+feature_base=9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+dirty_status_lines=4  # pre-write reading at stage start was 0 (plan checkpoint 03 committed); this capture counts the 4 tasks-stage evidence files already written
+$ grep -cE '^- \*\*FR-[0-9]{3}\*\*:' .specify/specs/138-agent-support-rebalance/requirements.md
+22
+$ grep -cE '^- \*\*SC-[0-9]{3}\*\*:' .specify/specs/138-agent-support-rebalance/requirements.md
+11
+$ grep -cE '^\| `STR-[0-9]{3}`' .specify/specs/138-agent-support-rebalance/requirements.md
+12
+$ grep -cE '^- \*\*C-[0-9]+\*\*' .specify/specs/138-agent-support-rebalance/contracts/*.md
+.specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md:16
+.specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md:18
+.specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md:14
+$ awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' .specify/specs/138-agent-support-rebalance/plan.md | grep -c '^| `'
+397
+$ grep -cE '^\| `STR-' ... | naive: grep -oE 'STR-[0-9]+' | wc -l
+  naive occurrence count: 85 (references, not definitions; definition denominator = 12 table rows)
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/138-agent-support-rebalance/contracts/*.contract.md | grep -E 'form=|clauses='
+command-and-render.contract.md	form=md-bold-closed	clauses=16
+rejection-cleanup-and-closeout.contract.md	form=md-bold-closed	clauses=18
+support-set-and-profiles.contract.md	form=md-bold-closed	clauses=14
+$ ls templates/commands/*.md | wc -l
+33
+$ git ls-files .qoder/agents | wc -l ; git ls-files .qoder/commands | wc -l
+39
+33
+$ python3 -c "import json;print(len(json.load(open('.specify/agents/.render-manifest.json'))['entries']))"
+28
+$ git ls-files CLAUDE.md .claudeignore .claude/agents .claude/commands .claude/project_rules.md .claude/skills .github/agents .github/prompts .github/copilot-instructions.md .github/skills .opencode/agents .opencode/command .opencode/instructions.md .opencode/skills | wc -l
+182
+$ grep -c '^| 138 ' .specify/features.md ; grep -oE '^\*\*Total Features\*\*: [0-9]+' .specify/features.md ; grep -cE '^\| [0-9]{3} ' .specify/features.md
+1
+**Total Features**: 132
+132
+$ python3 - <<'PY' (Input verbatim window)
+chars=310 bytes=440 sha256=e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+$ grep -nE 'maxTurns|^color:' .qoder/agents/*.agent.md | wc -l
+76
+$ wc -l .specify/specs/138-agent-support-rebalance/{requirements.md,plan.md,contracts/*.md,feature-ref.md,quickstart.md,data-model.md,research.md}
+   386 .specify/specs/138-agent-support-rebalance/requirements.md
+   793 .specify/specs/138-agent-support-rebalance/plan.md
+   240 .specify/specs/138-agent-support-rebalance/feature-ref.md
+   206 .specify/specs/138-agent-support-rebalance/quickstart.md
+   228 .specify/specs/138-agent-support-rebalance/data-model.md
+   249 .specify/specs/138-agent-support-rebalance/research.md
+    61 .specify/specs/138-agent-support-rebalance/contracts/command-and-render.contract.md
+    67 .specify/specs/138-agent-support-rebalance/contracts/rejection-cleanup-and-closeout.contract.md
+    57 .specify/specs/138-agent-support-rebalance/contracts/support-set-and-profiles.contract.md
+  2287 总用量

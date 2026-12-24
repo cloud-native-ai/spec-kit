@@ -1,0 +1,13 @@
+# Plan-derived coverage evidence — 138-agent-support-rebalance (tasks stage, 2026-12-24)
+eas_members=397
+coverage_table_rows=487
+eas_members_uncovered=0
+eas_orphan_entries=0
+affected_pinned_entries=90
+affected_pinned_breakdown=81 modify + 4 create + 5 delete
+claims contracts/command-and-render.contract.md: count=16 unique=16 sorted=True range=C-15..C-30
+claims contracts/rejection-cleanup-and-closeout.contract.md: count=18 unique=18 sorted=True range=C-31..C-48
+claims contracts/support-set-and-profiles.contract.md: count=14 unique=14 sorted=True range=C-01..C-14
+total_claims=48 unique=48
+# Recompute: awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' plan.md | grep -c '^| `'  -> 397
+# Recompute: grep -cE '^- \*\*C-[0-9]+\*\*' contracts/*.md -> 14 + 16 + 18 = 48
