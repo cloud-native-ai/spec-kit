@@ -1,0 +1,171 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_agent_support_set_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/unit/test_migrate_planner.py tests/unit/test_migrate_receipts.py --workers 4
+started_at: 2026-12-24T06:53:41Z
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_agent_support_set_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/unit/test_migrate_planner.py tests/unit/test_migrate_receipts.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [77 items]
+
+...................................................................FFF.. [ 93%]
+.F.FF                                                                    [100%]
+=================================== FAILURES ===================================
+_______ test_alias_generator_creates_only_supported_instruction_aliases ________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37029/popen-gw2/test_alias_generator_creates_o0')
+
+    def test_alias_generator_creates_only_supported_instruction_aliases(tmp_path: Path):
+        project = tmp_path / "proj"
+        (project / ".specify" / "templates").mkdir(parents=True)
+        (project / ".specify" / "templates" / "instructions-template.md").write_text(
+            "# Instructions\n\n## Overview\n\nFixture project.\n", encoding="utf-8"
+        )
+        (project / ".specify" / "skills").mkdir(parents=True)
+        (project / ".gitignore").write_text("", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+    
+        env = dict(os.environ)
+        env["GIT_CONFIG_GLOBAL"] = str(tmp_path / "gitconfig")
+        env["GIT_CONFIG_SYSTEM"] = str(tmp_path / "gitconfig")
+        Path(env["GIT_CONFIG_GLOBAL"]).write_text("", encoding="utf-8")
+        Path(env["GIT_CONFIG_SYSTEM"]).write_text("", encoding="utf-8")
+        proc = subprocess.run(
+            ["bash", str(ROOT / "scripts" / "bash" / "generate-instructions.sh")],
+            cwd=project,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: [info] Generating tool JSON manifests...
+E         Required script not found: /tmp/pytest-of-agent/pytest-37029/popen-gw2/test_alias_generator_creates_o0/proj/scripts/python/tools-utils.py
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-s...und: /tmp/pytest-of-agent/pytest-37029/popen-gw2/test_alias_generator_creates_o0/proj/scripts/python/tools-utils.py\n').returncode
+
+tests/contract/test_agent_support_set_contract.py:603: AssertionError
+__ test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases __
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases():
+        engine = _load_engine_module(
+            "scripts/python/sanitize-utils.py", "_support_set_sanitize_utils"
+        )
+>       assert list(engine.COMPAT_SYMLINKS) == [
+            "AGENTS.md",
+            "QODER.md",
+            "HERMES.md",
+            ".qoder/project_rules.md",
+            ".qoder/rules/instructions.md",
+            ".codex/skills",
+            ".hermes/skills",
+            ".qoder/skills",
+        ]
+E       AssertionError: assert ['CLAUDE.md',.../skills', ...] == ['AGENTS.md',.../skills', ...]
+E         
+E         At index 0 diff: 'CLAUDE.md' != 'AGENTS.md'
+E         Right contains one more item: '.qoder/skills'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:638: AssertionError
+______ test_supported_agent_tools_matrix_projects_owner_six_rows_in_order ______
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_supported_agent_tools_matrix_projects_owner_six_rows_in_order():
+        doc = (ROOT / "docs" / "reference" / "cli" / "supported-agent-tools.md").read_text(
+            encoding="utf-8"
+        )
+        rows = _support_matrix(doc)
+        assert rows is not None, "support matrix table not found in supported-agent-tools.md"
+        assert len(rows) == 6, f"support matrix must have exactly six rows, got {len(rows)}"
+        keys = [_plain(row["key"]) for row in rows]
+>       assert keys == OFFICIAL
+E       AssertionError: assert ['claude', 'c...s', 'copilot'] == ['codex', 'qo..., 'qoder-ide']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:687: AssertionError
+__________ test_docs_pages_deleted_added_and_qoder_dsh_tables_present __________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_docs_pages_deleted_added_and_qoder_dsh_tables_present():
+        cli_dir = ROOT / "docs" / "reference" / "cli"
+        for name in ("claude-code.md", "github-copilot.md", "opencode.md"):
+>           assert not (cli_dir / name).exists(), f"removed page still present: {name}"
+E           AssertionError: removed page still present: claude-code.md
+E           assert not True
+E            +  where True = exists()
+E            +    where exists = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/docs/reference/cli') / 'claude-code.md').exists
+
+tests/contract/test_agent_support_set_contract.py:726: AssertionError
+____ test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present _____
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present():
+        removed_paths = (
+            "CLAUDE.md",
+            ".claudeignore",
+            ".copilotignore",
+            ".claude/agents",
+            ".claude/commands",
+            ".claude/project_rules.md",
+            ".claude/skills",
+            ".github/agents",
+            ".github/prompts",
+            ".github/copilot-instructions.md",
+            ".github/skills",
+            ".opencode/agents",
+            ".opencode/command",
+            ".opencode/instructions.md",
+            ".opencode/skills",
+        )
+        for rel in removed_paths:
+>           assert not _lexists(ROOT / rel), f"removed dogfooding path still present: {rel}"
+E           AssertionError: removed dogfooding path still present: CLAUDE.md
+E           assert not True
+E            +  where True = _lexists((PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance') / 'CLAUDE.md'))
+
+tests/contract/test_agent_support_set_contract.py:815: AssertionError
+________ test_structural_invariants_and_historical_paths_are_untouched _________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structural_invariants_and_historical_paths_are_untouched():
+        assert (ROOT / "templates" / "vscode-settings.json").is_file()
+        assert (ROOT / "templates" / "codexignore-template").is_file()
+>       assert not _lexists(ROOT / "templates" / "claudeignore-template")
+E       AssertionError: assert not True
+E        +  where True = _lexists(((PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance') / 'templates') / 'claudeignore-template'))
+
+tests/contract/test_agent_support_set_contract.py:862: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_agent_support_set_contract.py::test_alias_generator_creates_only_supported_instruction_aliases
+FAILED tests/contract/test_agent_support_set_contract.py::test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases
+FAILED tests/contract/test_agent_support_set_contract.py::test_supported_agent_tools_matrix_projects_owner_six_rows_in_order
+FAILED tests/contract/test_agent_support_set_contract.py::test_docs_pages_deleted_added_and_qoder_dsh_tables_present
+FAILED tests/contract/test_agent_support_set_contract.py::test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present
+FAILED tests/contract/test_agent_support_set_contract.py::test_structural_invariants_and_historical_paths_are_untouched
+=================== 6 failed, 71 passed, 8 warnings in 6.73s ===================
+finished_at: 2026-12-24T06:53:50Z
+exit_code=1

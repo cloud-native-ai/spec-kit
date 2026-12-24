@@ -81,6 +81,12 @@ DECLARED_COPIES = (
     ".specify/skills/internal/implement-feature/SKILL.md",
     ".qoder/commands/speckit.implement.md",
 )
+# Retired per-tool copies still present in the historical 115 judged range.
+RETIRED_GENERATED_COPIES = (
+    ".claude/commands/speckit.implement.md",
+    ".github/prompts/speckit.implement.prompt.md",
+    ".opencode/command/speckit.implement.md",
+)
 DECLARED_ACCOUNTING_ROOTS = (
     ".specify/coaching/",
     ".specify/evidence/",
@@ -352,7 +358,7 @@ def _derive_accounting_roots() -> set[str]:
 def _classify(path: str) -> str | None:
     if path in EDITED_SOURCES:
         return "edited-source"
-    if path in DECLARED_COPIES:
+    if path in DECLARED_COPIES or path in RETIRED_GENERATED_COPIES:
         return "generated-copy"
     if path == NEW_TEST_REL:
         return "new-test"

@@ -70,16 +70,22 @@ MODULE_DIR = Path(__file__).parent.resolve()
 
 # Agent configuration with name, folder, install URL, and CLI tool requirement
 AGENT_CONFIG = {
-    "claude": {
-        "name": "Claude Code",
-        "folder": ".claude/",
-        "install_url": "https://www.anthropic.com/claude-code",
+    "codex": {
+        "name": "Codex CLI",
+        "folder": ".codex/",
+        "install_url": "https://github.com/openai/codex",
         "requires_cli": True,
     },
-    "copilot": {
-        "name": "GitHub Copilot",
-        "folder": ".github/",
-        "install_url": None,  # IDE-based, no CLI check needed
+    "qodercli": {
+        "name": "Qoder CLI",
+        "folder": ".qoder/",
+        "install_url": "https://qoder.com/zh/cli",
+        "requires_cli": True,
+    },
+    "deepseek-harness": {
+        "name": "DeepSeek Harness",
+        "folder": ".dsh/",
+        "install_url": "https://www.deepseek.com/en/harness/",
         "requires_cli": False,
     },
     "hermes": {
@@ -88,23 +94,17 @@ AGENT_CONFIG = {
         "install_url": None,
         "requires_cli": True,
     },
-    "opencode": {
-        "name": "opencode",
-        "folder": ".opencode/",
-        "install_url": "https://opencode.ai",
-        "requires_cli": True,
-    },
     "qoder": {
-        "name": "Qoder CLI",
+        "name": "Qoder Desktop",
         "folder": ".qoder/",
-        "install_url": "https://qoder.com/cli",
-        "requires_cli": True,
+        "install_url": "https://qoder.com/zh/qoder",
+        "requires_cli": False,
     },
-    "codex": {
-        "name": "Codex CLI",
-        "folder": ".codex/",
-        "install_url": "https://github.com/openai/codex",
-        "requires_cli": True,
+    "qoder-ide": {
+        "name": "Qoder IDE",
+        "folder": ".qoder/",
+        "install_url": "https://qoder.com/zh/ide",
+        "requires_cli": False,
     },
 }
 
@@ -377,47 +377,14 @@ def load_project_agent_definitions(project_path):
 
 # ---------------------------------------------------------------------------
 # Tool value domains (contracts/tool-mapping.md M-6): a neutral value the
-# target tool cannot parse MUST NOT be emitted. opencode hard-validates its
-# agent frontmatter at startup (config-invalid → refuses to boot): `color`
-# accepts only a #RRGGBB hex string or one of its theme enum names, and
-# `steps` must be a positive integer. Neutral English color names are
-# translated via _OPENCODE_COLOR_HEX_MAP; anything untranslatable is skipped
-# per M-5 and counted in the render stats' unmapped summary.
+# target tool cannot parse MUST NOT be emitted. Qoder's agent schema also
+# hard-validates `color` against a closed set; the shared Qoder render mapping
+# treats `display-color` as unmapped (omitted) rather than emitting it.
 # ---------------------------------------------------------------------------
 
-_OPENCODE_THEME_COLORS = frozenset(
-    {"primary", "secondary", "accent", "success", "warning", "error", "info"}
-)
-# Qoder's agent schema hard-validates `color` against this closed set; any
-# other value fails the whole definition at load time, so the renderer must
-# never emit one (the field is skipped and counted as unmapped instead).
 _QODER_AGENT_COLORS = frozenset(
     {"red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"}
 )
-_OPENCODE_COLOR_HEX_MAP = {
-    "red": "#FF0000",
-    "green": "#008000",
-    "blue": "#0000FF",
-    "yellow": "#FFFF00",
-    "orange": "#FFA500",
-    "purple": "#800080",
-    "violet": "#8A2BE2",
-    "pink": "#FFC0CB",
-    "brown": "#A52A2A",
-    "cyan": "#00FFFF",
-    "teal": "#008080",
-    "magenta": "#FF00FF",
-    "navy": "#000080",
-    "olive": "#808000",
-    "maroon": "#800000",
-    "lime": "#00FF00",
-    "gray": "#808080",
-    "grey": "#808080",
-    "silver": "#C0C0C0",
-    "gold": "#FFD700",
-    "black": "#000000",
-    "white": "#FFFFFF",
-}
 
 
 def _apply_agent_value_rule(rule, value):
@@ -459,98 +426,6 @@ def _apply_agent_value_rule(rule, value):
 
 
 _AGENT_METADATA_MAPPING = {
-    "qoder": {
-        "mode": "render",
-        "target_dir": ".qoder/agents",
-        "file_naming": "{slug}.agent.md",
-        "fields": {
-            "name": {"emit": "name"},
-            "description": {"emit": "description"},
-            "user-invocable": None,
-            "disable-model-invocation": None,
-            "model-tier": {"emit": "model"},
-            "capability-tools": {"emit": "tools", "style": "list"},
-            "skills": {"emit": "skills", "style": "list"},
-            "run-turn-budget": {"emit": "maxTurns"},
-            "display-color": {"emit": "color", "value_enum": _QODER_AGENT_COLORS},
-        },
-        "provenance": "https://docs.qoder.com/cli/subagent",
-    },
-    "claude": {
-        "mode": "render",
-        "target_dir": ".claude/agents",
-        "file_naming": "{slug}.md",
-        "fields": {
-            "name": {"emit": "name"},
-            "description": {"emit": "description"},
-            "user-invocable": None,
-            "disable-model-invocation": None,
-            # Claude model identifiers are product names, not preference
-            # tiers — no faithful mapping (D3).
-            "model-tier": None,
-            "capability-tools": {"emit": "tools", "style": "comma-string"},
-            "skills": None,
-            "run-turn-budget": None,
-            "display-color": None,
-        },
-        "provenance": (
-            "https://code.claude.com/docs/en/sub-agents (official page; the "
-            "field list was verified 2026-08-13 via the VS Code docs, which "
-            "document the Claude sub-agents format for .claude/agents/)"
-        ),
-    },
-    "copilot": {
-        "mode": "render",
-        "target_dir": ".github/agents",
-        "file_naming": "{slug}.agent.md",
-        "fields": {
-            "name": {"emit": "name"},
-            "description": {"emit": "description"},
-            "user-invocable": {"emit": "user-invocable"},
-            "disable-model-invocation": {"emit": "disable-model-invocation"},
-            # Copilot model values are product-specific; tiers don't map (D3).
-            "model-tier": None,
-            "capability-tools": {"emit": "tools", "style": "list"},
-            "skills": None,
-            "run-turn-budget": None,
-            "display-color": None,
-        },
-        "provenance": (
-            "https://code.visualstudio.com/docs/copilot/customization/"
-            "custom-agents; https://docs.github.com/en/copilot/concepts/"
-            "agents/cloud-agent/about-custom-agents"
-        ),
-    },
-    "opencode": {
-        "mode": "render",
-        "target_dir": ".opencode/agents",
-        # opencode: the FILENAME is the agent name — `name` is not emitted.
-        "file_naming": "{slug}.md",
-        "omit_name": True,
-        "mode_from_invocability": True,
-        "fields": {
-            "name": None,
-            "description": {"emit": "description"},
-            "user-invocable": None,
-            "disable-model-invocation": None,
-            # opencode model values are provider/model IDs; tiers don't map (D3).
-            "model-tier": None,
-            # `tools` is deprecated in opencode agent frontmatter (D3).
-            "capability-tools": None,
-            "skills": None,
-            # opencode hard-validates both values at startup (M-6): `steps`
-            # must be a positive integer; `color` must be #RRGGBB hex or a
-            # theme enum name — neutral English names are translated.
-            "run-turn-budget": {"emit": "steps", "value_int": True},
-            "display-color": {
-                "emit": "color",
-                "value_map": _OPENCODE_COLOR_HEX_MAP,
-                "value_enum": _OPENCODE_THEME_COLORS,
-                "value_re": r"#[0-9a-fA-F]{6}",
-            },
-        },
-        "provenance": "https://opencode.ai/docs/agents/",
-    },
     "codex": {
         "mode": "annotated",
         "provenance": (
@@ -564,6 +439,31 @@ _AGENT_METADATA_MAPPING = {
             "round (FR-012)."
         ),
     },
+    "qodercli": {
+        "mode": "render",
+        "target_dir": ".qoder/agents",
+        "file_naming": "{slug}.agent.md",
+        "fields": {
+            "name": {"emit": "name"},
+            "description": {"emit": "description"},
+            "user-invocable": None,
+            "disable-model-invocation": None,
+            "model-tier": {"emit": "model"},
+            "capability-tools": {"emit": "tools", "style": "list"},
+            "skills": {"emit": "skills", "style": "list"},
+            "run-turn-budget": None,
+            "display-color": None,
+        },
+        "provenance": "https://docs.qoder.com/cli/subagent",
+    },
+    "deepseek-harness": {
+        "mode": "annotated",
+        "provenance": (
+            "https://www.deepseek.com/en/harness/ (official product page, "
+            "verified 2026-12-24)"
+        ),
+        "note": "未发现项目级 agent 定义文件约定 — 静默跳过 (FR-007).",
+    },
     "hermes": {
         "mode": "annotated",
         "provenance": "https://hermes-agent.nousresearch.com/docs",
@@ -571,6 +471,34 @@ _AGENT_METADATA_MAPPING = {
             "No documented project-level agent file convention — silent skip "
             "(FR-014)."
         ),
+    },
+    "qoder": {
+        "mode": "annotated",
+        "provenance": (
+            "https://qoder.com/zh/qoder (official product page, verified "
+            "2026-12-24)"
+        ),
+        "note": (
+            "未发现项目级 agent 定义文件约定；Qoder Desktop manages agents in "
+            "the in-app Settings > Agent surface (FR-011)."
+        ),
+    },
+    "qoder-ide": {
+        "mode": "render",
+        "target_dir": ".qoder/agents",
+        "file_naming": "{slug}.agent.md",
+        "fields": {
+            "name": {"emit": "name"},
+            "description": {"emit": "description"},
+            "user-invocable": None,
+            "disable-model-invocation": None,
+            "model-tier": {"emit": "model"},
+            "capability-tools": {"emit": "tools", "style": "list"},
+            "skills": {"emit": "skills", "style": "list"},
+            "run-turn-budget": None,
+            "display-color": None,
+        },
+        "provenance": "https://docs.qoder.com/extensions/subagent",
     },
 }
 
@@ -655,6 +583,8 @@ def render_agents_for_tool(project_path, tool, tracker=None):
     Returns stats: {"tool", "rendered", "backups", "unmapped"}.
     """
     project_path = Path(project_path)
+    if tool not in AGENT_CONFIG:
+        raise KeyError(tool)
     if project_path.name == ".specify":
         raise AgentMetadataError(
             project_path,
@@ -785,6 +715,10 @@ def render_agents_for_tool(project_path, tool, tracker=None):
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
 
+    stats["unmapped"] = {
+        slug: sorted(set(keys)) for slug, keys in stats["unmapped"].items()
+    }
+
     if tracker:
         tracker.complete(
             "local-templates",
@@ -800,47 +734,47 @@ def render_agents_for_tool(project_path, tool, tracker=None):
 
 # Official assistant keys – the canonical list for this feature.
 _OFFICIAL_ASSISTANT_KEYS = [
-    "claude",
     "codex",
-    "qoder",
-    "opencode",
+    "qodercli",
+    "deepseek-harness",
     "hermes",
-    "copilot",
+    "qoder",
+    "qoder-ide",
 ]
 
 # Assistant → command output directory mapping (relative to project root)
 _ASSISTANT_COMMAND_DIRS = {
-    "copilot": ".github/prompts",
-    "claude": ".claude/commands",
-    "hermes": ".hermes/commands",
-    "opencode": ".opencode/command",
-    "qoder": ".qoder/commands",
     "codex": ".codex/commands",
+    "qodercli": ".qoder/commands",
+    "deepseek-harness": ".dsh/skills",
+    "hermes": ".hermes/commands",
+    "qoder": ".qoder/commands",
+    "qoder-ide": ".qoder/commands",
 }
 
 # Assistant → file extension for generated command files
 _ASSISTANT_EXTENSIONS = {
-    "copilot": "prompt.md",
-    "claude": "md",
-    "hermes": "md",
-    "opencode": "md",
-    "qoder": "md",
     "codex": "md",
+    "qodercli": "md",
+    "deepseek-harness": "SKILL.md",
+    "hermes": "md",
+    "qoder": "md",
+    "qoder-ide": "md",
 }
 
 # Assistants whose generated command files carry YAML frontmatter with a
 # `description` field (shown in the tool's slash-command palette). Qoder
 # documents `description` as a required field of `.qoder/commands/*.md`.
-_ASSISTANT_COMMAND_FRONTMATTER = {"qoder"}
+_ASSISTANT_COMMAND_FRONTMATTER = {"qoder", "qodercli", "qoder-ide"}
 
 # Assistant → argument format placeholder
 _ASSISTANT_ARG_FORMATS = {
-    "copilot": "$ARGUMENTS",
-    "claude": "$ARGUMENTS",
-    "hermes": "$ARGUMENTS",
-    "opencode": "$ARGUMENTS",
-    "qoder": "$ARGUMENTS",
     "codex": "$ARGUMENTS",
+    "qodercli": "$ARGUMENTS",
+    "deepseek-harness": None,
+    "hermes": "$ARGUMENTS",
+    "qoder": "$ARGUMENTS",
+    "qoder-ide": "$ARGUMENTS",
 }
 
 # ---------------------------------------------------------------------------
@@ -980,6 +914,39 @@ _OBSOLETE_TEMPLATES = (
     "tool-system-binary-template.md",
     "tool-webhook-template.md",
 )
+
+# Removed assistant products retired by the support-set rebalance (Feature 138).
+_REMOVED_ASSISTANT_KEYS = ("claude", "copilot", "opencode")
+
+# Legacy command surfaces of removed products: (directory, filename pattern).
+_LEGACY_COMMAND_LAYOUTS = (
+    (".claude/commands", "speckit.{stem}.md"),
+    (".github/prompts", "speckit.{stem}.prompt.md"),
+    (".opencode/command", "speckit.{stem}.md"),
+)
+
+# Legacy compatibility aliases of removed products → canonical runtime targets.
+_LEGACY_COMPAT_SYMLINKS = {
+    "CLAUDE.md": ".specify/instructions.md",
+    ".claude/project_rules.md": ".specify/instructions.md",
+    ".github/copilot-instructions.md": ".specify/instructions.md",
+    ".opencode/instructions.md": ".specify/instructions.md",
+    ".github/skills": ".specify/skills",
+    ".claude/skills": ".specify/skills",
+    ".opencode/skills": ".specify/skills",
+}
+
+# Retired .claudeignore template digest (base 9c5b6398 templates/claudeignore-template).
+_OBSOLETE_CLAUDEIGNORE_SHA256 = (
+    "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8"
+)
+
+# Manifest-registered rendered agent directories owned by removed products.
+_LEGACY_RENDERED_AGENT_DIRS = (
+    ".claude/agents/",
+    ".github/agents/",
+    ".opencode/agents/",
+)
 # OBSOLETE-ASSET-REGISTRY:END
 
 # ---------------------------------------------------------------------------
@@ -1017,23 +984,22 @@ _FRAMEWORK_INTERNAL_SKILLS = (
 
 # Skills symlink assistants (those that need .<agent>/skills → .specify/skills link)
 _SKILLS_SYMLINK_ASSISTANTS = {
-    "copilot",
-    "qoder",
-    "claude",
-    "hermes",
-    "opencode",
     "codex",
+    "hermes",
+    "qoder",
+    "qodercli",
+    "qoder-ide",
 }
 
 # Assistant → support tier classification
 # Tier 1 = common CLI-form AI tools; Tier 2 = non-CLI-form tools (IDE-based / platform agents)
 _ASSISTANT_TIERS = {
-    "claude": "tier1",
     "codex": "tier1",
-    "qoder": "tier1",
-    "opencode": "tier1",
+    "qodercli": "tier1",
+    "deepseek-harness": "tier2",
     "hermes": "tier2",
-    "copilot": "tier2",
+    "qoder": "tier2",
+    "qoder-ide": "tier2",
 }
 
 
@@ -1044,15 +1010,62 @@ def get_official_assistants() -> List[str]:
 
 def get_assistant_profile(key: str) -> dict:
     """Return the full assistant profile dict or raise KeyError."""
-    profile = dict(AGENT_CONFIG[key])
-    profile.setdefault("key", key)
-    profile.setdefault("command_directory", _ASSISTANT_COMMAND_DIRS.get(key, ""))
-    profile.setdefault("command_format", _ASSISTANT_EXTENSIONS.get(key, "md"))
-    profile.setdefault("arg_format", _ASSISTANT_ARG_FORMATS.get(key, "$ARGUMENTS"))
-    profile["officially_supported"] = key in _OFFICIAL_ASSISTANT_KEYS
-    profile["tier"] = _ASSISTANT_TIERS.get(key, "tier2")
-    profile["skills_symlink"] = key in _SKILLS_SYMLINK_ASSISTANTS
-    return profile
+    if key not in AGENT_CONFIG:
+        raise KeyError(key)
+    config = AGENT_CONFIG[key]
+    return {
+        "key": key,
+        "name": config["name"],
+        "folder": config["folder"],
+        "install_url": config["install_url"],
+        "requires_cli": config["requires_cli"],
+        "tier": _ASSISTANT_TIERS[key],
+        "command_directory": _ASSISTANT_COMMAND_DIRS[key],
+        "command_format": _ASSISTANT_EXTENSIONS[key],
+        "arg_format": _ASSISTANT_ARG_FORMATS[key],
+        "skills_symlink": key in _SKILLS_SYMLINK_ASSISTANTS,
+        "officially_supported": key in _OFFICIAL_ASSISTANT_KEYS,
+    }
+
+
+def _official_assistant_list_literal() -> str:
+    return ", ".join(_OFFICIAL_ASSISTANT_KEYS)
+
+
+def _classify_assistant_value(value: str) -> str:
+    """Classify one input value for the support-set rejection message."""
+    if value in _REMOVED_ASSISTANT_KEYS:
+        return "removed"
+    if value not in AGENT_CONFIG:
+        return "unknown"
+    row = _AGENT_METADATA_MAPPING.get(value) or {}
+    if row.get("mode") == "render":
+        return "render"
+    return "annotated"
+
+
+def _assistant_rejection_message(value: str, *, legal_render: bool = False) -> str:
+    classification = _classify_assistant_value(value)
+    if legal_render:
+        legal = [
+            key
+            for key in _OFFICIAL_ASSISTANT_KEYS
+            if (_AGENT_METADATA_MAPPING.get(key) or {}).get("mode") == "render"
+        ]
+        if classification == "annotated":
+            reason = "is annotated non-render"
+        else:
+            reason = f"is {classification}"
+        return (
+            f"Invalid render-agents --ai value {value!r}: {reason}.\n"
+            f"Official assistants:\n{_official_assistant_list_literal()}\n"
+            f"Legal render values: {', '.join(legal)}"
+        )
+    reason = "was removed" if classification == "removed" else "is unknown"
+    return (
+        f"Invalid AI assistant {value!r}: {reason}.\n"
+        f"Supported assistants:\n{_official_assistant_list_literal()}"
+    )
 
 
 class InitializationResultSummary:
@@ -1318,17 +1331,15 @@ _CAPABILITY_DIMENSIONS = [
 ]
 
 _IGNORE_FILE_MAP = {
-    "claude": ".claudeignore",
     "codex": ".codexignore",
 }
 
 _INSTRUCTIONS_FILE_MAP = {
-    "claude": "CLAUDE.md",
     "codex": "AGENTS.md",
-    "qoder": "AGENTS.md",
+    "qodercli": "AGENTS.md",
+    "deepseek-harness": "AGENTS.md",
     "hermes": "HERMES.md",
-    "copilot": ".github/copilot-instructions.md",
-    "opencode": ".opencode/instructions.md",
+    "qoder-ide": "AGENTS.md",
 }
 
 
@@ -2169,6 +2180,126 @@ def ensure_agent_layer_dirs(root_path: Path,
     return agents_root
 
 
+_LEGACY_ASSET_KINDS = (
+    "removed-command",
+    "removed-compat-symlink",
+    "removed-ignore-file",
+    "removed-rendered-agent",
+)
+
+
+def _workspace_rel(project_path: Path, target: Path) -> str:
+    try:
+        return target.relative_to(project_path).as_posix()
+    except ValueError:
+        return Path(os.path.relpath(str(target), str(project_path))).as_posix()
+
+
+def _normalised_link_destination(link: Path, link_text: str) -> str:
+    if os.path.isabs(link_text):
+        candidate = link_text
+    else:
+        candidate = os.path.join(str(link.parent), link_text)
+    return os.path.normpath(os.path.abspath(candidate))
+
+
+def _legacy_command_stems() -> Set[str]:
+    stems: Set[str] = set(get_canonical_command_stems())
+    stems.update(_OBSOLETE_COMMANDS)
+    return stems
+
+
+def _read_render_manifest_entries(project_path: Path) -> dict:
+    manifest_path = project_path / ".specify" / "agents" / _AGENT_MANIFEST_NAME
+    if not manifest_path.is_file():
+        return {}
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    entries = data.get("entries") if isinstance(data, dict) else None
+    return entries if isinstance(entries, dict) else {}
+
+
+def _is_legacy_rendered_agent_path(rel: str) -> bool:
+    return any(rel.startswith(prefix) for prefix in _LEGACY_RENDERED_AGENT_DIRS)
+
+
+def _enumerate_legacy_asset_decisions(project_path: Path):
+    """Single internal enumeration for legacy removals and preservations."""
+    project_path = Path(project_path)
+    removals: List[dict] = []
+    preservations: List[dict] = []
+
+    # 1) Removed-product commands: exact paths and canonical/obsolete stems.
+    for directory, pattern in _LEGACY_COMMAND_LAYOUTS:
+        for stem in sorted(_legacy_command_stems()):
+            rel = f"{directory}/{pattern.format(stem=stem)}"
+            target = project_path / rel
+            if target.is_symlink():
+                preservations.append({"path": rel, "reason": "wrong-type"})
+            elif target.is_file():
+                removals.append({"path": rel, "kind": "removed-command"})
+            elif target.exists():
+                preservations.append({"path": rel, "reason": "wrong-type"})
+
+    # 2) Removed-product compatibility symlinks: seven exact aliases.
+    for rel, expected_rel in _LEGACY_COMPAT_SYMLINKS.items():
+        target = project_path / rel
+        if target.is_symlink():
+            actual = _normalised_link_destination(target, os.readlink(target))
+            expected = os.path.normpath(
+                os.path.abspath(str(project_path / expected_rel))
+            )
+            if actual == expected:
+                removals.append({"path": rel, "kind": "removed-compat-symlink"})
+            else:
+                preservations.append(
+                    {"path": rel, "reason": "symlink-target-mismatch"}
+                )
+        elif target.exists():
+            preservations.append({"path": rel, "reason": "wrong-type"})
+
+    # 3) Retired .claudeignore: exact template digest gate.
+    ignore_rel = ".claudeignore"
+    ignore_target = project_path / ignore_rel
+    if ignore_target.is_symlink():
+        preservations.append({"path": ignore_rel, "reason": "wrong-type"})
+    elif ignore_target.is_file():
+        digest = hashlib.sha256(ignore_target.read_bytes()).hexdigest()
+        if digest == _OBSOLETE_CLAUDEIGNORE_SHA256:
+            removals.append({"path": ignore_rel, "kind": "removed-ignore-file"})
+        else:
+            preservations.append({"path": ignore_rel, "reason": "digest-mismatch"})
+    elif ignore_target.exists():
+        preservations.append({"path": ignore_rel, "reason": "wrong-type"})
+
+    # 4) Removed-product rendered agents recorded in the render manifest.
+    manifest_entries = _read_render_manifest_entries(project_path)
+    for rel in sorted(manifest_entries):
+        if not _is_legacy_rendered_agent_path(rel):
+            continue
+        target = project_path / rel
+        if not (target.exists() or target.is_symlink()):
+            continue  # stale manifest entry: cleaned silently on write paths
+        if target.is_symlink() or not target.is_file():
+            preservations.append({"path": rel, "reason": "wrong-type"})
+            continue
+        entry = manifest_entries.get(rel)
+        recorded = entry.get("sha256") if isinstance(entry, dict) else None
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if recorded and actual == recorded:
+            removals.append({"path": rel, "kind": "removed-rendered-agent"})
+        else:
+            preservations.append(
+                {"path": rel, "reason": "manifest-hash-mismatch"}
+            )
+
+    removals.sort(key=lambda entry: (entry["path"], entry["kind"]))
+    preservations.sort(key=lambda entry: (entry["path"], entry["reason"]))
+    return removals, preservations
+
+
 def plan_obsolete_framework_asset_removals(
     project_path: Path,
     ai_assistant: str,
@@ -2187,10 +2318,7 @@ def plan_obsolete_framework_asset_removals(
     specify_dir = project_path / ".specify"
 
     def _rel(p: Path) -> str:
-        try:
-            return str(p.relative_to(project_path))
-        except ValueError:
-            return str(p)
+        return _workspace_rel(project_path, p)
 
     # 1) Obsolete skills: .specify/skills/<name>/ (agent .<tool>/skills dirs are
     #    symlinks to this canonical location, so a single removal is enough).
@@ -2217,11 +2345,12 @@ def plan_obsolete_framework_asset_removals(
             decisions.append({"path": _rel(target), "kind": "obsolete-template"})
 
     # 4) Obsolete commands: speckit.<stem>.<ext> in the active agent's command
-    #    dir, plus the fallback .specify/templates/commands/<stem>.md.
+    #    dir, plus the fallback .specify/templates/commands/<stem>.md. The
+    #    DeepSeek Harness SKILL.md bundle format is never flat-joined.
     cmd_dir_rel = _ASSISTANT_COMMAND_DIRS.get(ai_assistant)
     cmd_ext = _ASSISTANT_EXTENSIONS.get(ai_assistant)
     for stem in _OBSOLETE_COMMANDS:
-        if cmd_dir_rel and cmd_ext:
+        if cmd_dir_rel and cmd_ext and cmd_ext != "SKILL.md":
             target = project_path / cmd_dir_rel / f"speckit.{stem}.{cmd_ext}"
             if target.is_file() and not target.is_symlink():
                 decisions.append({"path": _rel(target), "kind": "obsolete-command"})
@@ -2231,13 +2360,61 @@ def plan_obsolete_framework_asset_removals(
                 {"path": _rel(target), "kind": "obsolete-command-template"}
             )
 
+    # 5) Removed-product legacy candidates (independent of ai_assistant).
+    legacy_removals, _preserved = _enumerate_legacy_asset_decisions(project_path)
+    decisions.extend(legacy_removals)
+    decisions.sort(key=lambda entry: (entry["path"], entry["kind"]))
     return decisions
+
+
+def plan_obsolete_framework_asset_preservations(
+    project_path: Path,
+    ai_assistant: str,
+) -> List[dict]:
+    """Pure query: candidate paths preserved with closed conflict reasons."""
+    _ = ai_assistant
+    _removals, preservations = _enumerate_legacy_asset_decisions(
+        Path(project_path)
+    )
+    return preservations
+
+
+def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
+    """Drop manifest entries for removed/missing legacy rendered agent files."""
+    project_path = Path(project_path)
+    manifest_path = project_path / ".specify" / "agents" / _AGENT_MANIFEST_NAME
+    if not manifest_path.is_file():
+        return False
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    entries = manifest.get("entries") if isinstance(manifest, dict) else None
+    if not isinstance(entries, dict):
+        return False
+    kept = {}
+    changed = False
+    for rel, entry in entries.items():
+        if _is_legacy_rendered_agent_path(rel):
+            target = project_path / rel
+            if not (target.exists() or target.is_symlink()):
+                changed = True
+                continue
+        kept[rel] = entry
+    if not changed:
+        return False
+    manifest["entries"] = kept
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return True
 
 
 def cleanup_obsolete_framework_assets(
     project_path: Path,
     ai_assistant: str,
     tracker: Optional[StepTracker] = None,
+    summary: Optional["InitializationResultSummary"] = None,
 ) -> List[str]:
     """Remove obsolete framework-owned structure from an upgraded workspace.
 
@@ -2246,15 +2423,20 @@ def cleanup_obsolete_framework_assets(
     ONLY the enumerated, framework-owned artifacts in ``_OBSOLETE_SKILLS``,
     ``_OBSOLETE_SKILL_FILES``, ``_OBSOLETE_COMMANDS``, and ``_OBSOLETE_TEMPLATES``
     — restricted to the ``.specify/`` tree and the active agent's command
-    directory. User-authored skills, commands, and templates are never touched.
-    The candidate set comes from ``plan_obsolete_framework_asset_removals()`` —
-    the same decision function the migrate planner consumes (FR-009).
+    directory — plus the four enumerated removed-product legacy kinds. Legacy
+    candidates are unlinked as files/symlinks only; user-authored content and
+    directories are never touched. The candidate set comes from
+    ``plan_obsolete_framework_asset_removals()`` — the same decision function
+    the migrate planner consumes (FR-009).
 
     Returns the list of removed paths (relative to ``project_path``) for reporting.
     """
     removed: List[str] = []
     project_path = Path(project_path)
     decisions = plan_obsolete_framework_asset_removals(project_path, ai_assistant)
+    preserved = plan_obsolete_framework_asset_preservations(
+        project_path, ai_assistant
+    )
 
     for decision in decisions:
         target = project_path / decision["path"]
@@ -2273,18 +2455,32 @@ def cleanup_obsolete_framework_assets(
             while parent != skill_root and parent.is_dir() and not any(parent.iterdir()):
                 parent.rmdir()
                 parent = parent.parent
+        elif kind in _LEGACY_ASSET_KINDS:
+            target.unlink()
+            removed.append(decision["path"])
         else:  # obsolete-template / obsolete-command / obsolete-command-template
             target.unlink()
             removed.append(decision["path"])
 
+    _prune_stale_legacy_render_manifest(project_path)
+
+    for entry in preserved:
+        line = f"{entry['path']} ({entry['reason']})"
+        if summary is not None:
+            summary.add_preserved(line)
+        console.print(escape(line), soft_wrap=True)
+
     if tracker:
         if removed:
-            tracker.complete(
-                "local-templates",
-                f"removed {len(removed)} obsolete framework asset(s)",
-            )
+            detail = f"removed {len(removed)} obsolete framework asset(s)"
+            if preserved:
+                detail += f"; preserved {len(preserved)} legacy candidate(s)"
+            tracker.complete("local-templates", detail)
         else:
-            tracker.complete("local-templates", "no obsolete assets to remove")
+            detail = "no obsolete assets to remove"
+            if preserved:
+                detail += f"; preserved {len(preserved)} legacy candidate(s)"
+            tracker.complete("local-templates", detail)
 
     return removed
 
@@ -2448,6 +2644,9 @@ def copy_local_templates(
     """Copy local templates to create a new project.
     Returns project_path.
     """
+    if ai_assistant not in AGENT_CONFIG:
+        raise KeyError(ai_assistant)
+
     resource_path = get_resource_path()
     if not resource_path:
         raise RuntimeError("Local templates not found")
@@ -2851,8 +3050,9 @@ def copy_local_templates(
                 tracker.complete("local-templates", summary)
 
         # Structural cleanup: remove obsolete framework-owned skills, commands,
-        # and templates left behind by earlier versions (upgrade path). Scope is
-        # strictly the framework's own enumerated artifacts; user content is safe.
+        # and templates left behind by earlier versions (upgrade path), plus the
+        # four removed-product legacy candidate kinds. Scope is strictly the
+        # framework's own enumerated artifacts; user content is safe.
         if tracker:
             tracker.start("local-templates", "cleaning obsolete framework assets")
         cleanup_obsolete_framework_assets(project_path, ai_assistant, tracker)
@@ -4100,6 +4300,10 @@ def _migrate_plan_compat_links(ctx):
     symlink_supported = None
     for finding in engine.check_broken_symlinks(ctx.workspace):
         target = finding["target"]
+        if target in _LEGACY_COMPAT_SYMLINKS:
+            # Removed-product aliases are legacy candidates archived by the
+            # migration-residue dimension; they are never recreated.
+            continue
         link = ctx.workspace / target
         expected_target = _migrate_compat_target_path(target)
         resolved = ctx.workspace / expected_target
@@ -4181,8 +4385,16 @@ def _migrate_plan_migration_residue(ctx):
         engine.check_flat_internal_duplicates(ctx.workspace),
     )
     items += _migrate_obsolete_items(
-        ctx, "migration-residue", ("obsolete-skill-dir", "obsolete-skill-file")
+        ctx,
+        "migration-residue",
+        ("obsolete-skill-dir", "obsolete-skill-file") + _LEGACY_ASSET_KINDS,
     )
+    for entry in plan_obsolete_framework_asset_preservations(
+        ctx.workspace, _OFFICIAL_ASSISTANT_KEYS[0]
+    ):
+        ctx.notes.append(
+            f"legacy-preserved: {entry['path']} ({entry['reason']})"
+        )
     for decision in plan_flat_internal_skill_migrations(ctx.workspace):
         evidence = [
             "src/specify_cli/__init__.py"
@@ -4626,6 +4838,7 @@ def _migrate_archive_object(ctx, item, change):
     source = ctx.workspace / item.target
     if not (source.exists() or source.is_symlink()):
         raise FileNotFoundError(f"planned object missing: {item.target}")
+    link_text = os.readlink(source) if source.is_symlink() else None
     digest = _migrate_digest(source)
     destination = _migrate_archive_target(ctx.workspace, ctx.run_id, item.target)
     if destination.exists() or destination.is_symlink():
@@ -4635,6 +4848,14 @@ def _migrate_archive_object(ctx, item, change):
         )
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(source), str(destination))
+    if link_text is not None and not os.path.isabs(link_text):
+        resolved_target = os.path.normpath(
+            os.path.join(str(source.parent), link_text)
+        )
+        new_text = os.path.relpath(resolved_target, start=str(destination.parent))
+        destination.unlink()
+        os.symlink(new_text, str(destination))
+        digest = _migrate_digest(destination)
     item.archiveTo = _migrate_ws_rel(ctx.workspace, destination)
     item.status = "done"
     return {
@@ -5391,6 +5612,7 @@ def _migrate_plan_and_run(ctx, *, apply_mode, receipt_file, started_at):
                 items=[entry.to_dict() for entry in plan.items],
                 archives=list(ctx.archives),
             )
+        _prune_stale_legacy_render_manifest(ctx.workspace)
 
     outcome, exit_code = _migrate_apply_outcome(plan)
     receipt_status = "aborted" if store_status == "aborted" else "completed"
@@ -5908,7 +6130,7 @@ def init(
     ai_assistant: str = typer.Option(
         None,
         "--ai",
-        help="AI assistant to use: claude, codex, qoder, opencode (Tier 1), or hermes, copilot (Tier 2)",
+        help="AI assistant to use: codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide",
     ),
     script_type: str = typer.Option(
         None, "--script", help="Script type to use: sh or ps"
@@ -5916,7 +6138,7 @@ def init(
     ignore_agent_tools: bool = typer.Option(
         False,
         "--ignore-agent-tools",
-        help="Skip checks for AI agent tools like Claude Code, Codex CLI, Qoder CLI, opencode, Hermes Agent, or GitHub Copilot",
+        help="Skip checks for AI agent tools like Codex CLI, Qoder CLI, DeepSeek Harness, Hermes Agent, Qoder Desktop, or Qoder IDE",
     ),
     no_git: bool = typer.Option(
         False, "--no-git", help="Skip git repository initialization"
@@ -5953,16 +6175,22 @@ def init(
 
     Examples:
         specify init my-project
-        specify init my-project --ai copilot --no-git
+        specify init my-project --ai codex --no-git
         specify init --ignore-agent-tools my-project
-        specify init . --ai claude         # Initialize in current directory with Claude Code
-        specify init . --ai hermes         # Initialize in current directory with Hermes Agent
-        specify init . --ai qoder          # Initialize in current directory with Qoder
-        specify init .                     # Initialize in current directory (interactive AI selection)
-        specify init --here --ai opencode  # Alternative syntax for current directory
+        specify init . --ai qodercli         # Initialize in current directory with Qoder CLI
+        specify init . --ai hermes           # Initialize in current directory with Hermes Agent
+        specify init . --ai deepseek-harness # Initialize in current directory with DeepSeek Harness
+        specify init .                       # Initialize in current directory (interactive AI selection)
+        specify init --here --ai qoder-ide   # Alternative syntax for current directory
         specify init --here
         specify init --here --force  # Skip confirmation when current directory not empty
     """
+
+    if ai_assistant is not None and ai_assistant not in AGENT_CONFIG:
+        console.print(
+            f"[red]Error:[/red] {escape(_assistant_rejection_message(ai_assistant))}"
+        )
+        raise typer.Exit(1)
 
     if project_name == ".":
         here = True
@@ -6044,12 +6272,7 @@ def init(
                 "[yellow]Git not found - will skip repository initialization[/yellow]"
             )
 
-    if ai_assistant:
-        if ai_assistant not in AGENT_CONFIG:
-            console.print(
-                f"[red]Error:[/red] Invalid AI assistant '{escape(ai_assistant)}'. Choose from: {', '.join(AGENT_CONFIG.keys())}"
-            )
-            raise typer.Exit(1)
+    if ai_assistant is not None:
         selected_ai = ai_assistant
     else:
         # Create options dict for selection (agent_key: display_name)
@@ -6057,7 +6280,9 @@ def init(
             key: AGENT_CONFIG[key]["name"] for key in _OFFICIAL_ASSISTANT_KEYS
         }
         selected_ai = select_with_arrows(
-            ai_choices, "Choose your AI assistant:", "claude"
+            ai_choices,
+            "Choose your AI assistant:",
+            _OFFICIAL_ASSISTANT_KEYS[0],
         )
 
     if not ignore_agent_tools:
@@ -6222,14 +6447,6 @@ def init(
         )
         step_num += 1
 
-    if selected_ai == "claude":
-        console.print(
-            f"  {step_num}. Claude Code commands are in .claude/commands/ "
-            "and ignore rules are in .claudeignore",
-            highlight=False,
-        )
-        step_num += 1
-
     console.print(
         f"  {step_num}. Start with slash commands: /speckit.constitution -> "
         "/speckit.feature -> /speckit.requirements -> /speckit.plan -> "
@@ -6262,14 +6479,14 @@ def check():
         agent_name = agent_config["name"]
         requires_cli = agent_config["requires_cli"]
 
-        tracker.add(agent_key, agent_name)
+        tracker.add(agent_key, f"{agent_name} ({agent_key})")
 
         if requires_cli:
             agent_results[agent_key] = check_tool(agent_key, tracker=tracker)
         else:
-            # IDE-based agent - skip CLI check and mark as optional
-            tracker.skip(agent_key, "IDE-based, no CLI check")
-            agent_results[agent_key] = False  # Don't count IDE agents as "found"
+            # No CLI requirement - skip CLI check and mark as optional
+            tracker.skip(agent_key, "no CLI check required")
+            agent_results[agent_key] = False  # Don't count no-CLI agents as "found"
 
     # Check VS Code variants (not in agent config)
     tracker.add("code", "Visual Studio Code")
@@ -6294,7 +6511,7 @@ def render_agents(
     ai_assistant: str = typer.Option(
         ...,
         "--ai",
-        help="Render agent definitions for this tool's registration surface: qoder, claude, copilot, opencode",
+        help="Render agent definitions for this tool's registration surface (legal values: qodercli, qoder-ide)",
     ),
 ):
     """Render validated agent definitions into the target tool's agent directory.
@@ -6303,13 +6520,14 @@ def render_agents(
     uses (real files, render manifest, legacy symlink replacement) without
     any other init side effects.
     """
-    row = _AGENT_METADATA_MAPPING.get(ai_assistant)
-    if not row or row["mode"] != "render":
-        legal = sorted(
-            tool for tool, r in _AGENT_METADATA_MAPPING.items() if r["mode"] == "render"
-        )
+    if ai_assistant not in AGENT_CONFIG:
         raise typer.BadParameter(
-            f"unknown or non-render tool {ai_assistant!r}; legal values: {', '.join(legal)}"
+            _assistant_rejection_message(ai_assistant, legal_render=True)
+        )
+    row = _AGENT_METADATA_MAPPING.get(ai_assistant) or {}
+    if row.get("mode") != "render":
+        raise typer.BadParameter(
+            _assistant_rejection_message(ai_assistant, legal_render=True)
         )
     project_path = Path.cwd()
     try:
@@ -6324,7 +6542,16 @@ def render_agents(
         summary += f" ({len(render_stats['backups'])} hand-edited backups)"
     if render_stats["unmapped"]:
         summary += f"; unmapped intents on {len(render_stats['unmapped'])} agent(s)"
-    console.print(escape(summary))
+        unmapped_keys = sorted(
+            {
+                key
+                for keys in render_stats["unmapped"].values()
+                for key in keys
+            }
+        )
+        if unmapped_keys:
+            summary += f": {', '.join(unmapped_keys)}"
+    console.print(escape(summary), soft_wrap=True)
 
 
 @app.command()

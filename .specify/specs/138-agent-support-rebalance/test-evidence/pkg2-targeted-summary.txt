@@ -1,0 +1,25 @@
+# pkg2 targeted verification summary (T013–T027)
+
+**Date**: 2026-12-24
+**Run ID**: r20261224T025726Z-138a
+**Evidence**: `test-evidence/pkg2-targeted-tests.txt`, `test-evidence/pkg2-targeted-failed.txt`, `test-evidence/pkg2-new-failures.txt`, `test-evidence/pkg2-us1-targeted-run.txt`
+
+## Final targeted self-check run
+
+- **Selection**: 90 paths = T010–T015 re-pinned modules (79 test modules, excluding `tests/conftest.py`) + 4 new guards + migrate integration/contract/unit tests.
+- **Command**: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <90 paths> --workers 4`
+- **Parallel pass**: 54 failed, 1190 passed, 1 skipped (66.44s) — exit 1.
+- **Serial pass**: 2 failed, 14 passed, 1245 deselected (2.88s); 1 failed name overlaps the parallel list.
+- **Unique failed names**: 56 (`pkg2-targeted-failed.txt`).
+- **New failures vs `baseline-failed.txt` (`LC_ALL=C comm -13`)**: 32 (`pkg2-new-failures.txt`). All 32 are owned by pkg3/4 task ranges:
+  - **US2 DeepSeek Harness (pkg3: T028–T030/T050)**: 8 `test_deepseek_harness_contract.py` bundle/init/docs nodes; command-dir/init failures in `test_ai_tools_init_all_assistants.py` (2), `test_ai_tools_multi_assistant_coexistence.py` (1), `test_ai_tools_validation_summary.py` (2), `test_ai_tools_refresh_isolation.py` (2).
+  - **US3 Qoder family render (pkg3: T031–T039)**: `test_qoder_family_render_contract.py` 4 nodes (profiles `_QODER_AGENT_COLORS` removal T035, shared commands T034, cli-check ignore branch T034, migration docs T032/T051), `test_qoder_bootstrap.py` shared-command node, `test_qoder_command_frontmatter.py` shared-command node, `test_path_time_positioning_init.py` per-tool copies node.
+  - **US4 converged docs/scripts/dogfooding (pkg3/4: T041–T052)**: `test_agent_support_set_contract.py` 6 nodes (alias generator T041, sanitize/research T042, docs matrix/pages T044/T050/T051, dogfooding T047, structural invariants/template deletion T052), `test_agent_surface_docs.py` qoder pages node, `test_tools_domain.py` retired claudeignore template node, `test_sanitize_checks_index.py` (2) and `test_sanitize_checks_migration.py` (1) compat-list nodes (T042).
+
+## US1 guards + existing cleanup/migrate
+
+- **Command**: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_agent_support_set_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/unit/test_migrate_planner.py tests/unit/test_migrate_receipts.py --workers 4`
+- **Result**: 6 failed, 71 passed (exit 1); the only 6 failures are the pkg3/4-owned `test_agent_support_set_contract.py` nodes listed above.
+- `tests/contract/test_legacy_asset_cleanup_contract.py`: 8/8 passed.
+- `tests/contract/test_cleanup_obsolete_assets.py`, `tests/contract/test_migrate_engine_contract.py`, `tests/unit/test_migrate_planner.py`, `tests/unit/test_migrate_receipts.py`: all passed.
+- **pkg2-owned new failures: 0** (remaining 32 new failures are expected unimplemented pkg3/pkg4 surfaces, not marked green).
