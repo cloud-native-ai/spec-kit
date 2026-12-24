@@ -130,7 +130,7 @@ RS-003_joint_acceptance=pass（并发单元划分、稳定键归并、冲突裁�
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=feae9889b6979aa201ec8d11babca171a2beb425
-HARD_GATE_END_SHA=1aad3a20cf655ff98c71ad9ae44066c680e216af
+HARD_GATE_END_SHA=5a0c2d6b83309af90cf89edb73cd006f1dcc1def
 
 - `HARD_GATE_BASE_SHA` 取本线 feature base `feae9889b6979aa201ec8d11babca171a2beb425`。
 - `HARD_GATE_END_SHA` 此刻写候选收尾树 C（`CLOSURE_READING_COMMIT=1aad3a20cf655ff98c71ad9ae44066c680e216af`，`git rev-parse B^`），由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`stage-prompts.md` § 阶段增补读数（115）(6)）。
