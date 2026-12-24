@@ -1,0 +1,49 @@
+# review round 2 — repair delta and scope readings
+
+## git diff --name-status 1efecc35e..050b7c23a (repair subinterval, 9 files, +616/-12)
+M	.specify/scripts/python/surface-interface-check.py
+A	.specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-suite.txt
+A	.specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-summary.md
+M	scripts/python/surface-interface-check.py
+M	src/specify_cli/__init__.py
+M	tests/contract/test_deepseek_harness_contract.py
+M	tests/contract/test_legacy_asset_cleanup_contract.py
+M	tests/contract/test_surface_interface_contract.py
+M	tests/unit/test_migrate_planner.py
+
+## repair delta classification vs EAS snapshot (403 members) / feature spec subtree
+eas-member: .specify/scripts/python/surface-interface-check.py
+spec-subtree: .specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-suite.txt
+spec-subtree: .specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-summary.md
+eas-member: scripts/python/surface-interface-check.py
+eas-member: src/specify_cli/__init__.py
+eas-member: tests/contract/test_deepseek_harness_contract.py
+eas-member: tests/contract/test_legacy_asset_cleanup_contract.py
+eas-member: tests/contract/test_surface_interface_contract.py
+eas-member: tests/unit/test_migrate_planner.py
+
+## protected artifacts touched by repair commit (expect empty)
+(empty)
+
+## backup residue in delta (expect empty)
+(empty)
+
+## post-round-1 commits 8fa0823bd..050b7c23a classification
+{'wrapup-record': 13, 'eas-member': 8, 'spec-subtree': 34}
+
+## changed files base..head: 539
+## tasks closed/open:
+68
+0
+## carrier status rows:
+**Status**: Implemented
+**Total Features**: 132
+rows=132
+## hard gate lines:
+165:HARD_GATE_BASE_SHA=9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+166:HARD_GATE_END_SHA=419b2db1b0b9d1cf2d8e18d86438dde7dfa046f7
+168:- `HARD_GATE_BASE_SHA` 取本线 feature base `9c5b6398f784ecbb6fd8066d29ea4b632d539d79`。
+169:- `HARD_GATE_END_SHA` 已由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身（`419b2db1b0b9d1cf2d8e18d86438dde7dfa046f7`；`git rev-parse B^`==候选树 C=`dc739dd326cf7ee40f9289260d521d7922cdaa79`），并复跑 `tests/contract/test_closure_hard_gate.py`（14 passed / 2 failed 均 ∈ 基线 286、new 0；owner：`stage-prompts.md` § 阶段增补读数（115）(6)）。
+## B^ vs C:
+dc739dd326cf7ee40f9289260d521d7922cdaa79
+dc739dd326cf7ee40f9289260d521d7922cdaa79

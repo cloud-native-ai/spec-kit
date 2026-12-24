@@ -4,11 +4,11 @@
 |------|-----|
 | **分支** | `138-agent-support-rebalance` |
 | **基准** | `db03723945320b464095f87d82b246b4b2451c6f` (`db0372394`) |
-| **目标** | `8fa0823bd7fce9ac8c087cff47d00a51c581429e` (`8fa0823bd`) |
+| **目标** | `050b7c23a8c20610fb6d56ced1cb0af3f2089a6e` (`050b7c23a`) |
 | **基准来源** | `explicit` |
 | **渲染模式** | `renderer: text` |
 | **Reviewer** | `Qiming Liu (John)` |
-| **日期** | `2026-12-24T08:30:40Z` |
+| **日期** | `2026-12-24T08:51:45Z` |
 
 ## 变更概览
 
@@ -240,20 +240,33 @@
  .specify/agents/.render-manifest.json              |   104 +-
  .../agents/instances/dogfood-executor.agent.md     |     2 +-
  .../records/20261224T082101683241Z-628f7a71.json   |     1 +
+ .../records/20261224T084014939633Z-7432063b.json   |     1 +
+ .../records/20261224T084015703031Z-ae0d5cfd.json   |     1 +
+ .../records/20261224T084016365277Z-d17285a5.json   |     1 +
+ .../records/20261224T084017020451Z-ef47654b.json   |     1 +
  .specify/features.md                               |     4 +-
  .specify/features/138-agent-support-rebalance.md   |     5 +-
  .../20261224T082109Z-skill-implement-feature.md    |    23 +
+ .../20261224T084015Z-skill-review-sdd-process.md   |    21 +
+ .../feedback/20261224T084015Z-speckit-review.md    |    21 +
+ ...0261224T084016Z-skill-review-feature-quality.md |    21 +
+ .../feedback/20261224T084017Z-skill-code-review.md |    21 +
  .specify/instructions.md                           |     9 +-
  ...5726Z-138a-138-agent-support-rebalance-tasks.md |    49 +
  ...5726Z-138a-138-agent-support-rebalance-tasks.md |    46 +
  ...Z-138a-138-agent-support-rebalance-implement.md |    61 +
+ ...726Z-138a-138-agent-support-rebalance-review.md |    64 +
  .specify/scripts/bash/generate-instructions.sh     |    34 +-
  .specify/scripts/bash/research-project.sh          |     7 +-
  .specify/scripts/python/regen-command-copies.py    |   151 +-
  .specify/scripts/python/sanitize-utils.py          |    17 +-
  .specify/scripts/python/seal-utils.py              |     2 +-
- .specify/scripts/python/surface-interface-check.py |    11 +-
+ .specify/scripts/python/surface-interface-check.py |    49 +-
  ...on-skill-implement-feature-r20261224t025726z.md |   195 +
+ ...nation-speckit-review-r20261224t025726z-138a.md |   202 +
+ ...n-skill-review-sdd-process-r20261224t025726z.md |   202 +
+ ...ion-skill-code-review-r20261224t025726z-138a.md |   202 +
+ ...n-skill-review-feature-quality-r20261224t025.md |   202 +
  .specify/shared/definitions/agent-definitions.md   |     6 +-
  .../shared/definitions/dogfooding-definitions.md   |     2 +-
  .../definitions/prompt-adherence-definitions.md    |     2 +-
@@ -267,11 +280,14 @@
  .../sdd-project-setup/scripts/logical-framework.py |     5 +-
  .../scripts/mechanism-inventory.py                 |     5 +-
  .../baseline-failed.txt                            |   286 +
+ .../checkpoints/07-implement.md                    |    26 +
+ .../138-agent-support-rebalance/code-review.md     |  1901 +++
  .../coverage-baseline.txt                          |     2 +-
  .../notes/pre-change-measurements.md               |    60 +
  .../notes/quickstart-run.md                        |   195 +
  .../notes/red-first-evidence.md                    |    33 +
  .specify/specs/138-agent-support-rebalance/plan.md |     5 +
+ .../specs/138-agent-support-rebalance/review.md    |   407 +
  .../specs/138-agent-support-rebalance/tasks.md     |   149 +-
  .../test-evidence/close-out-receipt.txt            |    12 +
  .../test-evidence/closure-containment.txt          |    18 +
@@ -279,6 +295,7 @@
  .../test-evidence/closure-verdict-rerun.json       |    38 +
  .../test-evidence/closure-verdict.json             |    38 +
  .../test-evidence/docs-sync-eval.txt               |    43 +
+ .../test-evidence/driver-u4-implement-115.json     |    56 +
  .../test-evidence/e2-baseline-run.txt              | 14427 +++++++++++++++++++
  .../test-evidence/eas-snapshot-2839deb8e.txt       |    11 +-
  .../test-evidence/glossary-conflict.txt            |    11 +
@@ -299,7 +316,9 @@
  .../implement-pkg6-gitignore-gate-check-ignore.txt |     5 +
  .../implement-pkg6-gitignore-gate.txt              |    43 +
  .../test-evidence/implement-repair-1-repin.txt     |    80 +
- .../test-evidence/implement.jsonl                  |     2 +
+ .../implement-u4-115-guard-new-vs-baseline.txt     |     5 +
+ .../test-evidence/implement-u4-115-guard.txt       |   122 +
+ .../test-evidence/implement.jsonl                  |     3 +
  .../test-evidence/mutation-drill.txt               |    54 +
  .../test-evidence/pkg1-guard-redcheck.txt          |  1670 +++
  .../test-evidence/pkg1-repin-redcheck.txt          |   830 ++
@@ -356,8 +375,35 @@
  .../test-evidence/pkg6-t067-gate1-failed-names.txt |    24 +
  .../test-evidence/pkg6-t067-gate1-targeted.txt     |  6146 ++++++++
  .../test-evidence/pkg6-t067-new-failures.txt       |     0
+ .../test-evidence/review-arc-output.txt            |     6 +
+ .../test-evidence/review-arc.json                  |    38 +
+ .../test-evidence/review-base.txt                  |     1 +
+ .../test-evidence/review-capture-output.txt        |     1 +
+ .../test-evidence/review-code-notes.txt            |     6 +
+ .../test-evidence/review-code-start.txt            |     7 +
+ .../test-evidence/review-dispatch-fallback.txt     |     8 +
+ .../test-evidence/review-docs-sync-eval.txt        |     6 +
+ .../test-evidence/review-gitignore-gate.txt        |     8 +
+ .../test-evidence/review-mirrors.txt               |    16 +
+ .../test-evidence/review-new-failures.txt          |     0
+ .../test-evidence/review-receipt-output.txt        |  1357 ++
+ .../test-evidence/review-repair-r1-suite.txt       |    92 +
+ .../test-evidence/review-repair-r1-summary.md      |    28 +
+ .../test-evidence/review-report-json.txt           |     1 +
+ .../test-evidence/review-report-output.txt         |    13 +
+ .../test-evidence/review-selected-paths.txt        |    22 +
+ .../test-evidence/review-selection.txt             |    50 +
+ .../test-evidence/review-smoke.rc                  |     1 +
+ .../test-evidence/review-smoke.txt                 |    29 +
+ .../test-evidence/review-targeted-failed.txt       |     4 +
+ .../test-evidence/review-targeted.rc               |     1 +
+ .../test-evidence/review-targeted.txt              |   196 +
+ .../test-evidence/review-triage.txt                |     6 +
+ .../test-evidence/review-wrapup.txt                |   130 +
+ .../test-evidence/review.jsonl                     |     1 +
  .../test-evidence/smoke-2026-12-24.txt             |    34 +
  .../test-evidence/stage-evidence-index.md          |    28 +
+ .../test-evidence/u4-rerun.json                    |    38 +
  .../test-evidence/verbatim-check-tasks.txt         |    20 +
  .../138-agent-support-rebalance/verification.md    |   170 +
  .specify/templates/claudeignore-template           |    51 -
@@ -394,7 +440,7 @@
  scripts/python/regen-command-copies.py             |   151 +-
  scripts/python/sanitize-utils.py                   |    17 +-
  scripts/python/seal-utils.py                       |     2 +-
- scripts/python/surface-interface-check.py          |    11 +-
+ scripts/python/surface-interface-check.py          |    49 +-
  shared/definitions/agent-definitions.md            |     6 +-
  shared/definitions/dogfooding-definitions.md       |     2 +-
  shared/definitions/prompt-adherence-definitions.md |     2 +-
@@ -407,7 +453,7 @@
  .../sdd-project-setup/references/setup-recipes.md  |     7 +-
  .../sdd-project-setup/scripts/logical-framework.py |     5 +-
  .../scripts/mechanism-inventory.py                 |     5 +-
- src/specify_cli/__init__.py                        |   992 +-
+ src/specify_cli/__init__.py                        |  1118 +-
  templates/claudeignore-template                    |    51 -
  templates/commands/agents.md                       |     2 +-
  templates/commands/instructions.md                 |     2 +-
@@ -433,7 +479,7 @@
  tests/contract/test_closure_hard_gate.py           |     7 +-
  tests/contract/test_codex_init_contract.py         |    42 +
  tests/contract/test_decision_batch_contract.py     |     3 -
- tests/contract/test_deepseek_harness_contract.py   |   393 +
+ tests/contract/test_deepseek_harness_contract.py   |   428 +
  tests/contract/test_derive_command_surface.py      |     3 -
  tests/contract/test_expression_gate_wiring.py      |     3 -
  tests/contract/test_fast_fail_discipline.py        |     3 -
@@ -445,7 +491,7 @@
  tests/contract/test_goal_targets_engine.py         |     3 -
  tests/contract/test_hermes_init_contract.py        |    35 +
  tests/contract/test_humanize_command_surface.py    |     3 -
- .../contract/test_legacy_asset_cleanup_contract.py |   576 +
+ .../contract/test_legacy_asset_cleanup_contract.py |   691 +
  tests/contract/test_line_registration_wiring.py    |     8 +-
  .../contract/test_migrate_distribution_assembly.py |     7 +-
  tests/contract/test_migrate_engine_contract.py     |     2 +-
@@ -467,7 +513,7 @@
  tests/contract/test_stateful_skill_surfaces.py     |     3 -
  tests/contract/test_status_digest.py               |    22 +-
  tests/contract/test_summary_trigger.py             |     3 -
- tests/contract/test_surface_interface_contract.py  |     4 +-
+ tests/contract/test_surface_interface_contract.py  |   116 +-
  tests/contract/test_teaching_surfaces.py           |     3 -
  tests/contract/test_team_command_routing.py        |     5 -
  tests/contract/test_team_view_command.py           |     3 -
@@ -501,12 +547,12 @@
  tests/unit/test_ensure_symlink.py                  |    28 +-
  tests/unit/test_init_summary_tiers.py              |     8 +-
  tests/unit/test_initialization_result_summary.py   |    16 +-
- tests/unit/test_migrate_planner.py                 |    18 +-
+ tests/unit/test_migrate_planner.py                 |    48 +-
  tests/unit/test_qoder_bootstrap.py                 |    47 +-
  tests/unit/test_sanitize_checks_index.py           |    26 +-
  tests/unit/test_sanitize_checks_migration.py       |    14 +-
  tests/unit/test_tier_classification.py             |     4 +-
- 493 files changed, 60992 insertions(+), 13023 deletions(-)
+ 539 files changed, 67025 insertions(+), 13028 deletions(-)
 ```
 
 ---
@@ -514,62 +560,101 @@
 ## Review 意见
 
 
-### 🟠 [IMPORTANT] src/specify_cli/__init__.py (Line 1847)
+### 👍 [PRAISE] src/specify_cli/__init__.py (Line 2308)
 
-> DSH description selection rejects a template that provides only `short-description`. The code reads and requires `description` first (l.1847-1852) and raises before considering `short-description`, while FR-008 / SC-004 / CL-01 define the emitted bundle `description` as template `short-description` with fallback to `description` and failure only when both are absent; the error message itself says "lacks a 'short-description' or 'description'". A valid short-description-only template fails. Compute `frontmatter_description = _frontmatter_scalar(fm, "short-description") or _frontmatter_scalar(fm, "description")`, raise only if both are falsy, and add a guard fixture; existing 33 templates carry both keys so current renders pass.
+> Round-2 closure (RESOLVED) of round-1 BLOCKING: manifest-driven legacy cleanup/migrate path traversal is closed. Single validation pair _manifest_key_rejection_reason / _workspace_target_rejection / _workspace_confined_target (l.2308-2350) rejects non-string, empty, NUL, backslash, absolute/drive, empty/dot/.. segments and resolves parent under the workspace; applied at _is_legacy_rendered_agent_path (l.2353), _enumerate_legacy_asset_decisions manifest loop (l.2424), _prune_stale_legacy_render_manifest (l.2542), cleanup_obsolete_framework_assets per-decision guard + rejected reporting (l.2589-2633), _migrate_obsolete_decisions/_migrate_obsolete_items filters (l.4074,4085), refuse items in _migrate_plan_migration_residue (l.4459-4470), _migrate_archive_target key/run_id+resolved-root containment (l.4907-4935), _migrate_archive_object source containment (l.4938-4943), and ValueError handling in _migrate_execute_item (l.5280). Independent probes: adversarial keys (.claude/agents/../../../../outside, absolute, drive, backslash, empty/dot/NUL) rejected deterministically; outside sentinels untouched; migrate dry-run zero-write and apply blocks with invalid-manifest-path; legal manifest keys still clean up and archive; new tests assert real effects and would fail if reverted. Residual sibling manifest reader is recorded below as important (outside delta).
 
-<sub>16:38:58</sub>
+<sub>17:01:08</sub>
 
 
-### 🟠 [IMPORTANT] scripts/python/surface-interface-check.py (Line 77)
+### 👍 [PRAISE] src/specify_cli/__init__.py (Line 1845)
 
-> DSH command-copy bundles are missing from client-install surface enumeration. `TOOL_COPY_DIRS` lists only the three flat trees and the copy loop globs flat `speckit.*` (l.339-348), so `.dsh/skills/speckit-<stem>/SKILL.md` bundles are never enumerated; additionally `_copy_token` reads only the first five lines (l.311), while the DSH bundle marker carrying `[classification=...]` is line 6 after the required three-field frontmatter. Consequently `check`/`inventory` omit DSH command surfaces and cannot detect their `copy-disagreement`, inconsistent with the owner doc's "present per-tool command-copy trees" and `seal-utils.py` `FACTORY_DOC_ROOTS` which already includes `.dsh/skills`; T052 asked for convergence to current roots. Add nested bundle enumeration and locate the marker after the DSH frontmatter. (Note: classification frontmatter itself must remain out of DSH SKILL.md per FR-008; this is only about the generated marker comment.)
+> Round-2 closure (RESOLVED) of round-1 IMPORTANT 1 (DSH description order): frontmatter_description now selects _frontmatter_scalar(fm, 'short-description') first and falls back to _frontmatter_scalar(fm, 'description'), raising only when both are absent (FR-008 / SC-004 / CL-01). New test test_dsh_short_description_only_template_renders renders a short-description-only fixture with exact name/description/user-invocable frontmatter and marker/input-convention lines; existing missing-both rejection test retained. Targeted run green for the module.
 
-<sub>16:38:58</sub>
+<sub>17:01:08</sub>
+
+
+### 👍 [PRAISE] scripts/python/surface-interface-check.py (Line 85)
+
+> Round-2 closure (RESOLVED) of round-1 IMPORTANT 2 (DSH bundles + marker): TOOL_BUNDLE_DIRS=(('.dsh/skills','SKILL.md'),) enumerates speckit-*/SKILL.md bundles as /speckit.<stem> command copies and adds .dsh/skills to client-install roots (l.85-87,376-387); _marker_window (l.313-328) locates the generated marker after leading YAML frontmatter while preserving the first-five-lines window for flat copies. FR-008 boundary preserved: DSH SKILL.md keeps exactly name/description/user-invocable frontmatter and classification only in the comment marker. Mirror .specify/scripts/python/surface-interface-check.py byte-identical; sync-mirrors.py --check rc 0 and regen-command-copies.py --check rc 0; new enumeration/disagreement/missing-token tests assert real behavior and would fail if reverted.
+
+<sub>17:01:08</sub>
+
+
+### 🟠 [IMPORTANT] src/specify_cli/__init__.py (Line 697)
+
+> New round-2 important finding (reported blocking by fresh reviewer; independent validator verdict downgrade(important)): render_agents_for_tool still joins raw .specify/agents/.render-manifest.json keys under project_path with only a prefix check rel_path.startswith('.qoder/agents/') and no _manifest_key_rejection_reason/_workspace_target_rejection (l.689-703; stale=project_path/rel_path at l.697). Key .qoder/agents/../../../../outside passes prefix; matching sha256 unlinks the outside file (mismatched hash backs it up into .specify/agents/.backups then unlinks). Reproduced via render_agents_for_tool(proj,'qodercli') and reachable from render-agents --ai qodercli and init --ai qodercli. Provenance: loop lines are byte-identical to base db0372394 (git blame feature 040 5b3773f89/e4ab56ae3); feature 138 delta does not touch the loop (only KeyError(tool) and unmapped-sort hunks in the function), so it is pre-existing outside the feature delta and non-blocking for this feature gate; it remains a genuine security defect to fix by validating previous_entries/carried_entries with _workspace_target_rejection before the stale join.
+
+<sub>17:01:08</sub>
+
+
+### 🟠 [IMPORTANT] src/specify_cli/__init__.py (Line 4921)
+
+> New round-2 important finding: _migrate_archive_target checks resolved_target.relative_to(resolved_root) but never checks that resolved_root (workspace/.specify/archive/migrate/<run_id>) resolves inside the workspace root (l.4921-4934, destination written at l.4955-4956). With .specify/archive symlinked outside the workspace, migrate --apply moves a legal file to <outside>/migrate/<run_id>/... (reproduced by fresh reviewer). The repair added containment in this function, so this is a boundary gap in the new check; fix by verifying archive_root.resolve() lies under Path(workspace).resolve() before accepting. Non-blocking per important level; answered in review.md.
+
+<sub>17:01:09</sub>
+
+
+### 🟠 [IMPORTANT] src/specify_cli/__init__.py (Line 4977)
+
+> New round-2 important finding: relocate/write destinations lack workspace containment validation. _migrate_write_copy does target = ctx.workspace / item.target then mkdir/copy2 (l.4975-4980); _migrate_execute_relocate moves ctx.workspace/item.target to ctx.workspace/item._relocate_to (l.4996-5007); migrate_flat_internal_skills moves flat into internal_dir/flat.name (l.2712-2731). Symlinked parent directories (.specify/templates, .specify/skills/internal) cause writes/moves outside the workspace (fresh reviewer reproduced 22 files written outside and archive-session moved outside). The relocate/write primitives are pre-existing (unchanged by the repair); fix by applying _workspace_target_rejection to target/relocate destinations in the planner/executor. Non-blocking per important level; answered in review.md.
+
+<sub>17:01:09</sub>
 
 
 ### 🟢 [SUGGESTION] scripts/bash/generate-instructions.sh (Line 148)
 
-> Unrelated behavior change outside T041/T052/FR-014's declared alias-closed-set scope: no requirement/task mentions gating tool manifest generation on `tools-utils.py`, and this condition silently skips generation where previously `refresh-tools.sh` ran and failed loudly on a missing dependency. If this is a required crash fix for fixture/client trees, record it in the task/plan or split it with a guard/regression test; otherwise revert to keep the feature delta traceable.
+> Carried from round 1 and unchanged by repair: the tools-utils.py existence guard at generate-instructions.sh:148 sits outside T041/T052/FR-014 declared alias scope; round 1 left it intentionally unfixed (non-blocking suggestion). No regression in round 2.
 
-<sub>16:38:58</sub>
-
-
-### 👍 [PRAISE] tests/contract/test_agent_support_set_contract.py (Line 1)
-
-> Strong, behavior-anchored guard coverage across support-set rejection (exit 1/2, zero-write), six-row docs matrix mutation guards, legacy gates/reasons, qoder/DSH contracts, and dogfooding deletions; the recorded mutation drill (restore `claude` -> red, byte-identical restore `cmp` rc 0 -> green) and red-first records are valid evidence, and repinned tests show no skip/xfail/weakening of retained assertions.
-
-<sub>16:38:58</sub>
+<sub>17:01:09</sub>
 
 
-### 👍 [PRAISE] src/specify_cli/__init__.py (Line 2394)
+### 🟢 [SUGGESTION] tests/contract/test_legacy_asset_cleanup_contract.py (Line 571)
 
-> The legacy decision logic is well factored into one pure, key-independent decision function shared by init cleanup and the migrate planner, with deterministic sorting, closed preservation reasons, archive-first migrate with recovery notes, and candidate-scoped zero-touch behavior aligned with FR-005/FR-009.
+> Round-2 test-coverage suggestion: traversal fixtures cover only the .claude/.../.. manifest key; add cases for absolute/drive/backslash/NUL/symlink-parent keys and guards for render_agents_for_tool manifest prune, archive-root symlink confinement, and relocate/write parent symlinks once those follow-ups are fixed.
 
-<sub>16:38:58</sub>
-
-
-### 🔴 [BLOCKING] src/specify_cli/__init__.py (Line 2367)
-
-> Path traversal in the new manifest-driven legacy cleanup/migrate path. `_is_legacy_rendered_agent_path` (l.2309) only checks a string prefix and the manifest loop joins the raw key (`target = project_path / rel`, l.2367; also `_prune_stale_legacy_render_manifest` l.2484 and `cleanup_obsolete_framework_assets` l.2527). A manifest key such as `.claude/agents/../../../../outside` passes the prefix and hash gate (the manifest supplies the recorded digest) and `unlink()` removes a file outside the workspace. The same raw path is passed into MigrateItem and `_migrate_archive_target` (l.4813-4819) blindly appends `Path(rel).parts`, allowing the archive destination to escape `.specify/archive/migrate/<run_id>` and moving/removing an external file. Fix: validate/normalize manifest keys and reject absolute or `..` segments (and verify resolved paths stay under the workspace and archive root) before accepting or archiving them. (Validation: independent fresh-context read-only validator — confirm; reachability verified for init refresh and migrate --apply.)
-
-<sub>16:39:06</sub>
+<sub>17:01:09</sub>
 
 
-> **未提交范围（未评审）**: 20 个未提交路径未计入本次评审对象（.specify/specs/138-agent-support-rebalance/review.md, .specify/specs/138-agent-support-rebalance/test-evidence/review-arc-output.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-arc.json, .specify/specs/138-agent-support-rebalance/test-evidence/review-base.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-code-notes.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-code-start.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-dispatch-fallback.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-docs-sync-eval.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-mirrors.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-new-failures.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-receipt-output.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-selected-paths.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-selection.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-smoke.rc, .specify/specs/138-agent-support-rebalance/test-evidence/review-smoke.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-targeted-failed.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-targeted.rc, .specify/specs/138-agent-support-rebalance/test-evidence/review-targeted.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review-triage.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review.jsonl）；本回执不对该范围给出任何结论。
+---
+
+## Round-2 provenance (记录轮转与本轮评审对象)
+
+本记录是 `/speckit.review` round 2 的代码段记录，评审区间 `db03723945320b464095f87d82b246b4b2451c6f..050b7c23a8c20610fb6d56ced1cb0af3f2089a6e`（539 changed files，28 commits）。round 1 的代码段记录已由 `start` 轮转为 `code-review-20261224T085145Z.md`（sha256 `d5c024879b28b0ced54c930d5837dad5fbf7e43b43607df33117b020b04a8c96`，与 `git show 050b7c23a:.specify/specs/138-agent-support-rebalance/code-review.md` 逐字节一致）；本轮 `start` 以 `base=db0372394`、`head=050b7c23a`、`base_source=explicit`、`renderer: text` 新建记录。
+
+- **修复子区间**：`1efecc35e..050b7c23a`，9 files / +616/-12（`src/specify_cli/__init__.py`、`scripts/python/surface-interface-check.py` + 镜像、4 个测试模块、2 个 repair test-evidence 记录）。
+- **Round 1 code-segment findings 关闭（逐条复核）**：
+  1. `blocking`（`src/specify_cli/__init__.py:2367` manifest legacy cleanup/migrate 路径遍历）→ **resolved**：统一校验对 `_manifest_key_rejection_reason` / `_workspace_target_rejection` / `_workspace_confined_target` 覆盖 init cleanup 枚举/剪枝/清理与 migrate planner/refuse/archive target/archive object/execute 错误处理；对抗 key（`..`、绝对路径、盘符、反斜杠、空段、`.`、NUL、非字符串）确定性拒绝，工作区外哨兵文件不变，归档目的不越出归档根，合法 manifest 键清理/归档正路径不退化；新测试断言真实副作用（若回退修复会删掉哨兵文件/破坏归档拒绝）。
+  2. `important` ①（`src/specify_cli/__init__.py:1847` DSH description 选择顺序）→ **resolved**：`short-description` 优先、回退 `description`、皆缺才 raise；`short-description`-only 夹具渲染通过，missing-both 拒绝测试保留。
+  3. `important` ②（`scripts/python/surface-interface-check.py:77` DSH bundle 枚举与 marker 定位）→ **resolved**：`TOOL_BUNDLE_DIRS` 枚举 `.dsh/skills/speckit-*/SKILL.md`，`_marker_window` 在前置 YAML frontmatter 后定位 marker，镜像逐字节一致且 `sync-mirrors.py --check` / `regen-command-copies.py --check` rc 0；DSH `SKILL.md` 仍只含三字段 frontmatter（FR-008，分类 token 仅在注释 marker 中）。
+- **本轮新发现（6 条之外仅如下；均不阻断 gate）**：3 条 `important`（`render_agents_for_tool` 预存 manifest 遍历；`_migrate_archive_target` 归档根符号链接边界；relocate/write 目标缺少 workspace containment）与 2 条 `suggestion`（1 条沿续 round 1、1 条测试补强）。`render_agents_for_tool` 最初被 fresh 评审者列为 blocking，经独立只读验证者裁定为 `downgrade(important)`：缺陷真实可复现（匹配 sha 时删除工作区外文件），但该循环行与本特性基线 `db0372394` 逐字节相同（feature 040 引入，本特性 delta 未触及），不构成本特性 delta 的 blocking。
+- **独立读数**：targeted 26 模块 `--workers 4` → rc 1，5 failed / 250 passed，5 名全 ∈ 冻结基线 286（sha256 `5fcf23e9…`），`comm -13` 新失败 0；smoke 4 模块复跑 62 passed rc 0；镜像 rc 0；ARC 迁移前 accept / agree（claimed `Implemented`，`final_path` pass 7/7）。
+
+## 对 important 意见的逐条回应（收敛要求）
+
+| # | 意见 | 本轮处置 | 依据 |
+|---|------|----------|------|
+| 1 | `src/specify_cli/__init__.py:697` (`render_agents_for_tool`) raw manifest key 前缀检查后直接 join/unlink，`.qoder/agents/../../../../outside` 可删工作区外文件 | **确认成立；同意修复方向；本轮不修（只读评审写面）**。修复归属：复用 `_manifest_key_rejection_reason` / `_workspace_target_rejection` 在 stale join 前校验 `previous_entries`/`carried_entries`。 | 独立验证者：缺陷真实可复现；但行归属 feature 040，基线逐字节相同，不在本特性 delta，故降为 important 不阻断；记录为后续有界修复项。 |
+| 2 | `src/specify_cli/__init__.py:4921` (`_migrate_archive_target`) 只校验 target 相对 archive_root，未校验 archive_root 本身位于 workspace 内；`.specify/archive` 为外部符号链接时归档落盘工作区外 | **确认成立；同意修复方向；本轮不修（只读评审写面）**。修复归属：在 `_migrate_archive_target` 增加 `archive_root.resolve()` 位于 `Path(workspace).resolve()` 内的断言（复用同一 containment 逻辑）。 | fresh 评审者复现：`.specify/archive` symlink → `migrate --apply` 把合法文件移出工作区。修复新增 containment 的边界缺口，非 manifest key 遍历；按 important 处理并回应。 |
+| 3 | `src/specify_cli/__init__.py:4977`/`:4996`/`:2712` relocate/write 目标未做 workspace containment；父目录符号链接可写出/移出工作区 | **确认成立；同意修复方向；本轮不修（只读评审写面）**。修复归属：在 planner/executor 对 `item.target`、`_relocate_to`、`internal_dir/flat.name` 的父路径应用 `_workspace_target_rejection`。 | fresh 评审者复现（`.specify/templates` symlink → 22 文件写出工作区外；`.specify/skills/internal` symlink → `archive-session` 移出）。原语为基线预存（修复未触及）；按 important 处理并回应。 |
+
+三条 `important` 均**未被本轮修复**（本轮评审只读），且不阻断 `Implemented → Ready for Review`（`report --summary --file`：blocking 0 / important 3 / suggestion 2 / praise 3 → `gate=allow`，退出 0）；作为已知残留记录在此并建议后续有界修复。
+
+
+> **未提交范围（未评审）**: 14 个未提交路径未计入本次评审对象（.specify/specs/138-agent-support-rebalance/test-evidence/review2-arc-output.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-arc.json, .specify/specs/138-agent-support-rebalance/test-evidence/review2-base.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-code-notes.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-code-start.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-mirrors.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-new-failures.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-receipt-output.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-smoke.rc, .specify/specs/138-agent-support-rebalance/test-evidence/review2-smoke.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-targeted-failed.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-targeted.rc, .specify/specs/138-agent-support-rebalance/test-evidence/review2-targeted.txt, .specify/specs/138-agent-support-rebalance/test-evidence/review2-triage.txt）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
 base=db03723945320b464095f87d82b246b4b2451c6f
-head=8fa0823bd7fce9ac8c087cff47d00a51c581429e
+head=050b7c23a8c20610fb6d56ced1cb0af3f2089a6e
 base_source=explicit
 renderer=text
-changed_files=493
-judged_files=151
-skipped_files=342
+changed_files=539
+judged_files=154
+skipped_files=385
 gap_files=0
-lines_added=5316
-lines_deleted=1709
+lines_added=8102
+lines_deleted=1713
 file.001.path=.claude/agents/dogfood-executor.md
 file.001.verdict=skipped
 file.001.reason=generated
@@ -1249,653 +1334,788 @@ file.226.verdict=reviewed
 file.227.path=.specify/exec-quant/records/20261224T082101683241Z-628f7a71.json
 file.227.verdict=skipped
 file.227.reason=generated
-file.228.path=.specify/features.md
-file.228.verdict=reviewed
-file.229.path=.specify/features/138-agent-support-rebalance.md
-file.229.verdict=reviewed
-file.230.path=.specify/feedback/20261224T082109Z-skill-implement-feature.md
+file.228.path=.specify/exec-quant/records/20261224T084014939633Z-7432063b.json
+file.228.verdict=skipped
+file.228.reason=generated
+file.229.path=.specify/exec-quant/records/20261224T084015703031Z-ae0d5cfd.json
+file.229.verdict=skipped
+file.229.reason=generated
+file.230.path=.specify/exec-quant/records/20261224T084016365277Z-d17285a5.json
 file.230.verdict=skipped
 file.230.reason=generated
-file.231.path=.specify/instructions.md
-file.231.verdict=reviewed
-file.232.path=.specify/retention/closeout/20261224T074803Z-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md
-file.232.verdict=skipped
-file.232.reason=generated
-file.233.path=.specify/retention/closeout/20261224T081402Z-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md
-file.233.verdict=skipped
-file.233.reason=generated
-file.234.path=.specify/retention/closeout/20261224T082118Z-r20261224T025726Z-138a-138-agent-support-rebalance-implement.md
+file.231.path=.specify/exec-quant/records/20261224T084017020451Z-ef47654b.json
+file.231.verdict=skipped
+file.231.reason=generated
+file.232.path=.specify/features.md
+file.232.verdict=reviewed
+file.233.path=.specify/features/138-agent-support-rebalance.md
+file.233.verdict=reviewed
+file.234.path=.specify/feedback/20261224T082109Z-skill-implement-feature.md
 file.234.verdict=skipped
 file.234.reason=generated
-file.235.path=.specify/scripts/bash/generate-instructions.sh
+file.235.path=.specify/feedback/20261224T084015Z-skill-review-sdd-process.md
 file.235.verdict=skipped
 file.235.reason=generated
-file.236.path=.specify/scripts/bash/research-project.sh
+file.236.path=.specify/feedback/20261224T084015Z-speckit-review.md
 file.236.verdict=skipped
 file.236.reason=generated
-file.237.path=.specify/scripts/python/regen-command-copies.py
+file.237.path=.specify/feedback/20261224T084016Z-skill-review-feature-quality.md
 file.237.verdict=skipped
 file.237.reason=generated
-file.238.path=.specify/scripts/python/sanitize-utils.py
+file.238.path=.specify/feedback/20261224T084017Z-skill-code-review.md
 file.238.verdict=skipped
 file.238.reason=generated
-file.239.path=.specify/scripts/python/seal-utils.py
-file.239.verdict=skipped
-file.239.reason=generated
-file.240.path=.specify/scripts/python/surface-interface-check.py
+file.239.path=.specify/instructions.md
+file.239.verdict=reviewed
+file.240.path=.specify/retention/closeout/20261224T074803Z-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md
 file.240.verdict=skipped
 file.240.reason=generated
-file.241.path=.specify/session/20261224T082059Z-run-determination-skill-implement-feature-r20261224t025726z.md
+file.241.path=.specify/retention/closeout/20261224T081402Z-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md
 file.241.verdict=skipped
 file.241.reason=generated
-file.242.path=.specify/shared/definitions/agent-definitions.md
+file.242.path=.specify/retention/closeout/20261224T082118Z-r20261224T025726Z-138a-138-agent-support-rebalance-implement.md
 file.242.verdict=skipped
 file.242.reason=generated
-file.243.path=.specify/shared/definitions/dogfooding-definitions.md
+file.243.path=.specify/retention/closeout/20261224T084032Z-r20261224T025726Z-138a-138-agent-support-rebalance-review.md
 file.243.verdict=skipped
 file.243.reason=generated
-file.244.path=.specify/shared/definitions/prompt-adherence-definitions.md
+file.244.path=.specify/scripts/bash/generate-instructions.sh
 file.244.verdict=skipped
 file.244.reason=generated
-file.245.path=.specify/shared/definitions/tool-definitions.md
+file.245.path=.specify/scripts/bash/research-project.sh
 file.245.verdict=skipped
 file.245.reason=generated
-file.246.path=.specify/shared/workflow/agent-configuration.md
+file.246.path=.specify/scripts/python/regen-command-copies.py
 file.246.verdict=skipped
 file.246.reason=generated
-file.247.path=.specify/shared/workflow/symlink-model.md
+file.247.path=.specify/scripts/python/sanitize-utils.py
 file.247.verdict=skipped
 file.247.reason=generated
-file.248.path=.specify/skills/sdd-house-keeping/scripts/logical-framework.py
+file.248.path=.specify/scripts/python/seal-utils.py
 file.248.verdict=skipped
 file.248.reason=generated
-file.249.path=.specify/skills/sdd-house-keeping/scripts/mechanism-inventory.py
+file.249.path=.specify/scripts/python/surface-interface-check.py
 file.249.verdict=skipped
 file.249.reason=generated
-file.250.path=.specify/skills/sdd-project-setup/SKILL.md
+file.250.path=.specify/session/20261224T082059Z-run-determination-skill-implement-feature-r20261224t025726z.md
 file.250.verdict=skipped
 file.250.reason=generated
-file.251.path=.specify/skills/sdd-project-setup/references/setup-recipes.md
+file.251.path=.specify/session/20261224T084014Z-run-determination-speckit-review-r20261224t025726z-138a.md
 file.251.verdict=skipped
 file.251.reason=generated
-file.252.path=.specify/skills/sdd-project-setup/scripts/logical-framework.py
+file.252.path=.specify/session/20261224T084015Z-run-determination-skill-review-sdd-process-r20261224t025726z.md
 file.252.verdict=skipped
 file.252.reason=generated
-file.253.path=.specify/skills/sdd-project-setup/scripts/mechanism-inventory.py
+file.253.path=.specify/session/20261224T084016Z-run-determination-skill-code-review-r20261224t025726z-138a.md
 file.253.verdict=skipped
 file.253.reason=generated
-file.254.path=.specify/specs/138-agent-support-rebalance/baseline-failed.txt
+file.254.path=.specify/session/20261224T084016Z-run-determination-skill-review-feature-quality-r20261224t025.md
 file.254.verdict=skipped
 file.254.reason=generated
-file.255.path=.specify/specs/138-agent-support-rebalance/coverage-baseline.txt
+file.255.path=.specify/shared/definitions/agent-definitions.md
 file.255.verdict=skipped
 file.255.reason=generated
-file.256.path=.specify/specs/138-agent-support-rebalance/notes/pre-change-measurements.md
-file.256.verdict=reviewed
-file.257.path=.specify/specs/138-agent-support-rebalance/notes/quickstart-run.md
-file.257.verdict=reviewed
-file.258.path=.specify/specs/138-agent-support-rebalance/notes/red-first-evidence.md
-file.258.verdict=reviewed
-file.259.path=.specify/specs/138-agent-support-rebalance/plan.md
-file.259.verdict=reviewed
-file.260.path=.specify/specs/138-agent-support-rebalance/tasks.md
-file.260.verdict=reviewed
-file.261.path=.specify/specs/138-agent-support-rebalance/test-evidence/close-out-receipt.txt
+file.256.path=.specify/shared/definitions/dogfooding-definitions.md
+file.256.verdict=skipped
+file.256.reason=generated
+file.257.path=.specify/shared/definitions/prompt-adherence-definitions.md
+file.257.verdict=skipped
+file.257.reason=generated
+file.258.path=.specify/shared/definitions/tool-definitions.md
+file.258.verdict=skipped
+file.258.reason=generated
+file.259.path=.specify/shared/workflow/agent-configuration.md
+file.259.verdict=skipped
+file.259.reason=generated
+file.260.path=.specify/shared/workflow/symlink-model.md
+file.260.verdict=skipped
+file.260.reason=generated
+file.261.path=.specify/skills/sdd-house-keeping/scripts/logical-framework.py
 file.261.verdict=skipped
 file.261.reason=generated
-file.262.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-containment.txt
+file.262.path=.specify/skills/sdd-house-keeping/scripts/mechanism-inventory.py
 file.262.verdict=skipped
 file.262.reason=generated
-file.263.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-count-consistency.txt
+file.263.path=.specify/skills/sdd-project-setup/SKILL.md
 file.263.verdict=skipped
 file.263.reason=generated
-file.264.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-verdict-rerun.json
+file.264.path=.specify/skills/sdd-project-setup/references/setup-recipes.md
 file.264.verdict=skipped
 file.264.reason=generated
-file.265.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-verdict.json
+file.265.path=.specify/skills/sdd-project-setup/scripts/logical-framework.py
 file.265.verdict=skipped
 file.265.reason=generated
-file.266.path=.specify/specs/138-agent-support-rebalance/test-evidence/docs-sync-eval.txt
+file.266.path=.specify/skills/sdd-project-setup/scripts/mechanism-inventory.py
 file.266.verdict=skipped
 file.266.reason=generated
-file.267.path=.specify/specs/138-agent-support-rebalance/test-evidence/e2-baseline-run.txt
+file.267.path=.specify/specs/138-agent-support-rebalance/baseline-failed.txt
 file.267.verdict=skipped
 file.267.reason=generated
-file.268.path=.specify/specs/138-agent-support-rebalance/test-evidence/eas-snapshot-2839deb8e.txt
-file.268.verdict=skipped
-file.268.reason=generated
-file.269.path=.specify/specs/138-agent-support-rebalance/test-evidence/glossary-conflict.txt
-file.269.verdict=skipped
-file.269.reason=generated
-file.270.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-integrate-gitignore-gate.txt
+file.268.path=.specify/specs/138-agent-support-rebalance/checkpoints/07-implement.md
+file.268.verdict=reviewed
+file.269.path=.specify/specs/138-agent-support-rebalance/code-review.md
+file.269.verdict=reviewed
+file.270.path=.specify/specs/138-agent-support-rebalance/coverage-baseline.txt
 file.270.verdict=skipped
 file.270.reason=generated
-file.271.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate-tasks.txt
-file.271.verdict=skipped
-file.271.reason=generated
-file.272.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate-tests.txt
-file.272.verdict=skipped
-file.272.reason=generated
-file.273.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate.txt
-file.273.verdict=skipped
-file.273.reason=generated
-file.274.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-evidence.txt
-file.274.verdict=skipped
-file.274.reason=generated
-file.275.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-tasks.txt
-file.275.verdict=skipped
-file.275.reason=generated
-file.276.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-tests.txt
-file.276.verdict=skipped
-file.276.reason=generated
-file.277.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-us1.txt
+file.271.path=.specify/specs/138-agent-support-rebalance/notes/pre-change-measurements.md
+file.271.verdict=reviewed
+file.272.path=.specify/specs/138-agent-support-rebalance/notes/quickstart-run.md
+file.272.verdict=reviewed
+file.273.path=.specify/specs/138-agent-support-rebalance/notes/red-first-evidence.md
+file.273.verdict=reviewed
+file.274.path=.specify/specs/138-agent-support-rebalance/plan.md
+file.274.verdict=reviewed
+file.275.path=.specify/specs/138-agent-support-rebalance/review.md
+file.275.verdict=reviewed
+file.276.path=.specify/specs/138-agent-support-rebalance/tasks.md
+file.276.verdict=reviewed
+file.277.path=.specify/specs/138-agent-support-rebalance/test-evidence/close-out-receipt.txt
 file.277.verdict=skipped
 file.277.reason=generated
-file.278.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg3-gitignore-gate-docs.txt
+file.278.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-containment.txt
 file.278.verdict=skipped
 file.278.reason=generated
-file.279.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg3-gitignore-gate-evidence.txt
+file.279.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-count-consistency.txt
 file.279.verdict=skipped
 file.279.reason=generated
-file.280.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg3-gitignore-gate-impl.txt
+file.280.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-verdict-rerun.json
 file.280.verdict=skipped
 file.280.reason=generated
-file.281.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg4-gitignore-gate.txt
+file.281.path=.specify/specs/138-agent-support-rebalance/test-evidence/closure-verdict.json
 file.281.verdict=skipped
 file.281.reason=generated
-file.282.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg5-gitignore-gate-check-ignore.txt
+file.282.path=.specify/specs/138-agent-support-rebalance/test-evidence/docs-sync-eval.txt
 file.282.verdict=skipped
 file.282.reason=generated
-file.283.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg5-gitignore-gate.txt
+file.283.path=.specify/specs/138-agent-support-rebalance/test-evidence/driver-u4-implement-115.json
 file.283.verdict=skipped
 file.283.reason=generated
-file.284.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate-check-ignore.txt
+file.284.path=.specify/specs/138-agent-support-rebalance/test-evidence/e2-baseline-run.txt
 file.284.verdict=skipped
 file.284.reason=generated
-file.285.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate.txt
+file.285.path=.specify/specs/138-agent-support-rebalance/test-evidence/eas-snapshot-2839deb8e.txt
 file.285.verdict=skipped
 file.285.reason=generated
-file.286.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-repair-1-repin.txt
+file.286.path=.specify/specs/138-agent-support-rebalance/test-evidence/glossary-conflict.txt
 file.286.verdict=skipped
 file.286.reason=generated
-file.287.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement.jsonl
+file.287.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-integrate-gitignore-gate.txt
 file.287.verdict=skipped
 file.287.reason=generated
-file.288.path=.specify/specs/138-agent-support-rebalance/test-evidence/mutation-drill.txt
+file.288.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate-tasks.txt
 file.288.verdict=skipped
 file.288.reason=generated
-file.289.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg1-guard-redcheck.txt
+file.289.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate-tests.txt
 file.289.verdict=skipped
 file.289.reason=generated
-file.290.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg1-repin-redcheck.txt
+file.290.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate.txt
 file.290.verdict=skipped
 file.290.reason=generated
-file.291.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-baseline-pointer.txt
+file.291.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-evidence.txt
 file.291.verdict=skipped
 file.291.reason=generated
-file.292.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-new-failures.txt
+file.292.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-tasks.txt
 file.292.verdict=skipped
 file.292.reason=generated
-file.293.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-new-guards.txt
+file.293.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-tests.txt
 file.293.verdict=skipped
 file.293.reason=generated
-file.294.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-repinned.txt
+file.294.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg2-gitignore-gate-us1.txt
 file.294.verdict=skipped
 file.294.reason=generated
-file.295.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-failed.txt
+file.295.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg3-gitignore-gate-docs.txt
 file.295.verdict=skipped
 file.295.reason=generated
-file.296.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-summary.txt
+file.296.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg3-gitignore-gate-evidence.txt
 file.296.verdict=skipped
 file.296.reason=generated
-file.297.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-tests.txt
+file.297.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg3-gitignore-gate-impl.txt
 file.297.verdict=skipped
 file.297.reason=generated
-file.298.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-us1-targeted-run.txt
+file.298.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg4-gitignore-gate.txt
 file.298.verdict=skipped
 file.298.reason=generated
-file.299.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-doc-projection-check.txt
+file.299.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg5-gitignore-gate-check-ignore.txt
 file.299.verdict=skipped
 file.299.reason=generated
-file.300.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-new-failures.txt
+file.300.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg5-gitignore-gate.txt
 file.300.verdict=skipped
 file.300.reason=generated
-file.301.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-qs-s4.txt
+file.301.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate-check-ignore.txt
 file.301.verdict=skipped
 file.301.reason=generated
-file.302.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-qs-s5.txt
+file.302.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg6-gitignore-gate.txt
 file.302.verdict=skipped
 file.302.reason=generated
-file.303.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-t039-helper-check.txt
+file.303.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-repair-1-repin.txt
 file.303.verdict=skipped
 file.303.reason=generated
-file.304.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-failed-names.txt
+file.304.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-u4-115-guard-new-vs-baseline.txt
 file.304.verdict=skipped
 file.304.reason=generated
-file.305.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-failed.txt
+file.305.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement-u4-115-guard.txt
 file.305.verdict=skipped
 file.305.reason=generated
-file.306.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-summary.txt
+file.306.path=.specify/specs/138-agent-support-rebalance/test-evidence/implement.jsonl
 file.306.verdict=skipped
 file.306.reason=generated
-file.307.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-tests.txt
+file.307.path=.specify/specs/138-agent-support-rebalance/test-evidence/mutation-drill.txt
 file.307.verdict=skipped
 file.307.reason=generated
-file.308.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-us2-targeted-run.txt
+file.308.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg1-guard-redcheck.txt
 file.308.verdict=skipped
 file.308.reason=generated
-file.309.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-us3-targeted-run.txt
+file.309.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg1-repin-redcheck.txt
 file.309.verdict=skipped
 file.309.reason=generated
-file.310.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-checks.txt
+file.310.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-baseline-pointer.txt
 file.310.verdict=skipped
 file.310.reason=generated
-file.311.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-new-failures.txt
+file.311.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-new-failures.txt
 file.311.verdict=skipped
 file.311.reason=generated
-file.312.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-render-check.txt
+file.312.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-new-guards.txt
 file.312.verdict=skipped
 file.312.reason=generated
-file.313.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-failed-names.txt
+file.313.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-repinned.txt
 file.313.verdict=skipped
 file.313.reason=generated
-file.314.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-summary.txt
+file.314.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-failed.txt
 file.314.verdict=skipped
 file.314.reason=generated
-file.315.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-tests.txt
+file.315.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-summary.txt
 file.315.verdict=skipped
 file.315.reason=generated
-file.316.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-new-failures.txt
+file.316.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-tests.txt
 file.316.verdict=skipped
 file.316.reason=generated
-file.317.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t053-audit.txt
+file.317.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-us1-targeted-run.txt
 file.317.verdict=skipped
 file.317.reason=generated
-file.318.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t055-mirror-lock.txt
+file.318.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-doc-projection-check.txt
 file.318.verdict=skipped
 file.318.reason=generated
-file.319.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t057-history-boundary.txt
+file.319.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-new-failures.txt
 file.319.verdict=skipped
 file.319.reason=generated
-file.320.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t058-nongoals-isolation.txt
+file.320.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-qs-s4.txt
 file.320.verdict=skipped
 file.320.reason=generated
-file.321.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t059-external-facts.txt
+file.321.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-qs-s5.txt
 file.321.verdict=skipped
 file.321.reason=generated
-file.322.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t060-ost-neutral.txt
+file.322.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-t039-helper-check.txt
 file.322.verdict=skipped
 file.322.reason=generated
-file.323.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t062-wrapup.txt
+file.323.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-failed-names.txt
 file.323.verdict=skipped
 file.323.reason=generated
-file.324.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t063-asset-boundary.txt
+file.324.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-failed.txt
 file.324.verdict=skipped
 file.324.reason=generated
-file.325.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-failed-names.txt
+file.325.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-summary.txt
 file.325.verdict=skipped
 file.325.reason=generated
-file.326.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-summary.txt
+file.326.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-targeted-tests.txt
 file.326.verdict=skipped
 file.326.reason=generated
-file.327.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-tests.txt
+file.327.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-us2-targeted-run.txt
 file.327.verdict=skipped
 file.327.reason=generated
-file.328.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-failed-names.txt
+file.328.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg3-us3-targeted-run.txt
 file.328.verdict=skipped
 file.328.reason=generated
-file.329.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-new-failures.txt
+file.329.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-checks.txt
 file.329.verdict=skipped
 file.329.reason=generated
-file.330.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-targeted.txt
+file.330.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-new-failures.txt
 file.330.verdict=skipped
 file.330.reason=generated
-file.331.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate2-mirrors.txt
+file.331.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-render-check.txt
 file.331.verdict=skipped
 file.331.reason=generated
-file.332.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gates.txt
+file.332.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-failed-names.txt
 file.332.verdict=skipped
 file.332.reason=generated
-file.333.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s10.txt
+file.333.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-summary.txt
 file.333.verdict=skipped
 file.333.reason=generated
-file.334.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s2.txt
+file.334.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-tests.txt
 file.334.verdict=skipped
 file.334.reason=generated
-file.335.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s3.txt
+file.335.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-new-failures.txt
 file.335.verdict=skipped
 file.335.reason=generated
-file.336.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s4.txt
+file.336.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t053-audit.txt
 file.336.verdict=skipped
 file.336.reason=generated
-file.337.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s5.txt
+file.337.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t055-mirror-lock.txt
 file.337.verdict=skipped
 file.337.reason=generated
-file.338.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s6.txt
+file.338.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t057-history-boundary.txt
 file.338.verdict=skipped
 file.338.reason=generated
-file.339.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s7.txt
+file.339.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t058-nongoals-isolation.txt
 file.339.verdict=skipped
 file.339.reason=generated
-file.340.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s9.txt
+file.340.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t059-external-facts.txt
 file.340.verdict=skipped
 file.340.reason=generated
-file.341.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-gate1-failed-names.txt
+file.341.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t060-ost-neutral.txt
 file.341.verdict=skipped
 file.341.reason=generated
-file.342.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-gate1-targeted.txt
+file.342.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t062-wrapup.txt
 file.342.verdict=skipped
 file.342.reason=generated
-file.343.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-new-failures.txt
+file.343.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-t063-asset-boundary.txt
 file.343.verdict=skipped
 file.343.reason=generated
-file.344.path=.specify/specs/138-agent-support-rebalance/test-evidence/smoke-2026-12-24.txt
+file.344.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-failed-names.txt
 file.344.verdict=skipped
 file.344.reason=generated
-file.345.path=.specify/specs/138-agent-support-rebalance/test-evidence/stage-evidence-index.md
+file.345.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-summary.txt
 file.345.verdict=skipped
 file.345.reason=generated
-file.346.path=.specify/specs/138-agent-support-rebalance/test-evidence/verbatim-check-tasks.txt
+file.346.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-tests.txt
 file.346.verdict=skipped
 file.346.reason=generated
-file.347.path=.specify/specs/138-agent-support-rebalance/verification.md
-file.347.verdict=reviewed
-file.348.path=.specify/templates/claudeignore-template
+file.347.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-failed-names.txt
+file.347.verdict=skipped
+file.347.reason=generated
+file.348.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-new-failures.txt
 file.348.verdict=skipped
 file.348.reason=generated
-file.349.path=.specify/templates/instructions-template.md
+file.349.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-targeted.txt
 file.349.verdict=skipped
 file.349.reason=generated
-file.350.path=.specify/templates/plan-template.md
+file.350.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate2-mirrors.txt
 file.350.verdict=skipped
 file.350.reason=generated
-file.351.path=.specify/templates/skills-template.md
+file.351.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gates.txt
 file.351.verdict=skipped
 file.351.reason=generated
-file.352.path=.specify/templates/tools.md
+file.352.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s10.txt
 file.352.verdict=skipped
 file.352.reason=generated
-file.353.path=CLAUDE.md
+file.353.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s2.txt
 file.353.verdict=skipped
 file.353.reason=generated
-file.354.path=README.md
-file.354.verdict=reviewed
-file.355.path=docs/concepts/overview.md
-file.355.verdict=reviewed
-file.356.path=docs/reference/agents/command-and-skills.md
-file.356.verdict=reviewed
-file.357.path=docs/reference/agents/templates-and-agents.md
-file.357.verdict=reviewed
-file.358.path=docs/reference/cli/claude-code.md
-file.358.verdict=reviewed
-file.359.path=docs/reference/cli/codex-cli.md
-file.359.verdict=reviewed
-file.360.path=docs/reference/cli/deepseek-harness.md
-file.360.verdict=reviewed
-file.361.path=docs/reference/cli/github-copilot.md
-file.361.verdict=reviewed
-file.362.path=docs/reference/cli/hermes-agent.md
-file.362.verdict=reviewed
-file.363.path=docs/reference/cli/opencode.md
-file.363.verdict=reviewed
-file.364.path=docs/reference/cli/qoder-cli.md
-file.364.verdict=reviewed
-file.365.path=docs/reference/cli/qoder-ide.md
-file.365.verdict=reviewed
-file.366.path=docs/reference/cli/qoder.md
-file.366.verdict=reviewed
-file.367.path=docs/reference/cli/supported-agent-tools.md
-file.367.verdict=reviewed
-file.368.path=docs/reference/commands/agents.md
-file.368.verdict=reviewed
-file.369.path=docs/reference/commands/instructions.md
-file.369.verdict=reviewed
-file.370.path=docs/reference/commands/tools.md
-file.370.verdict=reviewed
-file.371.path=docs/reference/skills/claude.md
-file.371.verdict=reviewed
-file.372.path=docs/reference/skills/copilot.md
-file.372.verdict=reviewed
-file.373.path=docs/reference/skills/qoder.md
-file.373.verdict=reviewed
-file.374.path=docs/reference/skills/sdd-project-setup.md
-file.374.verdict=reviewed
-file.375.path=docs/tutorials/installation.md
-file.375.verdict=reviewed
-file.376.path=docs/tutorials/quickstart.md
-file.376.verdict=reviewed
-file.377.path=scripts/bash/generate-instructions.sh
-file.377.verdict=reviewed
-file.378.path=scripts/bash/research-project.sh
-file.378.verdict=reviewed
-file.379.path=scripts/python/regen-command-copies.py
-file.379.verdict=reviewed
-file.380.path=scripts/python/sanitize-utils.py
-file.380.verdict=reviewed
-file.381.path=scripts/python/seal-utils.py
-file.381.verdict=reviewed
-file.382.path=scripts/python/surface-interface-check.py
-file.382.verdict=reviewed
-file.383.path=shared/definitions/agent-definitions.md
-file.383.verdict=reviewed
-file.384.path=shared/definitions/dogfooding-definitions.md
-file.384.verdict=reviewed
-file.385.path=shared/definitions/prompt-adherence-definitions.md
-file.385.verdict=reviewed
-file.386.path=shared/definitions/tool-definitions.md
-file.386.verdict=reviewed
-file.387.path=shared/workflow/agent-configuration.md
-file.387.verdict=reviewed
-file.388.path=shared/workflow/symlink-model.md
-file.388.verdict=reviewed
-file.389.path=skills/external/sdd-house-keeping/scripts/logical-framework.py
-file.389.verdict=reviewed
-file.390.path=skills/external/sdd-house-keeping/scripts/mechanism-inventory.py
-file.390.verdict=reviewed
-file.391.path=skills/external/sdd-project-setup/SKILL.md
-file.391.verdict=reviewed
-file.392.path=skills/external/sdd-project-setup/references/setup-recipes.md
-file.392.verdict=reviewed
-file.393.path=skills/external/sdd-project-setup/scripts/logical-framework.py
+file.354.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s3.txt
+file.354.verdict=skipped
+file.354.reason=generated
+file.355.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s4.txt
+file.355.verdict=skipped
+file.355.reason=generated
+file.356.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s5.txt
+file.356.verdict=skipped
+file.356.reason=generated
+file.357.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s6.txt
+file.357.verdict=skipped
+file.357.reason=generated
+file.358.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s7.txt
+file.358.verdict=skipped
+file.358.reason=generated
+file.359.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-quickstart-s9.txt
+file.359.verdict=skipped
+file.359.reason=generated
+file.360.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-gate1-failed-names.txt
+file.360.verdict=skipped
+file.360.reason=generated
+file.361.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-gate1-targeted.txt
+file.361.verdict=skipped
+file.361.reason=generated
+file.362.path=.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-t067-new-failures.txt
+file.362.verdict=skipped
+file.362.reason=generated
+file.363.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-arc-output.txt
+file.363.verdict=skipped
+file.363.reason=generated
+file.364.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-arc.json
+file.364.verdict=skipped
+file.364.reason=generated
+file.365.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-base.txt
+file.365.verdict=skipped
+file.365.reason=generated
+file.366.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-capture-output.txt
+file.366.verdict=skipped
+file.366.reason=generated
+file.367.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-code-notes.txt
+file.367.verdict=skipped
+file.367.reason=generated
+file.368.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-code-start.txt
+file.368.verdict=skipped
+file.368.reason=generated
+file.369.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-dispatch-fallback.txt
+file.369.verdict=skipped
+file.369.reason=generated
+file.370.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-docs-sync-eval.txt
+file.370.verdict=skipped
+file.370.reason=generated
+file.371.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-gitignore-gate.txt
+file.371.verdict=skipped
+file.371.reason=generated
+file.372.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-mirrors.txt
+file.372.verdict=skipped
+file.372.reason=generated
+file.373.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-new-failures.txt
+file.373.verdict=skipped
+file.373.reason=generated
+file.374.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-receipt-output.txt
+file.374.verdict=skipped
+file.374.reason=generated
+file.375.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-suite.txt
+file.375.verdict=skipped
+file.375.reason=generated
+file.376.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-summary.md
+file.376.verdict=skipped
+file.376.reason=generated
+file.377.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-report-json.txt
+file.377.verdict=skipped
+file.377.reason=generated
+file.378.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-report-output.txt
+file.378.verdict=skipped
+file.378.reason=generated
+file.379.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-selected-paths.txt
+file.379.verdict=skipped
+file.379.reason=generated
+file.380.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-selection.txt
+file.380.verdict=skipped
+file.380.reason=generated
+file.381.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-smoke.rc
+file.381.verdict=skipped
+file.381.reason=generated
+file.382.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-smoke.txt
+file.382.verdict=skipped
+file.382.reason=generated
+file.383.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-targeted-failed.txt
+file.383.verdict=skipped
+file.383.reason=generated
+file.384.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-targeted.rc
+file.384.verdict=skipped
+file.384.reason=generated
+file.385.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-targeted.txt
+file.385.verdict=skipped
+file.385.reason=generated
+file.386.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-triage.txt
+file.386.verdict=skipped
+file.386.reason=generated
+file.387.path=.specify/specs/138-agent-support-rebalance/test-evidence/review-wrapup.txt
+file.387.verdict=skipped
+file.387.reason=generated
+file.388.path=.specify/specs/138-agent-support-rebalance/test-evidence/review.jsonl
+file.388.verdict=skipped
+file.388.reason=generated
+file.389.path=.specify/specs/138-agent-support-rebalance/test-evidence/smoke-2026-12-24.txt
+file.389.verdict=skipped
+file.389.reason=generated
+file.390.path=.specify/specs/138-agent-support-rebalance/test-evidence/stage-evidence-index.md
+file.390.verdict=skipped
+file.390.reason=generated
+file.391.path=.specify/specs/138-agent-support-rebalance/test-evidence/u4-rerun.json
+file.391.verdict=skipped
+file.391.reason=generated
+file.392.path=.specify/specs/138-agent-support-rebalance/test-evidence/verbatim-check-tasks.txt
+file.392.verdict=skipped
+file.392.reason=generated
+file.393.path=.specify/specs/138-agent-support-rebalance/verification.md
 file.393.verdict=reviewed
-file.394.path=skills/external/sdd-project-setup/scripts/mechanism-inventory.py
-file.394.verdict=reviewed
-file.395.path=src/specify_cli/__init__.py
-file.395.verdict=reviewed
-file.396.path=templates/claudeignore-template
-file.396.verdict=reviewed
-file.397.path=templates/commands/agents.md
-file.397.verdict=reviewed
-file.398.path=templates/commands/instructions.md
-file.398.verdict=reviewed
-file.399.path=templates/commands/tools.md
-file.399.verdict=reviewed
-file.400.path=templates/instructions-template.md
+file.394.path=.specify/templates/claudeignore-template
+file.394.verdict=skipped
+file.394.reason=generated
+file.395.path=.specify/templates/instructions-template.md
+file.395.verdict=skipped
+file.395.reason=generated
+file.396.path=.specify/templates/plan-template.md
+file.396.verdict=skipped
+file.396.reason=generated
+file.397.path=.specify/templates/skills-template.md
+file.397.verdict=skipped
+file.397.reason=generated
+file.398.path=.specify/templates/tools.md
+file.398.verdict=skipped
+file.398.reason=generated
+file.399.path=CLAUDE.md
+file.399.verdict=skipped
+file.399.reason=generated
+file.400.path=README.md
 file.400.verdict=reviewed
-file.401.path=templates/plan-template.md
+file.401.path=docs/concepts/overview.md
 file.401.verdict=reviewed
-file.402.path=templates/skills-template.md
+file.402.path=docs/reference/agents/command-and-skills.md
 file.402.verdict=reviewed
-file.403.path=templates/tools.md
+file.403.path=docs/reference/agents/templates-and-agents.md
 file.403.verdict=reviewed
-file.404.path=tests/conftest.py
+file.404.path=docs/reference/cli/claude-code.md
 file.404.verdict=reviewed
-file.405.path=tests/contract/test_agent_chain_guards.py
+file.405.path=docs/reference/cli/codex-cli.md
 file.405.verdict=reviewed
-file.406.path=tests/contract/test_agent_dispatch_mechanism.py
+file.406.path=docs/reference/cli/deepseek-harness.md
 file.406.verdict=reviewed
-file.407.path=tests/contract/test_agent_render.py
+file.407.path=docs/reference/cli/github-copilot.md
 file.407.verdict=reviewed
-file.408.path=tests/contract/test_agent_render_migration.py
+file.408.path=docs/reference/cli/hermes-agent.md
 file.408.verdict=reviewed
-file.409.path=tests/contract/test_agent_support_set_contract.py
+file.409.path=docs/reference/cli/opencode.md
 file.409.verdict=reviewed
-file.410.path=tests/contract/test_agent_surface_docs.py
+file.410.path=docs/reference/cli/qoder-cli.md
 file.410.verdict=reviewed
-file.411.path=tests/contract/test_agents_run_command_contract.py
+file.411.path=docs/reference/cli/qoder-ide.md
 file.411.verdict=reviewed
-file.412.path=tests/contract/test_analyze_report_persistence.py
+file.412.path=docs/reference/cli/qoder.md
 file.412.verdict=reviewed
-file.413.path=tests/contract/test_anchor_command_surface.py
+file.413.path=docs/reference/cli/supported-agent-tools.md
 file.413.verdict=reviewed
-file.414.path=tests/contract/test_capability_matrix_contract.py
+file.414.path=docs/reference/commands/agents.md
 file.414.verdict=reviewed
-file.415.path=tests/contract/test_checklist_gate.py
+file.415.path=docs/reference/commands/instructions.md
 file.415.verdict=reviewed
-file.416.path=tests/contract/test_cleanup_obsolete_assets.py
+file.416.path=docs/reference/commands/tools.md
 file.416.verdict=reviewed
-file.417.path=tests/contract/test_client_improve_loop.py
+file.417.path=docs/reference/skills/claude.md
 file.417.verdict=reviewed
-file.418.path=tests/contract/test_closure_hard_gate.py
+file.418.path=docs/reference/skills/copilot.md
 file.418.verdict=reviewed
-file.419.path=tests/contract/test_codex_init_contract.py
+file.419.path=docs/reference/skills/qoder.md
 file.419.verdict=reviewed
-file.420.path=tests/contract/test_decision_batch_contract.py
+file.420.path=docs/reference/skills/sdd-project-setup.md
 file.420.verdict=reviewed
-file.421.path=tests/contract/test_deepseek_harness_contract.py
+file.421.path=docs/tutorials/installation.md
 file.421.verdict=reviewed
-file.422.path=tests/contract/test_derive_command_surface.py
+file.422.path=docs/tutorials/quickstart.md
 file.422.verdict=reviewed
-file.423.path=tests/contract/test_expression_gate_wiring.py
+file.423.path=scripts/bash/generate-instructions.sh
 file.423.verdict=reviewed
-file.424.path=tests/contract/test_fast_fail_discipline.py
+file.424.path=scripts/bash/research-project.sh
 file.424.verdict=reviewed
-file.425.path=tests/contract/test_feedback_command_template.py
+file.425.path=scripts/python/regen-command-copies.py
 file.425.verdict=reviewed
-file.426.path=tests/contract/test_feedback_two_path_routing.py
+file.426.path=scripts/python/sanitize-utils.py
 file.426.verdict=reviewed
-file.427.path=tests/contract/test_git_workflow_observe.py
+file.427.path=scripts/python/seal-utils.py
 file.427.verdict=reviewed
-file.428.path=tests/contract/test_glossary_mechanism.py
+file.428.path=scripts/python/surface-interface-check.py
 file.428.verdict=reviewed
-file.429.path=tests/contract/test_goal_migration.py
+file.429.path=shared/definitions/agent-definitions.md
 file.429.verdict=reviewed
-file.430.path=tests/contract/test_goal_targets_engine.py
+file.430.path=shared/definitions/dogfooding-definitions.md
 file.430.verdict=reviewed
-file.431.path=tests/contract/test_hermes_init_contract.py
+file.431.path=shared/definitions/prompt-adherence-definitions.md
 file.431.verdict=reviewed
-file.432.path=tests/contract/test_humanize_command_surface.py
+file.432.path=shared/definitions/tool-definitions.md
 file.432.verdict=reviewed
-file.433.path=tests/contract/test_legacy_asset_cleanup_contract.py
+file.433.path=shared/workflow/agent-configuration.md
 file.433.verdict=reviewed
-file.434.path=tests/contract/test_line_registration_wiring.py
+file.434.path=shared/workflow/symlink-model.md
 file.434.verdict=reviewed
-file.435.path=tests/contract/test_migrate_distribution_assembly.py
+file.435.path=skills/external/sdd-house-keeping/scripts/logical-framework.py
 file.435.verdict=reviewed
-file.436.path=tests/contract/test_migrate_engine_contract.py
+file.436.path=skills/external/sdd-house-keeping/scripts/mechanism-inventory.py
 file.436.verdict=reviewed
-file.437.path=tests/contract/test_mirror_root_guard.py
+file.437.path=skills/external/sdd-project-setup/SKILL.md
 file.437.verdict=reviewed
-file.438.path=tests/contract/test_path_time_positioning_engine.py
+file.438.path=skills/external/sdd-project-setup/references/setup-recipes.md
 file.438.verdict=reviewed
-file.439.path=tests/contract/test_path_time_positioning_wiring.py
+file.439.path=skills/external/sdd-project-setup/scripts/logical-framework.py
 file.439.verdict=reviewed
-file.440.path=tests/contract/test_pin_audit_wiring.py
+file.440.path=skills/external/sdd-project-setup/scripts/mechanism-inventory.py
 file.440.verdict=reviewed
-file.441.path=tests/contract/test_proactive_trigger_section.py
+file.441.path=src/specify_cli/__init__.py
 file.441.verdict=reviewed
-file.442.path=tests/contract/test_qoder_command_frontmatter.py
+file.442.path=templates/claudeignore-template
 file.442.verdict=reviewed
-file.443.path=tests/contract/test_qoder_family_render_contract.py
+file.443.path=templates/commands/agents.md
 file.443.verdict=reviewed
-file.444.path=tests/contract/test_render_trigger_cli.py
+file.444.path=templates/commands/instructions.md
 file.444.verdict=reviewed
-file.445.path=tests/contract/test_run_checks.py
+file.445.path=templates/commands/tools.md
 file.445.verdict=reviewed
-file.446.path=tests/contract/test_sanitize_renumber_lane.py
+file.446.path=templates/instructions-template.md
 file.446.verdict=reviewed
-file.447.path=tests/contract/test_sanitize_retention_lane.py
+file.447.path=templates/plan-template.md
 file.447.verdict=reviewed
-file.448.path=tests/contract/test_sanitize_template.py
+file.448.path=templates/skills-template.md
 file.448.verdict=reviewed
-file.449.path=tests/contract/test_sdd_diffusion.py
+file.449.path=templates/tools.md
 file.449.verdict=reviewed
-file.450.path=tests/contract/test_session_command_surface.py
+file.450.path=tests/conftest.py
 file.450.verdict=reviewed
-file.451.path=tests/contract/test_skills_symlink_regression.py
+file.451.path=tests/contract/test_agent_chain_guards.py
 file.451.verdict=reviewed
-file.452.path=tests/contract/test_stateful_skill_surfaces.py
+file.452.path=tests/contract/test_agent_dispatch_mechanism.py
 file.452.verdict=reviewed
-file.453.path=tests/contract/test_status_digest.py
+file.453.path=tests/contract/test_agent_render.py
 file.453.verdict=reviewed
-file.454.path=tests/contract/test_summary_trigger.py
+file.454.path=tests/contract/test_agent_render_migration.py
 file.454.verdict=reviewed
-file.455.path=tests/contract/test_surface_interface_contract.py
+file.455.path=tests/contract/test_agent_support_set_contract.py
 file.455.verdict=reviewed
-file.456.path=tests/contract/test_teaching_surfaces.py
+file.456.path=tests/contract/test_agent_surface_docs.py
 file.456.verdict=reviewed
-file.457.path=tests/contract/test_team_command_routing.py
+file.457.path=tests/contract/test_agents_run_command_contract.py
 file.457.verdict=reviewed
-file.458.path=tests/contract/test_team_view_command.py
+file.458.path=tests/contract/test_analyze_report_persistence.py
 file.458.verdict=reviewed
-file.459.path=tests/contract/test_tool_mapping.py
+file.459.path=tests/contract/test_anchor_command_surface.py
 file.459.verdict=reviewed
-file.460.path=tests/contract/test_tools_domain.py
+file.460.path=tests/contract/test_capability_matrix_contract.py
 file.460.verdict=reviewed
-file.461.path=tests/contract/test_upgrade_end_state.py
+file.461.path=tests/contract/test_checklist_gate.py
 file.461.verdict=reviewed
-file.462.path=tests/fixtures/ai_tools_support.py
+file.462.path=tests/contract/test_cleanup_obsolete_assets.py
 file.462.verdict=reviewed
-file.463.path=tests/integration/test_ai_tools_init_all_assistants.py
+file.463.path=tests/contract/test_client_improve_loop.py
 file.463.verdict=reviewed
-file.464.path=tests/integration/test_ai_tools_instruction_preservation.py
+file.464.path=tests/contract/test_closure_hard_gate.py
 file.464.verdict=reviewed
-file.465.path=tests/integration/test_ai_tools_multi_assistant_coexistence.py
+file.465.path=tests/contract/test_codex_init_contract.py
 file.465.verdict=reviewed
-file.466.path=tests/integration/test_ai_tools_partial_core_repair.py
+file.466.path=tests/contract/test_decision_batch_contract.py
 file.466.verdict=reviewed
-file.467.path=tests/integration/test_ai_tools_refresh_isolation.py
+file.467.path=tests/contract/test_deepseek_harness_contract.py
 file.467.verdict=reviewed
-file.468.path=tests/integration/test_ai_tools_repeat_run_idempotence.py
+file.468.path=tests/contract/test_derive_command_surface.py
 file.468.verdict=reviewed
-file.469.path=tests/integration/test_ai_tools_validation_summary.py
+file.469.path=tests/contract/test_expression_gate_wiring.py
 file.469.verdict=reviewed
-file.470.path=tests/integration/test_claude_refresh.py
+file.470.path=tests/contract/test_fast_fail_discipline.py
 file.470.verdict=reviewed
-file.471.path=tests/integration/test_claude_validation.py
+file.471.path=tests/contract/test_feedback_command_template.py
 file.471.verdict=reviewed
-file.472.path=tests/integration/test_hermes_init.py
+file.472.path=tests/contract/test_feedback_two_path_routing.py
 file.472.verdict=reviewed
-file.473.path=tests/integration/test_init_agents.py
+file.473.path=tests/contract/test_git_workflow_observe.py
 file.473.verdict=reviewed
-file.474.path=tests/integration/test_path_time_positioning_init.py
+file.474.path=tests/contract/test_glossary_mechanism.py
 file.474.verdict=reviewed
-file.475.path=tests/integration/test_persistent_agent_lifecycle.py
+file.475.path=tests/contract/test_goal_migration.py
 file.475.verdict=reviewed
-file.476.path=tests/integration/test_sanitize_us2.py
+file.476.path=tests/contract/test_goal_targets_engine.py
 file.476.verdict=reviewed
-file.477.path=tests/integration/test_shared_dir_install.py
+file.477.path=tests/contract/test_hermes_init_contract.py
 file.477.verdict=reviewed
-file.478.path=tests/integration/test_specify_gitignore_install.py
+file.478.path=tests/contract/test_humanize_command_surface.py
 file.478.verdict=reviewed
-file.479.path=tests/unit/test_ai_tools_support_matrix.py
+file.479.path=tests/contract/test_legacy_asset_cleanup_contract.py
 file.479.verdict=reviewed
-file.480.path=tests/unit/test_claude_command_generation.py
+file.480.path=tests/contract/test_line_registration_wiring.py
 file.480.verdict=reviewed
-file.481.path=tests/unit/test_claude_ignore_policy.py
+file.481.path=tests/contract/test_migrate_distribution_assembly.py
 file.481.verdict=reviewed
-file.482.path=tests/unit/test_cli_toml_command_render.py
+file.482.path=tests/contract/test_migrate_engine_contract.py
 file.482.verdict=reviewed
-file.483.path=tests/unit/test_copilot_layout.py
+file.483.path=tests/contract/test_mirror_root_guard.py
 file.483.verdict=reviewed
-file.484.path=tests/unit/test_core_workspace_asset_preservation.py
+file.484.path=tests/contract/test_path_time_positioning_engine.py
 file.484.verdict=reviewed
-file.485.path=tests/unit/test_docs_obligation_reuse.py
+file.485.path=tests/contract/test_path_time_positioning_wiring.py
 file.485.verdict=reviewed
-file.486.path=tests/unit/test_ensure_symlink.py
+file.486.path=tests/contract/test_pin_audit_wiring.py
 file.486.verdict=reviewed
-file.487.path=tests/unit/test_init_summary_tiers.py
+file.487.path=tests/contract/test_proactive_trigger_section.py
 file.487.verdict=reviewed
-file.488.path=tests/unit/test_initialization_result_summary.py
+file.488.path=tests/contract/test_qoder_command_frontmatter.py
 file.488.verdict=reviewed
-file.489.path=tests/unit/test_migrate_planner.py
+file.489.path=tests/contract/test_qoder_family_render_contract.py
 file.489.verdict=reviewed
-file.490.path=tests/unit/test_qoder_bootstrap.py
+file.490.path=tests/contract/test_render_trigger_cli.py
 file.490.verdict=reviewed
-file.491.path=tests/unit/test_sanitize_checks_index.py
+file.491.path=tests/contract/test_run_checks.py
 file.491.verdict=reviewed
-file.492.path=tests/unit/test_sanitize_checks_migration.py
+file.492.path=tests/contract/test_sanitize_renumber_lane.py
 file.492.verdict=reviewed
-file.493.path=tests/unit/test_tier_classification.py
+file.493.path=tests/contract/test_sanitize_retention_lane.py
 file.493.verdict=reviewed
+file.494.path=tests/contract/test_sanitize_template.py
+file.494.verdict=reviewed
+file.495.path=tests/contract/test_sdd_diffusion.py
+file.495.verdict=reviewed
+file.496.path=tests/contract/test_session_command_surface.py
+file.496.verdict=reviewed
+file.497.path=tests/contract/test_skills_symlink_regression.py
+file.497.verdict=reviewed
+file.498.path=tests/contract/test_stateful_skill_surfaces.py
+file.498.verdict=reviewed
+file.499.path=tests/contract/test_status_digest.py
+file.499.verdict=reviewed
+file.500.path=tests/contract/test_summary_trigger.py
+file.500.verdict=reviewed
+file.501.path=tests/contract/test_surface_interface_contract.py
+file.501.verdict=reviewed
+file.502.path=tests/contract/test_teaching_surfaces.py
+file.502.verdict=reviewed
+file.503.path=tests/contract/test_team_command_routing.py
+file.503.verdict=reviewed
+file.504.path=tests/contract/test_team_view_command.py
+file.504.verdict=reviewed
+file.505.path=tests/contract/test_tool_mapping.py
+file.505.verdict=reviewed
+file.506.path=tests/contract/test_tools_domain.py
+file.506.verdict=reviewed
+file.507.path=tests/contract/test_upgrade_end_state.py
+file.507.verdict=reviewed
+file.508.path=tests/fixtures/ai_tools_support.py
+file.508.verdict=reviewed
+file.509.path=tests/integration/test_ai_tools_init_all_assistants.py
+file.509.verdict=reviewed
+file.510.path=tests/integration/test_ai_tools_instruction_preservation.py
+file.510.verdict=reviewed
+file.511.path=tests/integration/test_ai_tools_multi_assistant_coexistence.py
+file.511.verdict=reviewed
+file.512.path=tests/integration/test_ai_tools_partial_core_repair.py
+file.512.verdict=reviewed
+file.513.path=tests/integration/test_ai_tools_refresh_isolation.py
+file.513.verdict=reviewed
+file.514.path=tests/integration/test_ai_tools_repeat_run_idempotence.py
+file.514.verdict=reviewed
+file.515.path=tests/integration/test_ai_tools_validation_summary.py
+file.515.verdict=reviewed
+file.516.path=tests/integration/test_claude_refresh.py
+file.516.verdict=reviewed
+file.517.path=tests/integration/test_claude_validation.py
+file.517.verdict=reviewed
+file.518.path=tests/integration/test_hermes_init.py
+file.518.verdict=reviewed
+file.519.path=tests/integration/test_init_agents.py
+file.519.verdict=reviewed
+file.520.path=tests/integration/test_path_time_positioning_init.py
+file.520.verdict=reviewed
+file.521.path=tests/integration/test_persistent_agent_lifecycle.py
+file.521.verdict=reviewed
+file.522.path=tests/integration/test_sanitize_us2.py
+file.522.verdict=reviewed
+file.523.path=tests/integration/test_shared_dir_install.py
+file.523.verdict=reviewed
+file.524.path=tests/integration/test_specify_gitignore_install.py
+file.524.verdict=reviewed
+file.525.path=tests/unit/test_ai_tools_support_matrix.py
+file.525.verdict=reviewed
+file.526.path=tests/unit/test_claude_command_generation.py
+file.526.verdict=reviewed
+file.527.path=tests/unit/test_claude_ignore_policy.py
+file.527.verdict=reviewed
+file.528.path=tests/unit/test_cli_toml_command_render.py
+file.528.verdict=reviewed
+file.529.path=tests/unit/test_copilot_layout.py
+file.529.verdict=reviewed
+file.530.path=tests/unit/test_core_workspace_asset_preservation.py
+file.530.verdict=reviewed
+file.531.path=tests/unit/test_docs_obligation_reuse.py
+file.531.verdict=reviewed
+file.532.path=tests/unit/test_ensure_symlink.py
+file.532.verdict=reviewed
+file.533.path=tests/unit/test_init_summary_tiers.py
+file.533.verdict=reviewed
+file.534.path=tests/unit/test_initialization_result_summary.py
+file.534.verdict=reviewed
+file.535.path=tests/unit/test_migrate_planner.py
+file.535.verdict=reviewed
+file.536.path=tests/unit/test_qoder_bootstrap.py
+file.536.verdict=reviewed
+file.537.path=tests/unit/test_sanitize_checks_index.py
+file.537.verdict=reviewed
+file.538.path=tests/unit/test_sanitize_checks_migration.py
+file.538.verdict=reviewed
+file.539.path=tests/unit/test_tier_classification.py
+file.539.verdict=reviewed
 <!-- coverage-receipt:end -->

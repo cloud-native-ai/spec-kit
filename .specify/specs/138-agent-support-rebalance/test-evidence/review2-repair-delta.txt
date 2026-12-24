@@ -1,0 +1,9 @@
+M	.specify/scripts/python/surface-interface-check.py
+A	.specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-suite.txt
+A	.specify/specs/138-agent-support-rebalance/test-evidence/review-repair-r1-summary.md
+M	scripts/python/surface-interface-check.py
+M	src/specify_cli/__init__.py
+M	tests/contract/test_deepseek_harness_contract.py
+M	tests/contract/test_legacy_asset_cleanup_contract.py
+M	tests/contract/test_surface_interface_contract.py
+M	tests/unit/test_migrate_planner.py

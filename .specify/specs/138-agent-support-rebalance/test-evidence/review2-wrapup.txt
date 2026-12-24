@@ -1,0 +1,104 @@
+========== UNIT /speckit.review (command) ==========
+--- run-determination ---
+duplicate: /speckit.review r20261224T025726Z-138a was already determined
+rd_rc=0
+--- exec-quant ---
+exec-quant: duplicate record for (/speckit.review, r20261224T025726Z-138a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084015Z-speckit-review",
+  "path": ".specify/feedback/20261224T084015Z-speckit-review.md",
+  "duplicate": true,
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+========== UNIT skill:review-sdd-process (skill) ==========
+--- run-determination ---
+duplicate: skill:review-sdd-process r20261224T025726Z-138a was already determined
+rd_rc=0
+--- exec-quant ---
+exec-quant: duplicate record for (skill:review-sdd-process, r20261224T025726Z-138a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084015Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261224T084015Z-skill-review-sdd-process.md",
+  "duplicate": true,
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+========== UNIT skill:review-feature-quality (skill) ==========
+--- run-determination ---
+duplicate: skill:review-feature-quality r20261224T025726Z-138a was already determined
+rd_rc=0
+--- exec-quant ---
+exec-quant: duplicate record for (skill:review-feature-quality, r20261224T025726Z-138a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084016Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261224T084016Z-skill-review-feature-quality.md",
+  "duplicate": true,
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+========== UNIT skill:code-review (skill) ==========
+--- run-determination ---
+duplicate: skill:code-review r20261224T025726Z-138a was already determined
+rd_rc=0
+--- exec-quant ---
+exec-quant: duplicate record for (skill:code-review, r20261224T025726Z-138a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084017Z-skill-code-review",
+  "path": ".specify/feedback/20261224T084017Z-skill-code-review.md",
+  "duplicate": true,
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+--- threshold status ---
+{
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "total_entries": 1007,
+  "submitted_at": null,
+  "legacy_remaining": 1,
+  "external_count": 0,
+  "legacy": false
+}
+status_rc=0
