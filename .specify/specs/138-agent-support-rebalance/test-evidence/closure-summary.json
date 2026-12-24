@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "line_id": "138-agent-support-rebalance",
+  "base": "9c5b6398f784ecbb6fd8066d29ea4b632d539d79",
+  "baseline": {
+    "path": ".specify/specs/138-agent-support-rebalance/baseline-failed.txt",
+    "failed": 286,
+    "passed": 11981,
+    "skipped": 4,
+    "failed_names_sha256": "5fcf23e928e9c44f322b17d81791f7210073be9b4f47ff7d78c782bcef433bc6"
+  },
+  "closure_in_slot_rerun": {
+    "path": ".specify/specs/138-agent-support-rebalance/final-failed.txt",
+    "failed": 284,
+    "passed": 12007,
+    "skipped": 4,
+    "failed_names_sha256": "8c4a3d82cd55887b17ccd5641f6b3b54e09877c0716ded80b77812978e7fe4d1",
+    "new": 0,
+    "fixed": 2,
+    "evidence": [
+      "closure-suite-rerun.txt",
+      "closure-new-failures.txt",
+      "closure-fixed.txt"
+    ]
+  },
+  "first_run": {
+    "failed": 291,
+    "new": 7,
+    "deterministic_fixed": 6,
+    "flaky_attributed": 1,
+    "evidence": "closure-suite.txt"
+  },
+  "attribution": "closure-attribution.md",
+  "scope": "closure-repair-scope.txt",
+  "closure_check": "u6-closure-check.json"
+}

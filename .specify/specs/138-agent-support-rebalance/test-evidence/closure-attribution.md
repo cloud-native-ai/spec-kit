@@ -23,3 +23,15 @@
 - Deterministic 138-caused new failures: 6 → all repaired in closure-repair (items 1–6).
 - Flaky non-138 failure: 1 → attributed, not fixed (item 7).
 - Post-repair targeted gates: see `test-evidence/closure-repair-gates.txt`; `comm -13 baseline-failed.txt` new failures = 0.
+
+## Post-repair in-slot rerun history (authoritative chain)
+
+| run | tree | failed entries | new vs baseline(286) | fixed | notes |
+|-----|------|---------------:|----------------------|------:|-------|
+| closure first run | `1c3b6e202` (pre-repair) | 291 | 7 | 0 | 6 deterministic 138-caused (items 1–6) + 1 flaky (item 7); `test-evidence/closure-suite.txt` |
+| closure-repair r1 | `bf3b737b9` | 286 | 2 | 0 | `test_path_time_positioning_wiring.py` two tests: template hash pin stale after neutrality wording fix; `test-evidence/closure-suite-rerun-1.txt` |
+| closure-repair r2 | `5fb7285aa` | 285 | 1 | 2 | C-43 flake recurrence (item 7) under full parallel load; `test-evidence/closure-suite-rerun-2.txt` |
+| closure in-slot rerun #3 | `5fb7285aa` | **284** | **0** | **2** | **authoritative**: `comm -13` empty; final-failed sha256 `8c4a3d82cd55887b17ccd5641f6b3b54e09877c0716ded80b77812978e7fe4d1`; `test-evidence/closure-suite-rerun.txt` |
+
+- Fixed baseline failures (now passing): `tests/contract/test_carrier_and_settlement.py::test_additive_fields_ignored_by_engine`, `::test_completion_path_identical_on_both_channels`.
+- Closure-repair r1 commits: `de8684e56` + `bf3b737b9`; closure-repair r2 commit: `5fb7285aa`; U6 closure check: `test-evidence/u6-closure-check.json` (`verdict=accept`, claimed `Ready for Review`, final_path 7/7).
