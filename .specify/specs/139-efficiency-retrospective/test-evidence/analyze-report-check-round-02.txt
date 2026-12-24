@@ -1,0 +1,128 @@
+# command: python3 .specify/scripts/python/analyze-report-check.py --spec-dir .specify/specs/139-efficiency-retrospective --round 02 --repo . --json
+# rc: 0
+{
+  "delta": {
+    "carried_over": [
+      "A-01",
+      "A-02",
+      "C-01",
+      "C-03",
+      "F-01",
+      "I-03",
+      "I-04",
+      "I-05",
+      "I-06",
+      "I-07",
+      "I-08",
+      "I-09",
+      "I-12",
+      "I-13",
+      "U-01",
+      "U-02",
+      "U-04"
+    ],
+    "excluded_rejected": [],
+    "new": [
+      "C-05",
+      "C-06",
+      "I-14",
+      "I-15"
+    ],
+    "prior_round": 1,
+    "resolved": [
+      "C-02",
+      "C-04",
+      "D-01",
+      "I-01",
+      "I-02",
+      "I-10",
+      "I-11",
+      "U-03"
+    ]
+  },
+  "digest_verdicts": {
+    "C-02": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "C-04": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "D-01": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-01": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-02": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-10": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "I-11": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    },
+    "U-03": {
+      "closure_evidence": true,
+      "marker": "supplied",
+      "verdict": "match"
+    }
+  },
+  "errors": [],
+  "exit_code": 0,
+  "ledger": {
+    "count": 29,
+    "ids": [
+      "A-01",
+      "A-02",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "D-01",
+      "F-01",
+      "I-01",
+      "I-02",
+      "I-03",
+      "I-04",
+      "I-05",
+      "I-06",
+      "I-07",
+      "I-08",
+      "I-09",
+      "I-10",
+      "I-11",
+      "I-12",
+      "I-13",
+      "I-14",
+      "I-15",
+      "U-01",
+      "U-02",
+      "U-03",
+      "U-04"
+    ]
+  },
+  "repo": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective",
+  "round": 2,
+  "round_dir": ".specify/specs/139-efficiency-retrospective/analyze-reports/round-02",
+  "schema_version": 1,
+  "spec_dir": ".specify/specs/139-efficiency-retrospective",
+  "status": "ok",
+  "warnings": []
+}
