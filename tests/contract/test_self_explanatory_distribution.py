@@ -196,9 +196,9 @@ def test_c26_specify_init_distributes_the_three_documents(entry_point, tmp_path)
         "init",
         "--here",
         "--ai",
-        "claude",
+        "qodercli",
         # The dispatch brief's exact flags (--no-git, --skip-tls) plus the one this environment
-        # needs: the claude tier reports `requires_cli` and this host has no agent CLI. Without
+        # needs: the qodercli tier reports `requires_cli` and this host has no agent CLI. Without
         # it init aborts for an unrelated reason and would prove nothing about distribution.
         "--no-git",
         "--skip-tls",

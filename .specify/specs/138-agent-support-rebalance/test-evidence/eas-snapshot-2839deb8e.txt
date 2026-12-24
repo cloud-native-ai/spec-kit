@@ -1,11 +1,11 @@
 # Expected Artifact Set snapshot — 138-agent-support-rebalance
 # Source: .specify/specs/138-agent-support-rebalance/plan.md § Expected Artifact Set
-# Frozen allowed-delta referent for requirements.md SC-011 ②; regenerated at analyze repair-r2 to match plan.md § Expected Artifact Set (C-07: .copilotignore delete member added; 397 -> 398 members); implement pkg4 minor PLAN-EDIT: +5 members (398 -> 403: dogfood-executor source wording + sdd-house-keeping script parity/mirrors).
-source_commit: fcb367021
-# source_commit = pre-repair base; regenerated in the same repair-r2 commit as the plan.md EAS edit.
+# Frozen allowed-delta referent for requirements.md SC-011 ②; regenerated at analyze repair-r2 to match plan.md § Expected Artifact Set (C-07: .copilotignore delete member added; 397 -> 398 members); implement pkg4 minor PLAN-EDIT: +5 members (398 -> 403: dogfood-executor source wording + sdd-house-keeping script parity/mirrors); closure-repair minor PLAN-EDIT: +5 members (403 -> 408: pinned-test test_mieb_owner, test_pin_audit_owner, test_skill_delegation_owner_contract, test_structure_review_owner, test_self_explanatory_distribution re-pin/adapt).
+source_commit: 1c3b6e202
+# source_commit = checkpoint 08 base; snapshot regenerated in the closure-repair commit.
 source_path: .specify/specs/138-agent-support-rebalance/plan.md
-member_count: 403
-list_sha256: a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3
+member_count: 408
+list_sha256: 7ded5343eeff4ca070c182d4257ebd108d4286a9e84ff9c0cf87f990bd49e822
 # list_sha256 = SHA-256 of the member lines below (listed order, each LF-terminated).
 # Recompute: awk '/^members:$/{f=1;next} f' <this-file> | sha256sum
 members:
@@ -402,6 +402,11 @@ tests/integration/test_claude_validation.py
 tests/integration/test_sanitize_us2.py
 tests/contract/test_agent_chain_guards.py
 tests/contract/test_agents_run_command_contract.py
+tests/contract/test_mieb_owner.py
+tests/contract/test_pin_audit_owner.py
+tests/contract/test_skill_delegation_owner_contract.py
+tests/contract/test_structure_review_owner.py
+tests/contract/test_self_explanatory_distribution.py
 tests/contract/test_agent_support_set_contract.py
 tests/contract/test_legacy_asset_cleanup_contract.py
 tests/contract/test_deepseek_harness_contract.py

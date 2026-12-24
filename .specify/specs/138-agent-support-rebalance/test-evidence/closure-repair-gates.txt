@@ -1,0 +1,44 @@
+# Closure-repair gates — 138-agent-support-rebalance (2026-12-24)
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+# base HEAD: 1c3b6e2023455f568f81a78ac7b9dde5223b4225 (checkpoint 08)
+# scope: U6 closure-repair — 6 deterministic closure failures + EAS/coverage/count consistency
+
+## PLAN-EDIT declarations (classification=minor; declarative count/membership/evidence consistency only, no design/FR/SC/contract semantic change)
+PLAN-EDIT: .specify/specs/138-agent-support-rebalance/plan.md — EAS 403→408 (+5 pinned-test: test_mieb_owner, test_pin_audit_owner, test_skill_delegation_owner_contract, test_structure_review_owner, test_self_explanatory_distribution) + pinned-test modify 81→86 / 90→95 count sync；分类=minor
+PLAN-EDIT: .specify/specs/138-agent-support-rebalance/tasks.md — Basis/EAS 408 + affected 95/86 count sync; Plan-Derived Coverage rows 494–503 (5 expected-artifact + 5 affected-pinned-test), total 503; T061 snapshot member_count/list_sha sync；分类=minor
+PLAN-EDIT: .specify/specs/138-agent-support-rebalance/feature-ref.md — §5/§6 pinned-test counts 81→86 modify; §6.7 closure-repair additions; §8 allowed spec-evidence class adds rotated code-review-*.md review archive；分类=minor
+PLAN-EDIT: .specify/specs/138-agent-support-rebalance/verification.md — SC-011 snapshot 403→408/list_sha256 7ded5343…, closure-repair count-consistency/scope readings/attribution references；分类=minor
+
+## Targeted tests (A/B/C/E)
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closed_set_claims.py tests/contract/test_mieb_owner.py::test_boundary_owner_and_read_only_engine_bytes_match_the_t001_baseline tests/contract/test_pin_audit_owner.py::test_c23_109_carriers_match_the_t001_byte_baseline tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_self_explanatory_distribution.py::test_c26_specify_init_distributes_the_three_documents --workers 4
+exit_code=0
+summary=24 passed, 8 warnings in 11.59s
+evidence=test-evidence/closure-repair-targeted.txt
+
+## Flake attribution check
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical --serial
+exit_code=0
+summary=1 passed in 0.16s
+evidence=test-evidence/closure-repair-flaky-isolation.txt
+note=driver isolation 12/12 pass; full-run failure was cross-second age_seconds (4172852 vs 4172853); status-digest unchanged vs feature base
+
+## Mirror / structural validators
+sync_mirrors_check_rc=0 (templates 22 / skills/external 540 / skills/internal 163 / agents 20 / scripts 147 / shared 153; projections ok)
+regen_command_copies_check_rc=0
+validate_tasks: PASS 0 error(s), 0 warning(s), rc=0
+validate_requirements: status ok, 0 error(s), 0 warning(s), rc=0
+pre_analyze_requirements: decision=pass errors=0 advisories=142 waived=0 rc=0
+pre_analyze_tasks: decision=pass errors=0 advisories=142 waived=0 rc=0
+account_clause_coverage: claimed 48, uncovered beyond baseline 0, FR 22/22, status ok rc=0
+
+## Plan-owned audit
+# command: python3 skills/external/sdd-loop-driver/scripts/audit-plan-changes.py --repo . --base 1c3b6e2023455f568f81a78ac7b9dde5223b4225 --head HEAD --plan-owned plan.md --plan-owned data-model.md --plan-owned research.md --plan-owned quickstart.md --plan-owned contracts --plan-owned feature-ref.md --plan-owned tasks.md --plan-owned verification.md --declarations .specify/specs/138-agent-support-rebalance/test-evidence/closure-repair-gates.txt
+audit_rc=0
+classification=declared
+undeclared=false
+undeclared_paths=[]
+touched_paths=[.specify/specs/138-agent-support-rebalance/feature-ref.md, .specify/specs/138-agent-support-rebalance/plan.md, .specify/specs/138-agent-support-rebalance/tasks.md, .specify/specs/138-agent-support-rebalance/verification.md]
+declaration_lines=4 (see PLAN-EDIT declarations above)
+
+## Commit 2 (D) — ambient baseline pin advance
+(pending: set AMBIENT_BASELINE_SHA=R1 after commit 1; run test_structure_review_owner.py)

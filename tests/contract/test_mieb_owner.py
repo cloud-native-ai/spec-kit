@@ -113,8 +113,9 @@ BASELINE_PINS = {
         "fabf6e87c9af32241ad116089b81ec00e7ae56b068eae1a7bf1ba89cab75dba8",
     "shared/definitions/context-management-definitions.md":
         "473f5074d4f3c44e364d7176cb5e9049d63ea0ea1898a9a6b5ff17c80574768b",
+    # 138 Agent Support Rebalance updated supported instruction aliases; re-measured (2026-12-24)
     "shared/definitions/prompt-adherence-definitions.md":
-        "7709fc65db2d5840cd1af22c58ddb9b7632ad4d0f4e76785dcca36d763abe6b5",
+        "3e74fa66c0f5fad02e349ec237b53b41a24115f084dd5bdc854c2b281ebb64af",
     "scripts/python/context-audit.py":
         "ac5df853d34cf27cf86aff3d43a2757a34f883cb70938154f856d31e2807192e",
     "scripts/python/prompt-adherence.py":

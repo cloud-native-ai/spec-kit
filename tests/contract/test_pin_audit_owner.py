@@ -59,9 +59,10 @@ PIN_FORMS = {"pointer", "contract-line", "executable-pin", "regenerated-copy"}
 ANTI_PATTERNS = {"AP-01", "AP-02", "AP-03", "AP-04", "AP-05"}
 
 # 109 carriers — sha256 baseline captured at T001 (2026-12-18); byte-diff must be zero.
+# 138 Agent Support Rebalance updated supported instruction aliases; re-measured (2026-12-24).
 PROMPT_ADHERENCE_BASELINE = {
     "shared/definitions/prompt-adherence-definitions.md":
-        "7709fc65db2d5840cd1af22c58ddb9b7632ad4d0f4e76785dcca36d763abe6b5",
+        "3e74fa66c0f5fad02e349ec237b53b41a24115f084dd5bdc854c2b281ebb64af",
     "scripts/python/prompt-adherence.py":
         "ce0921538fdc0f797e8972e39004c356eaf35ed421555f24291ad2734039623e",
     "shared/declarations/facts/prompt-adherence-deviation-classes.yaml":

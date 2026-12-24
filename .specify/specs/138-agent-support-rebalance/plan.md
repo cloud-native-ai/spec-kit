@@ -16,12 +16,12 @@
 **Language/Version**: Python `>=3.8`（`pyproject.toml` 既有 `requires-python`；实测 Python 3 可用）；主源码 `src/specify_cli/__init__.py` 6424 行 / 245,484 字节。
 **Primary Dependencies**: 无新增第三方依赖；既有 `typer`/`rich`/`httpx[socks]`/`platformdirs`/`readchar`/`truststore` 不变；复用 `scripts/python/sync-mirrors.py`、`regen-command-copies.py`、`sanitize-utils.py`、`tests/` 唯一入口 `scripts/bash/run-tests.sh`。
 **Storage**: 文件系统/项目模板与 JSON render manifest（`.specify/agents/.render-manifest.json`）；无数据库/缓存/持久索引/第二注册表；legacy 注册表常量钉在 sanctioned `OBSOLETE-ASSET-REGISTRY` 区域。
-**Testing**: pytest 经唯一入口 `SPECKIT_PYTHON=<python> bash scripts/bash/run-tests.sh`；定向单节点/文件 `--serial`、一般小集 `--workers 4`，严禁 plan/requirements 阶段 `--full`；plan 阶段 docs-only E3 `not-run-docs-only`；新增 4 守卫 + 81 pinned-test 修改 + 5 删除 + 变异演练。
+**Testing**: pytest 经唯一入口 `SPECKIT_PYTHON=<python> bash scripts/bash/run-tests.sh`；定向单节点/文件 `--serial`、一般小集 `--workers 4`，严禁 plan/requirements 阶段 `--full`；plan 阶段 docs-only E3 `not-run-docs-only`；新增 4 守卫 + 86 pinned-test 修改 + 5 删除 + 变异演练。
 **Target Platform**: POSIX/Linux 开发宿主（CLI 跨平台 Python 3.8+）；目标项目表面跨 macOS/Windows/Linux 文档口径；不联网运行时。
 **Project Type**: single（框架源 + 同仓 `.specify/` 运行时投影，two hats；发布物 `templates/`/`shared/`/`scripts/`/`skills/`/`src/`）。
 **Performance Goals**: 无吞吐指标；确定性/幂等优先（重复 init/render 逐字节一致、排序列表、零网络、CLI 校验零写）。
 **Constraints**: 写入前拒绝（精确大小写敏感、不归一化）；四类新增 legacy 候选 cleanup 仅 unlink 文件/链接（绝不删目录/候选外用户文件，永不新增 `.qoder/` 清理；既有 obsolete kinds 含目录删除语义不变）；唯一 owner `AGENT_CONFIG`/派生表；镜像不手改；历史 dated 档案只读；不 push/不切分支/不建删 worktree/不写主仓/不写状态脊；Python >=3.8 与既有 CLI 语法兼容；文档事实带官方来源/2026-12-24 或 Assumption；文档不复制 vendor 正文、不引入新常驻 instructions 顶层节。
-**Scale/Scope**: 22 FR / 11 SC / 12 Shared Strings / 20 Assumptions / 3 contracts 48 clauses / 12 entities / 16 invariants / 20 validation rules / 10 quickstart scenarios；六键支持集；模板 3 修改 + canonical 33 stems（DSH 33 bundles）；文档 CLI 7→7 页（4 修改 + 3 新增，删 3；per-tool 6 页）+ skills 13→11 + 其他 ~12 页；仓库 dogfooding 删除 183 路径 + `.qoder/agents` 39 重渲染 + `.qoder/commands` 3 重生成 + manifest 28→39 entries；测试 81 modify/4 create/5 delete；镜像 shared 153 / scripts 147 / templates 23 / skills 540+163 / agents 20 对。
+**Scale/Scope**: 22 FR / 11 SC / 12 Shared Strings / 20 Assumptions / 3 contracts 48 clauses / 12 entities / 16 invariants / 20 validation rules / 10 quickstart scenarios；六键支持集；模板 3 修改 + canonical 33 stems（DSH 33 bundles）；文档 CLI 7→7 页（4 修改 + 3 新增，删 3；per-tool 6 页）+ skills 13→11 + 其他 ~12 页；仓库 dogfooding 删除 183 路径 + `.qoder/agents` 39 重渲染 + `.qoder/commands` 3 重生成 + manifest 28→39 entries；测试 86 modify/4 create/5 delete；镜像 shared 153 / scripts 147 / templates 23 / skills 540+163 / agents 20 对。
 
 ## Constitution Check
 
@@ -34,7 +34,7 @@
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | 全部 22 FR / 11 SC 追溯至本 plan + `feature-ref.md` §3/§4 与 contracts C-01…C-48；`research.md` 实测支撑 |
 | II | Feature-Centric Development | ✅ Pass | Feature 138 既有行/详情同趟 `Draft → Planned`、Total Features 132 不变；022/136/137 等只读不改（C-42） |
 | III | Intent-Driven Development | ✅ Pass | 5 条承重决策 T-001…T-005（三产品键/DSH bundle/旧键拒绝/枚举清理/共享字段）按 decision-tension owner 记录反题、证据、代价与重开条件 |
-| IV | Test-First & Contract-Driven Implementation | ✅ Pass | 3 契约 C-01…C-48 先行；4 新守卫 + 81 pin 同趟更新 + 5 删除 + 变异演练（C-39/C-40）；实现先红后绿 |
+| IV | Test-First & Contract-Driven Implementation | ✅ Pass | 3 契约 C-01…C-48 先行；4 新守卫 + 86 pin 同趟更新 + 5 删除 + 变异演练（C-39/C-40）；实现先红后绿 |
 | V | AI Agent Integration Standards | ✅ Pass | 官方支持集关闭为六键（C-01/C-02）；`AGENT_CONFIG` 是唯一 owner 且覆盖旧名册（原则自身规定 code 优先）；未知/removed 拒绝（C-31…C-33） |
 | VI | Continuous Quality & Observability | ✅ Pass | 版本/迁移说明/文档更新；无 `.bak`（C-48）；根因修复落在生成器/引擎/守卫（C-09/C-18/C-39）；不加投机功能（C-43） |
 | VII | Specification-Plan-Task-Implementation Workflow | ✅ Pass | 本阶段止于 Planned（不落 Implemented，C-42）；E3 `not-run-docs-only`；Pre-Status-Flip 未触发；既有行不回退 |
@@ -162,7 +162,7 @@ README.md                                    # supported agents list six-key
 .specify/agents/.render-manifest.json        # 39 entries after re-render
 .claude/settings.local.json, .qoder/settings.local.json  # retained local settings
 # removed dogfooding roots: CLAUDE.md, .claudeignore, .copilotignore, .claude/{agents,commands,project_rules.md,skills}, .github/{agents,prompts,copilot-instructions.md,skills}, .opencode/*
-tests/                                       # 81 pinned-test updates + 4 new guards + 5 removed-only deletes; fixtures/conftest
+tests/                                       # 86 pinned-test updates + 4 new guards + 5 removed-only deletes; fixtures/conftest
 .specify/features/138-agent-support-rebalance.md  # lifecycle carrier Draft -> Planned
 .specify/features.md                         # 138 row Draft -> Planned; Total Features 132 unchanged
 ```
@@ -570,6 +570,11 @@ tests/                                       # 81 pinned-test updates + 4 new gu
 | `tests/integration/test_sanitize_us2.py` | pinned-test | modify | 受影响 pin/守卫重钉（见 feature-ref §6） |
 | `tests/contract/test_agent_chain_guards.py` | pinned-test | modify | 受影响 pin/守卫重钉（见 feature-ref §6） |
 | `tests/contract/test_agents_run_command_contract.py` | pinned-test | modify | 受影响 pin/守卫重钉（见 feature-ref §6） |
+| `tests/contract/test_mieb_owner.py` | pinned-test | modify | 138 closure-repair 重钉/适配（见 feature-ref §6） |
+| `tests/contract/test_pin_audit_owner.py` | pinned-test | modify | 138 closure-repair 重钉/适配（见 feature-ref §6） |
+| `tests/contract/test_skill_delegation_owner_contract.py` | pinned-test | modify | 138 closure-repair 重钉/适配（见 feature-ref §6） |
+| `tests/contract/test_structure_review_owner.py` | pinned-test | modify | 138 closure-repair 重钉/适配（见 feature-ref §6） |
+| `tests/contract/test_self_explanatory_distribution.py` | pinned-test | modify | 138 closure-repair 重钉/适配（见 feature-ref §6） |
 | `tests/contract/test_agent_support_set_contract.py` | pinned-test | create | 新增守卫（FR-017/CL-01…CL-05） |
 | `tests/contract/test_legacy_asset_cleanup_contract.py` | pinned-test | create | 新增守卫（FR-017/CL-01…CL-05） |
 | `tests/contract/test_deepseek_harness_contract.py` | pinned-test | create | 新增守卫（FR-017/CL-01…CL-05） |
@@ -607,7 +612,7 @@ tests/                                       # 81 pinned-test updates + 4 new gu
 
 **Record shape**: one instance of the fact-impact-sweep record; `contracts/` 与 `data-model.md` 不复写该形状。
 **Scope**: `tests/`（`--include=*.py --include=*.mjs`）——既有钉住断言与测试 pin 的宿主树；所有命令以仓库根为相对基准、可复算；完整 line-level 原始命中有序落于 `test-evidence/fact-impact-sweep.txt`。
-**Reading**: hits — 12 个事实类（F-1…F-12），`affected` 测试文件见下及 `feature-ref.md` §6（81 modify + 4 create + 5 delete，全部被 F-1…F-12 至少一类命中；F-10/F-11/F-12 为补齐的裸 key / split-dir / 支持 API 结构依赖组）；`coincidental` 项逐组点名理由；零命中类（F-7 的 `deepseek-harness`/`Qoder Desktop`/`.dsh/skills`）保留显式零命中读数。
+**Reading**: hits — 12 个事实类（F-1…F-12），`affected` 测试文件见下及 `feature-ref.md` §6（86 modify + 4 create + 5 delete，全部被 F-1…F-12 至少一类命中；closure-repair 追加 5 个 pinned-test 文件：`test_mieb_owner.py`/`test_pin_audit_owner.py`/`test_skill_delegation_owner_contract.py`/`test_structure_review_owner.py`/`test_self_explanatory_distribution.py`，其中前两者原列 coincidental 因 138 共享定义 pin/模板中性/旧键输入适配纳入 affected；F-10/F-11/F-12 为补齐的裸 key / split-dir / 支持 API 结构依赖组）；`coincidental` 项逐组点名理由；零命中类（F-7 的 `deepseek-harness`/`Qoder Desktop`/`.dsh/skills`）保留显式零命中读数。
 
 ### F-1 — token: 旧官方六键 roster / tier / render-annotated 集合
 
@@ -775,10 +780,10 @@ Backfilled after the artifacts landed (counts measured from the written files, 2
 | Data model | [`data-model.md`](./data-model.md) | 12 entities（E-01…E-12）+ 16 invariants（I-01…I-16）+ 20 validation rules（V-01…V-20） |
 | Contracts | [`contracts/`](./contracts/) | 3 files, 48 clauses（C-01…C-48）：`support-set-and-profiles`（C-01…C-14, 14）、`command-and-render`（C-15…C-30, 16）、`rejection-cleanup-and-closeout`（C-31…C-48, 18） |
 | Quickstart | [`quickstart.md`](./quickstart.md) | 10 scenarios（S-1/S-8/S-10 已执行 route (a)；S-2…S-7 route (b) 逐例前提/契约测试钉；S-9 route (a)/(b)） |
-| Feature reference | [`feature-ref.md`](./feature-ref.md) | binding + 23 mirror/delivery rows + FR→clause 22 rows + SC→evidence 11 rows + pinned-test surface（81 modify / 4 create / 5 delete）+ overlap adjudication + scope closure |
+| Feature reference | [`feature-ref.md`](./feature-ref.md) | binding + 23 mirror/delivery rows + FR→clause 22 rows + SC→evidence 11 rows + pinned-test surface（86 modify / 4 create / 5 delete）+ overlap adjudication + scope closure |
 | Research | [`research.md`](./research.md) | M-01…M-16 + R-01…R-22 + 影响量化摘要 |
 | Evidence（spec-subtree evidence class） | `test-evidence/` | `plan-gates.txt` / `plan-measurements.txt` / `plan-audit.md` / `plan.jsonl` / `fact-impact-sweep.txt` / `overlap-plan.json` / `eas-snapshot-<sha>.txt` / `plan-gitignore-gate.txt` |
-| Expected Artifact Set | `plan.md` | 完整成员见 § Expected Artifact Set 与 `test-evidence/eas-snapshot-<sha>.txt`（standard 10 + feature-delivery + pinned-test 90 + lifecycle 2） |
+| Expected Artifact Set | `plan.md` | 完整成员见 § Expected Artifact Set 与 `test-evidence/eas-snapshot-<sha>.txt`（standard 10 + feature-delivery + pinned-test 95 + lifecycle 2；closure-repair minor PLAN-EDIT 403→408 +5 pinned-test） |
 
 契约形态读数（2026-12-24，`python3 .specify/scripts/python/clause_extract.py .specify/specs/138-agent-support-rebalance/contracts/*.contract.md` 复算，读数见 `test-evidence/plan-gates.txt`）：3 份契约均为 `md-bold-closed`，条款数 14 / 16 / 18，ID 连续 C-01…C-48（48 unique）；`pre-analyze-check --stage plan` 门读数见 `test-evidence/plan-gates.txt`（以实际读数为准）。
 

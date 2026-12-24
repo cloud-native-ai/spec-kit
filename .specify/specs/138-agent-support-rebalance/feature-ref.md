@@ -95,13 +95,14 @@
   - 文档：`README.md`、`docs/tutorials/{installation,quickstart}.md`、`docs/concepts/overview.md`、`docs/reference/cli/{supported-agent-tools,qoder-cli,codex-cli,hermes-agent}.md` 修改；`docs/reference/cli/{deepseek-harness,qoder,qoder-ide}.md` 新增；`docs/reference/cli/{claude-code,github-copilot,opencode}.md` 删除；`docs/reference/skills/{qoder,sdd-project-setup}.md` 修改；`docs/reference/skills/{claude,copilot}.md` 删除；`docs/reference/commands/{instructions,agents,tools}.md`、`docs/reference/agents/{templates-and-agents,command-and-skills}.md` 修改。
   - 仓库 dogfooding：删除 183 路径（6 目录 174 文件 + 9 根/别名/ignore），保留 `.claude/settings.local.json`/`.qoder/settings.local.json`/Qoder 产物/受支持根别名；修改 `.qoder/agents/*.agent.md`（39）与 `.specify/agents/.render-manifest.json`；修改 `.qoder/commands/speckit.{agents,instructions,tools}.md`。
   - 证据：`.specify/specs/138-agent-support-rebalance/test-evidence/`（规格子树证据类，含 `glossary-conflict.txt`、`plan-gates.txt`、`plan-measurements.txt`、`plan-audit.md`、`plan.jsonl`、`fact-impact-sweep.txt`、`eas-snapshot-<sha>.txt`、`overlap-plan.json`、`*gitignore-gate*`、后续 implement 变异证据）。
-- **pinned-test（81 modify + 4 create + 5 delete）**：见 § 6。
+- **pinned-test（86 modify + 4 create + 5 delete）**：见 § 6。
 - **lifecycle-target（2）**：`.specify/features/138-agent-support-rebalance.md`、`.specify/features.md`。
 - 完整成员清单（逐个 whole-file path）见 `plan.md` § Expected Artifact Set 与 `test-evidence/eas-snapshot-<sha>.txt`（含 `list_sha256`）。
 
-## 6. Pinned-test 影响面（81 modify / 4 create / 5 delete）
+## 6. Pinned-test 影响面（86 modify / 4 create / 5 delete）
 
 > 重钉基线来自 `plan.md` § Fact Impact Sweep 与 `test-evidence/fact-impact-sweep.txt`；每项均保留既有行为断言，仅更新 pin 值/路径/键集合；删除项仅限纯被移除行为测试。旧三键/旧路径精确列表见 F-1…F-12。
+> **closure-repair（2026-12-24）**：138 有意变更 shared 定义/模板中性/旧键输入后，追加 5 个 pinned-test 文件重钉/适配（见 § 6.7）；`pinned-test` 面 81 modify → 86 modify（总计 95），EAS 403 → 408（closure-repair minor PLAN-EDIT）。
 
 ### 6.1 核心支持集/配置/渲染（FR-017 最小集合 + 补充）
 - `tests/fixtures/ai_tools_support.py` — `_OFFICIAL_ASSISTANTS` 改新六键；seed 文案六键；移除 claudeignore 模板创建（或改为 legacy 夹具参数）；DSH/Qoder 夹具辅助补齐。
@@ -208,6 +209,13 @@
 - `tests/contract/test_user_facing_comprehension_pointers.py`、`test_user_facing_comprehension_doc.py` — 仅豁免目录/提示消息中的旧目录名；regen check 仍通过。
 - `tests/contract/test_migration_distribution.py`、`test_anchor_command_surface.py` 等 docstring/注释中的 “four per-tool copies” 文案若无断言可保留（实现可顺带校正注释，不计入必改）。`tests/contract/test_migrate_template.py` 的 `.qoder/commands` 指针仍成立。
 
+### 6.7 closure-repair 追加（5 modify，2026-12-24）
+- `tests/contract/test_mieb_owner.py` — BASELINE_PINS 重钉 `shared/definitions/prompt-adherence-definitions.md`（`3e74fa66…`；138 更新支持指令别名，re-measured；守卫结构与其他条目不动）。
+- `tests/contract/test_pin_audit_owner.py` — PROMPT_ADHERENCE_BASELINE 重钉同文件同 hash（`3e74fa66…`；date-and-reason 注释）。
+- `tests/contract/test_skill_delegation_owner_contract.py` — READ_ONLY_OWNER_HASHES 重钉 `shared/definitions/agent-definitions.md`（`efa8c9e3…`；138 更新 render-mode/支持 CLI 示例；token/owner 断言不动）。
+- `tests/contract/test_structure_review_owner.py` — `AMBIENT_BASELINE_SHA` 推进到 closure-repair 提交（138 更新 ambient instructions surfaces；H2 45/44 与 budget 45056 不变）。
+- `tests/contract/test_self_explanatory_distribution.py` — C-26 `specify init --ai` 输入由已移除键 `claude` 改为受支持键 `qodercli`（保留三文档分发测试意图）。
+
 ## 7. Overlap Adjudication（`overlap-check.py` 结果与逐条裁决）
 
 **实测**（`python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/138-agent-support-rebalance --repo . --json-out .specify/specs/138-agent-support-rebalance/test-evidence/overlap-plan.json`，2026-12-24）：`decision=overlap`、`checked_specs=120`、`current_paths=19`、`overlaps=132`（`same-path=93` / `nested-path=39`，涉及 58 个既有 spec，最高频 `089` 13、`105` 8、`027`/`033`/`067`/`093` 各 6、`088` 5、`006`/`056`/`113` 各 4 等；完整逐条见 `test-evidence/overlap-plan.json`）。
@@ -228,7 +236,7 @@
 
 1. **基线参照物**：feature base `9c5b6398f784ecbb6fd8066d29ea4b632d539d79`。
 2. **比较单元**：仓库根相对路径变更集 = `git diff --name-only 9c5b6398…` ∪ `git ls-files --others --exclude-standard`（逐路径归类）。
-3. **允许差异集来源**（机械导出）：plan Expected Artifact Set 固定快照 `test-evidence/eas-snapshot-<sha>.txt`（含 `member_count` 与 `list_sha256`）∪ 规格子树证据类（`.specify/specs/138-agent-support-rebalance/` 下 `requirements.md`、`checklists/`、`test-evidence/`（含 `closure-*`）、`notes/`、`checkpoints/`、`journal/`、`analyze-reports/round-<NN>/{report.md,findings.jsonl,digest.json,round.json}`、`verification.md`、`coverage-baseline.txt`、`baseline-failed.txt`、`final-failed*.txt`、`review.md`、`code-review.md`）∪ 生命周期目标类（`.specify/features.md` 138 行与总数、`.specify/features/138-agent-support-rebalance.md`）∪ 阶段 wrap-up 记录类（`.specify/session/`、`.specify/feedback/`、`.specify/exec-quant/records/`、`.specify/retention/closeout/` 下本线新建）∪ plan EAS 声明的既有文件更新/删除/新增类（源码、模板、shared、scripts、skills、docs、README、tests、仓库 dogfooding 删除/重渲染、`.specify/` 镜像与 `.specify/instructions.md`、`.qoder/` 重渲染产物、`.specify/agents/.render-manifest.json` 等，精确逐文件列于 EAS 快照）。允许集之外变更路径数 MUST 为 0。
+3. **允许差异集来源**（机械导出）：plan Expected Artifact Set 固定快照 `test-evidence/eas-snapshot-<sha>.txt`（含 `member_count` 与 `list_sha256`）∪ 规格子树证据类（`.specify/specs/138-agent-support-rebalance/` 下 `requirements.md`、`checklists/`、`test-evidence/`（含 `closure-*`）、`notes/`、`checkpoints/`、`journal/`、`analyze-reports/round-<NN>/{report.md,findings.jsonl,digest.json,round.json}`、`verification.md`、`coverage-baseline.txt`、`baseline-failed.txt`、`final-failed*.txt`、`review.md`、`code-review.md`、`code-review-*.md`（轮转归档的代码段评审记录，如 `code-review-20261224T085145Z.md`；review round 2 已裁决为评审产物类））∪ 生命周期目标类（`.specify/features.md` 138 行与总数、`.specify/features/138-agent-support-rebalance.md`）∪ 阶段 wrap-up 记录类（`.specify/session/`、`.specify/feedback/`、`.specify/exec-quant/records/`、`.specify/retention/closeout/` 下本线新建）∪ plan EAS 声明的既有文件更新/删除/新增类（源码、模板、shared、scripts、skills、docs、README、tests、仓库 dogfooding 删除/重渲染、`.specify/` 镜像与 `.specify/instructions.md`、`.qoder/` 重渲染产物、`.specify/agents/.render-manifest.json` 等，精确逐文件列于 EAS 快照）。允许集之外变更路径数 MUST 为 0。
 4. **结构不变量**：六键闭集单一 owner；无第二支持表/注册表；无伪造 `.dsh/commands`/`.dshignore`；共享 `.qoder/agents` 不含 `maxTurns`/`color`；镜像未手改且 `sync-mirrors --check` rc0；历史 dated 档案/既有 feature 行未改；主仓/他线/状态脊未触碰；无 push；未运行 `--full`。
 5. **推翻/失败条件与复算**：窗口提取失败、payload 长度/哈希/逐字节比对失败（310 chars / 440 bytes / e7a4…）、出现允许集外路径、结构化扫描命中禁止项（旧键出现在官方表、`maxTurns`/`color` 在共享 `.qoder/agents`、`.dsh/commands`/`.dshignore` 存在、镜像手改、历史改动）。复算命令见 `quickstart.md` S-8/S-9：`validate-requirements.py`、`validate-decision-tensions.py`、`clause_extract.py`、`pre-analyze-check --stage plan`、`sync-mirrors.py --check`、`regen-command-copies.py --check`（S-8）、`git diff --name-only 9c5b6398…` + EAS snapshot `awk`/`sha256sum` + `Input` payload 310/440/e7a4… 复算 + 允许集逐路径归类（S-9 route (a)）、结构不变量扫描与 `test_registry_completeness.py::test_c3_features_header_count_matches_rows`（S-9 route (b)，实现阶段）。逐路径归类 MUST 按固定顺序执行：① EAS 快照成员（`awk` 导出集合）→ ② 规格子树证据类（上列枚举路径，含 `analyze-reports/round-<NN>/{report.md,findings.jsonl,digest.json,round.json}`、`test-evidence/closure-*`、`final-failed*.txt`、`review.md`、`code-review.md`）→ ③ 生命周期目标类 → ④ 阶段 wrap-up 记录类（前缀 `.specify/session/`、`.specify/feedback/`、`.specify/exec-quant/records/`、`.specify/retention/closeout/` 且本线新建）→ ⑤ plan EAS 声明的既有文件更新/删除/新增类 → 否则记 outside；outside 数 MUST 为 0。
 

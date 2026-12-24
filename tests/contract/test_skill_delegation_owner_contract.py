@@ -34,8 +34,9 @@ READ_ONLY_OWNER_HASHES = {
         "ad3dca3586071a03d9b10d050e8b17659be3d0659fae9c4b4035fd65a6bcc739",
     "shared/definitions/stateful-skill-definitions.md":
         "ab5a496ba5bceca7fec041b58471c263e0ace537ddf72cfcccaf0c5742c767b9",
+    # 138 Agent Support Rebalance updated render-mode / supported CLI examples; re-measured (2026-12-24)
     "shared/definitions/agent-definitions.md":
-        "d45dcdba79bb8b1c758aab9140b3bd59a366060063f8f3be6baa9d65a90ee193",
+        "efa8c9e3b44faef25fc57a461c12a10e65e0131b2d32fba9f669c2ec79c67e64",
     "shared/workflow/feedback-step.md":
         "ed654053e5a2f9bfa356dc0ef96d11186e9c1e9da3e81eb71dfef3f3101817f8",
     "shared/workflow/artifact-commit-step.md":
