@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "round": 2,
+  "recorded_at": "2026-12-24T16:58:42Z",
+  "mode": "full",
+  "verdict": "findings",
+  "scope": "round-02 full post-repair re-analysis of feature 139-efficiency-retrospective after repair-r1 commit 15e19e4fb (fixes C-02, C-04, D-01, I-01, I-02, I-10, I-11, U-03): 3 disjoint read-domain workers re-reading requirements/checklists/registry/detail/constitution/brief; plan/data-model/research/quickstart/feature-ref; 3 contracts/tasks/coverage-baseline; 25 prior stable IDs carried + 4 new MEDIUM findings.",
+  "passes_run": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "sampling": "Full re-run of 3 disjoint read-domain workers after repair-r1 15e19e4fb, no sampling shortcuts: a1 requirements.md + checklists + .specify/features.md + features/139 + constitution + brief; a2 plan.md + data-model.md + research.md + quickstart.md + feature-ref.md; a3 3 contracts + tasks.md + coverage-baseline.txt. Round-02 worker findings: 21 total (0 CRITICAL / 0 HIGH / 16 MEDIUM / 5 LOW); 17 folded into prior stable IDs and 4 assigned new MEDIUM IDs (C-05, C-06, I-14, I-15) -> ledger 29 rows (8 prior C/H fixed with digest match, 17 prior MEDIUM/LOW carried open, 4 new open). No CRITICAL/HIGH findings this round, so no validation wave; 8 fixed rows retain round-01 validator confirm verdicts. Read-only proof git status --porcelain before and after r2: 0 lines / 0 lines.",
+  "touched_loci": [
+    ".specify/constitution.md:252",
+    ".specify/constitution.md:325",
+    ".specify/features.md:149",
+    ".specify/features.md:6",
+    ".specify/features/139-efficiency-retrospective.md:46",
+    ".specify/features/139-efficiency-retrospective.md:8",
+    ".specify/features/139-efficiency-retrospective.md:81",
+    ".specify/features/139-efficiency-retrospective.md:93",
+    ".specify/shared/guidelines/decision-tension.md:66",
+    ".specify/shared/workflow/acceptance-hardening.md:191",
+    ".specify/shared/workflow/acceptance-hardening.md:213",
+    ".specify/shared/workflow/acceptance-hardening.md:45",
+    ".specify/shared/workflow/acceptance-hardening.md:67",
+    ".specify/shared/workflow/acceptance-hardening.md:73",
+    ".specify/specs/139-efficiency-retrospective/checklists/requirements-quality-2026-12-24.md:10",
+    ".specify/specs/139-efficiency-retrospective/checklists/requirements-quality-2026-12-24.md:32",
+    ".specify/specs/139-efficiency-retrospective/checklists/requirements-quality-2026-12-24.md:7",
+    ".specify/specs/139-efficiency-retrospective/checklists/requirements-quality-2026-12-24.md:8",
+    ".specify/specs/139-efficiency-retrospective/checklists/requirements.md:21",
+    ".specify/specs/139-efficiency-retrospective/checklists/requirements.md:22",
+    ".specify/specs/139-efficiency-retrospective/contracts/closure-and-concurrency.contract.md:19",
+    ".specify/specs/139-efficiency-retrospective/contracts/closure-and-concurrency.contract.md:25",
+    ".specify/specs/139-efficiency-retrospective/contracts/routing-and-deliverables.contract.md:15",
+    ".specify/specs/139-efficiency-retrospective/contracts/routing-and-deliverables.contract.md:21",
+    ".specify/specs/139-efficiency-retrospective/contracts/routing-and-deliverables.contract.md:25",
+    ".specify/specs/139-efficiency-retrospective/contracts/scope-and-records.contract.md:23",
+    ".specify/specs/139-efficiency-retrospective/contracts/scope-and-records.contract.md:25",
+    ".specify/specs/139-efficiency-retrospective/contracts/scope-and-records.contract.md:35",
+    ".specify/specs/139-efficiency-retrospective/contracts/scope-and-records.contract.md:45",
+    ".specify/specs/139-efficiency-retrospective/contracts/scope-and-records.contract.md:46",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:113",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:150",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:151",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:152",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:153",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:154",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:168",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:169",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:18",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:211",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:212",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:217",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:219",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:230",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:234",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:235",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:237",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:241",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:243",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:5",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:53",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:57",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:69",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:72",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:80",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:85",
+    ".specify/specs/139-efficiency-retrospective/data-model.md:95",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:100",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:25",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:93",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:95",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:96",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:98",
+    ".specify/specs/139-efficiency-retrospective/feature-ref.md:99",
+    ".specify/specs/139-efficiency-retrospective/plan.md:104",
+    ".specify/specs/139-efficiency-retrospective/plan.md:106",
+    ".specify/specs/139-efficiency-retrospective/plan.md:109",
+    ".specify/specs/139-efficiency-retrospective/plan.md:110",
+    ".specify/specs/139-efficiency-retrospective/plan.md:117",
+    ".specify/specs/139-efficiency-retrospective/plan.md:12",
+    ".specify/specs/139-efficiency-retrospective/plan.md:120",
+    ".specify/specs/139-efficiency-retrospective/plan.md:121",
+    ".specify/specs/139-efficiency-retrospective/plan.md:128",
+    ".specify/specs/139-efficiency-retrospective/plan.md:131",
+    ".specify/specs/139-efficiency-retrospective/plan.md:132",
+    ".specify/specs/139-efficiency-retrospective/plan.md:388",
+    ".specify/specs/139-efficiency-retrospective/plan.md:390",
+    ".specify/specs/139-efficiency-retrospective/plan.md:391",
+    ".specify/specs/139-efficiency-retrospective/plan.md:393",
+    ".specify/specs/139-efficiency-retrospective/plan.md:394",
+    ".specify/specs/139-efficiency-retrospective/plan.md:395",
+    ".specify/specs/139-efficiency-retrospective/plan.md:73",
+    ".specify/specs/139-efficiency-retrospective/plan.md:76",
+    ".specify/specs/139-efficiency-retrospective/plan.md:77",
+    ".specify/specs/139-efficiency-retrospective/plan.md:84",
+    ".specify/specs/139-efficiency-retrospective/plan.md:87",
+    ".specify/specs/139-efficiency-retrospective/plan.md:88",
+    ".specify/specs/139-efficiency-retrospective/plan.md:95",
+    ".specify/specs/139-efficiency-retrospective/plan.md:98",
+    ".specify/specs/139-efficiency-retrospective/plan.md:99",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:157",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:228",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:248",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:249",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:252",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:253",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:256",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:257",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:258",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:260",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:267",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:275",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:285",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:291",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:296",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:320",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:322",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:327",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:337",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:355",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:356",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:358",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:438",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:70",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:77",
+    ".specify/specs/139-efficiency-retrospective/requirements.md:79",
+    ".specify/specs/139-efficiency-retrospective/research.md:138",
+    ".specify/specs/139-efficiency-retrospective/research.md:139",
+    ".specify/specs/139-efficiency-retrospective/research.md:141",
+    ".specify/specs/139-efficiency-retrospective/research.md:147",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:105",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:132",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:138",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:145",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:146",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:167",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:169",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:172",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:174",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:188",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:189",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:204",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:220",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:223",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:224",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:23",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:24",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:40",
+    ".specify/specs/139-efficiency-retrospective/tasks.md:42",
+    ".specify/specs/139-efficiency-retrospective/test-evidence/plan-audit.md:24",
+    ".specify/specs/139-efficiency-retrospective/test-evidence/plan-audit.md:32"
+  ],
+  "reused_domains": [],
+  "carried": [
+    {
+      "id": "A-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "A-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-02",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "C-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "C-04",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "D-01",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "F-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-01",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-02",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-04",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-05",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-06",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-07",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-08",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-09",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-10",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-11",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-12",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-13",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-03",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "U-04",
+      "disposition": "open",
+      "reason": ""
+    }
+  ],
+  "digest_provenance": {
+    "C-02": "supplied",
+    "C-04": "supplied",
+    "D-01": "supplied",
+    "I-01": "supplied",
+    "I-02": "supplied",
+    "I-10": "supplied",
+    "I-11": "supplied",
+    "U-03": "supplied"
+  },
+  "digest_authority": {
+    "C-02": 2,
+    "C-04": 2,
+    "D-01": 2,
+    "I-01": 2,
+    "I-02": 2,
+    "I-10": 2,
+    "I-11": 2,
+    "U-03": 2
+  }
+}

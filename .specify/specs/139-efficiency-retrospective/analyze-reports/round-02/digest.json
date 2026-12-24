@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "round": 2,
+  "entries": {
+    "C-02": {
+      "locus": ".specify/specs/139-efficiency-retrospective/tasks.md:204",
+      "after_text": "- [ ] T054 [US5] [blockedBy: T053] Certify lifecycle-carrier requirements/plan-stage invariants and prepare the implement close-out carrier edits without flipping: confirm `.specify/features.md` 139 row and `.specify/features/139-efficiency-retrospective.md` both still read `Planned`, `**Total Features**` is 133, all other feature rows, details and statuses are untouched (093 remains Blocked; 136, 137 and 138 remain Ready for Review), the Related Feature reuse-first binding adjudication and reasons are preserved, and `**Last Updated**` header/row carry the recorded stage updates per `.specify/shared/workflow/feature-integration.md`; record the current carrier readings and the exact pending close-out edits (same-pass `Planned` → `Implemented` with `**Last Updated**` update, `Total Features` kept at 133, implement Status Tracking row added) to be landed only by the post-gate close-out commit in T065 in `.specify/specs/139-efficiency-retrospective/test-evidence/lifecycle-closure-check.txt`; MUST NOT flip either carrier while any task row is open, any SC status row or smoke record is missing, final-path criteria are not all `pass`, or GATE-1…GATE-6/GATE-7 pre-flip readings are absent — 承载 FR-020, SC-010 [green: contracts/closure-and-concurrency.contract.md#C-35]",
+      "sha256": "414f26532a9d1bbcab40e664c25e7baf679e98b1335ab1f8069080c9c34c0acc"
+    },
+    "C-04": {
+      "locus": ".specify/specs/139-efficiency-retrospective/tasks.md:223",
+      "after_text": "- [ ] T064 [blockedBy: T063] Record-based hard gate — candidate tree C (115 rules, before the flip): with all task rows `[X]` and every implement product final (SC status rows, smoke record and `test-evidence/` complete), commit the candidate close-out tree C (`git status --porcelain` empty) while both carriers still read `Planned`; run `python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --feature-detail .specify/features/139-efficiency-retrospective.md --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict.json` and require exit 0, `verdict=accept`, `claimed_status=Planned` (all four conditions: zero open rows, every SC status row present, every final-path SC pass, smoke record present/pass); write `.specify/specs/139-efficiency-retrospective/test-evidence/stage-evidence-index.md` with the stage evidence rows plus identity rows `CLOSURE_READING_COMMIT=<candidate tree C sha>`, `CLOSURE_READING_TREE_STATE=candidate-close-out-tree`, `CLOSURE_READING_AT=<ISO-8601 Z>`; the payload and identity rows land in the single close-out commit T065 with no commit between the reading and the flip; on `block` record the emitted reasons in `verification.md`, land `Blocked` per `.specify/shared/workflow/feature-integration.md` § Pre-Status-Flip Gate and MUST NOT flip; exit 2 is an input defect to repair and re-run on the same tree, never an accept — 承载 FR-017, FR-020, FR-021, SC-010, SC-011",
+      "sha256": "8ec030c7cd1ced3ae93fbb3b919886f75869e391ef95f6422b32f87722ea9bec"
+    },
+    "D-01": {
+      "locus": ".specify/specs/139-efficiency-retrospective/plan.md:77",
+      "after_text": "  - pole_b: 宪法 XVII 与 IX 的目录治理预算要求输出面不新增需登记维护的目录种类、镜像同步与重钉守卫成本：目录种类以零新增为限，同类产出以单文件聚合承载。",
+      "sha256": "643a7471f4dad05f9b28f1b610c387072edf94d1ef37c9e55257ba806a71815e"
+    },
+    "I-01": {
+      "locus": ".specify/specs/139-efficiency-retrospective/requirements.md:258",
+      "after_text": "- **FR-015**: 交付结构 MUST 固定为三段且以 dated 产物落盘在 `.specify/specs/139-efficiency-retrospective/`（精确目录布局由 plan 固定）：(A) 回顾记录（范围决策表 + 逐机制实效记录，机制记录一元一件；附证据缺口清单）；(B) 判决与分流记录（判定汇总、失配汇总、可维修性、分流谓词结果）；(C) 处置交付物（维修需求集与/或流程再审视报告）与交付索引（映射 A/B/C 到验证证据）；门序 MUST 为 A → B → C：C 只能消费 B，B 只能消费 A；B 段记录 MUST 携带 C 段所需的 A 段机制记录指针、汇总读数与证据缺口清单以供转引，C 段 MUST NOT 绕过 B 段直接消费 A 段原始记录；证据缺口 MUST 显式携带到下游，不得在传递中丢失；未触发分支 MUST 以 not-triggered + 原因占位而非缺省缺失",
+      "sha256": "9e6e7641658ad6d4637df4c457428409024c6812258578ed68e36b846b5b6e69"
+    },
+    "I-02": {
+      "locus": ".specify/specs/139-efficiency-retrospective/requirements.md:358",
+      "after_text": "- **SC-010**: 生命周期载体与阶段边界可判定（包含式声明）：基线参照物为 base 提交 `feae9889b6979aa201ec8d11babca171a2beb425`；比较单元为仓库根相对路径变更集（`git diff --name-only <base>` ∪ `git ls-files --others --exclude-standard`，逐路径归类）；允许差异集为机械可枚举类别：`.specify/specs/139-efficiency-retrospective/**`（规格产物与阶段证据）、`.specify/features/139-efficiency-retrospective.md`、`.specify/features.md`（仅第 6 行 `**Last Updated**` 表头、139 数据行与 `**Total Features**` 计数；表头按 Feature Integration § Core Protocol step 2 刷新并记录当前阶段）与本运行新增的 wrap-up 记录路径（`.specify/session/`、`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/`）；集合之外 MUST 与基线逐字节一致（实现代码/模板/脚本/技能/测试与历史 dated 记录 diff 为 0）；集合之内 MUST 通过结构不变量（`.specify/features.md` 恰 133 数据行、`**Total Features**: 133`、表头 `**Last Updated**` 行存在且承载当前阶段记录、除表头与 139 数据行外的其他既有行与状态不变；requirements 过 validator 0 error / 0 warning；证据文件可解析）；requirements 阶段 requirements.md 落 `Status: Draft`、`Total Features` 133、feature reuse-first 裁决表已记录、未 push/切分支/建删 worktree **Path**: supporting",
+      "sha256": "43954f5841bc5116a613a86660f60991e392fa9926d733183600103d27a29866"
+    },
+    "I-10": {
+      "locus": ".specify/specs/139-efficiency-retrospective/contracts/scope-and-records.contract.md:25",
+      "after_text": "- **C-09** (existing evidence sources, as-of and read-only boundaries): 取证 MUST 复用仓库既有证据源并保持每读数可定位、可复算：至少覆盖 `.specify/exec-quant/`、`.specify/session/`、`.specify/feedback/`、`.specify/retention/`（及 `.specify/evidence/`）、各 spec 的 `test-evidence/`、git 提交历史与 diff、代码/模板/脚本/测试中的默认开关与接线点、以及 brief 授权的本线只读状态脊引用；每条读数 MUST 记录指针与 `as_of` 日期；回顾 MUST NOT 新建测量基础设施、MUST NOT 写入禁止路径（主仓仅限授权状态脊只读引用）、MUST NOT 改写被回顾 spec 历史 dated 记录；对被回顾 spec 既有 dated 记录（含 `.specify/specs/<NNN>/` 与 `.specify/archive/specs/` 内的 `requirements.md`、`test-evidence/`）的只读检索与证据引用为允许且不视为改写 (FR-008; SC-003)",
+      "sha256": "cb4884960ae99eb7c472857f532437ab726d3973cf1d2b3e36a052717a0cf657"
+    },
+    "I-11": {
+      "locus": ".specify/specs/139-efficiency-retrospective/tasks.md:105",
+      "after_text": "- [ ] T007 [blockedBy: T005,T006] Execute the red run before any implementation edit and record it in `.specify/specs/139-efficiency-retrospective/notes/red-first-evidence.md`: run `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py --serial` and `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows --serial`, capture raw output paths, and write two labeled blocks `## Red-run record — tests/contract/test_retrospective_closure_contract.py (new guard T005)` and `## Red-run record — tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows (re-pinned test T006)` each carrying all five `red_run_*` keys per `.specify/shared/workflow/acceptance-hardening.md` § Verification Vocabulary; MUST NOT start T008 before both red states are observed — 承载 FR-017, FR-018, SC-008",
+      "sha256": "8b0b249c80e5342c2a785d93a17755a34e5dd293863506a56f5d6a8bbb106ffe"
+    },
+    "U-03": {
+      "locus": ".specify/specs/139-efficiency-retrospective/requirements.md:291",
+      "after_text": "| 证据指针 `pointer` | `source`（仓内相对路径或可复算命令；作为正向运行证据时命令 MUST 为运行时读数可复算命令，形态见 § 证据路由）、`locator`（行号/章节锚/记录键/符号）、`reading`（观测读数）、`as_of`（`YYYY-MM-DD`） |",
+      "sha256": "43b5bfd23d141eff5cd6e23a6f7dd2722a6621ef16683db4147822995e1cd547"
+    }
+  }
+}
