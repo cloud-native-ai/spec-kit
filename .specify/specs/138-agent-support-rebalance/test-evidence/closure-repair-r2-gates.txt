@@ -1,0 +1,31 @@
+# Closure-repair-r2 gates — 138-agent-support-rebalance (2026-12-24)
+# workdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+# base HEAD: bf3b737b98a9564e463380caa513011b4d0821c3
+# scope: single-line hash re-pin after closure-repair-r1 made the instructions template project-neutral (EAS 408 unchanged)
+
+## Subject sha256 (independently re-measured on 2026-12-24)
+templates/instructions-template.md=10be4e78aa3b189cfc49dcf89f957ddab65833273044242b7e534743db2dd15f (matches expected: yes; prior pin bcd68d0923b921545e4258efa3938226f6d338acce708fc5112e579ef3ffe291)
+.specify/instructions.md=caf06cb724b3d9849868167c6e48c997d917f493bc8be2cddf71b41248097ce8 (unchanged: yes)
+
+## Re-pin location
+tests/contract/test_path_time_positioning_wiring.py:135-136 — INSTRUCTIONS_HASHES["templates/instructions-template.md"] set to 10be4e78… with adjacent date-and-reason comment; all other hashes/pins/assertions untouched.
+
+## Targeted verification
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py --serial --names-out .specify/.tmp/closure-repair-r2-failed.txt
+exit_code=1
+summary=1 failed, 8 passed in 1.54s
+duration_s=3
+failed_names=1
+  tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+target_tests:
+  test_carrier_family_coverage_and_pointer_only_boundary: PASSED (new failure in closure-rerun #1, fixed by this re-pin)
+  test_writing_discipline_and_client_neutrality: PASSED (new failure in closure-rerun #1, fixed by this re-pin)
+remaining_failure: test_existing_owners_and_existing_carriers_compatible (pre-existing baseline failure, listed in baseline-failed.txt:151; caused by existing test-evidence text files under specs 126 and 138 quoting the 137 owner filename literal; unrelated to INSTRUCTIONS_HASHES and outside this re-pin's write face)
+# comm -13 .specify/specs/138-agent-support-rebalance/baseline-failed.txt <targeted failed names> -> 0 lines
+new_failures_vs_baseline=0
+
+## Scope / no collateral changes
+git_diff_names_this_task=tests/contract/test_path_time_positioning_wiring.py
+diffstat_this_task=1 file changed, 2 insertions(+), 1 deletion(-)
+pre_existing_dirty_before_task=.specify/specs/138-agent-support-rebalance/final-failed.txt (M), .specify/specs/138-agent-support-rebalance/test-evidence/closure-new-failures.txt (M), .specify/specs/138-agent-support-rebalance/test-evidence/closure-fixed.txt (??), .specify/specs/138-agent-support-rebalance/test-evidence/closure-suite-rerun.txt (??) — closure in-slot-rerun #1 artifacts left untouched (not staged, not reverted)
+gitignore_gate_classify=rc 0; both intended paths verdict=intended, no denied candidates

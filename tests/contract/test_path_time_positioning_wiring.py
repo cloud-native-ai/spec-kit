@@ -132,7 +132,8 @@ IMMUTABLE_OWNERS = {
 }
 INSTRUCTIONS_HASHES = {
     ".specify/instructions.md": "caf06cb724b3d9849868167c6e48c997d917f493bc8be2cddf71b41248097ce8",
-    "templates/instructions-template.md": "bcd68d0923b921545e4258efa3938226f6d338acce708fc5112e579ef3ffe291",
+    # 2026-12-24 138 closure-repair: template made project-neutral (removed specify_cli source path); re-measured
+    "templates/instructions-template.md": "10be4e78aa3b189cfc49dcf89f957ddab65833273044242b7e534743db2dd15f",
 }
 
 CARRIER_FAMILIES = {
