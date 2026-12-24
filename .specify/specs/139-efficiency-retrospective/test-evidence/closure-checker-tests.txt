@@ -1,0 +1,38 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py --serial
+started_at: 2026-12-24T17:25:54Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_retrospective_closure_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 18 items
+
+tests/contract/test_retrospective_closure_contract.py .................F [100%]
+
+=================================== FAILURES ===================================
+____ test_framework_map_retrospective_registration_row_shape_and_neutrality ____
+
+    def test_framework_map_retrospective_registration_row_shape_and_neutrality():
+        source = ROOT / FRAMEWORK_MAP_REL
+        mirror = ROOT / FRAMEWORK_MAP_MIRROR_REL
+        assert source.is_file(), f"missing subject: {FRAMEWORK_MAP_REL}"
+        assert mirror.is_file(), f"missing subject: {FRAMEWORK_MAP_MIRROR_REL}"
+        assert mirror.read_bytes() == source.read_bytes(), (
+            f"{FRAMEWORK_MAP_MIRROR_REL} must be byte-identical to {FRAMEWORK_MAP_REL}")
+    
+        lines = source.read_text(encoding="utf-8").splitlines()
+        rows = [line for line in lines if "Efficiency retrospective carrier" in line]
+>       assert len(rows) == 1, (
+            f"framework-map must carry exactly one Efficiency retrospective carrier row: {rows}")
+E       AssertionError: framework-map must carry exactly one Efficiency retrospective carrier row: []
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_retrospective_closure_contract.py:875: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_retrospective_closure_contract.py::test_framework_map_retrospective_registration_row_shape_and_neutrality
+========================= 1 failed, 17 passed in 2.02s =========================
+exit_code=1
