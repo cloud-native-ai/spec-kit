@@ -110,4 +110,6 @@ guard_115_result: 14 passed, 2 failed (tests/contract/test_closure_hard_gate.py:
 guard_115_new_vs_baseline: 0 (both failed names present in baseline-failed.txt)
 guard_115_raw_capture: .specify/specs/139-efficiency-retrospective/test-evidence/closure-hard-gate-guard.txt
 no_push: true; no_branch_or_worktree_change: true; no_main_repo_or_status_spine_write: true; PLAN-EDIT: none
+post_closeout_evidence_commit: 48170c001a4b39aaa5d8951350680789e4c7d69b (post-close-out containment readings; tree HEAD after B2)
+final_tree_scope_recompute: changed_total=272 outside=0 [] (all changes inside spec subtree / carriers / EAS fixed members / this-run wrap-up records)
 GATE-7_verdict: PASS
