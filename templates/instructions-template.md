@@ -295,7 +295,8 @@ Every decision item follows its single owner page — classes, presentation temp
 > **Terminology**: "tools" means three different things — the **Tool record** (`.specify/tools/<name>.md`, owned by `/speckit.tools`), the **AI agent CLI**, and the **tool-call list** (`tools:` frontmatter key). Disambiguation and the `.specify/tools.md`-singular vs `tools/`-directory trap: `shared/definitions/tool-definitions.md` § Terminology.
 
 ## AI Tool Compatibility
-- **Supported Agents**: Claude Code, opencode, Qoder, Codex CLI, Hermes Agent, GitHub Copilot
+- **Supported Agents**: six officially supported keys — `codex` (Codex CLI), `qodercli` (Qoder CLI), `deepseek-harness` (DeepSeek Harness), `hermes` (Hermes Agent), `qoder` (Qoder Desktop), `qoder-ide` (Qoder IDE). The canonical list, tiers, folders and CLI requirements are owned by `AGENT_CONFIG` (and its derived tables) in `src/specify_cli/__init__.py`; per-tool references: `docs/reference/cli/supported-agent-tools.md`.
+- **DeepSeek Harness (public preview)**: key `deepseek-harness`, folder `.dsh/`, `requires_cli: False`, Tier 2; commands are `.dsh/skills/speckit-<stem>/SKILL.md` user-invocable bundles, instructions map to `AGENTS.md`-style files, there is no ignore file and no skills link, and agents are annotated. Official product page https://www.deepseek.com/en/harness/ (verified 2026-12-24); unverified defaults are marked **Assumption** in `docs/reference/cli/deepseek-harness.md`.
 - **Instructions Refresh**: Run `/speckit.instructions` to regenerate this file and compatibility symlinks.
 
 ## Spec Kit Framework Map
@@ -314,9 +315,9 @@ Super agent is the parent-side relative logical role on a dispatch edge — not 
 
 ## Spec Kit Runtime & Symlink Model
 
-`.specify/instructions.md` is the single source of truth for project-level AI instructions; compatibility files (`CLAUDE.md`, `QODER.md`, `AGENTS.md`, `.github/copilot-instructions.md`) and the `.github/skills` alias are **symlinks** into `.specify/`. Edit through canonical paths — never recreate a link by hand (that severs it and the tool silently diverges); repair with `/speckit.instructions`.
+`.specify/instructions.md` is the single source of truth for project-level AI instructions; supported instruction aliases — root `AGENTS.md`, `QODER.md`, `HERMES.md`, and `.qoder/project_rules.md`, `.qoder/rules/instructions.md` — are **symlinks** into `.specify/`. Supported skills directory aliases (`.codex/skills`, `.hermes/skills`, `.qoder/skills`) point at `.specify/skills/` and are created by the CLI (`copy_local_templates`), not by the instruction generator. Edit through canonical paths — never recreate a link by hand (that severs it and the tool silently diverges); repair with `/speckit.instructions`.
 
-Full model (Qoder CLI vs IDE, detection, regeneration): `.specify/shared/workflow/symlink-model.md`.
+Full model (supported aliases, Qoder family shared surfaces, CLI/IDE shared `.qoder/agents`, detection, regeneration): `.specify/shared/workflow/symlink-model.md`.
 
 ## Git Workflow
 Under the **Spec Kit framework**, the git workflow is a **framework-level declaration**, not a personal habit: unattended mechanisms (SDD driver, house-keeping, feedback digest, close-out) commit, merge and push on a cadence, so the model constrains both human and automated executors. Models: single-branch, dual-branch, temp-branch, MAIN/PRE/DEV. The `git-utils` skill (scope A) maintains whichever model this project declared in **`.specify/workflow/git.md`**: that managed block is the **single source of truth** for every git operation here — do not edit it by hand and do not record branch information anywhere else. Procedure: the skill and its references.

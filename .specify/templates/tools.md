@@ -6,7 +6,7 @@
 
 A **Tool** (unqualified, in the tools domain) is a pre-verified reusable capability record at `.specify/tools/<name>.md`, ID form `<TOOL:...>`, owned by `/speckit.tools`. Its authoritative RFC 2119 behavioral rules outrank the agent's built-in knowledge, and its environment applicability (verified version / version differences / platform / architecture / fallback / preflight) tells you the form that actually holds in this environment.
 
-Do not confuse it with an **AI agent CLI** (Claude Code, Codex CLI, Qoder CLI, …) or with the `tools:` frontmatter key of an agent (the LLM's callable surface).
+Do not confuse it with an **AI agent CLI** (Codex CLI, Qoder CLI, DeepSeek Harness, …) or with the `tools:` frontmatter key of an agent (the LLM's callable surface).
 
 ## Source of truth — no registration table
 

@@ -18,7 +18,7 @@ Process `$ARGUMENTS` per the [User Input Protocol](.specify/shared/workflow/user
 
 A **tool** is a named, pre-verified, reusable **definition of one concrete capability** — persisted at `.specify/tools/<name>.md` — that an agent invokes *instead of* improvising the action per run (it absorbs environment variance and replaces throwaway generated scripts). The full concept, its rationale (stability / efficiency / authority), the definition-first discipline, the four canonical types, type semantics, the RFC 2119 behavioral-rules format, the optional `## Environment Applicability` block, the two-state lifecycle (`Draft` → `Verified`; only `Verified` records may be invoked), the edge cases, and the invocation preview contract are defined once in `.specify/shared/definitions/tool-definitions.md` — reference it, do not restate it. The reuse-before-generating operating rule for every other skill/command is `.specify/shared/workflow/tool-reuse-gate.md` (Constitution Principle XII). The authoring templates live inside the owning skill at `.specify/skills/internal/create-tools/templates/`.
 
-> **Terminology**: unqualified "tool" here means the record above. A supported coding agent (Claude Code, Codex CLI, …) is an **AI agent CLI**; the `tools:` frontmatter key on an agent is its **tool-call list**.
+> **Terminology**: unqualified "tool" here means the record above. A supported coding agent (Codex CLI, Qoder CLI, …) is an **AI agent CLI**; the `tools:` frontmatter key on an agent is its **tool-call list**.
 
 ### Modes → Capability Routing
 

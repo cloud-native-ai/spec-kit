@@ -6166,6 +6166,7 @@ def init(
         specify init . --ai qodercli         # Initialize in current directory with Qoder CLI
         specify init . --ai hermes           # Initialize in current directory with Hermes Agent
         specify init . --ai deepseek-harness # Initialize in current directory with DeepSeek Harness
+        specify init . --ai qoder            # Initialize in current directory with Qoder Desktop
         specify init .                       # Initialize in current directory (interactive AI selection)
         specify init --here --ai qoder-ide   # Alternative syntax for current directory
         specify init --here
