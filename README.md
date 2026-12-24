@@ -47,6 +47,8 @@ Full feature registry: `.specify/features.md` (single source of truth).
 
 **Tier 1** (CLI 形态): [Codex CLI](https://github.com/openai/codex) · [Qoder CLI](https://qoder.com/zh/cli) · **Tier 2** (非 CLI 形态): [DeepSeek Harness](https://www.deepseek.com/en/harness/) · Hermes Agent · [Qoder Desktop](https://qoder.com/zh/qoder) · [Qoder IDE](https://qoder.com/zh/ide)
 
+**DeepSeek Harness (public preview)**: key `deepseek-harness`, folder `.dsh/`, `requires_cli: False`, Tier 2. Spec Kit ships commands as `.dsh/skills/speckit-<stem>/SKILL.md` user-invocable bundles, maps instructions to `AGENTS.md`-style files, creates no ignore file and no skills link, and treats agents as annotated. Official product page: https://www.deepseek.com/en/harness/ (verified 2026-12-24); sources and unverified defaults marked **Assumption** are recorded in [docs/reference/cli/deepseek-harness.md](docs/reference/cli/deepseek-harness.md).
+
 **Qoder family key migration (2026-12-24)**: `qoder` now selects **Qoder Desktop**; the former CLI semantics moved to `qodercli`, and the IDE is `qoder-ide`. Existing projects that used `--ai qoder` for the CLI should switch to `--ai qodercli`; `specify render-agents --ai qoder` (formerly CLI rendering) now targets `--ai qodercli` or `--ai qoder-ide`. There is no implicit `qoder`→CLI alias. Existing `.qoder/` workspaces remain valid (the three products share `.qoder/`) and are not legacy artifacts.
 
 ## 📦 Installation

@@ -20,7 +20,7 @@ What that buys: **stability** (same behavior across runs, sessions, and agents),
 
 Hence the operating rule — **reuse before generating**: before writing script code for a complex or repeatable action, look for an existing Tool. See `.specify/shared/workflow/tool-reuse-gate.md` and Constitution Principle XII. The canonical concept definition is `.specify/shared/definitions/tool-definitions.md`.
 
-> **Terminology**: unqualified "Tool" here means the record above. A supported coding agent (Claude Code, Codex CLI, …) is an **AI agent CLI**; the `tools:` frontmatter key on an agent is its **tool-call list**. Three different things.
+> **Terminology**: unqualified "Tool" here means the record above. A supported coding agent (Codex CLI, Qoder CLI, …) is an **AI agent CLI**; the `tools:` frontmatter key on an agent is its **tool-call list**. Three different things.
 
 ## When to Use
 

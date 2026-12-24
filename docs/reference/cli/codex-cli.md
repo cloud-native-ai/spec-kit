@@ -11,7 +11,7 @@
 - **IDE extension:** https://developers.openai.com/codex/ide
 - **Cloud agent (Codex Web):** https://chatgpt.com/codex
 - **Upstream licence:** Apache-2.0 (the product, not this page)
-- **Captured:** 2026-07-11
+- **Captured:** 2026-12-24 (verified 2026-12-24; each product fact links its official source below)
 
 > **Link + summary page.** Original summary written for this project; no OpenAI
 > documentation text is reproduced here. Install routes, authentication options

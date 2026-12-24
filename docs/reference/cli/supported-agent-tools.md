@@ -77,6 +77,8 @@ URL and capture date `2026-12-24`, or is an **Assumption**.
 | Instruction files | `dsh-agent-instructions` discovers AGENTS.md-style instruction files (official config catalog/workspace, verified 2026-12-24) | Exact default candidate list is an **Assumption**; `_INSTRUCTIONS_FILE_MAP` maps `AGENTS.md` |
 | Agent definitions / ignore | No project-level agent-definition or ignore-file convention found (official subsystem pages, verified 2026-12-24) | Annotated (no render, silent skip); no `.dshignore` |
 
+Future official DeepSeek Harness changes are captured in a new dated external-facts record (the Q-03 trigger) rather than rewriting this record.
+
 ### Agent surface notes (Qoder)
 
 For the Qoder CLI and Qoder IDE (`qodercli`, `qoder-ide`), agent definitions render into the project-level `.qoder/agents/` directory as real files (concept: `shared/definitions/agent-definitions.md` → Host Registration Surface). That directory is **shared between Qoder CLI and Qoder IDE**, so one render reaches both (verified 2026-10-08 against https://docs.qoder.com/extensions/subagent and https://docs.qoder.com/cli/subagent; re-verified 2026-12-24); the user-level `~/.qoder/agents/` also exists but belongs to the user and is never touched by the framework; and a filename does not define the agent name — the frontmatter `name` field does. Shared rendering emits only the common fields `name`, `description`, `model`, `tools`, and `skills` (frontmatter), so `maxTurns` and `color` are omitted and reported as unmapped intents. Update the surface after authoring/refining agent definitions with `specify render-agents --ai qodercli` or `specify render-agents --ai qoder-ide`. Qoder Desktop (`qoder`) is annotated: its agents live in the in-app Settings > Agent surface.

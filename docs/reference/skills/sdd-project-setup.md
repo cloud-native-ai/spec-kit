@@ -18,7 +18,7 @@ skill 本体是**自包含手册**（SKILL.md + references/ + scripts/），任�
 | 目标项目 | 本地路径，或 `ssh <alias>` + 运行用户 + 项目目录；**未给 → 当前项目**（git 根，非 git 取工作目录） | 目标解析唯一契约：`shared/workflow/target-resolution.md`；setup **不依赖 `.specify/`**，不做向上搜索，缺失时由本技能创建 |
 | 执行拓扑 / 子代理承载 | 无 host → 本地：编排者直执，或 **fork 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`）/ **subprocess 承载**（异构 agent 自身 CLI 的独立子进程）；宿主 in-process subagent 路径 **BANNED**。远端三元组给全 → run-agent 派发外部 agent CLI | 只给 host 或三元组不完整 → 问一个澄清问题，不猜 |
 | 模式 | `install`（全新安装）/ `refresh`（刷新既有）/ `bootstrap-content-check`（只查首批内容） | 未给时按 S1 分级：absent=install、degraded/partial=refresh、complete=bootstrap-content-check |
-| 目标 AI 工具 | qoder / claude / codex / opencode / hermes / copilot | 未给时 `all` |
+| 目标 AI 工具 | `codex` / `qodercli` / `deepseek-harness` / `hermes` / `qoder` / `qoder-ide`（官方六键支持集；owner：`AGENT_CONFIG`） | 未给时 `all`（按 `AGENT_CONFIG` 六键逐一 init） |
 
 ## 循环（S0–S2 + HANDOFF）
 

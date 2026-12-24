@@ -18,3 +18,14 @@ handling:
   - Reported as conflict + proposed replacement for user confirmation.
   - SC-008 glossary clause is limited to "no new stale support statements + existing conflict recorded pending confirmation".
 evidence_date: 2026-12-24
+
+# Implement-stage verification (T045, 2026-12-24)
+recheck:
+  command: python3 .specify/scripts/python/glossary-utils.py --action detect-conflict --canonical "Qwen Code CLI" --variants "qwen,qwen-code,qwen cli"
+  rc: 0
+  output: '{"conflict": true, "kind": "same-term-diff-meaning", "collidesWith": ["Qwen Code CLI"]}'
+handling_verified:
+  - .specify/glossary.md user entry left byte-untouched (no overwrite; origin=user status=confirmed preserved).
+  - No per-product glossary entries added (neither "Qoder Desktop" nor "DeepSeek Harness" appears in .specify/glossary.md).
+  - Proposed replacement remains pending-user-confirmation (待用户确认).
+  - Recorded in wrap-up evidence only; no silent rewrite.

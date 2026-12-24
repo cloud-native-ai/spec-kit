@@ -19,7 +19,7 @@
 
 宿主提示层(Host Prompt Layer,令牌 `host-prompt`)是运行期拥有的提示面——宿主系统提示加用户直接提示——不由本框架编写;它的原始文本从不被读取(隐私红线见 § Blind-Spot Register 的 `host-prompt-content` 条目)。
 
-项目规则文件层(Project Rule File Layer,令牌 `project-rules`)是本框架发布的指令面:`.specify/instructions.md` 及其兼容符号链接(`AGENTS.md`、`CLAUDE.md`、`QODER.md`、`.github/copilot-instructions.md`);该指令面的事实 owner 仍是 `shared/workflow/symlink-model.md`,本文件按路径抵达,MUST NOT 另立第二份定义。
+项目规则文件层(Project Rule File Layer,令牌 `project-rules`)是本框架发布的指令面:`.specify/instructions.md` 及其受支持兼容符号链接(`AGENTS.md`、`QODER.md`、`HERMES.md`、`.qoder/project_rules.md`、`.qoder/rules/instructions.md`);该指令面的事实 owner 仍是 `shared/workflow/symlink-model.md`,本文件按路径抵达,MUST NOT 另立第二份定义。
 
 宿主与项目 harness 的既有辨析按路径抵达 `shared/guidelines/better-harness.md` 的术语消歧段;层令牌的值域由 `shared/declarations/facts/prompt-adherence-layers.yaml` 拥有,核心概念行带双语形态(owner: `shared/guidelines/bilingual-expression.md`)。
 

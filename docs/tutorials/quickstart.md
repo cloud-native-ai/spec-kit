@@ -7,7 +7,7 @@ This guide walks you through the complete Spec Kit workflow in three phases: **S
 
 > **Important for Beginners**: Spec Kit involves two distinct types of interactions:
 > 1. **Terminal CLI** (`specify ...`): Used for project initialization and configuration. Run these in your system terminal.
-> 2. **AI Agent Commands** (`/speckit. ...`): Used for the development workflow. **Type these into your AI Assistant's chat interface (e.g., Copilot Chat), DO NOT run them in your terminal.**
+> 2. **AI Agent Commands** (`/speckit. ...`): Used for the development workflow. **Type these into your AI Assistant's chat interface (e.g., your agent's chat panel), DO NOT run them in your terminal.**
 
 ## Phase 1: Setup
 
@@ -28,12 +28,12 @@ uvx --from git+https://github.com/github/spec-kit.git specify init .
 Specify your AI assistant explicitly (optional):
 
 ```bash
-specify init <PROJECT_NAME> --ai claude    # Claude Code (Tier 1)
-specify init <PROJECT_NAME> --ai codex    # Codex CLI (Tier 1)
-specify init <PROJECT_NAME> --ai qoder    # Qoder CLI (Tier 1)
-specify init <PROJECT_NAME> --ai opencode  # opencode (Tier 1)
-specify init <PROJECT_NAME> --ai hermes   # Hermes Agent (Tier 2)
-specify init <PROJECT_NAME> --ai copilot   # GitHub Copilot (Tier 2)
+specify init <PROJECT_NAME> --ai codex            # Codex CLI (Tier 1)
+specify init <PROJECT_NAME> --ai qodercli         # Qoder CLI (Tier 1)
+specify init <PROJECT_NAME> --ai deepseek-harness # DeepSeek Harness (Tier 2, public preview)
+specify init <PROJECT_NAME> --ai hermes           # Hermes Agent (Tier 2)
+specify init <PROJECT_NAME> --ai qoder            # Qoder Desktop (Tier 2)
+specify init <PROJECT_NAME> --ai qoder-ide        # Qoder IDE (Tier 2)
 ```
 
 ### What `specify init` Creates
@@ -42,7 +42,7 @@ After initialization, your project has a `.specify/` directory with the followin
 
 ```text
 .specify/
-├── instructions.md          # AI agent instructions (symlinked to CLAUDE.md, etc.)
+├── instructions.md          # AI agent instructions (symlinked to AGENTS.md, QODER.md, HERMES.md, .qoder aliases)
 ├── memory/                  # Project memory (constitution, features, knowledge)
 │   ├── constitution.md      # Core principles and governance rules
 │   └── features.md          # Feature index
@@ -56,12 +56,10 @@ After initialization, your project has a `.specify/` directory with the followin
 ```
 
 Agents are rendered for your AI tool as real files (translated from the neutral metadata at init):
-- `.qoder/agents/<slug>.agent.md` (Qoder)
-- `.claude/agents/<slug>.md` (Claude Code)
-- `.github/agents/<slug>.agent.md` (GitHub Copilot)
-- `.opencode/agents/<slug>.md` (opencode)
+- `.qoder/agents/<slug>.agent.md` (Qoder CLI `qodercli` and Qoder IDE `qoder-ide`; shared target, common fields only)
+- Annotated-mode tools (`codex`, `hermes`, `qoder`, `deepseek-harness`) carry no project-level agent surface
 
-Skills directories still use the symlink model (whole-directory links).
+Skills directories still use the symlink model (whole-directory links): `.codex/skills`, `.hermes/skills`, `.qoder/skills` (created by the CLI).
 
 ### List and Run Agents
 
@@ -275,7 +273,7 @@ Commands follow a natural order. The table below shows common prerequisites and 
 
 This flowchart shows three phases with role-based agents as auxiliary aids:
 
-1.  **Phase 1 — Setup**: Run `specify init` to create the `.specify/` structure, then run `/speckit.instructions`. The second step is **required, not optional**: `specify init` distributes resources but never writes `.specify/instructions.md` and never creates any agent symlink (`CLAUDE.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`, and the IDE-side `project_rules.md` links, plus `.qoder/rules/instructions.md` for the Qoder IDE rule directory). Until `/speckit.instructions` runs — which invokes `scripts/bash/generate-instructions.sh` — no agent has an instruction file to read. `/speckit.constitution` remains optional at this point.
+1.  **Phase 1 — Setup**: Run `specify init` to create the `.specify/` structure, then run `/speckit.instructions`. The second step is **required, not optional**: `specify init` distributes resources but never writes `.specify/instructions.md` and never creates any supported instruction alias (`AGENTS.md`, `QODER.md`, `HERMES.md`, `.qoder/project_rules.md`, `.qoder/rules/instructions.md`). Until `/speckit.instructions` runs — which invokes `scripts/bash/generate-instructions.sh` — no agent has an instruction file to read. `/speckit.constitution` remains optional at this point.
 2.  **Phase 2 — Customize (Optional)**: Run `/speckit.agents` to list the available role agents and their capabilities. Use `create-agent` or `create-skills` to define custom agents or skills. Or skip this phase and use the defaults.
 3.  **Phase 3 — Core Development Lifecycle**:
     *   `1. /speckit.feature`: Create/select a feature registry entry.
@@ -301,7 +299,7 @@ Each supported AI assistant follows the same lifecycle pattern:
 3. Run `/speckit.instructions` **once immediately after `specify init`** — it renders `.specify/instructions.md` and creates every agent symlink — and again after any template update to refresh cross-agent instruction links
 4. Re-run `/speckit.review` before release to verify support remains consistent across assistants
 
-Supported tools (Tier 1): `claude`, `codex`, `qoder`, `opencode`; (Tier 2): `hermes`, `copilot`.
+Supported tools (Tier 1): `codex`, `qodercli`; (Tier 2): `deepseek-harness`, `hermes`, `qoder`, `qoder-ide`.
 
 ---
 
@@ -312,7 +310,7 @@ Here's a complete walkthrough using the three-phase model.
 ### Phase 1: Setup
 
 ```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init taskify --ai copilot
+uvx --from git+https://github.com/github/spec-kit.git specify init taskify --ai codex
 ```
 
 Then list the available agents:

@@ -48,6 +48,14 @@ uvx --from git+https://github.com/github/spec-kit.git specify init <project_name
 `--ai qodercli` or `--ai qoder-ide`. There is no implicit alias. Existing `.qoder/`
 workspace content remains valid and is not legacy.
 
+**DeepSeek Harness (public preview)**: key `deepseek-harness` maps to `.dsh/` with
+`requires_cli: False` and Tier 2; commands are generated as
+`.dsh/skills/speckit-<stem>/SKILL.md` user-invocable bundles, instructions map to
+`AGENTS.md`-style files, there is no ignore file and no skills link, and agents are
+annotated. Official product page: https://www.deepseek.com/en/harness/
+(verified 2026-12-24); unverified defaults marked **Assumption** are recorded in
+[docs/reference/cli/deepseek-harness.md](../reference/cli/deepseek-harness.md).
+
 ### Specify Script Type (Shell)
 
 All automation scripts now have Bash (`.sh`) variants.
@@ -138,7 +146,7 @@ After initialization, you should see the following structure and commands:
 - `.specify/scripts/` — Automation scripts (`.sh`)
 - `.specify/templates/` — Spec/plan/task templates
 - `.specify/skills/` — Installed skills (symlinked to tool-specific paths)
-- `.specify/agents/` — layered agent workspace: `templates/` (bundled role agents, installed by init), `instances/` (project-authored agents), `execution/` (dispatch configs/scripts; runtime `logs/` gitignored). Definition files are per-file symlinked to `.github/agents/`, `.qoder/agents/`, etc.
+- `.specify/agents/` — layered agent workspace: `templates/` (bundled role agents, installed by init), `instances/` (project-authored agents), `execution/` (dispatch configs/scripts; runtime `logs/` gitignored). Definition files are rendered into each render-mode tool's agent directory as real files on init (shared `.qoder/agents/` for Qoder CLI `qodercli` and Qoder IDE `qoder-ide`; annotated-mode tools `codex`/`hermes`/`qoder`/`deepseek-harness` carry no project-level agent surface).
 - `.specify/session/` — Short-term memory (working context of the current effort)
 - `.specify/knowledge/` — Long-term memory (distilled, cross-session knowledge)
 - `.specify/` root anchors — Constitution, features registry, glossary, register, tools guide

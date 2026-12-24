@@ -169,11 +169,10 @@ derived artifacts and are rebuilt from the neutral source.
    ├── .render-manifest.json     ← render manifest (drift detection + stale prune)
    └── .backups/<tool>/          ← hand-edited outputs backed up before overwrite
 
-.qoder/agents/    (real dir)  ── <slug>.agent.md  (Qoder format, rendered)
-.claude/agents/   (real dir)  ── <slug>.md        (Claude format, rendered)
-.github/agents/   (real dir)  ── <slug>.agent.md  (Copilot format, rendered)
-.opencode/agents/ (real dir)  ── <slug>.md        (opencode format; filename = agent name)
+.qoder/agents/    (real dir)  ── <slug>.agent.md  (shared by qodercli & qoder-ide, rendered, common fields only)
 ```
+
+Annotated-mode supported tools (`codex`, `hermes`, `qoder`, `deepseek-harness`) carry no project-level agent surface.
 
 The CLI renders on initialization, replacing any legacy per-file/whole-directory symlinks
 (and any legacy flat `.specify/agents/*.agent.md` layout) with rendered real files.

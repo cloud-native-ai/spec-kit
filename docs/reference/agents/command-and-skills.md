@@ -111,20 +111,17 @@ Every agent `create-agent` can produce has one of two lifecycles; choose it befo
 | Lifecycle | Where it lives | When to use | Tool config |
 |-----------|----------------|-------------|-------------|
 | **temporary** | Context-only — never written to disk | A worker/stage agent spawned for a single Loop or orchestration run; discarded when the run ends | None; exists only in the orchestrator's context (FR-011) |
-| **persistent** | `.specify/agents/templates/<slug>.agent.md` or `.specify/agents/instances/<slug>.agent.md` (canonical layered stores) | A reusable role or supervisor kept across sessions | Per-file symlinked into every supported tool's agent dir on init (FR-010/012) |
+| **persistent** | `.specify/agents/templates/<slug>.agent.md` or `.specify/agents/instances/<slug>.agent.md` (canonical layered stores) | A reusable role or supervisor kept across sessions | Rendered into render-mode tool agent dirs on init (`qodercli`/`qoder-ide` → shared `.qoder/agents/`); annotated tools carry no project agent surface |
 
 **Persistent generation rules:**
 - Write to the layer's store (`templates/` or `instances/`) — single source of truth per layer.
-- On initialization the CLI (re)creates a **per-file** symlink for each `*.agent.md` under `.specify/agents/{templates,instances}/`
-  inside each supported tool's agent dir — e.g. `.qoder/agents/<slug>.agent.md → ../../.specify/agents/templates/<slug>.agent.md`,
-  plus `.github/agents`, `.qoder/agents`, `.opencode/agents` (and `.hermes/agents`
-  where supported). Each tool `agents/` is a real directory of links; never write tool-specific
-  copies of framework agents.
+- On initialization the CLI renders each `*.agent.md` under `.specify/agents/{templates,instances}/`
+  into each render-mode tool's agent dir as **real files** (instance wins on filename collision) — e.g. `.qoder/agents/<slug>.agent.md`, shared by `qodercli` and `qoder-ide`; annotated-mode tools (`codex`, `hermes`, `qoder`, `deepseek-harness`) carry no project-level agent surface. Never write tool-specific copies of framework agents.
 - Agents are discovered by globbing `.specify/agents/{templates,instances}/*.agent.md` (frontmatter `name`/`description`); there is no separate registry file.
 
 ## Tool integration & provider whitelist
 
-- **Approved providers**: Claude Code, GitHub Copilot, opencode, Qoder, Codex CLI, Hermes Agent — anything
+- **Approved providers**: the six officially supported keys — `codex`, `qodercli`, `deepseek-harness`, `hermes`, `qoder`, `qoder-ide` (canonical list: `AGENT_CONFIG`) — anything
   else is rejected at validation time.
 - Each skill runs an **Agent-Specific Configuration** step: it identifies the executing agent
   from detection signals, optionally loads a `references/<agent-slug>-guide.md`, and captures

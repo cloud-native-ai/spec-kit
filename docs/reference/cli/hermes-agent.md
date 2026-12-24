@@ -8,7 +8,7 @@
 - **Agent folder:** `.hermes/` (commands in `.hermes/commands`, `.md` files)
 - **Official docs:** https://hermes-agent.nousresearch.com/docs/
 - **GitHub:** https://github.com/NousResearch/hermes-agent
-- **Captured:** 2026-07-11
+- **Captured:** 2026-12-24 (verified 2026-12-24; each product fact links its official source below)
 
 > **Link + summary page.** Original summary written for this project; no Nous
 > Research documentation text is reproduced here. Install routes, backends,

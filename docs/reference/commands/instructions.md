@@ -9,10 +9,10 @@ Generate or update project instructions and compatibility symlinks, ensuring a c
 
 ## When to Use
 
-- **Immediately after `specify init` — a required second step, not an optional follow-up.** `specify init` distributes resources (`.specify/templates/`, `.specify/scripts/`, `.specify/shared/`, `.specify/session/`, `.specify/knowledge/`) but never writes `.specify/instructions.md` and never creates any agent symlink; until this command runs, no agent has an instruction file to read. It renders `.specify/instructions.md` from the template and creates every agent path — `CLAUDE.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`, and the IDE-side `.qoder/project_rules.md` / `.qoder/rules/instructions.md` / `.claude/project_rules.md`
+- **Immediately after `specify init` — a required second step, not an optional follow-up.** `specify init` distributes resources (`.specify/templates/`, `.specify/scripts/`, `.specify/shared/`, `.specify/session/`, `.specify/knowledge/`) but never writes `.specify/instructions.md` and never creates any agent symlink; until this command runs, no agent has an instruction file to read. It renders `.specify/instructions.md` from the template and creates every supported instruction alias — `AGENTS.md`, `QODER.md`, `HERMES.md`, `.qoder/project_rules.md`, and `.qoder/rules/instructions.md`
 - After template, documentation, or configuration updates to refresh AI context
 - When compatibility symlinks need to be recreated
-- To sync project-wide AI instructions across Claude Code, GitHub Copilot, opencode, Qoder, Codex CLI, and Hermes Agent
+- To sync project-wide AI instructions across the six officially supported agents (`codex`, `qodercli`, `deepseek-harness`, `hermes`, `qoder`, `qoder-ide`)
 
 ## Syntax
 
@@ -26,7 +26,7 @@ Generate or update project instructions and compatibility symlinks, ensuring a c
 
 ## Execution Flow
 
-1. **Setup** — Runs `generate-instructions.sh` to ensure the basic directory structure, `.copilotignore`, and template `.specify/instructions.md` exist. Creates a timestamped backup (`.specify/instructions.md-<DATE>`), auto-fuses the old `## Project Overview`, and creates symlinks for supported AI tools.
+1. **Setup** — Runs `generate-instructions.sh` to ensure the basic directory structure and template `.specify/instructions.md` exist. Creates a timestamped backup (`.specify/instructions.md-<DATE>`), auto-fuses the old `## Project Overview`, and creates symlinks for supported AI tools.
 
 2. **Preserve & decompose existing instructions** (only if instructions already existed):
    - Reads the pre-run backup snapshot (never a file the run already overwrote)
@@ -67,18 +67,20 @@ The canonical file is `.specify/instructions.md`. Compatibility files are symlin
 
 | Symlink | Target Tool |
 |---------|-------------|
-| `CLAUDE.md` | Claude Code |
-| `.github/copilot-instructions.md` | GitHub Copilot |
-| `QODER.md` | Qoder |
-| `AGENTS.md` | Qoder (base rule), Codex |
-| `.qoder/rules/instructions.md` | Qoder IDE rule directory (also read by Qoder CLI) |
+| `AGENTS.md` | `codex`, `qodercli`, `qoder-ide`, `deepseek-harness` (AGENTS-style instruction entry) |
+| `QODER.md` | Qoder family shared alias (Qoder Desktop / Qoder CLI / Qoder IDE) |
+| `HERMES.md` | Hermes Agent |
+| `.qoder/project_rules.md` | Qoder IDE old-format alias (shared Qoder alias) |
+| `.qoder/rules/instructions.md` | Qoder IDE rule directory (also read by Qoder CLI additively) |
+
+The supported skills directory aliases (`.codex/skills`, `.hermes/skills`, `.qoder/skills`) are created by the CLI (`copy_local_templates`), not by this command.
 
 ## Output Artifacts
 
 | Artifact | Location |
 |----------|----------|
 | Instructions file | `.specify/instructions.md` |
-| Compatibility symlinks | `CLAUDE.md`, `.github/copilot-instructions.md`, etc. |
+| Compatibility symlinks | `AGENTS.md`, `QODER.md`, `HERMES.md`, `.qoder/project_rules.md`, `.qoder/rules/instructions.md` |
 | Skills discovery doc | `.specify/skills.md` (created if absent) |
 | Tools discovery doc | `.specify/tools.md` (created if absent) |
 

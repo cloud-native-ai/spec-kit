@@ -1,38 +1,64 @@
 # Agent-Specific Configuration
 
-This document provides agent detection and per-agent operational guidance for commands that need agent-aware behavior.
+This document provides agent detection and per-agent operational guidance for commands that need agent-aware behavior. The official support set, tiers, folders and CLI requirements are owned by `AGENT_CONFIG` in `src/specify_cli/__init__.py`; per-tool references live in `docs/reference/cli/`.
 
 ## Step 1: Identify Executing Agent
 
 Before executing workflows that require agent-specific file operations, identify which AI agent is running:
 
-| Agent | Detection Signals |
-|-------|-------------------|
-| **Claude Code** | System prompt contains "Claude Code"; tools include `Agent`, `Edit`, `Bash`, `Read`; `.claude/` directory exists |
-| **GitHub Copilot** | Running in VS Code Copilot Chat context; `.github/copilot-instructions.md` loaded; tools include `workspace edit`, `@terminal` |
-| **Qoder CLI** | `.qoder/` directory exists; `AGENTS.md` instructions loaded |
-| **opencode** | `.opencode/` directory exists |
-| **Codex CLI** | `.codex/` directory exists |
-| **Hermes Agent** | `.hermes/` directory exists |
+| Agent (key) | Detection Signals |
+|-------------|-------------------|
+| **Codex CLI** (`codex`) | `.codex/` directory exists; session runs in the OpenAI Codex CLI / IDE / Web agent |
+| **Qoder CLI** (`qodercli`) | `.qoder/` directory exists; `AGENTS.md` instructions loaded; terminal-native CLI session |
+| **DeepSeek Harness** (`deepseek-harness`) | `.dsh/` directory exists; session runs in the DeepSeek Harness desktop app or Web UI |
+| **Hermes Agent** (`hermes`) | `.hermes/` directory exists; `HERMES.md` instructions loaded |
+| **Qoder Desktop** (`qoder`) | `.qoder/` directory exists (shared with Qoder CLI and Qoder IDE); desktop app session |
+| **Qoder IDE** (`qoder-ide`) | `.qoder/` directory exists (shared with Qoder CLI and Qoder Desktop); IDE session with `.qoder/rules/**/*.md` and `AGENTS.md` compatibility |
 
-If you cannot identify your agent, skip agent-specific guidance and proceed with the standard workflow.
+`.qoder/` alone does not distinguish the three Qoder family products — use host context (CLI terminal vs IDE vs desktop app) and do not guess. If you cannot identify your agent, skip agent-specific guidance and proceed with the standard workflow.
 
 ## Step 2: Per-Agent File Operation Guidance
 
-### Claude Code
+All supported agents share the same project layout: canonical instructions in `.specify/instructions.md` (aliases per `shared/workflow/symlink-model.md`), commands in the per-key command directory, and rendered agents (where supported) in `.qoder/agents/`. Guidance below covers only tool-specific operating notes.
 
-- **File creation**: Use `Write` tool for new files. Use `Edit` for modifications to existing files (preserves surrounding content).
-- **Script execution**: Use `Bash` tool. Check exit code explicitly — scripts may exit 0 on partial failure.
-- **YAML validation**: `python -c "import yaml; yaml.safe_load(open('file').read().split('---')[1])"`
-- **Render verification**: `ls -la .github/agents/ .qoder/agents/ 2>/dev/null` (rendered real files, no symlinks expected)
-- **Subagent delegation**: Use `Agent` tool with `subagent_type` to test newly created artifacts.
+### Codex CLI (`codex`)
 
-### GitHub Copilot
+- **Instructions**: root `AGENTS.md`; commands in `.codex/commands/`; `.codexignore` is the codex ignore file.
+- **File creation**: prefer targeted edits to full-file rewrites; check script exit codes explicitly.
+- **Agents**: annotated — definitions are not rendered into a project-level agent directory.
 
-- **File operations**: Use workspace edit for creation and updates. For multi-file changes, make changes sequentially.
-- **Script execution**: Use `@terminal` to run scripts. Copy JSON output from terminal to chat.
-- **Render handling**: agent distribution happens via `specify init` rendering. Advise user to run `specify init` from terminal.
-- **Model field**: Default to `GPT-5 (copilot)` for the `model` frontmatter field.
+### Qoder CLI (`qodercli`)
+
+- **Instructions / rules**: root `AGENTS.md` plus `.qoder/rules/**/*.md` (additive; no documented override priority); `AGENTS.local.md` is project-local private; `.qoder/project_rules.md` is not read by the CLI.
+- **Commands**: shared `.qoder/commands/` (with `description` frontmatter).
+- **Render verification**: `ls -la .qoder/agents/` (real files, no symlinks); refresh with `specify render-agents --ai qodercli`. The `.qoder/agents/` directory is shared with Qoder IDE, so one render serves both.
+- **CLI check**: `requires_cli: True` probes the `qodercli` binary; missing it exits 1 with the install URL and `--ignore-agent-tools` hint.
+
+### DeepSeek Harness (`deepseek-harness`)
+
+- **Instructions**: `AGENTS.md`-style instruction files (`_INSTRUCTIONS_FILE_MAP["deepseek-harness"] = "AGENTS.md"`); exact default candidate names are an Assumption (see `docs/reference/cli/deepseek-harness.md`).
+- **Commands**: `.dsh/skills/speckit-<stem>/SKILL.md` user-invocable bundles; no `.dsh/commands`, no `.dshignore`, no `.dsh/skills` symlink.
+- **Agents**: annotated (no project-level agent-file convention documented). `requires_cli: False` — no CLI check.
+
+### Hermes Agent (`hermes`)
+
+- **Instructions**: root `HERMES.md`; commands in `.hermes/commands/`; skills link `.hermes/skills`.
+- **Agents**: annotated — no project-level agent render target.
+- **CLI check**: `requires_cli: True` probes `hermes`.
+
+### Qoder Desktop (`qoder`)
+
+- **Surfaces**: shares `.qoder/commands/` and `.qoder/skills` with Qoder CLI and Qoder IDE; usage of `.qoder/commands` is documented by Qoder (`docs/reference/cli/qoder.md`).
+- **Instructions / rules**: no project-level instructions-file convention found — Assumption; do not invent one.
+- **Agents**: annotated — agents are managed in the in-app Settings > Agent surface; `render-agents --ai qoder` is rejected.
+- **CLI check**: skipped (`requires_cli: False`).
+
+### Qoder IDE (`qoder-ide`)
+
+- **Instructions / rules**: `.qoder/rules/**/*.md` plus `AGENTS.md` compatibility (rules win on conflict); `.qoder/project_rules.md` is the old IDE format alias.
+- **Commands**: shared `.qoder/commands/`.
+- **Render verification**: `specify render-agents --ai qoder-ide` writes the same shared `.qoder/agents/{slug}.agent.md` as `qodercli` (byte-identical); real files only.
+- **CLI check**: skipped (`requires_cli: False`).
 
 ## Step 3: Capture Execution Feedback
 

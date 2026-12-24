@@ -123,10 +123,8 @@ It creates, refines, or runs no agent without an explicit user instruction.
 
 Each tool's `agents/` directory holds **rendered real files** translated at `specify init` from the neutral metadata in `.specify/agents/{templates,instances}/` (never write framework agents into them directly — outputs are rebuilt from the neutral source):
 
-- `.qoder/agents/<slug>.agent.md` — Qoder format
-- `.claude/agents/<slug>.md` — Claude Code format
-- `.github/agents/<slug>.agent.md` — GitHub Copilot format
-- `.opencode/agents/<slug>.md` — opencode format (filename carries the agent name)
+- `.qoder/agents/<slug>.agent.md` — shared render target for Qoder CLI (`qodercli`) and Qoder IDE (`qoder-ide`), common fields only
+- Annotated-mode tools (`codex`, `hermes`, `qoder`, `deepseek-harness`) carry no project-level agent surface
 
 ## Companion Skills
 
