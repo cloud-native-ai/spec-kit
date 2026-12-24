@@ -1,0 +1,1 @@
+{"command": "gitignore-gate.py classify (pkg1 tasks marking)", "results": [{"path": ".specify/specs/138-agent-support-rebalance/tasks.md", "verdict": "intended"}, {"path": ".specify/specs/138-agent-support-rebalance/test-evidence/implement-pkg1-gitignore-gate-tasks.txt", "verdict": "intended"}], "rc": 0}
