@@ -1,0 +1,36 @@
+# Verbatim & read-only check (pre-implementation) — Feature 139 T003
+# Date: 2026-12-24
+# Run ID: r20261224T151500Z-139a
+# Target (read-only): .specify/specs/139-efficiency-retrospective/requirements.md
+# Method: extract payload between `**Input**: User description: "` and the closing quote on the **Input** line; recompute Unicode chars / UTF-8 bytes / SHA-256.
+
+extracted_chars=207
+extracted_utf8_bytes=579
+extracted_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+expected_chars=207
+expected_utf8_bytes=579
+expected_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+chars_equal=True
+bytes_equal=True
+sha256_equal=True
+verdict=PASS (all three equal)
+
+# Read-only referent readings (captured at HEAD 728f8857921d6367107f83b18b68f8e3c23691e3)
+# 1) Task-row literal base diff (task row T003 names base feae9889b):
+#    $ git diff --exit-code feae9889b6979aa201ec8d11babca171a2beb425 -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_diff_base_rc=1
+git_diff_base_stat=1 file changed, 442 insertions(+)
+#    Note: non-empty by construction — requirements.md is a new feature file created after base feae9889b
+#    (first added at f83e17cda; final approved content at 15e19e4fb). The literal "empty" expectation of
+#    the base diff cannot hold for a newly added feature file; disclosed as an in-passing correction.
+# 2) Approved baseline referent (final requirements.md, analyze repair-r1):
+#    $ git diff --exit-code 15e19e4fb7308cbf05255326116257bcd1aff8c8 -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_diff_approved_baseline_rc=0
+# 3) Implement-entry HEAD referent:
+#    $ git diff --exit-code HEAD -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_diff_head_rc=0
+# 4) Working-tree status for the read-only target:
+#    $ git status --porcelain -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_status_target_lines=0
+read_only_unchanged_vs_approved_baseline=True
+read_only_unchanged_vs_head=True

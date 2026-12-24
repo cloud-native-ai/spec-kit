@@ -1,0 +1,66 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py --serial --names-out .specify/specs/139-efficiency-retrospective/test-evidence/pre-change-targeted-baseline.txt
+started_at: 2026-12-24T17:05:43Z
+
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_path_time_positioning_wiring.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 9 items
+
+tests/contract/test_path_time_positioning_wiring.py ......F..            [100%]
+
+=================================== FAILURES ===================================
+____________ test_existing_owners_and_existing_carriers_compatible _____________
+
+    def test_existing_owners_and_existing_carriers_compatible():
+        _require_new_deliverables()
+        for rel, expected in IMMUTABLE_OWNERS.items():
+            path = ROOT / rel
+            assert path.is_file(), f"missing subject: {rel}"
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, (
+                f"existing owner {rel} must stay byte-identical to the feature base")
+    
+        carrier_tokens = (
+            ("templates/verification-log-template.md", "baseline_commit="),
+            ("templates/verification-log-template.md", "smoke_command="),
+            ("shared/workflow/acceptance-hardening.md", "base..head"),
+            ("skills/external/sdd-loop-driver/references/stage-prompts.md", "REVIEW_BASE"),
+            ("skills/external/sdd-loop-driver/references/stage-prompts.md", "REVIEW_HEAD"),
+            ("skills/external/sdd-loop-driver/references/state-awareness.md", "stage_base_commit"),
+            ("scripts/python/seal-utils.py", "pinned_commit"),
+            ("shared/declarations/facts/journal-format.yaml", "pointer_kinds"),
+            ("skills/internal/collect-evidence/references/evidence-contract.md", "evidenceRefs"),
+            ("docs/concepts/documentation-model.md", "Source Pointer Grammar"),
+            ("shared/guidelines/checklist-methodology.md", "file-line"),
+            ("shared/definitions/pinning-definitions.md", "path#Heading"),
+        )
+        for rel, token in carrier_tokens:
+            text = _read(rel)
+            assert token in text, f"{rel}: existing carrier format token lost: {token!r}"
+    
+        # No retro rewrite / backfill into existing specs, other features or history stores.
+        specs = ROOT / ".specify" / "specs"
+        leaks = []
+        for path in specs.iterdir():
+            if path.name.startswith(("135-", "137-")) or not path.is_dir():
+                continue
+            for child in path.rglob("*"):
+                if child.is_file() and child.suffix in (".md", ".yaml", ".json", ".txt"):
+                    if OWNER_FILENAME in child.read_text(encoding="utf-8", errors="replace"):
+                        leaks.append(child.relative_to(ROOT).as_posix())
+>       assert not leaks, f"retro rewrite of existing specs: {leaks[:10]}"
+E       AssertionError: retro rewrite of existing specs: ['.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-new-isolation.txt', '.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-full-run-r2.txt', '.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-full-run-r1.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/closure-suite-rerun-2.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/postmerge-full-run.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/closure-suite.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-targeted-tests.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg2-red-run-repinned.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/pkg6-gate1-targeted.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/closure-suite-rerun.txt']
+E       assert not ['.specify/specs/126-analyze-report-persistence/test-evidence/postmerge-new-isolation.txt', '.specify/specs/126-analyz...st-evidence/postmerge-full-run.txt', '.specify/specs/138-agent-support-rebalance/test-evidence/closure-suite.txt', ...]
+
+tests/contract/test_path_time_positioning_wiring.py:630: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+========================= 1 failed, 8 passed in 1.53s ==========================
+# failed-name list written: .specify/specs/139-efficiency-retrospective/test-evidence/pre-change-targeted-baseline.txt (1 entries) passes=1
+
+finished_at: 2026-12-24T17:05:46Z
+exit_code=1
