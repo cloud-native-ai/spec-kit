@@ -205,7 +205,7 @@ def _cells(row: str):
     return [cell.strip() for cell in row.strip().strip("|").split("|")]
 
 
-def _support_matrix(text: str):
+def _support_matrix_table(text: str):
     for table in _markdown_tables(text):
         if len(table) < 2:
             continue
@@ -224,8 +224,100 @@ def _support_matrix(text: str):
                 if len(cells) != len(header):
                     continue
                 rows.append(dict(zip(header, cells)))
-            return rows
-    return None
+            return header, rows
+    return None, None
+
+
+def _support_matrix(text: str):
+    _header, rows = _support_matrix_table(text)
+    return rows
+
+
+SUPPORT_MATRIX_COLUMNS = [
+    "key",
+    "name",
+    "tier",
+    "agent folder",
+    "cli required",
+    "official source",
+]
+
+
+def _matrix_row_projection_errors(header, rows, official_keys=None):
+    """Return every drift between the docs matrix rows and the owner.
+
+    Pure projection checker: the docs matrix is a projection of AGENT_CONFIG /
+    get_assistant_profile, never a second source. Callers pass the parsed rows
+    so mutation drills can prove new/removed/reordered keys turn it red.
+    """
+    official = list(sc._OFFICIAL_ASSISTANT_KEYS if official_keys is None else official_keys)
+    errors = []
+    if header is None or rows is None:
+        return ["support matrix table not found in supported-agent-tools.md"]
+    if list(header) != SUPPORT_MATRIX_COLUMNS:
+        errors.append(f"support matrix columns drifted: {header!r}")
+    if len(official) != 6 or set(official) != set(OFFICIAL):
+        errors.append(f"owner support set is not the closed six-key order: {official!r}")
+    if len(rows) != len(official):
+        errors.append(
+            f"support matrix must have exactly {len(official)} rows, got {len(rows)}"
+        )
+    keys = [_plain(row["key"]) for row in rows]
+    if keys != official:
+        errors.append(f"support matrix key order drifted: {keys!r} != {official!r}")
+    names = [_plain(row["name"]) for row in rows]
+    if len(names) != len(set(names)):
+        errors.append(f"support matrix names are not unique: {names!r}")
+    for row in rows:
+        key = _plain(row["key"])
+        try:
+            profile = sc.get_assistant_profile(key)
+        except KeyError:
+            errors.append(f"support matrix key {key!r} has no owner profile")
+            continue
+        name = _plain(row["name"])
+        if profile["name"] != name:
+            errors.append(f"{key} name projection drifted: {name!r}")
+        tier_cell = _plain(row["tier"]).lower()
+        expected_tier = "1" if profile["tier"] == "tier1" else "2"
+        if expected_tier not in tier_cell:
+            errors.append(f"{key} tier projection drifted: {tier_cell!r}")
+        folder_cell = next((cell for col, cell in row.items() if "folder" in col), "")
+        if profile["folder"] not in _plain(folder_cell):
+            errors.append(f"{key} folder projection drifted: {folder_cell!r}")
+        cli_cell = next((cell for col, cell in row.items() if "cli" in col), "")
+        if _cli_required_true(cli_cell) is not profile["requires_cli"]:
+            errors.append(f"{key} CLI-required projection drifted: {cli_cell!r}")
+        source_cell = next((cell for col, cell in row.items() if "source" in col), "")
+        if profile["install_url"]:
+            if profile["install_url"] not in source_cell:
+                errors.append(f"{key} official source lacks {profile['install_url']}")
+        elif not _plain(source_cell):
+            errors.append(f"{key} official source cell is empty")
+    folders = {key: sc.AGENT_CONFIG[key]["folder"] for key in official if key in sc.AGENT_CONFIG}
+    qoder_keys = [k for k in ("qoder", "qodercli", "qoder-ide") if k in folders]
+    if set(qoder_keys) == {"qoder", "qodercli", "qoder-ide"}:
+        if any(folders[k] != ".qoder/" for k in qoder_keys):
+            errors.append("Qoder family folder exception drifted")
+        others = {k: v for k, v in folders.items() if k not in qoder_keys}
+        if len(others) != len(set(others.values())) or ".qoder/" in others.values():
+            errors.append("non-Qoder folders are not unique")
+    return errors
+
+
+_AI_SYNTAX_RE = re.compile(r"--ai\s+<?([^>\n]+)>?")
+
+
+def _ai_key_tokens_from_line(line: str):
+    """Parse the key tokens following ``--ai`` with token boundary awareness.
+
+    Substring ``index`` is wrong here: ``qoder`` is a prefix of ``qodercli``
+    and ``qoder-ide``, so the six keys must be compared as parsed tokens.
+    """
+    match = _AI_SYNTAX_RE.search(line)
+    if not match:
+        return None
+    return [tok for tok in re.split(r"[|,/\s]+", match.group(1)) if tok]
 
 
 def _cli_required_true(cell: str) -> bool:
@@ -358,6 +450,31 @@ def test_agent_metadata_mapping_closed_set_and_qoder_common_fields():
     assert "Settings" in mapping["qoder"]["note"] or "应用内" in mapping["qoder"]["note"]
     for removed in REMOVED:
         assert removed not in mapping
+
+
+def test_profile_cross_asserts_owner_config_and_derived_tables():
+    assert list(sc.AGENT_CONFIG) == list(sc._OFFICIAL_ASSISTANT_KEYS) == OFFICIAL
+    for key in OFFICIAL:
+        cfg = sc.AGENT_CONFIG[key]
+        profile = sc.get_assistant_profile(key)
+        assert profile["key"] == key
+        assert profile["name"] == cfg["name"]
+        assert profile["folder"] == cfg["folder"]
+        assert profile["install_url"] == cfg["install_url"]
+        assert profile["requires_cli"] == cfg["requires_cli"]
+        assert profile["tier"] == sc._ASSISTANT_TIERS[key]
+        assert profile["command_directory"] == sc._ASSISTANT_COMMAND_DIRS[key]
+        assert profile["command_format"] == sc._ASSISTANT_EXTENSIONS[key]
+        assert profile["arg_format"] == sc._ASSISTANT_ARG_FORMATS[key]
+        assert profile["skills_symlink"] == (key in sc._SKILLS_SYMLINK_ASSISTANTS)
+        assert profile["officially_supported"] is True
+    assert len({sc.AGENT_CONFIG[key]["name"] for key in OFFICIAL}) == 6
+    folders = {key: sc.AGENT_CONFIG[key]["folder"] for key in OFFICIAL}
+    for key in ("qoder", "qodercli", "qoder-ide"):
+        assert folders[key] == ".qoder/"
+    others = {k: v for k, v in folders.items() if k not in {"qoder", "qodercli", "qoder-ide"}}
+    assert len(others) == len(set(others.values()))
+    assert ".qoder/" not in others.values()
 
 
 def test_profiles_complete_and_unknown_keys_raise_keyerror():
@@ -680,44 +797,72 @@ def test_supported_agent_tools_matrix_projects_owner_six_rows_in_order():
     doc = (ROOT / "docs" / "reference" / "cli" / "supported-agent-tools.md").read_text(
         encoding="utf-8"
     )
-    rows = _support_matrix(doc)
-    assert rows is not None, "support matrix table not found in supported-agent-tools.md"
-    assert len(rows) == 6, f"support matrix must have exactly six rows, got {len(rows)}"
-    keys = [_plain(row["key"]) for row in rows]
-    assert keys == OFFICIAL
-    for row in rows:
-        key = _plain(row["key"])
-        profile = sc.get_assistant_profile(key)
-        name = _plain(row["name"])
-        assert profile["name"] == name, f"{key} name projection drifted: {name!r}"
-        tier_cell = _plain(row["tier"]).lower()
-        expected_tier = "1" if profile["tier"] == "tier1" else "2"
-        assert expected_tier in tier_cell, f"{key} tier projection drifted: {tier_cell!r}"
-        folder_cell = next(
-            cell for col, cell in row.items() if "folder" in col
-        )
-        assert profile["folder"] in _plain(folder_cell)
-        cli_cell = next(cell for col, cell in row.items() if "cli" in col)
-        assert _cli_required_true(cli_cell) is profile["requires_cli"], (
-            f"{key} CLI-required projection drifted: {cli_cell!r}"
-        )
-        source_cell = next(cell for col, cell in row.items() if "source" in col)
-        if profile["install_url"]:
-            assert profile["install_url"] in source_cell, (
-                f"{key} official source lacks {profile['install_url']}"
-            )
-        else:
-            assert _plain(source_cell), f"{key} official source cell is empty"
+    header, rows = _support_matrix_table(doc)
+    assert header is not None and rows is not None, (
+        "support matrix table not found in supported-agent-tools.md"
+    )
+    errors = _matrix_row_projection_errors(header, rows)
+    assert errors == [], "\n".join(errors)
 
-    ai_lines = [line for line in doc.splitlines() if "--ai" in line]
-    assert any(
-        all(key in line for key in OFFICIAL)
-        and all(
-            line.index(OFFICIAL[i]) < line.index(OFFICIAL[i + 1])
-            for i in range(len(OFFICIAL) - 1)
-        )
-        for line in ai_lines
-    ), "supported-agent-tools.md lacks an --ai syntax line in canonical six-key order"
+    ai_sequences = [
+        tokens
+        for line in doc.splitlines()
+        if "--ai" in line
+        for tokens in [_ai_key_tokens_from_line(line)]
+        if tokens is not None
+    ]
+    assert OFFICIAL in ai_sequences, (
+        "supported-agent-tools.md lacks an --ai syntax line in canonical six-key order: "
+        f"{ai_sequences!r}"
+    )
+
+
+def test_docs_matrix_guard_turns_red_on_new_removed_or_reordered_keys():
+    doc = (ROOT / "docs" / "reference" / "cli" / "supported-agent-tools.md").read_text(
+        encoding="utf-8"
+    )
+    header, rows = _support_matrix_table(doc)
+    assert _matrix_row_projection_errors(header, rows) == []
+
+    extra = [dict(row) for row in rows]
+    extra_row = dict(rows[-1])
+    extra_row["key"] = "`extra`"
+    extra_row["name"] = "Extra Tool"
+    extra.append(extra_row)
+    assert _matrix_row_projection_errors(header, extra), "new key did not turn guard red"
+
+    assert _matrix_row_projection_errors(header, rows[:-1]), (
+        "removed key row did not turn guard red"
+    )
+
+    reordered = [dict(rows[0]), dict(rows[2]), dict(rows[1])] + [
+        dict(row) for row in rows[3:]
+    ]
+    assert _matrix_row_projection_errors(header, reordered), (
+        "reordered key rows did not turn guard red"
+    )
+
+    duplicate_names = [dict(row) for row in rows]
+    duplicate_names[1]["name"] = duplicate_names[0]["name"]
+    assert _matrix_row_projection_errors(header, duplicate_names), (
+        "duplicate names did not turn guard red"
+    )
+
+    assert _matrix_row_projection_errors(header, rows, OFFICIAL + ["extra"]), (
+        "owner key-set drift did not turn the docs projection red"
+    )
+
+    good_line = (
+        "specify init <PROJECT_NAME> --ai "
+        "<codex|qodercli|deepseek-harness|hermes|qoder|qoder-ide>"
+    )
+    assert _ai_key_tokens_from_line(good_line) == OFFICIAL
+    for bad_line in (
+        "specify init <PROJECT_NAME> --ai <codex|qodercli|deepseek-harness|hermes|qoder-ide|qoder>",
+        "specify init <PROJECT_NAME> --ai <codex|qodercli|deepseek-harness|hermes|qoder>",
+        "specify init <PROJECT_NAME> --ai <codex|qodercli|deepseek-harness|hermes|qoder|qoder-ide|extra>",
+    ):
+        assert _ai_key_tokens_from_line(bad_line) != OFFICIAL, bad_line
 
 
 def test_docs_pages_deleted_added_and_qoder_dsh_tables_present():

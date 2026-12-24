@@ -1,0 +1,175 @@
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_deepseek_harness_contract.py tests/contract/test_qoder_family_render_contract.py tests/contract/test_render_trigger_cli.py tests/contract/test_agent_render.py tests/contract/test_agent_render_migration.py tests/contract/test_agent_support_set_contract.py tests/contract/test_agent_surface_docs.py tests/contract/test_agent_chain_guards.py tests/contract/test_qoder_command_frontmatter.py tests/contract/test_tool_mapping.py tests/contract/test_capability_matrix_contract.py tests/contract/test_codex_init_contract.py tests/contract/test_hermes_init_contract.py tests/contract/test_checklist_gate.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_skills_symlink_regression.py tests/contract/test_surface_interface_contract.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_migrate_engine_contract.py tests/contract/test_tools_inventory_ownership.py tests/contract/test_tools_domain.py tests/contract/test_shared_reference_rewrite.py tests/contract/test_prompt_adherence_owner.py tests/contract/test_glossary_mechanism.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_instructions_size_budget.py tests/contract/test_instructions_budget_superagent_section.py tests/contract/test_agent_specific_config_skills.py tests/contract/test_mirror_root_guard.py tests/unit/test_qoder_bootstrap.py tests/unit/test_ai_tools_support_matrix.py tests/unit/test_tier_classification.py tests/unit/test_core_workspace_asset_preservation.py tests/unit/test_init_summary_tiers.py tests/unit/test_ensure_symlink.py tests/unit/test_cli_frontmatter_body.py tests/unit/test_cli_toml_command_render.py tests/unit/test_codex_command_generation.py tests/unit/test_sanitize_checks_migration.py tests/unit/test_sanitize_checks_index.py tests/unit/test_migrate_planner.py tests/unit/test_surface_interface_check.py tests/integration/test_ai_tools_init_all_assistants.py tests/integration/test_ai_tools_multi_assistant_coexistence.py tests/integration/test_ai_tools_instruction_preservation.py tests/integration/test_ai_tools_refresh_isolation.py tests/integration/test_ai_tools_repeat_run_idempotence.py tests/integration/test_ai_tools_validation_summary.py tests/integration/test_ai_tools_partial_core_repair.py tests/integration/test_hermes_init.py tests/integration/test_shared_dir_install.py tests/integration/test_specify_gitignore_install.py tests/integration/test_init_agents.py tests/integration/test_persistent_agent_lifecycle.py tests/integration/test_sanitize_us2.py -q
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..........................................F............................. [ 15%]
+........................................................................ [ 30%]
+.................F...................................................... [ 45%]
+........................................................................ [ 61%]
+....................................................................F.F. [ 76%]
+...................................................F.................... [ 91%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+__________________ test_every_template_has_short_description ___________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_every_template_has_short_description():
+        templates = sorted(TEMPLATES_DIR.glob("*.md"))
+        assert templates, "no command templates found"
+        for template in templates:
+            match = SHORT_DESCRIPTION_RE.search(template.read_text(encoding="utf-8"))
+            assert match, f"{template.name} missing frontmatter short-description"
+            value = match.group(1).strip()
+            assert value, f"{template.name} has empty short-description"
+>           assert len(value) <= 50, (
+                f"{template.name} short-description exceeds 50 chars: {value!r}"
+            )
+E           AssertionError: research.md short-description exceeds 50 chars: '深度调研——SDD 模式经 study-code 研读自身项目；独立模式按问题选择 study-code / study-kb / study-online'
+E           assert 78 <= 50
+E            +  where 78 = len('深度调研——SDD 模式经 study-code 研读自身项目；独立模式按问题选择 study-code / study-kb / study-online')
+
+tests/contract/test_qoder_command_frontmatter.py:36: AssertionError
+____ test_framework_map_registers_the_owner_document_and_the_reading_entry _____
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_framework_map_registers_the_owner_document_and_the_reading_entry():
+        assert FRAMEWORK_MAP.is_file(), "shared/definitions/framework-map.md is absent"
+        text = FRAMEWORK_MAP.read_text(encoding="utf-8")
+>       assert ".specify/shared/definitions/prompt-adherence-definitions.md" in text, (
+            "the framework map carries no row for the owner document's installed path (C-033)"
+        )
+E       AssertionError: the framework map carries no row for the owner document's installed path (C-033)
+E       assert '.specify/shared/definitions/prompt-adherence-definitions.md' in '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+tests/contract/test_prompt_adherence_owner.py:542: AssertionError
+________________ test_skills_use_installed_absolute_shared_form ________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_skills_use_installed_absolute_shared_form():
+        """Sibling skills reference shared docs via the installed-absolute shared path.
+    
+        Scans every markdown file in a skill, not just SKILL.md: the references/ files ship
+        into `.specify/skills/<name>/` too, and a bare `shared/<type>/` path there is just as
+        unresolvable in a client project. Scanning only the top-level file left three of them
+        undetected while the test was red for an unrelated reason.
+        """
+        import re
+    
+        offenders = []
+        scanned = 0
+        bare = re.compile(r"(?<![\w./])shared/(" + "|".join(SHARED_TYPES) + r")/")
+        for f in _iter_files("skills/**/*.md"):
+            scanned += 1
+            text = f.read_text(encoding="utf-8")
+            if bare.search(text):
+                offenders.append(str(f.relative_to(ROOT)))
+        assert scanned > 100, (
+            f"only {scanned} skill markdown files scanned — the glob looks truncated, which "
+            f"would let an empty offender list pass without proving anything"
+        )
+>       assert not offenders, f"skills must use .specify/shared/<type>/ form: {offenders}"
+E       AssertionError: skills must use .specify/shared/<type>/ form: ['skills/internal/analyze-artifacts/SKILL.md', 'skills/internal/analyze-artifacts/references/validation-and-report.md', 'skills/internal/run-agent/SKILL.md', 'skills/internal/run-agent/references/dispatch-preflight.md', 'skills/internal/create-checklist/SKILL.md', 'skills/external/sdd-loop-driver/references/dispatch-recipes.md', 'skills/external/sdd-loop-driver/references/stage-prompts.md']
+E       assert not ['skills/internal/analyze-artifacts/SKILL.md', 'skills/internal/analyze-artifacts/references/validation-and-report.md'...d', 'skills/internal/create-checklist/SKILL.md', 'skills/external/sdd-loop-driver/references/dispatch-recipes.md', ...]
+
+tests/contract/test_shared_reference_rewrite.py:105: AssertionError
+____________________ test_shared_reference_targets_resolve _____________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_shared_reference_targets_resolve():
+        """Every shared/<type>/<f>.md reference resolves to an existing source document."""
+        import re
+    
+        missing = []
+        pattern = re.compile(r"shared/(" + "|".join(SHARED_TYPES) + r")/([a-z0-9-]+\.md)")
+        scanned = 0
+        for f in _iter_files(
+            "templates/commands/*.md",
+            "templates/skills-template.md",
+            "skills/*/*/SKILL.md",
+        ):
+            scanned += 1
+            for subdir, name in pattern.findall(f.read_text(encoding="utf-8")):
+                if not (ROOT / "shared" / subdir / name).exists():
+                    missing.append((str(f.relative_to(ROOT)), f"{subdir}/{name}"))
+        assert scanned >= 26, f"only {scanned} files scanned — a vacuous glob proves nothing"
+>       assert not missing, f"references resolve to missing shared docs: {missing}"
+E       AssertionError: references resolve to missing shared docs: [('skills/internal/debt-audit/SKILL.md', 'definitions/one-source-of-truth.md')]
+E       assert not [('skills/internal/debt-audit/SKILL.md', 'definitions/one-source-of-truth.md')]
+
+tests/contract/test_shared_reference_rewrite.py:125: AssertionError
+______________ test_adding_hermes_preserves_existing_specify_core ______________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6177814110>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37090/popen-gw3/test_adding_hermes_preserves_e0')
+ai_tools_resource_path = PosixPath('/tmp/pytest-of-agent/pytest-37090/popen-gw3/test_adding_hermes_preserves_e0/resource')
+
+    def test_adding_hermes_preserves_existing_specify_core(
+        monkeypatch, tmp_path: Path, ai_tools_resource_path: Path
+    ):
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: ai_tools_resource_path)
+    
+        project_path = tmp_path / "demo"
+        copy_local_templates(project_path, "codex", "sh")
+    
+        core_files = [
+            project_path / ".specify" / "memory" / "constitution.md",
+            project_path / ".specify" / "memory" / "features.md",
+        ]
+>       before = {str(path): _sha256(path) for path in core_files}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_hermes_init.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_hermes_init.py:60: in <dictcomp>
+    before = {str(path): _sha256(path) for path in core_files}
+                         ^^^^^^^^^^^^^
+tests/integration/test_hermes_init.py:14: in _sha256
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-37090/popen-gw3/test_adding_hermes_preserves_e0/demo/.specify/memory/constitution.md')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-agent/pytest-37090/popen-gw3/test_adding_hermes_preserves_e0/demo/.specify/memory/constitution.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+FAILED tests/contract/test_prompt_adherence_owner.py::test_framework_map_registers_the_owner_document_and_the_reading_entry
+FAILED tests/contract/test_shared_reference_rewrite.py::test_skills_use_installed_absolute_shared_form
+FAILED tests/contract/test_shared_reference_rewrite.py::test_shared_reference_targets_resolve
+FAILED tests/integration/test_hermes_init.py::test_adding_hermes_preserves_existing_specify_core
+5 failed, 465 passed, 8 warnings in 12.46s
+# failed-name list written: .specify/specs/138-agent-support-rebalance/test-evidence/pkg4-targeted-failed-names.txt (5 entries) passes=1

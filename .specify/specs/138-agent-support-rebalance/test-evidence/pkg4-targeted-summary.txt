@@ -1,0 +1,12 @@
+# pkg4 targeted test summary (2026-12-24)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <57 modules> --workers 4 --names-out test-evidence/pkg4-targeted-failed-names.txt -q
+result: 5 failed, 465 passed (exit 1)
+failed names (5, all pre-existing in test-evidence/baseline-failed.txt):
+  - tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+  - tests/contract/test_prompt_adherence_owner.py::test_framework_map_registers_the_owner_document_and_the_reading_entry
+  - tests/contract/test_shared_reference_rewrite.py::test_skills_use_installed_absolute_shared_form
+  - tests/contract/test_shared_reference_rewrite.py::test_shared_reference_targets_resolve
+  - tests/integration/test_hermes_init.py::test_adding_hermes_preserves_existing_specify_core
+new failures vs baseline-failed.txt: 0 (see pkg4-new-failures.txt)
+required guard subset result (T049/T052): 40 passed (test_agent_support_set_contract.py + test_agent_surface_docs.py)
+mirror/regen checks: sync-mirrors.py --check rc 0; regen-command-copies.py --check rc 0 (see pkg4-checks.txt)

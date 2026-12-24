@@ -1,0 +1,70 @@
+# pkg4 checks evidence — Feature 138 (implement T041–T052), 2026-12-24
+# All commands run from the feature worktree; tests only via scripts/bash/run-tests.sh (no --full).
+
+## T041 alias generator closed set
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agent_support_set_contract.py -k "alias_generator" --serial -q
+result: 1 passed (alias generator creates only AGENTS.md/QODER.md/HERMES.md/.qoder aliases; no removed aliases; no skills directory links)
+mirror: python3 scripts/python/sync-mirrors.py --check -> rc 0
+
+## T042 sanitize/research/setup lists
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agent_support_set_contract.py -k "sanitize_compat" --serial -q
+result: 1 passed (COMPAT_SYMLINKS 8 entries; COMPAT_SYMLINK_EXPECTATIONS exact targets; research exclusion 6 entries; no removed alias tokens)
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_sdd_project_setup_skill.py tests/unit/test_sanitize_checks_migration.py tests/unit/test_sanitize_checks_index.py tests/integration/test_sanitize_us2.py --workers 4 -q
+result: 52 passed
+note: skills/external/sdd-house-keeping/scripts/{logical-framework,mechanism-inventory}.py kept in byte-parity with sdd-project-setup copies (test_sdd_house_keeping_skill.py::test_inventory_script_parity_with_setup_copy); added to EAS via minor PLAN-EDIT.
+
+## T043 shared live docs
+mirror: python3 scripts/python/sync-mirrors.py --write --only shared/workflow/agent-configuration.md --only shared/workflow/symlink-model.md --only shared/definitions/agent-definitions.md --only shared/definitions/tool-definitions.md --only shared/definitions/prompt-adherence-definitions.md --only shared/definitions/dogfooding-definitions.md -> 6 files synced
+check: python3 scripts/python/sync-mirrors.py --check -> rc 0
+result: tests/contract/test_agent_surface_docs.py passed; no removed product tokens in updated shared docs.
+
+## T044/T050/T051 docs convergence
+removed pages: docs/reference/cli/{claude-code,github-copilot,opencode}.md; docs/reference/skills/{claude,copilot}.md (git rm)
+added pages: docs/reference/cli/{deepseek-harness,qoder,qoder-ide}.md (present)
+matrix: six rows in official order codex,qodercli,deepseek-harness,hermes,qoder,qoder-ide; columns Key/Name/Tier/Agent folder/CLI required/Official source; Qoder differences table; DSH sources/assumptions table; --ai syntax line token order verified.
+guard result: tests/contract/test_agent_support_set_contract.py docs guards passed; test_qoder_family_render_contract.py migration-docs guard passed; test_deepseek_harness_contract.py docs guard passed.
+
+## T045 glossary conflict record
+command: python3 .specify/scripts/python/glossary-utils.py --action detect-conflict --canonical "Qwen Code CLI" --variants "qwen,qwen-code,qwen cli"
+rc: 0
+output: {"conflict": true, "kind": "same-term-diff-meaning", "collidesWith": ["Qwen Code CLI"]}
+.gitignore/glossary: .specify/glossary.md untouched (git diff -- .specify/glossary.md empty; no Qoder Desktop / DeepSeek Harness entries added)
+evidence: .specify/specs/138-agent-support-rebalance/test-evidence/glossary-conflict.txt updated (pending-user-confirmation / 待用户确认 preserved)
+
+## T046 command templates + Qoder agent re-render
+templates pre-converged: templates/commands/{agents,instructions,tools}.md
+regen command: python3 scripts/python/regen-command-copies.py  (script declares no --write option; default mode regenerates in place)
+regen check: python3 scripts/python/regen-command-copies.py --check -> OK, rc 0
+render: render_agents_for_tool(repo_root, "qodercli") -> rendered=39 backups=[] unmapped_agents=39
+unmapped distinct keys: disable-model-invocation, display-color, run-turn-budget, user-invocable
+manifest: .specify/agents/.render-manifest.json entries=39 tool=qodercli; hashes match all 39 outputs
+grep: no "maxTurns" or "^color:" in .qoder/agents/*.agent.md (39 files)
+source correction: removed stale "tools/maxTurns" wording from .specify/agents/instances/dogfood-executor.agent.md (renderer source; never hand-edited .qoder/agents); added to EAS via minor PLAN-EDIT.
+
+## T047 dogfooding removals
+removed: 183 tracked paths via git rm: CLAUDE.md, .claudeignore, .copilotignore, .claude/agents (25), .claude/commands (33), .claude/project_rules.md, .claude/skills, .github/agents (25), .github/prompts (33), .github/copilot-instructions.md, .github/skills, .opencode/agents (25), .opencode/command (33), .opencode/instructions.md, .opencode/skills
+preserved: .claude/settings.local.json, .qoder/settings.local.json, .qoder/{agents,commands,project_rules.md,rules/instructions.md,skills}, root AGENTS.md/QODER.md/HERMES.md
+no .bak/.orig copies created.
+
+## T048 CLI help/defaults/check
+changes: init docstring adds Qoder Desktop example; --ai help / --ignore-agent-tools help / default codex / check six keys already six-key (pkg2/pkg3)
+guard result: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agent_support_set_contract.py -k "init_help or specify_check or interactive_default or rejects_invalid or help_names" --serial -q -> 13 passed
+
+## T049 guard defect fix + cross-assert hardening
+fixed guard defect (from pkg3 ANOMALY): tests/contract/test_agent_support_set_contract.py::test_supported_agent_tools_matrix_projects_owner_six_rows_in_order no longer uses unsatisfiable substring index; it parses --ai key tokens with a delimiter-aware regex (_ai_key_tokens_from_line) and asserts the exact canonical six-key token list.
+strengthened:
+  - test_profile_cross_asserts_owner_config_and_derived_tables: AGENT_CONFIG/get_assistant_profile cross-checked against _ASSISTANT_TIERS/_ASSISTANT_COMMAND_DIRS/_ASSISTANT_EXTENSIONS/_ASSISTANT_ARG_FORMATS/_SKILLS_SYMLINK_ASSISTANTS + unique names + Qoder family folder exception.
+  - test_docs_matrix_guard_turns_red_on_new_removed_or_reordered_keys: mutation sensitivity for new key / removed row / reordered rows / duplicate names / owner key-set drift / reordered or extra --ai tokens.
+  - tests/contract/test_agent_surface_docs.py: support matrix cross-asserts owner profiles & exact columns; docs projection pointer to AGENT_CONFIG.
+guard result: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agent_support_set_contract.py tests/contract/test_agent_surface_docs.py --workers 4 -q -> 40 passed
+
+## T052 templates/mirrors/instruction refresh
+templates: plan-template.md per-tool path examples updated; tools.md/skills-template.md removed-product examples converged; instructions-template.md six-key Supported Agents + DSH facts + alias model; templates/claudeignore-template deleted (+ mirror .specify/templates/claudeignore-template deleted); session.md/vscode-settings.json/configure_vscode_settings/codexignore-template retained
+scanners: scripts/python/seal-utils.py FACTORY_DOC_ROOTS and scripts/python/surface-interface-check.py TOOL_COPY_DIRS updated to current dirs (legacy read-only tolerance kept for old client fixtures)
+mirror sync: python3 scripts/python/sync-mirrors.py --write -> all pairs byte-identical; --check -> rc 0
+command copies: python3 scripts/python/regen-command-copies.py (in-place) -> 1 tool, 3 files updated; --check -> OK rc 0
+instruction refresh: bash scripts/bash/generate-instructions.sh -> rc 0; .specify/instructions.md 44634 B within 45056 B budget; section reconcile already carried all template sections
+live instructions: six keys present; no removed product tokens; supported alias model updated
+
+## PLAN-EDIT (minor)
+PLAN-EDIT: .specify/specs/138-agent-support-rebalance/plan.md — Expected Artifact Set +5 rows (`.specify/agents/instances/dogfood-executor.agent.md` source wording cleanup; `skills/external/sdd-house-keeping/scripts/{logical-framework,mechanism-inventory}.py` parity copies + `.specify/skills/...` mirrors) and test-evidence/eas-snapshot-2839deb8e.txt member list regenerated (398→403, list_sha256 a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3); 分类=minor (bookkeeping only; no design/FR/SC/contract change).

@@ -236,6 +236,10 @@ tests/                                       # 81 pinned-test updates + 4 new gu
 | `.specify/skills/sdd-project-setup/scripts/logical-framework.py` | feature-delivery | modify | 镜像 |
 | `skills/external/sdd-project-setup/scripts/mechanism-inventory.py` | feature-delivery | modify | 指令文件清单受支持别名（如需） |
 | `.specify/skills/sdd-project-setup/scripts/mechanism-inventory.py` | feature-delivery | modify | 镜像 |
+| `skills/external/sdd-house-keeping/scripts/logical-framework.py` | feature-delivery | modify | 与 sdd-project-setup 副本 parity（instruction 候选集六键收敛） |
+| `.specify/skills/sdd-house-keeping/scripts/logical-framework.py` | feature-delivery | modify | 镜像（external→flat） |
+| `skills/external/sdd-house-keeping/scripts/mechanism-inventory.py` | feature-delivery | modify | 与 sdd-project-setup 副本 parity（compat 清单受支持别名收敛） |
+| `.specify/skills/sdd-house-keeping/scripts/mechanism-inventory.py` | feature-delivery | modify | 镜像（external→flat） |
 | `README.md` | feature-delivery | modify | Supported AI Agents 六键 |
 | `docs/tutorials/installation.md` | feature-delivery | modify | 支持列表/`--ai` 示例/agent surface 描述 |
 | `docs/tutorials/quickstart.md` | feature-delivery | modify | 支持列表/示例/初始化说明/agent 路径 |
@@ -261,6 +265,7 @@ tests/                                       # 81 pinned-test updates + 4 new gu
 | `docs/reference/agents/command-and-skills.md` | feature-delivery | modify | approved providers/agent dir 收敛 |
 | `.specify/instructions.md` | feature-delivery | modify | 生成/刷新（六键 + 受支持别名模型） |
 | `.specify/agents/.render-manifest.json` | feature-delivery | modify | 39 entries（28→39）+ tool/rendered_at 更新 |
+| `.specify/agents/instances/dogfood-executor.agent.md` | feature-delivery | modify | dogfood source wording cleanup（去除旧 maxTurns 字段提法；重渲染前置） |
 | `.qoder/agents/dogfood-executor.agent.md` | feature-delivery | modify | 重渲染共享字段（无 maxTurns/color；manifest 记录） |
 | `.qoder/agents/framework-engineer.agent.md` | feature-delivery | modify | 重渲染共享字段（无 maxTurns/color；manifest 记录） |
 | `.qoder/agents/reporter.agent.md` | feature-delivery | modify | 重渲染共享字段（无 maxTurns/color；manifest 记录） |

@@ -1,0 +1,12 @@
+# Qoder agent re-render evidence (T046, 2026-12-24)
+tool=qodercli
+rendered=39
+backups=[]
+manifest_entries=39
+manifest_tool=qodercli
+manifest_keys_match_target_files=True
+manifest_hashes_match_output=True
+grep_maxTurns_in_qoder_agents=0
+grep_color_frontmatter_in_qoder_agents=0
+agents_files_changed=39
+commands_copies_changed=3 (speckit.agents.md, speckit.instructions.md, speckit.tools.md)

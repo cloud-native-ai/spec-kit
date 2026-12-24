@@ -1,11 +1,11 @@
 # Expected Artifact Set snapshot — 138-agent-support-rebalance
 # Source: .specify/specs/138-agent-support-rebalance/plan.md § Expected Artifact Set
-# Frozen allowed-delta referent for requirements.md SC-011 ②; regenerated at analyze repair-r2 to match plan.md § Expected Artifact Set (C-07: .copilotignore delete member added; 397 -> 398 members).
+# Frozen allowed-delta referent for requirements.md SC-011 ②; regenerated at analyze repair-r2 to match plan.md § Expected Artifact Set (C-07: .copilotignore delete member added; 397 -> 398 members); implement pkg4 minor PLAN-EDIT: +5 members (398 -> 403: dogfood-executor source wording + sdd-house-keeping script parity/mirrors).
 source_commit: fcb367021
 # source_commit = pre-repair base; regenerated in the same repair-r2 commit as the plan.md EAS edit.
 source_path: .specify/specs/138-agent-support-rebalance/plan.md
-member_count: 398
-list_sha256: 2839deb8edf7b3f19542ea282962ed4657e4e543074e13151abc448513c7396b
+member_count: 403
+list_sha256: a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3
 # list_sha256 = SHA-256 of the member lines below (listed order, each LF-terminated).
 # Recompute: awk '/^members:$/{f=1;next} f' <this-file> | sha256sum
 members:
@@ -68,6 +68,10 @@ skills/external/sdd-project-setup/scripts/logical-framework.py
 .specify/skills/sdd-project-setup/scripts/logical-framework.py
 skills/external/sdd-project-setup/scripts/mechanism-inventory.py
 .specify/skills/sdd-project-setup/scripts/mechanism-inventory.py
+skills/external/sdd-house-keeping/scripts/logical-framework.py
+.specify/skills/sdd-house-keeping/scripts/logical-framework.py
+skills/external/sdd-house-keeping/scripts/mechanism-inventory.py
+.specify/skills/sdd-house-keeping/scripts/mechanism-inventory.py
 README.md
 docs/tutorials/installation.md
 docs/tutorials/quickstart.md
@@ -93,6 +97,7 @@ docs/reference/agents/templates-and-agents.md
 docs/reference/agents/command-and-skills.md
 .specify/instructions.md
 .specify/agents/.render-manifest.json
+.specify/agents/instances/dogfood-executor.agent.md
 .qoder/agents/dogfood-executor.agent.md
 .qoder/agents/framework-engineer.agent.md
 .qoder/agents/reporter.agent.md
