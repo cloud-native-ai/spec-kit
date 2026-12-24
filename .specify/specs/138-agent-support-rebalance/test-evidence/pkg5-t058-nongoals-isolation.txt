@@ -1,0 +1,47 @@
+# T058 — hard non-goals and isolation boundaries (2026-12-24)
+# run_id: r20261224T025726Z-138a · base: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+
+## Isolation and git-workflow boundaries
+- push: no upstream configured for branch 138-agent-support-rebalance
+  (`git rev-parse --abbrev-ref '@{u}'` -> "尚未给分支 '138-agent-support-rebalance' 设置上游");
+  `git for-each-ref --contains HEAD refs/remotes` -> 0 refs; no push performed in pkg5.
+- branch: `git branch --show-current` = 138-agent-support-rebalance (unchanged since worktree creation);
+  no branch switch performed.
+- worktrees: `git worktree list` -> exactly 2 entries (main repo master 9c5b6398f + this worktree
+  cc48e6013 [138-agent-support-rebalance]); no worktree create/delete performed.
+- main repo / other worktrees / state spine: all pkg5 writes used paths inside this worktree;
+  `git diff --name-only base -- .specify/state` -> 0; state spine file is outside the worktree
+  (`/storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md`,
+  stat mtime 2026-12-24 15:37:33 +0800, owned by the driving loop, read-only for this executor);
+  no main-repo write command was executed.
+- historical rewrite: T057 hist_other_count=0; existing feature details other than 138 diff=0;
+  .specify/features.md diff has exactly 2 hunks (header Last Updated, 138 row).
+
+## Support-set / architecture non-goals
+- seventh official key: none — `AGENT_CONFIG` has 6 keys; guard
+  tests/contract/test_agent_support_set_contract.py::test_official_support_set_is_the_closed_six_key_order passed.
+- no half-support/implicit alias for removed keys: init/render-agents rejection guards passed in T054
+  run (`test_init_rejects_invalid_ai_values_before_any_write`, `test_init_removed_key_without_ignore_flag_is_still_rejected_zero_write`,
+  `test_render_agents_legal_values_and_rejections_exit_2_zero_write`, `test_qoder_desktop_init_does_not_run_cli_check`).
+- no second support table/registry/database/service/scheduler/cache/persistent index/third-party dependency:
+  * `pyproject.toml` diff vs base = 0 (no dependency change; requires-python ">=3.8" unchanged)
+  * `AGENT_CONFIG = {` definition count = 1; `_OFFICIAL_ASSISTANT_KEYS = [` definition count = 1
+  * top-level directories: `comm -13 <base dirs> <HEAD dirs>` = empty (no unregistered top-level dir)
+  * guard docs-matrix projection (`test_supported_agent_tools_matrix_projects_owner_six_rows_in_order`,
+    `test_docs_matrix_guard_turns_red_on_new_removed_or_reordered_keys`) passed.
+- non-support adapter behaviour unchanged: T057 nonsupport_diff_count=0; representative non-support
+  tests 93 passed / 1 pre-existing baseline failure (test_execution_config_engine.py line 93).
+- no `/speckit.*` template semantics/section change: `git diff base -- templates/commands/` heading
+  changes = 0; changed files limited to expected templates/commands/{agents,instructions,tools}.md.
+- no new resident instructions top-level section: H2 heading list of `.specify/instructions.md`
+  base blob vs current = identical (diff empty -> H2_IDENTICAL; size 44634 B <= 45056 B budget).
+- no unrelated docs rewrite: 22 changed docs/README paths all in plan EAS (deleted 5 pages, added 3,
+  updated pages listed in T060; T061 closure classifies every path).
+- no runtime network: added lines in src/specify_cli/__init__.py matching requests./urlopen/urllib./
+  httpx/socket./http:// = 0.
+- Python >=3.8 and CLI syntax compatibility: pyproject requires-python >=3.8 unchanged (target-version
+  py38); `python3 -m py_compile src/specify_cli/__init__.py` rc 0; CLI parameter names unchanged
+  (`init` / `render-agents` guard tests and help guards passed).
+
+## Result
+PASS — no non-goal violated; isolation boundary checks recorded.

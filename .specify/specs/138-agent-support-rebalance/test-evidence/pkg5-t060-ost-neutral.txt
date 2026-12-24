@@ -1,0 +1,52 @@
+# T060 — One Source of Truth, closed sets and client-neutral writing (2026-12-24)
+# run_id: r20261224T025726Z-138a
+
+## One Source of Truth (owner + projections)
+- owner definitions in src/specify_cli/__init__.py:
+  AGENT_CONFIG = {...} definition count 1; _OFFICIAL_ASSISTANT_KEYS = [...] definition count 1;
+  derived tables each defined once: _ASSISTANT_COMMAND_DIRS(742), _ASSISTANT_EXTENSIONS(752),
+  _ASSISTANT_COMMAND_FRONTMATTER(764), _ASSISTANT_ARG_FORMATS(767), _SKILLS_SYMLINK_ASSISTANTS(982),
+  _ASSISTANT_TIERS(992), _INSTRUCTIONS_FILE_MAP(1343).
+- docs projections point at owner / are checked against owner:
+  docs/reference/cli/supported-agent-tools.md:7 "The authoritative list lives in `AGENT_CONFIG` and ...";
+  docs/reference/skills/sdd-project-setup.md:21 "official six-key set; owner: AGENT_CONFIG";
+  templates/instructions-template.md:298 six keys + owner pointer to AGENT_CONFIG in src/specify_cli/__init__.py.
+  guard tests passed in T054 run:
+  test_supported_agent_tools_matrix_projects_owner_six_rows_in_order,
+  test_docs_matrix_guard_turns_red_on_new_removed_or_reordered_keys,
+  test_profile_cross_asserts_owner_config_and_derived_tables,
+  test_derived_command_and_metadata_tables_are_closed_sets.
+- support matrix in docs has exactly six rows in owner order (lines 25-32): codex, qodercli,
+  deepseek-harness, hermes, qoder, qoder-ide; Qoder difference table and DSH sources/assumption table present.
+
+## Closed sets / wording / comprehension / neutrality
+- Closed-Set Claims: scope-closure statements live in feature-ref §8 / quickstart S-9 / C-46 and
+  use an explicit enumerated allowed delta set (EAS snapshot members + spec-subtree evidence +
+  lifecycle + wrap-up + plan EAS updates/deletes/adds); no undefined aggregate "其余/未受影响"
+  in feature-ref §8. ("其余" occurrences at feature-ref lines 25/114 are unrelated notes, not closure claims.)
+- User-Facing Comprehension: rejection messages carry input verbatim + reason + canonical six-key list
+  (init exit 1 zero-write; render-agents BadParameter exit 2 zero-write) — guard tests passed; docs use
+  readable tables/source/assumption notes; glossary conflict recorded pending user confirmation.
+- Bilingual Expression: docs/shared/templates keep existing bilingual patterns (17 of 37 changed
+  docs/shared/template files contain both CJK and Latin; English-only per-tool reference pages follow
+  existing sibling page convention); new shared support docs retain bilingual headers/terms.
+- client-neutral scan (added lines in changed shipped files under src/ templates/ shared/ scripts/
+  skills/ agents/): 1 hit — `src/specify_cli/__init__.py` added internal comment
+  `# Removed assistant products retired by the support-set rebalance (Feature 138).`;
+  consistent with pre-existing source comments (Feature 022/044/074/078/105/113 comments present in the
+  same file), not user-facing output. docs/README added 1 hit: deepseek-harness.md dated research
+  record pointer `.specify/specs/138-agent-support-rebalance/test-evidence/external-facts-2026-12-24.txt`;
+  docs are development docs (not shipped) and 16 existing docs files already reference
+  `.specify/specs/<feature>/` records; no client-facing contract table copied.
+- Directory Governance: no new top-level directory vs base (comm diff empty); all new/changed files
+  stay under existing `.specify/specs/138-agent-support-rebalance/`, template/shared/scripts/skills/docs
+  trees; temporary root `.specify/.tmp/` ignored and cleaned.
+- Glossary per C-13: `.specify/glossary.md` diff vs base = 0; `DeepSeek Harness`/`Qoder Desktop`/
+  `Qoder IDE` entries = 0; conflict record `test-evidence/glossary-conflict.txt` present (pending
+  user confirmation; proposed replacement recorded; origin=user/confirmed preserved).
+- docs page set: 5 removed pages absent, 3 new pages present; 22 docs/README paths changed per plan;
+  guard test tests/contract/test_agent_support_set_contract.py::test_docs_pages_deleted_added_and_qoder_dsh_tables_present passed.
+
+## Result
+PASS — single owner + projection checks; glossary conflict handled without overwrite; no unregistered
+top-level directory; two neutral-scan observations documented with precedent.

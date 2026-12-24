@@ -1,0 +1,57 @@
+# T057 — historical records read-only and non-support adapter boundary (2026-12-24)
+# run_id: r20261224T025726Z-138a · base: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+
+## 1. Historical records untouched
+command:
+  git diff --name-only 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 -- \
+    .specify/specs .specify/archive .specify/history .specify/knowledge docs/reference/history \
+    | grep -v '^\.specify/specs/138-agent-support-rebalance/'
+reading: hist_other_count=0 (empty)
+directories: .specify/specs/.archive ABSENT; .specify/archive EXISTS; .specify/history EXISTS;
+  .specify/knowledge EXISTS; docs/reference/history EXISTS (all unchanged vs base)
+existing feature details: git diff --name-only base -- .specify/features | grep -v 138 detail | wc -l = 0
+existing feature rows: .specify/features.md diff vs base has exactly 2 hunks (header Last Updated + 138 row);
+  022/123/124/128/131/135/136/137 rows unchanged; 132 data rows retained.
+guard test passed in T054 run: tests/contract/test_agent_support_set_contract.py::
+  test_structural_invariants_and_historical_paths_are_untouched
+
+## 2. Removed three keys boundary scan (changed live surfaces + negative guards)
+scope: changed files under src/ templates/ shared/ scripts/ skills/ agents/ docs/ README.md
+tokens: (claude|copilot|opencode) word-boundary, case-insensitive, existing files only
+hits (3 files):
+  - src/specify_cli/__init__.py: 13 occurrences, all inside the sanctioned OBSOLETE-ASSET-REGISTRY
+    region (lines 791..946: _REMOVED_ASSISTANT_KEYS / _LEGACY_COMMAND_LAYOUTS /
+    _LEGACY_COMPAT_SYMLINKS / _LEGACY_RENDERED_AGENT_PREFIXES)
+  - scripts/python/sanitize-utils.py: 2 occurrences in a pre-existing comment about
+    absence-of-work glob pathspecs (unchanged by 138; git diff shows only COMPAT list removals)
+  - scripts/python/surface-interface-check.py: 2 occurrences in LEGACY_SCAN_COPY_DIRS
+    (read-only tolerance for old client workspaces; comment states "never generated, never a support claim")
+negative-guard tests (expected):
+  tests/contract/test_agent_support_set_contract.py: 48 removed-token occurrences (negative assertions)
+  tests/contract/test_legacy_asset_cleanup_contract.py: 69 removed-token occurrences (legacy cleanup fixtures/guards)
+  test_deepseek_harness_contract.py: 0; test_qoder_family_render_contract.py: 0
+live docs current changed files: 0 removed-token occurrences.
+
+## 3. Non-support adapters retain behavior and are not official-support evidence
+command:
+  git diff --name-only 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 -- \
+    skills/internal/manage-agents skills/internal/archive-session scripts/js/better-harness \
+    scripts/python/history-utils.py scripts/python/evidence-utils.py scripts/python/exec-quant.py \
+    scripts/python/execution-config.py shared/declarations/facts/executor-enumeration-roots.yaml
+reading: nonsupport_diff_count=0 (no source/behaviour change)
+representative test run:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_agent_env_config_contract.py tests/contract/test_execution_config_engine.py \
+    --workers 4 -q
+  result: 93 passed, 1 failed — tests/contract/test_execution_config_engine.py::
+    TestErrorsAndWarnings::test_warning_surface_is_json_and_stderr, which is present in
+    baseline-failed.txt line 93 (pre-existing, not new); rc=1
+  focused run: tests/contract/test_agent_env_config_contract.py -> 11 passed rc 0
+not presented as official support: docs updated support matrix/list covers only six keys;
+  manage-agents/archive-session/better-harness continue to serve host-adapter roles only
+  (FR-006/A-18 retention; guard tests in T054 passed).
+
+## Result
+PASS — historical records read-only; removed keys confined to sanctioned obsolete registry,
+negative guards, read-only legacy scan tolerance and a pre-existing comment; non-support adapter
+sources unchanged and behavior matches baseline.

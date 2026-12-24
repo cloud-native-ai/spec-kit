@@ -1,0 +1,39 @@
+# T059 — external facts discipline and Q-03 trigger (2026-12-24)
+# run_id: r20261224T025726Z-138a
+
+## Evidence record
+`ls .specify/specs/138-agent-support-rebalance/test-evidence/external-facts-*`
+-> only `external-facts-2026-12-24.txt` (single dated baseline; no new dated evidence created in pkg5).
+File records official URLs + access date 2026-12-24 for DeepSeek Harness product page/dev docs/subsystems
+and Qoder three product pages + docs.qoder.com pages; explicitly states research prototype
+(`/storage/project/cloud-native-ai/dsh-superagent-prototype`) is not official authority and vendor prose
+is not copied verbatim.
+
+## Docs source/date/verified vs Assumption coverage (measured)
+file: urls / "2026-12-24" / Assumption|假设 / verified|已核实
+  docs/reference/cli/deepseek-harness.md: 12 / 19 / 9 / 15
+  docs/reference/cli/qoder.md: 10 / 16 / 3 / 8
+  docs/reference/cli/qoder-cli.md: 20 / 13 / 4 / 10
+  docs/reference/cli/qoder-ide.md: 11 / 16 / 3 / 9
+  docs/reference/cli/supported-agent-tools.md: 12 / 32 / 9 / 30
+  README.md: 7 / 2 / 1 / 2
+  docs/tutorials/installation.md: 23 / 2 / 1 / 3
+  docs/reference/skills/qoder.md: 0 / 0 / 0 / 0 (stub; key line updated to `qodercli`; no product facts claimed)
+prototype mentions in docs/README/templates/shared/scripts/skills: 0 files
+(`grep -rln dsh-superagent-prototype` -> none).
+guard tests passed in T054 run:
+  test_deepseek_harness_contract.py::test_dsh_docs_record_sources_assumptions_and_prototype_exclusion
+  test_qoder_family_render_contract.py::test_qoder_migration_docs_and_difference_tables
+  test_agent_support_set_contract.py::test_docs_pages_deleted_added_and_qoder_dsh_tables_present
+
+## Q-03 disposition and trigger
+requirements.md line 365: `**Q-03** ... **Disposition**: deferred` with trigger:
+new dated evidence file `test-evidence/external-facts-<YYYY-MM-DD>.txt` on official updates
+(Qoder Desktop project instructions convention, DSH default instruction candidates/project agent/ignore/
+command dir, Qoder CLI binary naming); conflict with pinned ruling -> fast-fail reopen clarify/change,
+no silent re-judgement. research.md/plan.md/C-44 carry the same deferred/trigger pointer.
+No fabricated facts / no prototype as authority: docs cite URLs/dates/Assumption labels; prototype
+mentions zero; guard checks prototype/local-path exclusion.
+
+## Result
+PASS — dated official source discipline holds; Q-03 stays deferred with trigger; no new evidence file.
