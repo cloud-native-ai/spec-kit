@@ -9,18 +9,18 @@
 
 ## Summary
 
-将 Spec Kit 官方代理支持集从旧六键（claude/codex/qoder/opencode/hermes/copilot）再平衡为新六键 `codex`、`qodercli`、`deepseek-harness`、`hermes`、`qoder`、`qoder-ide`（Tier1：codex/qodercli；Tier2：其余四键）：移除 opencode/GitHub Copilot/Claude 并在所有入口写入前拒绝旧键或未知 key；以枚举式框架自产规则清理/归档升级遗留物（四类 legacy，init 与 migrate 同源，绝不删目录/用户文件，候选保留项按 path+reason 非阻塞上报，非候选用户文件/目录零触碰且不进入报告）；按官方来源与显式假设边界新增 DeepSeek Harness（`.dsh/`、requires_cli False、`.dsh/skills/speckit-<stem>/SKILL.md` user-invocable bundle、arg_format None、annotated）；显式支持 Qoder 家族三产品（`qoder`=Qoder Desktop annotated、`qodercli`=Qoder CLI render/CLI 检查二进制 `qodercli`、`qoder-ide`=Qoder IDE render），共享 `.qoder/`、`.qoder/commands`、`.qoder/skills` 与 CLI/IDE 共享 `.qoder/agents`（仅共同字段 `name`/`description`/`model`/`tools`/`skills`，CLI 独有 `maxTurns`/`color` 计 unmapped）；收敛指令别名/镜像/文档/glossary/测试 pin/仓库 dogfooding 与范围闭合。设计以 `AGENT_CONFIG`/派生表为唯一 owner，复用既有 generate_commands / render_agents_for_tool / plan_obsolete_framework_asset_removals 引擎，不新增第二支持表、服务或依赖。
+将 Spec Kit 官方代理支持集从旧六键（claude/codex/qoder/opencode/hermes/copilot）再平衡为新六键 `codex`、`qodercli`、`deepseek-harness`、`hermes`、`qoder`、`qoder-ide`（Tier1：codex/qodercli；Tier2：其余四键）：移除 opencode/GitHub Copilot/Claude 并在所有入口写入前拒绝旧键或未知 key；以枚举式框架自产规则清理/归档升级遗留物（四类 legacy，init 与 migrate 同源，四类候选仅按门控 unlink 文件/链接（不删目录/候选外用户文件；既有 obsolete kinds 语义不变），候选保留项按 path+reason 非阻塞上报，非候选用户文件/目录零触碰且不进入报告）；按官方来源与显式假设边界新增 DeepSeek Harness（`.dsh/`、requires_cli False、`.dsh/skills/speckit-<stem>/SKILL.md` user-invocable bundle、arg_format None、annotated）；显式支持 Qoder 家族三产品（`qoder`=Qoder Desktop annotated、`qodercli`=Qoder CLI render/CLI 检查二进制 `qodercli`、`qoder-ide`=Qoder IDE render），共享 `.qoder/`、`.qoder/commands`、`.qoder/skills` 与 CLI/IDE 共享 `.qoder/agents`（仅共同字段 `name`/`description`/`model`/`tools`/`skills`，CLI 独有 `maxTurns`/`color` 计 unmapped）；收敛指令别名/镜像/文档/glossary/测试 pin/仓库 dogfooding 与范围闭合。设计以 `AGENT_CONFIG`/派生表为唯一 owner，复用既有 generate_commands / render_agents_for_tool / plan_obsolete_framework_asset_removals 引擎，不新增第二支持表、服务或依赖。
 
 ## Technical Context
 
 **Language/Version**: Python `>=3.8`（`pyproject.toml` 既有 `requires-python`；实测 Python 3 可用）；主源码 `src/specify_cli/__init__.py` 6424 行 / 245,484 字节。
 **Primary Dependencies**: 无新增第三方依赖；既有 `typer`/`rich`/`httpx[socks]`/`platformdirs`/`readchar`/`truststore` 不变；复用 `scripts/python/sync-mirrors.py`、`regen-command-copies.py`、`sanitize-utils.py`、`tests/` 唯一入口 `scripts/bash/run-tests.sh`。
 **Storage**: 文件系统/项目模板与 JSON render manifest（`.specify/agents/.render-manifest.json`）；无数据库/缓存/持久索引/第二注册表；legacy 注册表常量钉在 sanctioned `OBSOLETE-ASSET-REGISTRY` 区域。
-**Testing**: pytest 经唯一入口 `SPECKIT_PYTHON=<python> bash scripts/bash/run-tests.sh`；定向单节点/文件 `--serial`、一般小集 `--workers 4`，严禁 plan/requirements 阶段 `--full`；plan 阶段 docs-only E3 `not-run-docs-only`；新增 4 守卫 + 82 pinned-test 修改 + 4 删除 + 变异演练。
+**Testing**: pytest 经唯一入口 `SPECKIT_PYTHON=<python> bash scripts/bash/run-tests.sh`；定向单节点/文件 `--serial`、一般小集 `--workers 4`，严禁 plan/requirements 阶段 `--full`；plan 阶段 docs-only E3 `not-run-docs-only`；新增 4 守卫 + 81 pinned-test 修改 + 5 删除 + 变异演练。
 **Target Platform**: POSIX/Linux 开发宿主（CLI 跨平台 Python 3.8+）；目标项目表面跨 macOS/Windows/Linux 文档口径；不联网运行时。
 **Project Type**: single（框架源 + 同仓 `.specify/` 运行时投影，two hats；发布物 `templates/`/`shared/`/`scripts/`/`skills/`/`src/`）。
 **Performance Goals**: 无吞吐指标；确定性/幂等优先（重复 init/render 逐字节一致、排序列表、零网络、CLI 校验零写）。
-**Constraints**: 写入前拒绝（精确大小写敏感、不归一化）；cleanup 仅 unlink 文件/链接（绝不删目录/用户文件，永触碰 Qoder 共享面）；唯一 owner `AGENT_CONFIG`/派生表；镜像不手改；历史 dated 档案只读；不 push/不切分支/不建删 worktree/不写主仓/不写状态脊；Python >=3.8 与既有 CLI 语法兼容；文档事实带官方来源/2026-12-24 或 Assumption；文档不复制 vendor 正文、不引入新常驻 instructions 顶层节。
+**Constraints**: 写入前拒绝（精确大小写敏感、不归一化）；四类新增 legacy 候选 cleanup 仅 unlink 文件/链接（绝不删目录/候选外用户文件，永不新增 `.qoder/` 清理；既有 obsolete kinds 含目录删除语义不变）；唯一 owner `AGENT_CONFIG`/派生表；镜像不手改；历史 dated 档案只读；不 push/不切分支/不建删 worktree/不写主仓/不写状态脊；Python >=3.8 与既有 CLI 语法兼容；文档事实带官方来源/2026-12-24 或 Assumption；文档不复制 vendor 正文、不引入新常驻 instructions 顶层节。
 **Scale/Scope**: 22 FR / 11 SC / 12 Shared Strings / 20 Assumptions / 3 contracts 48 clauses / 12 entities / 16 invariants / 20 validation rules / 10 quickstart scenarios；六键支持集；模板 3 修改 + canonical 33 stems（DSH 33 bundles）；文档 CLI 7→7 页（4 修改 + 3 新增，删 3；per-tool 6 页）+ skills 13→11 + 其他 ~12 页；仓库 dogfooding 删除 183 路径 + `.qoder/agents` 39 重渲染 + `.qoder/commands` 3 重生成 + manifest 28→39 entries；测试 81 modify/4 create/5 delete；镜像 shared 153 / scripts 147 / templates 23 / skills 540+163 / agents 20 对。
 
 ## Constitution Check
@@ -34,7 +34,7 @@
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | 全部 22 FR / 11 SC 追溯至本 plan + `feature-ref.md` §3/§4 与 contracts C-01…C-48；`research.md` 实测支撑 |
 | II | Feature-Centric Development | ✅ Pass | Feature 138 既有行/详情同趟 `Draft → Planned`、Total Features 132 不变；022/136/137 等只读不改（C-42） |
 | III | Intent-Driven Development | ✅ Pass | 5 条承重决策 T-001…T-005（三产品键/DSH bundle/旧键拒绝/枚举清理/共享字段）按 decision-tension owner 记录反题、证据、代价与重开条件 |
-| IV | Test-First & Contract-Driven Implementation | ✅ Pass | 3 契约 C-01…C-48 先行；4 新守卫 + 82 pin 同趟更新 + 4 删除 + 变异演练（C-39/C-40）；实现先红后绿 |
+| IV | Test-First & Contract-Driven Implementation | ✅ Pass | 3 契约 C-01…C-48 先行；4 新守卫 + 81 pin 同趟更新 + 5 删除 + 变异演练（C-39/C-40）；实现先红后绿 |
 | V | AI Agent Integration Standards | ✅ Pass | 官方支持集关闭为六键（C-01/C-02）；`AGENT_CONFIG` 是唯一 owner 且覆盖旧名册（原则自身规定 code 优先）；未知/removed 拒绝（C-31…C-33） |
 | VI | Continuous Quality & Observability | ✅ Pass | 版本/迁移说明/文档更新；无 `.bak`（C-48）；根因修复落在生成器/引擎/守卫（C-09/C-18/C-39）；不加投机功能（C-43） |
 | VII | Specification-Plan-Task-Implementation Workflow | ✅ Pass | 本阶段止于 Planned（不落 Implemented，C-42）；E3 `not-run-docs-only`；Pre-Status-Flip 未触发；既有行不回退 |
@@ -101,15 +101,15 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **expected_sacrifice**: SC-002 Source ↓ 被移除 key 的既有自动化调用将立即失败并需迁移；旧 `render-agents --ai qoder` 工作流也被拒绝；错误消息/文档/测试需覆盖每种拒绝路径。
 - **revision_trigger**: 若下游发布政策要求弃用窗口或官方用户请求兼容 shim，且已有日期化记录裁决 → 重开评估带过期时间的显式告警别名（仍保持 owner 六键闭集与测试），不得改为静默映射。
 
-### T-004 — 枚举式摘要/清单门控的框架自产清理（绝不删目录/用户文件），而不是宽泛清扫或仅交给用户
+### T-004 — 枚举式门控的框架自产清理（四类 legacy 候选仅 unlink 文件/链接、不删目录/候选外用户文件），而不是宽泛清扫或仅交给用户
 
-- **decision**: 升级遗留物仅在既有 obsolete 决策函数中按四类枚举候选（`removed-command`/`removed-compat-symlink`/`removed-ignore-file`/`removed-rendered-agent`）与严格条件（普通文件/期望 symlink 目标/退役模板摘要/ manifest 哈希）判定，init 只 unlink 文件/链接、migrate archive-first；落在四类候选路径/类别但未通过各自门控的保留/冲突项（摘要不符/清单哈希不符/链接目标不符/形态不符）按闭集 reason 上报，枚举候选路径之外的任意用户文件/目录零触碰且不进入报告；init 与 migrate 共用同源决策（C-34…C-38、C-48）。
+- **decision**: 升级遗留物仅在既有 obsolete 决策函数中按四类枚举候选（`removed-command`/`removed-compat-symlink`/`removed-ignore-file`/`removed-rendered-agent`）与严格条件（普通文件/期望 symlink 目标/退役模板摘要/ manifest 哈希）判定，对四类 legacy 候选 init 只 unlink 文件/链接、migrate archive-first（既有 obsolete kinds 保持既有语义，含 `obsolete-skill-dir` 目录删除）；落在四类候选路径/类别但未通过各自门控的保留/冲突项（摘要不符/清单哈希不符/链接目标不符/形态不符）按闭集 reason 上报，枚举候选路径之外的任意用户文件/目录零触碰且不进入报告；init 与 migrate 共用同源决策（C-34…C-38、C-48）。
 - **antithesis**: 宽泛按目录/后缀清扫（删除整个 `.claude/`、`.github/prompts`、`.opencode/` 或所有 `speckit.*` 文件），或完全不做自动清理而只给手动迁移指南；当旧目录被相信完全由框架产生且希望一步清空时宽泛方案更简单，或当担心误删时手动方案最安全。
 - **binding_constraints**:
   - pole_a: FR-005/SC-003 要求升级时旧框架产物被清理/归档而不留半支持，且候选保留/冲突项在 init attention/preserved 与 migrate plan/receipt 点名；不能静默遗漏。
-  - pole_b: 候选路径未过门控项、枚举候选之外的任意用户内容与目录本身、以及 Qoder 共享 `.qoder/` 表面必须零触碰；任何删除都不能超出枚举的框架自产范围（宪法质量/安全边界）。
-- **discriminating_evidence**: 构造夹具含未改动四类 legacy 候选、候选路径上手改 rendered agent 与形态/目标不符项、枚举候选之外的任意用户文件与目录、以及 Qoder 产物，执行 init cleanup 或 migrate dry-run/apply：选定方案只移除/归档未改动枚举项，候选保留/冲突项以 `digest-mismatch`/`manifest-hash-mismatch`/`symlink-target-mismatch`/`wrong-type` 出现在报告，非候选用户文件/目录与 Qoder 产物不变且不入报告；宽泛清扫方案会把用户文件或目录/手改文件删除（夹具断言红）。结果二值（候选保留项完整且报告含 path+reason、非候选零触碰且零报告 / 误删或漏报）。
-- **expected_sacrifice**: SC-003 Source ↓ 一些实际由框架产生但内容被修改的遗留物（如仓库自身 `.claudeignore` 与退役模板摘要不一致）会被 init 保留、需显式清理；实现/测试需维护四类枚举、摘要常量与双报告列表，复杂度高于宽泛删除。
+  - pole_b: 候选路径未过门控项、枚举候选之外的任意用户内容与目录本身、以及 Qoder 共享 `.qoder/` 表面（新增 legacy 清理范围）必须零触碰，既有 obsolete kinds 按 C-36 保持既有范围与语义；任何删除都不能超出枚举的框架自产范围（宪法质量/安全边界）。
+- **discriminating_evidence**: 构造夹具含通过各自门控的四类 legacy 候选（含内容手改但形态合规的 `removed-command` 仍按精确路径自产）、候选路径上手改 rendered agent 与形态/目标不符项、枚举候选之外的任意用户文件与目录、以及 Qoder 产物，执行 init cleanup 或 migrate dry-run/apply：选定方案只移除/归档通过各自门控的枚举项，候选保留/冲突项以 `digest-mismatch`/`manifest-hash-mismatch`/`symlink-target-mismatch`/`wrong-type` 出现在报告，非候选用户文件/目录与 Qoder 产物不变且不入报告；宽泛清扫方案会把用户文件或目录/手改文件删除（夹具断言红）。结果二值（候选保留项完整且报告含 path+reason、非候选零触碰且零报告 / 误删或漏报）。
+- **expected_sacrifice**: SC-003 Source ↓ 摘要/哈希门控类中一些实际由框架产生但内容被修改的遗留物（如仓库自身 `.claudeignore` 与退役模板摘要不一致）会被 init 保留、需显式清理；实现/测试需维护四类枚举、摘要常量与双报告列表，复杂度高于宽泛删除。
 - **revision_trigger**: 若实测升级中大量框架自产遗留物因摘要/形态不符被保留导致旧支持残留不可接受，或官方迁移政策允许更强清理 → 经 dated 证据修订 `OBSOLETE-ASSET-REGISTRY` 枚举清单（可新增摘要/精确路径），不得退回通配/目录删除。
 
 ### T-005 — 共享 `.qoder/agents` 只发共同字段、CLI 独有字段计 unmapped，而不是按 CLI 全量渲染
@@ -162,7 +162,7 @@ README.md                                    # supported agents list six-key
 .specify/agents/.render-manifest.json        # 39 entries after re-render
 .claude/settings.local.json, .qoder/settings.local.json  # retained local settings
 # removed dogfooding roots: CLAUDE.md, .claudeignore, .copilotignore, .claude/{agents,commands,project_rules.md,skills}, .github/{agents,prompts,copilot-instructions.md,skills}, .opencode/*
-tests/                                       # 82 pinned-test updates + 4 new guards + 4 removed-only deletes; fixtures/conftest
+tests/                                       # 81 pinned-test updates + 4 new guards + 5 removed-only deletes; fixtures/conftest
 .specify/features/138-agent-support-rebalance.md  # lifecycle carrier Draft -> Planned
 .specify/features.md                         # 138 row Draft -> Planned; Total Features 132 unchanged
 ```

@@ -83,7 +83,7 @@
 
 - 每个输出文件恰一条 entry（workspace-relative POSIX path）；共享 `.qoder/agents` 不重复登记；`qodercli`/`qoder-ide` 渲染同一文件逐字节一致、交替/重复幂等、无虚假 backup（仅当与 manifest 记录哈希不一致即用户手改时 backup-then-refresh）。
 - `tool`/`rendered_at` 为信封字段，不计入逐字节幂等断言；渲染输出内容不含二者。
-- 当移除/归档 legacy rendered agent 时删除对应 entry；文件已不存在的陈旧 entry 在写入型 cleanup/apply 静默清理；候选路径被保留（手改/形态不符）文件的 entry 保留。
+- 当移除/归档 legacy rendered agent 时删除对应 entry；文件已不存在的陈旧 entry 在写入型 cleanup/apply 静默清理；候选路径被保留（哈希不符或形态不符）的 rendered agent 文件 entry 保留。
 - Repo dogfooding 现状：28 entries（`.qoder/agents/*` 28）；39 个定义文件重渲染后 39 entries（新增 11 个 unlisted observer 126…136）。
 
 ### E-07 — Legacy Artifact & Decision Report（升级遗留物与决策报告）
@@ -154,7 +154,7 @@ closed set（FR-014）：
 | I-05 | DSH 命令表面仅为 `.dsh/skills/speckit-<stem>/SKILL.md` 目录包；frontmatter 恰三字段；description 来源唯一；正文 `$ARGUMENTS` 原样 + 固定说明；无伪造 `.dsh/commands`/`.dshignore`/`.dsh/skills` link；arg_format None；重复生成逐字节幂等；coverage 100% | FR-007, FR-008, SC-004 |
 | I-06 | Qoder `qodercli`/`qoder-ide` 共享 `.qoder/agents` 渲染仅共同字段 `name`/`description`/`model`/`tools`/`skills`；`maxTurns`/`color` 不写入并计 unmapped；unmapped 键名排序去重报告；双键输出逐字节一致、交替/重复幂等、manifest 每文件一条 | FR-010, FR-011, SC-005 |
 | I-07 | `render-agents` 合法值恰 `{qodercli,qoder-ide}`；`qoder`/`codex`/`hermes`/`deepseek-harness` 以及 removed/unknown 以 BadParameter exit 2 拒绝且零写；`render_agents_for_tool` 仅对 supported annotated 零统计跳过；unknown 抛错 | FR-004, FR-007, FR-010, FR-011, SC-002, SC-004 |
-| I-08 | 遗留物候选恰为 E-07 四类枚举；移除列表 `{path,kind}` 与保留列表 `{path,reason}` 按路径确定性排序且不依赖 ai_assistant；候选路径未过各自门控项（摘要不符/清单哈希不符/链接目标不符/形态不符）一律保留并按闭集 reason 上报；枚举候选之外的用户文件/目录零触碰且不进入报告；Qoder 共享面零触碰 | FR-005, SC-003 |
+| I-08 | 遗留物候选恰为 E-07 四类枚举；移除列表 `{path,kind}` 与保留列表 `{path,reason}` 按路径确定性排序且不依赖 ai_assistant；候选路径未过各自门控项（摘要不符/清单哈希不符/链接目标不符/形态不符）一律保留并按闭集 reason 上报；枚举候选之外的用户文件/目录零触碰且不进入报告；Qoder 共享面在新增 legacy 候选枚举中零触碰（不新增 `.qoder/` 候选）；既有 obsolete kinds 含目录删除语义按 C-36 不变 | FR-005, SC-003 |
 | I-09 | init 与 migrate 共用同一决策函数；migrate dry-run 零写、apply archive-first、候选保留项非阻塞点名（path+reason）、幂等；既有 obsolete 资产范围/语义不变 | FR-005, SC-003 |
 | I-10 | 指令别名闭集仅含受支持面（E-09）；旧别名不创建/不期望；sanitize/research 清单同步；别名目标为 canonical `.specify/instructions.md` / `.specify/skills` | FR-014, SC-007 |
 | I-11 | 仓库 dogfooding 删除集仅框架自产旧产品产物；保留 `.claude/settings.local.json`/`.qoder/settings.local.json`/Qoder 产物/受支持根别名；`.qoder/agents` 重渲染无旧字段且 manifest 完整；`.specify/instructions.md` 六键口径；镜像零漂移且不手改 | FR-015, SC-007 |
@@ -175,7 +175,7 @@ closed set（FR-014）：
 | V-05 | 默认项与 help/check：`_OFFICIAL_ASSISTANT_KEYS[0]=="codex"`；select_with_arrows default; `specify check` 输出仅六键；`--ai` help 不含 removed 键 | 守卫 | FR-002, FR-004, SC-002 |
 | V-06 | DSH 生成 bundle：每个 canonical stem 生成 `.dsh/skills/speckit-<stem>/SKILL.md`；frontmatter 恰 3 字段且 description 来自 short-description/description；非法 stem 失败；正文 marker+输入说明+`$ARGUMENTS` 原样；`{ARGS}` 空串；`__AGENT__` deepseek-harness；重复生成字节一致；无 `.dsh/commands`/`.dshignore`/`.dsh/skills`；coverage 100% | 守卫 + 夹具 | FR-007, FR-008, SC-004 |
 | V-07 | Qoder 共享 render：源 metadata 含 user-invocable/disable-model-invocation/run-turn-budget/display-color 时 qodercli/qoder-ide 输出不含 maxTurns/color/对应字段；`stats["unmapped"][slug]` 排序去重键名；CLI/init 输出 distinct 键名；退出 0；双键输出字节一致；重复/交替无新增 backup；manifest 每文件一条 | 守卫 | FR-011, SC-005 |
-| V-08 | 遗留物枚举：构造四类候选 + 候选保留冲突项 + 非候选用户文件/目录夹具，断言 removals 排序 `{path,kind}` 四 kind、preserved 排序 `{path,reason}` 四 reason 且仅覆盖候选路径未过门控项（非候选用户文件/目录零触碰且不入报告）、不存在/陈旧 manifest entry 清理、Qoder 共享面无候选 | 守卫 | FR-005, SC-003 |
+| V-08 | 遗留物枚举：构造四类候选 + 候选保留冲突项 + 非候选用户文件/目录夹具，断言 removals 排序 `{path,kind}` 四 kind、preserved 排序 `{path,reason}` 四 reason 且仅覆盖候选路径未过门控项（非候选用户文件/目录零触碰且不入报告）、不存在/陈旧 manifest entry 清理、Qoder 共享面无新增候选、既有 obsolete kinds 语义不变 | 守卫 | FR-005, SC-003 |
 | V-09 | init/migrate 同源与幂等：同一夹具上 init 删除集合 == migrate dry-run 计划集合（legacy 四类，archive-first）；apply 后 dry-run clean；二次 init removed 空；候选保留项持续上报且不 blocked（非候选用户文件/目录不变且不入报告）；migrate 无 detected surface 时 legacy 仍产生 | 守卫 + 集成 | FR-005, SC-003 |
 | V-10 | 别名闭集：临时项目运行 generate-instructions，恰创建受支持指令别名、不创建 removed 别名、不创建 skills 目录链接（`_SKILLS_SYMLINK_ASSISTANTS` 链接由 CLI 创建）；sanitize COMPAT 期望/research 排除清单等于 E-09；broken-symlink 检查按新清单工作 | 守卫 | FR-014, SC-007 |
 | V-11 | 仓库 dogfooding：被移除路径不存在；保留路径存在；`.qoder/agents` 39 文件无 maxTurns/color 且 manifest entries 覆盖全部；`.specify/instructions.md` 六键；镜像 `sync-mirrors --check` rc0；无旧 alias 符号链接 | 守卫 + 仓库检查 | FR-015, SC-007 |
@@ -200,7 +200,7 @@ closed set（FR-014）：
 | 输入 | 校验前 | 校验后/结果 | 副作用 |
 |---|---|---|---|
 | `init --ai <removed/unknown>` | 解析项目路径 | exit 1，消息含输入+removed/unknown+六键 | 零文件系统写（不创建目标目录/不复制/不建分支/不查 CLI）；`--ignore-agent-tools` 同 |
-| `init --ai <valid six>` | 通过校验 | 按 profile：requires_cli 检查（或跳过）→ 模板/命令/指令/ignore/skills link/渲染（render 模式）→ 清理 obsolete + legacy 报告 → 写 source stamp | 正常写入；不触碰目录外的用户文件；候选保留项非阻塞上报 |
+| `init --ai <valid six>` | 通过校验 | 按 profile：requires_cli 检查（或跳过）→ 模板/命令/指令/ignore/skills link/渲染（render 模式）→ 清理 obsolete + legacy 报告 → 写 source stamp | 正常写入；不触碰四类 legacy 候选路径之外的用户文件/目录（既有 obsolete kinds 按 C-36 不变）；候选保留项非阻塞上报 |
 | `render-agents --ai <removed/unknown/annotated>` | — | exit 2 BadParameter 消息含输入+原因+六键+合法 render | 零写；不创建 `.qoder/agents` |
 | `render-agents --ai qodercli|qoder-ide` | — | 成功渲染 `.qoder/agents/{slug}.agent.md`，unmapped + distinct 键名报告，exit 0 | 仅写目标/清单/必要时 backup；幂等 |
 | `copy_local_templates(unknown)` | — | KeyError 前抛 | 零 mkdir/复制 |
@@ -210,7 +210,7 @@ closed set（FR-014）：
 ### S3 — legacy cleanup / migrate 状态转换
 
 - 候选判定：候选路径存在且满足移除条件 → `removal`；候选路径存在但不满足 → `preserved(reason)`；不存在 → 无记录（manifest entry 存在且文件不存在 → 陈旧条目清理）；非候选路径的用户文件/目录不进入候选枚举（零触碰、零报告）。
-- init：仅 `unlink` 文件/symlink，永不删除目录/候选路径之外的用户文件/Qoder 表面；输出候选 preserved 行；二次运行 removals 为空。
+- init：对四类 legacy 候选仅 `unlink` 文件/symlink，不删除目录/候选路径之外的用户文件，不新增 Qoder `.qoder/` 清理；既有 obsolete kinds 按既有语义（含 `obsolete-skill-dir` 目录删除）不变；输出候选 preserved 行；二次运行 removals 为空。
 - migrate dry-run：同一决策集生成 `archive` items（dimension `migration-residue` 等），不写盘；候选 preserved 进 `notes`；无 detected surface 仍产出 legacy 候选。
 - migrate apply：archive-first（记录 recover 路径），移除 manifest entries；候选保留项不 blocked；apply 后 dry-run 无 legacy item（候选 preserved 仍上报/或按 notes 保留）。
 - 幂等：重复执行同一候选集结果稳定、无重复条目；排序确定。

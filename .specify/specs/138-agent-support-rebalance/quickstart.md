@@ -115,7 +115,7 @@ cd - >/dev/null
 
 ## S-6 — 遗留物清理/保留与 migrate 同源（route (b)）
 
-**前提**：(1) 夹具工作区含四类 legacy 候选（旧生成命令、七条期望目标 canonical symlink、`SHA-256 == a2320c…` 的 `.claudeignore`、manifest 登记且哈希未变的旧 rendered agent）、候选路径上手改的 rendered agent（`manifest-hash-mismatch`）、候选路径上形态或链接目标不符项（`wrong-type` / `symlink-target-mismatch`）、一个**不在四类候选枚举路径上**的用户文件与一个非候选目录、以及 `.qoder/` 共享产物；(2) `specify init --here --force` 或 `specify migrate --workspace <ws> --dry-run/--apply` 可在该夹具上运行（dry-run 必须零写）；(3) 退役模板摘要来自 base `9c5b6398` 的 `templates/claudeignore-template`（已钉在 OBSOLETE-ASSET-REGISTRY）。
+**前提**：(1) 夹具工作区含四类 legacy 候选（旧生成命令、七条期望目标 canonical symlink、`SHA-256 == a2320c…` 的 `.claudeignore`、manifest 登记且哈希未变的旧 rendered agent）、候选路径上手改的 rendered agent（`manifest-hash-mismatch`）、候选路径上形态或链接目标不符项（`wrong-type` / `symlink-target-mismatch`）、一个内容手改但路径与普通文件形态合规的旧生成命令（仍按 `removed-command` 精确路径/形态门控视为框架自产）、一个**不在四类候选枚举路径上**的用户文件与一个非候选目录、以及 `.qoder/` 共享产物；(2) `specify init --here --force` 或 `specify migrate --workspace <ws> --dry-run/--apply` 可在该夹具上运行（dry-run 必须零写）；(3) 退役模板摘要来自 base `9c5b6398` 的 `templates/claudeignore-template`（已钉在 OBSOLETE-ASSET-REGISTRY）。
 
 ```bash
 # 夹具由 tests/contract/test_legacy_asset_cleanup_contract.py 守卫构建（见 tests/fixtures/ai_tools_support.py）；
@@ -127,7 +127,7 @@ specify migrate --workspace .specify/.tmp/qs-138-legacy --dry-run --format json;
 (cd .specify/.tmp/qs-138-legacy && specify init --here --force --ai codex --ignore-agent-tools --no-git); echo "init_rc=$?"
 ```
 
-**期望**（route (b) 钉住于 `tests/contract/test_legacy_asset_cleanup_contract.py`）：dry-run JSON items 含与 init 删除集合同源的四类 legacy kind（evidence `#plan_obsolete_framework_asset_removals:<kind>`），无写盘；apply archive-first 后 receipt 有 recover 路径；候选路径保留/冲突项（摘要不符/手改哈希不符/链接目标不符/形态不符，按闭集 reason）在 init 输出（`<path> (<reason>)`）与 migrate `notes`（`legacy-preserved: <path> (<reason>)`）点名且不 blocked；不在候选枚举路径的用户文件与目录零触碰且不进入报告（无候选记录、无 reason）；apply 后再次 dry-run 无 legacy 条目（preserved notes 可继续存在）；Qoder `.qoder/` 产物零触碰；二次 init 删除候选为空；目录本身保留（仅文件/symlink 被 unlink/归档）；陈旧 manifest entry 静默清理。
+**期望**（route (b) 钉住于 `tests/contract/test_legacy_asset_cleanup_contract.py`）：dry-run JSON items 含与 init 删除集合同源的四类 legacy kind（evidence `#plan_obsolete_framework_asset_removals:<kind>`），无写盘；apply archive-first 后 receipt 有 recover 路径；候选路径保留/冲突项（摘要不符/手改哈希不符/链接目标不符/形态不符，按闭集 reason）在 init 输出（`<path> (<reason>)`）与 migrate `notes`（`legacy-preserved: <path> (<reason>)`）点名且不 blocked；不在候选枚举路径的用户文件与目录零触碰且不进入报告（无候选记录、无 reason）；apply 后再次 dry-run 无 legacy 条目（preserved notes 可继续存在）；Qoder `.qoder/` 产物在新增 legacy 清理下零触碰（既有 obsolete kinds 语义不变）；二次 init 删除候选为空；四类 legacy 候选路径上的目录/形态不符项保留（四类 legacy 清理仅文件/symlink 被 unlink/归档）；`removed-command` 仅按精确路径与普通文件形态门控（内容手改不影响移除/归档判定，无内容/摘要门控），`removed-ignore-file`/`removed-rendered-agent` 手改内容或哈希不符时保留上报；陈旧 manifest entry 静默清理。
 **Teardown**：`rm -rf .specify/.tmp/qs-138-legacy*`（S-10；覆盖 fixture 与 init 副本）。
 
 ## S-7 — 指令别名生成、仓库自用产物与镜像（route (b)）
@@ -160,24 +160,112 @@ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/sp
 python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage plan --spec-dir .specify/specs/138-agent-support-rebalance --repo .
 python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/138-agent-support-rebalance --repo . --json-out .specify/specs/138-agent-support-rebalance/test-evidence/overlap-plan.json
 python3 .specify/scripts/python/sync-mirrors.py --check
+python3 scripts/python/regen-command-copies.py --check
 python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:138-agent-support-rebalance"
 ```
 
-**期望（以 `test-evidence/plan-gates.txt` 记录的实际读数为准）**：`validate-requirements` status ok 0 error/0 warning；`clause_extract` 3 files 均为 `md-bold-closed`，clauses 14+16+18=48（C-01…C-48 连续）；`validate-decision-tensions` status ok 5 records；`pre-analyze-check --stage plan` decision=pass（errors 0；advisories 为 expected `missing-path`（计划中待创建/示例路径）与 `external-clause`（requirements 的 CL-01…CL-05 澄清编号，非契约条款命名空间），实际条数见 `plan-gates.txt`）；`overlap-check` decision=overlap（checked 120 / current_paths 19 / overlaps 132 = same 93 + nested 39，逐条裁决于 `feature-ref.md` §7）；`sync-mirrors --check` rc 0；`flow-class` execution / - / source=declaration rc 0。
+**期望（以 `test-evidence/plan-gates.txt` 记录的实际读数为准）**：`validate-requirements` status ok 0 error/0 warning；`clause_extract` 3 files 均为 `md-bold-closed`，clauses 14+16+18=48（C-01…C-48 连续）；`validate-decision-tensions` status ok 5 records；`pre-analyze-check --stage plan` decision=pass（errors 0；advisories 为 expected `missing-path`（计划中待创建/示例路径）与 `external-clause`（requirements 的 CL-01…CL-05 澄清编号，非契约条款命名空间），实际条数见 `plan-gates.txt`）；`overlap-check` decision=overlap（checked 120 / current_paths 19 / overlaps 132 = same 93 + nested 39，逐条裁决于 `feature-ref.md` §7）；`sync-mirrors --check` rc 0；`regen-command-copies --check` rc 0（`OK: all per-tool command copies match the source templates.`）；`flow-class` execution / - / source=declaration rc 0。
 **Teardown**：无（只读/证据写入规格子树）。
 
-## S-9 — 范围闭合与 EAS 快照复算（route (a)/(b)）
+## S-9 — 范围闭合、EAS 快照、verbatim 与结构不变量复算（route (a)/(b)）
 
 **前提**：(1) plan 产物与 `test-evidence/eas-snapshot-<sha>.txt` 已落盘；(2) 基线 `9c5b6398f784ecbb6fd8066d29ea4b632d539d79`；(3) 允许差异集按 `feature-ref.md` § Scope Closure 定义；`list_sha256` 为该快照成员行（`members:` 之后、LF 结尾）SHA-256。
+
+**route (a) — 只读复算（plan 阶段对当前变更集即可执行）**
 
 ```bash
 awk '/^members:$/{f=1;next} f' .specify/specs/138-agent-support-rebalance/test-evidence/eas-snapshot-*.txt | sha256sum
 git diff --name-only 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 | sort > .specify/.tmp/qs-138-changed
 git ls-files --others --exclude-standard | sort >> .specify/.tmp/qs-138-changed
 wc -l .specify/.tmp/qs-138-changed
+
+python3 - <<'PY'
+import fnmatch, hashlib, re, subprocess
+from pathlib import Path
+spec = Path(".specify/specs/138-agent-support-rebalance")
+snap_files = sorted((spec / "test-evidence").glob("eas-snapshot-*.txt"))
+assert len(snap_files) == 1, snap_files
+snap_lines = snap_files[0].read_text(encoding="utf-8").splitlines()
+expected_sha = next(l.split(":", 1)[1].strip() for l in snap_lines if l.startswith("list_sha256:"))
+members = snap_lines[snap_lines.index("members:") + 1:]
+members = [m for m in members if m]
+assert len(members) == int(next(l.split(":", 1)[1] for l in snap_lines if l.startswith("member_count:")))
+assert hashlib.sha256(("\n".join(members) + "\n").encode("utf-8")).hexdigest() == expected_sha
+eas = set(members)
+plan_text = (spec / "plan.md").read_text(encoding="utf-8")
+eas_section = re.search(r"### Expected Artifact Set\n(.*?)(?=\n### )", plan_text, re.S).group(1)
+plan_declared = set(re.findall(r"^\| `([^`]+)` \|", eas_section, re.M))
+assert plan_declared == eas, (len(plan_declared), len(eas))
+base = "9c5b6398f784ecbb6fd8066d29ea4b632d539d79"
+changed = subprocess.check_output(["git", "diff", "--name-only", base], text=True).splitlines()
+changed += subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard"], text=True).splitlines()
+spec_prefix = ".specify/specs/138-agent-support-rebalance/"
+def is_spec_evidence(p):
+    if not p.startswith(spec_prefix):
+        return False
+    rel = p[len(spec_prefix):]
+    if rel == "requirements.md":
+        return True
+    if rel.startswith(("checklists/", "test-evidence/", "notes/", "checkpoints/", "journal/")):
+        return True
+    if re.fullmatch(r"analyze-reports/round-[0-9]+/(report\.md|findings\.jsonl|digest\.json|round\.json)", rel):
+        return True
+    if rel in ("verification.md", "coverage-baseline.txt", "baseline-failed.txt", "review.md", "code-review.md"):
+        return True
+    return fnmatch.fnmatch(rel, "final-failed*.txt")
+def is_lifecycle_target(p):
+    return p in (".specify/features.md", ".specify/features/138-agent-support-rebalance.md")
+def is_wrapup_record(p):
+    return p.startswith((".specify/session/", ".specify/feedback/", ".specify/exec-quant/records/", ".specify/retention/closeout/"))
+cats, outside = {}, []
+for p in sorted(set(changed)):
+    if p in eas:
+        c = "eas-member"  # (1) EAS snapshot = mechanical export of plan EAS declared updates/deletes/adds
+    elif is_spec_evidence(p):
+        c = "spec-subtree-evidence"  # (2) spec-subtree evidence class
+    elif is_lifecycle_target(p):
+        c = "lifecycle-target"  # (3) lifecycle target class
+    elif is_wrapup_record(p):
+        c = "wrapup-record"  # (4) stage wrap-up record class
+    elif p in plan_declared:
+        c = "plan-eas-declared"  # (5) plan EAS declared existing-file updates/deletes/adds
+    else:
+        c = "outside"
+        outside.append(p)
+    cats[c] = cats.get(c, 0) + 1
+print(cats, "outside=" + str(len(outside)), outside)
+assert not outside, outside
+PY
+
+python3 - <<'PY'
+import hashlib, re
+from pathlib import Path
+line = next(l for l in Path(".specify/specs/138-agent-support-rebalance/requirements.md").read_text(encoding="utf-8").splitlines() if l.startswith("**Input**:"))
+payload = re.search(r'User description: "(.*)"\s*$', line).group(1)
+raw = payload.encode("utf-8")
+digest = hashlib.sha256(raw).hexdigest()
+print(f"Input payload: chars={len(payload)} bytes={len(raw)} sha256={digest}")
+assert len(payload) == 310 and len(raw) == 440 and digest == "e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a"
+PY
+
+git diff --name-only 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 -- .specify/specs ':!.specify/specs/138-agent-support-rebalance' .specify/archive .specify/history .specify/knowledge docs/reference/history
 ```
 
-**期望**：快照 `member_count` 与 `list_sha256` 一致（复算精确匹配）；变更集路径逐条落入允许集（plan 声明 + 规格子树证据 + 生命周期目标 + wrap-up 记录），允许集外路径数 0；结构不变量扫描（无 maxTurns/color 于共享 `.qoder/agents`、无 `.dsh/commands`/`.dshignore`、历史档案 `git diff` 为空）全部通过。该断言在 plan 阶段以“自身变更集”验证，在实现阶段以最终变更集复算。
+**route (a) 期望**：快照 `member_count` 与 `list_sha256` 一致（复算精确匹配，且快照成员 == plan EAS 声明集合）；变更集逐路径归类输出计数 `eas-member` + `spec-subtree-evidence` + `wrapup-record`（`lifecycle-target`/`plan-eas-declared` 可为 0，因 EAS 快照已机械含生命周期目标与 plan 声明类），`outside=0`；verbatim payload 打印 `chars=310 bytes=440 sha256=e7a4aa7e…` 且断言通过；历史档案 `git diff` 输出为空（口径见 `feature-ref.md` §8 第 4 项）。该断言在 plan 阶段以“自身变更集”验证，在实现阶段以最终变更集复算。
+
+**route (b) — 实现阶段最终树结构不变量与 registry 复算（plan 阶段 E3 `not-run-docs-only` 不运行 pytest；由 implement T064 执行）**
+
+```bash
+test "$(grep -c '^AGENT_CONFIG = ' src/specify_cli/__init__.py)" = 1
+test "$(grep -c '^_OFFICIAL_ASSISTANT_KEYS = ' src/specify_cli/__init__.py)" = 1
+! grep -nE 'maxTurns|^color:' .qoder/agents/*.agent.md
+test ! -e .dsh/commands && test ! -e .dshignore && echo DSH_NEGATIVE_OK
+python3 .specify/scripts/python/sync-mirrors.py --check
+python3 scripts/python/regen-command-copies.py --check
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_registry_completeness.py --serial
+```
+
+**route (b) 期望**：六键支持集唯一 owner 断言成立（`AGENT_CONFIG` 与 `_OFFICIAL_ASSISTANT_KEYS` 定义各 1 处）；共享 `.qoder/agents` 无 `maxTurns`/`color` 行（`grep` 无输出）；`DSH_NEGATIVE_OK`（无 `.dsh/commands`、无 `.dshignore`）；`sync-mirrors --check` rc 0 且 `regen-command-copies --check` rc 0（镜像与命令副本未手改）；`test_registry_completeness.py` 含 `test_c3_features_header_count_matches_rows` 通过（`**Total Features**: 132` == 132 数据行）。
 **Teardown**：`rm -f .specify/.tmp/qs-138-changed`（S-10）。
 
 ## S-10 — Teardown 与清理复算（route (a)）
