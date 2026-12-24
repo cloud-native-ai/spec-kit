@@ -257,6 +257,17 @@ this Skill's unit id, never a copy of the rules.
   (no `.specify/` at the working-directory root) the engine-backed section is NOT required: a
   self-contained gated reflection section is conformant, the dual-copy rule does not apply,
   and no registry/agent propagation repair should be attempted.
+- **Unregistered-unit exception** — in a Spec Kit deployment whose feedback-step doc declares
+  the embedded section *compiled, not hand-embedded* (`probe-utils.py --action compile-embeds`),
+  a target skill absent from the probe registry (`.specify/shared/definitions/probe-definitions.md`)
+  is **engine not-applicable**: do NOT hand-append a `## Feedback`/`## Wrap-up` section (that
+  violates the compiled-only rule), and do NOT edit the registry from inside a single-skill
+  loop (registry ownership is a framework-owner action outside the target's write boundary).
+  Record the not-applicable verdict in the loop report and, if engine coverage is desired,
+  surface "register `skill:<name>` then recompile" as an owner recommendation. The skill's own
+  existing gated wrap-up section (if any) remains its close-out contract. Observed 2026-12-24
+  (aone-workspace loop): the gate's Missing→append branch and the compiled-only rule conflict
+  for unregistered units; this branch resolves the conflict.
 
 ---
 
