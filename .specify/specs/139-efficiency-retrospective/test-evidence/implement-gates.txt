@@ -1,0 +1,72 @@
+# Implement Completion Gate readings — Feature 139 (T063 re-validation, pkg7)
+# Date: 2026-12-25 (UTC 2026-12-24T18:28Z)
+# Stage: implement (pkg7, T063) | Run: r20261224T151500Z-139a
+# Workspace: .specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+# HEAD at re-validation: 047fcd91c7bc2cf525563b956df8dfc806da9514 (implement entry stage_base 728f8857921d6367107f83b18b68f8e3c23691e3)
+# Base (scope closure referent): feae9889b6979aa201ec8d11babca171a2beb425
+
+## GATE-1 — related guard suite zero NEW failures vs recorded baseline
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py tests/contract/test_path_time_positioning_wiring.py --names-out .specify/specs/139-efficiency-retrospective/test-evidence/final-targeted-failed.txt --workers 4
+started_at: 2026-12-24T18:28:31Z
+finished_at: 2026-12-24T18:28:35Z
+exit_code=1
+result: 1 failed, 26 passed (pytest wall 1.64s; wrapper elapsed 3.54s)
+failed_names_file: .specify/specs/139-efficiency-retrospective/test-evidence/final-targeted-failed.txt (1 entry)
+failed_name: tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+baseline_file: .specify/specs/139-efficiency-retrospective/test-evidence/pre-change-targeted-baseline.txt (1 entry: same node)
+new_failed_names_command: LC_ALL=C comm -13 .specify/specs/139-efficiency-retrospective/test-evidence/pre-change-targeted-baseline.txt .specify/specs/139-efficiency-retrospective/test-evidence/final-targeted-failed.txt
+new_failed_names: 0 lines
+raw_capture: .specify/specs/139-efficiency-retrospective/test-evidence/final-targeted-run.txt
+us5_guard_check: .specify/specs/139-efficiency-retrospective/test-evidence/us5-guard-check.txt (new guard 18/18 pass incl. framework-map row; re-pinned test_framework_map_three_registration_rows pass; 26 passed / 1 baseline-attributed failed)
+GATE-1_verdict: PASS (zero new failures; the single exit-1 failure is the recorded pre-change baseline failure — notes/pre-change-measurements.md § T001; no new failure was introduced)
+
+## GATE-2 — every mirror obligation verified byte-identical
+command: diff -q scripts/python/retrospective-closure-check.py .specify/scripts/python/retrospective-closure-check.py → rc=0
+command: diff -q shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md → rc=0
+command: python3 .specify/scripts/python/sync-mirrors.py --check → rc=0
+reading: templates 22 / skills/external 540 / skills/internal 163 / agents 20 / scripts 148 / shared 153 byte-identical; 6 projections ok (bash-version-guard x3, python-version-bridge x3)
+baseline: plan record rc0 with scripts 147; the +1 scripts file is the declared new script + strict mirror pair (no NEW drift)
+GATE-2_verdict: PASS
+
+## GATE-3 — zero open task rows and deferred markers valid
+command: grep -cE '^- \[[ >]\]' .specify/specs/139-efficiency-retrospective/tasks.md → 0
+command: grep -cE '^- \[~\]' .specify/specs/139-efficiency-retrospective/tasks.md → 0
+command: grep -cE '^- \[~\] T[0-9]{3}.*<!-- deferred: .+ -->' .specify/specs/139-efficiency-retrospective/tasks.md → 0
+closed_rows: 65 (65/65)
+deferred_tasks= (empty in verification.md)
+GATE-3_verdict: PASS
+
+## GATE-4 — every final-path criterion pass and smoke record present
+SC-001..SC-009_status=pass count: 9/9 (final-path criteria)
+SC-010_status=pass (supporting); SC-011_status=pass (supporting)
+smoke_command occurrences: 1
+smoke_exit_code=0 occurrences: 1
+smoke_evidence_path occurrences: 1 → .specify/specs/139-efficiency-retrospective/test-evidence/smoke-run.txt (exists, 777 bytes, non-empty)
+smoke_run: exit_code=0, decision=pass, findings=0 (closure check on the feature bundle)
+GATE-4_verdict: PASS
+
+## GATE-5 — red-run record complete and valid
+(A) awk block scan: rc=0 (2 labeled blocks; each has all five keys exactly once; no key outside a red-run block)
+(B) red_run_exit_code: 2 total == 2 numeric non-zero (both 1)
+(C) red_run_failing_count: 2 total == 2 positive (18, 1)
+(D) red_run_evidence_path: both resolve to existing non-empty files (.specify/specs/139-efficiency-retrospective/test-evidence/red-run-new-guard.txt 34472 bytes; .specify/specs/139-efficiency-retrospective/test-evidence/red-run-repinned-framework-map.txt 3110 bytes)
+(E) red_run_command: 2 total == 2 non-empty
+RUN→READ: new-guard failing names 18 == count 18 (sorted, unique); re-pinned names 1 == count 1; labels name the same test sets as the claims
+GATE-5_verdict: PASS
+
+## GATE-6 — Gitignore Discipline two checkpoints recorded
+pre-write check-ignore (T060, before first `.specify/.tmp/qs-139-*` write): .specify/.tmp/qs-139-{valid,tamper,placeholder,placeholder-src,record,scope,reexam,conc} → all ignored, rc=0
+staging classification: see test-evidence/pkg7-gitignore-gate.txt (candidate set C: all intended, denied 0; rc=0; tasks-stage set recorded in tasks-gitignore-gate.txt)
+GATE-6_verdict: PASS
+
+## Retrospective closure check re-run (T063)
+command: python3 scripts/python/retrospective-closure-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --json --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json
+exit_code=0
+decision=pass
+findings=0
+measured: records=74, in_scope_specs=26, verdicts={effective:44, partially_effective:5, not_effective:1, not_evaluated:24}, disposition=repair-then-re-examine, repair_entries=5, gap_count=24
+checked_at=2026-12-24T18:28:34Z
+evidence_out: .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json
+
+## GATE-7 — record-based hard gate readings
+(pending T064 candidate-tree-C reading; appended after T064/T065 by pkg7)

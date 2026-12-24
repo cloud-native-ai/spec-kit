@@ -1,0 +1,1 @@
+tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible

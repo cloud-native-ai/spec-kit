@@ -1,0 +1,29 @@
+# Smoke run — Feature 139 (T061)
+# command: python3 scripts/python/retrospective-closure-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --json --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json
+# started_at: 2026-12-24T18:26:45Z
+# finished_at: 2026-12-24T18:26:45Z
+# elapsed_s: 0.05
+# exit_code: 0
+# stdout:
+{
+  "action": "check",
+  "decision": "pass",
+  "findings": [],
+  "measured": {
+    "records": 74,
+    "in_scope_specs": 26,
+    "verdicts": {
+      "effective": 44,
+      "partially_effective": 5,
+      "not_effective": 1,
+      "not_evaluated": 24
+    },
+    "disposition": "repair-then-re-examine",
+    "repair_entries": 5,
+    "gap_count": 24
+  },
+  "checked_at": "2026-12-24T18:26:45Z"
+}
+
+# stderr:
+
