@@ -81,8 +81,8 @@ python3 "${SKILL_HOME}/scripts/render-client.py" \
 - **职责只是搬运**：服务 URL 与 route 由调用方提供（endpoint 契约 owner 仍是 [self-deploy-render-service.md](self-deploy-render-service.md)）；客户端不猜端点、不做引擎编码、不做布局或渲染；`--body` 原字节发送，route 原样使用。
 - **有界与拒绝**：`--timeout` 1–120 s、`--max-bytes` 1 KiB–512 MiB；不跟随重定向、不支持凭据/cookie、不重试；输出与收据均拒绝覆盖；非 2xx、媒体类型/magic 不符或超限时不落盘。
 - **退出码**：`0` 已写入；`2` 参数错误；`3` preflight 不可用（停止渲染、不落盘）；`4` 请求/响应失败；`5` 输出/收据拒绝或不可写。
-- `--preflight-only` 供前门 Step 2.5 使用（单条命令替代复合 shell 行）；`--receipt` 只记 `transport`，其余四轴固定 `not_evaluated`——**收据不是验收**。
-- 服务不可达时按前门 Step 2.5 中断并提示自部署，不静默改用本地渲染。
+- `--preflight-only` 供前门 Step 2 Preflight 使用（单条命令替代复合 shell 行）；`--receipt` 只记 `transport`，其余四轴固定 `not_evaluated`——**收据不是验收**。
+- 服务不可达时按前门 Step 2 Preflight 中断并提示自部署，不静默改用本地渲染。
 
 ## 结果 manifest（每次交付一份，随产物同盘）
 

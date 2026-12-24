@@ -1,6 +1,6 @@
 # 语义与症状命中索引（draw-diagram 前门）
 
-> 语义卡确认后使用：选**正向策略指针 + 反向约束/坑**。这里只存路由，不复制知识正文；未命中不预读全量 `references/`。实际失败按真实症状补读下表对应段。
+> 语义卡确认后使用：选**正向策略指针 + 反向约束/坑**。这里只存路由，不复制知识正文；未命中不预读全量 `references/`。实际失败按真实症状补读下表对应段。表内 `scripts/…` 均相对本技能根（`${SKILL_HOME}/scripts/…`）；`references/types/<engine>/scripts/…` 相对该引擎层根。
 
 ## 高频语义命中
 
@@ -40,9 +40,9 @@
 | 回抽产物缺结构 / `dangling_relations` 非空 | [format-conversion.md](./format-conversion.md) §4 + `scripts/extract-ldm.py` | 先看 `source.unsupported`/`dangling_relations`；补节点=改语义须用户确认 |
 | 交互已声明但控件无效 / 动画冒充交互 | [semantic-model.md](./semantic-model.md) § 交互语义与验收 · [delivery-contract.md](./delivery-contract.md) § D7.3 | 逐 form 复现「输入 → 可见变化」；无头环境以代码证据口径并注明；动画不算交互 |
 | 用户评价 / 需要回用已处置评价单 | [evaluation-form.md](./evaluation-form.md) § 处置与回用 · [SKILL.md](../SKILL.md) `## Evaluation Form` | 无评价=未评价；不自动发送；评价记录不与 `## Feedback` 共用 run_id |
-| 某引擎语法/渲染报错 / 已知限制未回应 | `references/types/<engine>/best-practices/pitfalls.md` · `references/types/<engine>/<engine>.md`「已知限制与返修判据」 | 只加载选定引擎层；引擎渲染缺陷记入 `skill:draw-diagram` 反馈并点名 `engine` |
+| 某引擎语法/渲染报错 / 已知限制未回应 | 该引擎若有 `references/types/<engine>/best-practices/pitfalls.md` 读之（drawio 层无此目录），否则读 `references/types/<engine>/<engine>.md`「已知限制与返修判据」 | 只加载选定引擎层；引擎渲染缺陷记入 `skill:draw-diagram` 反馈并点名 `engine` |
 | 输出落点/归档位置不明 | [quality-gate.md](./quality-gate.md) § 结果 manifest | 落点由调用方/用户决定，本技能不硬编码；manifest 路径相对交付目录，拒绝绝对路径与 `..` |
-| 路由错配 / 矩阵缺口 / 技能自身待改进 | [self-improvement.md](./self-improvement.md) · `improve-skills` | 不手改运行态；合并无损性复核见 [merge-provenance.md](./merge-provenance.md) 首行 |
+| 路由错配 / 矩阵缺口 / 技能自身待改进 | [self-improvement.md](./self-improvement.md) · `improve-skills` | 不手改运行态；合并无损性复核见 [merge-provenance.md](./merge-provenance.md) 开头 Re-verify 段 |
 
 ## 命中与更新纪律
 

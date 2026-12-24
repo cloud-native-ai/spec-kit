@@ -1,6 +1,6 @@
 # 引擎层派发与回执契约（Dispatch & Receipt）
 
-> 前门（L1）分派引擎层执行单元（阶段 2 · 风格、比较模式的单引擎单元、格式转换目标侧）或与宿主技能接力时使用。本文件只定 **brief 最小字段、回执字段与前门消费 rubric**；验收判据与 manifest schema 的 owner 仍是 [quality-gate.md](./quality-gate.md)，交付形态 owner 仍是 [delivery-contract.md](./delivery-contract.md)，本文件不复写判据。
+> 前门（L1）分派引擎层执行单元（阶段 2 · 风格、比较模式的单引擎单元、格式转换目标侧）或与宿主技能接力时使用。本文件只定 **brief 最小字段、回执字段与前门消费 rubric**；验收判据与 manifest schema 的 owner 仍是 [quality-gate.md](./quality-gate.md)，交付形态 owner 仍是 [delivery-contract.md](./delivery-contract.md)，本文件不复写判据。文中 `scripts/…` 相对本技能根（`${SKILL_HOME}/scripts/…`）。
 
 ## 派发 brief（最小字段）
 

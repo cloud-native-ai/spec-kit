@@ -21,7 +21,7 @@
 | “把这张 drawio 转成 mermaid / 给现有图换个格式” | 重画一张新图 | [format-conversion.md](./format-conversion.md)：产物 → 回抽 LDM → 目标引擎 | 输入是已有产物；回抽只投影产物里有的，必丢项先告知 |
 | “按这张图复刻一版 / 像素级一致” | 新建（fresh） | `fidelity_intent=reproduction` + `layout_policy=preserve`；先 [diagram-reading.md](./diagram-reading.md) 出 DRM | 有复刻源；`reproduction` 不得偷换成 `fresh` |
 | “各引擎各画一版 / 比较一下哪种表达好” | 单引擎选型 | [routing-matrix.md](./routing-matrix.md) §5 比较模式（语义先冻结、几何不共享） | 用户明确要多引擎比较；单引擎请求不自动升级 |
-| “优化一下排版 / 调好看点” | 自动获得重排授权 | `layout_policy=optimize` 仅在用户**明示授权**时成立；否则 `preserve` | [semantic-model.md](./semantic-model.md) § 布局授权；风格自治不是重排授权 |
+| “优化一下排版 / 调好看点” | 自动获得重排授权 | `layout_policy=optimize` 仅在用户**明示授权**时成立；否则 `preserve`。**「优化一下排版 / 调好看点」本身不构成明示授权**——须用户明确表示可重排 / 可改布局才算 | [semantic-model.md](./semantic-model.md) § 布局授权；风格自治不是重排授权 |
 | “画个甘特图，还要能自由拖版面” | 挑一个引擎硬画 | 诉求矛盾（plantuml 独占甘特 × 无自由版面）→ 一轮 `AskUserQuestion` 并列呈现 | [routing-matrix.md](./routing-matrix.md) §0.3 规则 4：冲突不静默 |
 | “在钉钉文档里画一张可编辑流程图” | 本技能渲染并写入宿主 | 产物（如 `.drawio`）+ 宿主交接；宿主可编辑卡片由 `dingtalk-workspace` / `yuque-workspace` 写入与验收 | [two-phase-loop.md](./two-phase-loop.md) §5；本技能不操作宿主 |
 | “做个能点击/筛选/联动的图表” | 默认静态图 | `interactivity_intent` 按 [semantic-model.md](./semantic-model.md) § 交互语义与验收取值；交付形态见 [delivery-contract.md](./delivery-contract.md) § D7 | 用户表达交互诉求；未表达则 `level: none` |
@@ -36,7 +36,7 @@
 | 用户后续输入 | 判定 | 处置 |
 |---|---|---|
 | 补充素材/范围、补充已知路径、收紧格式 | 同一目标 | 更新语义卡与验收条件；已冻结语义需退回阶段 1 更新 `semantic-freeze.json` 再进阶段 2 |
-| 否定/纠正上一结果（“不是这个”“语义错了”“别动 X”） | 同一目标 + 新禁止项 | 禁止项优先写入语义卡；结果降级为未完成；不得用近似图或近似对象替代 |
+| 否定/纠正上一结果（“不是这个”“语义错了”“别动 X”） | 同一目标 + 新禁止项 | 禁止项优先写入语义卡；结果降级为未完成（已有 manifest 时把被否定项写入 `unresolved`、对应轴不得写 `pass`；未出 manifest 则回执 `status` 不得为 `complete`）；不得用近似图或近似对象替代 |
 | 认可结果并追加下一步（“按这版再出一张…”） | 目标扩展 | 前一步真实产物路径作后一步输入，按新意图从 Step 0 进入 |
 | 换目标/换对象/新增渲染后端使用/扩大授权 | 新意图 | 重新路由；`optimize` 授权不继承、不外推；需要新的用户确认时先确认 |
 | 明确验收拒收 | 结果未达预期 | 不宣称完成；按 quality-gate 硬失败 / partial 返修规则处置；可复用教训经 `improve-skills` 修订 |

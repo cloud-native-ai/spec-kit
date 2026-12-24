@@ -36,7 +36,7 @@
 - 单引擎服务只是「跑不起多引擎镜像的环境」的回退，**不是**共享后端的等价替代；
 - 与共享服务并存、或要顶替共享服务里某个引擎时，**必须**用环境变量把它改到 §1 规定的该引擎端口
   （mermaid → `PORT=9697`，excalidraw → `EXCALIDRAW_PORT=9698`）；
-- 否则两个程序争用 9696，Step 2.5 的 `/healthz` preflight 会把**错误的服务**读成健康——
+- 否则两个程序争用 9696，Step 2 Preflight 的 `/healthz` preflight 会把**错误的服务**读成健康——
   这是一个静默错判，不会报错，只会让 plantuml 请求打到 mermaid 服务上。
 
 ## 1. 渲染后端契约（endpoint contract，与部署形态无关）
@@ -63,7 +63,7 @@
 curl -sf --max-time 5 http://xuanji-render.aliyun-inc.com:9697/healthz && echo OK || echo UNAVAILABLE
 ```
 
-前门 Step 2.5 的等价单条命令（不经复合 shell；任一 Node 引擎端口 `/healthz` 即代表后端可用；退出 0 可用、3 不可用；比较模式对每个引擎分别 preflight）：
+前门 Step 2 Preflight 的等价单条命令（不经复合 shell；任一 Node 引擎端口 `/healthz` 即代表后端可用；退出 0 可用、3 不可用；比较模式对每个引擎分别 preflight）：
 
 ```bash
 python3 "${SKILL_HOME}/scripts/render-client.py" --service-url http://xuanji-render.aliyun-inc.com:9697 --preflight-route /healthz --preflight-only --timeout 5
@@ -71,7 +71,7 @@ python3 "${SKILL_HOME}/scripts/render-client.py" --service-url http://xuanji-ren
 
 - **OK** → 后端可用，按既定流程委派引擎渲染，**不做任何部署动作**（进入 SKILL.md Step 3）。
 - **UNAVAILABLE**（DNS 不解析 / 超时 / 非 200）→ 进入第 3 节自部署评估；前门此时**提示用户并中断**本次渲染委派
-  （不静默降级、不即兴用本地工具自渲染），提示末尾附「要不要考虑自部署?」选项（流程见 SKILL.md Step 2.5）。
+  （不静默降级、不即兴用本地工具自渲染），提示末尾附「要不要考虑自部署?」选项（流程见 SKILL.md Step 2 Preflight）。
 - **纯 HTML 交互交付不经此后端**（解耦 owner：交付契约 § D7.2）——preflight 只约束「需要后端渲染产物」的路径。
 
 ## 3. 自部署第 0 步：分析运行环境，选择部署形态（**不要默认 docker**）
