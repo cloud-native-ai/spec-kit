@@ -1,0 +1,43 @@
+# T063 — deleted / retained asset boundary and no `.bak` (2026-12-24)
+# run_id: r20261224T025726Z-138a · base: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+
+## Deleted assets (all absent at expected paths, without backup copies)
+- templates/claudeignore-template: DELETED
+- .specify/templates/claudeignore-template (mirror): DELETED
+- docs/reference/cli/{claude-code,github-copilot,opencode}.md: DELETED (all 3 absent)
+- docs/reference/skills/{claude,copilot}.md: DELETED (both absent)
+- tests removed-only: tests/unit/{test_claude_command_generation,test_claude_ignore_policy,test_copilot_layout}.py,
+  tests/integration/{test_claude_refresh,test_claude_validation}.py: DELETED (5)
+- repo dogfooding paths per C-25: 183 paths deleted (CLAUDE.md, .claudeignore, .copilotignore,
+  .claude/agents, .claude/commands, .claude/project_rules.md, .claude/skills, .github/agents,
+  .github/prompts, .github/copilot-instructions.md, .github/skills, .opencode/agents,
+  .opencode/command, .opencode/instructions.md, .opencode/skills); .github and .opencode absent.
+- total deleted paths vs base: 195 (183 dogfooding + 5 docs + 2 claudeignore template/mirror + 5 tests)
+
+## Retained assets
+- templates/vscode-settings.json exists and byte-identical to mirror .specify/templates/vscode-settings.json (cmp rc 0)
+- configure_vscode_settings definition count = 1 in src/specify_cli/__init__.py
+- templates/codexignore-template exists; .specify/templates/codexignore-template exists
+- .codexignore: not a tracked repo-root file in base or current (generated into codex projects by
+  copy_local_templates from templates/codexignore-template); _IGNORE_FILE_MAP == {"codex": ".codexignore"}
+  and copy logic lines 2895-2903 retained; codex ignore behavior asserted by tests/contract/test_tools_domain.py
+  and test_agent_support_set_contract.py (both passed in T054 run).
+- user local settings untouched: .claude/settings.local.json and .qoder/settings.local.json exist and diff vs base = 0
+- Qoder artifacts retained: 76 tracked files under .qoder/ (including 39 .qoder/agents/*.agent.md,
+  .qoder/commands, .qoder/project_rules.md, .qoder/rules/instructions.md, .qoder/skills)
+- supported aliases retained as symlinks:
+  AGENTS.md -> .specify/instructions.md; QODER.md -> .specify/instructions.md;
+  HERMES.md -> .specify/instructions.md; .qoder/project_rules.md -> ../.specify/instructions.md;
+  .qoder/rules/instructions.md -> ../../.specify/instructions.md
+- historical dated records untouched: T057 hist_other_count=0 (including features.md existing rows and
+  feature details other than 138).
+
+## No `.bak` / `.backup` / `.orig`
+- working tree scan `find . -path ./.git -prune -o \( -name '*.bak' -o -name '*.backup' -o -name '*.orig' \) -print`
+  -> 0 entries (pkg5 mutation scratch `.specify/.tmp/pkg5-138-scratch/` deleted; no backup file created
+  for the removed assets; git history is the backup).
+- `git status --porcelain | grep -E '\.(bak|backup|orig)( |$)'` -> none.
+
+## Result
+PASS — deleted/retained boundaries match C-25/C-48; no `.bak`/`.backup`/`.orig` remains; user settings,
+Qoder artifacts, supported aliases and historical dates untouched.
