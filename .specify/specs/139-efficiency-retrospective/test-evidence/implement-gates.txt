@@ -68,5 +68,46 @@ measured: records=74, in_scope_specs=26, verdicts={effective:44, partially_effec
 checked_at=2026-12-24T18:28:34Z
 evidence_out: .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json
 
-## GATE-7 — record-based hard gate readings
-(pending T064 candidate-tree-C reading; appended after T064/T065 by pkg7)
+## GATE-7 — record-based hard gate readings (115 rules) and post-close-out containment
+initial_reading_tree: candidate tree C 2bf45465eac828a2942a1712b55869a408b0e86c (git status clean; carriers Planned)
+initial_reading_result: exit 1, verdict=block, reasons=[runtime-dependency-not-owned: RS-001, RS-002, RS-003] (missing RS-NNN_joint_acceptance rows in verification.md)
+initial_payload_preserved: .specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict-t064-block.json
+correction: added RS-001..RS-003 joint_acceptance rows to verification.md (recorded intent: requirements.md Runtime Stack Joint acceptance column); re-ran on corrected candidate tree C'
+candidate_tree_C_prime: 1aad3a20cf655ff98c71ad9ae44066c680e216af (git status --porcelain empty; both carriers Planned)
+preflip_command: python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --feature-detail .specify/features/139-efficiency-retrospective.md --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict.json
+preflip_at: 2026-12-24T18:30:14Z
+preflip_exit_code=0
+preflip_verdict=accept
+preflip_claimed_status=Planned
+preflip_reasons=[]
+preflip_waived=[]
+preflip_final_path: pass=9 blocked=0 deferred=0 fail=0 partial=0 unknown=0 total=9
+preflip_tasks: closed=65 open=0 in_progress=0 deferred=0
+preflip_completion_conditions: every_final_path_pass=true no_open_rows=true smoke_record_pass=true status_row_per_criterion=true
+preflip_payload: .specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict.json
+identity_rows: CLOSURE_READING_COMMIT=1aad3a20cf655ff98c71ad9ae44066c680e216af; CLOSURE_READING_TREE_STATE=candidate-close-out-tree; CLOSURE_READING_AT=2026-12-24T18:30:14Z (in test-evidence/stage-evidence-index.md)
+closeout_commit_B: 5a0c2d6b83309af90cf89edb73cd006f1dcc1def
+closeout_parent: 1aad3a20cf655ff98c71ad9ae44066c680e216af (git rev-parse B^ == CLOSURE_READING_COMMIT; no commit between reading and flip)
+closeout_payload_in_B: test-evidence/closure-verdict.json + test-evidence/stage-evidence-index.md + receipt .specify/retention/closeout/20261224T183056Z-r20261224T151500Z-139a-139-efficiency-retrospective-implement.md + wrap-up records + carriers Planned -> Implemented (Total Features 133)
+post_closeout_rerun_command: python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --feature-detail .specify/features/139-efficiency-retrospective.md --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict-rerun.json
+post_closeout_rerun_at: 2026-12-24T18:31:40Z
+post_closeout_rerun_exit_code=0
+post_closeout_rerun_verdict=accept
+post_closeout_rerun_claimed_status=Implemented
+post_closeout_rerun_reasons=[]
+post_closeout_rerun_waived=[]
+post_closeout_rerun_final_path: pass=9 blocked=0 deferred=0 fail=0 partial=0 unknown=0 total=9
+post_closeout_rerun_tasks: closed=65 open=0 in_progress=0 deferred=0
+post_closeout_rerun_payload: .specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict-rerun.json (execution-side closure-verdict.json not overwritten)
+scope_closure_base: feae9889b6979aa201ec8d11babca171a2beb425
+scope_closure_changed_total: 270 (spec_subtree=234 carriers=2 eas_fixed=6 wrapup=28 outside=0)
+scope_closure_outside: 0 []
+scope_closure_historical_other_spec_changes: 0 []
+scope_closure_carriers: features.md 139 row Implemented; detail Status Implemented; Total Features 133; data rows 133; 093 Blocked; 136/137/138 Ready for Review; features.md hunks only line 6 + 139 row
+guard_115_command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py --serial
+guard_115_exit_code=1
+guard_115_result: 14 passed, 2 failed (tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present, tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants)
+guard_115_new_vs_baseline: 0 (both failed names present in baseline-failed.txt)
+guard_115_raw_capture: .specify/specs/139-efficiency-retrospective/test-evidence/closure-hard-gate-guard.txt
+no_push: true; no_branch_or_worktree_change: true; no_main_repo_or_status_spine_write: true; PLAN-EDIT: none
+GATE-7_verdict: PASS
