@@ -1,0 +1,7 @@
+[0;32m✓ 代码段记录已创建: .specify/specs/138-agent-support-rebalance/code-review.md[0m
+record=.specify/specs/138-agent-support-rebalance/code-review.md
+archive=none
+base=db03723945320b464095f87d82b246b4b2451c6f
+head=8fa0823bd7fce9ac8c087cff47d00a51c581429e
+base_source=explicit
+renderer=text

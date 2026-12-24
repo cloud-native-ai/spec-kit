@@ -1,0 +1,50 @@
+review stage — targeted test selection (selection_basis: targeted-set-v1)
+run_id: r20261224T025726Z-138a
+feature: 138-agent-support-rebalance
+stage_base: 8fa0823bd7fce9ac8c087cff47d00a51c581429e (implement integrate = REVIEW_HEAD)
+review_range: db03723945320b464095f87d82b246b4b2451c6f..8fa0823bd7fce9ac8c087cff47d00a51c581429e (REVIEW_BASE..REVIEW_HEAD, 493 changed files)
+
+Selection: 22 test modules covering the 4 new feature guards, the 5 core support-set/render/cleanup pinned modules,
+the alias/symlink/migrate/registry/closure/mirror guards, and Qoder/DSH/profile guards. Full suite NOT run at review
+(the closure full-suite slot belongs to driver U6; the implement baseline slot was consumed once at T001).
+
+selected_paths (22):
+- tests/contract/test_agent_support_set_contract.py (new guard)
+- tests/contract/test_deepseek_harness_contract.py (new guard)
+- tests/contract/test_qoder_family_render_contract.py (new guard)
+- tests/contract/test_legacy_asset_cleanup_contract.py (new guard)
+- tests/unit/test_ai_tools_support_matrix.py
+- tests/unit/test_tier_classification.py
+- tests/contract/test_agent_render.py
+- tests/contract/test_agent_render_migration.py
+- tests/contract/test_agent_surface_docs.py
+- tests/contract/test_capability_matrix_contract.py
+- tests/contract/test_cleanup_obsolete_assets.py
+- tests/contract/test_tool_mapping.py
+- tests/contract/test_closure_hard_gate.py
+- tests/contract/test_registry_completeness.py
+- tests/contract/test_skills_symlink_regression.py
+- tests/contract/test_mirror_root_guard.py
+- tests/contract/test_migrate_engine_contract.py
+- tests/unit/test_migrate_planner.py
+- tests/integration/test_ai_tools_init_all_assistants.py
+- tests/contract/test_qoder_command_frontmatter.py
+- tests/unit/test_qoder_bootstrap.py
+- tests/contract/test_path_time_positioning_wiring.py
+
+command:
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agent_support_set_contract.py tests/contract/test_deepseek_harness_contract.py tests/contract/test_qoder_family_render_contract.py tests/contract/test_legacy_asset_cleanup_contract.py tests/unit/test_ai_tools_support_matrix.py tests/unit/test_tier_classification.py tests/contract/test_agent_render.py tests/contract/test_agent_render_migration.py tests/contract/test_agent_surface_docs.py tests/contract/test_capability_matrix_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_tool_mapping.py tests/contract/test_closure_hard_gate.py tests/contract/test_registry_completeness.py tests/contract/test_skills_symlink_regression.py tests/contract/test_mirror_root_guard.py tests/contract/test_migrate_engine_contract.py tests/unit/test_migrate_planner.py tests/integration/test_ai_tools_init_all_assistants.py tests/contract/test_qoder_command_frontmatter.py tests/unit/test_qoder_bootstrap.py tests/contract/test_path_time_positioning_wiring.py --workers 4 --names-out .specify/specs/138-agent-support-rebalance/test-evidence/review-targeted-failed.txt
+
+reading:
+rc=1; 4 failed, 197 passed in 7.25s (--workers 4)
+failed names (4, review-targeted-failed.txt):
+- tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+- tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+- tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+- tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+baseline: .specify/specs/138-agent-support-rebalance/baseline-failed.txt (286 names; sha256 5fcf23e928e9c44f322b17d81791f7210073be9b4f47ff7d78c782bcef433bc6)
+comparison: all 4 failed names are members of the 286-name baseline (grep -Fx 4/4); LC_ALL=C sort -u then comm -13 -> 0 lines (review-new-failures.txt, 0 bytes) => NEW FAILURES 0.
+
+supplementary readings:
+- smoke re-run (4 new guards, --workers 4): 59 passed, exit 0 (review-smoke.txt, review-smoke.rc) — matches recorded smoke triple.
+- sync-mirrors.py --check rc 0; regen-command-copies.py --check rc 0 (review-mirrors.txt).

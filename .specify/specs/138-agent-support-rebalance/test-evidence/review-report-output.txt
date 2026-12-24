@@ -1,0 +1,13 @@
+[1m━━━ Review 汇总: .specify/specs/138-agent-support-rebalance/code-review.md ━━━[0m
+
+  🔴 [blocking]   1
+  🟠 [important]  2
+  🟢 [suggestion] 1
+  ⚪ [nitpick]    0
+  ❓ [question]   0
+  👍 [praise]     2
+
+record=.specify/specs/138-agent-support-rebalance/code-review.md
+blocking_entries=1
+gate=deny
+  [0;31m✗ 合入门禁: 存在 1 条 [blocking] — 必须解决后方可合入[0m

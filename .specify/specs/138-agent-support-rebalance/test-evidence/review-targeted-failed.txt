@@ -1,0 +1,4 @@
+tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description

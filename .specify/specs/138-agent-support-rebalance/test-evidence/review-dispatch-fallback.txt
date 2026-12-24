@@ -1,0 +1,8 @@
+# Review-stage fresh-context dispatch record — 2026-12-24
+# 5 fresh-context segment reviewers (process / artifact / implementation / code / ARC verification) dispatched as
+# agent_type=SDD Review Executor failed with: Model 'auto' is unavailable. (0 writes; 5/5 failed at launch)
+# Fallback per 137 precedent (F6): re-dispatched the same 5 bounded read-only assignments as agent_type=general-purpose
+# with strict read-only instructions. No implementation-author context was carried into either dispatch.
+status=fallback-to-general-purpose
+first_dispatch=SDD Review Executor x5 -> Model 'auto' is unavailable (no writes)
+second_dispatch=general-purpose x5 read-only

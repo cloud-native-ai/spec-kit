@@ -1,0 +1,130 @@
+========== UNIT /speckit.review (command) ==========
+--- run-determination ---
+unit: /speckit.review   run: r20261224T025726Z-138a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261224T025726Z-138a clean=false findings=4
+persisted: .specify/session/20261224T084014Z-run-determination-speckit-review-r20261224t025726z-138a.md
+rd_rc=0
+--- exec-quant ---
+exec-quant: recorded /speckit.review run=r20261224T025726Z-138a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records/20261224T084014939633Z-7432063b.json
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084015Z-speckit-review",
+  "path": ".specify/feedback/20261224T084015Z-speckit-review.md",
+  "duplicate": false,
+  "count_since_submission": 1004,
+  "open_count": 145,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 145,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+========== UNIT skill:review-sdd-process (skill) ==========
+--- run-determination ---
+unit: skill:review-sdd-process   run: r20261224T025726Z-138a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261224T025726Z-138a clean=false findings=4
+persisted: .specify/session/20261224T084015Z-run-determination-skill-review-sdd-process-r20261224t025726z.md
+rd_rc=0
+--- exec-quant ---
+exec-quant: recorded skill:review-sdd-process run=r20261224T025726Z-138a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records/20261224T084015703031Z-ae0d5cfd.json
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084015Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261224T084015Z-skill-review-sdd-process.md",
+  "duplicate": false,
+  "count_since_submission": 1005,
+  "open_count": 146,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 146,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+========== UNIT skill:review-feature-quality (skill) ==========
+--- run-determination ---
+unit: skill:review-feature-quality   run: r20261224T025726Z-138a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261224T025726Z-138a clean=false findings=4
+persisted: .specify/session/20261224T084016Z-run-determination-skill-review-feature-quality-r20261224t025.md
+rd_rc=0
+--- exec-quant ---
+exec-quant: recorded skill:review-feature-quality run=r20261224T025726Z-138a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records/20261224T084016365277Z-d17285a5.json
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084016Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261224T084016Z-skill-review-feature-quality.md",
+  "duplicate": false,
+  "count_since_submission": 1006,
+  "open_count": 147,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 147,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+========== UNIT skill:code-review (skill) ==========
+--- run-determination ---
+unit: skill:code-review   run: r20261224T025726Z-138a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261224T025726Z-138a clean=false findings=4
+persisted: .specify/session/20261224T084016Z-run-determination-skill-code-review-r20261224t025726z-138a.md
+rd_rc=0
+--- exec-quant ---
+exec-quant: recorded skill:code-review run=r20261224T025726Z-138a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records/20261224T084017020451Z-ef47654b.json
+eq_rc=0
+--- feedback ---
+{
+  "id": "20261224T084017Z-skill-code-review",
+  "path": ".specify/feedback/20261224T084017Z-skill-code-review.md",
+  "duplicate": false,
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "count_since_submission": 1007,
+  "open_count": 148,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 148,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "total_entries": 1007,
+  "submitted_at": null,
+  "legacy_remaining": 1,
+  "external_count": 0,
+  "legacy": false
+}

@@ -1,0 +1,6 @@
+[0;32m✓ 已追加: [important] src/specify_cli/__init__.py:1847[0m
+[0;32m✓ 已追加: [important] scripts/python/surface-interface-check.py:77[0m
+[0;32m✓ 已追加: [suggestion] scripts/bash/generate-instructions.sh:148[0m
+[0;32m✓ 已追加: [praise] tests/contract/test_agent_support_set_contract.py:1[0m
+[0;32m✓ 已追加: [praise] src/specify_cli/__init__.py:2394[0m
+[0;32m✓ 已追加: [blocking] src/specify_cli/__init__.py:2367[0m
