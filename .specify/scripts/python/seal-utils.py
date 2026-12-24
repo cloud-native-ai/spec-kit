@@ -303,7 +303,7 @@ FACTORY_DOC_ROOTS = (
     "skills", "templates", "shared", "scripts", "agents",
     ".specify/skills", ".specify/templates", ".specify/shared",
     ".specify/scripts", ".specify/agents",
-    ".claude/commands", ".github/prompts", ".opencode/command", ".qoder/commands",
+    ".codex/commands", ".qoder/commands", ".hermes/commands", ".dsh/skills",
 )
 ARTIFACT_ACTIONS = ("merge", "create", "keep", "not-applicable")
 SLICE_CODE = "slice-candidate-unconfirmed"

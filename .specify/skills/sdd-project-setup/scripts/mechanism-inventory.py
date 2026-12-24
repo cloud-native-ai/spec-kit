@@ -14,9 +14,10 @@ import sys
 
 COMPAT_FILES = [
     "AGENTS.md",
-    "CLAUDE.md",
     "QODER.md",
-    ".github/copilot-instructions.md",
+    "HERMES.md",
+    ".qoder/project_rules.md",
+    ".qoder/rules/instructions.md",
 ]
 
 

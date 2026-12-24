@@ -101,10 +101,11 @@ main() {
     add_doc_path() {
         local path="$1"
         # Exclusion list
-        if [[ "$path" == "CLAUDE.md" ]] || \
+        if [[ "$path" == "AGENTS.md" ]] || \
            [[ "$path" == "QODER.md" ]] || \
-           [[ "$path" == "AGENTS.md" ]] || \
-           [[ "$path" == ".github/copilot-instructions.md" ]] || \
+           [[ "$path" == "HERMES.md" ]] || \
+           [[ "$path" == ".qoder/project_rules.md" ]] || \
+           [[ "$path" == ".qoder/rules/instructions.md" ]] || \
              [[ "$path" == ".specify/instructions.md" ]]; then
            return
         fi

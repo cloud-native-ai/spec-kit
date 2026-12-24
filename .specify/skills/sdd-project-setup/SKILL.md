@@ -31,7 +31,7 @@ bootstrap 对象是**双层框架**：**物理机制**（`.specify/` 目录/脚�
 | 入口缺省 | 解析规则 |
 |----------|----------|
 | 模式 | 入口未给 → 按本次 S1 分级：absent=`install`、degraded/partial=`refresh`、complete=`bootstrap-content-check` |
-| 目标 AI 工具 | 入口未给 → `all`（一次性为 claude/copilot/opencode/qoder 全部 agent init） |
+| 目标 AI 工具 | 入口未给 → `all`（对六个官方键逐一 `specify init --ai <key>`：`codex`、`qodercli`、`deepseek-harness`、`hermes`、`qoder`、`qoder-ide`；唯一 owner 为 `AGENT_CONFIG`） |
 
 ## The Loop (S0–S2 + HANDOFF)
 
@@ -46,7 +46,7 @@ S2 INSTALL   （全部在执行侧=目标项目所在环境运行；编排侧本
              CLI 层（先于项目层）：python 解析阶梯（项目 .venv → PATH 首个 →
              系统最新；全缺报错退出、绝不自动安装 Python）→ specify 缺失则
              clean reinstall + 三源 pip 回退 + specify check 验证 →
-             项目层：absent → specify init（推荐 --ai all 一次覆盖全 agent）；
+             项目层：absent → specify init（对需要的官方 key 逐一 `--ai <key>`）；
              partial/degraded → /speckit.instructions 刷新（recover 模式）
 S2.4 MIGRATE （按需）旧版 workspace 收尾：S2 之后、S2.5 之前判定版本混杂态
              （机制盘点 partial/degraded 且 provenance 显示旧版残留，或

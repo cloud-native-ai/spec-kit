@@ -113,20 +113,21 @@ FORBIDDEN_TARGET_PREFIXES = ("src/", "tests/", "node_modules/", ".git/")
 SELF_EXEMPT_PREFIX = (".specify/sanitize/", ".specify/renumber/")
 
 COMPAT_SYMLINKS = [
-    "CLAUDE.md", "QODER.md", "AGENTS.md",
-    ".github/copilot-instructions.md", ".github/skills",
-    ".qoder/skills", ".claude/skills",
+    "AGENTS.md", "QODER.md", "HERMES.md",
+    ".qoder/project_rules.md", ".qoder/rules/instructions.md",
+    ".codex/skills", ".hermes/skills", ".qoder/skills",
 ]
 # A compat link is EXPECTED only when its owning tool surface exists; a client
 # workspace initialized for one CLI must not be flagged for another CLI's link.
 COMPAT_SYMLINK_EXPECTATIONS = {
-    "CLAUDE.md": ".claude",
-    "QODER.md": ".qoder",
     "AGENTS.md": ".specify/instructions.md",
-    ".github/copilot-instructions.md": ".github",
-    ".github/skills": ".github",
+    "QODER.md": ".qoder",
+    "HERMES.md": ".hermes",
+    ".qoder/project_rules.md": ".qoder",
+    ".qoder/rules/instructions.md": ".qoder",
+    ".codex/skills": ".codex",
+    ".hermes/skills": ".hermes",
     ".qoder/skills": ".qoder",
-    ".claude/skills": ".claude",
 }
 
 DELEGATE_COMMAND_RE = re.compile(r"speckit\.[a-z][a-z-]*|sync-mirrors|regen-command-copies")

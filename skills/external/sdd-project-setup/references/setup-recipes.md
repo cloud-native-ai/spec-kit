@@ -110,8 +110,11 @@ PATH `python3`（`python`）→ 系统 bin 目录最高版 `python3*`。失败�
 specify init <project-dir> --ai <tool> --script sh --no-git --force --skip-tls [--ignore-agent-tools]
 ```
 
-`--ai all` 一次性全 agent（默认推荐）：roster 固定 `claude → copilot → opencode → qoder`，其中
-claude/opencode/qoder 加 `--ignore-agent-tools`、copilot 不加。安装后立即跑 S1 复扫确认 baseline。
+`--ai` 只接受六个官方 key（owner：`src/specify_cli/__init__.py` 的 `AGENT_CONFIG`）：
+`codex`、`qodercli`、`deepseek-harness`、`hermes`、`qoder`、`qoder-ide`。对多个工具初始化时逐键运行
+`specify init ... --ai <key>`：`requires_cli` 为 true 的键（`codex`/`qodercli`/`hermes`）在 CLI 不在位时
+加 `--ignore-agent-tools`，`requires_cli` 为 false 的键（`deepseek-harness`/`qoder`/`qoder-ide`）自动跳过
+CLI 检查；未知或被移除的 key 会在写入前被拒绝。安装后立即跑 S1 复扫确认 baseline。
 
 **partial/degraded → 刷新**：走 `/speckit.instructions`（非破坏性 reconcile）；禁止手工整目录覆盖
 `.specify/`。若刷新报告 `BUDGET ... over`，不要在本技能实现 R3——交给 house-keeping H2 的

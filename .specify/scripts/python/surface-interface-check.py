@@ -75,9 +75,16 @@ CLIENT_INTERNAL_ROOT = ".specify/skills/internal"
 
 #: Per-tool generated command-copy directories and their file suffix.
 TOOL_COPY_DIRS = (
+    (".codex/commands", ".md"),
+    (".qoder/commands", ".md"),
+    (".hermes/commands", ".md"),
+)
+
+#: Pre-rebalance copy trees stay readable so old client workspaces are still
+#: classified (read-only tolerance; never generated, never a support claim).
+LEGACY_SCAN_COPY_DIRS = (
     (".claude/commands", ".md"),
     (".github/prompts", ".prompt.md"),
-    (".qoder/commands", ".md"),
     (".opencode/command", ".md"),
 )
 
@@ -329,7 +336,7 @@ def _enumerate_client(root: Path):
 
     copies = {}
     present_tool_dirs = []
-    for dir_rel, suffix in TOOL_COPY_DIRS:
+    for dir_rel, suffix in TOOL_COPY_DIRS + LEGACY_SCAN_COPY_DIRS:
         base = root / dir_rel
         if not base.is_dir():
             continue

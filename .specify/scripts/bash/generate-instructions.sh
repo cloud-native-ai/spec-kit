@@ -208,16 +208,18 @@ INSTRUCTIONS_BUDGET_BYTES=45056
     mkdir -p "$TARGET_DIR"
 
     # Generate JSON tool manifests
-    TOOLS_DIR="$TARGET_DIR/tools"
-    mkdir -p "$TOOLS_DIR"
-    if [ -f "$SCRIPT_DIR/refresh-tools.sh" ]; then
+    if [ -f "$SCRIPT_DIR/refresh-tools.sh" ] && \
+       { [ -f "$REPO_ROOT/.specify/scripts/python/tools-utils.py" ] || \
+         [ -f "$REPO_ROOT/scripts/python/tools-utils.py" ]; }; then
+      TOOLS_DIR="$TARGET_DIR/tools"
+      mkdir -p "$TOOLS_DIR"
       log info "Generating tool JSON manifests..."
       "$SCRIPT_DIR/refresh-tools.sh" --system --json > "$TOOLS_DIR/system.json"
       "$SCRIPT_DIR/refresh-tools.sh" --shell --json > "$TOOLS_DIR/shell.json"
       "$SCRIPT_DIR/refresh-tools.sh" --project --json > "$TOOLS_DIR/project.json"
       ensure_gitignore_pattern ".specify/tools/*.json" "$REPO_ROOT/.gitignore"
     else
-      log warning "refresh-tools.sh not found, skipping tool JSON manifest generation."
+      log warning "refresh-tools.sh or tools-utils.py not found, skipping tool JSON manifest generation."
     fi
 
     SAFE_PROJECT_NAME=$(escape_sed "$PROJECT_NAME")
@@ -507,14 +509,11 @@ PYEOF
       fi
     done
 
-    # T010: Symlinks
+    # T010: Symlinks — supported instruction aliases only (targets: canonical
+    # .specify/instructions.md). Skills directory links are created by the CLI
+    # (`copy_local_templates` / `ensure_specify_symlink`) for
+    # `_SKILLS_SYMLINK_ASSISTANTS`, never by this script.
     log info "Updating symlinks for AI tools..."
-
-    # .github
-    mkdir -p .github
-    pushd .github >/dev/null
-    ln -sf ../.specify/instructions.md copilot-instructions.md
-    popd >/dev/null
 
     # .qoder — two IDE-side aliases of the same canonical file:
     # project_rules.md is the Qoder IDE's old format (the CLI never reads it);
@@ -528,20 +527,7 @@ PYEOF
     ln -sf ../../.specify/instructions.md instructions.md
     popd >/dev/null
 
-    # .claude
-    mkdir -p .claude
-    pushd .claude >/dev/null
-    ln -sf ../.specify/instructions.md project_rules.md
-    popd >/dev/null
-
-    # .opencode
-    mkdir -p .opencode
-    pushd .opencode >/dev/null
-    ln -sf ../.specify/instructions.md instructions.md
-    popd >/dev/null
-
     # Root level links
-    ln -sf .specify/instructions.md CLAUDE.md
     ln -sf .specify/instructions.md QODER.md
     ln -sf .specify/instructions.md AGENTS.md
     ln -sf .specify/instructions.md HERMES.md
