@@ -1,0 +1,123 @@
+# Checklist-stage gate readings — 138-agent-support-rebalance — 2026-12-24
+# Captured at: 2026-12-24T05:35:00Z (UTC); all commands run from the worktree root
+# worktree = /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+# stage_base = 49ae2203eadbaf580c63c9e157becd65f15babe7 (tasks U4 checkpoint 04); branch = 138-agent-support-rebalance; feature base = 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+
+## 0. prerequisite (check-prerequisites.sh --json --include-plan --include-tasks)
+$ bash .specify/scripts/bash/check-prerequisites.sh --json --include-plan --include-tasks
+{"REQUIREMENTS_DIR":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/specs/138-agent-support-rebalance","REQUIREMENT_ID":"138","FEATURE_ID":"138","FEATURE_NAME":"Agent Support Rebalance（代理支持集再平衡）","AVAILABLE_DOCS":["plan.md","research.md","data-model.md","contracts/","quickstart.md","checklists/","feature-ref.md","tasks.md"],"MODE":"C","WRITABLE":true}
+exit=0
+
+## 1. validate-requirements (read-only deterministic checker; confirms requirements.md intact)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/138-agent-support-rebalance/requirements.md
+file: .specify/specs/138-agent-support-rebalance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 387 lines, 33 definition rows, 12 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## 2. validate-checklist (structural gate; exit 0 and status=ok required)
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md --requirements .specify/specs/138-agent-support-rebalance/requirements.md --json
+{
+  "file": ".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "chk-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "traceability",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "forbidden-leading",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "file-line",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "soft-cap",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 110,
+    "items": 50,
+    "traceable": 50,
+    "traceability_ratio": 1.0
+  }
+}
+exit=0
+# full --json payload also saved verbatim at ../test-evidence/checklist-validator-requirements-quality-2026-12-24.json
+
+## 3. pre-analyze-check stage domain (tool-coverage reading; not an artifact failure)
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage checklist --spec-dir .specify/specs/138-agent-support-rebalance --repo .
+
+--- stderr ---
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+exit=2
+# stage checklist has no operator in the driver engine (valid stages: requirements, plan, tasks); recorded as tool coverage per prior checklist-stage convention.
+
+## 4. doc-consistency-check reader face (checklist self reader declaration)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md
+doc-consistency-check: verify
+checked_at: 2026-12-24T04:49:11Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+exit=0
+
+## 5. flow-class lookup (once per stage; execution class -> gate set unchanged)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:138-agent-support-rebalance
+unit_id: spec:138-agent-support-rebalance
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+# captured from the single stage-start lookup before any checklist write; also saved at ../test-evidence/checklist-flow-class.txt
+
+## 6. plan-owned artifact diff vs stage base 49ae2203eadbaf580c63c9e157becd65f15babe7 (read-only; must be empty)
+$ git diff --stat 49ae2203eadbaf580c63c9e157becd65f15babe7 -- .specify/specs/138-agent-support-rebalance/requirements.md .specify/specs/138-agent-support-rebalance/plan.md .specify/specs/138-agent-support-rebalance/tasks.md .specify/specs/138-agent-support-rebalance/contracts .specify/specs/138-agent-support-rebalance/data-model.md .specify/specs/138-agent-support-rebalance/quickstart.md .specify/specs/138-agent-support-rebalance/research.md .specify/specs/138-agent-support-rebalance/feature-ref.md .specify/specs/138-agent-support-rebalance/coverage-baseline.txt
+(empty)
+exit=0
+
+## 7. docs diff vs stage base (docs-sync evaluation; empty)
+$ git diff --name-only 49ae2203eadbaf580c63c9e157becd65f15babe7 -- docs/ README.md
+(empty)
+exit=0
+
+## 8. gitignore-gate check-ignore probe (deliverable paths; verdict not-ignored expected, exit 1 is the not-ignored reading)
+$ python3 .specify/scripts/python/gitignore-gate.py check-ignore .specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md .specify/specs/138-agent-support-rebalance/test-evidence/checklist-validator-requirements-quality-2026-12-24.json
+{"results":[{"path":".specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md","verdict":"not-ignored"},{"path":".specify/specs/138-agent-support-rebalance/test-evidence/checklist-validator-requirements-quality-2026-12-24.json","verdict":"not-ignored"}]}
+exit=1
+
+## 9. git status before staging (informational)
+$ git status --short
+?? .specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md
+?? .specify/specs/138-agent-support-rebalance/test-evidence/checklist-validator-requirements-quality-2026-12-24.json
+exit=0

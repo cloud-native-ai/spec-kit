@@ -1,0 +1,45 @@
+# Dated spec readings for checklist stage — 138-agent-support-rebalance — 2026-12-24
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance (branch 138-agent-support-rebalance; stage_base=49ae2203eadbaf580c63c9e157becd65f15babe7; feature base 9c5b6398f784ecbb6fd8066d29ea4b632d539d79)
+# All values measured read-only on 2026-12-24 from this worktree.
+
+## requirements.md
+file_splitlines: 386
+validator_scanned_lines: 387
+FR: 22 (FR-001..FR-022)
+SC: 11 (SC-001..SC-011; Path final 7 / supporting 4: final=001,002,003,004,005,006,007; supporting=008,009,010,011)
+user_stories: 5 (US-1..US-5)
+edge_cases: 11
+assumptions_A: 20 (A-01..A-20)
+runtime_stack_RS: 4 (RS-001..RS-004)
+execution_premises_EP: 6 (verified 5 / unverified 1 / falsified 0)
+open_questions_Q: 3 (Q-01/Q-02 resolved, Q-03 deferred)
+clarifications_q_lines: 5 (Session 2026-12-24, CL-01..CL-05)
+shared_strings_STR: 12 (STR-001..STR-012)
+FR_definition_rows_total: 33 (22 FR + 11 SC)
+requirements_C_clause_tokens_present: 0
+fidelity_ledger_clauses: 6
+input_chars: 310; input_utf8_bytes: 440; input_sha256: e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+
+## plan.md / contracts / tasks / registry
+plan_lines: 793
+expected_artifact_set_members: 397
+decision_tensions: 5 (T-001..T-005)
+fact_impact_sweep_findings: 12 (F-1..F-12)
+contracts: 3 files / 48 clauses -> command-and-render.contract.md C-15..C-30 (16); rejection-cleanup-and-closeout.contract.md C-31..C-48 (18); support-set-and-profiles.contract.md C-01..C-14 (14)
+tasks_lines: 831
+tasks_checkbox_rows: 68 (T001..T068)
+tests_mode_on: yes
+clause_coverage: 48/48 (14/16/18)
+features_data_rows: 132
+total_features_header: 132
+feature_138_row_present: True
+feature_138_detail_status: **Status**: Planned
+
+## checklist-stage target readings (gap-scan evidence)
+FR017_vs_SC009_extra_pinned_files: SC-009 names three补充 files (tests/integration/test_init_agents.py, tests/integration/test_persistent_agent_lifecycle.py, tests/contract/test_mirror_root_guard.py) beyond FR-017 minimum list; CHK037 probes naming/disposition consistency
+mutation_minimum_phrase_hits: 4 (FR-017, A-17, SC-009; CHK039 probes whether 'at least one' vs per-class examples is unambiguous)
+Q03_deferred_trigger_conditions_present: True (CHK020 probes provenance/future-evidence rule)
+glossary_non_silent_overwrite_phrase_hits: 3 (CHK034 probes glossary conflict handling)
+dsh_bundle_contract_phrase_hits: 9 (CHK016)
+external_facts_pointer_hits: 8 (CHK020)
+search_terms_commands: read-only python regex scans over requirements.md / plan.md / contracts / tasks.md / features.md in this worktree (no writes)

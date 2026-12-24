@@ -1,0 +1,18 @@
+# Checklist self-check — 138-agent-support-rebalance — 2026-12-24
+# file: .specify/specs/138-agent-support-rebalance/checklists/requirements-quality-2026-12-24.md
+items: 50
+ids: CHK001 .. CHK050
+contiguous_unique: True
+traceable_items: 50/50
+missing_anchor_items: none
+dimension_tagged_items: 50/50
+missing_dimension_items: none
+forbidden_leading_hits: none
+FR_distinct: 22/22 all
+SC_distinct: 11/11 all
+edge_case_anchor_mentions: 19
+STR_refs: 12/12 (STR-001,STR-002,STR-003,STR-004,STR-005,STR-006,STR-007,STR-008,STR-009,STR-010,STR-011,STR-012)
+A_refs: 8 (A-01,A-08,A-09,A-10,A-11,A-12,A-19,A-20)
+contract_clause_refs_C_distinct: 47 (C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14,C16,C17,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37,C38,C39,C40,C41,C42,C43,C44,C45,C46,C47,C48)
+sections: 12
+lines: 110
