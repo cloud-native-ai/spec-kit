@@ -1,0 +1,41 @@
+# measurements anchor — 2026-12-24 (requirements stage, read-only checks)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+branch: 138-agent-support-rebalance
+feature_base: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+head: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+base_working_tree_status: clean (git status --short empty before requirements writes)
+src/specify_cli/__init__.py: lines=6424 bytes=245484
+templates/instructions-template.md: lines=339 bytes=39815
+scripts/bash/generate-instructions.sh: lines=491 bytes=23439
+docs/reference/cli/supported-agent-tools.md: lines=65 bytes=3764
+README.md: lines=60 bytes=3501
+docs/tutorials/installation.md: lines=190 bytes=10659
+docs/concepts/overview.md: lines=494 bytes=29263
+.specify/glossary.md: lines=216 bytes=81026
+.specify/features.md: lines=168 bytes=330232
+AGENT_CONFIG keys: claude, copilot, hermes, opencode, qoder, codex (old six; line ~72)
+_OFFICIAL_ASSISTANT_KEYS: claude, codex, qoder, opencode, hermes, copilot (line ~802)
+_AGENT_METADATA_MAPPING: qoder/claude/copilot/opencode=render; codex/hermes=annotated (line ~461)
+_ASSISTANT_TIERS: claude/codex/qoder/opencode=tier1; hermes/copilot=tier2 (line ~1030)
+qoder profile: name=Qoder CLI folder=.qoder/ install_url=https://qoder.com/cli requires_cli=True tier=tier1 (line ~97)
+deepseek references in repo before change: 0 (src/templates/shared/skills/scripts/tests/docs)
+docs/reference/cli files: claude-code.md, codex-cli.md, github-copilot.md, hermes-agent.md, opencode.md, qoder-cli.md, supported-agent-tools.md (7 files)
+dogfooding entries: .claude=61 .github=60 .opencode=60 .qoder=76; tracked across four dirs=257
+root symlinks: AGENTS.md, CLAUDE.md, HERMES.md, QODER.md -> .specify/instructions.md
+tracked legacy files: .claudeignore, .claude/project_rules.md, .github/copilot-instructions.md, .github/skills, .claude/settings.local.json, .qoder/settings.local.json
+features.md: data_rows=131 total_features_header=**Total Features**: 131 max_id=137 missing_ids=54,66,67,104,121,133
+feature_statuses: 022=Implemented; 123=Implemented; 124=Ready for Review; 128=Ready for Review; 131=Ready for Review; 135=Ready for Review; 136=Ready for Review; 137=Ready for Review
+sync_mirrors_check_rc: 0
+sync_mirrors_check_tail: ok    shared/ == .specify/shared/ (153 files, byte-identical)
+reference_counts_live_trees (files/hits): claude=212/959 copilot=99/326 opencode=121/409 qoder=270/1868 hermes=60/210 codex=112/841
+test_file_hits_rough (files containing key): qoder=134 claude=100 opencode=61 codex=41 copilot=32 hermes=26
+input_payload_chars: 310
+input_payload_bytes: 440
+input_payload_sha256: e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+total_features_premise: brief said 131 rows -> after registering Feature 138: 132 rows / header 132 (measured base matched brief)
+flags_notes:
+- vscode-settings.json is used by configure_vscode_settings for every assistant (not Copilot-only) -> retain
+- claudeignore-template exists and is Copilot/Claude/opencode removal scope; codexignore-template retained for codex
+- .claude/settings.local.json and .qoder/settings.local.json are tracked local settings, not init-generated templates
+- test_agent_config_folder_uniqueness currently requires distinct folders; Qoder family shares .qoder/ per official docs -> family exception ruling required
+- qoder-cli.md dated record (2026-10-18) observes qodercli binary 1.1.73 and CLI instructions AGENTS.md + .qoder/rules additive; official docs also use `qoder` command

@@ -1,0 +1,5 @@
+# decomposition-check --mode plan — captured 2026-12-24
+# command: python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode plan --requirements .specify/specs/138-agent-support-rebalance/requirements.md
+--- stdout+stderr ---
+{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 22, "task_count": null, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-24T03:51:57Z"}
+rc=0

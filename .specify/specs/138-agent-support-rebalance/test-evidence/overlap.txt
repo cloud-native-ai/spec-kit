@@ -1,0 +1,7 @@
+# overlap-check — captured 2026-12-24
+# command: python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/138-agent-support-rebalance --repo .
+--- stdout+stderr ---
+{"decision": "clear", "current_spec": "138-agent-support-rebalance", "checked_specs": ["138-agent-support-rebalance"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-24T03:51:57Z"}
+overlap-check: current=138-agent-support-rebalance checked=1 overlaps=0 decision=clear
+rc=0
+# adjudication note (requirements stage): requirements.md declares no delivery paths yet (feature-ref.md/plan.md are plan-owned and absent), so current_paths=0 and decision=clear by the tool's contract. Cross-feature overlaps with Feature 022 (prior AI Tools Support machinery) and read-only 136/137 are intentional evolution/read-only boundaries and MUST be adjudicated in the plan-stage Fact Impact Sweep / feature-ref overlap table (not silent).

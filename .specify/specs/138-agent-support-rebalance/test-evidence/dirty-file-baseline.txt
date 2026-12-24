@@ -1,0 +1,4 @@
+# dirty-file baseline — captured at feature base 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 on 2026-12-24
+head_now: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+# git status --short before requirements writes: (empty)
+# note: 主仓 /storage/project/cloud-native-ai/spec-kit 的 426 个未提交运行时副本改动为隔离项，本 worktree 基线干净

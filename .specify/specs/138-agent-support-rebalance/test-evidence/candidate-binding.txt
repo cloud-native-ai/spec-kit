@@ -1,0 +1,16 @@
+# candidate binding scan — 2026-12-24 (requirements stage)
+registry_data_rows_before_138: 131
+total_features_line_before_138: **Total Features**: 131
+registry_data_rows_after_138: 132
+total_features_line_after_138: **Total Features**: 132
+has_138_row: True
+row_022: AI Tools Support status=Implemented
+row_123: Commission Fidelity status=Implemented
+row_124: Documentation Pattern Discipline status=Ready for Review
+row_128: Requirements SC Acceptance status=Ready for Review
+row_131: Pre-Action Structure Review status=Ready for Review
+row_135: Path-Time Positioning status=Ready for Review
+row_136: SDD Loop Efficiency status=Ready for Review
+row_137: File Space-Time Coordinate status=Ready for Review
+row_138: Agent Support Rebalance status=Draft
+decision: register standalone Feature 138 Agent Support Rebalance（代理支持集再平衡）as Draft per brief fixed identity; no candidate owns support-set rebalance; Feature 022 (AI Tools Support) provides the prior support machinery and remains Implemented/read-only; 136/137 left untouched

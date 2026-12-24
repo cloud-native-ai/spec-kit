@@ -1,0 +1,16 @@
+# scaffold record — 2026-12-24 (requirements stage, fixed identity 138)
+# live worktree check: branch 138-agent-support-rebalance exists; the script branch-scan rule would derive HIGHEST=138 -> NEXT=139 and would attempt git checkout -b 139-agent-support-rebalance; per brief fixed identity (138 / agent-support-rebalance) and no-branch-switch constraint, the script was executed in a branch-free sandbox view with specs max 137 (dummy specs/137-dummy), which resolves exactly to 138.
+# command: bash .specify/scripts/bash/create-new-requirements.sh --json --short-name agent-support-rebalance (cwd=sandbox .specify root, stdin=exact commission payload, no .git)
+--- stdout+stderr ---
+{"BRANCH_NAME":"138-agent-support-rebalance","SPEC_FILE":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/.tmp/sdd-loop/tmp/138-agent-support-rebalance/scaffold-138-sandbox/.specify/specs/138-agent-support-rebalance/requirements.md","FEATURE_NUM":"138"}
+[specify] Warning: Git repository not detected; skipped branch creation for 138-agent-support-rebalance
+rc=0
+--- payload ---
+payload_chars=310
+payload_bytes=440
+payload_sha256=e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+--- placement ---
+generated_spec_file_inside_sandbox=.specify/specs/138-agent-support-rebalance/requirements.md
+copied_to=.specify/specs/138-agent-support-rebalance/requirements.md
+fixed_identity_correction=applied (script auto-numbering in live worktree would yield 139 due to existing branch 138; explicit correction to 138 recorded here and in A-03)
+sandbox_cleanup=removed

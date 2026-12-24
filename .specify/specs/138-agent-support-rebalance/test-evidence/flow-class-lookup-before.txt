@@ -1,0 +1,21 @@
+# flow-class lookup BEFORE writing the declaration line (captured 2026-12-24)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:138-agent-support-rebalance" --format json
+--- stdout+stderr ---
+owner-unavailable: spec input not found: .specify/specs/138-agent-support-rebalance/requirements.md
+{
+  "action": "lookup",
+  "checked_at": "2026-12-24T03:47:32Z",
+  "unit_id": "spec:138-agent-support-rebalance",
+  "flow_class": null,
+  "flow_type": null,
+  "source": "default",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": {
+    "label": "owner-unavailable",
+    "detail": "spec input not found: .specify/specs/138-agent-support-rebalance/requirements.md"
+  }
+}
+
+rc=2 (owner-unavailable degradation: requirements.md absent before scaffold; existing gate set retained)

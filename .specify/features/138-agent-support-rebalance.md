@@ -1,0 +1,56 @@
+# Feature Detail: Agent Support Rebalance（代理支持集再平衡）
+
+**Feature ID**: 138
+**Name**: Agent Support Rebalance（代理支持集再平衡）
+**Description**: 对 Spec Kit 官方支持集做再平衡：移除 opencode、GitHub Copilot、Claude 三键的支持并从全部支持表/初始化分支/命令与指令与 ignore 与 agent 渲染/文档/模板/测试 pin/仓库 dogfooding 收敛，旧键与未知 provider 在写入前显式拒绝，升级旧工作区按枚举式框架自产规则清理或归档遗留物而零触碰用户内容；新增 DeepSeek Harness（key `deepseek-harness`、`.dsh/`、`requires_cli=False`、Tier 2、以 `.dsh/skills/speckit-<stem>/SKILL.md` user-invocable skill bundle 承载命令、AGENTS.md 风格指令、agent annotated）并区分官方已核实事实与 Assumption；把 Qoder 家族三产品显式支持为三个 key——`qoder`（Qoder Desktop，类 Codex 桌面版 agent、requires_cli=False、Tier 2、annotated）、`qodercli`（Qoder CLI，类 Claude Code 命令行 agent、requires_cli=True、Tier 1、render）、`qoder-ide`（Qoder IDE，AI 原生 IDE、requires_cli=False、Tier 2、render）——共享 `.qoder/`、`.qoder/commands`、`.qoder/skills` 与 CLI/IDE 共享 `.qoder/agents`（只渲染共同字段），并在文档列出三者差异与旧 `qoder` key 的迁移裁决；同步指令别名、sanitize/migrate 兼容清单、仓库自用产物与镜像、README/docs/glossary 与测试 pin/守卫。
+**Status**: Draft
+**Created**: 2026-12-24
+**Last Updated**: 2026-12-24（requirements 落盘：FR-001…FR-022 / SC-001…SC-011 / Shared Strings 12 / A-01…A-20 / RS-001…RS-004 / EP-001…EP-006；validator status ok 0 error / 0 warning（385 行 / 33 definition rows / 12 shared strings）；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory；fr=22 sc=11）；decomposition --mode plan decision=proceed（fr=22）；overlap decision=clear（current_paths=0；跨特性重叠归属交 plan Fact Impact Sweep）；E3 not-run-docs-only stage_base=`9c5b6398f784ecbb6fd8066d29ea4b632d539d79`；`**Input**` 310 chars / 440 bytes / SHA-256 `e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a`；Total Features 131 → 132；既有 022/136/137 等状态未动；`PLAN-EDIT: none`）
+
+**Readers**: spec-kit 维护者、框架代理与贡献者、以及需要核对 Feature 138（Agent Support Rebalance（代理支持集再平衡））的问题范围、需求契约、当前状态与交付面的下游项目读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者判定。
+**Reading scenario**: 当需要核对 Feature 138 的六键支持集、移除/拒绝/清理裁决、DeepSeek Harness 与 Qoder 家族三产品支持契约、旧 `qoder` key 迁移、阶段状态或 requirements 阶段证据时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `138-agent-support-rebalance` (2026-12-24, fixed identity 138 / slug `agent-support-rebalance`, base `9c5b6398f784ecbb6fd8066d29ea4b632d539d79`).
+
+Motivation: the 2026-12-24 user commission asks to (1) remove support for opencode, GitHub Copilot and Claude, (2) add support for DeepSeek Harness, and (3) explicitly support the three Qoder family products — qoder (desktop agent, Codex-like), qodercli (CLI agent, Claude Code-like) and qoder ide (VS Code-derived IDE agent) — while making their differences explicit. The current CLI still ships the old six keys (`claude`, `copilot`, `hermes`, `opencode`, `qoder`, `codex`), has one `qoder` key meaning `Qoder CLI`, has no DeepSeek Harness reference, and the repository carries dogfooding outputs for removed products (`.claude/`, `.github/agents|prompts`, `.opencode/`, `CLAUDE.md`, `.claudeignore`). Feature 138 rebalances the official support set to six ordered keys `codex`, `qodercli`, `deepseek-harness`, `hermes`, `qoder`, `qoder-ide`, extends enumerated obsolete-asset cleanup for removed providers, adopts conservative evidence-bounded DeepSeek Harness support, and resolves Qoder-family sharing/differences and legacy key migration. The requirements stage is docs-only: it authors the specification, checklist, feature carriers (Draft) and dated evidence; implementation surfaces are planned for later stages.
+
+## Latest Review
+
+Requirements 阶段（2026-12-24，无人值守自裁决）：
+
+- **委托逐字承载**：`**Input**` 精确承载 brief §1 的用户原文（310 字符 / UTF-8 440 字节 / SHA-256 `e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a`），复算见 `test-evidence/verbatim-check.txt`（FR-001、SC-011）。
+- **移除三产品（US1）**：opencode / GitHub Copilot / Claude 从 `AGENT_CONFIG`、官方键、tiers、命令/指令/ignore/agent 映射、初始化分支、文档/模板/README/测试 pin/仓库 dogfooding 收敛；旧键与未知 key 写入前显式拒绝并列六键；升级遗留物按枚举式框架自产规则由 init 清理、migrate 归档，用户内容与目录零触碰（FR-002…FR-006、SC-001…SC-003、SC-008）。
+- **DeepSeek Harness（US2）**：key `deepseek-harness`、name `DeepSeek Harness`、folder `.dsh/`、install_url https://www.deepseek.com/en/harness/ 、requires_cli False、Tier 2；命令表面 `.dsh/skills/speckit-<stem>/SKILL.md`（user-invocable skill bundle、无 `$ARGUMENTS` 替换契约）、指令 `AGENTS.md` 风格、无 ignore、无 skills symlink、agent annotated；官方事实带 URL/日期，未证实项列 Assumption，研究原型不作权威（FR-007…FR-009、FR-022、SC-004）。
+- **Qoder 家族三产品（US3）**：`qoder`=Qoder Desktop（requires_cli False、Tier 2、annotated、https://qoder.com/zh/qoder ）、`qodercli`=Qoder CLI（requires_cli True、Tier 1、render、https://qoder.com/zh/cli ）、`qoder-ide`=Qoder IDE（requires_cli False、Tier 2、render、https://qoder.com/zh/ide ）；共享 `.qoder/`、`.qoder/commands`、`.qoder/skills` 与 CLI/IDE 共享 `.qoder/agents`（仅共同字段 `name`/`description`/`model`/`tools`/`skills`，CLI 独有 `maxTurns`/`color` 不写入共享目标）；文档差异表覆盖形态/入口/CLI 检查语义/目录/指令与规则/agent 表面/历史记忆；旧 `qoder`=CLI 迁移到 `qodercli`，无隐式别名（FR-010…FR-012、SC-005、SC-006）。
+- **收敛与生命周期（US4/US5）**：指令别名生成器/sanitize/migrate 清单、仓库 dogfooding 移除与 Qoder 重渲染、`sync-mirrors.py --check` 零漂移、README/docs/glossary 六键口径；Feature 138 两载体 Draft、`Total Features` 131 → 132、既有行状态未动；`PLAN-EDIT: none`（FR-013…FR-021、SC-007…SC-011）。
+- **门读数**：`validate-requirements.py` status ok（0 error / 0 warning；385 行 / 33 definition rows / 12 shared strings）；`flow-class-check.py --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0；声明前读数 owner-unavailable 记于 before 文件）；`pre-analyze-check.py --stage requirements` decision=pass（0 error / 0 advisory；fr=22 sc=11）；`decomposition-check.py --mode plan` decision=proceed（fr=22）；`overlap-check.py` decision=clear（requirements 阶段无 delivery 声明，current_paths=0；跨特性重叠归属交 plan Fact Impact Sweep）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`9c5b6398f784ecbb6fd8066d29ea4b632d539d79`）。
+
+## Key Changes
+
+1. Requirements artifact landed: `.specify/specs/138-agent-support-rebalance/requirements.md` — FR-001…FR-022 / SC-001…SC-011 / 12 Shared Strings / A-01…A-20 / RS-001…RS-004 / EP-001…EP-006 / 5 user stories / 16 acceptance scenarios; Flow Class `execution`; commission original preserved verbatim in `**Input**`.
+2. Official support set closed to six ordered keys: `codex`, `qodercli`, `deepseek-harness`, `hermes`, `qoder`, `qoder-ide` (Tier 1 first: codex/qodercli); `AGENT_CONFIG` / `_OFFICIAL_ASSISTANT_KEYS` remain sole owner; interaction default becomes a supported key (`codex`) (FR-002, FR-013).
+3. Removal of opencode / GitHub Copilot / Claude with no half-support: removed from all tables, generation branches, templates, docs, tests pins and repo dogfooding outputs; removed/unknown keys rejected before any filesystem write with explicit error and six-key list; `templates/vscode-settings.json` and `codexignore-template` retained (general/remaining-codex), `claudeignore-template` removed (FR-003, FR-004, FR-006).
+4. Upgrade legacy handling: extend the shared obsolete-asset decision function with enumerated framework-owned legacy paths (generated commands, expected symlinks, pinned-digest `.claudeignore`, manifest-tracked unmodified rendered agents); init deletes / migrate archives; modified/user files and directories preserved and reported; idempotent; Qoder shared surface untouched (FR-005).
+5. DeepSeek Harness added: `deepseek-harness` key, `.dsh/` folder, official page URL, `requires_cli=False`, Tier 2; command surface delivered as user-invocable skill bundles `.dsh/skills/speckit-<stem>/SKILL.md` with no `$ARGUMENTS` substitution contract; instructions map `AGENTS.md`-style; no ignore; no skills symlink; agent metadata annotated; official facts with 2026-12-24 source provenance and explicit assumptions; local research prototype excluded as authority (FR-007…FR-009, FR-022).
+6. Qoder family three products explicit with differences: `qoder` (Desktop), `qodercli` (CLI), `qoder-ide` (IDE) with distinct names/URLs/requires_cli/tiers/agent modes; shared `.qoder/`, `.qoder/commands`, `.qoder/skills`, and CLI+IDE shared `.qoder/agents` rendering only common fields; docs comparison table and matrix rows; legacy `qoder` key reassigned to Desktop with explicit migration to `qodercli`/`qoder-ide` and no hidden alias (FR-010…FR-012).
+7. Alias / script / dogfooding / docs convergence: supported-only symlink alias set in `generate-instructions.sh`/`symlink-model.md`/`instructions-template.md`/`.specify/instructions.md`; `sanitize-utils.py` and `research-project.sh` updated; removed-agent dogfooding artifacts removed while Qoder artifacts retained/re-rendered and local settings preserved; mirrors zero drift; README/installation/quickstart/concepts/reference/glossary live claims converge (FR-014…FR-016).
+8. Test pins and guards updated in the same pass with new guards and a mutation drill; requirements stage docs-only E3 `not-run-docs-only`; full-suite baseline deferred to implement under Feature 136 two-slot rules (FR-017, FR-019).
+9. Lifecycle and scope closure: Feature 138 rows/detail registered Draft, `Total Features` 131 → 132; other feature statuses untouched; five-requirement containment claim with base `9c5b6398…` and input verbatim check (FR-001, FR-018…FR-021).
+
+## Related Files
+
+- Feature Index: .specify/features.md
+- Feature Detail: .specify/features/138-agent-support-rebalance.md
+- Requirements: .specify/specs/138-agent-support-rebalance/requirements.md
+- Quality Checklist: .specify/specs/138-agent-support-rebalance/checklists/requirements.md
+- Evidence: .specify/specs/138-agent-support-rebalance/test-evidence/（verbatim-check.txt / flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / decomposition-plan.txt / overlap.txt / measurements-2026-12-24.txt / candidate-binding.txt / scaffold.txt / dirty-file-baseline.txt / external-facts-2026-12-24.txt / gitignore-gate.txt / requirements.jsonl）
+- Predecessor (read-only reference): .specify/specs/022-*（AI Tools Support 既有支持集机制）、.specify/features/022-*.md（若存在）；.specify/specs/136-sdd-loop-efficiency/；.specify/specs/137-file-spacetime-coordinate/（只读）
+- Delivered surfaces (plan/implement stages, not edited here): `src/specify_cli/__init__.py`、`templates/instructions-template.md`、`scripts/bash/generate-instructions.sh`、`scripts/python/sanitize-utils.py`、`scripts/bash/research-project.sh`、`docs/reference/cli/`、`docs/reference/skills/`、`README.md`、`docs/tutorials/`、`docs/concepts/`、`.specify/instructions.md`、`.specify/glossary.md`、`tests/`
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-24 | requirements | Draft | FR-001…FR-022 / SC-001…SC-011 / 12 Shared Strings / A-01…A-20 / RS-001…RS-004 / EP-001…EP-006；`validate-requirements.py` status ok（0 error / 0 warning；385 行 / 33 definition rows / 12 shared strings）；`flow-class-check.py --action lookup` execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory；fr=22 sc=11）；decomposition --mode plan decision=proceed（fr=22）；overlap decision=clear；`**Input**` 310 chars / 440 bytes / SHA-256 `e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a`；Total Features 131 → 132；022/136/137 等状态未动；E3 not-run-docs-only；`PLAN-EDIT: none` |
