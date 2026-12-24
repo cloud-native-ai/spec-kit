@@ -1,0 +1,9 @@
+# Clarify gate — reader declaration check (doc-consistency-check --faces reader) — 2026-12-24 (stage_base=29a4e7045ab940e9f16df280dbff287d9271eef9)
+command: python3 .specify/scripts/python/doc-consistency-check.py --spec-dir .specify/specs/139-efficiency-retrospective --faces reader
+--- stdout+stderr ---
+doc-consistency-check: verify
+checked_at: 2026-12-24T15:38:32Z
+faces: reader=not-applicable
+files_scanned: 2
+findings: 0
+rc=0

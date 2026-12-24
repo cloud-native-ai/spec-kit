@@ -1,0 +1,6 @@
+# Clarify gate — overlap-check — 2026-12-24 (stage_base=29a4e7045ab940e9f16df280dbff287d9271eef9)
+command: python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo .
+--- stdout ---
+overlap-check: current=139-efficiency-retrospective checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "139-efficiency-retrospective", "checked_specs": ["139-efficiency-retrospective"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-24T15:38:32Z"}
+rc=0

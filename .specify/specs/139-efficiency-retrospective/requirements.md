@@ -225,12 +225,12 @@
 
 ### Edge Cases
 
-- **证据缺位**：运行时记录不存在、损坏或不在可访问工作树内 → 记 `not_evaluated` 与缺口指针，不得推断为生效或失效，也不得用估计值填充。
-- **证据冲突**：同一机制的不同证据源给出相反读数（如记录称提速、状态脊称停滞） → 两条都记录，按可复算性/时间先后/声明优先级裁定；无法裁定按 fast-fail 上抛，不静默择一。
+- **证据缺位**：运行时记录不存在、损坏或不在可访问工作树内 → 记 `not_evaluated` 并填 `gap_reason` ∈ {`no-record`, `store-unreachable`, `record-incomplete`, `not-recomputable`}、`gap_location` 与 `unblock`，不得推断为生效或失效，也不得用估计值填充；但已确认未落地/未接线/默认关闭/未被调用的机制按 FR-007 以静态反证判 `not_effective`，不记 `not_evaluated`。
+- **证据冲突**：同一机制的不同证据源给出相反读数（如记录称提速、状态脊称停滞） → 两条都记录，按 § 判定细则 → § 稳定键、归并与冲突 的有序优先序（可重读/复算且与当前状态一致的指针 → 一手所有者声明 → 同一指针较晚 as-of → 仍不成立则保留两条）裁定，仍无法裁定按 fast-fail 上抛，不静默择一。
 - **归档切片只读**：归档 spec `066-loop-state-awareness-a`、`069b-isomorphism-migration-metrics` 纳入回顾但 MUST NOT 被回改；其为某活跃 Feature 的切片时须记录 lineage，避免与父线重复计数而不丢失来源追溯。
 - **同一手段跨多 spec 血缘**（如 058 → 065/065a/066/067/068/119/133）：机制记录按「来源 spec + 机制」稳定键记录并标注 parent/child 血缘；分流失效集按机制记录计，不按 spec 计，合并评估时保留每条来源指针。
 - **一个 spec 命中多个维度/判据**：记录全部维度，主判据取首个命中码；不得因多维度重复计入纳入计数。
-- **可维修性边界模糊**（修复本质是结构重设计或成本高于收益）：判为 `non_repairable` 并给出理由，触发流程再审视分支而非强行塞进维修。
+- **可维修性边界模糊**（修复本质是结构重设计、流程级原因、成本高于收益或无明确可修机制）：按 § 判定细则 → § 可维修性 的四条条件判为 `non_repairable` 并记录封闭理由码（`structural-redesign` / `process-level` / `cost-exceeds-benefit` / `no-identifiable-mechanism`），触发流程再审视分支而非强行塞进维修。
 - **全部 `not_evaluated`**：失效集 `F` 为空 → 按规则触发 `re-examine` 分支，且必须显著披露证据缺口，MUST NOT 表述为「全部生效」。
 - **范围为空或判据缺陷**：若筛选结果 0 项纳入或无法确定唯一判据 → 记为判据缺陷/待裁定异常，不就地发明规则。
 - **基线之后出现新 spec**：按同一封闭判据补筛并留日期快照；不得静默改写历史基线快照。
@@ -245,26 +245,26 @@
 - **FR-002**: 回顾范围筛选 MUST 覆盖 `.specify/specs/` 下全部既往活跃 spec 目录（001–138，含 `065a-state-awareness`，排除 139 自身）与 `.specify/archive/specs/` 下全部归档 spec 目录；筛选输出 MUST 是一张全量决策表，为每个候选目录给出恰一行判决、判据码与（IN 项）维度，未分类目录数为 0；基线快照 MUST 记录筛选日期与计数（2026-12-24 基线：140 候选 = 活跃 121 + 归档 19；纳入 26 = 活跃 24 + 归档 2；排除 114 = 活跃 97 + 归档 17），且后续新增 spec 目录 MUST 按同一判据补筛并另立日期快照，MUST NOT 改写既有 dated 快照
 - **FR-003**: 纳入/排除判据与效率维度 MUST 以本规格 § 回顾范围与分类体系 为唯一 owner：纳入按 `I-A`（效率目标）/`I-B`（效率机制）/`I-C`（效率测量）判定并记录命中码；排除按 `O-1`（仅继承约束）→ `O-2`（主目标非效率）→ `O-3`（同形异义词）→ `O-4`（无成本度量的精度/可用性/稳定性）取首个适用码；维度 MUST 取封闭集合 `D1`–`D8`；范围增删 MUST 只由判据码与证据支撑，MUST NOT 凭印象或 brief 候选边界增删
 - **FR-004**: 纳入基线清单 MUST 逐条列出 26 个纳入项（spec 目录名、活跃/归档位置、维度、主判据、理由），其中 MUST 包含 brief §3 未列而由判据补充纳入的 5 项（`061-subagent-cli-config`、`069-execution-expression-sdd`、`085-sdd-temporary-goal-team` 活跃 + `066-loop-state-awareness-a`、`069b-isomorphism-migration-metrics` 归档），并对 brief §3 候选中被排除的 14 项记录首个适用排除码与理由；brief §3 清单 MUST 被处理为起点而非封闭清单；下游若新增/移除纳入项 MUST 携带判据码与证据并更新清单，MUST NOT 静默改变基线
-- **FR-005**: 每个纳入 spec MUST 被拆解为原子「效率手段（efficiency measure）」记录，每条记录携带稳定键（来源 spec 目录名 + 机制标识）、来源声称指针（该 spec 的 FR/SC 条款位置/引用）、维度与主判据；MUST NOT 以 spec 级汇总代替逐手段记录；每个纳入 spec MUST 至少产出 1 条机制记录，纳入 spec 中无机制记录的数量 MUST 为 0
-- **FR-006**: 每条机制记录 MUST 具备四段证据链字段且各字段可定位：`claim`（来源 spec 的 FR/SC 宣称了什么效果）、`landed`（落地现状：实现路径/符号/模板/默认开关/接线点或「未落地」）、`runtime_evidence`（实际生效证据：运行记录/测量读数/记录路径与 as-of 日期，或显式「证据缺位」）、`verdict`（封闭四值判定）；任何字段缺失 MUST 显式记为缺口或 not-applicable，MUST NOT 省略字段
-- **FR-007**: 判定取值域 MUST 闭合为四值：`effective`（生效：落地且真实运行证据显示杠杆被实际使用且效果达到/超过来源宣称）、`partially_effective`（部分生效：仅部分宣称面生效或实测效果低于宣称）、`not_effective`（未生效：未落地/未接线/默认未启/在宣称路径未被调用/实测无收益）、`not_evaluated`（无法测量：证据缺位或不可得）；「运行证据」MUST 指真实执行/使用记录，MUST NOT 以代码静态存在或文档宣称充当运行证据；证据缺位时 MUST 判 `not_evaluated` 并记录缺口指针与原因；MUST NOT 编造数字或估计值；证据充分性不足时 MUST NOT 判 `effective`，冲突证据按 FR-018 处置
+- **FR-005**: 每个纳入 spec MUST 被拆解为原子「效率手段（efficiency measure）」记录，每条记录携带稳定键（语法 `<spec-dir-name>#<mechanism-id>`，`<mechanism-id>` = `M-<两位以上序号>` 按来源 spec 宣称的文档顺序分配、跨重跑稳定且同 spec 内唯一）、来源声称指针（该 spec 的 FR/SC 条款位置/引用）、维度与主判据；MUST NOT 以 spec 级汇总代替逐手段记录；每个纳入 spec MUST 至少产出 1 条机制记录，纳入 spec 中无机制记录的数量 MUST 为 0；机制记录 MUST 一元一件（per-entry：一个稳定键一个文件，文件名由稳定键派生，精确目录布局由 plan 固定）以支持并发复核单元写入互不重叠路径
+- **FR-006**: 每条机制记录 MUST 具备固定字段与四段证据链且各字段可定位：`key`（稳定键）、`source_spec`、`mechanism_id`、`dimension`、`claim`（来源 spec 的 FR/SC 宣称了什么效果）、`landed`（落地现状：实现路径/符号/模板/默认开关/接线点或「未落地」）、`runtime_evidence`（实际生效证据：运行记录/测量读数/记录路径与 as-of 日期，或显式「证据缺位」）、`verdict`（封闭四值判定）、`mismatch_kind`、`repairability`、`as_of`、`gap`（仅 `not_evaluated` 必填：`gap_reason` ∈ {`no-record`, `store-unreachable`, `record-incomplete`, `not-recomputable`}、`gap_location`、`unblock`），可带 `lineage`；证据指针 MUST 取 § 分类取值与谓词 → § 判定细则 的统一四元组形态 `{source, locator, reading, as_of}`；任何字段缺失 MUST 显式记为缺口或 not-applicable，MUST NOT 省略字段；缺口清单 MUST 汇总进回顾记录并与判决/处置交付物显式同行传递
+- **FR-007**: 判定取值域 MUST 闭合为四值：`effective`（生效：落地且真实运行证据显示杠杆被实际使用且效果达到/超过来源宣称）、`partially_effective`（部分生效：仅部分宣称面生效或实测效果低于宣称）、`not_effective`（未生效：未落地/未接线/默认未启/在宣称路径未被调用/实测无收益）、`not_evaluated`（无法测量：证据缺位或不可得）；判定边界 MUST 按 § 分类取值与谓词 → § 判定细则 → § 判定边界与合法配对 的可判定规则执行：带量化目标按实测与宣称对比，未量化定性宣称按杠杆在宣称路径是否被实际使用且有无相反证据判定；「运行证据」MUST 指真实执行/使用记录，MUST NOT 以代码静态存在或文档宣称充当正向运行证据；`not_effective` 的 `unwired` / `wired-not-activated` 允许以静态反证（未接线/默认关闭/未被调用的代码/配置/调用图指针）证明，但该静态反证 MUST NOT 充当正向运行证据；证据缺位时 MUST 判 `not_evaluated` 并记录 `gap_reason`/`gap_location`/`unblock`；MUST NOT 编造数字或估计值；证据充分性不足时 MUST NOT 判 `effective`，冲突证据按 FR-018 处置
 - **FR-008**: 回顾取证 MUST 复用仓库既有证据源并可复算：至少覆盖 `.specify/exec-quant/`（量化记录/评分/汇总）、`.specify/session/`（run-determination 与记忆记录）、`.specify/feedback/`（反馈条目）、`.specify/retention/`（收口/留存记录）、各 spec 的 `test-evidence/` 运行与门禁证据、git 提交历史与 diff、代码/模板/脚本/测试中的默认开关与接线点、以及本线只读状态脊引用；每条证据读数 MUST 记录可定位指针（路径/记录键/命令）与 as-of 日期，使得独立复核者可按指针重算或重新读取得到同一读数；回顾 MUST NOT 要求新建测量基础设施（复用既有存储与记录），MUST NOT 读取或写入禁止路径，读取外部/主仓仅限 brief 授权的只读状态脊引用
-- **FR-009**: 失配判定 MUST 区分「宣称/纸面生效」「已落地/接线」「真实运行生效」三面并按封闭失配类型取值，按优先级取首个匹配：`unwired`（未接线：落地现状缺失）→ `wired-not-activated`（已接线但默认关闭/未启用/在宣称路径未触发）→ `paper-only`（纸面生效但无真实运行证据）→ `activated-no-effect`（已启用但实测无宣称收益或低于宣称）→ `none`（宣称与真实效果一致）；每条机制记录 MUST 给出一个失配类型；失配类型非 `none` 时 MUST 给出成对证据指针（声称指针 + 反证指针），MUST NOT 只凭印象给出失配
+- **FR-009**: 失配判定 MUST 区分「宣称/纸面生效」「已落地/接线」「真实运行生效」三面并按封闭失配类型取值，按优先级取首个匹配：`unwired`（未接线：落地现状缺失）→ `wired-not-activated`（已接线但默认关闭/未启用/在宣称路径未触发）→ `paper-only`（纸面生效但无真实运行证据）→ `activated-no-effect`（已启用但实测无宣称收益或低于宣称）→ `none`（宣称与真实效果一致）；每条机制记录 MUST 给出一个失配类型，且 MUST 满足 § 分类取值与谓词 → § 判定细则 的 `verdict` ↔ `mismatch_kind` 合法配对表（`effective`↔`none`；`partially_effective`↔`activated-no-effect`；`not_effective`↔ `unwired`/`wired-not-activated`/`activated-no-effect`；`not_evaluated`↔`paper-only`）；失配类型非 `none` 时 MUST 给出成对证据指针 `claim_pointer` + `counter_pointer`（同为 `{source, locator, reading, as_of}` 四元组形态），MUST NOT 只凭印象给出失配
 - **FR-010**: 历史线索（主仓只读状态脊 `/storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md` 第 380 行（brief 的 `STATE_SPINE_PATH`）所记「效率专题结论（历史效率手段多未接线/默认未启/无测量，建议做效率维修/流程再审视）」）MUST 被作为待复核假设独立核实：复核结果取值闭合为 `confirmed` / `partially_confirmed` / `refuted` / `not_evaluated`；其每个子主张（未接线、默认未启、无测量、维修/再审视建议）MUST 分别对照独立实测证据给出结论指针；MUST NOT 未取证即照抄历史记录为结论，MUST NOT 以历史记录替代本特性自身的逐机制判定
 - **FR-011**: 处置分流 MUST 由封闭谓词机械推导：令 `failure(m) := verdict(m) ∈ {not_effective, partially_effective}`，`F_rep = {m : failure(m) ∧ repairability(m)=repairable}`，`F_non = {m : failure(m) ∧ repairability(m)=non_repairable}`；`repair` 分支触发当且仅当 `|F_rep| ≥ 1 且 |F_non| = 0`；`re-examine` 分支触发当且仅当 `|F| = 0 或 (|F_non| ≥ 1 且 |F_rep| = 0)`；`repair-then-re-examine` 分支触发当且仅当 `|F_rep| ≥ 1 且 |F_non| ≥ 1`；三分支互斥且穷尽；分流记录 MUST 写明触发分支、触发机制键集合、引用的规则与输入记录摘要；分流 MUST 只在全部机制记录的 verdict 与 repairability 完整后作出；`repair-then-re-examine` 下 MUST 先交付维修需求集再交付再审视报告；`not_evaluated` 不计入 `F`，但 MUST 在证据缺口清单中显著披露
-- **FR-012**: 可维修性分类 MUST 闭合为三值：`repairable`（失效机制存在有界修复：现有框架面内的接线/默认/开关/执行路径/测量修复可恢复其宣称效果）、`non_repairable`（失效源于结构性或流程级原因、需重设计而非修复、修复成本高于收益、或无明确机制可修）、`not_applicable`（未失效机制）；每个 `failure(m)` 机制 MUST 给出 `repairable` 或 `non_repairable` 并记录目标面或不可维修理由；未失效机制 MUST 记 `not_applicable`
-- **FR-013**: 特性维修分支交付物（触发 `repair` 或 `repair-then-re-examine` 时）MUST 为每个 `F_rep` 机制产出恰一条维修需求，字段包含：来源 spec 与 FR/SC 声称指针、失效判定与失配类型及反证指针、目标行为、可判定的验收判据、受影响面（涉及 spec/文件/开关范围）；维修需求集与 `F_rep` MUST 一一对应（零遗漏、零多余、零无关重构）；未触发维修分支时 MUST 在交付物中显式标记 not-triggered 与原因；维修需求的后续执行入口 MUST 以移交指针记录（交给下游实现/后续特性维修），本回顾阶段不直接实现修复
-- **FR-014**: 流程再审视分支交付物（触发 `re-examine` 或 `repair-then-re-examine` 时）MUST 从根源上评估整个 SDD 开发流程的合理性与可行性，至少包含：(a) 实测成本分布与证据（SDD 各阶段/门禁/派发/上下文/测试的成本证据指针）；(b) 合理性评估（哪些机制/门禁/步骤的成本与其价值不匹配，依据既有机制记录）；(c) 可行性判断（SDD 开发方法在当前框架下是否能以可接受成本持续可行，给出可判定判据与结论）；(d) 必要改造路线（候选项含预期收益、风险/权衡、证据状态与验证方式）；每条断言 MUST 附实测证据指针或显式 `not_evaluated`，断言无证据支持的数量 MUST 为 0；未触发再审视分支时 MUST 显式标记 not-triggered 与原因
-- **FR-015**: 交付结构 MUST 固定为三段且以 dated 产物落盘在 `.specify/specs/139-efficiency-retrospective/`（精确目录布局由 plan 固定）：(A) 回顾记录（范围决策表 + 逐机制实效记录）；(B) 判决与分流记录（判定汇总、失配汇总、可维修性、分流谓词结果）；(C) 处置交付物（维修需求集与/或流程再审视报告）与交付索引（映射 A/B/C 到验证证据）；门序 MUST 为 A → B → C：C 只能消费 B，B 只能消费 A；证据缺口 MUST 显式携带到下游，不得在传递中丢失；未触发分支 MUST 以 not-triggered + 原因占位而非缺省缺失
-- **FR-016**: 回顾本体 MUST 使用并发方法执行：按效率维度与/或 spec 切片把范围划分为独立复核单元；当范围跨越 ≥2 个维度或 ≥2 个 spec 时 MUST 默认并发调度 ≥2 个只读复核单元；每单元 MUST 有明确归属与互不重叠的写入面（只读返回或各自按条文件 per-entry），产出按稳定键可归并的记录；归并 MUST 与单元顺序无关、去重后键唯一、冲突按证据裁定并留痕；并发承载 MUST 遵守 `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation、`093-concurrency-by-default` 的声明事实与 `sdd-loop-driver` 的并发义务；每个回顾阶段/单元 MUST 记录 `requested` / `effective` / `effective_reason` 读数；串行回退 MUST 引用封闭原因码（`serial-reason.yaml`），MUST NOT 无理由串行
-- **FR-017**: 回顾交付物 MUST 经可判定闭合检查后方可宣告完成：检查必须覆盖（每个纳入 spec 有记录、每条机制记录字段齐全、verdict/mismatch/repairability 均在各自封闭取值域、引用可解析、证据指针可定位或显式缺口、分流结果可由记录机械复算、未触发分支已显式标注）；任一检查失败 MUST 阻断交付（MUST NOT 以「看起来差不多」或单步转绿宣称完成）；检查结果 MUST 以证据文件留痕
+- **FR-012**: 可维修性分类 MUST 闭合为三值：`repairable`（失效机制存在有界修复：现有框架面内的接线/默认/开关/执行路径/测量修复可恢复其宣称效果）、`non_repairable`（失效源于结构性或流程级原因、需重设计而非修复、修复面超出有界范围或成本超收益、或无明确机制可修）、`not_applicable`（未失效机制）；判定 MUST 按 § 分类取值与谓词 → § 判定细则 → § 可维修性 的四条有序条件执行（具体修复点路径指针、只改有界面且不新增平台/不重设计闭集 owner 或契约、受影响面可枚举且不改他特性契约、不要求重架构）；判为 `non_repairable` 时 MUST 记录封闭理由码之一（`structural-redesign` / `process-level` / `cost-exceeds-benefit` / `no-identifiable-mechanism`）；每个 `failure(m)` 机制 MUST 给出 `repairable` 或 `non_repairable` 并记录目标面或不可维修理由；未失效机制 MUST 记 `not_applicable`
+- **FR-013**: 特性维修分支交付物（触发 `repair` 或 `repair-then-re-examine` 时）MUST 为每个 `F_rep` 机制产出恰一条维修需求，字段包含：来源 spec 与 FR/SC 声称指针、失效判定与失配类型及反证指针、目标行为、可判定的验收判据、受影响面（涉及 spec/文件/开关范围）、移交指针（指向下游执行入口的路径/登记点，交给下游实现/后续特性维修）；维修需求集 MUST 一元一件（per-entry：`F_rep` 每键恰一文件，附索引）并与 `F_rep` MUST 一一对应（零遗漏、零多余、零无关重构）；未触发维修分支时 MUST 在交付物中显式标记 not-triggered 与原因；本回顾阶段不直接实现修复
+- **FR-014**: 流程再审视分支交付物（触发 `re-examine` 或 `repair-then-re-examine` 时）MUST 从根源上评估整个 SDD 开发流程的合理性与可行性，报告为单份 dated 文档，至少包含：(a) 实测成本分布与证据（SDD 各阶段/门禁/派发/上下文/测试的成本证据指针）；(b) 合理性评估（哪些机制/门禁/步骤的成本与其价值不匹配，依据既有机制记录）；(c) 可行性判断（SDD 开发方法在当前框架下是否能以可接受成本持续可行，给出可判定判据与结论，结论取封闭四值 `viable` / `viable-with-conditions` / `not-viable` / `not_evaluated`，判据见 § 分类取值与谓词 → § 判定细则 → § 流程再审视可行性结论）；(d) 必要改造路线（候选项含预期收益、风险/权衡、证据状态与验证方式）；并附一张「断言—证据」映射表；每条断言 MUST 附实测证据指针或显式 `not_evaluated`，断言无证据支持的数量 MUST 为 0；未触发再审视分支时 MUST 显式标记 not-triggered 与原因
+- **FR-015**: 交付结构 MUST 固定为三段且以 dated 产物落盘在 `.specify/specs/139-efficiency-retrospective/`（精确目录布局由 plan 固定）：(A) 回顾记录（范围决策表 + 逐机制实效记录，机制记录一元一件；附证据缺口清单）；(B) 判决与分流记录（判定汇总、失配汇总、可维修性、分流谓词结果）；(C) 处置交付物（维修需求集与/或流程再审视报告）与交付索引（映射 A/B/C 到验证证据）；门序 MUST 为 A → B → C：C 只能消费 B，B 只能消费 A；证据缺口 MUST 显式携带到下游，不得在传递中丢失；未触发分支 MUST 以 not-triggered + 原因占位而非缺省缺失
+- **FR-016**: 回顾本体 MUST 使用并发方法执行：切分键默认取效率维度（`D1`–`D8`），单维度单元超出可用槽位预算时按 spec 切片再分；当范围跨越 ≥2 个维度或 ≥2 个 spec 时 MUST 默认并发调度 ≥2 个只读复核单元；每单元 MUST 有唯一 `unit_id`、明确归属与互不重叠的写入面（只读返回或各自按条文件 per-entry），产出按稳定键（`<spec-dir-name>#<mechanism-id>`）可归并的记录；归并 MUST 与单元顺序无关、去重后键唯一、冲突按 § 分类取值与谓词 → § 判定细则 → § 稳定键、归并与冲突 的有序优先序裁定并留痕（① 可重读/复算且与当前状态一致的指针 ② 一手所有者声明优先于派生/转述 ③ 同一指针较晚 `as-of` 快照 ④ 不成立则保留两条读数并按 fast-fail 上抛）；并发承载 MUST 遵守 `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation、`093-concurrency-by-default` 的声明事实与 `sdd-loop-driver` 的并发义务；每个回顾阶段/单元 MUST 按既有 owner 记录 `requested` / `effective` / `effective_reason` 读数（`effective-concurrency.yaml` 指针，不另立第二套并发度量）；串行回退 MUST 引用 `serial-reason.yaml` 的封闭原因码并附 owner 要求的证据形态，MUST NOT 无理由串行
+- **FR-017**: 回顾交付物 MUST 经可判定闭合检查后方可宣告完成：检查必须覆盖（每个纳入 spec 有记录、每条机制记录字段齐全且稳定键唯一、机制记录一元一件落盘、verdict/mismatch/repairability 均在各自封闭取值域且 `verdict` ↔ `mismatch_kind` 满足合法配对表、非 `none` 失配成对指针齐全、引用可解析、证据指针可定位或显式缺口且 `gap_reason` 合法、分流结果可由记录机械复算、未触发分支已显式标注）；任一检查失败 MUST 阻断交付（MUST NOT 以「看起来差不多」或单步转绿宣称完成）；检查结果 MUST 以证据文件留痕
 - **FR-018**: 回顾 MUST 保持证据独立性与快速失败纪律：被审查 spec 的宣称与历史线索 MUST NOT 作为自身生效的证词，判定 MUST 基于独立取证；复核单元宜使用全新上下文只读执行（同作者检测按 `.specify/shared/workflow/objective-analysis-gate.md` 委托）；遇到歧义或冲突时按 `.specify/shared/guidelines/fast-fail.md` 的二分判据处置——纠正就地修复并披露，裁定类异常 MUST 停在异常点上抛、MUST NOT 就地静默修平后继续；回顾中的假设 MUST 记录
 - **FR-019**: requirements 阶段范围边界 MUST 成立：本阶段只落规格与生命周期载体及证据，MUST NOT 修改任何实现代码、模板、脚本、技能或测试（不得「顺手修」）；历史 dated 记录（既有 `.specify/specs/<NNN>/`、`.specify/archive/`、`.specify/history/`、`.specify/session/`、`.specify/knowledge/`、`.specify/feedback/` 既有条目、`docs/reference/history/` 与只读状态脊）MUST NOT 被改写；唯一写工作区为本线 worktree，主仓 `/storage/project/cloud-native-ai/spec-kit` 为禁止写入路径；MUST NOT push、切分支或建删 worktree
 - **FR-020**: 生命周期载体 MUST 正确落账：`.specify/features.md` 新增第 139 数据行（`Status: Draft`、Feature Details 指向 `.specify/features/139-efficiency-retrospective.md`、Spec Path 指向 `.specify/specs/139-efficiency-retrospective/requirements.md`、Last Updated 为本阶段日期），`.specify/features/139-efficiency-retrospective.md` 新建且 `Status: Draft`，`**Total Features**` 132 → 133 与数据行同趟编辑；其他既有特性行/详情/状态 MUST NOT 被改动（含 093 保持 Blocked、136/137/138 保持 Ready for Review）；`Related Feature` MUST 绑定为 139 并记录宪法 VII feature reuse-first 裁决表与理由；clarify 复扫须保持该裁决除非用户显式改判
 - **FR-021**: requirements 阶段操作门禁与效率纪律 MUST 全部执行并留证据到 `test-evidence/`：`validate-requirements.py`（0 error / 0 warning）、`flow-class-check.py --action lookup --unit-id "spec:139-efficiency-retrospective"`（声明行写入后读取复用）、`pre-analyze-check.py --stage requirements --spec-dir .specify/specs/139-efficiency-retrospective --repo .`、`decomposition-check.py --mode plan --requirements .specify/specs/139-efficiency-retrospective/requirements.md`、`overlap-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo .` 的输出、`requirements.jsonl` 的 E3 六字段记录（`not-run-docs-only`，不跑测试套件、严禁 `--full`）、以及完整 wrap-up（Run Determination / Exec Quant / Feedback Record / Threshold Notice / Token Reflection / Close-out，run_id `r20261224T151500Z-139a`，unit-id `skill:create-requirements`）；证据仅落 `test-evidence/` 与 wrap-up 记录路径，不得提交运行时缓存（gitignore-gate classify 先行）
 - **FR-022**: 非目标与框架约束 MUST 保持：不新增运行时平台、调度器、第二套分类数据文件、数据库、评分系统或自动传输面（宪法 IX）；不评价 LLM/模型自身性能或用户项目代码，只评价 spec-kit 框架与 SDD 流程的效率手段；不复制他处 owner 的规则/阈值/枚举（按路径引用）；回顾执行期 MUST NOT 顺手修复机制或改写被回顾 spec；不改变既有 Feature 的状态或既有 spec 的交付面
 
-### 分类取值与谓词（FR-007 / FR-009 / FR-011 / FR-012 展开；本表是这些取值域的唯一 owner）
+### 分类取值与谓词（FR-007 / FR-009 / FR-011 / FR-012 展开；本表与 § 判定细则 是这些取值域与判据的唯一 owner）
 
 | 类别 | 封闭取值 | 判定要点 |
 |------|----------|----------|
@@ -282,32 +282,79 @@
 - 分支互斥穷尽：`repair ⇔ |F_rep| ≥ 1 ∧ |F_non| = 0`；`re-examine ⇔ |F| = 0 ∨ (|F_non| ≥ 1 ∧ |F_rep| = 0)`；`repair-then-re-examine ⇔ |F_rep| ≥ 1 ∧ |F_non| ≥ 1`
 - `not_evaluated ∉ F`，但必须进入证据缺口清单；当 `F = ∅` 时按 `re-examine` 分支执行，且缺口清单不得被读作「全部生效」
 
+### 判定细则（clarify 2026-12-24 裁定；FR-005…FR-016 的判据 owner）
+
+#### 证据指针与缺口（FR-006、FR-007）
+
+| 对象 | 必填字段 |
+|------|----------|
+| 证据指针 `pointer` | `source`（仓内相对路径或可复算命令）、`locator`（行号/章节锚/记录键/符号）、`reading`（观测读数）、`as_of`（`YYYY-MM-DD`） |
+| 声称指针 `claim_pointer` | `pointer` 形态；`source` = 来源 spec 的 `requirements.md`，`locator` = 该 spec 的 `FR-NNN` / `SC-NNN`（或章节锚） |
+| 反证指针 `counter_pointer` | `pointer` 形态；指向证明失配的读数或静态反证（未接线/默认关闭/未被调用） |
+| 缺口 `gap`（仅 `not_evaluated` 必填） | `gap_reason` ∈ {`no-record`, `store-unreachable`, `record-incomplete`, `not-recomputable`}；`gap_location`（证据应在或缺失的位置）；`unblock`（补齐缺口所需证据） |
+
+证据路由（按判定）：`effective` / `partially_effective` MUST 有运行证据指针；`not_effective` 的 `activated-no-effect` 用运行反证指针，`unwired` / `wired-not-activated` 允许用静态反证指针（代码/配置/调用图证明未接线、默认关闭或未被调用）且该静态反证 MUST NOT 充当正向运行证据；`not_evaluated` MUST 携带 `gap` 三项并按 FR-015 进入缺口清单随交付物传递。
+
+#### 判定边界与合法配对（FR-007、FR-009）
+
+| 来源宣称 | 判定规则 |
+|----------|----------|
+| 带量化目标（FR/SC 写明时长、次数、令牌等阈值或倍数） | 实测达到或超过宣称 → `effective`；有可测正收益但低于宣称或仅部分宣称面生效 → `partially_effective`；实测无收益或杠杆未在宣称路径被使用 → `not_effective`；无可用运行证据 → `not_evaluated` |
+| 定性（未量化目标） | 运行证据显示杠杆在宣称路径被实际使用且无相反证据 → `effective`；仅部分宣称面被实际使用 → `partially_effective`；已落地但默认关闭/未被调用/实测无正收益 → `not_effective`；无运行证据 → `not_evaluated` |
+
+| `verdict` | 合法 `mismatch_kind` |
+|-----------|----------------------|
+| `effective` | `none` |
+| `partially_effective` | `activated-no-effect` |
+| `not_effective` | `unwired` / `wired-not-activated` / `activated-no-effect`（按 FR-009 优先级取首个） |
+| `not_evaluated` | `paper-only` |
+
+#### 可维修性（FR-012）
+
+判定顺序：`verdict ∉ F` → `not_applicable`；`failure(m)` 且以下四条全满足 → `repairable`：(1) 存在现有框架面内的具体修复点路径指针（接线/默认开关/配置/调用路径/测量钩子）；(2) 只改该有界面即可恢复宣称路径——不新增运行时平台/调度器/数据库，不重设计被回顾 spec 的闭集 owner 或契约；(3) 受影响面可枚举且不改变其他特性已交付契约；(4) 不要求重架构一个阶段、规则族或多特性机制。任一不满足 → `non_repairable`，并记录封闭理由码之一：`structural-redesign`（需结构重设计）、`process-level`（流程级原因）、`cost-exceeds-benefit`（修复面超出有界范围或需新增平台/成本超收益）、`no-identifiable-mechanism`（无明确可修机制）。
+
+#### 流程再审视可行性结论（FR-014）
+
+| 结论值 | 判据 |
+|--------|------|
+| `viable` | 实测成本分布可接受且无证据支持的结构性成本缺陷 |
+| `viable-with-conditions` | 仅在点名改造路线项被采纳时可行（须列出条件项） |
+| `not-viable` | 证据显示成本不可持续，当前框架下 SDD 方法不可行 |
+| `not_evaluated` | 证据不足（须列缺口指针） |
+
+#### 稳定键、归并与冲突（FR-005、FR-016）
+
+- 稳定键语法：`<spec-dir-name>#<mechanism-id>`；`<mechanism-id>` = `M-<两位以上序号>`，按来源 spec 中宣称出现的文档顺序分配，跨重跑稳定、同 spec 内唯一。
+- 机制记录一元一件（per-entry：一个稳定键一个文件，文件名由稳定键派生；精确目录布局由 plan 固定）；维修需求同样一元一件并附索引。
+- 冲突裁决优先序：① 归并时可重读/复算且与当前状态一致的指针优先；② 一手所有者声明优先于派生/转述；③ 同一指针重新测量的较晚 `as-of` 快照取代较早快照；④ 以上均不成立 → 两条读数与指针均保留并按 fast-fail 上抛（decision-needed），不得静默择一。
+- 并发读数与串行原因码只按指针引用既有 owner（`effective-concurrency.yaml`、`serial-reason.yaml`），不复制、不另立第二套并发度量。
+
 ### Key Entities *(include if requirement involves data)*
 
 - **Review Candidate（候选回顾对象）**：`.specify/specs/` 活跃目录与 `.specify/archive/specs/` 归档目录中的每个 spec 目录；属性：目录名、位置（active/archive）、判决（IN/OUT）、判据码、维度、理由、基线日期（FR-002…FR-004）。
 - **In-Scope Spec（纳入 spec）**：26 个基线纳入项（活跃 24 + 归档 2）之一；携带 spec 目录名、维度集合、主判据、纳入理由、血缘（若有）（FR-004、FR-005）。
-- **Efficiency Measure Record（效率手段记录）**：一次回顾的原子记录；稳定键 = 来源 spec + 机制标识；字段：来源声称指针、落地现状指针、运行证据指针或缺口、as-of 日期、verdict、mismatch_kind、repairability、证据缺口（FR-005…FR-009、FR-012）。
-- **Mismatch Record（失配记录）**：机制记录上的失配字段与成对证据指针（声称指针 + 反证指针）；非 `none` 时必填（FR-009）。
+- **Efficiency Measure Record（效率手段记录）**：一次回顾的原子记录，一元一件（per-entry）；稳定键 `key` = `<spec-dir-name>#<mechanism-id>`；字段：`source_spec`、`mechanism_id`、`dimension`、`claim`、`landed`、`runtime_evidence`、`verdict`、`mismatch_kind`、`repairability`、`as_of`、`gap`（仅 `not_evaluated`）、`lineage`（若有）；证据指针统一为 `{source, locator, reading, as_of}` 四元组（FR-005…FR-009、FR-012）。
+- **Mismatch Record（失配记录）**：机制记录上的失配字段与成对证据指针（`claim_pointer` + `counter_pointer`，四元组形态）；非 `none` 时必填，且须与 `verdict` 满足合法配对表（FR-009）。
 - **Clue Re-verification Record（历史线索复核记录）**：对 138 状态脊线索的独立复核结果；字段：子主张、结论指针、outcome（FR-010）。
 - **Routing Record（分流记录）**：触发分支、触发机制键集合（`F_rep` / `F_non` / `F`）、引用规则、输入记录摘要、顺序要求（FR-011）。
-- **Repair Requirement（特性维修需求）**：`F_rep` 中每机制恰一条；字段：来源 spec/声称指针、失效与失配证据指针、目标行为、验收判据、受影响面、移交指针（FR-013）。
-- **Re-examination Report（流程再审视报告）**：整个 SDD 开发流程的合理性/可行性评估与必要改造路线；每条断言带证据指针或 `not_evaluated`（FR-014）。
+- **Repair Requirement（特性维修需求）**：`F_rep` 中每机制恰一条，一元一件并附索引；字段：来源 spec/声称指针、失效与失配证据指针、目标行为、验收判据、受影响面、移交指针（FR-013）。
+- **Re-examination Report（流程再审视报告）**：单份 dated 文档，含整个 SDD 开发流程的合理性/可行性评估、必要改造路线与「断言—证据」映射表；可行性结论取封闭四值；每条断言带证据指针或 `not_evaluated`（FR-014）。
 - **Delivery Index（交付索引）**：回顾记录 / 判决与分流记录 / 处置交付物 到验证证据的映射（FR-015、FR-017）。
-- **Concurrency Record（并发读数记录）**：回顾阶段与单元的 `requested` / `effective` / `effective_reason`、单元划分、归属与写入面（FR-016）。
+- **Concurrency Record（并发读数记录）**：回顾阶段与单元的 `unit_id`、`requested` / `effective` / `effective_reason`（按既有 owner 三字段与口径）、单元划分（维度/切片）、归属与写入面（FR-016）。
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: 回顾范围穷尽且可判定：全量决策表覆盖基线 140 个候选 spec 目录（活跃 121 + 归档 19），每个目录恰一行且含 IN/OUT 判决、判据码（IN 项含维度与理由），未分类目录数 0；纳入基线为 26 项（活跃 24 + 归档 2），任何与基线的差异均带判据码与证据，且可由记录的复算命令/证据文件重新得到同一结果 **Path**: final
-- **SC-002**: 逐手段记录完整：每个纳入 spec 至少 1 条机制记录（无机制记录的纳入 spec 数 0）；每条机制记录具备稳定键、来源声称指针、落地现状指针、运行证据指针或显式缺口、`verdict` ∈ {`effective`, `partially_effective`, `not_effective`, `not_evaluated`}、`mismatch_kind` ∈ {`unwired`, `wired-not-activated`, `paper-only`, `activated-no-effect`, `none`}、`repairability` ∈ {`repairable`, `non_repairable`, `not_applicable`} 与 as-of 日期；缺字段记录数 0 **Path**: final
-- **SC-003**: 证据完整且零编造：每个非 `not_evaluated` 判定至少有 1 条可解析/可重读的运行证据指针；每个 `not_evaluated` 记录缺口位置与原因；证据读数带 as-of 日期且可按记录指针/命令重算得到同一读数；无来源数字或估计值的计数为 0 **Path**: final
-- **SC-004**: 失配判定与历史线索复核可判定：每条机制记录恰有一个失配类型且遵循封闭优先级；非 `none` 失配 100% 具备成对证据指针（声称指针 + 反证指针）；历史线索复核给出 `confirmed` / `partially_confirmed` / `refuted` / `not_evaluated` 之一并逐子主张附独立证据指针，未被照抄为结论 **Path**: final
+- **SC-002**: 逐手段记录完整：每个纳入 spec 至少 1 条机制记录（无机制记录的纳入 spec 数 0）；每条机制记录具备稳定键（`<spec-dir-name>#<mechanism-id>` 且全局唯一、一元一件落盘）、来源声称指针、落地现状指针、运行证据指针或显式缺口、`verdict` ∈ {`effective`, `partially_effective`, `not_effective`, `not_evaluated`}、`mismatch_kind` ∈ {`unwired`, `wired-not-activated`, `paper-only`, `activated-no-effect`, `none`}、`repairability` ∈ {`repairable`, `non_repairable`, `not_applicable`} 与 as-of 日期，且 `verdict` ↔ `mismatch_kind` 满足合法配对表，`not_evaluated` 记录携带 `gap_reason`/`gap_location`/`unblock`；缺字段或非法配对记录数 0 **Path**: final
+- **SC-003**: 证据完整且零编造：每个非 `not_evaluated` 判定至少有 1 条可解析/可重读的证据指针（`effective` / `partially_effective` 必须是运行证据指针；`not_effective` 为运行反证指针或未接线/默认关闭/未被调用的静态反证指针，静态反证不得充当正向运行证据）；每个 `not_evaluated` 记录 `gap_reason` ∈ {`no-record`, `store-unreachable`, `record-incomplete`, `not-recomputable`}、`gap_location` 与 `unblock`；证据读数带 as-of 日期且可按记录指针/命令重算得到同一读数；无来源数字或估计值的计数为 0 **Path**: final
+- **SC-004**: 失配判定与历史线索复核可判定：每条机制记录恰有一个失配类型且遵循封闭优先级并与 `verdict` 满足合法配对表；非 `none` 失配 100% 具备成对证据指针 `claim_pointer` + `counter_pointer`（统一四元组形态）；历史线索复核给出 `confirmed` / `partially_confirmed` / `refuted` / `not_evaluated` 之一并逐子主张附独立证据指针，未被照抄为结论 **Path**: final
 - **SC-005**: 分流判决可机械复算：分流记录给出封闭分支之一（`repair` / `re-examine` / `repair-then-re-examine`）、触发机制键集合与引用规则；以同一机制记录重算 `F_rep` 与 `F_non` 得到同一分支（不一致数 0）；verdict 或 repairability 不完整时不存在分流结果；`repair-then-re-examine` 顺序为先维修后审视 **Path**: final
-- **SC-006**: 特性维修交付物可判定：触发含维修分支时，维修需求条数与 `F_rep` 机制数相等且 1 对 1 键映射，每条含来源 spec 与声称指针、失效/失配证据指针、目标行为、验收判据与受影响面（缺失 0、多余 0、无关重构 0）；未触发时显式标注 not-triggered 与原因 **Path**: final
-- **SC-007**: 流程再审视交付物可判定：触发含再审视分支时，报告覆盖整个 SDD 流程的实测成本分布、合理性评估、带判据的可行性判断与必要改造路线（每项含预期收益/风险权衡/证据状态/验证方式）；每条断言附证据指针或 `not_evaluated`（无支撑断言数 0）；未触发时显式标注 not-triggered 与原因 **Path**: final
+- **SC-006**: 特性维修交付物可判定：触发含维修分支时，维修需求条数与 `F_rep` 机制数相等且 1 对 1 键映射、一元一件（per-entry）并附索引，每条含来源 spec 与声称指针、失效/失配证据指针、目标行为、验收判据、受影响面与移交指针（缺失 0、多余 0、无关重构 0）；未触发时显式标注 not-triggered 与原因 **Path**: final
+- **SC-007**: 流程再审视交付物可判定：触发含再审视分支时，报告为单份 dated 文档并覆盖整个 SDD 流程的实测成本分布、合理性评估、带判据的可行性判断与必要改造路线（每项含预期收益/风险权衡/证据状态/验证方式），并含「断言—证据」映射表；可行性判断结论 ∈ {`viable`, `viable-with-conditions`, `not-viable`, `not_evaluated`}；每条断言附证据指针或 `not_evaluated`（无支撑断言数 0）；未触发时显式标注 not-triggered 与原因 **Path**: final
 - **SC-008**: 「回顾 → 判决 → 处置」结构与门序固定：回顾记录、判决与分流记录、处置交付物与交付索引均存在且可按索引定位；门序校验通过（处置只消费判决、判决只消费回顾记录；越序或缺失被阻断）；闭合检查失败项计数 0 **Path**: final
-- **SC-009**: 并发回顾方法落实：回顾执行记录显示按维度/切片划分的并发复核单元（范围跨 ≥2 维度或 ≥2 spec 时并发单元数 ≥2）、单元归属与互斥写入面；单元产出按稳定键归并后键唯一且与归并顺序无关；冲突按证据裁定并留痕（静默覆盖 0）；每阶段记录 `requested` / `effective` / `effective_reason`，串行回退引用封闭原因码（无理由串行 0） **Path**: final
+- **SC-009**: 并发回顾方法落实：回顾执行记录显示按维度（默认）或 spec 切片划分的并发复核单元（范围跨 ≥2 维度或 ≥2 spec 时并发单元数 ≥2）、每单元唯一 `unit_id`、归属与互斥写入面；单元产出按稳定键 `<spec-dir-name>#<mechanism-id>` 归并后键唯一且与归并顺序无关；冲突按有序优先序裁定并留痕（静默覆盖 0）；每阶段按既有 owner 记录 `requested` / `effective` / `effective_reason`（不另立第二套并发度量），串行回退引用 `serial-reason.yaml` 封闭原因码及 owner 要求的证据形态（无理由串行 0） **Path**: final
 - **SC-010**: 生命周期载体与阶段边界可判定（包含式声明）：基线参照物为 base 提交 `feae9889b6979aa201ec8d11babca171a2beb425`；比较单元为仓库根相对路径变更集（`git diff --name-only <base>` ∪ `git ls-files --others --exclude-standard`，逐路径归类）；允许差异集为机械可枚举类别：`.specify/specs/139-efficiency-retrospective/**`（规格产物与阶段证据）、`.specify/features/139-efficiency-retrospective.md`、`.specify/features.md`（仅 139 行与 `Total Features` 计数）与本运行新增的 wrap-up 记录路径（`.specify/session/`、`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/`）；集合之外 MUST 与基线逐字节一致（实现代码/模板/脚本/技能/测试与历史 dated 记录 diff 为 0）；集合之内 MUST 通过结构不变量（`.specify/features.md` 恰 133 数据行、`**Total Features**: 133`、其他既有行与状态不变；requirements 过 validator 0 error / 0 warning；证据文件可解析）；requirements 阶段 requirements.md 落 `Status: Draft`、`Total Features` 133、feature reuse-first 裁决表已记录、未 push/切分支/建删 worktree **Path**: supporting
 - **SC-011**: 委托保真与阶段门禁可判定：`**Input**` 窗口 payload 与原文逐字节相等（207 字符 / 579 UTF-8 字节 / SHA-256 `840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7`，复算见 `test-evidence/verbatim-check.txt`）；`validate-requirements.py` 0 error / 0 warning；`flow-class-check.py --action lookup` 得 `execution` / `-` / `source=declaration`；`pre-analyze-check.py --stage requirements` 通过；`decomposition-check.py --mode plan` proceed；`overlap-check.py` 记录落地；E3 行 `not-run-docs-only` 六字段与 wrap-up 记录齐全（run_id `r20261224T151500Z-139a`） **Path**: supporting
 
@@ -385,10 +432,11 @@
 
 ## Clarifications
 
-<!--
-This section will be populated by /speckit.clarify command with questions and answers.
-Format: - Q: <question> → A: <answer>
--->
+### Session 2026-12-24
 
-
+- Q: 四值 `verdict` 的判定边界如何固定（尤其来源 FR/SC 未给出量化目标时），`verdict` 与 `mismatch_kind` 是否必须满足合法配对，`not_effective` 没有运行记录时能否成立？ → A: 按 § 分类取值与谓词 → § 判定细则 执行：带量化目标按实测对比，未量化定性宣称按杠杆在宣称路径是否实际使用且无相反证据判定；合法配对固定为 `effective`↔`none`、`partially_effective`↔`activated-no-effect`、`not_effective`↔`unwired`/`wired-not-activated`/`activated-no-effect`、`not_evaluated`↔`paper-only`；`not_effective` 的 `unwired`/`wired-not-activated` 允许用静态反证指针（未接线/默认关闭/未被调用）证明，该静态反证不得充当正向运行证据（FR-007、FR-009、SC-002、SC-003、SC-004 同步）。
+- Q: 机制记录的固定字段、证据指针/成对指针/缺口披露的规范形态与并发写入布局如何固定？ → A: 机制记录字段固定为 `key`、`source_spec`、`mechanism_id`、`dimension`、`claim`、`landed`、`runtime_evidence`、`verdict`、`mismatch_kind`、`repairability`、`as_of`、`gap`（仅 `not_evaluated`）；证据指针统一四元组 `{source, locator, reading, as_of}`，非 `none` 失配用 `claim_pointer` + `counter_pointer` 成对形态；`not_evaluated` 必填 `gap_reason` ∈ {`no-record`, `store-unreachable`, `record-incomplete`, `not-recomputable`}、`gap_location`、`unblock` 并汇总进缺口清单传递；机制记录一元一件（per-entry，文件名由稳定键派生），避免并发写入冲突（FR-005、FR-006、FR-015、FR-016 同步）。
+- Q: `repairability` 如何成为可判定判据（原「修复成本高于收益」不可判定）？ → A: 按 § 分类取值与谓词 → § 判定细则 → § 可维修性 执行：未失效 → `not_applicable`；失效且同时满足四条（具体修复点路径指针；只改有界面且不新增平台/不重设计闭集 owner 或契约；受影响面可枚举且不改他特性契约；不要求重架构）→ `repairable`；否则 `non_repairable` 并记录封闭理由码 `structural-redesign` / `process-level` / `cost-exceeds-benefit` / `no-identifiable-mechanism`（FR-012 同步）。
+- Q: 维修需求集与流程再审视报告的交付形态、可行性结论取值域、移交指针如何固定？ → A: 维修需求集按 `F_rep` 一元一件（per-entry）+ 索引，1:1 映射，每条含来源声称指针、失效/失配反证指针、目标行为、验收判据、受影响面与移交指针（指向下游执行入口，不在本回顾实现修复）；流程再审视报告为单份 dated 文档，含四节与「断言—证据」映射表，可行性判断取封闭四值 `viable` / `viable-with-conditions` / `not-viable` / `not_evaluated` 并附判据；未触发分支显式标 `not-triggered` + 原因（FR-013、FR-014、SC-006、SC-007 同步）。
+- Q: 并发回顾的切分键、稳定归并键、冲突裁决规则与并发读数/串行原因码来源如何固定？ → A: 默认切分键为效率维度 `D1`–`D8`，单维度超槽位预算时按 spec 切片再分；稳定键语法 `<spec-dir-name>#<mechanism-id>`（`M-<两位以上序号>` 按来源 spec 宣称文档顺序分配）；归并按稳定键排序且与完成顺序无关；冲突按有序优先序裁定（① 可重读/复算且与当前状态一致的指针 ② 一手所有者声明优先于派生 ③ 同一指针较晚 as-of 快照 ④ 均不成立则保留两条并 fast-fail 上抛）；并发读数与串行原因码只按指针复用既有 owner（`effective-concurrency.yaml`、`serial-reason.yaml`），不另立第二套度量（FR-016、SC-009 同步）。
 

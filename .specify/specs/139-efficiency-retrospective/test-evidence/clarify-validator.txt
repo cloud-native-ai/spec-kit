@@ -1,0 +1,15 @@
+# Clarify gate — validate-requirements.py — 2026-12-24 (stage_base=29a4e7045ab940e9f16df280dbff287d9271eef9)
+command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/139-efficiency-retrospective/requirements.md
+--- stdout+stderr ---
+file: .specify/specs/139-efficiency-retrospective/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 443 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0

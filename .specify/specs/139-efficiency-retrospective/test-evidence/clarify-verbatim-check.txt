@@ -1,0 +1,12 @@
+# Verbatim check AFTER clarify — Feature 139 requirements `**Input**` payload
+# Method: extract content between `**Input**: User description: "` and closing `"`; recompute chars / UTF-8 bytes / SHA-256; compare to brief §1 canonical.
+extracted_chars=207
+extracted_utf8_bytes=579
+extracted_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+expected_chars=207
+expected_utf8_bytes=579
+expected_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+chars_equal=True
+bytes_equal=True
+sha256_equal=True
+verdict=PASS (all three equal)
