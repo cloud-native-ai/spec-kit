@@ -1,0 +1,108 @@
+# T055 — final mirror/command-copy lock (2026-12-24)
+# run_id: r20261224T025726Z-138a
+## Pre-state
+caf06cb724b3d9849868167c6e48c997d917f493bc8be2cddf71b41248097ce8  .specify/instructions.md
+NO_SPECIFY_TEMPLATES_COMMANDS_DIR
+
+## 1. sync-mirrors.py --write
+Regenerated command copies for 1 tools.
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+rc=0
+
+## 2. regen-command-copies.py (in-place; script has no --write option)
+Regenerated command copies for 1 tools.
+rc=0
+
+## 3. generate-instructions.sh
+[info] Generating tool JSON manifests...
+[info] Backing up existing instructions to .specify/instructions.md-2026-12-24-154309
+[info] Existing instructions kept as the refresh base (not overwritten).
+[info] Section reconcile: live instructions already carry all template sections.
+[info] The /speckit.instructions command reconciles each section against current
+[info] project state and the latest template, and can recover content dropped by
+[info] older versions from the .specify/instructions.md-* backup history.
+[info] Instructions size: 44634 B (budget 45056 B, 422 B headroom). Section table, largest first:
+| section                                         | live B | tmpl B | delta | placeholder | project-owned |
+|-------------------------------------------------|--------|--------|-------|-------------|---------------|
+| Documentation Map                               | 4945   | 2705   | +2240 | yes         | no            |
+| Tech Stack & Resources                          | 2129   | 934    | +1195 | yes         | no            |
+| Fast Fail Discipline                            | 1993   | 2641   | -648  | no          | no            |
+| Progress Reporting Discipline                   | 1921   | 1921   | 0     | no          | no            |
+| User-Facing Comprehension                       | 1353   | 1353   | 0     | no          | no            |
+| Run Determination                               | 1351   | 1351   | 0     | no          | no            |
+| Concurrent Development Safety (并发开发安全)          | 1337   | 1337   | 0     | no          | no            |
+| Test Execution Efficiency (测试执行效率)              | 1328   | 1328   | 0     | no          | no            |
+| Two Hats: Framework Source vs Client Runtime    | 1315   | 1315   | 0     | no          | no            |
+| Ask, Record, Repeat                             | 1281   | 1281   | 0     | no          | no            |
+| Decision Items（决策项）                             | 1276   | 1276   | 0     | no          | no            |
+| Proactive Flow Trigger                          | 1129   | 1129   | 0     | no          | no            |
+| SDD Routing Decision (SDD 分流裁决)                 | 1124   | 1124   | 0     | no          | no            |
+| Gitignore Discipline (忽略纪律)                     | 1113   | 1113   | 0     | no          | no            |
+| AI Tool Compatibility                           | 1037   | 1037   | 0     | no          | no            |
+| Task Complexity Rubric                          | 996    | 996    | 0     | no          | no            |
+| Suggested Tooling Scope (High-Level)            | 981    | 981    | 0     | no          | no            |
+| Re-Anchoring (不忘初心 · 温故而知新)                     | 976    | 648    | +328  | no          | no            |
+| One Source Of Truth                             | 967    | 967    | 0     | no          | no            |
+| Fact, Correctness & Logic Checks (Input Sanity) | 955    | 955    | 0     | no          | no            |
+| Temporary Directory Discipline                  | 929    | 929    | 0     | no          | no            |
+| Single-Run Evidence Discipline                  | 901    | 901    | 0     | no          | no            |
+| Token Efficiency Discipline                     | 880    | 880    | 0     | no          | no            |
+| Spec Kit Runtime & Symlink Model                | 825    | 825    | 0     | no          | no            |
+| Dogfooding Practice                             | 810    | 810    | 0     | no          | no            |
+| ID Register (编号登记)                              | 807    | 807    | 0     | no          | no            |
+| Surface Interface Classification (表面接口分类)       | 786    | 786    | 0     | no          | no            |
+| MIEB (Make It Even Better · 我可以做的更好)            | 710    | 710    | 0     | yes         | no            |
+| Git Workflow                                    | 683    | 683    | 0     | no          | no            |
+| Agent Anti-Patterns (agent 反模式)                 | 679    | 679    | 0     | yes         | no            |
+| Recurring Operational Lessons                   | 646    | 0      | +646  | no          | yes           |
+| Root-Cause Problem Solving                      | 637    | 637    | 0     | no          | no            |
+| Self-Explanatory Structure (不言自明)               | 618    | 618    | 0     | no          | no            |
+| Spec Kit Framework Map                          | 575    | 575    | 0     | no          | no            |
+| Pinning (钉住)                                    | 522    | 522    | 0     | no          | no            |
+| Grounded Naming                                 | 518    | 518    | 0     | no          | no            |
+| Script Interface Contract                       | 488    | 488    | 0     | no          | no            |
+| Project Overview                                | 470    | 236    | +234  | yes         | no            |
+| Skills & Tools                                  | 461    | 462    | -1    | no          | no            |
+| Closed-Set Claims (封闭清单声明)                      | 456    | 456    | 0     | no          | no            |
+| Bilingual Expression (双语表述)                     | 372    | 372    | 0     | no          | no            |
+| Knowledge Recording & Promotion                 | 364    | 691    | -327  | no          | no            |
+| Context Management(上下文管理)                       | 363    | 363    | 0     | no          | no            |
+| Super Agent (相对逻辑角色)                            | 333    | 333    | 0     | no          | no            |
+| User-Facing Output                              | 294    | 294    | 0     | no          | no            |
+[info] Ensured project glossary at .specify/glossary.md (non-destructive)
+[info] Updating symlinks for AI tools...
+[success] Instructions generated/updated at .specify/instructions.md
+rc=0
+
+## 4. Post-state
+caf06cb724b3d9849868167c6e48c997d917f493bc8be2cddf71b41248097ce8  .specify/instructions.md
+NO_SPECIFY_TEMPLATES_COMMANDS_DIR
+
+## 5. Checks
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+sync_check_rc=0
+OK: all per-tool command copies match the source templates.
+regen_check_rc=0

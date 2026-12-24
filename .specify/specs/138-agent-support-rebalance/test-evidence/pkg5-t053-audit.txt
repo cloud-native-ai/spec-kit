@@ -1,0 +1,84 @@
+# T053 — mirror/command-copy parity and pinned-test same-pass update audit (2026-12-24)
+# run_id: r20261224T025726Z-138a · feature: 138-agent-support-rebalance
+# base: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 · worktree HEAD at audit: cc48e60138c5014a263e359c09b0feadfc781f76
+
+## 1. Mirror and command-copy parity (before T055 final regeneration)
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+rc=0
+
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+rc=0
+
+## 2. Pinned-test same-pass update coverage vs feature-ref §6
+base diff scope: git diff --name-status 9c5b6398f784ecbb6fd8066d29ea4b632d539d79 -- tests
+
+counts: 81 modify + 4 add + 5 delete = 90 (exact match to feature-ref §6)
+A (4 new guards):
+  tests/contract/test_agent_support_set_contract.py
+  tests/contract/test_deepseek_harness_contract.py
+  tests/contract/test_legacy_asset_cleanup_contract.py
+  tests/contract/test_qoder_family_render_contract.py
+D (5 removed-behavior-only deletions):
+  tests/integration/test_claude_refresh.py
+  tests/integration/test_claude_validation.py
+  tests/unit/test_claude_command_generation.py
+  tests/unit/test_claude_ignore_policy.py
+  tests/unit/test_copilot_layout.py
+M (81): all 81 modified paths named in feature-ref §6 (full path or basename match in §6.1–§6.3).
+changed tests not covered by §6: none
+new guard test functions: 24 + 8 + 8 + 10 = 50 (contract files)
+
+## 3. No retained-behavior assertion deleted/skipped/weakened (`git diff` audit)
+- skip/xfail audit over `git diff -U0 9c5b6398... -- tests`:
+  added skip/xfail lines: 0
+  removed skip/xfail lines: 0
+  grep for pytest.mark.skip / pytest.skip( / xfail / unittest.skip in the 4 new guards,
+   test_cleanup_obsolete_assets.py, test_legacy_asset_cleanup_contract.py: none
+- assertion/test count comparison (base blob vs HEAD blob, 81 modified files):
+  no file lost assertions without a replacement except removed-product-only rewrites:
+    tests/contract/test_agent_render.py: asserts 25->24 (-1), test funcs 13->11
+      (removed 4 removed-only tests: qoder-fields/claude/opencode; added/renamed 2 shared tests
+       `test_shared_qoder_output_uses_common_fields_only`, `test_shared_qoder_never_emits_display_color`)
+    tests/contract/test_skills_symlink_regression.py: asserts 12->14 (+2), test funcs 6->5
+      (3 removed-product symlink tests merged/replaced by .codex/.hermes + `test_qoder_family_shares_one_skills_symlink`)
+    tests/contract/test_agent_render_migration.py: r7 tool-switch test renamed to shared dual-key
+      `test_r7_shared_dual_key_render_preserves_outputs_and_single_manifest_entry`; assertions preserved/extended
+    tests/contract/test_capability_matrix_contract.py: copilot audit test renamed to deepseek-harness
+    tests/contract/test_cleanup_obsolete_assets.py: copilot command-extension test replaced by legacy
+      `test_removes_legacy_removed_commands_and_keeps_user_files`
+    tests/contract/test_migrate_distribution_assembly.py: all-four-copies renamed to all-copies (single .qoder copy)
+  all other modified files kept or increased test/assert coverage (e.g. agent_surface_docs 14->35 asserts,
+  qoder_bootstrap 14->27, codex_init_contract 11->20, hermes_init_contract 15->25, qoder_command_frontmatter 12->16).
+- retained behavior explicitly preserved:
+  * tests/contract/test_cleanup_obsolete_assets.py: 62 asserts; existing obsolete tests retained:
+    test_removes_obsolete_skills_commands_and_templates, test_preserves_current_and_user_assets,
+    test_cleanup_is_idempotent, test_symlinked_obsolete_skill_is_not_deleted,
+    test_registries_are_nonempty_and_derived_from_history
+  * tests/contract/test_legacy_asset_cleanup_contract.py: test_existing_obsolete_kinds_keep_their_scope_and_semantics
+    covers obsolete-skill-dir / obsolete-command / .qoder/agents untouched / custom user asset preservation
+  * tests/contract/test_tools_domain.py: codexignore-template store-root release assertion retained
+    (renamed test_codex_template_releases_every_store_root); claudeignore-template absence asserted
+  * tests/contract/test_qoder_command_frontmatter.py: `.qoder/commands` full coverage retained + new
+    test_qoder_family_keys_share_one_generated_set
+
+## 4. Audit result
+PASS for the feature-ref §6 same-pass update set (81 M + 4 A + 5 D, zero skip/xfail, zero
+retained assertion removed/weakened; obsolete/cleanup assertions intact).
+NOTE: T054 targeted run then exposed 2 new failures vs baseline in
+tests/contract/test_path_time_positioning_wiring.py (137 instructions-hash pin not re-pinned after
+T052 refreshed .specify/instructions.md / templates/instructions-template.md); recorded in
+pkg5-new-failures.txt and reported as fast-fail anomaly (test edits are outside pkg5 write face).

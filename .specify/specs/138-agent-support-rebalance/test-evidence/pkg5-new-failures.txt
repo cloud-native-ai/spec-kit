@@ -1,0 +1,2 @@
+tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary
+tests/contract/test_path_time_positioning_wiring.py::test_writing_discipline_and_client_neutrality

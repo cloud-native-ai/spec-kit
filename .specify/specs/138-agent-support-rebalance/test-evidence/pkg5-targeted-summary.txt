@@ -1,0 +1,21 @@
+# pkg5 T054 targeted test summary (2026-12-24)
+# scope: 4 new guards + 81 updated test files (tests/conftest.py and tests/fixtures/ai_tools_support.py included per diff; 85 current files)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <85 current test files from git diff --name-status base -- tests excluding D> --workers 4 --names-out .specify/specs/138-agent-support-rebalance/test-evidence/pkg5-targeted-failed-names.txt -q
+# raw capture: test-evidence/pkg5-targeted-tests.txt
+# started_at: 2026-12-24T07:41:07Z
+result: exit 1 (2 passes: parallel pass 24 failed, 1171 passed, 1 skipped; serial pass 2 failed, 14 passed, 1196 deselected)
+total failed names: 26 (pkg5-targeted-failed-names.txt)
+baseline comparison:
+  comm -13 <(sort -u baseline-failed.txt) <(sort -u pkg5-targeted-failed-names.txt)
+  in baseline: 24 / 26
+  NEW failures vs baseline: 2 (pkg5-new-failures.txt)
+    - tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary
+    - tests/contract/test_path_time_positioning_wiring.py::test_writing_discipline_and_client_neutrality
+  root cause of both: INSTRUCTIONS_HASHES in tests/contract/test_path_time_positioning_wiring.py still pins 137-base
+  hashes for .specify/instructions.md and templates/instructions-template.md; T052 refreshed both files (six-key
+  instruction template + generated instructions), so the 137 pin is stale (expected new hash value or declared
+  cross-feature update). Test edit is outside pkg5 write face -> reported as fast-fail ANOMALY.
+4 new guards: all passed (no new guard file in failed names).
+required guard subset (T049/T052): 40 passed in pkg4-checks.
+mirror/regen checks: sync-mirrors.py --check rc 0; regen-command-copies.py --check rc 0 (T053 audit).
+mutation drill: see mutation-drill.txt (red exit 1 named guard; restored cmp rc 0; green exit 0).
