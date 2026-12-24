@@ -1,0 +1,42 @@
+# T057 — directory-kind registration, mirror parity and re-pinned guard — Feature 139 (US5)
+# Date: 2026-12-25 (UTC 2026-12-24T18:19Z)
+# Stage: implement (pkg6, T057) | Run: r20261224T151500Z-139a
+# Owner clause: contracts/closure-and-concurrency.contract.md C-38
+
+## 1. framework-map registration row (framework source + strict mirror)
+- Source edited: shared/definitions/framework-map.md — appended exactly one three-column, client-neutral row
+  `Efficiency retrospective carrier` using `.specify/specs/<ID>-<slug>/{retrospective,verdict,disposition}/` placeholders
+  (row inserted after `Analyze report carrier`; line count 85 → 86).
+- Row shape/neutrality validation: pipes=4; cells=3 all non-empty; contains `.specify/specs/<ID>-<slug>` and tokens
+  retrospective/verdict/disposition; banned patterns (requirement/Feature NNN, .specify/specs/NNN-, .specify/features/NNN)
+  = none; retired `.specify/memory` literal = none; scan-confirmation-gates BLOCKING_RE hit = none.
+
+## 2. Mirror sync and parity
+command: python3 .specify/scripts/python/sync-mirrors.py --write --only shared/definitions/framework-map.md
+reading: DIFF .specify/shared/definitions/framework-map.md; sync shared/ -> .specify/shared/ (1 files); rc=0
+command: diff -q shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md
+reading: rc=0 (byte-identical)
+command: cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md
+reading: rc=0
+sha256_source: b74c8f08f052ae74d5a2cb9356e3c4741fd2dfe99ed4d0aa20dc9fcde49fb7d1
+sha256_mirror: b74c8f08f052ae74d5a2cb9356e3c4741fd2dfe99ed4d0aa20dc9fcde49fb7d1
+command: python3 .specify/scripts/python/sync-mirrors.py --check
+reading: rc=0 — templates 22, skills/external 540, skills/internal 163, agents 20, scripts 148, shared 153 byte-identical; 6 projections ok.
+
+## 3. Re-pinned guard and new-guard framework-map node
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py --serial
+started_at: 2026-12-24T18:19:35Z
+reading: 8 passed, 1 failed, rc=1
+failed names: [tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible]
+failed-vs-baseline: identical to pre-change targeted baseline (test-evidence/pre-change-targeted-baseline.txt); NEW failures = 0.
+re-pinned node status: PASS (included in the 8 passed); direct node run below.
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows --serial
+started_at: 2026-12-24T18:19:42Z
+reading: 1 passed in 0.06s, rc=0
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py -k "framework_map" --serial
+started_at: 2026-12-24T18:19:38Z
+reading: 1 passed, 17 deselected in 0.06s, rc=0 (test_framework_map_retrospective_registration_row_shape_and_neutrality)
+finished_at: 2026-12-24T18:19:43Z
+
+VERDICT: PASS
+rc=0

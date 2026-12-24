@@ -1,0 +1,31 @@
+# T051 — closure check on the complete bundle — Feature 139 (US4)
+# Date: 2026-12-25 (UTC 2026-12-24T18:17Z)
+# Stage: implement (pkg6, T051) | Run: r20261224T151500Z-139a
+# Script: scripts/python/retrospective-closure-check.py (strict mirror .specify/scripts/python/retrospective-closure-check.py)
+
+command: python3 scripts/python/retrospective-closure-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --json --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json
+started_at: 2026-12-24T18:17:54Z
+finished_at: 2026-12-24T18:17:54Z
+exit_code=0
+evidence_out: .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json
+
+envelope:
+  action=check
+  decision=pass
+  findings=[] (count=0)
+  measured.records=74
+  measured.in_scope_specs=26
+  measured.verdicts={"effective": 44, "partially_effective": 5, "not_effective": 1, "not_evaluated": 24}
+  measured.disposition=repair-then-re-examine
+  measured.repair_entries=5
+  measured.gap_count=24
+  checked_at=2026-12-24T18:17:54Z
+
+checks:
+- exit_code==0: True
+- decision=="pass": True
+- findings==[]: True
+- measured fields populated (records, in_scope_specs, verdicts, disposition, repair_entries, gap_count): True
+
+VERDICT: PASS
+rc=0

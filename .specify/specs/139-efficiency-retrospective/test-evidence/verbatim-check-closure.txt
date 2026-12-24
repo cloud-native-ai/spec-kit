@@ -1,0 +1,37 @@
+# T056 — commission verbatim fidelity re-verification at closure — Feature 139 (US5)
+# Date: 2026-12-25 (UTC 2026-12-24T18:19Z)
+# Stage: implement (pkg6, T056) | Run: r20261224T151500Z-139a
+# Target (read-only): .specify/specs/139-efficiency-retrospective/requirements.md
+# Owner clause: contracts/closure-and-concurrency.contract.md C-37
+# Method: extract payload between `**Input**: User description: "` and the closing quote on the **Input** line;
+#         recompute Unicode chars / UTF-8 bytes / SHA-256; compare against the canonical values.
+
+extracted_chars=207
+extracted_utf8_bytes=579
+extracted_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+expected_chars=207
+expected_utf8_bytes=579
+expected_sha256=840fb193b9cc5b9cc9886fa689dc5bd94390fda9b44cf18aa1e88e84e311dea7
+chars_equal=True
+bytes_equal=True
+sha256_equal=True
+file_sha256=b8643cd454caa7506eb8aa21c8ae331e51cdfd9fa954e3f22ffa81eccc489eb3
+file_utf8_bytes=89403
+
+# Referent readings vs base feae9889b6979aa201ec8d11babca171a2beb425
+# $ git diff --exit-code feae9889b6979aa201ec8d11babca171a2beb425 -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_diff_base_rc=1
+git_diff_base_stat=1 file changed, 442 insertions(+)
+# Note (same in-passing correction as T003, test-evidence/verbatim-check-pre.txt): requirements.md is a new feature
+# file created after base feae9889b (first added f83e17cda; final approved content 15e19e4fb), so a literal
+# "byte-identical to base" base diff cannot be empty for it. The recorded intent is served by the approved-baseline
+# and HEAD referents below.
+# $ git diff --exit-code 15e19e4fb7308cbf05255326116257bcd1aff8c8 -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_diff_approved_baseline_rc=0
+# $ git diff --exit-code HEAD -- .specify/specs/139-efficiency-retrospective/requirements.md
+git_diff_head_rc=0
+read_only_unchanged_vs_approved_baseline=True
+read_only_unchanged_vs_head=True
+
+VERDICT: PASS (all three verbatim values equal; requirements.md byte-identical to approved baseline 15e19e4fb and HEAD)
+rc=0

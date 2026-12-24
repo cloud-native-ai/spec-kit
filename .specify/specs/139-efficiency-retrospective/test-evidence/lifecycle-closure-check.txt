@@ -1,0 +1,35 @@
+# T054 — lifecycle carrier certification and pending close-out edits (no flip) — Feature 139 (US5)
+# Date: 2026-12-25 (UTC 2026-12-24T18:18Z)
+# Stage: implement (pkg6, T054) | Run: r20261224T151500Z-139a
+# Owner clause: contracts/closure-and-concurrency.contract.md C-35; protocol: .specify/shared/workflow/feature-integration.md
+
+## 1. Current carrier readings (read-only; NO carrier edited or flipped by this task)
+- `.specify/features.md` 139 data row: Status = `Planned`; Feature Details = `.specify/features/139-efficiency-retrospective.md`; Spec Path = `.specify/specs/139-efficiency-retrospective/requirements.md`; Last Updated cell records requirements/plan/tasks stages (2026-12-24).
+- `.specify/features.md` `**Total Features**: 133`; data rows = 133.
+- `.specify/features/139-efficiency-retrospective.md` `**Status**: Planned`; `**Last Updated**` = 2026-12-24 tasks record; `## Status Tracking` carries requirements, plan, tasks rows; no implement row yet.
+- Other existing feature rows unchanged vs base `feae9889b6979aa201ec8d11babca171a2beb425`:
+  - `093` Status = `Blocked`
+  - `136` Status = `Ready for Review`
+  - `137` Status = `Ready for Review`
+  - `138` Status = `Ready for Review`
+- `git diff --name-only feae9889b6979aa201ec8d11babca171a2beb425 -- .specify/features/` = [`.specify/features/139-efficiency-retrospective.md`] only (no other feature detail changed).
+- `git diff feae9889b6979aa201ec8d11babca171a2beb425 -- .specify/features.md`: 2 replaced lines (Last Updated header, Total Features 132 → 133) + 1 added line (139 data row); no other data row changed.
+- Related Feature reuse-first binding adjudication and reasons preserved: `.specify/specs/139-efficiency-retrospective/requirements.md` § Related Feature (binding basis + adjudication + reasons), `.specify/features/139-efficiency-retrospective.md` Implementation Notes reuse-first line, `feature-ref.md` §1; requirements.md diff vs approved baseline `15e19e4fb7308cbf05255326116257bcd1aff8c8` rc=0.
+- `**Last Updated**` header/row carry recorded stage updates per feature-integration.md § Core Protocol step 2: features.md line 6 Last Updated carries the 139 tasks/plan/requirements records; 139 row Last Updated cell and detail Last Updated line + Status Tracking rows carry requirements/plan/tasks updates.
+CARRIER_CERTIFIED=True
+
+## 2. Flip-precondition reading (why MUST NOT flip now)
+- open task rows in `.specify/specs/139-efficiency-retrospective/tasks.md`: 17 (T049–T065)
+- `.specify/specs/139-efficiency-retrospective/verification.md`: absent
+- SC-001…SC-009 status rows / smoke record: absent
+- GATE-1…GATE-7 pre-flip readings: absent (implement-gates.txt / closure-verdict.json / stage-evidence-index.md not yet produced)
+- Therefore C-35 / T054 forbid flipping either carrier while any task row is open, any SC status row or smoke record is missing, final-path criteria are not all pass, or GATE-1…GATE-6/GATE-7 pre-flip readings are absent.
+FLIPPED_BY_T054=False (both carriers remain `Planned`)
+
+## 3. Exact pending close-out edits (to be landed ONLY by the post-gate single close-out commit in T065)
+1. `.specify/features.md`: flip the 139 data row Status `Planned` → `Implemented`; update the 139 row Last Updated cell with the implement close-out record; refresh the `**Last Updated**` header line (line 6) with the implement close-out record; keep `**Total Features**: 133` and 133 data rows; leave every other feature row and status untouched (093 Blocked; 136, 137, 138 Ready for Review).
+2. `.specify/features/139-efficiency-retrospective.md`: flip `**Status**: Planned` → `Implemented`; update `**Last Updated**`; add the implement row to `## Status Tracking` (Date / Stage implement / Status / Note); preserve the Related Feature reuse-first binding adjudication and reasons, the `## Planned Delivery` pointer lines, and existing Latest Review/Stage Tracking entries; leave all other feature details untouched.
+3. Land both carrier edits in the same single implement close-out commit as the `test-evidence/closure-verdict.json` payload and `test-evidence/stage-evidence-index.md` identity rows; no commit between the candidate-tree-C reading and the flip; write the close-out receipt in `.specify/retention/closeout/`.
+
+VERDICT: PASS (certified; no flip)
+rc=0

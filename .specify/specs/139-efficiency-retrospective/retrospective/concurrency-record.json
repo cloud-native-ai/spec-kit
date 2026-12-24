@@ -1,0 +1,107 @@
+{
+  "schema": "efficiency-retrospective.concurrency/v1",
+  "as_of": "2026-12-24",
+  "split_key": "dimension",
+  "units": [
+    {
+      "unit_id": "unit-D1",
+      "dimensions": ["D1"],
+      "specs": ["035-token-efficiency", "058-sdd-loop-driver", "110-context-management", "136-sdd-loop-efficiency"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D1",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D2",
+      "dimensions": ["D2"],
+      "specs": ["058-sdd-loop-driver", "067-loop-efficiency-hardening", "075-sdd-loop-efficiency", "119-driver-gate-batch", "136-sdd-loop-efficiency"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D2",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D3",
+      "dimensions": ["D3"],
+      "specs": ["058-sdd-loop-driver", "064-subagent-concurrency", "067-loop-efficiency-hardening", "070-subagent-task-teams", "085-sdd-temporary-goal-team", "093-concurrency-by-default", "094-goal-team-parallel"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D3",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D4",
+      "dimensions": ["D4"],
+      "specs": ["067-loop-efficiency-hardening", "070-subagent-task-teams", "075-sdd-loop-efficiency", "086-efficient-test-execution", "098-suite-speed-optimizations", "136-sdd-loop-efficiency"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D4",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D5",
+      "dimensions": ["D5"],
+      "specs": ["044-reduce-confirmation-flows"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D5",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D6",
+      "dimensions": ["D6"],
+      "specs": ["058-sdd-loop-driver", "065-loop-interruption-recovery", "065a-state-awareness", "066-loop-state-awareness-a", "075-sdd-loop-efficiency", "133-loop-state-recovery"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D6",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D7",
+      "dimensions": ["D7"],
+      "specs": ["059-exec-quant-recording", "061-subagent-cli-config", "067-loop-efficiency-hardening", "068-exec-quant-feedback-channel", "069-execution-expression-sdd", "069b-isomorphism-migration-metrics", "088-speckit-visualization", "119-driver-gate-batch"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D7",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    },
+    {
+      "unit_id": "unit-D8",
+      "dimensions": ["D8"],
+      "specs": ["055-conflict-free-stores"],
+      "ownership": "implement pkg3 single-writer read-only review seat — dimension D8",
+      "write_surface": "read-only-return",
+      "requested": 24,
+      "effective": 1,
+      "effective_reason": "write-conflict: single-writer serial fallback (chain dependency edges + shared write surfaces); declared requested 24, measured overlap 1 (state spine implement WP fence)",
+      "serial_reason": "write-conflict"
+    }
+  ],
+  "merge": {
+    "order_independent": true,
+    "duplicate_keys": 0,
+    "unique_keys": 74,
+    "conflicts": []
+  },
+  "stage_reading": {
+    "requested": 24,
+    "effective": 1,
+    "effective_reason": "write-conflict: implement stage executed as serial single-writer packages (per-package fork, no parallel overlap); declared requested 24, measured effective 1 (state spine implement WP plan / WP fences)",
+    "serial_reason": "write-conflict"
+  }
+}

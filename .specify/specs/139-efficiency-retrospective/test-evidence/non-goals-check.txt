@@ -1,0 +1,45 @@
+# T058 — non-goals and lifecycle boundary check — Feature 139 (US5)
+# Date: 2026-12-25 (UTC 2026-12-24T18:19Z)
+# Stage: implement (pkg6, T058) | Run: r20261224T151500Z-139a
+# Owner clause: contracts/routing-and-deliverables.contract.md C-26; requirements.md FR-022
+
+## 1. Scope containment vs base feae9889b6979aa201ec8d11babca171a2beb425
+command: changed set = git diff --name-only <base> ∪ git status --porcelain (untracked)
+changed_paths_total=254 (includes this evidence file and test-evidence/pkg6-gitignore-gate.txt)
+- .specify/specs/139-efficiency-retrospective/** (spec artifacts, A/B/C deliverables, dynamic per-entry families, evidence): 222
+- EAS fixed / registration surfaces: 8
+  .specify/features.md, .specify/features/139-efficiency-retrospective.md
+  scripts/python/retrospective-closure-check.py, .specify/scripts/python/retrospective-closure-check.py
+  shared/definitions/framework-map.md, .specify/shared/definitions/framework-map.md
+  tests/contract/test_retrospective_closure_contract.py, tests/contract/test_path_time_positioning_wiring.py
+- this-run wrap-up records (session 6 + exec-quant 6 + feedback 6 + closeout 6): 24
+- paths outside allowed set: 0 []
+REVIEWED_SPECS_OR_ARCHIVE_CHANGED=0 []
+FRAMEWORK_SOURCE_CHANGED=['scripts/python/retrospective-closure-check.py', 'shared/definitions/framework-map.md'] only (new read-only checker script + one directory-kind registration row; no mechanism file repaired or rewritten)
+
+## 2. No added platform / scheduler / classification file / database / scoring system / transmission surface
+- suspicious artefact paths (db/sqlite/sqlite3/bak/backup/orig, scheduler, scoring, scores): 0 []
+- retrospective/ JSON inventory: top-level fixed files only [clue-reverification-2026-12-24.json, concurrency-record.json, evidence-gaps.json]; JSON files live only in retrospective/ and retrospective/records/ — no second classification data file (V-05 also enforces this).
+- closure checker scripts/python/retrospective-closure-check.py imports: __future__, argparse, datetime, hashlib, json, pathlib, re, sys — stdlib only, no network imports (urllib/requests/socket/http/httpx absent), read-only except --json-out; strict mirror byte-identical (.specify/scripts/python/retrospective-closure-check.py).
+- feedback records are local files under .specify/feedback/; no automated transmission surface; no push.
+- no new scheduler/platform/database/scoring code or store created.
+
+## 3. No evaluation of LLM/model performance or user project code
+- scope decision table candidates are the 140 spec-kit framework spec directories only (121 active + 19 archive), not user project code.
+- deliverables (retrospective/, verdict/, disposition/ and repair-requirements/) scan for model-performance / user-project-code evaluation markers ("model performance", "LLM 性能", "模型性能", "用户项目代码", "user project code", "评分系统", "new runtime platform", "自动传输"): 0 hits.
+- the re-examination report and verdict deliverables evaluate the spec-kit/SDD framework mechanisms only.
+
+## 4. References only, no copied owner rules / thresholds / enumerations
+- Closed domains, pairing table, routing predicates, repairability order and feasibility domain remain owned by .specify/specs/139-efficiency-retrospective/requirements.md (routing.json rules.predicate_owner points to requirements.md § 分类取值与谓词; verdict-summary.md, delivery-index.md, reexamination report and repair entries cite it / evidence-gaps.json by path).
+- Concurrency readings / serial reason codes are consumed via owner pointers .specify/shared/declarations/facts/effective-concurrency.yaml and serial-reason.yaml (concurrency-record.json carries reading values and one code value, not a copied rule table); no second concurrency metric was introduced.
+- This evidence file's listing of closed codes is a dated verification record, not a copied owner definition.
+
+## 5. No in-retrospective mechanism repair or reviewed-spec rewrite; lifecycle boundary
+- reviewed spec directories changed: 0 []; archive specs changed: 0 []; historical history/knowledge/docs unchanged (T053 / T037 readings).
+- framework source changes limited to the new closure checker + the single framework-map registration row; no reviewed-spec mechanism repaired.
+- lifecycle carriers: .specify/features.md 139 row Status = Planned; .specify/features/139-efficiency-retrospective.md **Status** = Planned; **Total Features** = 133; 093 = Blocked; 136 = Ready for Review; 137 = Ready for Review; 138 = Ready for Review; other existing rows/details unchanged.
+- plan-owned files (plan.md, data-model.md, contracts/, quickstart.md, research.md, feature-ref.md) diff vs approved baseline 15e19e4fb7308cbf05255326116257bcd1aff8c8 = EMPTY (rc=0) — PLAN-EDIT none in implement.
+- lifecycle transition Planned → Implemented is NOT performed here; it is reserved for the post-gate single close-out commit in T065 after candidate-tree-C verdict accept.
+
+VERDICT: PASS
+rc=0

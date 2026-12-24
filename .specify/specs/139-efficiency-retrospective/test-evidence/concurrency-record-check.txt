@@ -1,0 +1,52 @@
+# T049 — concurrency record check — Feature 139 (US4)
+# Date: 2026-12-25 (UTC 2026-12-24T18:17Z)
+# Stage: implement (pkg6, T049) | Run: r20261224T151500Z-139a
+# Record: .specify/specs/139-efficiency-retrospective/retrospective/concurrency-record.json
+# Owner pointers (read-only):
+#   - .specify/specs/139-efficiency-retrospective/requirements.md § 分类取值与谓词 / § 判定细则 (D1–D8 closed domain; § 稳定键、归并与冲突)
+#   - .specify/shared/declarations/facts/effective-concurrency.yaml (requested / effective / effective_reason triple; integer | not_evaluated)
+#   - .specify/shared/declarations/facts/serial-reason.yaml (closed serial reason codes)
+# Measured reading source (authorized read-only state spine):
+#   /storage/project/cloud-native-ai/spec-kit/.specify/state/139-efficiency-retrospective.md
+#   - line 211/221: Implement WP Plan — 划分就绪、执行串行；requested=24；effective=1；effective_reason=write-conflict
+#     (serial_reason_code=write-conflict；evidence=链式依赖边 + 共享写面；不将串行呈现为并发)
+#   - line 259: WP PLAN FENCE — implement-pkg3 单写者（包内 10 个记录分区按任务行 [P]）；requested=24 / effective=1 / effective_reason=write-conflict
+#   - line 295: WP PLAN FENCE — implement-pkg6 单写者；requested=24 / effective=1 / effective_reason=write-conflict
+
+schema=efficiency-retrospective.concurrency/v1
+as_of=2026-12-24
+split_key=dimension
+units=8
+unit_ids=['unit-D1', 'unit-D2', 'unit-D3', 'unit-D4', 'unit-D5', 'unit-D6', 'unit-D7', 'unit-D8']
+per_unit (dimension, specs_assigned, records_tagged):
+- D1: 4 specs ['035-token-efficiency', '058-sdd-loop-driver', '110-context-management', '136-sdd-loop-efficiency']; 9 records tagged D1
+- D2: 5 specs ['058-sdd-loop-driver', '067-loop-efficiency-hardening', '075-sdd-loop-efficiency', '119-driver-gate-batch', '136-sdd-loop-efficiency']; 15 records tagged D2
+- D3: 7 specs ['058-sdd-loop-driver', '064-subagent-concurrency', '067-loop-efficiency-hardening', '070-subagent-task-teams', '085-sdd-temporary-goal-team', '093-concurrency-by-default', '094-goal-team-parallel']; 16 records tagged D3
+- D4: 6 specs ['067-loop-efficiency-hardening', '070-subagent-task-teams', '075-sdd-loop-efficiency', '086-efficient-test-execution', '098-suite-speed-optimizations', '136-sdd-loop-efficiency']; 12 records tagged D4
+- D5: 1 spec ['044-reduce-confirmation-flows']; 3 records tagged D5
+- D6: 6 specs ['058-sdd-loop-driver', '065-loop-interruption-recovery', '065a-state-awareness', '066-loop-state-awareness-a', '075-sdd-loop-efficiency', '133-loop-state-recovery']; 9 records tagged D6
+- D7: 8 specs ['059-exec-quant-recording', '061-subagent-cli-config', '067-loop-efficiency-hardening', '068-exec-quant-feedback-channel', '069-execution-expression-sdd', '069b-isomorphism-migration-metrics', '088-speckit-visualization', '119-driver-gate-batch']; 17 records tagged D7
+- D8: 1 spec ['055-conflict-free-stores']; 3 records tagged D8
+(record dimension tags are lists; a multi-dimension record is tagged in more than one dimension unit; the merged record set still holds each stable key exactly once — see T050)
+
+all_specs_in_IN=True (scope decision table 140 rows, IN set = 26; every assigned spec ∈ IN)
+ownership_non_empty=True (each unit names its single-writer review seat)
+write_surface=read-only-return for all 8 units (no shared aggregate file; no overlapping non-read-only surfaces)
+reading_triples_present_all=True (requested=24, effective=1, effective_reason non-empty on every unit and on stage_reading)
+serial_reason=write-conflict on every unit and on stage_reading; closed code owner codes=['budget-reserve', 'dependency-edge', 'host-no-parallel', 'mechanism-not-yet-landed', 'single-unit', 'write-conflict']; code_is_member=True
+serial_reason evidence form (write-conflict -> intersecting file-level path set):
+- .specify/specs/139-efficiency-retrospective/tasks.md
+- .specify/specs/139-efficiency-retrospective/retrospective/records/
+- .specify/specs/139-efficiency-retrospective/test-evidence/
+- .specify/features.md
+- .specify/features/139-efficiency-retrospective.md
+- scripts/python/retrospective-closure-check.py
+- .specify/scripts/python/retrospective-closure-check.py
+- shared/definitions/framework-map.md
+- .specify/shared/definitions/framework-map.md
+(chain dependency edges: tasks.md [blockedBy] T001→T065 single chain; spine line 221)
+
+stage_reading: requested=24; effective=1; effective_reason="write-conflict: implement stage executed as serial single-writer packages (per-package fork, no parallel overlap); declared requested 24, measured effective 1 (state spine implement WP plan / WP fences)"; serial_reason=write-conflict
+validation_issues=[]
+VERDICT: PASS
+rc=0
