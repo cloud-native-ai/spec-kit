@@ -1,0 +1,12 @@
+baseline_path=.specify/specs/138-agent-support-rebalance/baseline-failed.txt
+baseline_exists=yes
+failure_name_baseline_files=baseline-failed.txt coverage-baseline.txt test-evidence/dirty-file-baseline.txt test-evidence/e2-baseline-run.txt test-evidence/pkg2-baseline-pointer.txt test-evidence/tasks-baseline-mirrors.txt 
+failed_names_entries=286
+failed_names_sha256=5fcf23e928e9c44f322b17d81791f7210073be9b4f47ff7d78c782bcef433bc6
+capture_flag=--full --names-out
+capture_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/138-agent-support-rebalance/baseline-failed.txt
+comparison_form=comm -13 <(sort -u baseline-failed.txt) <(sort -u new-failed-names.txt)
+second_full_suite_run=no
+checked_at=2026-12-24T06:43:39Z
+failure_name_baseline_lists=baseline-failed.txt 
+unique_failure_name_baseline=baseline-failed.txt

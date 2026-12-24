@@ -1,0 +1,1676 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agent_support_set_contract.py tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_deepseek_harness_contract.py tests/contract/test_qoder_family_render_contract.py --workers 4
+started_at: 2026-12-24T06:42:06Z
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_agent_support_set_contract.py tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_deepseek_harness_contract.py tests/contract/test_qoder_family_render_contract.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [57 items]
+
+FFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFF                [100%]
+=================================== FAILURES ===================================
+____________ test_official_support_set_is_the_closed_six_key_order _____________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_official_support_set_is_the_closed_six_key_order():
+>       assert sc.get_official_assistants() == OFFICIAL
+E       AssertionError: assert ['claude', 'c...s', 'copilot'] == ['codex', 'qo..., 'qoder-ide']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:256: AssertionError
+___________ test_derived_command_and_metadata_tables_are_closed_sets ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_derived_command_and_metadata_tables_are_closed_sets():
+>       assert sc._ASSISTANT_COMMAND_DIRS == {
+            "codex": ".codex/commands",
+            "qodercli": ".qoder/commands",
+            "deepseek-harness": ".dsh/skills",
+            "hermes": ".hermes/commands",
+            "qoder": ".qoder/commands",
+            "qoder-ide": ".qoder/commands",
+        }
+E       AssertionError: assert {'claude': '....ommands', ...} == {'codex': '.c...ommands', ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Left contains 3 more items:
+E         {'claude': '.claude/commands',
+E          'copilot': '.github/prompts',
+E          'opencode': '.opencode/command'}
+E         Right contains 3 more items:...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests/contract/test_agent_support_set_contract.py:285: AssertionError
+______________ test_folder_uniqueness_with_qoder_family_exception ______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_folder_uniqueness_with_qoder_family_exception():
+>       folders = {key: sc.AGENT_CONFIG[key]["folder"] for key in OFFICIAL}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_agent_support_set_contract.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7f0b4c896ce0>
+
+>   folders = {key: sc.AGENT_CONFIG[key]["folder"] for key in OFFICIAL}
+                    ^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'qodercli'
+
+tests/contract/test_agent_support_set_contract.py:379: KeyError
+_____________________ test_tier_classification_closed_sets _____________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_tier_classification_closed_sets():
+        tiers = sc._ASSISTANT_TIERS
+>       assert set(tiers) == set(OFFICIAL)
+E       AssertionError: assert {'claude', 'c...ode', 'qoder'} == {'codex', 'de...', 'qodercli'}
+E         
+E         Extra items in the left set:
+E         'claude'
+E         'opencode'
+E         'copilot'
+E         Extra items in the right set:
+E         'deepseek-harness'...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/contract/test_agent_support_set_contract.py:268: AssertionError
+________ test_agent_metadata_mapping_closed_set_and_qoder_common_fields ________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_agent_metadata_mapping_closed_set_and_qoder_common_fields():
+        mapping = sc._AGENT_METADATA_MAPPING
+>       assert set(mapping) == set(OFFICIAL)
+E       AssertionError: assert {'claude', 'c...ode', 'qoder'} == {'codex', 'de...', 'qodercli'}
+E         
+E         Extra items in the left set:
+E         'copilot'
+E         'opencode'
+E         'claude'
+E         Extra items in the right set:
+E         'deepseek-harness'...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/contract/test_agent_support_set_contract.py:340: AssertionError
+_________ test_detect_configured_assistants_qoder_dsh_and_removed_dirs _________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_detect_configured_assista0')
+
+    def test_detect_configured_assistants_qoder_dsh_and_removed_dirs(tmp_path: Path):
+        qoder_proj = tmp_path / "qoder-proj"
+        (qoder_proj / ".qoder").mkdir(parents=True)
+>       assert sc.detect_configured_assistants(qoder_proj) == [
+            "qodercli",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert ['qoder'] == ['qodercli', ..., 'qoder-ide']
+E         
+E         At index 0 diff: 'qoder' != 'qodercli'
+E         Right contains 2 more items, first extra item: 'qoder'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:390: AssertionError
+_____________ test_agent_config_entries_match_the_six_key_contract _____________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_agent_config_entries_match_the_six_key_contract():
+>       assert {key: sc.AGENT_CONFIG[key] for key in OFFICIAL} == EXPECTED_AGENT_CONFIG
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_agent_support_set_contract.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7ff583652ce0>
+
+>   assert {key: sc.AGENT_CONFIG[key] for key in OFFICIAL} == EXPECTED_AGENT_CONFIG
+                 ^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'qodercli'
+
+tests/contract/test_agent_support_set_contract.py:279: KeyError
+_________ test_init_rejects_invalid_ai_values_before_any_write[CLAUDE] _________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v0')
+value = 'CLAUDE'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+        assert not target.exists(), "rejection must write nothing"
+        assert value in combined, f"input value {value!r} not echoed verbatim: {combined}"
+        lowered = combined.lower()
+        if value in REMOVED:
+            assert "removed" in lowered, combined
+        else:
+>           assert "unknown" in lowered or "unsupported" in lowered, combined
+E           AssertionError: Specify project setup
+E               Project:      proj
+E               Working path: 
+E             /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E             gent-support-rebalance
+E               Target path:  
+E             /tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v0/proj
+E             Error: Invalid AI assistant 'CLAUDE'. Choose from: claude, copilot, hermes, 
+E             opencode, qoder, codex
+E             
+E           assert ('unknown' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...lid_ai_v0/proj\nerror: invalid ai assistant 'claude'. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n" or 'unsupported' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...lid_ai_v0/proj\nerror: invalid ai assistant 'claude'. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n")
+
+tests/contract/test_agent_support_set_contract.py:443: AssertionError
+______ test_init_rejects_invalid_ai_values_before_any_write[unknown-key] _______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v1')
+value = 'unknown-key'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+        assert not target.exists(), "rejection must write nothing"
+        assert value in combined, f"input value {value!r} not echoed verbatim: {combined}"
+        lowered = combined.lower()
+        if value in REMOVED:
+            assert "removed" in lowered, combined
+        else:
+            assert "unknown" in lowered or "unsupported" in lowered, combined
+>       assert OFFICIAL_LIST_LITERAL in combined, (
+            f"canonical six-key list missing from rejection message: {combined}"
+        )
+E       AssertionError: canonical six-key list missing from rejection message: Specify project setup
+E           Project:      proj
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v1/proj
+E         Error: Invalid AI assistant 'unknown-key'. Choose from: claude, copilot, hermes,
+E         opencode, qoder, codex
+E         
+E       assert 'codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide' in "Specify project setup\n  Project:      proj\n  Working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...ai_v1/proj\nError: Invalid AI assistant 'unknown-key'. Choose from: claude, copilot, hermes,\nopencode, qoder, codex\n"
+
+tests/contract/test_agent_support_set_contract.py:444: AssertionError
+________ test_init_rejects_invalid_ai_values_before_any_write[claude ] _________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v2')
+value = 'claude '
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+        assert not target.exists(), "rejection must write nothing"
+        assert value in combined, f"input value {value!r} not echoed verbatim: {combined}"
+        lowered = combined.lower()
+        if value in REMOVED:
+            assert "removed" in lowered, combined
+        else:
+>           assert "unknown" in lowered or "unsupported" in lowered, combined
+E           AssertionError: Specify project setup
+E               Project:      proj
+E               Working path: 
+E             /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E             gent-support-rebalance
+E               Target path:  
+E             /tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v2/proj
+E             Error: Invalid AI assistant 'claude '. Choose from: claude, copilot, hermes, 
+E             opencode, qoder, codex
+E             
+E           assert ('unknown' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...id_ai_v2/proj\nerror: invalid ai assistant 'claude '. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n" or 'unsupported' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...id_ai_v2/proj\nerror: invalid ai assistant 'claude '. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n")
+
+tests/contract/test_agent_support_set_contract.py:443: AssertionError
+________ test_init_rejects_invalid_ai_values_before_any_write[ claude] _________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v3')
+value = ' claude'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+        assert not target.exists(), "rejection must write nothing"
+        assert value in combined, f"input value {value!r} not echoed verbatim: {combined}"
+        lowered = combined.lower()
+        if value in REMOVED:
+            assert "removed" in lowered, combined
+        else:
+>           assert "unknown" in lowered or "unsupported" in lowered, combined
+E           AssertionError: Specify project setup
+E               Project:      proj
+E               Working path: 
+E             /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E             gent-support-rebalance
+E               Target path:  
+E             /tmp/pytest-of-agent/pytest-36998/popen-gw0/test_init_rejects_invalid_ai_v3/proj
+E             Error: Invalid AI assistant ' claude'. Choose from: claude, copilot, hermes, 
+E             opencode, qoder, codex
+E             
+E           assert ('unknown' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...id_ai_v3/proj\nerror: invalid ai assistant ' claude'. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n" or 'unsupported' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...id_ai_v3/proj\nerror: invalid ai assistant ' claude'. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n")
+
+tests/contract/test_agent_support_set_contract.py:443: AssertionError
+____________ test_profiles_complete_and_unknown_keys_raise_keyerror ____________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_profiles_complete_and_unknown_keys_raise_keyerror():
+        for key in OFFICIAL:
+>           profile = sc.get_assistant_profile(key)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_agent_support_set_contract.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+key = 'qodercli'
+
+    def get_assistant_profile(key: str) -> dict:
+        """Return the full assistant profile dict or raise KeyError."""
+>       profile = dict(AGENT_CONFIG[key])
+                       ^^^^^^^^^^^^^^^^^
+E       KeyError: 'qodercli'
+
+src/specify_cli/__init__.py:1047: KeyError
+_____ test_init_rejects_invalid_ai_values_before_any_write[qoder-desktop] ______
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_rejects_invalid_ai_v0')
+value = 'qoder-desktop'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+        assert not target.exists(), "rejection must write nothing"
+        assert value in combined, f"input value {value!r} not echoed verbatim: {combined}"
+        lowered = combined.lower()
+        if value in REMOVED:
+            assert "removed" in lowered, combined
+        else:
+>           assert "unknown" in lowered or "unsupported" in lowered, combined
+E           AssertionError: Specify project setup
+E               Project:      proj
+E               Working path: 
+E             /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E             gent-support-rebalance
+E               Target path:  
+E             /tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_rejects_invalid_ai_v0/proj
+E             Error: Invalid AI assistant 'qoder-desktop'. Choose from: claude, copilot, 
+E             hermes, opencode, qoder, codex
+E             
+E           assert ('unknown' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...v0/proj\nerror: invalid ai assistant 'qoder-desktop'. choose from: claude, copilot, \nhermes, opencode, qoder, codex\n" or 'unsupported' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...v0/proj\nerror: invalid ai assistant 'qoder-desktop'. choose from: claude, copilot, \nhermes, opencode, qoder, codex\n")
+
+tests/contract/test_agent_support_set_contract.py:443: AssertionError
+_______ test_alias_generator_creates_only_supported_instruction_aliases ________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_alias_generator_creates_o0')
+
+    def test_alias_generator_creates_only_supported_instruction_aliases(tmp_path: Path):
+        project = tmp_path / "proj"
+        (project / ".specify" / "templates").mkdir(parents=True)
+        (project / ".specify" / "templates" / "instructions-template.md").write_text(
+            "# Instructions\n\n## Overview\n\nFixture project.\n", encoding="utf-8"
+        )
+        (project / ".specify" / "skills").mkdir(parents=True)
+        (project / ".gitignore").write_text("", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+    
+        env = dict(os.environ)
+        env["GIT_CONFIG_GLOBAL"] = str(tmp_path / "gitconfig")
+        env["GIT_CONFIG_SYSTEM"] = str(tmp_path / "gitconfig")
+        Path(env["GIT_CONFIG_GLOBAL"]).write_text("", encoding="utf-8")
+        Path(env["GIT_CONFIG_SYSTEM"]).write_text("", encoding="utf-8")
+        proc = subprocess.run(
+            ["bash", str(ROOT / "scripts" / "bash" / "generate-instructions.sh")],
+            cwd=project,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: [info] Generating tool JSON manifests...
+E         Required script not found: /tmp/pytest-of-agent/pytest-36998/popen-gw0/test_alias_generator_creates_o0/proj/scripts/python/tools-utils.py
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-s...und: /tmp/pytest-of-agent/pytest-36998/popen-gw0/test_alias_generator_creates_o0/proj/scripts/python/tools-utils.py\n').returncode
+
+tests/contract/test_agent_support_set_contract.py:603: AssertionError
+__ test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases __
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases():
+        engine = _load_engine_module(
+            "scripts/python/sanitize-utils.py", "_support_set_sanitize_utils"
+        )
+>       assert list(engine.COMPAT_SYMLINKS) == [
+            "AGENTS.md",
+            "QODER.md",
+            "HERMES.md",
+            ".qoder/project_rules.md",
+            ".qoder/rules/instructions.md",
+            ".codex/skills",
+            ".hermes/skills",
+            ".qoder/skills",
+        ]
+E       AssertionError: assert ['CLAUDE.md',.../skills', ...] == ['AGENTS.md',.../skills', ...]
+E         
+E         At index 0 diff: 'CLAUDE.md' != 'AGENTS.md'
+E         Right contains one more item: '.qoder/skills'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:638: AssertionError
+______ test_supported_agent_tools_matrix_projects_owner_six_rows_in_order ______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_supported_agent_tools_matrix_projects_owner_six_rows_in_order():
+        doc = (ROOT / "docs" / "reference" / "cli" / "supported-agent-tools.md").read_text(
+            encoding="utf-8"
+        )
+        rows = _support_matrix(doc)
+        assert rows is not None, "support matrix table not found in supported-agent-tools.md"
+        assert len(rows) == 6, f"support matrix must have exactly six rows, got {len(rows)}"
+        keys = [_plain(row["key"]) for row in rows]
+>       assert keys == OFFICIAL
+E       AssertionError: assert ['claude', 'c...s', 'copilot'] == ['codex', 'qo..., 'qoder-ide']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:687: AssertionError
+__________ test_docs_pages_deleted_added_and_qoder_dsh_tables_present __________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_docs_pages_deleted_added_and_qoder_dsh_tables_present():
+        cli_dir = ROOT / "docs" / "reference" / "cli"
+        for name in ("claude-code.md", "github-copilot.md", "opencode.md"):
+>           assert not (cli_dir / name).exists(), f"removed page still present: {name}"
+E           AssertionError: removed page still present: claude-code.md
+E           assert not True
+E            +  where True = exists()
+E            +    where exists = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/docs/reference/cli') / 'claude-code.md').exists
+
+tests/contract/test_agent_support_set_contract.py:726: AssertionError
+____ test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present _____
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present():
+        removed_paths = (
+            "CLAUDE.md",
+            ".claudeignore",
+            ".copilotignore",
+            ".claude/agents",
+            ".claude/commands",
+            ".claude/project_rules.md",
+            ".claude/skills",
+            ".github/agents",
+            ".github/prompts",
+            ".github/copilot-instructions.md",
+            ".github/skills",
+            ".opencode/agents",
+            ".opencode/command",
+            ".opencode/instructions.md",
+            ".opencode/skills",
+        )
+        for rel in removed_paths:
+>           assert not _lexists(ROOT / rel), f"removed dogfooding path still present: {rel}"
+E           AssertionError: removed dogfooding path still present: CLAUDE.md
+E           assert not True
+E            +  where True = _lexists((PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance') / 'CLAUDE.md'))
+
+tests/contract/test_agent_support_set_contract.py:815: AssertionError
+________ test_structural_invariants_and_historical_paths_are_untouched _________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structural_invariants_and_historical_paths_are_untouched():
+        assert (ROOT / "templates" / "vscode-settings.json").is_file()
+        assert (ROOT / "templates" / "codexignore-template").is_file()
+>       assert not _lexists(ROOT / "templates" / "claudeignore-template")
+E       AssertionError: assert not True
+E        +  where True = _lexists(((PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance') / 'templates') / 'claudeignore-template'))
+
+tests/contract/test_agent_support_set_contract.py:862: AssertionError
+_______ test_four_legacy_kinds_are_enumerated_sorted_and_key_independent _______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_four_legacy_kinds_are_enu0')
+
+    def test_four_legacy_kinds_are_enumerated_sorted_and_key_independent(tmp_path: Path):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+>       preserver = _preserver()
+                    ^^^^^^^^^^^^
+
+tests/contract/test_legacy_asset_cleanup_contract.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _preserver():
+        fn = getattr(sc, "plan_obsolete_framework_asset_preservations", None)
+>       assert callable(fn), "plan_obsolete_framework_asset_preservations is missing"
+E       AssertionError: plan_obsolete_framework_asset_preservations is missing
+E       assert False
+E        +  where False = callable(None)
+
+tests/contract/test_legacy_asset_cleanup_contract.py:67: AssertionError
+________ test_preserved_candidates_use_closed_reasons_and_sorted_shape _________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_preserved_candidates_use_0')
+
+    def test_preserved_candidates_use_closed_reasons_and_sorted_shape(tmp_path: Path):
+        root = tmp_path / "ws"
+        expected = _preserved_fixture(root)
+>       preserver = _preserver()
+                    ^^^^^^^^^^^^
+
+tests/contract/test_legacy_asset_cleanup_contract.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _preserver():
+        fn = getattr(sc, "plan_obsolete_framework_asset_preservations", None)
+>       assert callable(fn), "plan_obsolete_framework_asset_preservations is missing"
+E       AssertionError: plan_obsolete_framework_asset_preservations is missing
+E       assert False
+E        +  where False = callable(None)
+
+tests/contract/test_legacy_asset_cleanup_contract.py:67: AssertionError
+__________ test_plan_functions_are_pure_and_support_key_independence ___________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_plan_functions_are_pure_a0')
+
+    def test_plan_functions_are_pure_and_support_key_independence(tmp_path: Path):
+        root = tmp_path / "ws"
+        _removal_fixture(root)
+>       preserver = _preserver()
+                    ^^^^^^^^^^^^
+
+tests/contract/test_legacy_asset_cleanup_contract.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _preserver():
+        fn = getattr(sc, "plan_obsolete_framework_asset_preservations", None)
+>       assert callable(fn), "plan_obsolete_framework_asset_preservations is missing"
+E       AssertionError: plan_obsolete_framework_asset_preservations is missing
+E       assert False
+E        +  where False = callable(None)
+
+tests/contract/test_legacy_asset_cleanup_contract.py:67: AssertionError
+__ test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files __
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_cleanup_removes_four_lega0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7ff582e38610>
+
+    def test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files(
+        tmp_path: Path, capsys
+    ):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+        decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+    
+        capsys.readouterr()
+        removed, _summary = _call_cleanup(root, "qodercli")
+        out = capsys.readouterr()
+    
+        assert set(removed) == {d["path"] for d in decisions}
+        for path, _kind in expected:
+>           assert not _exists_any(root / path), f"{path} was not removed"
+E           AssertionError: .claude/agents/old-claude.md was not removed
+E           assert not True
+E            +  where True = _exists_any((PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_cleanup_removes_four_lega0/ws') / '.claude/agents/old-claude.md'))
+
+tests/contract/test_legacy_asset_cleanup_contract.py:296: AssertionError
+_ test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries __
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_cleanup_reports_preserved0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7ff5834c0210>
+
+    def test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries(
+        tmp_path: Path, capsys
+    ):
+        root = tmp_path / "ws"
+        expected = _preserved_fixture(root)
+        before = _tree_state(root)
+    
+        capsys.readouterr()
+        removed, summary = _call_cleanup(root, "qodercli")
+        out = capsys.readouterr()
+        reported = _reported_text(summary, out.out + out.err)
+    
+        assert removed == []
+        for path, _reason in expected:
+            assert _exists_any(root / path), f"preserved candidate {path} was deleted"
+        for path, reason in expected:
+>           assert path in reported, f"preserved path {path} not reported"
+E           AssertionError: preserved path .claude/agents/edited.md not reported
+E           assert '.claude/agents/edited.md' in ''
+
+tests/contract/test_legacy_asset_cleanup_contract.py:342: AssertionError
+_________ test_existing_obsolete_kinds_keep_their_scope_and_semantics __________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_existing_obsolete_kinds_k0')
+
+    def test_existing_obsolete_kinds_keep_their_scope_and_semantics(tmp_path: Path):
+        root = tmp_path / "ws"
+        _seed_canonical(root)
+        (root / ".specify" / "skills" / "sdd-workflow").mkdir(parents=True)
+        (root / ".specify" / "skills" / "sdd-workflow" / "SKILL.md").write_text(
+            "# old skill\n", encoding="utf-8"
+        )
+        (root / ".specify" / "skills" / "my-custom").mkdir(parents=True)
+        (root / ".specify" / "skills" / "my-custom" / "SKILL.md").write_text(
+            "# custom\n", encoding="utf-8"
+        )
+        (root / ".qoder" / "commands").mkdir(parents=True)
+        (root / ".qoder" / "commands" / "speckit.specify.md").write_text(
+            "# obsolete command\n", encoding="utf-8"
+        )
+        (root / ".qoder" / "commands" / "speckit.requirements.md").write_text(
+            "# current command\n", encoding="utf-8"
+        )
+        (root / ".qoder" / "commands" / "my-custom.md").write_text(
+            "# custom command\n", encoding="utf-8"
+        )
+        write_qoder_shared_agent(root, "shared")
+    
+        decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+        kinds = {d["kind"] for d in decisions}
+        assert "obsolete-skill-dir" in kinds
+>       assert "obsolete-command" in kinds
+E       AssertionError: assert 'obsolete-command' in {'obsolete-skill-dir'}
+
+tests/contract/test_legacy_asset_cleanup_contract.py:403: AssertionError
+______ test_migrate_decisions_share_init_source_without_detected_surfaces ______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_migrate_decisions_share_i0')
+
+    def test_migrate_decisions_share_init_source_without_detected_surfaces(tmp_path: Path):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+        ctx = sc.MigrateContext(
+            root, "client", ROOT / "scripts" / "python", surfaces={}
+        )
+        decisions = sc._migrate_obsolete_decisions(ctx)
+        legacy = _legacy_decisions(decisions)
+>       assert legacy == expected
+E       AssertionError: assert [] == [('.claude/ag...e-file'), ...]
+E         
+E         Right contains 15 more items, first extra item: ('.claude/agents/old-claude.md', 'removed-rendered-agent')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_asset_cleanup_contract.py:468: AssertionError
+________ test_init_rejects_invalid_ai_values_before_any_write[copilot] _________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v0')
+value = 'copilot'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+>       assert result.exit_code == 1, combined
+E       AssertionError: Specify project setup
+E           Project:      proj
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v0/proj
+E         Selected AI assistant: copilot
+E         Selected script type: sh
+E            ok Check for local templates: found - using local templates
+E            ok Using local templates: constitution.md copied
+E            ok Using local templates: features.md copied
+E            ok Using local templates: seed/knowledge copied
+E            ok Using local templates: seed/session copied
+E            ok Using local templates: no flat internal skills to migrate
+E            ok Using local templates: skills (external) copied
+E            ok Using local templates: skills (internal) copied
+E            ok Using local templates: agents copied
+E            ok Using local templates: shared copied
+E            ok Using local templates: .github/skills symlink ready
+E            ok Using local templates: rendered 20 agents for copilot; unmapped intents on
+E         20 agent(s)
+E            ok Using local templates: no obsolete assets to remove
+E            ok Prepare features directory: created 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v0/proj
+E         /.specify/features
+E            ok Set script permissions recursively: 2 updated
+E          skip Initialize git repository: --no-git flag
+E            ok Configure VS Code: Updated for generic
+E         
+E         Project ready.
+E         Note: agents may store credentials in .github/; consider adding it (or parts of 
+E         it) to .gitignore.
+E         
+E         Next steps
+E           1. Go to the project folder: cd 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v0/proj
+E           2. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+E         /speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+E           Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+E         /speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+E         /speckit.history /speckit.instructions /speckit.interview /speckit.research 
+E         /speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+E         /speckit.todo /speckit.tools
+E         
+E       assert 0 == 1
+E        +  where 0 = <Result okay>.exit_code
+
+tests/contract/test_agent_support_set_contract.py:436: AssertionError
+_________ test_init_rejects_invalid_ai_values_before_any_write[claude] _________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_init_rejects_invalid_ai_v0')
+value = 'claude'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+>       assert result.exit_code == 1, combined
+E       AssertionError: Specify project setup
+E           Project:      proj
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw2/test_init_rejects_invalid_ai_v0/proj
+E         Selected AI assistant: claude
+E         Selected script type: sh
+E            ok Check for local templates: found - using local templates
+E            ok Using local templates: constitution.md copied
+E            ok Using local templates: features.md copied
+E            ok Using local templates: seed/knowledge copied
+E            ok Using local templates: seed/session copied
+E            ok Using local templates: no flat internal skills to migrate
+E            ok Using local templates: skills (external) copied
+E            ok Using local templates: skills (internal) copied
+E            ok Using local templates: agents copied
+E            ok Using local templates: shared copied
+E            ok Using local templates: .claude/skills symlink ready
+E            ok Using local templates: rendered 20 agents for claude; unmapped intents on 
+E         20 agent(s)
+E            ok Using local templates: no obsolete assets to remove
+E            ok Prepare features directory: created 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw2/test_init_rejects_invalid_ai_v0/proj
+E         /.specify/features
+E            ok Set script permissions recursively: 2 updated
+E          skip Initialize git repository: --no-git flag
+E            ok Configure VS Code: Updated for generic
+E         
+E         Project ready.
+E         Note: agents may store credentials in .claude/; consider adding it (or parts of 
+E         it) to .gitignore.
+E         
+E         Next steps
+E           1. Go to the project folder: cd 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw2/test_init_rejects_invalid_ai_v0/proj
+E           2. Claude Code commands are in .claude/commands/ and ignore rules are in 
+E         .claudeignore
+E           3. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+E         /speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+E           Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+E         /speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+E         /speckit.history /speckit.instructions /speckit.interview /speckit.research 
+E         /speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+E         /speckit.todo /speckit.tools
+E         
+E       assert 0 == 1
+E        +  where 0 = <Result okay>.exit_code
+
+tests/contract/test_agent_support_set_contract.py:436: AssertionError
+__________________ test_specify_check_traverses_only_six_keys __________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b47d44590>
+
+    def test_specify_check_traverses_only_six_keys(monkeypatch):
+        called = []
+    
+        def fake_check_tool(tool, tracker=None):
+            called.append(tool)
+            return True
+    
+        monkeypatch.setattr(sc, "check_tool", fake_check_tool)
+        result = _invoke(["check"])
+        combined = _combined(result)
+        assert result.exit_code == 0, combined
+        agent_calls = [name for name in called if name not in ("git", "code", "code-insiders")]
+>       assert agent_calls == ["codex", "qodercli", "hermes"], called
+E       AssertionError: ['git', 'claude', 'hermes', 'opencode', 'qoder', 'codex', ...]
+E       assert ['claude', 'h...der', 'codex'] == ['codex', 'qo...li', 'hermes']
+E         
+E         At index 0 diff: 'claude' != 'codex'
+E         Left contains 2 more items, first extra item: 'qoder'
+E         Use -v to get more diff
+
+tests/contract/test_agent_support_set_contract.py:504: AssertionError
+_______ test_render_agents_legal_values_and_rejections_exit_2_zero_write _______
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_render_agents_legal_value0')
+
+    def test_render_agents_legal_values_and_rejections_exit_2_zero_write(tmp_path: Path):
+        for tool in ("qodercli", "qoder-ide"):
+            project = _agent_project(tmp_path / f"legal-{tool}")
+            result = _invoke(["render-agents", "--ai", tool], cwd=project)
+>           assert result.exit_code == 0, _combined(result)
+E           AssertionError: Usage: specify render-agents [OPTIONS]
+E             Try 'specify render-agents --help' for help.
+E             ╭─ Error ──────────────────────────────────────────────────────────────────────╮
+E             │ Invalid value: unknown or non-render tool 'qodercli'; legal values: claude,  │
+E             │ copilot, opencode, qoder                                                     │
+E             ╰──────────────────────────────────────────────────────────────────────────────╯
+E             Usage: specify render-agents [OPTIONS]
+E             Try 'specify render-agents --help' for help.
+E             ╭─ Error ──────────────────────────────────────────────────────────────────────╮
+E             │ Invalid value: unknown or non-render tool 'qodercli'; legal values: claude,  │
+E             │ copilot, opencode, qoder                                                     │
+E             ╰──────────────────────────────────────────────────────────────────────────────╯
+E             
+E           assert 2 == 0
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/contract/test_agent_support_set_contract.py:526: AssertionError
+____________ test_render_agents_help_names_only_legal_render_values ____________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_render_agents_help_names_only_legal_render_values():
+        result = _invoke(["render-agents", "--help"])
+        combined = _combined(result)
+        assert result.exit_code == 0
+>       assert "qodercli" in combined and "qoder-ide" in combined
+E       AssertionError: assert ('qodercli' in '                                                                                \n Usage: specify render-agents [OPTI...xit.                           │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n')
+
+tests/contract/test_agent_support_set_contract.py:571: AssertionError
+_____ test_deepseek_harness_init_skips_cli_check_and_creates_skill_bundles _____
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_deepseek_harness_init_ski0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b4c7b7cd0>
+
+    def test_deepseek_harness_init_skips_cli_check_and_creates_skill_bundles(
+        tmp_path: Path, monkeypatch
+    ):
+        _resource_with_commands(
+            tmp_path, monkeypatch, {"alpha": _dsh_alpha(), "beta": _dsh_beta()}
+        )
+        called = []
+    
+        def fake_check_tool(tool, tracker=None):
+            called.append(tool)
+            return True
+    
+        monkeypatch.setattr(sc, "check_tool", fake_check_tool)
+        project = tmp_path / "dsh-proj"
+        result = _invoke(["init", str(project), "--ai", DSH_KEY, "--no-git"])
+        combined = _combined(result)
+>       assert result.exit_code == 0, combined
+E       AssertionError: Specify project setup
+E           Project:      dsh-proj
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw2/test_deepseek_harness_init_ski0/dsh-
+E         proj
+E         Error: Invalid AI assistant 'deepseek-harness'. Choose from: claude, copilot, 
+E         hermes, opencode, qoder, codex
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/contract/test_deepseek_harness_contract.py:168: AssertionError
+_______________ test_dsh_bundle_exact_transform_and_idempotence ________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_dsh_bundle_exact_transfor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b4c8ae410>
+
+    def test_dsh_bundle_exact_transform_and_idempotence(tmp_path: Path, monkeypatch):
+        resource = _resource_with_commands(
+            tmp_path, monkeypatch, {"alpha": _dsh_alpha(), "beta": _dsh_beta()}
+        )
+        project = tmp_path / "dsh-proj"
+        sc.copy_local_templates(project, DSH_KEY, "sh")
+    
+        alpha_path = project / dsh_skill_bundle_rel("alpha")
+>       assert alpha_path.is_file(), f"missing {alpha_path}"
+E       AssertionError: missing /tmp/pytest-of-agent/pytest-36998/popen-gw2/test_dsh_bundle_exact_transfor0/dsh-proj/.dsh/skills/speckit-alpha/SKILL.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_dsh_bundle_exact_transfor0/dsh-proj/.dsh/skills/speckit-alpha/SKILL.md').is_file
+
+tests/contract/test_deepseek_harness_contract.py:189: AssertionError
+____ test_init_removed_key_without_ignore_flag_is_still_rejected_zero_write ____
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_removed_key_without_0')
+
+    def test_init_removed_key_without_ignore_flag_is_still_rejected_zero_write(
+        tmp_path: Path,
+    ):
+        target = tmp_path / "proj"
+        result = _invoke(["init", str(target), "--ai", "claude", "--no-git"])
+        combined = _combined(result)
+>       assert result.exit_code == 1, combined
+E       AssertionError: Specify project setup
+E           Project:      proj
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_removed_key_without_0/proj
+E         Selected AI assistant: claude
+E         Selected script type: sh
+E            ok Check for local templates: found - using local templates
+E            ok Using local templates: constitution.md copied
+E            ok Using local templates: features.md copied
+E            ok Using local templates: seed/knowledge copied
+E            ok Using local templates: seed/session copied
+E            ok Using local templates: no flat internal skills to migrate
+E            ok Using local templates: skills (external) copied
+E            ok Using local templates: skills (internal) copied
+E            ok Using local templates: agents copied
+E            ok Using local templates: shared copied
+E            ok Using local templates: .claude/skills symlink ready
+E            ok Using local templates: rendered 20 agents for claude; unmapped intents on 
+E         20 agent(s)
+E            ok Using local templates: no obsolete assets to remove
+E            ok Prepare features directory: created 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_removed_key_without_0/proj
+E         /.specify/features
+E            ok Set script permissions recursively: 2 updated
+E          skip Initialize git repository: --no-git flag
+E            ok Configure VS Code: Updated for generic
+E         
+E         Project ready.
+E         Note: agents may store credentials in .claude/; consider adding it (or parts of 
+E         it) to .gitignore.
+E         
+E         Next steps
+E           1. Go to the project folder: cd 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_removed_key_without_0/proj
+E           2. Claude Code commands are in .claude/commands/ and ignore rules are in 
+E         .claudeignore
+E           3. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+E         /speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+E           Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+E         /speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+E         /speckit.history /speckit.instructions /speckit.interview /speckit.research 
+E         /speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+E         /speckit.todo /speckit.tools
+E         
+E       assert 0 == 1
+E        +  where 0 = <Result okay>.exit_code
+
+tests/contract/test_agent_support_set_contract.py:455: AssertionError
+__________ test_init_interactive_default_is_codex_and_choices_are_six __________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_init_interactive_default_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7f8c971d10>
+
+    def test_init_interactive_default_is_codex_and_choices_are_six(
+        tmp_path: Path, monkeypatch
+    ):
+        captured = {}
+    
+        def fake_select(choices, prompt, default=None):
+            captured["choices"] = list(choices.keys())
+            captured["default"] = default
+            return "codex"
+    
+        monkeypatch.setattr(sc, "select_with_arrows", fake_select)
+        monkeypatch.setattr(sc, "has_local_templates", lambda: False)
+        result = _invoke(
+            ["init", str(tmp_path / "proj"), "--no-git", "--ignore-agent-tools"]
+        )
+>       assert captured.get("default") == "codex", captured
+E       AssertionError: {'choices': ['claude', 'codex', 'qoder', 'opencode', 'hermes', 'copilot'], 'default': 'claude'}
+E       assert 'claude' == 'codex'
+E         
+E         - codex
+E         + claude
+
+tests/contract/test_agent_support_set_contract.py:476: AssertionError
+____________ test_init_help_lists_six_keys_without_removed_products ____________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_init_help_lists_six_keys_without_removed_products():
+        result = _invoke(["init", "--help"])
+        combined = _combined(result)
+        assert result.exit_code == 0
+        lowered = combined.lower()
+        for key in OFFICIAL:
+>           assert key in lowered, f"{key} missing from init --help"
+E           AssertionError: qodercli missing from init --help
+E           assert 'qodercli' in '                                                                                \n usage: specify init [options] [pro...ssage and exit.                │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n'
+
+tests/contract/test_agent_support_set_contract.py:487: AssertionError
+_ test_dsh_illegal_stem_fails_without_normalization[bad.stem----\ndescription: "Dot stem"\n---\nBody\n] _
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_dsh_illegal_stem_fails_wi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7f87f67d90>
+filename = 'bad.stem', content = '---\ndescription: "Dot stem"\n---\nBody\n'
+
+    @pytest.mark.parametrize(
+        "filename,content",
+        [
+            ("Bad_Stem", '---\ndescription: "Bad stem"\n---\nBody\n'),
+            ("bad.stem", '---\ndescription: "Dot stem"\n---\nBody\n'),
+        ],
+    )
+    def test_dsh_illegal_stem_fails_without_normalization(
+        tmp_path: Path, monkeypatch, filename: str, content: str
+    ):
+        _resource_with_commands(tmp_path, monkeypatch, {filename: content})
+        project = tmp_path / "dsh-bad"
+>       with pytest.raises(Exception) as excinfo:
+E       Failed: DID NOT RAISE <class 'Exception'>
+
+tests/contract/test_deepseek_harness_contract.py:330: Failed
+_______ test_dsh_missing_description_fails_without_synthesizing_default ________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_dsh_missing_description_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7f8c894f10>
+
+    def test_dsh_missing_description_fails_without_synthesizing_default(
+        tmp_path: Path, monkeypatch
+    ):
+        _resource_with_commands(
+            tmp_path,
+            monkeypatch,
+            {"nodesc": "---\nclassification: external\n---\n\nBody without description.\n"},
+        )
+        project = tmp_path / "dsh-nodesc"
+>       with pytest.raises(Exception) as excinfo:
+E       Failed: DID NOT RAISE <class 'Exception'>
+
+tests/contract/test_deepseek_harness_contract.py:345: Failed
+_____________ test_dsh_render_agents_rejected_annotated_zero_write _____________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_dsh_render_agents_rejecte0')
+
+    def test_dsh_render_agents_rejected_annotated_zero_write(tmp_path: Path):
+        project = tmp_path / "proj"
+        (project / ".specify").mkdir(parents=True)
+        before = sorted(p.relative_to(project).as_posix() for p in project.rglob("*"))
+        result = _invoke(["render-agents", "--ai", DSH_KEY], cwd=project)
+        combined = _combined(result)
+        assert result.exit_code == 2, combined
+        assert DSH_KEY in combined
+        assert "annotated" in combined.lower() or "non-render" in combined.lower()
+>       assert OFFICIAL_LIST_LITERAL in combined
+E       assert 'codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide' in "Usage: specify render-agents [OPTIONS]\nTry 'specify render-agents --help' for help.\n╭─ Error ──────────────────────...                                 │\n╰──────────────────────────────────────────────────────────────────────────────╯\n"
+
+tests/contract/test_deepseek_harness_contract.py:360: AssertionError
+_______ test_dsh_docs_record_sources_assumptions_and_prototype_exclusion _______
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_dsh_docs_record_sources_assumptions_and_prototype_exclusion():
+        page = ROOT / "docs" / "reference" / "cli" / "deepseek-harness.md"
+>       assert page.is_file(), "missing docs/reference/cli/deepseek-harness.md"
+E       AssertionError: missing docs/reference/cli/deepseek-harness.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/docs/reference/cli/deepseek-harness.md').is_file
+
+tests/contract/test_deepseek_harness_contract.py:370: AssertionError
+__________________ test_qoder_family_profiles_modes_and_urls ___________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_qoder_family_profiles_modes_and_urls():
+        expected = {
+            "qoder": {
+                "name": "Qoder Desktop",
+                "install_url": "https://qoder.com/zh/qoder",
+                "requires_cli": False,
+                "tier": "tier2",
+                "mode": "annotated",
+            },
+            "qodercli": {
+                "name": "Qoder CLI",
+                "install_url": "https://qoder.com/zh/cli",
+                "requires_cli": True,
+                "tier": "tier1",
+                "mode": "render",
+            },
+            "qoder-ide": {
+                "name": "Qoder IDE",
+                "install_url": "https://qoder.com/zh/ide",
+                "requires_cli": False,
+                "tier": "tier2",
+                "mode": "render",
+            },
+        }
+        for key in QODER_FAMILY:
+            assert key in sc.AGENT_CONFIG
+            assert key in sc._OFFICIAL_ASSISTANT_KEYS
+            profile = sc.get_assistant_profile(key)
+            config = expected[key]
+>           assert profile["name"] == config["name"]
+E           AssertionError: assert 'Qoder CLI' == 'Qoder Desktop'
+E             
+E             - Qoder Desktop
+E             + Qoder CLI
+
+tests/contract/test_qoder_family_render_contract.py:144: AssertionError
+_________ test_qoder_folder_exception_and_detection_returns_three_keys _________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_qoder_folder_exception_an0')
+
+    def test_qoder_folder_exception_and_detection_returns_three_keys(tmp_path: Path):
+        (tmp_path / ".qoder").mkdir()
+>       assert sc.detect_configured_assistants(tmp_path) == [
+            "qodercli",
+            "qoder",
+            "qoder-ide",
+        ]
+E       AssertionError: assert ['qoder'] == ['qodercli', ..., 'qoder-ide']
+E         
+E         At index 0 diff: 'qoder' != 'qodercli'
+E         Right contains 2 more items, first extra item: 'qoder'
+E         Use -v to get more diff
+
+tests/contract/test_qoder_family_render_contract.py:183: AssertionError
+___________ test_qodercli_cli_check_failure_and_ignore_flag_behavior ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_qodercli_cli_check_failur0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7f87eec090>
+
+    def test_qodercli_cli_check_failure_and_ignore_flag_behavior(tmp_path: Path, monkeypatch):
+        target = tmp_path / "proj"
+        called = []
+    
+        def fake_false(tool, tracker=None):
+            called.append(tool)
+            return False
+    
+        monkeypatch.setattr(sc, "check_tool", fake_false)
+        result = _invoke(["init", str(target), "--ai", "qodercli", "--no-git"])
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+>       assert "qodercli" in called
+E       AssertionError: assert 'qodercli' in []
+
+tests/contract/test_qoder_family_render_contract.py:211: AssertionError
+________________ test_qoder_desktop_init_does_not_run_cli_check ________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_qoder_desktop_init_does_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7f87e57c50>
+
+    def test_qoder_desktop_init_does_not_run_cli_check(tmp_path: Path, monkeypatch):
+        _min_resource(tmp_path, monkeypatch)
+        called = []
+        monkeypatch.setattr(
+            sc, "check_tool", lambda tool, tracker=None: called.append(tool) or False
+        )
+        target = tmp_path / "proj-qoder"
+        result = _invoke(["init", str(target), "--ai", "qoder", "--no-git"])
+>       assert result.exit_code == 0, _combined(result)
+E       AssertionError: Specify project setup
+E           Project:      proj-qoder
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw1/test_qoder_desktop_init_does_n0/proj
+E         -qoder
+E         Error: 'qoder' not found - Qoder CLI is required for this project type.
+E         Install from: https://qoder.com/cli
+E         Tip: use --ignore-agent-tools to skip this check
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/contract/test_qoder_family_render_contract.py:237: AssertionError
+____________ test_shared_qoder_commands_are_one_byte_identical_set _____________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_shared_qoder_commands_are0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7f87e9aed0>
+
+    def test_shared_qoder_commands_are_one_byte_identical_set(tmp_path: Path, monkeypatch):
+        _min_resource(tmp_path, monkeypatch)
+        collected = {}
+        for key in QODER_FAMILY:
+            project = tmp_path / f"cmd-{key}"
+            sc.copy_local_templates(project, key, "sh")
+            commands_dir = project / ".qoder" / "commands"
+>           assert commands_dir.is_dir(), f"{key} did not create .qoder/commands"
+E           AssertionError: qodercli did not create .qoder/commands
+E           assert False
+E            +  where False = is_dir()
+E            +    where is_dir = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_shared_qoder_commands_are0/cmd-qodercli/.qoder/commands').is_dir
+
+tests/contract/test_qoder_family_render_contract.py:253: AssertionError
+______ test_shared_qoder_agent_render_common_fields_unmapped_and_manifest ______
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_shared_qoder_agent_render0')
+
+    def test_shared_qoder_agent_render_common_fields_unmapped_and_manifest(tmp_path: Path):
+        project = _agent_project(tmp_path / "proj")
+    
+        stats_cli = sc.render_agents_for_tool(project, "qodercli")
+>       assert stats_cli["rendered"] == 1
+E       assert 0 == 1
+
+tests/contract/test_qoder_family_render_contract.py:277: AssertionError
+_______ test_shared_render_unmapped_report_cli_and_no_invented_unmapped ________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_shared_render_unmapped_re0')
+
+    def test_shared_render_unmapped_report_cli_and_no_invented_unmapped(tmp_path: Path):
+        project = tmp_path / "proj"
+        templates = project / ".specify" / "agents" / "templates"
+        templates.mkdir(parents=True, exist_ok=True)
+        (templates / "alpha.agent.md").write_text(
+            '---\nname: "Alpha"\ndescription: "Alpha agent."\n'
+            "user-invocable: true\n"
+            "run-turn-budget: 12\n"
+            "display-color: blue\n"
+            "---\nBody.\n",
+            encoding="utf-8",
+        )
+        result = _invoke(["render-agents", "--ai", "qodercli"], cwd=project)
+        combined = _combined(result)
+>       assert result.exit_code == 0, combined
+E       AssertionError: Usage: specify render-agents [OPTIONS]
+E         Try 'specify render-agents --help' for help.
+E         ╭─ Error ──────────────────────────────────────────────────────────────────────╮
+E         │ Invalid value: unknown or non-render tool 'qodercli'; legal values: claude,  │
+E         │ copilot, opencode, qoder                                                     │
+E         ╰──────────────────────────────────────────────────────────────────────────────╯
+E         Usage: specify render-agents [OPTIONS]
+E         Try 'specify render-agents --help' for help.
+E         ╭─ Error ──────────────────────────────────────────────────────────────────────╮
+E         │ Invalid value: unknown or non-render tool 'qodercli'; legal values: claude,  │
+E         │ copilot, opencode, qoder                                                     │
+E         ╰──────────────────────────────────────────────────────────────────────────────╯
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/contract/test_qoder_family_render_contract.py:349: AssertionError
+_______________ test_render_agents_ai_qoder_rejected_zero_write ________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw1/test_render_agents_ai_qoder_re0')
+
+    def test_render_agents_ai_qoder_rejected_zero_write(tmp_path: Path):
+        project = _agent_project(tmp_path / "proj")
+        before = _tree_state(project)
+        result = _invoke(["render-agents", "--ai", "qoder"], cwd=project)
+        combined = _combined(result)
+>       assert result.exit_code == 2, combined
+E       AssertionError: rendered 1 agent(s) for qoder; unmapped intents on 1 agent(s)
+E         
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/contract/test_qoder_family_render_contract.py:370: AssertionError
+_______________ test_qoder_migration_docs_and_difference_tables ________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_qoder_migration_docs_and_difference_tables():
+        docs = {
+            "README.md": (ROOT / "README.md").read_text(encoding="utf-8"),
+            "installation": (ROOT / "docs" / "tutorials" / "installation.md").read_text(
+                encoding="utf-8"
+            ),
+            "qoder-cli.md": (ROOT / "docs" / "reference" / "cli" / "qoder-cli.md").read_text(
+                encoding="utf-8"
+            ),
+        }
+        for name, text in docs.items():
+            assert _mentions_key(text, "qoder"), f"{name} lacks standalone qoder key"
+>           assert "qodercli" in text, f"{name} lacks qodercli"
+E           AssertionError: README.md lacks qodercli
+E           assert 'qodercli' in '# 🌱 Spec Kit\n\n*Build high-quality software faster.*\n\n**An open source toolkit built around Spec-Driven Developmen...reports go through [SECURITY.md](SECURITY.md).\n\n## 📄 License\n\nMIT — see [LICENSE](LICENSE) and [NOTICE](NOTICE).\n'
+
+tests/contract/test_qoder_family_render_contract.py:397: AssertionError
+________ test_init_rejects_invalid_ai_values_before_any_write[opencode] ________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v1')
+value = 'opencode'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+>       assert result.exit_code == 1, combined
+E       AssertionError: Specify project setup
+E           Project:      proj
+E           Working path: 
+E         /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E         gent-support-rebalance
+E           Target path:  
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v1/proj
+E         Selected AI assistant: opencode
+E         Selected script type: sh
+E            ok Check for local templates: found - using local templates
+E            ok Using local templates: constitution.md copied
+E            ok Using local templates: features.md copied
+E            ok Using local templates: seed/knowledge copied
+E            ok Using local templates: seed/session copied
+E            ok Using local templates: no flat internal skills to migrate
+E            ok Using local templates: skills (external) copied
+E            ok Using local templates: skills (internal) copied
+E            ok Using local templates: agents copied
+E            ok Using local templates: shared copied
+E            ok Using local templates: .opencode/skills symlink ready
+E            ok Using local templates: rendered 20 agents for opencode; unmapped intents 
+E         on 20 agent(s)
+E            ok Using local templates: no obsolete assets to remove
+E            ok Prepare features directory: created 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v1/proj
+E         /.specify/features
+E            ok Set script permissions recursively: 2 updated
+E          skip Initialize git repository: --no-git flag
+E            ok Configure VS Code: Updated for generic
+E         
+E         Project ready.
+E         Note: agents may store credentials in .opencode/; consider adding it (or parts 
+E         of it) to .gitignore.
+E         
+E         Next steps
+E           1. Go to the project folder: cd 
+E         /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v1/proj
+E           2. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+E         /speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+E           Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+E         /speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+E         /speckit.history /speckit.instructions /speckit.interview /speckit.research 
+E         /speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+E         /speckit.todo /speckit.tools
+E         
+E       assert 0 == 1
+E        +  where 0 = <Result okay>.exit_code
+
+tests/contract/test_agent_support_set_contract.py:436: AssertionError
+_________ test_init_rejects_invalid_ai_values_before_any_write[Claude] _________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v2')
+value = 'Claude'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "claude",
+            "copilot",
+            "opencode",
+            "Claude",
+            "CLAUDE",
+            "unknown-key",
+            "claude ",
+            " claude",
+            "qoder-desktop",
+        ],
+    )
+    def test_init_rejects_invalid_ai_values_before_any_write(tmp_path: Path, value: str):
+        target = tmp_path / "proj"
+        result = _invoke(
+            ["init", str(target), "--ai", value, "--no-git", "--ignore-agent-tools"]
+        )
+        combined = _combined(result)
+        assert result.exit_code == 1, combined
+        assert not target.exists(), "rejection must write nothing"
+        assert value in combined, f"input value {value!r} not echoed verbatim: {combined}"
+        lowered = combined.lower()
+        if value in REMOVED:
+            assert "removed" in lowered, combined
+        else:
+>           assert "unknown" in lowered or "unsupported" in lowered, combined
+E           AssertionError: Specify project setup
+E               Project:      proj
+E               Working path: 
+E             /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-a
+E             gent-support-rebalance
+E               Target path:  
+E             /tmp/pytest-of-agent/pytest-36998/popen-gw3/test_init_rejects_invalid_ai_v2/proj
+E             Error: Invalid AI assistant 'Claude'. Choose from: claude, copilot, hermes, 
+E             opencode, qoder, codex
+E             
+E           assert ('unknown' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...lid_ai_v2/proj\nerror: invalid ai assistant 'claude'. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n" or 'unsupported' in "specify project setup\n  project:      proj\n  working path: \n/storage/project/cloud-native-ai/spec-kit/.specify/.tm...lid_ai_v2/proj\nerror: invalid ai assistant 'claude'. choose from: claude, copilot, hermes, \nopencode, qoder, codex\n")
+
+tests/contract/test_agent_support_set_contract.py:443: AssertionError
+_____________ test_dsh_real_repo_templates_produce_all_33_bundles ______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_dsh_real_repo_templates_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b47db1190>
+
+    def test_dsh_real_repo_templates_produce_all_33_bundles(tmp_path: Path, monkeypatch):
+        monkeypatch.setattr(sc, "get_resource_path", lambda: ROOT)
+        stems = sorted(path.stem for path in (ROOT / "templates" / "commands").glob("*.md"))
+        assert len(stems) == 33, f"expected 33 command templates, got {len(stems)}"
+    
+        project = tmp_path / "dsh-real"
+        sc.copy_local_templates(project, DSH_KEY, "sh")
+    
+        skills_root = project / ".dsh" / "skills"
+>       assert skills_root.is_dir() and not skills_root.is_symlink()
+E       AssertionError: assert (False)
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_dsh_real_repo_templates_p0/dsh-real/.dsh/skills').is_dir
+
+tests/contract/test_deepseek_harness_contract.py:279: AssertionError
+_ test_dsh_illegal_stem_fails_without_normalization[Bad_Stem----\ndescription: "Bad stem"\n---\nBody\n] _
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw2/test_dsh_illegal_stem_fails_wi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b4c937050>
+filename = 'Bad_Stem', content = '---\ndescription: "Bad stem"\n---\nBody\n'
+
+    @pytest.mark.parametrize(
+        "filename,content",
+        [
+            ("Bad_Stem", '---\ndescription: "Bad stem"\n---\nBody\n'),
+            ("bad.stem", '---\ndescription: "Dot stem"\n---\nBody\n'),
+        ],
+    )
+    def test_dsh_illegal_stem_fails_without_normalization(
+        tmp_path: Path, monkeypatch, filename: str, content: str
+    ):
+        _resource_with_commands(tmp_path, monkeypatch, {filename: content})
+        project = tmp_path / "dsh-bad"
+>       with pytest.raises(Exception) as excinfo:
+E       Failed: DID NOT RAISE <class 'Exception'>
+
+tests/contract/test_deepseek_harness_contract.py:330: Failed
+______ test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes ______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36998/popen-gw0/test_migrate_dry_run_zero_writ0')
+
+    def test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes(tmp_path: Path):
+        workspace = _migrate_workspace(tmp_path)
+        legacy_targets = {
+            ".claude/commands/speckit.requirements.md": "removed-command",
+            ".github/prompts/speckit.plan.prompt.md": "removed-command",
+            ".opencode/command/speckit.specify.md": "removed-command",
+            ".claudeignore": "removed-ignore-file",
+            "CLAUDE.md": "removed-compat-symlink",
+            ".github/skills": "removed-compat-symlink",
+            ".claude/agents/old-claude.md": "removed-rendered-agent",
+            ".github/agents/old-gh.agent.md": "removed-rendered-agent",
+        }
+        preserved = (".opencode/agents/edited.md", "manifest-hash-mismatch")
+    
+        before = _tree_state(workspace)
+        dry_result, dry_text = _invoke_migrate(workspace)
+        assert dry_result.exit_code == 1, _combined_result(dry_result)
+        payload = json.loads(dry_text)
+        assert payload["mode"] == "dry-run"
+        assert payload["outcome"] == "planned"
+        assert _tree_state(workspace) == before, "dry-run must write nothing"
+        assert not (workspace / ".specify" / "memory" / "migrate").exists()
+    
+        legacy_items = {}
+        for item in payload["items"]:
+            evidence = " ".join(item.get("evidence", []))
+            if "#plan_obsolete_framework_asset_removals:" in evidence:
+                legacy_items[item["target"]] = item
+>       assert set(legacy_items) == set(legacy_targets), sorted(legacy_items)
+E       AssertionError: ['.opencode/command/speckit.specify.md']
+E       assert {'.opencode/c...t.specify.md'} == {'.claude/age.../skills', ...}
+E         
+E         Extra items in the right set:
+E         '.claude/commands/speckit.requirements.md'
+E         '.claude/agents/old-claude.md'
+E         '.github/skills'
+E         '.github/prompts/speckit.plan.prompt.md'
+E         'CLAUDE.md'...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/contract/test_legacy_asset_cleanup_contract.py:500: AssertionError
+___________ test_deepseek_harness_config_profile_and_mapping_fields ____________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_deepseek_harness_config_profile_and_mapping_fields():
+>       assert sc.AGENT_CONFIG[DSH_KEY] == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+            "name": "DeepSeek Harness",
+            "folder": ".dsh/",
+            "install_url": "https://www.deepseek.com/en/harness/",
+            "requires_cli": False,
+        }
+E       KeyError: 'deepseek-harness'
+
+tests/contract/test_deepseek_harness_contract.py:121: KeyError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_agent_support_set_contract.py::test_official_support_set_is_the_closed_six_key_order
+FAILED tests/contract/test_agent_support_set_contract.py::test_derived_command_and_metadata_tables_are_closed_sets
+FAILED tests/contract/test_agent_support_set_contract.py::test_folder_uniqueness_with_qoder_family_exception
+FAILED tests/contract/test_agent_support_set_contract.py::test_tier_classification_closed_sets
+FAILED tests/contract/test_agent_support_set_contract.py::test_agent_metadata_mapping_closed_set_and_qoder_common_fields
+FAILED tests/contract/test_agent_support_set_contract.py::test_detect_configured_assistants_qoder_dsh_and_removed_dirs
+FAILED tests/contract/test_agent_support_set_contract.py::test_agent_config_entries_match_the_six_key_contract
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[CLAUDE]
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[unknown-key]
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[claude ]
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[ claude]
+FAILED tests/contract/test_agent_support_set_contract.py::test_profiles_complete_and_unknown_keys_raise_keyerror
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[qoder-desktop]
+FAILED tests/contract/test_agent_support_set_contract.py::test_alias_generator_creates_only_supported_instruction_aliases
+FAILED tests/contract/test_agent_support_set_contract.py::test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases
+FAILED tests/contract/test_agent_support_set_contract.py::test_supported_agent_tools_matrix_projects_owner_six_rows_in_order
+FAILED tests/contract/test_agent_support_set_contract.py::test_docs_pages_deleted_added_and_qoder_dsh_tables_present
+FAILED tests/contract/test_agent_support_set_contract.py::test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present
+FAILED tests/contract/test_agent_support_set_contract.py::test_structural_invariants_and_historical_paths_are_untouched
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_four_legacy_kinds_are_enumerated_sorted_and_key_independent
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_preserved_candidates_use_closed_reasons_and_sorted_shape
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_plan_functions_are_pure_and_support_key_independence
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_existing_obsolete_kinds_keep_their_scope_and_semantics
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_migrate_decisions_share_init_source_without_detected_surfaces
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[copilot]
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[claude]
+FAILED tests/contract/test_agent_support_set_contract.py::test_specify_check_traverses_only_six_keys
+FAILED tests/contract/test_agent_support_set_contract.py::test_render_agents_legal_values_and_rejections_exit_2_zero_write
+FAILED tests/contract/test_agent_support_set_contract.py::test_render_agents_help_names_only_legal_render_values
+FAILED tests/contract/test_deepseek_harness_contract.py::test_deepseek_harness_init_skips_cli_check_and_creates_skill_bundles
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_bundle_exact_transform_and_idempotence
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_removed_key_without_ignore_flag_is_still_rejected_zero_write
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_interactive_default_is_codex_and_choices_are_six
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_help_lists_six_keys_without_removed_products
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_illegal_stem_fails_without_normalization[bad.stem----\ndescription: "Dot stem"\n---\nBody\n]
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_missing_description_fails_without_synthesizing_default
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_render_agents_rejected_annotated_zero_write
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_docs_record_sources_assumptions_and_prototype_exclusion
+FAILED tests/contract/test_qoder_family_render_contract.py::test_qoder_family_profiles_modes_and_urls
+FAILED tests/contract/test_qoder_family_render_contract.py::test_qoder_folder_exception_and_detection_returns_three_keys
+FAILED tests/contract/test_qoder_family_render_contract.py::test_qodercli_cli_check_failure_and_ignore_flag_behavior
+FAILED tests/contract/test_qoder_family_render_contract.py::test_qoder_desktop_init_does_not_run_cli_check
+FAILED tests/contract/test_qoder_family_render_contract.py::test_shared_qoder_commands_are_one_byte_identical_set
+FAILED tests/contract/test_qoder_family_render_contract.py::test_shared_qoder_agent_render_common_fields_unmapped_and_manifest
+FAILED tests/contract/test_qoder_family_render_contract.py::test_shared_render_unmapped_report_cli_and_no_invented_unmapped
+FAILED tests/contract/test_qoder_family_render_contract.py::test_render_agents_ai_qoder_rejected_zero_write
+FAILED tests/contract/test_qoder_family_render_contract.py::test_qoder_migration_docs_and_difference_tables
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[opencode]
+FAILED tests/contract/test_agent_support_set_contract.py::test_init_rejects_invalid_ai_values_before_any_write[Claude]
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_real_repo_templates_produce_all_33_bundles
+FAILED tests/contract/test_deepseek_harness_contract.py::test_dsh_illegal_stem_fails_without_normalization[Bad_Stem----\ndescription: "Bad stem"\n---\nBody\n]
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes
+FAILED tests/contract/test_deepseek_harness_contract.py::test_deepseek_harness_config_profile_and_mapping_fields
+=================== 55 failed, 2 passed, 8 warnings in 4.31s ===================
+finished_at: 2026-12-24T06:42:12Z
+exit_code=1
