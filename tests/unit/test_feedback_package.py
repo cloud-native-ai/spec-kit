@@ -94,7 +94,8 @@ def test_package_respects_submitted_at_boundary(tmp_path, monkeypatch):
     # default: only entries after submitted_at
     assert fu.action_package(_pkg_args(tmp_path))["packaged"] == 1
     # --all: full store
-    assert fu.action_package(_pkg_args(tmp_path, take_all=True))["packaged"] == 2
+    assert fu.action_package(_pkg_args(tmp_path, take_all=True))[
+        "packaged"] == 2
 
 
 # --------------------------------------------------------------------------- #
@@ -114,7 +115,8 @@ def test_mark_submitted_archives_batch_before_reset(tmp_path):
     with zipfile.ZipFile(tmp_path / result["zip"]) as zf:
         names = zf.namelist()
     assert "MANIFEST.md" in names
-    assert sum(1 for n in names if n.endswith(".md") and n != "MANIFEST.md") == 2
+    assert sum(1 for n in names if n.endswith(
+        ".md") and n != "MANIFEST.md") == 2
     index = fu.load_index(tmp_path)
     assert index["count_since_submission"] == 0
 
@@ -158,7 +160,8 @@ def test_record_persists_feature_id_distinctly(tmp_path):
     entry = fu.load_index(tmp_path)["entries"][0]
     assert entry["feature"] == "038-goal-target"
     assert entry["feature_id"] == "041"
-    text = (fu.feedback_dir(tmp_path) / entry["file"]).read_text(encoding="utf-8")
+    text = (fu.feedback_dir(tmp_path) /
+            entry["file"]).read_text(encoding="utf-8")
     assert 'feature: "038-goal-target"' in text
     assert 'feature_id: "041"' in text
 
@@ -208,12 +211,70 @@ def test_package_only_non_framework_entries_is_noop(tmp_path, monkeypatch):
 def test_is_framework_unit_classification():
     bundled = {"create-tools", "memory-record"}
     assert fu.is_framework_unit("/speckit.plan", bundled)
-    assert fu.is_framework_unit("/speckit.plan", None)  # commands always framework
+    # commands always framework
+    assert fu.is_framework_unit("/speckit.plan", None)
     assert fu.is_framework_unit("skill:create-tools", bundled)
     assert not fu.is_framework_unit("skill:aliyun-workspace", bundled)
     # unresolved bundle: skill entries cannot be proven framework-owned
     assert not fu.is_framework_unit("skill:create-tools", None)
     assert not fu.is_framework_unit("other-unit", bundled)
+
+
+def test_package_unresolved_bundle_falls_back_to_record_kind(tmp_path, monkeypatch):
+    # F-12: when the framework bundle cannot be resolved (specify_cli not
+    # importable in the running interpreter), trust the probe kind resolved at
+    # record time instead of dropping legitimate framework-skill feedback.
+    monkeypatch.setattr(
+        fu, "framework_skill_names", lambda root: (None, "unresolved")
+    )
+    store = fu.feedback_dir(tmp_path)
+    store.mkdir(parents=True, exist_ok=True)
+
+    def _write(eid, unit_id, kind):
+        meta = {"id": eid, "unit_id": unit_id, "unit_type": "skill",
+                "run_id": eid, "scope": "local", "partial": False,
+                "created": "2026-01-01T00:00:00Z", "summary": "s"}
+        if kind is not None:
+            meta["kind"] = kind
+        (store / f"{eid}.md").write_text(
+            fu.compose_entry(meta, "review", "- point", False), encoding="utf-8")
+
+    # framework via record kind
+    _write("e1", "skill:improve-skills", "internal")
+    # host-custom → excluded
+    _write("e2", "skill:profiles-project", "external")
+    _write("e3", "skill:legacy-skill", None)            # no kind → fail-closed
+
+    result = fu.action_package(_pkg_args(tmp_path))
+
+    assert result["bundle_source"] == "unresolved"
+    assert "bundle_note" in result
+    assert result["packaged"] == 1
+    assert result["excluded"] == ["skill:legacy-skill"]
+    assert result["excluded_external"] == 1
+    with zipfile.ZipFile(tmp_path / result["zip"]) as zf:
+        names = zf.namelist()
+    # improve-skills (kind=internal)
+    assert any(n == "e1.md" for n in names)
+    assert not any(n == "e3.md" for n in names)    # legacy no-kind excluded
+    assert not any(n == "e2.md" for n in names)    # external excluded
+
+
+def test_package_resolved_bundle_ignores_record_kind(tmp_path, monkeypatch):
+    # With a resolved bundle, classification stays bundle-driven: a skill absent
+    # from the bundle is excluded even if its record kind says internal.
+    _pin_bundle(monkeypatch, {"create-tools"})
+    store = fu.feedback_dir(tmp_path)
+    store.mkdir(parents=True, exist_ok=True)
+    meta = {"id": "e1", "unit_id": "skill:aliyun-workspace", "unit_type": "skill",
+            "run_id": "e1", "scope": "local", "partial": False,
+            "created": "2026-01-01T00:00:00Z", "summary": "s", "kind": "internal"}
+    (store / "e1.md").write_text(
+        fu.compose_entry(meta, "review", "- point", False), encoding="utf-8")
+    result = fu.action_package(_pkg_args(tmp_path))
+    assert result["bundle_source"] == "test"
+    assert result["packaged"] == 0
+    assert result["excluded"] == ["skill:aliyun-workspace"]
 
 
 # --------------------------------------------------------------------------- #
@@ -258,7 +319,8 @@ def test_upstream_none_when_undetectable(monkeypatch):
 
 
 def test_action_upstream_persists_set_url(tmp_path):
-    args = argparse.Namespace(workspace_root=str(tmp_path), set_url="https://x.example/r.git")
+    args = argparse.Namespace(workspace_root=str(
+        tmp_path), set_url="https://x.example/r.git")
     out = fu.action_upstream(args)
     assert out["url"] == "https://x.example/r.git"
     # req 055: the scalar persists in its own state file, not a shared index
