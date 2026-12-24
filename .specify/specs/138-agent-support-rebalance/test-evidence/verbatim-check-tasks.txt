@@ -1,0 +1,20 @@
+requirements_line_present: True
+requirements_payload_chars: 310
+requirements_payload_bytes_utf8: 440
+requirements_payload_sha256: e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+canonical_expected_chars: 310
+canonical_expected_bytes_utf8: 440
+canonical_expected_sha256: e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+payload_sha_match: True
+payload_len_match: True
+compare_rc: 0
+# Plan-owned artifacts at implement start (T004)
+baseline_commit=44fbb9d6988b56deae053dee60a994312039165d
+head=db03723945320b464095f87d82b246b4b2451c6f
+--- git diff --name-only baseline..HEAD (plan-owned) ---
+plan_owned_diff_rc=0
+--- git status --porcelain (plan-owned) ---
+plan_owned_status_rc=0
+--- tasks commit plan-owned touched ---
+--- last plan-owned change ---
+44fbb9d69 fix(138-agent-support-rebalance): analyze repair-r3 — resolve 5 confirmed HIGH (removed-command scope, pinned counts, quickstart recompute, cleanup scope, T054/T055 order)
