@@ -23,5 +23,13 @@
     "linkCheck": "732 links checked, 32 pre-existing problems (engine-layer legacy .specify/scripts/* link targets + x.png/x.svg placeholders); diff vs HEAD baseline: 0 new problems",
     "provenance": "exit 3 at HEAD and after edits; missing tokens 42 -> 40 (zero new missing tokens; 2 tokens now covered by the new reference); pre-existing red reported as ANOMALY",
     "boundary": "engine-layer grep for ^## Feedback / ^## Evaluation Form / skill_id = 0 hits; front-door boundary & no-public-render lines preserved; no render service was contacted (no preflight executed for rendering this round)"
+  },
+  "followup": {
+    "runId": "redgreen-draw-diagram-20261224 + parent-fix-65fa18a82",
+    "independentVerifier": "external qodercli leaf (read-only), workdir=spec-kit, harness=.specify/instructions.md; report=/Users/liuqiming.lqm/tmp/improve-skills-20261224/verify-draw/report.md",
+    "redGreen": "B1-S1 PASS(narrowed: four-slot card + single discriminating question + '优化一下' not an optimize authorization); B1-S1b PASS; B1-S2 PASS(with reservation, wording fixed by parent); B2-S3/S3b inconclusive (HEAD Document Map + style-preset/self-deploy already carried the same knowledge — hit-index adds symptom-triggered lookup, not new behavior); B3-S4 PASS; B3-S4b PASS. Load proofs quoted verbatim; verifier corrected three over-claims in the dispatch brief (RED '直接开画'/'无明文'/'只能泛泛建议' falsified against HEAD).",
+    "verifierFindingsFixed": "D-1 drawio pitfalls pointer (no best-practices/ dir) → conditional pointer; D-2 '优化一下排版' wording → explicit '本身不构成明示授权'; D-3 'Step 2.5' dangling anchors (8 refs in 4 files) → 'Step 2 Preflight'; D-4 downgrade carrier → manifest unresolved / axes not pass / receipt status not complete; D-5 scripts path idiom note in hit-index & execution-receipt headers; D-6 merge-provenance '首行' → '开头 Re-verify 段'. Commit 65fa18a82 (source + mirror).",
+    "verificationAfterFix": "shape exit 0; redline PASS; mirror 258 byte-identical; skill tests 92 passed/2 skipped/26 subtests; 19-file contract selection failure set identical to HEAD baseline and to leaf's after-run (16 pre-existing, 0 new); link check 733 links / 24 unique pre-existing problems, 0 new; provenance exit 3 unchanged (6 findings, 40 missing tokens, 0 new).",
+    "outcome": "pending"
   }
 }
