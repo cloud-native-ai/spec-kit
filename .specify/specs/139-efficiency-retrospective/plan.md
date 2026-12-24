@@ -74,7 +74,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **antithesis**: 把所有回顾产出收进单一 `retrospective.json`/单份汇总文档并平铺于 spec 根；当范围只有少量 spec、无需并发写入且希望零目录治理成本时它更优——文件少、索引简单、无需 framework-map 注册与镜像同步。
 - **binding_constraints**:
   - pole_a: FR-005 与 FR-016 要求逐稳定键一元一件、并发复核单元写不同路径或只读返回，FR-015 要求 A/B/C 三段与 A→B→C 门序可机械区分；单一聚合文件在并发下形成共享可变写点，冲突不可归并。
-  - pole_b: 宪法 XVII 目录治理要求新目录种类创建同趟登记区域目录图且保持 client-neutral，同时不引入无文档目录与第二分类数据文件；A/B/C 命名须自解释且路径即语义。
+  - pole_b: 宪法 XVII 与 IX 的目录治理预算要求输出面不新增需登记维护的目录种类、镜像同步与重钉守卫成本：目录种类以零新增为限，同类产出以单文件聚合承载。
 - **discriminating_evidence**: 构造双并发单元夹具对同一记录目录写入两个不同稳定键，并运行闭包检查：选定方案两单元 `write_surface` 互不重叠、文件路径不同、闭包 `decision=pass`；单一聚合方案两单元写同一路径，闭包报 `concurrency-record-invalid`（写面重叠或 `duplicate_keys>0`）且无法归并。结果二值（不同路径且 pass / 同路径冲突）。
 - **expected_sacrifice**: SC-008 Source ↓ 新增三目录与固定骨架文件及动态 per-key 文件族；须在 framework-map 追加注册行并按 126 先例重钉 135 的 framework-map 行数守卫，目录与索引维护成本高于单文件。
 - **revision_trigger**: 若后续回顾收敛为一次性只读输出且明确无并发写入需求，或目录治理改由其他登记面承担 → 新立 dated 裁定再重开布局；不得在未登记目录下静默新增文件。
@@ -85,7 +85,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **antithesis**: 写一个单进程扫描脚本从 exec-quant/session/feedback 自动汇总指标并按模板生成全部记录；当所有效率宣称都已机器化为同质字段、证据源统一 schema 时它更优——无需人工/模型判断、可重复且零叙事偏差。
 - **binding_constraints**:
   - pole_a: FR-005…FR-009 需把来源 spec 的 FR/SC 宣称、落地接线点（代码/模板/默认开关/调用图）、真实运行证据与失配配对起来；大量宣称是定性或跨异构源（文档/代码/git/记录），纯机械扫描无法判定 `verdict`/`mismatch_kind`/`repairability`。
-  - pole_b: FR-007/FR-008/FR-018 要求证据不编造、缺口如实、静态反证不得当正向运行证据、判定可复核；扫描脚本只能给读数不能给结论，且不得新建测量基础设施（宪法 IX / A-14）。
+  - pole_b: 记录产出 MUST 受自动化与零语义判断预算约束：全部记录由单进程机械扫描脚本按统一 schema 一次生成，MUST NOT 依赖逐条人工或模型阅读与语义判定。
 - **discriminating_evidence**: 对同一机制样例比较两种产出并喂入闭包脚本：纯机械扫描只按 grep 计数写 record，因缺 `claim`/`landed` 语义或缺“缺口三件套”而命中 `record-field-missing`/`record-gap-invalid`；合规夹具记录 `decision=pass`。结果二值（机械产物 fail / 合规记录 pass）。
 - **expected_sacrifice**: SC-002 Source ↓ 逐机制取证需人工/模型阅读与语义判断，token 与时间成本高于单脚本扫描；证据缺口多时须写大量 `not_evaluated` 缺口（不得填估计值）。
 - **revision_trigger**: 若后续多数效率宣称被机器化为声明事实且证据源统一 schema → 重开评估生成器；不得以扫描计数替代真实运行证据或编造数字。
@@ -96,7 +96,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **antithesis**: 不写新脚本，用现有校验器 + 一份人工核对清单逐年执行；当本回顾为一次性且闭集很少时它更优——无新脚本维护、无 strict 镜像与接口契约测试成本。
 - **binding_constraints**:
   - pole_a: FR-017 要求可判定闭合检查且失败阻断；FR-003/FR-007/FR-009/FR-011/FR-012/FR-014 的闭域与配对表 owner 是 requirements.md，脚本不得复制第二份闭集，须随 owner 变化而变化（C-30）。
-  - pole_b: 宪法 XXI 脚本接口契约、strict 镜像对、目录治理与宪法 IX/FR-022 不新增平台边界要求在既有文档化 `scripts/python/` 内落只读脚本并逐字节镜像。
+  - pole_b: 框架资产增量与维护面 MUST 为零：MUST NOT 新增脚本、strict 镜像对、契约守卫或脚本接口维护义务，闭合检查只能复用既有校验器与人工核对清单。
 - **discriminating_evidence**: 运行 `python3 scripts/python/retrospective-closure-check.py --spec-dir <fixture>`：合法夹具 exit 0；篡改 `routing.json` 的 `disposition` 夹具 exit 1 且 finding 含 `routing-recompute-mismatch`；修改夹具 `requirements.md` owner 的 `verdict` 闭集成员后，脚本对新成员接受、对移除成员拒绝，且脚本源码 grep 无该闭集字面常量。结果二值（owner 变动驱动判决且脚本无常量 / 未变或自带常量）。
 - **expected_sacrifice**: SC-008 Source ↓ 新增一个框架脚本 + strict 镜像 + 契约测试；须维护 `-h/--help/--version`/只读/退出码合规与 owner 段落解析的稳健性，requirements owner 形态改版会波及解析。
 - **revision_trigger**: 若 requirements owner 段落形态大改或框架引入可承载闭域的通用声明层校验器 → 新立 dated 裁定迁入该声明层；不得在脚本内就地硬编码闭集绕过 owner。
@@ -107,7 +107,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **antithesis**: 单个执行体按顺序逐 spec 复核并写记录；当范围集中在少数 spec/单维度或宿主无法并行且无外部进程载体时它更优——无归并冲突、无并发记录与协调成本。
 - **binding_constraints**:
   - pole_a: 用户委托明确「需要使用并发的方法回顾过去所有的和效率相关的spec」；FR-016 要求默认按维度切分、跨 ≥2 维度或 spec 时 ≥2 个并发只读单元、稳定键可归并、冲突留痕并记录并发读数；命令/技能类属 concurrent-by-default（093 声明）。
-  - pole_b: 并发单元必须只读或写互斥按条路径、归并与完成顺序无关、冲突按证据优先序裁定不得静默覆盖；串行回退必须引用 `serial-reason.yaml` 封闭原因码及 owner 证据形态（C-32）。
+  - pole_b: 回顾执行 MUST 零协调开销：单一执行体顺序完成全部复核，MUST NOT 产生单元划分、归并日志、冲突裁定或并发读数等额外协调产物。
 - **discriminating_evidence**: 对 `retrospective/concurrency-record.json` 夹具运行闭包脚本：范围跨多 spec/维度时 ≥2 单元、写面互斥、`order_independent=true`、`duplicate_keys=0`、`unique_keys==记录数` → pass；将 `units` 截为 1 或让两单元写同一路径 → `concurrency-record-invalid`。结果二值（≥2 且互斥 pass / 单单元或重叠 fail）。
 - **expected_sacrifice**: SC-009 Source ↓ 并发单元划分、归并日志、冲突裁定与并发读数三字段需额外协调与 token 成本；冲突需按证据优先序人工/工具裁定。
 - **revision_trigger**: 若范围缩为 1 spec / 1 维度，或宿主无并行能力且无法使用外部进程（附 `host-no-parallel` 证据形态）→ 以封闭串行原因码记录并串行执行；重开须有新 dated 证据。
@@ -118,7 +118,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **antithesis**: 回顾结束时直接修复可维修失效（改代码/默认开关）或把所有维修点汇成 `routing.json` 中的一份列表；当失效项少、修复局部且用户希望立即闭环时它更优——省去下游移交往返。
 - **binding_constraints**:
   - pole_a: FR-013/FR-014/FR-022 规定本回顾阶段不直接实现修复（移交下游），维修需求须逐条可追溯、与 `F_rep` 1:1、一元一件并附索引与移交指针；再审视报告为单份 dated 文档且含四节、可行性闭域与断言—证据映射。
-  - pole_b: 未触发分支必须显式 `not-triggered` + 原因占位（不得缺省缺失）；不得引入无关重构或改动被回顾 spec；下游须能据条目独立验证。
+  - pole_b: 可维修失效 MUST 在本特性内就地闭环：MUST 直接修复（改代码/默认开关）或合并为单一清单随 `routing.json` 交付，MUST NOT 留待下游移交或拆成逐条条目。
 - **discriminating_evidence**: 对夹具（`F_rep` 2 键 / `F_non` 1 键 → `repair-then-re-examine`）运行闭包脚本：`disposition/repair-requirements/` 恰 2 个派生名文件 + index 列 2 键、报告 `status: triggered`、`feasibility` 闭域、映射表无空证据行 → pass；多/少一个条目或空证据行 → `repair-set-mismatch`/`reexamination-report-invalid`。结果二值（精确 1:1 与零空证据 pass / 任一偏离 fail）。
 - **expected_sacrifice**: SC-006 Source ↓ 实际修复不在本特性闭环内完成，须移交下游执行；维修条目与再审视报告逐条补齐字段与证据的编写成本高于直接改几行代码。
 - **revision_trigger**: 若用户明确要求在本特性内直接实现某条维修，须先修订 requirements 的范围边界（新 dated 裁定）并把修复落为独立 EAS 成员；否则不得就地在回顾里修复。
@@ -129,7 +129,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **antithesis**: 直接采用历史线索作为结论并据此给分流意见，或另建一个全量静态扫描器一次性重测所有机制；当线索刚产出且可信或需要完整机器化重测时它更优——省去逐子主张复核或得到统一机器读数。
 - **binding_constraints**:
   - pole_a: FR-010/FR-018 要求线索仅作假设、四子主张分别对照独立实测证据给指针、`outcome` 取闭集四值，不得把历史记录或来源 spec 宣称当自身证词；FR-008/A-14 要求复用既有存储与记录、不新建测量基础设施。
-  - pole_b: 证据可得性不均（exec-quant 的 token/satisfaction 多数 `not_evaluated`、若干纳入 spec 无 test-evidence），必须如实记 `not_evaluated` 缺口与 `unblock`，不得估计；静态读数只能作 dated 事实或反证。
+  - pole_b: 线索结论 MUST 可直接采信以零复核成本支撑分流：历史记录已给出效率专题结论时 MUST NOT 逐子主张重新取证，也不得因缺证记 `not_evaluated` 或另建测量设施。
 - **discriminating_evidence**: 构造 clue 夹具使某子主张 `conclusion_pointer` 指向线索原件自身或为空 → 闭包脚本报 `clue-record-invalid`；换成独立实测指针（如接线 grep 读数或存储分布读数）且四子主张齐全 → pass。结果二值（独立指针 pass / 自证或缺失 fail）。
 - **expected_sacrifice**: SC-004 Source ↓ 独立复核每子主张需逐项取证，可能得出 `partially_confirmed`/`refuted`/`not_evaluated` 而无法直接复述历史结论；证据缺位时只能记缺口。
 - **revision_trigger**: 若主仓状态脊不可读或某子主张证据源不可达 → 该子主张记 `not_evaluated` 并在 `unblock` 说明；可读性恢复后另立 dated 复核记录，不改写既有记录。

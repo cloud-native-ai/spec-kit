@@ -77,12 +77,12 @@
 
 | 字段 | 类型 | 约束 |
 |---|---|---|
-| `source` | string | 仓内相对路径（文件或目录，`--repo` 下必须存在）或可复算命令（以 `git ` 或 `python3 ` 开头）或 brief 授权的只读主仓状态脊绝对路径（`/storage/project/cloud-native-ai/spec-kit/.specify/state/...`） |
+| `source` | string | 仓内相对路径（文件或目录，`--repo` 下必须存在）或可复算命令（以 `git ` 或 `python3 ` 开头；作为正向运行证据时 MUST 满足下文「正向运行证据根」的运行时读数命令形态）或 brief 授权的只读主仓状态脊绝对路径（`/storage/project/cloud-native-ai/spec-kit/.specify/state/...`） |
 | `locator` | string | 非空：行号/章节锚/记录键/符号 |
 | `reading` | string | 非空：观测读数（不得空串、`-`、`TBD`） |
 | `as_of` | string | `YYYY-MM-DD` |
 
-**正向运行证据根（集合，plan 拥有）**：`.specify/exec-quant/`、`.specify/session/`、`.specify/feedback/`、`.specify/retention/`、`.specify/evidence/`、`.specify/specs/<key>/test-evidence/`、`.specify/archive/specs/<key>/test-evidence/`、授权主仓状态脊路径，或可复算命令。`runtime_evidence.pointer.source` 在 `verdict ∈ {effective, partially_effective}` 时必须落入该集合；静态反证（代码/模板/配置/调用图路径）只允许出现在 `counter_pointer`（`unwired` / `wired-not-activated`），不得充当正向运行证据（I-09）。
+**正向运行证据根（集合，plan 拥有）**：`.specify/exec-quant/`、`.specify/session/`、`.specify/feedback/`、`.specify/retention/`、`.specify/evidence/`、`.specify/specs/<key>/test-evidence/`、`.specify/archive/specs/<key>/test-evidence/`、授权主仓状态脊路径，或运行时读数可复算命令。运行时读数可复算命令 MUST 以 `git ` 或 `python3 ` 开头，且命令文本以路径 token 形式引用至少一个上述运行存储根（`.specify/exec-quant/`、`.specify/session/`、`.specify/feedback/`、`.specify/retention/`、`.specify/evidence/`、形如 `.specify/specs/<one-segment>/test-evidence/` 或 `.specify/archive/specs/<one-segment>/test-evidence/` 的路径，或授权状态脊 `/storage/project/cloud-native-ai/spec-kit/.specify/state/`）；仅读取代码/模板/配置/spec 宣称路径的静态读命令（如 `git show HEAD:templates/...` 或读取 `requirements.md`/源码的 `python3 -c`）MUST NOT 属于正向运行证据根，只可作静态反证或定位指针。`runtime_evidence.pointer.source` 在正向判定（哪些 verdict 需运行证据以 `requirements.md` § 证据指针与缺口 → § 证据路由 为 owner）时必须落入该集合；静态反证（代码/模板/配置/调用图路径）只允许出现在 `counter_pointer`（`unwired` / `wired-not-activated`），不得充当正向运行证据（I-09）。
 
 ### E-04 — Evidence Gap（证据缺口）
 
@@ -208,13 +208,13 @@
 | I-06 | 每条机制记录必填字段全部出现且类型正确；`gap` 仅 `not_evaluated` 非空；`repair_reason` 仅 `non_repairable` 非空；`runtime_evidence.status` 等显式状态字段不得省略；缺失即判 invalid，不得以空串/缺键代替。 |
 | I-07 | `verdict`/`mismatch_kind`/`repairability` 均在 requirements 闭域，且 `verdict`↔`mismatch_kind` 满足 requirements 的合法配对表；`repairability` 与 `failure(m)` 的一致性按 `requirements.md` § 可维修性 的判定顺序（字面取值与映射以 owner 为准）；判为不可维修取态时必带合法 `repair_reason`。 |
 | I-08 | `mismatch_kind != none` ⇔ `claim_pointer` 与 `counter_pointer` 均为合法 E-03 四元组；`mismatch_kind == none` 时 `counter_pointer` 为 null。 |
-| I-09 | 正向判定（哪些 `verdict` 取值需运行证据以 `requirements.md` § 证据指针与缺口 的证据路由为 owner）必须有 `runtime_evidence.status == "pointer"` 且其 `source` 落入正向运行证据根；静态反证只允许用于同一证据路由允许静态反证的失配类型，不得作为正向运行证据。 |
+| I-09 | 正向判定（哪些 `verdict` 取值需运行证据以 `requirements.md` § 证据指针与缺口 的证据路由为 owner）必须有 `runtime_evidence.status == "pointer"` 且其 `source` 落入正向运行证据根（路径源位于运行存储根内，或命令源为运行时读数可复算命令并以路径 token 引用至少一个运行存储根）；仅读取代码/模板/配置/spec 宣称路径的静态读命令与静态反证只允许用于同一证据路由允许静态反证的失配类型，不得作为正向运行证据。 |
 | I-10 | `verdict == not_evaluated` ⇔ `gap` 非空且 E-04 三字段合法；`not_evaluated` 键集合 == E-04 gaps 的键集合；`F_not_evaluated` 与 `gap_count` 与之相等；缺口字段在 B/C 中未被改写或丢弃。 |
 | I-11 | E-08 的 `F`/`F_rep`/`F_non`/`disposition` 可由记录全集按 requirements 谓词精确复算；`input.record_count` 与 `keys_sha256` 匹配记录全集；记录未全部具备完整性（verdict 与 repairability 合法）时不得存在有效分流记录。 |
 | I-12 | `routing.branches` 每支 `status` 与 `disposition` 一致：`repair` triggered ⇔ disposition ∈ {repair, repair-then-re-examine}；`re-examine` triggered ⇔ disposition ∈ {re-examine, repair-then-re-examine}；untriggered 支必须有非空 `reason`；`branch_order` 与 disposition 对应且 repair-then-re-examine 时 repair 在前。 |
 | I-13 | repair 分支 triggered 时 `disposition/repair-requirements/` 内条目文件集合与 `F_rep` 的派生文件名集合精确相等（零缺失、零多余）；`index.md` 列出全部键且 `status: triggered`；每条含 E-09 七个非空标签；未触及时 `index.md` 为 `status: not-triggered` + 非空 `reason` 且目录无条目文件。 |
 | I-14 | re-examine 分支 triggered 时 `reexamination-report-2026-12-24.md` 具备固定四节 + 映射表 + `**status**: triggered` + `**feasibility**` 闭域值 + 无空证据行的映射表 + `viable-with-conditions` 时非空 `**conditions**`；未触及时该文件为 `**status**: not-triggered` + 非空 `**reason**` 占位且不含报告节。 |
-| I-15 | `delivery-index.md` 恰有 A/B/C 三行且引用路径可解析；A/B/C 产物存在性与分支状态一致；门序 A→B→C 成立（B 只引用 A 中存在的机制键；C 的 repair 键集合 == B 的 `F_rep`）。 |
+| I-15 | `delivery-index.md` 恰有 A/B/C 三行且引用路径可解析；A/B/C 产物存在性与分支状态一致；门序 A→B→C 成立（B 只引用 A 中存在的机制键，B 段记录携带 C 段所需的 A 段机制记录指针、汇总与缺口摘要，C 段不绕过 B 段直接消费 A 段原始记录；C 的 repair 键集合 == B 的 `F_rep`）。 |
 | I-16 | `concurrency-record.json` 的单元唯一、跨 ≥2 维度/spec 时单元数 ≥2、写面互斥；`merge.order_independent == true`、`duplicate_keys == 0`、`unique_keys == 记录数`；冲突裁定有合法 `resolution` 与非空证据指针；每单元与阶段读数三字段齐全，串行回退时 `serial_reason` 非空。 |
 | I-17 | clue 复核记录 `outcome ∈ clue_outcome` 闭域；四个固定子主张 id 恰各一次；每子主张 `conclusion_pointer` 为合法 E-03 且不是线索原件自身；`finding` 在闭域内；未取证不得记 `confirmed`（无结论指针的 `supported` 无效）。 |
 
@@ -231,8 +231,8 @@
 | V-07 | `record-key-invalid` | I-03：key 语法、`source_spec`/`mechanism_id` 一致、IN 成员、全局唯一、文件名派生一致。 |
 | V-08 | `record-domain-invalid` | I-07 闭域成员校验（取值域运行时取自 requirements owner）。 |
 | V-09 | `record-pairing-invalid` | I-07 合法配对（`verdict`↔`mismatch_kind`）与 `failure`↔`repairability` 一致性、`repair_reason` 条件必填。 |
-| V-10 | `record-pointer-invalid` | 所有指针为合法 E-03 四元组（四键齐全、非空、`as_of` 格式、source 可解析：仓内路径存在 / 授权状态脊路径 / 命令前缀）；`claim_pointer` 必填规则与 `counter_pointer` 配对规则（I-08）。 |
-| V-11 | `record-runtime-evidence-invalid` | I-09：正向 verdict 的 runtime pointer 存在且 source ∈ 正向运行证据根；非正向时 `runtime_evidence.status` 显式且合法；静态反证不得充当正向运行证据。 |
+| V-10 | `record-pointer-invalid` | 所有指针为合法 E-03 四元组（四键齐全、非空、`as_of` 格式、source 可解析：仓内路径存在 / 授权状态脊路径 / `git ` 或 `python3 ` 命令前缀；命令源是否属正向运行证据根由 V-11 判定）；`claim_pointer` 必填规则与 `counter_pointer` 配对规则（I-08）。 |
+| V-11 | `record-runtime-evidence-invalid` | I-09：正向 verdict 的 runtime pointer 存在且 source ∈ 正向运行证据根（路径源位于运行存储根内，或 `git ` / `python3 ` 命令源文本以路径 token 引用至少一个运行存储根或授权状态脊路径；仅读取代码/模板/配置/spec 宣称路径的静态读命令拒绝，报 `record-runtime-evidence-invalid`）；非正向时 `runtime_evidence.status` 显式且合法；静态反证不得充当正向运行证据。 |
 | V-12 | `record-gap-invalid` | I-10 记录侧：`not_evaluated` 必填合法 gap（reason 闭域、location/unblock 非空）；非 `not_evaluated` 的 `gap` 必须为 null。 |
 | V-13 | `gap-list-mismatch` | `evidence-gaps.json` 形状合法且其 gaps 集合与记录 `not_evaluated` gap 集合精确相等（键、三字段；排序不计为差异）。 |
 | V-14 | `clue-record-invalid` | E-06 存在且合法（I-17），四子主张齐全，指针可解析且非线索自身。 |
