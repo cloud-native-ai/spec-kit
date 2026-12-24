@@ -1,0 +1,20 @@
+# Glossary conflict record — Feature 138 (2026-12-24, plan stage; implement applies protocol)
+entry: Qwen Code CLI
+path: .specify/glossary.md
+origin: user
+status: confirmed
+observed_stale_sentence: "当前 AGENT_CONFIG 只含 claude/codex/copilot/hermes/opencode/qoder 六工具"
+conflict:
+  action: detect-conflict
+  command: python3 .specify/scripts/python/glossary-utils.py --action detect-conflict --canonical "Qwen Code CLI" --variants "qwen,qwen-code,qwen cli"
+  output: '{"conflict": true, "kind": "same-term-diff-meaning", "collidesWith": ["Qwen Code CLI"]}'
+proposed_replacement:
+  current: "当前 AGENT_CONFIG 只含 claude/codex/copilot/hermes/opencode/qoder 六工具"
+  proposed: "当前 AGENT_CONFIG 官方支持集为 codex/qodercli/deepseek-harness/hermes/qoder/qoder-ide（owner: src/specify_cli/__init__.py；本词条正文待用户确认后再更新）"
+  status: pending-user-confirmation
+handling:
+  - MUST NOT silently overwrite the origin=user/confirmed entry (FR-016 / C-13).
+  - No new per-product glossary entries are added.
+  - Reported as conflict + proposed replacement for user confirmation.
+  - SC-008 glossary clause is limited to "no new stale support statements + existing conflict recorded pending confirmation".
+evidence_date: 2026-12-24

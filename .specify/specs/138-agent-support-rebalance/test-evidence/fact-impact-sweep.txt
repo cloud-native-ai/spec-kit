@@ -1,0 +1,732 @@
+# Fact Impact Sweep — 138-agent-support-rebalance raw hits (2026-12-24)
+# Scope: tests/ (--include=*.py --include=*.mjs); repo-root-relative commands; re-runnable via bash.
+# Each section records the executed command and complete line-level hits.
+
+## F-1 — lines=17 files=4
+# command: grep -rnE "_OFFICIAL_ASSISTANTS|TIER1_KEYS|TIER2_KEYS|RENDER_TOOLS|ANNOTATED_TOOLS|six_official_assistants|_OFFICIAL_ASSISTANT_KEYS\\) == 6" tests/ --include=*.py --include=*.mjs
+tests/contract/test_tool_mapping.py:12:RENDER_TOOLS = {"qoder", "claude", "copilot", "opencode"}
+tests/contract/test_tool_mapping.py:13:ANNOTATED_TOOLS = {"codex", "hermes"}
+tests/contract/test_tool_mapping.py:38:    assert render == RENDER_TOOLS
+tests/contract/test_tool_mapping.py:39:    assert annotated == ANNOTATED_TOOLS
+tests/contract/test_tool_mapping.py:49:    for tool in ANNOTATED_TOOLS:
+tests/contract/test_tool_mapping.py:65:    for tool in RENDER_TOOLS:
+tests/contract/test_tool_mapping.py:75:    for tool in RENDER_TOOLS:
+tests/fixtures/ai_tools_support.py:12:_OFFICIAL_ASSISTANTS = [
+tests/fixtures/ai_tools_support.py:24:    return list(_OFFICIAL_ASSISTANTS)
+tests/fixtures/ai_tools_support.py:29:    missing = set(_OFFICIAL_ASSISTANTS) - set(found)
+tests/fixtures/ai_tools_support.py:40:        assistants = _OFFICIAL_ASSISTANTS
+tests/unit/test_ai_tools_support_matrix.py:39:    def test_six_official_assistants(self):
+tests/unit/test_ai_tools_support_matrix.py:41:        assert len(_OFFICIAL_ASSISTANT_KEYS) == 6
+tests/unit/test_tier_classification.py:21:TIER1_KEYS = {"claude", "codex", "qoder", "opencode"}
+tests/unit/test_tier_classification.py:22:TIER2_KEYS = {"hermes", "copilot"}
+tests/unit/test_tier_classification.py:34:    assert tier2 == TIER2_KEYS
+tests/unit/test_tier_classification.py:45:    for key in TIER1_KEYS:
+
+## F-2 — lines=57 files=21
+# command: grep -rnE "copy_local_templates\\([^\\n]*[\"\\'](claude|copilot|opencode)[\"\\']|generate_commands\\(\\s*[\"\\'](claude|copilot|opencode)[\"\\']|render_agents_for_tool\\([^\\n]*[\"\\'](claude|copilot|opencode)[\"\\']|cleanup_obsolete_framework_assets\\([^\\n]*[\"\\'](claude|copilot|opencode)[\"\\']|get_assistant_profile\\([\"\\'](claude|copilot|opencode)[\"\\']" tests/ --include=*.py --include=*.mjs
+tests/contract/test_agent_render.py:109:    stats = render_agents_for_tool(root, "opencode")
+tests/contract/test_agent_render.py:179:    render_agents_for_tool(root, "claude")
+tests/contract/test_agent_render.py:186:    render_agents_for_tool(root, "opencode")
+tests/contract/test_cleanup_obsolete_assets.py:192:    cleanup_obsolete_framework_assets(tmp_path, "copilot")
+tests/contract/test_upgrade_end_state.py:89:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_git_workflow_observe.py:124:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_git_workflow_observe.py:140:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_git_workflow_observe.py:148:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_surface_interface_contract.py:254:        specify_cli.generate_commands("claude", "md", "$ARGUMENTS", out, "sh")
+tests/contract/test_agent_render_migration.py:122:    render_agents_for_tool(root, "claude")
+tests/contract/test_checklist_gate.py:420:    copy_local_templates(project, "claude", "sh")
+tests/unit/test_claude_command_generation.py:14:    copy_local_templates(project_path, "claude", "sh")
+tests/unit/test_claude_command_generation.py:29:    copy_local_templates(project_path, "claude", "sh")
+tests/unit/test_claude_ignore_policy.py:14:    copy_local_templates(project_path, "claude", "sh")
+tests/unit/test_ai_tools_support_matrix.py:71:        profile = get_assistant_profile("copilot")
+tests/unit/test_ai_tools_support_matrix.py:75:        profile = get_assistant_profile("claude")
+tests/unit/test_copilot_layout.py:19:    copy_local_templates(project_path, "copilot", "sh")
+tests/unit/test_copilot_layout.py:59:    copy_local_templates(project_path, "copilot", "sh", is_current_dir=True)
+tests/unit/test_cli_toml_command_render.py:57:    specify_cli.generate_commands("claude", "toml", "$ARGUMENTS", out, "sh")
+tests/integration/test_ai_tools_validation_summary.py:26:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_validation_summary.py:42:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_validation_summary.py:43:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_validation_summary.py:74:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_shared_dir_install.py:47:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_shared_dir_install.py:60:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_shared_dir_install.py:66:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:63:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:79:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:82:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:94:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_claude_refresh.py:17:    copy_local_templates(project_path, "claude", "sh", is_current_dir=True)
+tests/integration/test_claude_refresh.py:32:    copy_local_templates(project_path, "claude", "sh")
+tests/integration/test_hermes_init.py:54:    copy_local_templates(project_path, "claude", "sh")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:28:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:34:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_repeat_run_idempotence.py:56:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:66:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_repeat_run_idempotence.py:69:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:31:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:50:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:69:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:93:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:30:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_refresh_isolation.py:31:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:41:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:69:        copy_local_templates(project, "opencode", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:102:        copy_local_templates(project, "claude", "sh")
+tests/integration/test_ai_tools_refresh_isolation.py:111:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:136:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:156:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:34:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:44:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_instruction_preservation.py:64:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:92:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:105:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_instruction_preservation.py:129:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:139:        copy_local_templates(project, "claude", "sh")
+
+## F-3 — lines=145 files=41
+# command: grep -rnE "\\.claude/commands|\\.github/prompts|\\.opencode/command|\\.claude/agents|\\.github/agents|\\.opencode/agents|CLAUDE\\.md|copilot-instructions|\\.claude/project_rules|claudeignore-template" tests/ --include=*.py --include=*.mjs
+tests/contract/test_client_guard_sweep.py:399:    for prefix in ("templates/commands/", ".claude/commands/", ".github/prompts/",
+tests/contract/test_client_guard_sweep.py:400:                   ".opencode/command/", ".qoder/commands/"):
+tests/contract/test_client_guard_sweep.py:464:            (".claude/commands/speckit.", "templates/commands/{}.md", ".md"),
+tests/contract/test_client_guard_sweep.py:465:            (".opencode/command/speckit.", "templates/commands/{}.md", ".md"),
+tests/contract/test_client_guard_sweep.py:467:            (".github/prompts/speckit.", "templates/commands/{}.md", ".prompt.md"),
+tests/contract/test_client_guard_sweep.py:507:        ".claude/commands/", ".github/prompts/",
+tests/contract/test_client_guard_sweep.py:508:        ".opencode/command/", ".qoder/commands/",  # per-tool copies (regenerated)
+tests/contract/test_goal_targets_engine.py:297:    REPO_ROOT / ".claude/commands/speckit.goal.md",
+tests/contract/test_goal_targets_engine.py:298:    REPO_ROOT / ".github/prompts/speckit.goal.prompt.md",
+tests/contract/test_goal_targets_engine.py:300:    REPO_ROOT / ".opencode/command/speckit.goal.md",
+tests/contract/test_agent_render.py:91:        "claude": ".claude/agents",
+tests/contract/test_agent_render.py:92:        "copilot": ".github/agents",
+tests/contract/test_agent_render.py:93:        "opencode": ".opencode/agents",
+tests/contract/test_agent_render.py:120:        "claude": ".claude/agents",
+tests/contract/test_agent_render.py:121:        "copilot": ".github/agents",
+tests/contract/test_agent_render.py:122:        "opencode": ".opencode/agents",
+tests/contract/test_team_command_routing.py:72:    REPO_ROOT / ".claude/commands/speckit.team.md",
+tests/contract/test_team_command_routing.py:73:    REPO_ROOT / ".github/prompts/speckit.team.prompt.md",
+tests/contract/test_team_command_routing.py:74:    REPO_ROOT / ".opencode/command/speckit.team.md",
+tests/contract/test_anchor_command_surface.py:34:    ".claude/commands/speckit.anchor.md",
+tests/contract/test_anchor_command_surface.py:35:    ".github/prompts/speckit.anchor.prompt.md",
+tests/contract/test_anchor_command_surface.py:37:    ".opencode/command/speckit.anchor.md",
+tests/contract/test_cleanup_obsolete_assets.py:187:    """copilot commands use the speckit.<stem>.prompt.md naming under .github/prompts."""
+tests/contract/test_glossary_mechanism.py:115:        ROOT / f".claude/commands/speckit.{cmd}.md",
+tests/contract/test_glossary_mechanism.py:116:        ROOT / f".github/prompts/speckit.{cmd}.prompt.md",
+tests/contract/test_proactive_trigger_section.py:109:    ".claude/project_rules.md",
+tests/contract/test_decision_batch_contract.py:508:    ".claude/commands/speckit.decide.md",
+tests/contract/test_decision_batch_contract.py:509:    ".github/prompts/speckit.decide.prompt.md",
+tests/contract/test_decision_batch_contract.py:511:    ".opencode/command/speckit.decide.md",
+tests/contract/test_path_time_positioning_wiring.py:47:    ".claude/commands/speckit.{stem}.md",
+tests/contract/test_path_time_positioning_wiring.py:48:    ".github/prompts/speckit.{stem}.prompt.md",
+tests/contract/test_path_time_positioning_wiring.py:50:    ".opencode/command/speckit.{stem}.md",
+tests/contract/test_path_time_positioning_wiring.py:515:    for host_dir in (".claude/agents", ".qoder/agents", ".github/agents"):
+tests/contract/test_stateful_skill_surfaces.py:61:    ".claude/commands/speckit.skills.md",
+tests/contract/test_stateful_skill_surfaces.py:62:    ".github/prompts/speckit.skills.prompt.md",
+tests/contract/test_stateful_skill_surfaces.py:63:    ".opencode/command/speckit.skills.md",
+tests/contract/test_line_registration_wiring.py:32:LINKS = ("AGENTS.md", "CLAUDE.md", "QODER.md", ".github/copilot-instructions.md")
+tests/contract/test_feedback_command_template.py:27:    (Path(".claude/commands"), "speckit.feedback.md"),
+tests/contract/test_feedback_command_template.py:28:    (Path(".github/prompts"), "speckit.feedback.prompt.md"),
+tests/contract/test_feedback_command_template.py:30:    (Path(".opencode/command"), "speckit.feedback.md"),
+tests/contract/test_tools_domain.py:29:CLAUDE_TEMPLATE = ROOT / "templates" / "claudeignore-template"
+tests/contract/test_sdd_diffusion.py:116:COMPATIBILITY_PATHS = ("AGENTS.md", "CLAUDE.md", "QODER.md", ".github/copilot-instructions.md")
+tests/contract/test_summary_trigger.py:26:    REPO_ROOT / ".claude/commands/speckit.team.md",
+tests/contract/test_summary_trigger.py:27:    REPO_ROOT / ".github/prompts/speckit.team.prompt.md",
+tests/contract/test_summary_trigger.py:29:    REPO_ROOT / ".opencode/command/speckit.team.md",
+tests/contract/test_migrate_engine_contract.py:144:        'COMPAT = ["CLAUDE.md", "QODER.md"]\n',
+tests/contract/test_tool_mapping.py:17:    "claude": ".claude/agents",
+tests/contract/test_tool_mapping.py:18:    "copilot": ".github/agents",
+tests/contract/test_tool_mapping.py:19:    "opencode": ".opencode/agents",
+tests/contract/test_closure_hard_gate.py:82:    ".claude/commands/speckit.implement.md",
+tests/contract/test_closure_hard_gate.py:83:    ".github/prompts/speckit.implement.prompt.md",
+tests/contract/test_closure_hard_gate.py:85:    ".opencode/command/speckit.implement.md",
+tests/contract/test_no_organize_agents_refs.py:23:  - symlinks — compatibility aliases (AGENTS.md, CLAUDE.md, ...) that resolve to
+tests/contract/test_analyze_report_persistence.py:62:    ROOT / ".claude/commands/speckit.analyze.md",
+tests/contract/test_analyze_report_persistence.py:63:    ROOT / ".github/prompts/speckit.analyze.prompt.md",
+tests/contract/test_analyze_report_persistence.py:65:    ROOT / ".opencode/command/speckit.analyze.md",
+tests/contract/test_analyze_report_persistence.py:111:    ".claude/commands/speckit.analyze.md",
+tests/contract/test_analyze_report_persistence.py:112:    ".github/prompts/speckit.analyze.prompt.md",
+tests/contract/test_analyze_report_persistence.py:114:    ".opencode/command/speckit.analyze.md",
+tests/contract/test_fast_fail_discipline.py:1474:    (".claude/agents", "{slug}.md"),
+tests/contract/test_fast_fail_discipline.py:1476:    (".github/agents", "{slug}.agent.md"),
+tests/contract/test_fast_fail_discipline.py:1477:    (".opencode/agents", "{slug}.md"),
+tests/contract/test_agents_run_scope_contract.py:60:    ".claude/commands/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:61:    ".github/prompts/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:63:    ".opencode/command/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:84:    ".claude/commands/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:85:    ".github/prompts/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:87:    ".opencode/command/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:243:        ("M", ".claude/commands/speckit.agents.md"),
+tests/contract/test_agents_run_scope_contract.py:244:        ("M", ".github/prompts/speckit.agents.prompt.md"),
+tests/contract/test_agents_run_scope_contract.py:246:        ("M", ".opencode/command/speckit.agents.md"),
+tests/contract/test_session_command_surface.py:27:        (REPO_ROOT / ".claude/commands", "speckit.session.md"),
+tests/contract/test_session_command_surface.py:28:        (REPO_ROOT / ".github/prompts", "speckit.session.prompt.md"),
+tests/contract/test_session_command_surface.py:30:        (REPO_ROOT / ".opencode/command", "speckit.session.md"),
+tests/contract/test_agent_dispatch_mechanism.py:23:CLAUDE_FILES = ["AGENTS.md", "CLAUDE.md", "QODER.md", ".github/copilot-instructions.md"]
+tests/contract/test_pin_audit_wiring.py:40:        ".claude/commands/speckit.plan.md",
+tests/contract/test_pin_audit_wiring.py:41:        ".github/prompts/speckit.plan.prompt.md",
+tests/contract/test_pin_audit_wiring.py:43:        ".opencode/command/speckit.plan.md",
+tests/contract/test_pin_audit_wiring.py:46:        ".claude/commands/speckit.implement.md",
+tests/contract/test_pin_audit_wiring.py:47:        ".github/prompts/speckit.implement.prompt.md",
+tests/contract/test_pin_audit_wiring.py:49:        ".opencode/command/speckit.implement.md",
+tests/contract/test_goal_migration.py:31:    ".claude/commands/speckit.team.md",
+tests/contract/test_goal_migration.py:32:    ".github/prompts/speckit.team.prompt.md",
+tests/contract/test_goal_migration.py:34:    ".opencode/command/speckit.team.md",
+tests/fixtures/ai_tools_support.py:71:    # templates/claudeignore-template
+tests/fixtures/ai_tools_support.py:72:    (root / "templates" / "claudeignore-template").write_text(
+tests/conftest.py:110:    (resource_root / "templates" / "claudeignore-template").write_text(
+tests/unit/test_claude_ignore_policy.py:22:    template = (root / "templates" / "claudeignore-template").read_text(
+tests/unit/test_claude_ignore_policy.py:28:    assert "!.claude/commands/" in template
+tests/unit/test_docs_obligation_reuse.py:118:        ".claude/commands/speckit.docs.md",
+tests/unit/test_docs_obligation_reuse.py:119:        ".github/prompts/speckit.docs.prompt.md",
+tests/unit/test_docs_obligation_reuse.py:120:        ".opencode/command/speckit.docs.md",
+tests/unit/test_initialization_result_summary.py:39:        s.add_conflict(".claude/commands/custom.md")
+tests/unit/test_initialization_result_summary.py:40:        assert ".claude/commands/custom.md" in s.conflicts
+tests/unit/test_migrate_planner.py:86:    item = _item(dimension="compat-links", target="CLAUDE.md")
+tests/unit/test_migrate_planner.py:87:    expected = hashlib.sha1(b"compat-links|CLAUDE.md").hexdigest()[:12]
+tests/unit/test_migrate_planner.py:149:                target="CLAUDE.md",
+tests/unit/test_migrate_planner.py:300:    assert surfaces["copilot"] == ".github/prompts"
+tests/unit/test_sanitize_checks_index.py:162:    assert "CLAUDE.md" in names and "AGENTS.md" in names
+tests/unit/test_sanitize_checks_index.py:176:    make_link(ws, "CLAUDE.md", "real-target.md")
+tests/unit/test_sanitize_checks_index.py:179:    assert any(f["target"] == "CLAUDE.md" for f in findings)
+tests/unit/test_sanitize_checks_index.py:184:    make_link(ws, "CLAUDE.md", "some-target.md")
+tests/unit/test_sanitize_checks_index.py:185:    (ws / "CLAUDE.md").unlink()
+tests/unit/test_sanitize_checks_index.py:186:    (ws / "CLAUDE.md").write_text("not a symlink anymore\n", encoding="utf-8")
+tests/unit/test_sanitize_checks_index.py:188:    assert any(f["target"] == "CLAUDE.md" for f in findings)
+tests/unit/test_sanitize_checks_index.py:194:    make_link(ws, "CLAUDE.md", "some-target.md")
+tests/unit/test_sanitize_checks_index.py:196:    assert not any(f["target"] == "CLAUDE.md" for f in findings)
+tests/integration/test_path_time_positioning_init.py:53:    "claude": (".claude/commands/speckit.{stem}.md",),
+tests/integration/test_path_time_positioning_init.py:54:    "copilot": (".github/prompts/speckit.{stem}.prompt.md",),
+tests/integration/test_path_time_positioning_init.py:55:    "opencode": (".opencode/command/speckit.{stem}.md",),
+tests/integration/test_agents_creation.py:41:            assert ".github/agents/" not in line, (
+tests/integration/test_agents_creation.py:42:                f"Template still targets .github/agents/ directly: {line}"
+tests/integration/test_agents_creation.py:64:            if ".github/agents/" in line:
+tests/integration/test_agents_creation.py:65:                pytest.fail(f"agent_id still references .github/agents/: {line}")
+tests/integration/test_init_agents.py:18:    "claude": (".claude/agents", ".md"),
+tests/integration/test_init_agents.py:19:    "copilot": (".github/agents", ".agent.md"),
+tests/integration/test_init_agents.py:20:    "opencode": (".opencode/agents", ".md"),
+tests/integration/test_ai_tools_instruction_preservation.py:54:        """Adding a second assistant must not overwrite .github/copilot-instructions.md."""
+tests/integration/test_ai_tools_instruction_preservation.py:67:        instr_path = project / ".github" / "copilot-instructions.md"
+tests/integration/test_ai_tools_instruction_preservation.py:96:            ".github/copilot-instructions.md": "# Copilot rules",
+tests/integration/test_ai_tools_instruction_preservation.py:97:            "CLAUDE.md": "# Claude rules",
+tests/integration/test_ai_tools_instruction_preservation.py:104:        # Add claude - should not overwrite CLAUDE.md
+tests/js/agent-customize.test.mjs:560:  await writeText(path.join(claudeHome, "CLAUDE.md"), "# Claude User Instructions\n");
+tests/js/agent-customize.test.mjs:585:  await writeText(path.join(workspace, "CLAUDE.md"), "# Claude Project Instructions\n");
+tests/js/agent-customize.test.mjs:586:  await writeText(path.join(workspace, ".claude", "CLAUDE.md"), "# Alternate Claude Project Instructions\n");
+tests/js/agent-customize.test.mjs:1300:      [".claude/CLAUDE.md", "CLAUDE.local.md", "CLAUDE.md", "security"],
+tests/js/agent-lint.test.mjs:184:      path.join(root, "CLAUDE.md"),
+tests/js/agent-lint.test.mjs:191:      path.join(root, ".github", "copilot-instructions.md"),
+tests/js/agent-lint.test.mjs:219:      primaryEntrypoint: "CLAUDE.md",
+tests/js/agent-lint.test.mjs:224:        ["CLAUDE.md", "claude-md"],
+tests/js/agent-lint.test.mjs:226:        [".github/copilot-instructions.md", "copilot-instructions"],
+tests/js/agent-lint.test.mjs:263:      path.join(workspace, "CLAUDE.md"),
+tests/js/agent-lint.test.mjs:307:    await writeText(path.join(claudeHome, "CLAUDE.md"), "# Claude global\n\nRun npm test before completion.\n");
+tests/js/agent-lint.test.mjs:309:    await writeText(path.join(workspace, "CLAUDE.md"), "# Claude project\n\nUse Claude tools.\n");
+tests/js/agent-lint.test.mjs:310:    await writeText(path.join(workspace, ".claude", "CLAUDE.md"), "# Claude alternate project\n\nUse alternate Claude tools.\n");
+tests/js/agent-lint.test.mjs:314:    await writeText(path.join(workspace, "pkg", "CLAUDE.md"), "# Claude nested\n\nUse nested Claude rules.\n");
+tests/js/agent-lint.test.mjs:334:      ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md", ".claude/rules/security.md", "pkg/CLAUDE.md"],
+tests/js/agent-lint.test.mjs:339:        "user:CLAUDE.md",
+tests/js/agent-lint.test.mjs:340:        ".claude/CLAUDE.md",
+tests/js/agent-lint.test.mjs:341:        "CLAUDE.md",
+tests/js/agent-lint.test.mjs:342:        "pkg/CLAUDE.md",
+tests/js/agent-lint.test.mjs:368:      path.join(root, "vendor-only", "CLAUDE.md"),
+tests/js/agent-lint.test.mjs:693:Target projects may have \`.github/copilot-instructions.md\`.
+tests/js/agent-lint.test.mjs:725:    assert.doesNotMatch(payload.findings[0].evidence, /\.github\/copilot-instructions\.md/);
+tests/js/agent-asset-baseline.test.mjs:232:    await writeFile(path.join(workspace, "CLAUDE.md"), "# Claude project\n\nRun npm test.\n");
+
+## F-4 — lines=24 files=6
+# command: grep -rnE "maxTurns|color: blue|display-color|stats\\[\"unmapped\"\\]|[\"\\']render-agents[\"\\'],\\s*[\"\\']--ai[\"\\'],\\s*[\"\\']qoder[\"\\']" tests/ --include=*.py --include=*.mjs
+tests/contract/test_agent_render.py:22:        "display-color: blue\n"
+tests/contract/test_agent_render.py:112:    # maps to steps there; display-color maps; assert unmapped is a dict per slug
+tests/contract/test_agent_render.py:113:    assert isinstance(stats["unmapped"], dict)
+tests/contract/test_agent_render.py:147:    assert "maxTurns: 12" in content
+tests/contract/test_agent_render.py:148:    assert "color: blue" in content
+tests/contract/test_agent_render.py:163:        _def("alpha", "Alpha").replace("display-color: blue", "display-color: teal")
+tests/contract/test_agent_render.py:166:        _def("beta", "Beta").replace("display-color: blue", "display-color: pink")
+tests/contract/test_agent_render.py:173:    assert "display-color" in stats["unmapped"].get("alpha", [])
+tests/contract/test_agent_render.py:174:    assert "display-color" not in stats["unmapped"].get("beta", [])
+tests/contract/test_roster_reporter_seat.py:62:    "display-color",
+tests/contract/test_render_trigger_cli.py:64:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:71:    assert "tools" in content and "maxTurns" in content
+tests/contract/test_render_trigger_cli.py:92:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:104:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:114:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:141:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_agent_render_migration.py:45:    assert "maxTurns: 10" in output.read_text()
+tests/contract/test_agent_chain_guards.py:63:    assert "tools" in content and "maxTurns" in content
+tests/contract/test_neutral_metadata_schema.py:33:display-color: blue
+tests/contract/test_neutral_metadata_schema.py:97:    text = "---\nname: X\ndescription: d\nmaxTurns: 5\n---\nbody"
+tests/contract/test_neutral_metadata_schema.py:114:        r"maxTurns\s*:",
+tests/contract/test_neutral_metadata_schema.py:116:        r"display-color\s*:",
+tests/contract/test_neutral_metadata_schema.py:203:    bad.write_text("---\nname: Bad\ndescription: d\nmaxTurns: 9\n---\nbody")
+tests/contract/test_neutral_metadata_schema.py:207:    assert "maxTurns" in str(exc.value)
+
+## F-5 — lines=25 files=12
+# command: grep -rnE "EXPECTED_LINK_COUNT|EXTRA_LINKS|len\\(_INSTRUCTIONS_FILE_MAP\\)|four per-tool|four-tool|EXPECTED_COPIES|COMPAT_SYMLINK|test_c42_the_four" tests/ --include=*.py --include=*.mjs
+tests/contract/test_agent_env_config_contract.py:7:  - the four-tool scope (claude, codex, qoder, opencode).
+tests/contract/test_anchor_command_surface.py:3:Subject: `templates/commands/anchor.md` (the packaged source; the four per-tool copies are
+tests/contract/test_user_facing_comprehension_pointers.py:475:        f"regen-command-copies.py --check exited {proc.returncode} — the four per-tool trees "
+tests/contract/test_migration_distribution.py:120:# four per-tool copies are regenerated in the same change.
+tests/contract/test_migrate_distribution_assembly.py:5:frontmatter, all four per-tool copies are generated with an ``AUTO-GENERATED``
+tests/contract/test_proactive_trigger_section.py:105:EXTRA_LINKS = [
+tests/contract/test_proactive_trigger_section.py:111:EXPECTED_LINK_COUNT = 9
+tests/contract/test_proactive_trigger_section.py:327:    expected = declared + EXTRA_LINKS
+tests/contract/test_proactive_trigger_section.py:328:    assert len(expected) == EXPECTED_LINK_COUNT, (
+tests/contract/test_proactive_trigger_section.py:329:        f"path enumeration changed: expected {EXPECTED_LINK_COUNT} links, got {expected}. "
+tests/contract/test_proactive_trigger_section.py:347:    assert len(_INSTRUCTIONS_FILE_MAP) == 6, (
+tests/contract/test_proactive_trigger_section.py:348:        f"_INSTRUCTIONS_FILE_MAP must declare 6 tool keys, got {len(_INSTRUCTIONS_FILE_MAP)}"
+tests/contract/test_status_digest.py:56:EXPECTED_COPIES = (
+tests/contract/test_status_digest.py:264:def test_c42_the_four_per_tool_copies_are_present():
+tests/contract/test_status_digest.py:266:    missing = [str(rel) for rel in EXPECTED_COPIES if not (REPO_ROOT / rel).is_file()]
+tests/contract/test_status_digest.py:273:@pytest.mark.parametrize("rel", EXPECTED_COPIES, ids=lambda p: p.as_posix())
+tests/contract/test_decision_batch_contract.py:529:    `decide-batch` skill and the engine; each of the four per-tool copies carries the edit."""
+tests/contract/test_migrate_engine_contract.py:101:    roster = tuple(_engine_module("sanitize-utils.py").COMPAT_SYMLINKS)
+tests/contract/test_fast_fail_discipline.py:1621:    """C-11: the mirror and all four per-tool trees carry the identical clause."""
+tests/contract/test_feedback_two_path_routing.py:32:the same generated-copy hazard the four per-tool COPIES used to carry. The
+tests/contract/test_feedback_two_path_routing.py:578:    """All four per-tool copies still reach the introspection step — post-thinning
+tests/fixtures/migrate-097/builders.py:49:# Missing (removed) compat link — owner: sanitize-utils.COMPAT_SYMLINKS.
+tests/fixtures/migrate-097/builders.py:165:    assert MISSING_COMPAT_LINK in sanitize.COMPAT_SYMLINKS, (
+tests/fixtures/migrate-097/builders.py:166:        f"fixture link {MISSING_COMPAT_LINK!r} is not in COMPAT_SYMLINKS"
+tests/fixtures/migrate-097/builders.py:219:    assert MISSING_COMPAT_LINK in sanitize.COMPAT_SYMLINKS
+
+## F-6 — lines=10 files=5
+# command: grep -rnE "len\\(_OFFICIAL_ASSISTANT_KEYS\\) == 6|Total Features|len\\(_OFFICIAL_ASSISTANTS\\)" tests/ --include=*.py --include=*.mjs
+tests/contract/test_anchor_layout_migrate.py:129:        "# Current\n\n**Last Updated**: 2026-02-01\n**Total Features**: 2\n\n"
+tests/contract/test_anchor_layout_migrate.py:134:        "# Legacy\n\n**Last Updated**: 2026-03-01\n**Total Features**: 2\n\n"
+tests/contract/test_anchor_layout_migrate.py:145:    assert "**Total Features**: 3" in merged
+tests/contract/test_analyze_report_persistence.py:1740:    header = re.search(r"Total Features\**\s*:\s*\**\s*(\d+)", features_text)
+tests/contract/test_registry_completeness.py:50:    m = re.search(r"\*?\*?Total Features\*?\*?:\s*(\d+)", text)
+tests/contract/test_registry_completeness.py:51:    assert m, "features.md header lacks Total Features count"
+tests/unit/test_ai_tools_support_matrix.py:41:        assert len(_OFFICIAL_ASSISTANT_KEYS) == 6
+tests/integration/test_migrate_us2_safety.py:394:        "**Total Features**: 2\n\n| ID | Name |\n|----|------|\n"
+tests/integration/test_migrate_us2_safety.py:400:        "**Total Features**: 2\n\n| ID | Name |\n|----|------|\n"
+tests/integration/test_migrate_us2_safety.py:424:    assert "**Total Features**: 3" in merged
+
+## F-7 — lines=1 files=1
+# command: grep -rnE "deepseek-harness|Qoder Desktop|\\.dsh/skills|qoder-ide" tests/ --include=*.py --include=*.mjs
+tests/js/session-analysis-qoder-adopted.test.mjs:17:  const root = await mkdtemp(path.join(os.tmpdir(), "qoder-ide-"));
+
+## F-8 — lines=4 files=3
+# command: grep -rnE "Qoder CLI|Qoder Desktop|GitHub Copilot|Claude Code" tests/ --include=*.py --include=*.mjs
+tests/fixtures/ai_tools_support.py:90:        "# Constitution\n\nSupported: Claude Code, Codex CLI, GitHub Copilot, Hermes Agent, opencode, Qoder\n",
+tests/unit/test_initialization_result_summary.py:44:        s.add_attention("Claude Code CLI not found")
+tests/unit/test_initialization_result_summary.py:45:        assert "Claude Code CLI not found" in s.attention_required
+tests/unit/test_qoder_bootstrap.py:8:    assert qoder["name"] == "Qoder CLI"
+
+## F-9 — lines=8 files=2
+# command: grep -rnE "[\"\\']render-agents[\"\\']|--ai[\"\\',\\s]+qoder" tests/ --include=*.py --include=*.mjs
+tests/contract/test_render_trigger_cli.py:64:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:76:    proc = _invoke(["render-agents", "--ai", "codex"], cwd=root)
+tests/contract/test_render_trigger_cli.py:85:    proc = _invoke(["render-agents", "--ai", "no-such-tool"], cwd=root)
+tests/contract/test_render_trigger_cli.py:92:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:104:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:114:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_render_trigger_cli.py:141:    proc = _invoke(["render-agents", "--ai", "qoder"], cwd=root)
+tests/contract/test_agent_chain_guards.py:51:        return CliRunner().invoke(app, ["render-agents", "--ai", tool])
+
+## F-10 — lines=151 files=55
+# command: grep -rnE "[\"\\'](claude|copilot|opencode)[\"\\']" tests/ --include=*.py --include=*.mjs
+tests/contract/test_agent_render.py:82:    ("claude", "alpha.md"),
+tests/contract/test_agent_render.py:83:    ("copilot", "alpha.agent.md"),
+tests/contract/test_agent_render.py:84:    ("opencode", "alpha.md"),
+tests/contract/test_agent_render.py:91:        "claude": ".claude/agents",
+tests/contract/test_agent_render.py:92:        "copilot": ".github/agents",
+tests/contract/test_agent_render.py:93:        "opencode": ".opencode/agents",
+tests/contract/test_agent_render.py:109:    stats = render_agents_for_tool(root, "opencode")
+tests/contract/test_agent_render.py:120:        "claude": ".claude/agents",
+tests/contract/test_agent_render.py:121:        "copilot": ".github/agents",
+tests/contract/test_agent_render.py:122:        "opencode": ".opencode/agents",
+tests/contract/test_agent_render.py:179:    render_agents_for_tool(root, "claude")
+tests/contract/test_agent_render.py:186:    render_agents_for_tool(root, "opencode")
+tests/contract/test_agent_env_config_contract.py:29:SIX_TOOLS = ["claude", "codex", "qoder", "opencode"]
+tests/contract/test_agent_env_config_contract.py:59:        assert "copilot" in lowered and "hermes" in lowered, (
+tests/contract/test_capability_matrix_contract.py:53:    copilot_entries = [e for e in result["entries"] if e["tool_key"] == "copilot"]
+tests/contract/test_cleanup_obsolete_assets.py:192:    cleanup_obsolete_framework_assets(tmp_path, "copilot")
+tests/contract/test_upgrade_end_state.py:89:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_git_workflow_observe.py:124:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_git_workflow_observe.py:140:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_git_workflow_observe.py:148:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_run_determination_engine.py:1294:                                    session_rows="0:2", tool="claude"), capsys)
+tests/contract/test_evidence_utils_cli.py:98:        expected = {"qoder", "codex", "claude", "copilot", "opencode", "hermes"}
+tests/contract/test_render_trigger_cli.py:79:    for legal in ("qoder", "claude", "copilot", "opencode"):
+tests/contract/test_sdd_loop_driver_cli_profiles.py:19:PROFILES = ["qodercli", "claude", "codex", "opencode", "hermes"]
+tests/contract/test_sdd_loop_driver_cli_profiles.py:105:    for name in ["claude", "codex", "opencode", "hermes"]:
+tests/contract/test_surface_interface_contract.py:253:        out = tmp_path / "claude"
+tests/contract/test_surface_interface_contract.py:254:        specify_cli.generate_commands("claude", "md", "$ARGUMENTS", out, "sh")
+tests/contract/test_channel_engineering.py:1318:    for cli in ("claude", "codex", "opencode", "hermes", "copilot"):
+tests/contract/test_execution_config_engine.py:417:        combined = assert_exit2(run_engine(ws), "model", "claude")
+tests/contract/test_execution_config_engine.py:434:        assert_exit2(run_engine(ws), "opencode")
+tests/contract/test_execution_config_engine.py:450:        assert data["effective"]["cli"] == "claude"
+tests/contract/test_execution_config_engine.py:521:        data = payload(run_engine(ws, extra=("--host-cli", "claude")))
+tests/contract/test_tool_mapping.py:12:RENDER_TOOLS = {"qoder", "claude", "copilot", "opencode"}
+tests/contract/test_tool_mapping.py:17:    "claude": ".claude/agents",
+tests/contract/test_tool_mapping.py:18:    "copilot": ".github/agents",
+tests/contract/test_tool_mapping.py:19:    "opencode": ".opencode/agents",
+tests/contract/test_agent_render_migration.py:122:    render_agents_for_tool(root, "claude")
+tests/contract/test_research_artifact.py:60:HOST_CLIS = ("claude", "codex", "opencode", "hermes", "copilot")
+tests/contract/test_research_artifact.py:241:    ("宿主", "claude"),
+tests/contract/test_self_explanatory_distribution.py:199:        "claude",
+tests/contract/test_exec_quant_dispatch.py:76:        "mode": "external", "cli": "claude", "model": None,
+tests/contract/test_exec_quant_dispatch.py:372:        assert config["cli"] == "claude"
+tests/contract/test_checklist_gate.py:420:    copy_local_templates(project, "claude", "sh")
+tests/contract/test_export_skill_rework.py:37:SIX_TOOLS = {"claude-code", "codex-cli", "qoder-cli", "copilot", "opencode", "hermes"}
+tests/contract/test_export_skill_rework.py:200:@pytest.mark.parametrize("tool", ["copilot", "hermes"])
+tests/fixtures/ai_tools_support.py:13:    "claude",
+tests/fixtures/ai_tools_support.py:16:    "copilot",
+tests/fixtures/ai_tools_support.py:17:    "opencode",
+tests/unit/test_claude_command_generation.py:14:    copy_local_templates(project_path, "claude", "sh")
+tests/unit/test_claude_command_generation.py:29:    copy_local_templates(project_path, "claude", "sh")
+tests/unit/test_claude_ignore_policy.py:14:    copy_local_templates(project_path, "claude", "sh")
+tests/unit/test_initialization_result_summary.py:49:        s.set_configured_assistants(["copilot", "claude"])
+tests/unit/test_initialization_result_summary.py:50:        assert s.configured_assistants == ["copilot", "claude"]
+tests/unit/test_initialization_result_summary.py:60:        s.set_configured_assistants(["copilot"])
+tests/unit/test_initialization_result_summary.py:69:        assert d["configured_assistants"] == ["copilot"]
+tests/unit/test_cli_frontmatter_body.py:25:    agent: str = "claude",
+tests/unit/test_core_workspace_asset_preservation.py:83:        assert "copilot" in result
+tests/unit/test_core_workspace_asset_preservation.py:90:        assert "copilot" in result
+tests/unit/test_core_workspace_asset_preservation.py:91:        assert "claude" in result
+tests/unit/test_ai_tools_support_matrix.py:43:            "copilot",
+tests/unit/test_ai_tools_support_matrix.py:44:            "claude",
+tests/unit/test_ai_tools_support_matrix.py:45:            "opencode",
+tests/unit/test_ai_tools_support_matrix.py:71:        profile = get_assistant_profile("copilot")
+tests/unit/test_ai_tools_support_matrix.py:75:        profile = get_assistant_profile("claude")
+tests/unit/test_copilot_layout.py:7:    copilot = AGENT_CONFIG["copilot"]
+tests/unit/test_copilot_layout.py:19:    copy_local_templates(project_path, "copilot", "sh")
+tests/unit/test_copilot_layout.py:59:    copy_local_templates(project_path, "copilot", "sh", is_current_dir=True)
+tests/unit/test_migrate_planner.py:298:    assert set(surfaces) == {"qoder", "copilot"}
+tests/unit/test_migrate_planner.py:300:    assert surfaces["copilot"] == ".github/prompts"
+tests/unit/test_init_summary_tiers.py:11:    summary.set_configured_assistants(["claude", "codex", "hermes"])
+tests/unit/test_init_summary_tiers.py:14:        "claude": "tier1",
+tests/unit/test_init_summary_tiers.py:22:    summary.set_configured_assistants(["claude", "codex", "hermes"])
+tests/unit/test_tier_classification.py:21:TIER1_KEYS = {"claude", "codex", "qoder", "opencode"}
+tests/unit/test_tier_classification.py:22:TIER2_KEYS = {"hermes", "copilot"}
+tests/unit/test_database_utils_config_routing.py:78:        Path.home() / ".config" / "claude" / "db-connections.json",
+tests/unit/test_database_utils_config_routing.py:92:        Path.home() / ".config" / "claude" / leaf,
+tests/unit/test_cli_toml_command_render.py:57:    specify_cli.generate_commands("claude", "toml", "$ARGUMENTS", out, "sh")
+tests/integration/test_path_time_positioning_init.py:53:    "claude": (".claude/commands/speckit.{stem}.md",),
+tests/integration/test_path_time_positioning_init.py:54:    "copilot": (".github/prompts/speckit.{stem}.prompt.md",),
+tests/integration/test_path_time_positioning_init.py:55:    "opencode": (".opencode/command/speckit.{stem}.md",),
+tests/integration/test_ai_tools_init_all_assistants.py:23:        "copilot": ".prompt.md",
+tests/integration/test_ai_tools_init_all_assistants.py:24:        "claude": ".md",
+tests/integration/test_ai_tools_init_all_assistants.py:25:        "opencode": ".md",
+tests/integration/test_claude_validation.py:16:@pytest.mark.parametrize("tool", ["claude", "qoder"])
+tests/integration/test_agent_env_targeting.py:16:SUPPORTED = ["claude", "codex", "qoder", "opencode"]
+tests/integration/test_agent_env_targeting.py:24:        assert (tmp_path / ".config" / "opencode" / "config.json").exists()
+tests/integration/test_agent_env_targeting.py:59:        assert "claude" in result.combined
+tests/integration/test_agent_env_targeting.py:65:        assert (tmp_path / ".config" / "opencode" / "config.json").exists()
+tests/integration/test_ai_tools_validation_summary.py:26:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_validation_summary.py:29:        assert "copilot" in configured, "copilot not detected after init"
+tests/integration/test_ai_tools_validation_summary.py:42:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_validation_summary.py:43:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_validation_summary.py:47:        for expected in ["copilot", "claude", "hermes"]:
+tests/integration/test_ai_tools_validation_summary.py:74:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_shared_dir_install.py:47:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_shared_dir_install.py:60:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_shared_dir_install.py:66:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:63:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:79:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:82:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_specify_gitignore_install.py:94:    copy_local_templates(project, "claude", "sh")
+tests/integration/test_claude_refresh.py:17:    copy_local_templates(project_path, "claude", "sh", is_current_dir=True)
+tests/integration/test_claude_refresh.py:32:    copy_local_templates(project_path, "claude", "sh")
+tests/integration/test_ai_tools_multi_assistant_coexistence.py:39:            "copilot": ".github/",
+tests/integration/test_ai_tools_multi_assistant_coexistence.py:40:            "claude": ".claude/",
+tests/integration/test_ai_tools_multi_assistant_coexistence.py:41:            "opencode": ".opencode/",
+tests/integration/test_acceptance_smoke.py:63:    "--ai", "claude", "--no-git", "--script", "sh", "--ignore-agent-tools",
+tests/integration/test_hermes_init.py:54:    copy_local_templates(project_path, "claude", "sh")
+tests/integration/test_agent_env_apply.py:56:        oc = _read_json(tmp_path / ".config" / "opencode" / "config.json")
+tests/integration/test_agent_env_apply.py:66:        assert (tmp_path / ".config" / "opencode" / "config.json").exists()
+tests/integration/test_agent_env_apply.py:105:        (tmp_path / ".config" / "opencode").mkdir(parents=True)
+tests/integration/test_agent_env_apply.py:106:        (tmp_path / ".config" / "opencode" / "config.json").write_text(
+tests/integration/test_agent_env_apply.py:124:        oc = _read_json(tmp_path / ".config" / "opencode" / "config.json")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:28:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:34:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_repeat_run_idempotence.py:56:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:66:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_repeat_run_idempotence.py:69:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:31:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:50:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:69:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_partial_core_repair.py:93:        copy_local_templates(project, "copilot", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:30:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_refresh_isolation.py:31:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:41:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:69:        copy_local_templates(project, "opencode", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:102:        copy_local_templates(project, "claude", "sh")
+tests/integration/test_ai_tools_refresh_isolation.py:111:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:136:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_refresh_isolation.py:156:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_init_agents.py:18:    "claude": (".claude/agents", ".md"),
+tests/integration/test_init_agents.py:19:    "copilot": (".github/agents", ".agent.md"),
+tests/integration/test_init_agents.py:20:    "opencode": (".opencode/agents", ".md"),
+tests/integration/test_ai_tools_instruction_preservation.py:34:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:44:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_instruction_preservation.py:64:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:92:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:105:        copy_local_templates(project, "claude", "sh", is_current_dir=True)
+tests/integration/test_ai_tools_instruction_preservation.py:129:        copy_local_templates(project, "copilot", "sh")
+tests/integration/test_ai_tools_instruction_preservation.py:139:        copy_local_templates(project, "claude", "sh")
+tests/js/agent-customize.test.mjs:1262:      provider: "claude",
+tests/js/agent-customize.test.mjs:1269:    assert.equal(inventory.provider, "claude");
+tests/js/agent-customize.test.mjs:1344:      platform: "claude",
+tests/js/agent-lint.test.mjs:320:      provider: "claude",
+tests/js/session-analysis-opencode.test.mjs:66:  assert.ok(await createAnalyzer("opencode") instanceof OpencodeSessionAnalyzer);
+tests/js/session-analysis-opencode.test.mjs:121:    assert.equal(analysis.scope.platform, "opencode");
+tests/js/agent-asset-baseline.test.mjs:239:      provider: "claude",
+tests/js/agent-asset-baseline.test.mjs:247:    assert.equal(result.scope.provider, "claude");
+tests/js/session-analysis-providers.test.mjs:29:  assert.ok(await createAnalyzer("claude") instanceof ClaudeSessionAnalyzer);
+tests/js/session-analysis-providers.test.mjs:31:  assert.ok(await createCapabilityAnalyzer("claude") instanceof ClaudeSessionAnalyzer);
+tests/js/session-analysis-providers.test.mjs:132:  assert.equal(facts.scope.platform, "claude");
+
+## F-11 — lines=150 files=48
+# command: grep -rnE "[\"\\']\\.(claude|github|opencode)[\"\\']" tests/ --include=*.py --include=*.mjs
+tests/contract/test_client_improve_loop.py:70:    FRAMEWORK_ROOT / ".claude" / "commands" / "speckit.improve.md",
+tests/contract/test_client_improve_loop.py:71:    FRAMEWORK_ROOT / ".github" / "prompts" / "speckit.improve.prompt.md",
+tests/contract/test_client_improve_loop.py:72:    FRAMEWORK_ROOT / ".opencode" / "command" / "speckit.improve.md",
+tests/contract/test_agent_render.py:180:    content = (root / ".claude" / "agents" / "alpha.md").read_text()
+tests/contract/test_agent_render.py:187:    content = (root / ".opencode" / "agents" / "alpha.md").read_text()
+tests/contract/test_humanize_command_surface.py:61:    REPO_ROOT / ".claude" / "commands" / "speckit.humanize.md",
+tests/contract/test_humanize_command_surface.py:62:    REPO_ROOT / ".github" / "prompts" / "speckit.humanize.prompt.md",
+tests/contract/test_humanize_command_surface.py:63:    REPO_ROOT / ".opencode" / "command" / "speckit.humanize.md",
+tests/contract/test_cleanup_obsolete_assets.py:188:    prompts = tmp_path / ".github" / "prompts"
+tests/contract/test_sanitize_retention_lane.py:24:    ROOT / ".claude" / "commands" / "speckit.sanitize.md",
+tests/contract/test_sanitize_retention_lane.py:25:    ROOT / ".github" / "prompts" / "speckit.sanitize.prompt.md",
+tests/contract/test_sanitize_retention_lane.py:26:    ROOT / ".opencode" / "command" / "speckit.sanitize.md",
+tests/contract/test_team_view_command.py:158:    REPO_ROOT / ".claude" / "commands" / "speckit.team.md",
+tests/contract/test_team_view_command.py:159:    REPO_ROOT / ".github" / "prompts" / "speckit.team.prompt.md",
+tests/contract/test_team_view_command.py:161:    REPO_ROOT / ".opencode" / "command" / "speckit.team.md",
+tests/contract/test_migrate_distribution_assembly.py:36:    REPO_ROOT / ".github" / "prompts" / "speckit.migrate.prompt.md",
+tests/contract/test_migrate_distribution_assembly.py:37:    REPO_ROOT / ".claude" / "commands" / "speckit.migrate.md",
+tests/contract/test_migrate_distribution_assembly.py:39:    REPO_ROOT / ".opencode" / "command" / "speckit.migrate.md",
+tests/contract/test_resource_id_generation.py:21:    skill_file = workspace / ".github" / "skills" / "demo" / "SKILL.md"
+tests/contract/test_expression_gate_wiring.py:71:    (".claude", "commands", "speckit.{stem}.md"),
+tests/contract/test_expression_gate_wiring.py:72:    (".github", "prompts", "speckit.{stem}.prompt.md"),
+tests/contract/test_expression_gate_wiring.py:73:    (".opencode", "command", "speckit.{stem}.md"),
+tests/contract/test_path_time_positioning_engine.py:1537:        ROOT / ".claude" / "commands",
+tests/contract/test_path_time_positioning_engine.py:1538:        ROOT / ".github" / "prompts",
+tests/contract/test_path_time_positioning_engine.py:1540:        ROOT / ".opencode" / "command",
+tests/contract/test_status_digest.py:57:    Path(".claude") / "commands" / "speckit.status.md",
+tests/contract/test_status_digest.py:58:    Path(".github") / "prompts" / "speckit.status.prompt.md",
+tests/contract/test_status_digest.py:59:    Path(".opencode") / "command" / "speckit.status.md",
+tests/contract/test_derive_command_surface.py:25:    REPO_ROOT / ".claude" / "commands" / "speckit.derive.md",
+tests/contract/test_derive_command_surface.py:26:    REPO_ROOT / ".github" / "prompts" / "speckit.derive.prompt.md",
+tests/contract/test_derive_command_surface.py:28:    REPO_ROOT / ".opencode" / "command" / "speckit.derive.md",
+tests/contract/test_sanitize_renumber_lane.py:22:    ROOT / ".claude" / "commands" / "speckit.sanitize.md",
+tests/contract/test_sanitize_renumber_lane.py:23:    ROOT / ".github" / "prompts" / "speckit.sanitize.prompt.md",
+tests/contract/test_sanitize_renumber_lane.py:24:    ROOT / ".opencode" / "command" / "speckit.sanitize.md",
+tests/contract/test_sanitize_template.py:27:    ROOT / ".claude" / "commands" / "speckit.sanitize.md",
+tests/contract/test_sanitize_template.py:28:    ROOT / ".github" / "prompts" / "speckit.sanitize.prompt.md",
+tests/contract/test_sanitize_template.py:29:    ROOT / ".opencode" / "command" / "speckit.sanitize.md",
+tests/contract/test_agents_run_command_contract.py:34:    REPO_ROOT / ".claude" / "commands" / "speckit.agents.md",
+tests/contract/test_agents_run_command_contract.py:35:    REPO_ROOT / ".github" / "prompts" / "speckit.agents.prompt.md",
+tests/contract/test_agents_run_command_contract.py:37:    REPO_ROOT / ".opencode" / "command" / "speckit.agents.md",
+tests/contract/test_resource_id_resolution.py:41:    skill_file = workspace / ".github" / "skills" / "writer" / "SKILL.md"
+tests/contract/test_agent_render_migration.py:127:    assert (root / ".claude" / "agents" / "alpha.md").is_file()
+tests/contract/test_run_checks.py:54:    ROOT / ".claude" / "commands" / "speckit.team.md",
+tests/contract/test_run_checks.py:55:    ROOT / ".github" / "prompts" / "speckit.team.prompt.md",
+tests/contract/test_run_checks.py:56:    ROOT / ".opencode" / "command" / "speckit.team.md",
+tests/contract/test_teaching_surfaces.py:30:    REPO_ROOT / ".claude" / "commands" / "speckit.agents.md",
+tests/contract/test_teaching_surfaces.py:31:    REPO_ROOT / ".github" / "prompts" / "speckit.agents.prompt.md",
+tests/contract/test_teaching_surfaces.py:32:    REPO_ROOT / ".opencode" / "command" / "speckit.agents.md",
+tests/contract/test_skills_symlink_regression.py:15:        ensure_specify_symlink(tmp_path, ".github", "skills")
+tests/contract/test_skills_symlink_regression.py:17:        link = tmp_path / ".github" / "skills"
+tests/contract/test_skills_symlink_regression.py:31:        ensure_specify_symlink(tmp_path, ".claude", "skills")
+tests/contract/test_skills_symlink_regression.py:33:        link = tmp_path / ".claude" / "skills"
+tests/contract/test_skills_symlink_regression.py:47:        ensure_specify_symlink(tmp_path, ".opencode", "skills")
+tests/contract/test_skills_symlink_regression.py:49:        link = tmp_path / ".opencode" / "skills"
+tests/contract/test_skills_symlink_regression.py:55:        skills_dir = tmp_path / ".github" / "skills"
+tests/contract/test_skills_symlink_regression.py:60:        ensure_specify_symlink(tmp_path, ".github", "skills")
+tests/contract/test_skills_symlink_regression.py:63:        assert (tmp_path / ".github" / "skills").is_symlink()
+tests/contract/test_checklist_gate.py:475:        ROOT / ".claude" / "commands",
+tests/contract/test_checklist_gate.py:476:        ROOT / ".github" / "prompts",
+tests/contract/test_checklist_gate.py:477:        ROOT / ".opencode" / "command",
+tests/contract/test_feedback_two_path_routing.py:52:    ROOT / ".claude" / "commands" / "speckit.feedback.md",
+tests/contract/test_feedback_two_path_routing.py:54:    ROOT / ".opencode" / "command" / "speckit.feedback.md",
+tests/contract/test_feedback_two_path_routing.py:55:    ROOT / ".github" / "prompts" / "speckit.feedback.prompt.md",
+tests/contract/test_neutrality_budget.py:353:    assert not (ROOT / ".github" / "workflows").exists(), (
+tests/contract/test_export_skill_rework.py:72:    proj_dir = home / ".claude" / "projects" / "-fake-proj"
+tests/contract/test_export_skill_rework.py:228:    src = home / ".claude" / "projects" / "-fake-proj" / f"{sid}.jsonl"
+tests/unit/test_claude_command_generation.py:16:    commands_dir = project_path / ".claude" / "commands"
+tests/unit/test_claude_command_generation.py:31:    command_files = list((project_path / ".claude" / "commands").glob("*.md"))
+tests/unit/test_surface_interface_check.py:332:    (tree / ".claude" / "commands").mkdir(parents=True)
+tests/unit/test_surface_interface_check.py:333:    (tree / ".claude" / "commands" / "speckit.plan.md").write_text(
+tests/unit/test_ensure_symlink.py:19:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:21:    link = workspace / ".github" / "skills"
+tests/unit/test_ensure_symlink.py:37:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:38:    link = workspace / ".github" / "skills"
+tests/unit/test_ensure_symlink.py:41:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:50:    agent_dir = workspace / ".github"
+tests/unit/test_ensure_symlink.py:56:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:65:    agent_dir = workspace / ".github"
+tests/unit/test_ensure_symlink.py:70:    ensure_specify_symlink(workspace, ".github", "agents")
+tests/unit/test_ensure_symlink.py:82:    ensure_specify_symlink(workspace, ".opencode", "agents")
+tests/unit/test_ensure_symlink.py:84:    assert (workspace / ".opencode").is_dir()
+tests/unit/test_ensure_symlink.py:86:    assert (workspace / ".opencode" / "agents").is_symlink()
+tests/unit/test_ensure_symlink.py:91:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:93:    link = workspace / ".github" / "skills"
+tests/unit/test_core_workspace_asset_preservation.py:81:        (tmp_path / ".github").mkdir()
+tests/unit/test_core_workspace_asset_preservation.py:86:        (tmp_path / ".github").mkdir()
+tests/unit/test_core_workspace_asset_preservation.py:87:        (tmp_path / ".claude").mkdir()
+tests/unit/test_copilot_layout.py:21:    assert (project_path / ".github" / "prompts").exists()
+tests/unit/test_copilot_layout.py:22:    assert any((project_path / ".github" / "prompts").glob("*.prompt.md"))
+tests/unit/test_copilot_layout.py:25:    github_skills = project_path / ".github" / "skills"
+tests/unit/test_copilot_layout.py:43:    assert not (project_path / ".github").exists()
+tests/unit/test_copilot_layout.py:54:    (project_path / ".github" / "skills" / "legacy").mkdir(parents=True)
+tests/unit/test_copilot_layout.py:55:    (project_path / ".github" / "skills" / "legacy" / "note.txt").write_text(
+tests/unit/test_copilot_layout.py:62:    github_skills = project_path / ".github" / "skills"
+tests/unit/test_resource_id_helpers.py:44:    skill_file = workspace / ".github" / "skills" / "demo" / "SKILL.md"
+tests/unit/test_sanitize_checks_migration.py:155:    (tmp_path / ".claude").mkdir()  # tool surface present, link missing
+tests/unit/test_migrate_planner.py:296:    (workspace / ".github" / "prompts").mkdir(parents=True)
+tests/unit/test_sanitize_checks_index.py:157:    (ws / ".claude").mkdir(exist_ok=True)
+tests/unit/test_sanitize_checks_index.py:158:    (ws / ".github").mkdir(exist_ok=True)
+tests/unit/test_sanitize_checks_index.py:201:    (ws / ".claude").mkdir(exist_ok=True)
+tests/integration/test_agent_env_targeting.py:26:        for other in [".claude", ".codex", ".qoder", ".hermes"]:
+tests/integration/test_agent_env_targeting.py:62:        assert not (tmp_path / ".claude" / "settings.json").exists()
+tests/integration/test_skill_install_layout_integration.py:33:    (tmp_path / ".github").mkdir()
+tests/integration/test_skill_install_layout_integration.py:38:    github_skills = root / ".github" / "skills"
+tests/integration/test_skill_install_layout_integration.py:68:    github_entry = root / ".github" / "skills" / skill_name
+tests/integration/test_skill_install_layout_integration.py:84:    github_entry = root / ".github" / "skills" / skill_name
+tests/integration/test_skill_install_layout_integration.py:97:    github_entry = root / ".github" / "skills" / skill_name
+tests/integration/test_skill_install_layout_integration.py:114:    legacy_dir = root / ".github" / "skills" / skill_name
+tests/integration/test_skill_install_layout_integration.py:145:    legacy_dir = root / ".github" / "skills" / skill_name
+tests/integration/test_claude_refresh.py:15:    (project_path / ".github").mkdir(parents=True)
+tests/integration/test_claude_refresh.py:20:    assert (project_path / ".github").exists()
+tests/integration/test_claude_refresh.py:21:    assert (project_path / ".claude" / "commands").exists()
+tests/integration/test_claude_refresh.py:34:    claude_skills = project_path / ".claude" / "skills"
+tests/integration/test_agent_env_apply.py:35:        claude = _read_json(tmp_path / ".claude" / "settings.json")
+tests/integration/test_agent_env_apply.py:100:        (tmp_path / ".claude").mkdir(parents=True)
+tests/integration/test_agent_env_apply.py:101:        (tmp_path / ".claude" / "settings.json").write_text(
+tests/integration/test_agent_env_apply.py:119:        claude = _read_json(tmp_path / ".claude" / "settings.json")
+tests/integration/test_resource_id_resolution.py:60:    skill_file = workspace / ".github" / "skills" / "ops" / "SKILL.md"
+tests/integration/test_session_description.py:31:    proj_dir = home / ".claude" / "projects" / "-fake"
+tests/integration/test_ai_tools_repeat_run_idempotence.py:61:            for p in (project / ".github").rglob("*")
+tests/integration/test_ai_tools_repeat_run_idempotence.py:73:            for p in (project / ".github").rglob("*")
+tests/integration/test_skills_resource_ids.py:12:    skill_root = workspace / ".github" / "skills" / "testing"
+tests/integration/test_skills_resource_ids.py:25:    skill_root = workspace / ".github" / "skills" / "ops"
+tests/integration/test_sanitize_us2.py:48:    (ws / ".claude").mkdir(exist_ok=True)
+tests/integration/test_sanitize_us2.py:49:    (ws / ".github").mkdir(exist_ok=True)
+tests/integration/test_ai_tools_refresh_isolation.py:36:            for p in (project / ".github").rglob("*")
+tests/integration/test_ai_tools_refresh_isolation.py:45:            for p in (project / ".github").rglob("*")
+tests/integration/test_ai_tools_refresh_isolation.py:72:        assert (project / ".opencode").is_dir()
+tests/integration/test_ai_tools_refresh_isolation.py:79:        assert (project / ".opencode").is_dir(), (
+tests/integration/test_ai_tools_refresh_isolation.py:104:        cmd_path = project / ".claude" / "commands" / "speckit.requirements.md"
+tests/integration/test_ai_tools_refresh_isolation.py:161:            for p in (project / ".github").rglob("*")
+tests/integration/test_ai_tools_refresh_isolation.py:170:            for p in (project / ".github").rglob("*")
+tests/integration/test_ai_tools_instruction_preservation.py:67:        instr_path = project / ".github" / "copilot-instructions.md"
+tests/js/agent-customize.test.mjs:546:  const claudeHome = path.join(root, ".claude");
+tests/js/agent-customize.test.mjs:580:    path.join(workspace, ".claude", "skills", "project-review", "SKILL.md"),
+tests/js/agent-customize.test.mjs:583:  await writeText(path.join(workspace, ".claude", "agents", "project-reviewer.md"), "---\nname: project-reviewer\ndescription: Review this project.\ntools: Read\n---\n");
+tests/js/agent-customize.test.mjs:584:  await writeText(path.join(workspace, ".claude", "commands", "project-check.md"), "# Project Check\n");
+tests/js/agent-customize.test.mjs:586:  await writeText(path.join(workspace, ".claude", "CLAUDE.md"), "# Alternate Claude Project Instructions\n");
+tests/js/agent-customize.test.mjs:588:  await writeText(path.join(workspace, ".claude", "rules", "security.md"), "# Security Rule\n");
+tests/js/agent-customize.test.mjs:591:  await writeJson(path.join(workspace, ".claude", "settings.json"), {
+tests/js/agent-customize.test.mjs:597:  await writeJson(path.join(workspace, ".claude", "settings.local.json"), {
+tests/js/agent-lint.test.mjs:191:      path.join(root, ".github", "copilot-instructions.md"),
+tests/js/agent-lint.test.mjs:310:    await writeText(path.join(workspace, ".claude", "CLAUDE.md"), "# Claude alternate project\n\nUse alternate Claude tools.\n");
+tests/js/agent-lint.test.mjs:312:    await writeText(path.join(workspace, ".claude", "rules", "security.md"), "# Claude security rule\n\nNever expose credentials.\n");
+tests/js/agent-lint.test.mjs:571:    const canonicalRoot = path.join(root, ".claude", "agents");
+tests/js/agent-lint.test.mjs:725:    assert.doesNotMatch(payload.findings[0].evidence, /\.github\/copilot-instructions\.md/);
+tests/js/agent-asset-baseline.test.mjs:231:    await mkdir(path.join(workspace, ".claude", "skills", "review"), { recursive: true });
+tests/js/agent-asset-baseline.test.mjs:234:      path.join(workspace, ".claude", "skills", "review", "SKILL.md"),
+tests/js/session-analysis-providers.test.mjs:44:  const home = path.join(root, ".claude");
+tests/js/session-analysis-providers.test.mjs:139:  const home = path.join(root, ".claude");
+
+## F-12 — lines=101 files=40
+# command: grep -rnE "render_agents_for_tool\\([^\\n]*[\"\\'](qoder|codex|hermes|deepseek-harness)[\"\\']|ensure_specify_symlink\\([^\\n]*[\"\\']|get_assistant_profile\\(|\\.qoder/agents|\\.qoder/commands|supported-agent-tools" tests/ --include=*.py --include=*.mjs
+tests/contract/test_client_guard_sweep.py:400:                   ".opencode/command/", ".qoder/commands/"):
+tests/contract/test_client_guard_sweep.py:466:            (".qoder/commands/speckit.", "templates/commands/{}.md", ".md"),
+tests/contract/test_client_guard_sweep.py:508:        ".opencode/command/", ".qoder/commands/",  # per-tool copies (regenerated)
+tests/contract/test_goal_targets_engine.py:299:    REPO_ROOT / ".qoder/commands/speckit.goal.md",
+tests/contract/test_qoder_command_frontmatter.py:4:`.qoder/commands/*.md` (rendered in the slash-command palette), so
+tests/contract/test_agent_render.py:47:    stats = render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:55:    stats = render_agents_for_tool(root, "codex")
+tests/contract/test_agent_render.py:63:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:70:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:90:        "qoder": ".qoder/agents",
+tests/contract/test_agent_render.py:100:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:102:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:119:        "qoder": ".qoder/agents",
+tests/contract/test_agent_render.py:140:        render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:145:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render.py:168:    stats = render_agents_for_tool(root, "qoder")
+tests/contract/test_team_command_routing.py:75:    REPO_ROOT / ".qoder/commands/speckit.team.md",
+tests/contract/test_anchor_command_surface.py:36:    ".qoder/commands/speckit.anchor.md",
+tests/contract/test_cleanup_obsolete_assets.py:50:    # Obsolete commands in the active agent's dir (qoder → .qoder/commands, ext md)
+tests/contract/test_coaching_wiring_contract.py:67:    ".qoder/agents": "rendered host agents; regenerated by specify render-agents",
+tests/contract/test_coaching_wiring_contract.py:77:    ".qoder/agents",
+tests/contract/test_glossary_mechanism.py:117:        ROOT / f".qoder/commands/speckit.{cmd}.md",
+tests/contract/test_mieb_owner.py:966:        ".qoder/agents/sdd-observer-130-mieb-bounded-overdelivery.agent.md",
+tests/contract/test_hermes_init_contract.py:42:    profile = get_assistant_profile("hermes")
+tests/contract/test_decision_batch_contract.py:510:    ".qoder/commands/speckit.decide.md",
+tests/contract/test_path_time_positioning_wiring.py:49:    ".qoder/commands/speckit.{stem}.md",
+tests/contract/test_path_time_positioning_wiring.py:515:    for host_dir in (".claude/agents", ".qoder/agents", ".github/agents"):
+tests/contract/test_mirror_root_guard.py:87:        render_agents_for_tool(tmp_path / ".specify", "qoder")
+tests/contract/test_migrate_template.py:17:covers every ``.qoder/commands/speckit.*.md`` file, this one included (T-4). The
+tests/contract/test_migrate_template.py:204:        "the generic test must keep covering every .qoder/commands/speckit.*.md copy"
+tests/contract/test_stateful_skill_surfaces.py:64:    ".qoder/commands/speckit.skills.md",
+tests/contract/test_feedback_command_template.py:29:    (Path(".qoder/commands"), "speckit.feedback.md"),
+tests/contract/test_agent_surface_docs.py:4:(owner); symlink-model.md and supported-agent-tools.md carry their additions
+tests/contract/test_agent_surface_docs.py:19:SUPPORTED_TOOLS = REPO_ROOT / "docs" / "reference" / "cli" / "supported-agent-tools.md"
+tests/contract/test_agent_surface_docs.py:51:    assert ".qoder/agents" in text
+tests/contract/test_agent_surface_docs.py:53:    assert "~/.qoder/agents" in text
+tests/contract/test_summary_trigger.py:28:    REPO_ROOT / ".qoder/commands/speckit.team.md",
+tests/contract/test_tool_mapping.py:16:    "qoder": ".qoder/agents",
+tests/contract/test_closure_hard_gate.py:84:    ".qoder/commands/speckit.implement.md",
+tests/contract/test_agent_render_migration.py:41:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:53:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:62:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:66:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:74:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:79:    stats = render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:88:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:92:    stats = render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:110:    render_agents_for_tool(root, "qoder")
+tests/contract/test_agent_render_migration.py:118:    render_agents_for_tool(root, "qoder")
+tests/contract/test_analyze_report_persistence.py:64:    ROOT / ".qoder/commands/speckit.analyze.md",
+tests/contract/test_analyze_report_persistence.py:113:    ".qoder/commands/speckit.analyze.md",
+tests/contract/test_analyze_report_persistence.py:1895:    template = project / ".qoder/commands/speckit.analyze.md"
+tests/contract/test_fast_fail_discipline.py:1475:    (".qoder/agents", "{slug}.agent.md"),
+tests/contract/test_agents_run_scope_contract.py:62:    ".qoder/commands/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:86:    ".qoder/commands/speckit.agents",
+tests/contract/test_agents_run_scope_contract.py:245:        ("M", ".qoder/commands/speckit.agents.md"),
+tests/contract/test_session_command_surface.py:29:        (REPO_ROOT / ".qoder/commands", "speckit.session.md"),
+tests/contract/test_codex_init_contract.py:35:    profile = get_assistant_profile("codex")
+tests/contract/test_codex_init_contract.py:40:    profile = get_assistant_profile("codex")
+tests/contract/test_codex_init_contract.py:45:    profile = get_assistant_profile("codex")
+tests/contract/test_codex_init_contract.py:50:    profile = get_assistant_profile("codex")
+tests/contract/test_codex_init_contract.py:55:    profile = get_assistant_profile("codex")
+tests/contract/test_codex_init_contract.py:60:    profile = get_assistant_profile("codex")
+tests/contract/test_codex_init_contract.py:65:    profile = get_assistant_profile("codex")
+tests/contract/test_skills_symlink_regression.py:15:        ensure_specify_symlink(tmp_path, ".github", "skills")
+tests/contract/test_skills_symlink_regression.py:23:        ensure_specify_symlink(tmp_path, ".qoder", "skills")
+tests/contract/test_skills_symlink_regression.py:31:        ensure_specify_symlink(tmp_path, ".claude", "skills")
+tests/contract/test_skills_symlink_regression.py:39:        ensure_specify_symlink(tmp_path, ".hermes", "skills")
+tests/contract/test_skills_symlink_regression.py:47:        ensure_specify_symlink(tmp_path, ".opencode", "skills")
+tests/contract/test_skills_symlink_regression.py:60:        ensure_specify_symlink(tmp_path, ".github", "skills")
+tests/contract/test_pin_audit_wiring.py:42:        ".qoder/commands/speckit.plan.md",
+tests/contract/test_pin_audit_wiring.py:48:        ".qoder/commands/speckit.implement.md",
+tests/contract/test_goal_migration.py:33:    ".qoder/commands/speckit.team.md",
+tests/unit/test_ensure_symlink.py:19:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:28:    ensure_specify_symlink(workspace, ".qoder", "agents")
+tests/unit/test_ensure_symlink.py:37:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:41:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:56:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_ensure_symlink.py:70:    ensure_specify_symlink(workspace, ".github", "agents")
+tests/unit/test_ensure_symlink.py:82:    ensure_specify_symlink(workspace, ".opencode", "agents")
+tests/unit/test_ensure_symlink.py:91:    ensure_specify_symlink(workspace, ".github", "skills")
+tests/unit/test_docs_obligation_reuse.py:121:        ".qoder/commands/speckit.docs.md",
+tests/unit/test_ai_tools_support_matrix.py:62:            profile = get_assistant_profile(key)
+tests/unit/test_ai_tools_support_matrix.py:71:        profile = get_assistant_profile("copilot")
+tests/unit/test_ai_tools_support_matrix.py:75:        profile = get_assistant_profile("claude")
+tests/unit/test_ai_tools_support_matrix.py:80:            get_assistant_profile("nonexistent")
+tests/unit/test_ai_tools_support_matrix.py:84:            profile = get_assistant_profile(key)
+tests/unit/test_ai_tools_support_matrix.py:91:            profile = get_assistant_profile(key)
+tests/unit/test_migrate_planner.py:299:    assert surfaces["qoder"] == ".qoder/commands"
+tests/unit/test_tier_classification.py:4:``get_assistant_profile()`` exposes a valid ``tier`` for each of them, and that the
+tests/unit/test_tier_classification.py:39:        profile = get_assistant_profile(key)
+tests/unit/test_tier_classification.py:46:        profile = get_assistant_profile(key)
+tests/integration/test_path_time_positioning_init.py:56:    "qoder": (".qoder/commands/speckit.{stem}.md",),
+tests/integration/test_ai_tools_init_all_assistants.py:81:            profile = get_assistant_profile(assistant)
+tests/integration/test_ai_tools_init_all_assistants.py:103:            profile = get_assistant_profile(assistant)
+tests/integration/test_prompt_adherence_init.py:242:        for pattern in (".qoder/commands/*prompt-adherence*", ".specify/skills/**/*prompt-adherence*")
+tests/integration/test_persistent_agent_lifecycle.py:68:        render_agents_for_tool(tmp_path, "qoder")
+tests/integration/test_persistent_agent_lifecycle.py:72:            ".qoder/agents must be a real directory of rendered files"
+tests/integration/test_persistent_agent_lifecycle.py:76:            ".qoder/agents/system-designer.agent.md must be a rendered real file"
+tests/integration/test_persistent_agent_lifecycle.py:93:        render_agents_for_tool(tmp_path, "qoder")
+tests/integration/test_init_agents.py:17:    "qoder": (".qoder/agents", ".agent.md"),

@@ -1,0 +1,39 @@
+# plan-stage measurements — 2026-12-24 (read-only checks; worktree-relative)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+branch: 138-agent-support-rebalance
+plan_start_head: 4fc43ced1f2d551d863a7ef718a301d8d09623e1
+feature_base: 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+plan_start_git_status: clean (before plan.md copy; then ?? .specify/specs/138-agent-support-rebalance/plan.md)
+python_version: 3.11.11
+src/specify_cli/__init__.py: lines=6424 bytes=245484
+templates/instructions-template.md: lines=339 bytes=39815
+scripts/bash/generate-instructions.sh: lines=491 bytes=23439
+scripts/python/sanitize-utils.py: lines=1160
+scripts/python/regen-command-copies.py: lines=164
+scripts/bash/research-project.sh: lines=218
+docs/reference/cli files: 7 (claude-code.md, codex-cli.md, github-copilot.md, hermes-agent.md, opencode.md, qoder-cli.md, supported-agent-tools.md)
+docs/reference/skills files: 13
+templates/commands canonical stems: 33
+dogfooding tracked counts: .claude=61 .github=60 .opencode=60 .qoder=76 (total 257)
+dogfooding dirs: .claude/agents=25 .claude/commands=33 .github/agents=25 .github/prompts=33 .opencode/agents=25 .opencode/command=33 .qoder/agents=39 .qoder/commands=33
+.qoder/agents with maxTurns/color: 39/39
+.specify/agents/.render-manifest.json: entries=28 (all .qoder/agents); unlisted qoder agent files=11 (observers 126..136)
+templates/claudeignore-template base 9c5b6398 sha256: a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8 (822 bytes)
+repo .claudeignore sha256 (base): b3f7e23d845c38f47a4fc92b62ce5393a7f86e72b85048e624c096ac608cdb55
+sync_mirrors_check: rc=0 (templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 147 / shared 153 byte-identical; 6 projection ok)
+regen_command_copies_check: rc=0 (OK: all per-tool command copies match the source templates.)
+features rows: 132; header: **Total Features**: 132
+feature_138_row_status: Draft (plan will advance to Planned)
+feature_138_detail_status: Draft (plan will advance to Planned)
+other_rows_status_sample: 022=Implemented 136=Ready for Review 137=Ready for Review 135=Ready for Review (untouched)
+requirements_validator: status ok; 0 error / 0 warning; scanned 387 lines / 33 definition rows / 12 shared strings; rc 0
+clause_extract: 3 files md-bold-closed; support-set-and-profiles 14 (C-01..C-14), command-and-render 16 (C-15..C-30), rejection-cleanup-and-closeout 18 (C-31..C-48); total 48 contiguous; rc 0
+validate_decision_tensions: status ok; 5 records; 0 error / 0 warning; rc 0
+flow_class_lookup: unit_id=spec:138-agent-support-rebalance flow_class=execution flow_type=- source=declaration marker=null basis=null neutral=false rc=0
+fact_impact_sweep_raw_hits: F-1=17/4 F-2=57/21 F-3=145/41 F-4=24/6 F-5=25/12 F-6=10/5 F-7=1/1 F-8=4/3 F-9=8/2 (lines/files; see fact-impact-sweep.txt)
+contracts_files: 3; clauses=48; EAS members=397 (standard 10 + feature-delivery 295 + pinned-test 90 + lifecycle 2)
+eas_snapshot: test-evidence/eas-snapshot-c4496a62c.txt; member_count=397; list_sha256=c4496a62cff916ef49d13a4c994fa120b55213cf3493ec04632e93b1093e4425
+pre_analyze_plan: decision=pass errors=0 advisories=82 waived=0 fr=22 sc=11 clauses=48 files=10 rc=0 (expected missing-path + external-clause)
+overlap_check: decision=overlap checked=120 current_paths=19 overlaps=132 (same-path 93 / nested-path 39; 58 specs; rc 1)
+inherited_blocker_extracted_rows: 4 (123:SC-007_status, 124:SC-008_status, 128:SC-007_status, 135:SC-010_status; all partial -> not-applicable)
+plan_stage_tests: not-run-docs-only (E3 plan.jsonl)
