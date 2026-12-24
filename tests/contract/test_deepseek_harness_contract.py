@@ -348,6 +348,41 @@ def test_dsh_missing_description_fails_without_synthesizing_default(
     assert "description" in message or "nodesc" in message
 
 
+def test_dsh_short_description_only_template_renders(tmp_path: Path, monkeypatch):
+    _resource_with_commands(
+        tmp_path,
+        monkeypatch,
+        {
+            "shortonly": (
+                "---\n"
+                'short-description: "Short only description"\n'
+                "---\n"
+                "\n"
+                "Short-only body for {ARGS}\n"
+            )
+        },
+    )
+    project = tmp_path / "dsh-short-only"
+    sc.copy_local_templates(project, DSH_KEY, "sh")
+
+    bundle = project / dsh_skill_bundle_rel("shortonly")
+    assert bundle.is_file(), f"missing {bundle}"
+    fm_lines, body_lines = _frontmatter(bundle.read_text(encoding="utf-8"))
+    keys = [line.split(":", 1)[0].strip() for line in fm_lines if line.strip()]
+    assert keys == ["name", "description", "user-invocable"], keys
+    fm = dict(
+        (line.split(":", 1)[0].strip(), _unquote(line.split(":", 1)[1]))
+        for line in fm_lines
+        if line.strip()
+    )
+    assert fm["name"] == "speckit-shortonly"
+    assert fm["description"] == "Short only description"
+    assert fm["user-invocable"] == "true"
+    assert body_lines[0].startswith(MARKER_PREFIX.format(stem="shortonly"))
+    assert body_lines[1] == INPUT_CONVENTION_LINE
+    assert "Short-only body for " in "\n".join(body_lines[2:])
+
+
 def test_dsh_render_agents_rejected_annotated_zero_write(tmp_path: Path):
     project = tmp_path / "proj"
     (project / ".specify").mkdir(parents=True)

@@ -1,0 +1,92 @@
+# review-repair-r1 targeted suite — feature 138-agent-support-rebalance (2026-12-24)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_deepseek_harness_contract.py tests/contract/test_surface_interface_contract.py tests/contract/test_surface_interface_declarations.py tests/unit/test_migrate_planner.py tests/contract/test_agent_support_set_contract.py tests/contract/test_qoder_family_render_contract.py tests/unit/test_surface_interface_check.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/contract/test_migrate_distribution_assembly.py tests/contract/test_agent_render_migration.py --workers 4 --names-out .specify/.tmp/review-repair-r1-failed-names.txt
+# rc: 1 (153 collected: 152 passed, 1 failed)
+# failed: tests/contract/test_surface_interface_declarations.py::test_docs_projection_drift
+# baseline comparison: baseline-failed.txt has 286 entries and contains that test at line 186; comm -13 new failures = 0
+# new/modified guards included and green: test_manifest_traversal_key_is_rejected_by_plan_and_cleanup, test_migrate_rejects_manifest_traversal_key_and_keeps_legal_archive, test_dsh_short_description_only_template_renders, test_archive_target_rejects_unsafe_paths_and_keeps_legal_shape, test_client_mode_enumerates_dsh_bundles_and_marker_after_frontmatter, test_dsh_bundle_copy_disagreement_and_missing_token_are_detected
+
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_deepseek_harness_contract.py tests/contract/test_surface_interface_contract.py tests/contract/test_surface_interface_declarations.py tests/unit/test_migrate_planner.py tests/contract/test_agent_support_set_contract.py tests/contract/test_qoder_family_render_contract.py tests/unit/test_surface_interface_check.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/contract/test_migrate_distribution_assembly.py tests/contract/test_agent_render_migration.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [153 items]
+
+...................................F.................................... [ 47%]
+........................................................................ [ 94%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_docs_projection_drift __________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_docs_projection_drift():
+        """C-111: each existing command doc presents a facing line equal to its source marker."""
+        assert "**接口面向 (Facing)**" in _text(OWNER), (
+            "the owner page must declare the projection line form"
+        )
+        templates = {path.stem for path in (ROOT / "templates" / "commands").glob("*.md")}
+        docs = {path.stem: path for path in DOCS_DIR.glob("*.md")}
+>       assert set(docs) == templates - DISCLOSED_MISSING_DOCS, (
+            "the doc set must be the template set minus the disclosed missing docs; delta: "
+            f"{sorted((set(docs) ^ (templates - DISCLOSED_MISSING_DOCS)))}"
+        )
+E       AssertionError: the doc set must be the template set minus the disclosed missing docs; delta: ['measure', 'status']
+E       assert {'agents', 'a...itution', ...} == {'agents', 'a...itution', ...}
+E         
+E         Extra items in the left set:
+E         'status'
+E         'measure'
+E         Use -v to get more diff
+
+tests/contract/test_surface_interface_declarations.py:270: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_surface_interface_declarations.py::test_docs_projection_drift
+================== 1 failed, 152 passed, 8 warnings in 7.76s ===================
+# failed-name list written: .specify/.tmp/review-repair-r1-failed-names.txt (1 entries) passes=1
+
+## baseline new-failure check
+# command: comm -13 <(sort .specify/specs/138-agent-support-rebalance/baseline-failed.txt) <(sort .specify/.tmp/review-repair-r1-failed-names.txt)
+# output: (empty)
+# new_failures=0 (baseline-failed.txt entries: 286; baseline contains tests/contract/test_surface_interface_declarations.py::test_docs_projection_drift at line 186)
+
+## mirror and command-copy checks
+## sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+rc=0
+
+## regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+rc=0

@@ -568,6 +568,121 @@ def test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes(tmp_path:
     )
 
 
+TRAVERSAL_KEY = ".claude/agents/../../../../outside"
+
+
+def _traversal_fixture(tmp_path: Path):
+    root = tmp_path / "x" / "y" / "ws"
+    _seed_canonical(root)
+    outside = tmp_path / "x" / "outside"
+    outside.write_text("# outside sentinel\n", encoding="utf-8")
+    digest = hashlib.sha256(outside.read_bytes()).hexdigest()
+    add_render_manifest_entry(root, TRAVERSAL_KEY, digest)
+    write_legacy_rendered_agent(root, ".claude/agents/legal.md")
+    return root, outside
+
+
+def test_manifest_traversal_key_is_rejected_by_plan_and_cleanup(tmp_path, capsys):
+    root, outside = _traversal_fixture(tmp_path)
+    assert (root / TRAVERSAL_KEY).resolve() == outside.resolve(), (
+        "fixture key must escape the workspace"
+    )
+    sentinel_digest = hashlib.sha256(outside.read_bytes()).hexdigest()
+
+    decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+    decision_paths = {entry["path"] for entry in decisions}
+    assert TRAVERSAL_KEY not in decision_paths
+    assert ".claude/agents/legal.md" in decision_paths
+    preserved_paths = {
+        entry["path"]
+        for entry in sc.plan_obsolete_framework_asset_preservations(root, "qodercli")
+    }
+    assert TRAVERSAL_KEY not in preserved_paths
+
+    capsys.readouterr()
+    removed, summary = _call_cleanup(root, "qodercli")
+    out = capsys.readouterr()
+
+    assert TRAVERSAL_KEY not in removed
+    assert ".claude/agents/legal.md" in removed
+    assert outside.is_file(), "cleanup removed a file outside the workspace"
+    assert hashlib.sha256(outside.read_bytes()).hexdigest() == sentinel_digest
+    assert not (root / ".claude" / "agents" / "legal.md").exists()
+    manifest = json.loads(
+        (root / ".specify" / "agents" / ".render-manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert TRAVERSAL_KEY not in manifest["entries"]
+    assert ".claude/agents/legal.md" not in manifest["entries"]
+    reported = _reported_text(summary, out.out + out.err)
+    assert TRAVERSAL_KEY in reported
+    assert "rejected" in reported and ".." in reported
+
+
+def test_migrate_rejects_manifest_traversal_key_and_keeps_legal_archive(tmp_path):
+    root = tmp_path / "x" / "y" / "ws"
+    sc.copy_local_templates(root, "codex", "sh", is_current_dir=False)
+    (root / ".specify" / "instructions.md").write_text(
+        "# Instructions\n", encoding="utf-8"
+    )
+    outside = tmp_path / "x" / "outside"
+    outside.write_text("# outside sentinel\n", encoding="utf-8")
+    digest = hashlib.sha256(outside.read_bytes()).hexdigest()
+    add_render_manifest_entry(root, TRAVERSAL_KEY, digest)
+    write_legacy_rendered_agent(root, ".claude/agents/legal.md")
+    assert (root / TRAVERSAL_KEY).resolve() == outside.resolve()
+
+    before = _tree_state(root)
+    dry_result, dry_text = _invoke_migrate(root)
+    assert dry_result.exit_code == 1, _combined_result(dry_result)
+    payload = json.loads(dry_text)
+    assert payload["mode"] == "dry-run"
+    assert _tree_state(root) == before, "dry-run must write nothing"
+
+    refused = [item for item in payload["items"] if item["target"] == TRAVERSAL_KEY]
+    assert len(refused) == 1, refused
+    assert refused[0]["disposition"] == "refuse"
+    assert refused[0]["status"] == "refused"
+    reason = refused[0].get("reason") or ""
+    assert "invalid-manifest-path" in reason and ".." in reason
+    legacy_targets = {
+        item["target"]
+        for item in payload["items"]
+        if "#plan_obsolete_framework_asset_removals:" in " ".join(item.get("evidence", []))
+    }
+    assert ".claude/agents/legal.md" in legacy_targets
+    assert TRAVERSAL_KEY not in legacy_targets
+
+    apply_result, apply_text = _invoke_migrate(root, "--apply")
+    assert apply_result.exit_code == 3, _combined_result(apply_result)
+    applied = json.loads(apply_text)
+    assert applied["outcome"] == "blocked"
+    assert outside.is_file(), "migrate removed a file outside the workspace"
+    assert hashlib.sha256(outside.read_bytes()).hexdigest() == digest
+    assert not any(
+        entry.get("path") == TRAVERSAL_KEY for entry in applied.get("archives", [])
+    )
+    archive_root = root / ".specify" / "archive" / "migrate"
+    if archive_root.exists():
+        assert not any(path.name == "outside" for path in archive_root.rglob("*"))
+    legal = next(
+        item
+        for item in applied["items"]
+        if item["target"] == ".claude/agents/legal.md"
+        and "#plan_obsolete_framework_asset_removals:" in " ".join(item.get("evidence", []))
+    )
+    assert legal["status"] == "done", legal
+    assert (root / legal["archiveTo"]).is_file()
+    manifest = json.loads(
+        (root / ".specify" / "agents" / ".render-manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert TRAVERSAL_KEY not in manifest["entries"]
+    assert ".claude/agents/legal.md" not in manifest["entries"]
+
+
 def _combined_result(result) -> str:
     return (result.output or "") + (getattr(result, "stderr", None) or "")
 

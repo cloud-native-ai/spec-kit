@@ -1844,16 +1844,15 @@ def generate_commands(
 
         if is_dsh_agent:
             dsh_frontmatter, _ = split_agent_frontmatter(file_content)
-            description = _frontmatter_scalar(dsh_frontmatter, "description")
-            if not description:
+            frontmatter_description = (
+                _frontmatter_scalar(dsh_frontmatter, "short-description")
+                or _frontmatter_scalar(dsh_frontmatter, "description")
+            )
+            if not frontmatter_description:
                 raise ValueError(
                     f"DeepSeek Harness skill bundle for stem {name!r} lacks a "
                     "'short-description' or 'description' in template frontmatter"
                 )
-            frontmatter_description = (
-                _frontmatter_scalar(dsh_frontmatter, "short-description")
-                or description
-            )
         else:
             description_match = re.search(
                 r'^description:\s*["\']?([^"\']+)["\']?', file_content, re.MULTILINE
@@ -2306,8 +2305,66 @@ def _read_render_manifest_entries(project_path: Path) -> dict:
     return entries if isinstance(entries, dict) else {}
 
 
+def _manifest_key_rejection_reason(rel) -> Optional[str]:
+    """Deterministic reason a manifest key is not a portable workspace-relative path."""
+    if not isinstance(rel, str):
+        return "key is not a string"
+    if not rel:
+        return "key is empty"
+    if "\x00" in rel:
+        return "key contains a NUL byte"
+    if "\\" in rel:
+        return "key contains a backslash separator"
+    if rel.startswith("/") or re.match(r"^[A-Za-z]:", rel):
+        return "key is an absolute path"
+    parts = rel.split("/")
+    if any(part in ("", ".") for part in parts):
+        return "key has an empty or '.' segment"
+    if any(part == ".." for part in parts):
+        return "key contains a '..' segment"
+    return None
+
+
+def _workspace_target_rejection(project_path: Path, rel) -> Optional[str]:
+    """Reason ``rel`` cannot be joined under the workspace, or None when confined."""
+    reason = _manifest_key_rejection_reason(rel)
+    if reason is not None:
+        return reason
+    root = Path(project_path)
+    target = root / rel
+    try:
+        resolved_root = root.resolve()
+        resolved_parent = target.parent.resolve()
+        resolved_parent.relative_to(resolved_root)
+    except ValueError:
+        return "path resolves outside the workspace root"
+    except (OSError, RuntimeError):
+        return "path cannot be resolved under the workspace root"
+    return None
+
+
+def _workspace_confined_target(project_path: Path, rel) -> Optional[Path]:
+    """Target under ``project_path`` when ``rel`` is safe and stays inside it."""
+    if _workspace_target_rejection(project_path, rel) is not None:
+        return None
+    return Path(project_path) / rel
+
+
 def _is_legacy_rendered_agent_path(rel: str) -> bool:
+    if _manifest_key_rejection_reason(rel) is not None:
+        return False
     return any(rel.startswith(prefix) for prefix in _LEGACY_RENDERED_AGENT_DIRS)
+
+
+def _rejected_legacy_manifest_entries(project_path: Path) -> List[dict]:
+    """Manifest keys rejected before any workspace join, with a deterministic reason."""
+    project_path = Path(project_path)
+    rejected: List[dict] = []
+    for rel in sorted(_read_render_manifest_entries(project_path)):
+        reason = _workspace_target_rejection(project_path, rel)
+        if reason is not None:
+            rejected.append({"path": rel, "reason": reason})
+    return rejected
 
 
 def _enumerate_legacy_asset_decisions(project_path: Path):
@@ -2364,7 +2421,9 @@ def _enumerate_legacy_asset_decisions(project_path: Path):
     for rel in sorted(manifest_entries):
         if not _is_legacy_rendered_agent_path(rel):
             continue
-        target = project_path / rel
+        target = _workspace_confined_target(project_path, rel)
+        if target is None:
+            continue  # rejected unsafe key: never a candidate, never removed
         if not (target.exists() or target.is_symlink()):
             continue  # stale manifest entry: cleaned silently on write paths
         if target.is_symlink() or not target.is_file():
@@ -2480,6 +2539,9 @@ def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
     kept = {}
     changed = False
     for rel, entry in entries.items():
+        if _workspace_target_rejection(project_path, rel) is not None:
+            changed = True
+            continue
         if _is_legacy_rendered_agent_path(rel):
             target = project_path / rel
             if not (target.exists() or target.is_symlink()):
@@ -2522,10 +2584,19 @@ def cleanup_obsolete_framework_assets(
     preserved = plan_obsolete_framework_asset_preservations(
         project_path, ai_assistant
     )
+    rejected = _rejected_legacy_manifest_entries(project_path)
 
     for decision in decisions:
-        target = project_path / decision["path"]
+        rel = decision["path"]
         kind = decision["kind"]
+        rejection = _workspace_target_rejection(project_path, rel)
+        if rejection is not None:
+            line = f"{rel} (rejected: {rejection})"
+            if summary is not None:
+                summary.add_attention(line)
+            console.print(escape(line), soft_wrap=True)
+            continue
+        target = project_path / rel
         if kind == "obsolete-skill-dir":
             shutil.rmtree(target, ignore_errors=True)
             removed.append(decision["path"])
@@ -2553,6 +2624,12 @@ def cleanup_obsolete_framework_assets(
         line = f"{entry['path']} ({entry['reason']})"
         if summary is not None:
             summary.add_preserved(line)
+        console.print(escape(line), soft_wrap=True)
+
+    for entry in rejected:
+        line = f"{entry['path']} (rejected: {entry['reason']})"
+        if summary is not None:
+            summary.add_attention(line)
         console.print(escape(line), soft_wrap=True)
 
     if tracker:
@@ -3994,6 +4071,8 @@ def _migrate_obsolete_decisions(ctx):
         for decision in plan_obsolete_framework_asset_removals(
             ctx.workspace, assistant
         ):
+            if _workspace_target_rejection(ctx.workspace, decision["path"]) is not None:
+                continue
             seen.setdefault(decision["path"], decision)
     return [seen[path] for path in sorted(seen)]
 
@@ -4002,6 +4081,8 @@ def _migrate_obsolete_items(ctx, dimension, kinds):
     items = []
     for decision in _migrate_obsolete_decisions(ctx):
         if decision["kind"] not in kinds:
+            continue
+        if _workspace_target_rejection(ctx.workspace, decision["path"]) is not None:
             continue
         items.append(
             MigrateItem(
@@ -4375,6 +4456,19 @@ def _migrate_plan_migration_residue(ctx):
         "migration-residue",
         ("obsolete-skill-dir", "obsolete-skill-file") + _LEGACY_ASSET_KINDS,
     )
+    for entry in _rejected_legacy_manifest_entries(ctx.workspace):
+        items.append(
+            make_refuse_item(
+                "migration-residue",
+                entry["path"],
+                current="invalid-manifest-path",
+                expected="confined workspace-relative path",
+                note=(
+                    f"{entry['reason']}; the manifest entry is neither removed "
+                    "nor archived"
+                ),
+            )
+        )
     for entry in plan_obsolete_framework_asset_preservations(
         ctx.workspace, _OFFICIAL_ASSISTANT_KEYS[0]
     ):
@@ -4811,16 +4905,42 @@ def _migrate_digest(path):
 
 
 def _migrate_archive_target(workspace, run_id, rel):
+    reason = _manifest_key_rejection_reason(run_id)
+    if reason is not None:
+        raise ValueError(f"refusing unsafe migrate run id {run_id!r}: {reason}")
+    reason = _manifest_key_rejection_reason(rel)
+    if reason is not None:
+        raise ValueError(f"refusing unsafe archive path {rel!r}: {reason}")
     parts = Path(rel).parts
     if parts and parts[0] == ".specify":
         parts = parts[1:]
-    target = Path(workspace) / ".specify" / "archive" / "migrate" / run_id
+    if not parts:
+        raise ValueError(
+            f"refusing to archive the container {rel!r} without a member path"
+        )
+    archive_root = Path(workspace) / ".specify" / "archive" / "migrate" / run_id
+    target = archive_root
     for part in parts:
         target = target / part
+    try:
+        resolved_root = archive_root.resolve()
+        resolved_target = target.resolve()
+        resolved_target.relative_to(resolved_root)
+    except ValueError:
+        raise ValueError(f"archive target escapes the archive root: {rel!r}")
+    except (OSError, RuntimeError):
+        raise ValueError(f"archive target cannot be resolved: {rel!r}")
+    if resolved_target == resolved_root:
+        raise ValueError(f"archive target collapses to the archive root: {rel!r}")
     return target
 
 
 def _migrate_archive_object(ctx, item, change):
+    rejection = _workspace_target_rejection(ctx.workspace, item.target)
+    if rejection is not None:
+        raise ValueError(
+            f"refusing to archive {item.target!r} outside the workspace: {rejection}"
+        )
     source = ctx.workspace / item.target
     if not (source.exists() or source.is_symlink()):
         raise FileNotFoundError(f"planned object missing: {item.target}")
@@ -5157,7 +5277,7 @@ def _migrate_execute_item(ctx, item):
                 ctx.archives.append(
                     _migrate_archive_object(ctx, item, change)
                 )
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         item.status = "failed"
         item.reason = f"execution failed: {exc}"
 

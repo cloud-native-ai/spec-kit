@@ -80,6 +80,12 @@ TOOL_COPY_DIRS = (
     (".hermes/commands", ".md"),
 )
 
+#: Per-tool command-copy roots that store one bundle per stem as
+#: ``<root>/speckit-<stem>/SKILL.md`` (DeepSeek Harness).
+TOOL_BUNDLE_DIRS = (
+    (".dsh/skills", "SKILL.md"),
+)
+
 #: Pre-rebalance copy trees stay readable so old client workspaces are still
 #: classified (read-only tolerance; never generated, never a support claim).
 LEGACY_SCAN_COPY_DIRS = (
@@ -304,11 +310,28 @@ def _enumerate_framework(root: Path):
     return rows, findings, roots
 
 
+def _marker_window(text: str) -> str:
+    """The leading lines that may carry the generated marker.
+
+    A flat copy carries it in the first five lines; a DeepSeek Harness bundle puts
+    the marker after its required three-field frontmatter, so the window starts
+    after the closing delimiter when the file opens with YAML frontmatter.
+    """
+    lines = text.splitlines()
+    start = 0
+    if lines and lines[0].strip() == "---":
+        for index in range(1, len(lines)):
+            if lines[index].strip() == "---":
+                start = index + 1
+                break
+    return "\n".join(lines[start:start + 5])
+
+
 def _copy_token(path: Path):
     text = _read(path)
     if text is None:
         return None
-    head = "\n".join(text.splitlines()[:5])
+    head = _marker_window(text)
     match = GEN_TOKEN_RE.search(head)
     return match.group(1) if match else None
 
@@ -348,6 +371,19 @@ def _enumerate_client(root: Path):
             stem = name[len("speckit."):]
             if suffix and stem.endswith(suffix):
                 stem = stem[: -len(suffix)]
+            copies.setdefault(stem, []).append(path)
+
+    for dir_rel, filename in TOOL_BUNDLE_DIRS:
+        base = root / dir_rel
+        if not base.is_dir():
+            continue
+        present_tool_dirs.append(dir_rel)
+        for path in sorted(base.glob(f"speckit-*/{filename}")):
+            if not path.is_file():
+                continue
+            stem = path.parent.name[len("speckit-"):]
+            if not stem:
+                continue
             copies.setdefault(stem, []).append(path)
 
     for stem in sorted(copies):

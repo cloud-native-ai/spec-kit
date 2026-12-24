@@ -392,3 +392,115 @@ def test_skills_run_intent_guard():
     run_skills = _text(ROOT / "skills" / "internal" / "run-skills" / "SKILL.md")
     for needle in ("skills/internal/", "skills/external/", "canonical", "信任边界", "runtime-mode"):
         assert needle in run_skills, f"run-skills lost its {needle!r} operational fact"
+
+
+# ---------------------------------------------------------------------------
+# Feature 138 T052 — DeepSeek Harness command-copy bundles in client mode
+# ---------------------------------------------------------------------------
+
+
+def _client_tree(tmp_path: Path) -> Path:
+    tree = tmp_path / "client"
+    (tree / ".specify" / "skills" / "alpha").mkdir(parents=True)
+    (tree / ".specify" / "skills" / "alpha" / "SKILL.md").write_text(
+        "---\nname: alpha\ndescription: fixture\nclassification: external\n---\n\n# alpha\n",
+        encoding="utf-8",
+    )
+    (tree / ".specify" / "skills" / "internal" / "beta").mkdir(parents=True)
+    (tree / ".specify" / "skills" / "internal" / "beta" / "SKILL.md").write_text(
+        "---\nname: beta\ndescription: fixture\nclassification: internal\n---\n\n# beta\n",
+        encoding="utf-8",
+    )
+    return tree
+
+
+def _dsh_bundle(tree: Path, stem: str, token) -> Path:
+    path = tree / ".dsh" / "skills" / f"speckit-{stem}" / "SKILL.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    marker = (
+        f"<!-- AUTO-GENERATED from templates/commands/{stem}.md — do not edit; "
+        "edit the source template, then run scripts/python/regen-command-copies.py"
+    )
+    if token is not None:
+        marker += f" [classification={token}]"
+    marker += " -->"
+    path.write_text(
+        "---\n"
+        f"name: speckit-{stem}\n"
+        "description: fixture bundle\n"
+        "user-invocable: true\n"
+        "---\n"
+        f"{marker}\n"
+        "Input convention: fixture line\n\nBundle body.\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def _run_engine(action: str, tree: Path):
+    return subprocess.run(
+        [sys.executable, str(ENGINE), "--action", action, "--format", "json",
+         "--repo", str(tree)],
+        capture_output=True, text=True)
+
+
+def test_client_mode_enumerates_dsh_bundles_and_marker_after_frontmatter(tmp_path):
+    tree = _client_tree(tmp_path)
+    bundle = _dsh_bundle(tree, "tasks", "external")
+
+    lines = bundle.read_text(encoding="utf-8").splitlines()
+    assert lines[5].startswith("<!-- AUTO-GENERATED"), lines
+    assert "[classification=external]" in lines[5], lines
+    assert _engine_module()._copy_token(bundle) == "external"
+
+    inventory = _run_engine("inventory", tree)
+    assert inventory.returncode == 0, inventory.stderr
+    payload = json.loads(inventory.stdout)
+    assert payload["mode"] == "client-install", payload["mode"]
+    assert ".dsh/skills" in payload["roots"], payload["roots"]
+    rows = {row["unit_id"]: row for row in payload["surfaces"]}
+    assert "/speckit.tasks" in rows, sorted(rows)
+    row = rows["/speckit.tasks"]
+    assert row["path"] == ".dsh/skills/speckit-tasks/SKILL.md", row
+    assert row["layer"] == "client-command-copy", row
+    assert row["classification"] == "external", row
+
+    check = _run_engine("check", tree)
+    assert check.returncode == 0, check.stdout + check.stderr
+    assert json.loads(check.stdout)["findings"] == []
+
+
+def test_dsh_bundle_copy_disagreement_and_missing_token_are_detected(tmp_path):
+    tree = _client_tree(tmp_path)
+    qoder = tree / ".qoder" / "commands" / "speckit.plan.md"
+    qoder.parent.mkdir(parents=True, exist_ok=True)
+    qoder.write_text(
+        "---\ndescription: plan\n---\n"
+        "<!-- AUTO-GENERATED from templates/commands/plan.md — do not edit; "
+        "edit the source template, then run scripts/python/regen-command-copies.py "
+        "[classification=external] -->\n\nBody\n",
+        encoding="utf-8",
+    )
+    _dsh_bundle(tree, "plan", "internal")
+    _dsh_bundle(tree, "tasks", None)
+
+    check = _run_engine("check", tree)
+    assert check.returncode == 1, check.stdout + check.stderr
+    payload = json.loads(check.stdout)
+    findings = payload["findings"]
+    disagreement = [
+        finding for finding in findings if finding["kind"] == "copy-disagreement"
+    ]
+    assert disagreement, [finding["kind"] for finding in findings]
+    assert disagreement[0]["surface"] == "/speckit.plan", disagreement[0]
+    detail = disagreement[0]["detail"]
+    assert ".dsh/skills/speckit-plan/SKILL.md" in detail, detail
+    assert "external" in detail and "internal" in detail, detail
+
+    missing = [
+        finding for finding in findings
+        if finding["kind"] == "missing-classification"
+        and finding["surface"] == "/speckit.tasks"
+    ]
+    assert missing, [finding["kind"] for finding in findings]
+    assert ".dsh/skills/speckit-tasks/SKILL.md" in missing[0]["detail"], missing[0]

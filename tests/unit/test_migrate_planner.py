@@ -314,6 +314,36 @@ def test_script_variant_detected_from_existing_copies(tmp_path):
     assert detect_migrate_script_variant(workspace) == "ps"
 
 
+def test_archive_target_rejects_unsafe_paths_and_keeps_legal_shape(tmp_path):
+    import specify_cli
+
+    ws = tmp_path / "ws"
+    ws.mkdir()
+    run_id = "20261110T093012Z-1a2b3c4d"
+    archive_root = ws / ".specify" / "archive" / "migrate" / run_id
+    assert specify_cli._migrate_archive_target(
+        ws, run_id, ".claude/agents/old.md"
+    ) == archive_root / ".claude/agents/old.md"
+    assert specify_cli._migrate_archive_target(
+        ws, run_id, ".specify/templates/x.md"
+    ) == archive_root / "templates/x.md"
+
+    for bad in (
+        ".claude/agents/../../../../outside",
+        "/etc/passwd",
+        ".claude\\agents\\..\\..\\outside",
+        ".claude/agents//evil.md",
+        ".claude/agents/./evil.md",
+        ".specify",
+    ):
+        with pytest.raises(ValueError):
+            specify_cli._migrate_archive_target(ws, run_id, bad)
+    with pytest.raises(ValueError):
+        specify_cli._migrate_archive_target(
+            ws, "../escape", ".claude/agents/old.md"
+        )
+
+
 def test_reference_tree_projects_assets_and_is_removed(tmp_path, monkeypatch):
     import specify_cli
 
