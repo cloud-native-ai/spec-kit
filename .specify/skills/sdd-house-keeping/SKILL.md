@@ -1,6 +1,6 @@
 ---
 name: sdd-house-keeping
-description: This skill can run periodic house-keeping on a target SDD project, including record-retention cleanup via the target project's /speckit.sanitize. Use this when the user mentions ["sdd-house-keeping", "项目管家", "house keeping", "定期维护", "清理并核对目标项目", "记录回收", "retention cleanup", "sanitize records"].
+description: "对 SDD 项目做周期性 house-keeping 与记录回收清理（speckit.sanitize）。当用户提到项目管家、定期维护、清理并核对项目时使用。"
 skill_id: "<SKILL:.specify/skills/sdd-house-keeping/SKILL.md>"
 classification: external
 ---

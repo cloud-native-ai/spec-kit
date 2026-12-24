@@ -1,6 +1,6 @@
 ---
 name: study-code
-description: 对任意 git 仓库做"减法式"源码研读——先浅拷贝并剥离工程配置、脚手架与测试用例（删除清单保留为技术栈证据），再产出代码清单与文档清单，然后深入核心概念、基本架构、组件构成与核心实现，最后生成一份**可索引**的报告（索引表 + 稳定锚点 + 证据路径），供后续追问时快速反查。Use when the user mentions "study this repo", "study-code", "深读源码", "源码研读", "strip repo", "代码清单", "文档清单", "architecture analysis", "code analysis", "UML", "UML diagram", "component diagram", "deployment diagram", "sequence diagram", "架构分析", "组件构成", "核心实现".
+description: "对 git 仓库做减法式源码研读：剥离工程脚手架，产出代码/文档清单与可索引架构报告。当用户提到深读源码、源码研读、源码分析、UML 架构图时使用。"
 skill_id: "<SKILL:.specify/skills/study-code/SKILL.md>"
 classification: external
 ---

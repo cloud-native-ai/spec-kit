@@ -1,6 +1,6 @@
 ---
 name: merge-skills
-description: This skill merges one skill into another by decomposing the source skill's content and re-expressing it in the target skill's own conventions — never a raw folder merge — so the target fully covers the source and can replace it in every scenario, then decommissions the source's independent wiring. Use this when the user mentions ["合并技能", "技能合并", "把这个技能合并到", "归并技能", "整合技能", "技能下线合并", "吸收技能", "merge skill", "merge skills", "consolidate skills", "fold skill into", "absorb skill into", "combine skills"]
+description: "将一个 skill 合并入另一个 skill：按目标技能惯例重写源技能内容并退役源技能接线。当用户提到合并技能、技能合并、吸收技能时使用。"
 skill_id: "<SKILL:.specify/skills/merge-skills/SKILL.md>"
 classification: external
 ---

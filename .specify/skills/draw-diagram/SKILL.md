@@ -1,31 +1,6 @@
 ---
 name: draw-diagram
-description: |
-  Unified front door and single home of every diagram engine: builds a semantic logical-diagram model (elements, relations, zones, layout/style/artifact/fidelity intent), then renders it through the best-fit engine layer carried inside this skill (d3js / drawio / echarts / excalidraw / mermaid / plantuml) via the routing matrix and exclusivity registry. Formerly six separate draw-* skills, merged with content preserved; the inheritance is re-verifiable via references/merge-provenance.md.
-  统一绘图入口:先语义建模,再由本技能内置的引擎层渲染;六个引擎的语法、渲染与坑位归 references/types/<engine>/ 各自承载。
-  Use when the user mentions "画图", "绘图", "画个图", "出图", "draw a diagram", "diagram", "图表",
-  "架构图", "拓扑图", "流程图", "时序图", "状态图", "类图", "ER图", "甘特", "WBS", "思维导图", "线框图",
-  "数据可视化", "复刻图", "图片重绘", or asks to draw/replicate any diagram — including a request that
-  names an engine outright: "D3", "d3.js", "data visualization", "交互式图表", "interactive chart",
-  "柱状图", "折线图", "散点图", "饼图", "力导向图", "树图", "热力图", "bar chart", "line chart",
-  "pie chart", "force graph", "treemap", "heatmap", "面积图", "area chart", "气泡图", "bubble chart",
-  "甜甜圈图", "donut chart", "数据仪表板", "dashboard", "SVG图表", "svg chart", "数据图形", "drawio",
-  "draw.io", ".drawio", "mxgraph", "mxGraphModel", "mxGraph XML", "ECharts", "Apache ECharts",
-  "数据图表", "雷达图", "仪表盘", "漏斗图", "K线图", "桑基图", "旭日图", "关系图", "状态机",
-  "state machine", "gauge", "funnel", "sankey", "仪表板", "堆叠图", "stacked chart", "环形图",
-  "平行坐标", "箱线图", "boxplot", "excalidraw", "手绘风格图", "手绘图", "手绘风", "白板图", "白板",
-  "手绘架构图", "手绘流程图", "sketch style diagram", "hand-drawn diagram", "whiteboard diagram",
-  "画个手绘风格的", "用 excalidraw 画", "excalidraw 场景", ".excalidraw 文件", "mermaid 转手绘",
-  "mermaid 转 excalidraw", "生成 excalidraw", "excalidraw 渲染", "excalidraw 出图", "mermaid",
-  "Mermaid图", "mermaid diagram", "architecture diagram", "UML图", "系统架构图", "画架构", "设计图",
-  "组件图", "部署图", "包图", "系统设计", "活动图", "用例图", "状态机图", "模块图", "交互图",
-  "sequence diagram", "class diagram", "component diagram", "deployment diagram", "activity diagram",
-  "state diagram", "use case diagram", "package diagram", "工作分解结构", "甘特图", "gantt",
-  "项目计划图", "进度图", "mindmap", "脑图", "实体关系图", "数据库设计", "数据建模", "表结构", "ERD",
-  "entity relationship", "crow's foot", "C4", "C4图", "C4模型", "context diagram",
-  "container diagram", "UI原型", "wireframe", "界面原型", "界面草图", "图片转图", "replicate diagram",
-  "读取架构图", "读图", "分析现有图", "redraw", "image to diagram", "plantuml", "JSON可视化", "JSON数据图", "json diagram", "YAML可视化",
-  "YAML显示", "yaml diagram", "配置可视化", "数据结构图", "salt", "图片转UML", "image to UML".
+description: "统一绘图入口：语义建模后经内置引擎（D3/ECharts/Mermaid/PlantUML/DrawIO/Excalidraw）渲染架构图、流程图、时序图、数据可视化等。当用户提到画图、架构图、流程图、图表、数据可视化时使用。"
 skill_id: "<SKILL:.specify/skills/draw-diagram/SKILL.md>"
 classification: external
 ---

@@ -1,7 +1,6 @@
 ---
 name: coaching-skills
-description: |
-  Coach a Skill or a slash-command (the Trainee) through one real work item: state the expected outcome and process efficiency first, faithfully record the Trainee's own execution (the Trainee runs in its declared carrier; the coach is not its super agent, does not assign it tasks, and does not interrupt or alter its flow), then after the execution ends compare the record with the expectation and hand a micro-adjustment plan to improve-skills. Use this when the user mentions ["教练", "陪练", "观察执行", "预期 vs 实际", "执行偏差", "微调建议", "coaching"], or invokes it as `coaching-skills <trainee> [<work>]`.
+description: "教练技能：对指定 Skill 或斜杠命令做真实工作项的预期 vs 实际观察记录，并给出微调建议。当用户提到教练、陪练、观察执行、执行偏差、coaching 时使用。"
 skill_id: "<SKILL:.specify/skills/coaching-skills/SKILL.md>"
 classification: external
 ---

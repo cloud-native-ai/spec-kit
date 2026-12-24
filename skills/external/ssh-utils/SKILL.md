@@ -1,16 +1,6 @@
 ---
 name: ssh-utils
-description: |
-  Run commands on remote hosts over SSH with deterministic quoting and safe
-  non-interactive defaults. Every invocation neutralizes a preset
-  `RemoteCommand` with `-o RemoteCommand=none`, streams local scripts over
-  stdin, wraps execution with `su - <user>`, and propagates remote exit codes.
-  Use when: running remote commands, pushing a local script to a remote host,
-  executing as another user in a project directory, transferring files, or
-  diagnosing SSH configuration conflicts.
-  Triggers: "ssh", "ssh-utils", "remote command", "RemoteCommand", "scp",
-  "remote host", "run on server", "su - user", "远程执行", "远程命令",
-  "ssh 远程", "登录服务器执行", "推脚本到远端", "RemoteCommand 冲突"
+description: "通过 SSH 在远端主机执行命令：确定性引用、stdin 推脚本、su 切换用户、错误码透传与文件传输。当用户提到 ssh 远程执行、远端命令、推脚本到远端时使用。"
 skill_id: "<SKILL:.specify/skills/ssh-utils/SKILL.md>"
 classification: external
 ---
