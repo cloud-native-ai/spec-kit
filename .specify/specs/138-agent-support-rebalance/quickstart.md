@@ -38,9 +38,11 @@ done
 ls .specify/.tmp/qs-138-init-qodercli/.qoder/commands | head
 ls .specify/.tmp/qs-138-init-deepseek-harness/.dsh/skills | head
 test -f .specify/.tmp/qs-138-init-deepseek-harness/.dsh/skills/speckit-plan/SKILL.md && echo DSH_BUNDLE_OK
+test -d .specify/.tmp/qs-138-init-deepseek-harness/.dsh/skills && test ! -L .specify/.tmp/qs-138-init-deepseek-harness/.dsh/skills && echo DSH_SKILLS_REAL_DIR
+for p in .specify/.tmp/qs-138-init-codex/.codex/skills .specify/.tmp/qs-138-init-hermes/.hermes/skills .specify/.tmp/qs-138-init-qodercli/.qoder/skills .specify/.tmp/qs-138-init-qoder/.qoder/skills .specify/.tmp/qs-138-init-qoder-ide/.qoder/skills; do test -L "$p" && echo "SKILLS_LINK $p"; done
 ```
 
-**期望**（route (b) 钉住于 `tests/contract/test_agent_support_set_contract.py` 与 `tests/contract/test_deepseek_harness_contract.py`）：六条 init 均退出 0；每个 key 的 folder 被创建（`.codex/`、`.qoder/`、`.dsh/`、`.hermes/`）；平文件 key 生成 `speckit.<stem>.md` 命令（Qoder 副本带 `description` frontmatter），`deepseek-harness` 生成 `.dsh/skills/speckit-<stem>/SKILL.md` 33 个目录包且 `.dsh/commands`/`.dshignore`/`.dsh/skills` symlink 不存在；`qoder`/`qoder-ide` 共享 `.qoder/commands` 与 `.qoder/skills` 链接。
+**期望**（route (b) 钉住于 `tests/contract/test_agent_support_set_contract.py`、`tests/contract/test_skills_symlink_regression.py` 与 `tests/contract/test_deepseek_harness_contract.py`）：六条 init 均退出 0；每个 key 的 folder 被创建（`.codex/`、`.qoder/`、`.dsh/`、`.hermes/`）；平文件 key 生成 `speckit.<stem>.md` 命令（Qoder 副本带 `description` frontmatter），`deepseek-harness` 生成 `.dsh/skills/speckit-<stem>/SKILL.md` 33 个目录包且 `.dsh/commands`/`.dshignore` symlink 不存在、`.dsh/skills` 为真实目录非 symlink；`qoder`/`qoder-ide` 共享 `.qoder/commands` 与 `.qoder/skills` 链接；`codex`/`hermes`/`qodercli`/`qoder`/`qoder-ide` 创建 `.codex/skills`/`.hermes/skills`/`.qoder/skills` 目录链接（由 CLI `copy_local_templates`/`ensure_specify_symlink` 按 `_SKILLS_SYMLINK_ASSISTANTS` 创建，见 C-09/R-12），`deepseek-harness` 不创建 skills 链接。
 **Teardown**：`rm -rf .specify/.tmp/qs-138-init-*`（S-10）。
 
 ## S-3 — 移除/未知 key 写入前拒绝（route (b)）
@@ -113,7 +115,7 @@ cd - >/dev/null
 
 ## S-6 — 遗留物清理/保留与 migrate 同源（route (b)）
 
-**前提**：(1) 夹具工作区含四类 legacy 候选（旧生成命令、七条期望目标 canonical symlink、`SHA-256 == a2320c…` 的 `.claudeignore`、manifest 登记且哈希未变的旧 rendered agent）、一个手改 rendered agent、一个非普通文件/指向他处的候选、一个用户文件与一个目录、以及 `.qoder/` 共享产物；(2) `specify init --here --force` 或 `specify migrate --workspace <ws> --dry-run/--apply` 可在该夹具上运行（dry-run 必须零写）；(3) 退役模板摘要来自 base `9c5b6398` 的 `templates/claudeignore-template`（已钉在 OBSOLETE-ASSET-REGISTRY）。
+**前提**：(1) 夹具工作区含四类 legacy 候选（旧生成命令、七条期望目标 canonical symlink、`SHA-256 == a2320c…` 的 `.claudeignore`、manifest 登记且哈希未变的旧 rendered agent）、候选路径上手改的 rendered agent（`manifest-hash-mismatch`）、候选路径上形态或链接目标不符项（`wrong-type` / `symlink-target-mismatch`）、一个**不在四类候选枚举路径上**的用户文件与一个非候选目录、以及 `.qoder/` 共享产物；(2) `specify init --here --force` 或 `specify migrate --workspace <ws> --dry-run/--apply` 可在该夹具上运行（dry-run 必须零写）；(3) 退役模板摘要来自 base `9c5b6398` 的 `templates/claudeignore-template`（已钉在 OBSOLETE-ASSET-REGISTRY）。
 
 ```bash
 # 夹具由 tests/contract/test_legacy_asset_cleanup_contract.py 守卫构建（见 tests/fixtures/ai_tools_support.py）；
@@ -125,7 +127,7 @@ specify migrate --workspace .specify/.tmp/qs-138-legacy --dry-run --format json;
 (cd .specify/.tmp/qs-138-legacy && specify init --here --force --ai codex --ignore-agent-tools --no-git); echo "init_rc=$?"
 ```
 
-**期望**（route (b) 钉住于 `tests/contract/test_legacy_asset_cleanup_contract.py`）：dry-run JSON items 含与 init 删除集合同源的四类 legacy kind（evidence `#plan_obsolete_framework_asset_removals:<kind>`），无写盘；apply archive-first 后 receipt 有 recover 路径；保留项（手改/形态不符/用户文件/目录）在 init 输出（`<path> (<reason>)`）与 migrate `notes`（`legacy-preserved: <path> (<reason>)`）点名且不 blocked；apply 后再次 dry-run 无 legacy 条目（preserved notes 可继续存在）；Qoder `.qoder/` 产物零触碰；二次 init 删除候选为空；目录本身保留（仅文件/symlink 被 unlink/归档）；陈旧 manifest entry 静默清理。
+**期望**（route (b) 钉住于 `tests/contract/test_legacy_asset_cleanup_contract.py`）：dry-run JSON items 含与 init 删除集合同源的四类 legacy kind（evidence `#plan_obsolete_framework_asset_removals:<kind>`），无写盘；apply archive-first 后 receipt 有 recover 路径；候选路径保留/冲突项（摘要不符/手改哈希不符/链接目标不符/形态不符，按闭集 reason）在 init 输出（`<path> (<reason>)`）与 migrate `notes`（`legacy-preserved: <path> (<reason>)`）点名且不 blocked；不在候选枚举路径的用户文件与目录零触碰且不进入报告（无候选记录、无 reason）；apply 后再次 dry-run 无 legacy 条目（preserved notes 可继续存在）；Qoder `.qoder/` 产物零触碰；二次 init 删除候选为空；目录本身保留（仅文件/symlink 被 unlink/归档）；陈旧 manifest entry 静默清理。
 **Teardown**：`rm -rf .specify/.tmp/qs-138-legacy*`（S-10；覆盖 fixture 与 init 副本）。
 
 ## S-7 — 指令别名生成、仓库自用产物与镜像（route (b)）
@@ -144,7 +146,7 @@ test -d .qoder/agents && test -L .qoder/skills && test -f QODER.md && echo QODER
 python3 scripts/python/sync-mirrors.py --check; echo "mirror_rc=$?"
 ```
 
-**期望**（route (b) 钉住于 `tests/contract/test_agent_support_set_contract.py` / `test_qoder_family_render_contract.py`）：临时项目只创建受支持别名（`AGENTS.md`/`QODER.md`/`HERMES.md`/`.qoder/project_rules.md`/`.qoder/rules/instructions.md` 及受支持 skills links），不创建 removed 别名；仓库删除路径不存在、保留路径存在；`sync-mirrors.py --check` rc 0（无 NEW drift，`shared/` 与镜像逐字节一致）；`regen-command-copies.py --check` rc 0；`.specify/instructions.md` 不含旧支持清单并含六键口径；`.qoder/agents` 39 文件无 maxTurns/color，manifest 39 entries。
+**期望**（route (b) 钉住于 `tests/contract/test_agent_support_set_contract.py` / `test_qoder_family_render_contract.py`）：临时项目只创建受支持指令别名（`AGENTS.md`/`QODER.md`/`HERMES.md`/`.qoder/project_rules.md`/`.qoder/rules/instructions.md`），不创建 removed 别名，也不创建 skills 目录链接（`generate-instructions.sh` 职责不含 skills 链接；`.codex/skills`/`.hermes/skills`/`.qoder/skills` 由 CLI `copy_local_templates`/`ensure_specify_symlink` 按 `_SKILLS_SYMLINK_ASSISTANTS` 创建，归 S-2 init 场景断言；见 C-09/R-12）；仓库删除路径不存在、保留路径存在；`sync-mirrors.py --check` rc 0（无 NEW drift，`shared/` 与镜像逐字节一致）；`regen-command-copies.py --check` rc 0；`.specify/instructions.md` 不含旧支持清单并含六键口径；`.qoder/agents` 39 文件无 maxTurns/color，manifest 39 entries。
 **Teardown**：`rm -rf .specify/.tmp/qs-138-alias-*`（S-10；覆盖守卫创建的隔离夹具）。
 
 ## S-8 — Plan 门与证据复算（route (a)，本 plan 阶段已执行）
@@ -195,12 +197,12 @@ git status --short | head -20
 | 场景 | 路线 | 覆盖 SC | 说明 |
 |---|---|---|---|
 | S-1 | (a) | SC-001, SC-011 | 基线/门/镜像只读读数 |
-| S-2 | (b) | SC-001, SC-004, SC-005 | 六键 init 产物与共享目录 |
+| S-2 | (b) | SC-001, SC-004, SC-005, SC-007 | 六键 init 产物、共享目录与 skills 链接 |
 | S-3 | (b) | SC-002, SC-005 | 拒绝/退出码/消息/零写/默认 |
 | S-4 | (b) | SC-004 | DSH bundle 精确 frontmatter/正文/幂等/coverage |
 | S-5 | (b) | SC-005, SC-006 | Qoder 共享 render/共同字段/unmapped/manifest/拒绝 |
 | S-6 | (b) | SC-003 | legacy 四类清理/保留/同源/幂等/archive-first |
-| S-7 | (b) | SC-007, SC-008 | 别名闭集/dogfooding/镜像/指令六键 |
+| S-7 | (b) | SC-007, SC-008 | 指令别名闭集（skills 链接归 S-2）/dogfooding/镜像/指令六键 |
 | S-8 | (a) | SC-001…SC-011 门 | plan 阶段确定性门与证据 |
 | S-9 | (a)/(b) | SC-011 | EAS 快照/范围闭合/结构不变量 |
 | S-10 | (a) | SC-009, SC-010 | 清理/状态/E3 预算 |

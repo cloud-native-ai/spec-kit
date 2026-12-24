@@ -187,7 +187,7 @@
 
 ### 6.4 新增守卫（4 create）
 - `tests/contract/test_agent_support_set_contract.py` — 六键闭集/顺序/profile/派生表/文件夹例外/检测；init & render-agents 拒绝/消息/exit/零写/`--ignore-agent-tools`/默认 `codex`/help/check；别名生成器闭集；sanitize/research 清单；docs 六行矩阵投影/差异表/来源表/删页/glossary 冲突；历史只读与结构不变量。
-- `tests/contract/test_legacy_asset_cleanup_contract.py` — 四类 legacy 移除/保留/排序/不依赖 key/幂等；用户文件/目录/Qoder 保留；manifest 清理/陈旧条目；init 输出与 migrate dry-run/apply archive-first/notes 同源；既有 obsolete 行为回归。
+- `tests/contract/test_legacy_asset_cleanup_contract.py` — 四类 legacy 移除/候选保留项按闭集 reason 上报/排序/不依赖 key/幂等；非候选用户文件/目录零触碰且不入报告；Qoder 保留；manifest 清理/陈旧条目；init 输出与 migrate dry-run/apply archive-first/notes 同源；既有 obsolete 行为回归。
 - `tests/contract/test_deepseek_harness_contract.py` — config/profile/init 跳过检查；`SKILL.md` 三字段/description 来源回退/非法 stem/正文 marker+固定输入说明/`$ARGUMENTS` 原样/`{ARGS}` 空串/`__AGENT__`/rewrite_paths/重复幂等；无伪造目录/ignore/symlink；arg_format None；annotated render 拒绝；coverage 100%；docs 来源/假设/原型排除。
 - `tests/contract/test_qoder_family_render_contract.py` — 三键 profile/URL/requires_cli/tier/annotated-render；共享 `.qoder/commands`；共享 `.qoder/agents` 共同字段/无 maxTurns·color/unmapped 排序去重与 distinct 报告/共享 manifest 单条/双键字节一致/交替幂等/`--ai qoder` 拒绝；folder 例外/检测三键/迁移文档/差异表。
 

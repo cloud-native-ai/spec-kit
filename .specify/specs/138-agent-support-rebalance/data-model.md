@@ -83,7 +83,7 @@
 
 - 每个输出文件恰一条 entry（workspace-relative POSIX path）；共享 `.qoder/agents` 不重复登记；`qodercli`/`qoder-ide` 渲染同一文件逐字节一致、交替/重复幂等、无虚假 backup（仅当与 manifest 记录哈希不一致即用户手改时 backup-then-refresh）。
 - `tool`/`rendered_at` 为信封字段，不计入逐字节幂等断言；渲染输出内容不含二者。
-- 当移除/归档 legacy rendered agent 时删除对应 entry；文件已不存在的陈旧 entry 在写入型 cleanup/apply 静默清理；被保留（手改/形态不符）文件的 entry 保留。
+- 当移除/归档 legacy rendered agent 时删除对应 entry；文件已不存在的陈旧 entry 在写入型 cleanup/apply 静默清理；候选路径被保留（手改/形态不符）文件的 entry 保留。
 - Repo dogfooding 现状：28 entries（`.qoder/agents/*` 28）；39 个定义文件重渲染后 39 entries（新增 11 个 unlisted observer 126…136）。
 
 ### E-07 — Legacy Artifact & Decision Report（升级遗留物与决策报告）
@@ -92,15 +92,16 @@
 
 | kind | 候选路径/条件 | 移除条件 | 保留 reason（闭集） |
 |---|---|---|---|
-| `removed-command` | `.claude/commands/speckit.<stem>.md`、`.github/prompts/speckit.<stem>.prompt.md`、`.opencode/command/speckit.<stem>.md`；`<stem>` ∈ canonical stems ∪ `_OBSOLETE_COMMANDS` | 普通文件且非 symlink | `wrong-type`（symlink/目录/非普通文件） |
+| `removed-command` | `.claude/commands/speckit.<stem>.md`、`.github/prompts/speckit.<stem>.prompt.md`、`.opencode/command/speckit.<stem>.md`；`<stem>` ∈ canonical stems ∪ `_OBSOLETE_COMMANDS` | 普通文件且非 symlink | `wrong-type`（symlink/目录/非普通文件；无内容/摘要门控） |
 | `removed-compat-symlink` | 恰七条：`CLAUDE.md`、`.claude/project_rules.md`、`.github/copilot-instructions.md`、`.opencode/instructions.md`（→ `<project>/.specify/instructions.md`）；`.github/skills`、`.claude/skills`、`.opencode/skills`（→ `<project>/.specify/skills`） | 当前为 symlink 且规范化相对目标 == 期望 canonical（悬空但指向 canonical 也计入） | `symlink-target-mismatch`（symlink 他处）、`wrong-type`（非 symlink 存在） |
 | `removed-ignore-file` | `<project>/.claudeignore` | 普通文件非 symlink 且 SHA-256 == `a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8`（base `9c5b6398` `templates/claudeignore-template` 机械复算） | `digest-mismatch`（内容不同）、`wrong-type`（symlink/目录） |
 | `removed-rendered-agent` | manifest entries 中路径位于 `.claude/agents/`、`.github/agents/`、`.opencode/agents/` | 普通文件非 symlink 且 SHA-256 == manifest entry hash | `manifest-hash-mismatch`（手改）、`wrong-type`（symlink/非普通文件）；文件已不存在→陈旧 entry 静默清理 |
 
 **记录形态**：
 - 移除候选：`{"path": <workspace-relative POSIX>, "kind": <四值之一>}`，按 `(path, kind)` 升序；新增 legacy 候选不依赖当前 `ai_assistant`。
-- 保留/冲突：`{"path": ..., "reason": <digest-mismatch|manifest-hash-mismatch|symlink-target-mismatch|wrong-type>}`，按 `(path, reason)` 升序。
+- 保留/冲突（仅四类候选路径/类别中未通过各自门控的存在项）：`{"path": ..., "reason": <digest-mismatch|manifest-hash-mismatch|symlink-target-mismatch|wrong-type>}`，按 `(path, reason)` 升序。
 - 两列表由同一内部枚举派生；`plan_obsolete_framework_asset_removals` 返回移除列表（沿用既有 obsolete kinds + 新 legacy kinds）；`plan_obsolete_framework_asset_preservations` 返回保留列表。
+- 候选枚举之外的范围：四类枚举候选路径之外的任意用户文件与目录（如 `.claude/settings.local.json`、自定义命令文件、容器目录）MUST NOT 被枚举、删除或上报（零触碰、保留/冲突报告零条目；无 reason 可报）。保留/冲突报告仅覆盖候选路径/类别未过门控项：`removed-command` 仅形态门控（无内容/摘要门控，按 FR-005(1) 精确路径普通文件视为框架自产）；`removed-ignore-file` 内容门控为 `digest-mismatch`；`removed-rendered-agent` 哈希门控为 `manifest-hash-mismatch`；`removed-compat-symlink` 目标门控为 `symlink-target-mismatch`。
 
 ### E-08 — Obsolete Asset Registry Constants（遗留物注册表常量）
 
@@ -153,8 +154,8 @@ closed set（FR-014）：
 | I-05 | DSH 命令表面仅为 `.dsh/skills/speckit-<stem>/SKILL.md` 目录包；frontmatter 恰三字段；description 来源唯一；正文 `$ARGUMENTS` 原样 + 固定说明；无伪造 `.dsh/commands`/`.dshignore`/`.dsh/skills` link；arg_format None；重复生成逐字节幂等；coverage 100% | FR-007, FR-008, SC-004 |
 | I-06 | Qoder `qodercli`/`qoder-ide` 共享 `.qoder/agents` 渲染仅共同字段 `name`/`description`/`model`/`tools`/`skills`；`maxTurns`/`color` 不写入并计 unmapped；unmapped 键名排序去重报告；双键输出逐字节一致、交替/重复幂等、manifest 每文件一条 | FR-010, FR-011, SC-005 |
 | I-07 | `render-agents` 合法值恰 `{qodercli,qoder-ide}`；`qoder`/`codex`/`hermes`/`deepseek-harness` 以及 removed/unknown 以 BadParameter exit 2 拒绝且零写；`render_agents_for_tool` 仅对 supported annotated 零统计跳过；unknown 抛错 | FR-004, FR-007, FR-010, FR-011, SC-002, SC-004 |
-| I-08 | 遗留物候选恰为 E-07 四类枚举；移除列表 `{path,kind}` 与保留列表 `{path,reason}` 按路径确定性排序且不依赖 ai_assistant；目录、用户文件、手改/形态不符文件一律保留并上报；Qoder 共享面零触碰 | FR-005, SC-003 |
-| I-09 | init 与 migrate 共用同一决策函数；migrate dry-run 零写、apply archive-first、保留项非阻塞点名（path+reason）、幂等；既有 obsolete 资产范围/语义不变 | FR-005, SC-003 |
+| I-08 | 遗留物候选恰为 E-07 四类枚举；移除列表 `{path,kind}` 与保留列表 `{path,reason}` 按路径确定性排序且不依赖 ai_assistant；候选路径未过各自门控项（摘要不符/清单哈希不符/链接目标不符/形态不符）一律保留并按闭集 reason 上报；枚举候选之外的用户文件/目录零触碰且不进入报告；Qoder 共享面零触碰 | FR-005, SC-003 |
+| I-09 | init 与 migrate 共用同一决策函数；migrate dry-run 零写、apply archive-first、候选保留项非阻塞点名（path+reason）、幂等；既有 obsolete 资产范围/语义不变 | FR-005, SC-003 |
 | I-10 | 指令别名闭集仅含受支持面（E-09）；旧别名不创建/不期望；sanitize/research 清单同步；别名目标为 canonical `.specify/instructions.md` / `.specify/skills` | FR-014, SC-007 |
 | I-11 | 仓库 dogfooding 删除集仅框架自产旧产品产物；保留 `.claude/settings.local.json`/`.qoder/settings.local.json`/Qoder 产物/受支持根别名；`.qoder/agents` 重渲染无旧字段且 manifest 完整；`.specify/instructions.md` 六键口径；镜像零漂移且不手改 | FR-015, SC-007 |
 | I-12 | 文档矩阵恰六行且按官方顺序，列齐全；每篇 per-tool 页产品事实均带官方来源 URL 与 2026-12-24 日期或 Assumption；Qoder 差异表/DSH 来源假设表存在并带来源日期；被移除产品页/模板/资产/测试专用文件删除；历史 dated 文档未改；glossary 用户词条不静默覆盖 | FR-009, FR-016, FR-022, SC-008 |
@@ -174,9 +175,9 @@ closed set（FR-014）：
 | V-05 | 默认项与 help/check：`_OFFICIAL_ASSISTANT_KEYS[0]=="codex"`；select_with_arrows default; `specify check` 输出仅六键；`--ai` help 不含 removed 键 | 守卫 | FR-002, FR-004, SC-002 |
 | V-06 | DSH 生成 bundle：每个 canonical stem 生成 `.dsh/skills/speckit-<stem>/SKILL.md`；frontmatter 恰 3 字段且 description 来自 short-description/description；非法 stem 失败；正文 marker+输入说明+`$ARGUMENTS` 原样；`{ARGS}` 空串；`__AGENT__` deepseek-harness；重复生成字节一致；无 `.dsh/commands`/`.dshignore`/`.dsh/skills`；coverage 100% | 守卫 + 夹具 | FR-007, FR-008, SC-004 |
 | V-07 | Qoder 共享 render：源 metadata 含 user-invocable/disable-model-invocation/run-turn-budget/display-color 时 qodercli/qoder-ide 输出不含 maxTurns/color/对应字段；`stats["unmapped"][slug]` 排序去重键名；CLI/init 输出 distinct 键名；退出 0；双键输出字节一致；重复/交替无新增 backup；manifest 每文件一条 | 守卫 | FR-011, SC-005 |
-| V-08 | 遗留物枚举：构造四类候选 + 保留冲突项夹具，断言 removals 排序 `{path,kind}` 四 kind、preserved 排序 `{path,reason}` 四 reason、不存在/陈旧 manifest entry 清理、Qoder 共享面无候选 | 守卫 | FR-005, SC-003 |
-| V-09 | init/migrate 同源与幂等：同一夹具上 init 删除集合 == migrate dry-run 计划集合（legacy 四类，archive-first）；apply 后 dry-run clean；二次 init removed 空；保留项持续上报且不 blocked；migrate 无 detected surface 时 legacy 仍产生 | 守卫 + 集成 | FR-005, SC-003 |
-| V-10 | 别名闭集：临时项目运行 generate-instructions，恰创建受支持别名、不创建 removed 别名；sanitize COMPAT 期望/research 排除清单等于 E-09；broken-symlink 检查按新清单工作 | 守卫 | FR-014, SC-007 |
+| V-08 | 遗留物枚举：构造四类候选 + 候选保留冲突项 + 非候选用户文件/目录夹具，断言 removals 排序 `{path,kind}` 四 kind、preserved 排序 `{path,reason}` 四 reason 且仅覆盖候选路径未过门控项（非候选用户文件/目录零触碰且不入报告）、不存在/陈旧 manifest entry 清理、Qoder 共享面无候选 | 守卫 | FR-005, SC-003 |
+| V-09 | init/migrate 同源与幂等：同一夹具上 init 删除集合 == migrate dry-run 计划集合（legacy 四类，archive-first）；apply 后 dry-run clean；二次 init removed 空；候选保留项持续上报且不 blocked（非候选用户文件/目录不变且不入报告）；migrate 无 detected surface 时 legacy 仍产生 | 守卫 + 集成 | FR-005, SC-003 |
+| V-10 | 别名闭集：临时项目运行 generate-instructions，恰创建受支持指令别名、不创建 removed 别名、不创建 skills 目录链接（`_SKILLS_SYMLINK_ASSISTANTS` 链接由 CLI 创建）；sanitize COMPAT 期望/research 排除清单等于 E-09；broken-symlink 检查按新清单工作 | 守卫 | FR-014, SC-007 |
 | V-11 | 仓库 dogfooding：被移除路径不存在；保留路径存在；`.qoder/agents` 39 文件无 maxTurns/color 且 manifest entries 覆盖全部；`.specify/instructions.md` 六键；镜像 `sync-mirrors --check` rc0；无旧 alias 符号链接 | 守卫 + 仓库检查 | FR-015, SC-007 |
 | V-12 | 文档投影：矩阵六行顺序/列与 owner 对照；全部 per-tool 页事实来源/日期（2026-12-24）或 Assumption 标记断言；差异表/DSH 来源假设表关键事实断言；被移除 pages 不存在；新增 pages 存在；glossary user 词条未被改写且冲突证据存在 | 守卫 | FR-009, FR-016, FR-022, SC-008 |
 | V-13 | 历史只读：`git diff 9c5b6398 -- .specify/specs/<旧编号> .specify/archive .specify/history .specify/session .specify/knowledge docs/reference/history` 对历史既有路径为空（排除本 spec 子树与允许的 wrap-up 记录新增类；session/knowledge 仅允许本线新建的 wrap-up 记录，既有历史文件不得修改）；features 既有行状态未变 | 证据/守卫 | FR-006, FR-021, SC-002, SC-010 |
@@ -199,7 +200,7 @@ closed set（FR-014）：
 | 输入 | 校验前 | 校验后/结果 | 副作用 |
 |---|---|---|---|
 | `init --ai <removed/unknown>` | 解析项目路径 | exit 1，消息含输入+removed/unknown+六键 | 零文件系统写（不创建目标目录/不复制/不建分支/不查 CLI）；`--ignore-agent-tools` 同 |
-| `init --ai <valid six>` | 通过校验 | 按 profile：requires_cli 检查（或跳过）→ 模板/命令/指令/ignore/skills link/渲染（render 模式）→ 清理 obsolete + legacy 报告 → 写 source stamp | 正常写入；不触碰目录外的用户文件；保留项非阻塞上报 |
+| `init --ai <valid six>` | 通过校验 | 按 profile：requires_cli 检查（或跳过）→ 模板/命令/指令/ignore/skills link/渲染（render 模式）→ 清理 obsolete + legacy 报告 → 写 source stamp | 正常写入；不触碰目录外的用户文件；候选保留项非阻塞上报 |
 | `render-agents --ai <removed/unknown/annotated>` | — | exit 2 BadParameter 消息含输入+原因+六键+合法 render | 零写；不创建 `.qoder/agents` |
 | `render-agents --ai qodercli|qoder-ide` | — | 成功渲染 `.qoder/agents/{slug}.agent.md`，unmapped + distinct 键名报告，exit 0 | 仅写目标/清单/必要时 backup；幂等 |
 | `copy_local_templates(unknown)` | — | KeyError 前抛 | 零 mkdir/复制 |
@@ -208,10 +209,10 @@ closed set（FR-014）：
 
 ### S3 — legacy cleanup / migrate 状态转换
 
-- 候选判定：路径存在且满足移除条件 → `removal`；存在但不满足 → `preserved(reason)`；不存在 → 无记录（manifest entry 存在且文件不存在 → 陈旧条目清理）。
-- init：仅 `unlink` 文件/symlink，永不删除目录/用户文件/Qoder 表面；输出 preserved 行；二次运行 removals 为空。
-- migrate dry-run：同一决策集生成 `archive` items（dimension `migration-residue` 等），不写盘；preserved 进 `notes`；无 detected surface 仍产出 legacy 候选。
-- migrate apply：archive-first（记录 recover 路径），移除 manifest entries；保留项不 blocked；apply 后 dry-run 无 legacy item（preserved 仍上报/或按 notes 保留）。
+- 候选判定：候选路径存在且满足移除条件 → `removal`；候选路径存在但不满足 → `preserved(reason)`；不存在 → 无记录（manifest entry 存在且文件不存在 → 陈旧条目清理）；非候选路径的用户文件/目录不进入候选枚举（零触碰、零报告）。
+- init：仅 `unlink` 文件/symlink，永不删除目录/候选路径之外的用户文件/Qoder 表面；输出候选 preserved 行；二次运行 removals 为空。
+- migrate dry-run：同一决策集生成 `archive` items（dimension `migration-residue` 等），不写盘；候选 preserved 进 `notes`；无 detected surface 仍产出 legacy 候选。
+- migrate apply：archive-first（记录 recover 路径），移除 manifest entries；候选保留项不 blocked；apply 后 dry-run 无 legacy item（候选 preserved 仍上报/或按 notes 保留）。
 - 幂等：重复执行同一候选集结果稳定、无重复条目；排序确定。
 
 ## FR / SC 对应（摘要）
