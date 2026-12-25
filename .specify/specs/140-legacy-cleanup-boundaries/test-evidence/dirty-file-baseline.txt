@@ -1,0 +1,6 @@
+# Dirty-file baseline — 140-legacy-cleanup-boundaries requirements stage (2026-12-25)
+base_sha=4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+initial_git_status_porcelain_lines=0
+initial_git_status_porcelain=(empty)
+spec_dir_before=absent (.specify/specs/140-legacy-cleanup-boundaries did not exist)
+features_140_before=absent (.specify/features/140-legacy-cleanup-boundaries.md did not exist)

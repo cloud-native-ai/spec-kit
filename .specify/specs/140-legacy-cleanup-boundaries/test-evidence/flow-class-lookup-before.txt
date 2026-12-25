@@ -1,0 +1,15 @@
+# flow-class lookup BEFORE declaration — Feature 140 requirements stage (2026-12-25)
+# Brief pre-dispatch reading (requirements.md did not exist yet): flow_class=null; source=default; marker=null; error=owner-unavailable (degraded observation; existing execution-class gate set kept).
+# After scaffold, the template placeholder occupies the declaration line, so the lookup reports an author-input error (exit 1). This is the unedited scaffold state, not a final author error.
+
+command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:140-legacy-cleanup-boundaries"
+--- stdout+stderr ---
+declaration-malformed: .specify/specs/140-legacy-cleanup-boundaries/requirements.md:10 carries '**Flow Class**: [FLOW CLASS]', the field must read exactly `**Flow Class**: <class>` — half-width colon, one space, no trailing whitespace, no inline comment
+unit_id: spec:140-legacy-cleanup-boundaries
+flow_class: null
+flow_type: null
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=1

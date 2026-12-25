@@ -1,0 +1,17 @@
+# scaffold record — 2026-12-25 (requirements stage, fixed identity 140)
+# live worktree check: current branch 140-legacy-cleanup-boundaries exists locally; the script's branch-scan counts top-level local branch names, so running in the live worktree would derive HIGHEST=140 -> NEXT=141 and attempt git checkout -b 141-legacy-cleanup-boundaries, conflicting with fixed identity 140 and the no-branch-switch constraint.
+# correction: script executed in a branch-free sandbox view (no .git) whose .specify/specs contains one placeholder dir 139-placeholder, making max spec number 139 -> NEXT=140; --short-name legacy-cleanup-boundaries carried the fixed slug.
+# command: bash .specify/scripts/bash/create-new-requirements.sh --json --short-name legacy-cleanup-boundaries (cwd=sandbox .specify root, stdin=exact commission payload, no .git)
+--- stdout+stderr ---
+{"BRANCH_NAME":"140-legacy-cleanup-boundaries","SPEC_FILE":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries/.specify/.tmp/sdd-loop/tmp/140-legacy-cleanup-boundaries/scaffold-140-sandbox/.specify/specs/140-legacy-cleanup-boundaries/requirements.md","FEATURE_NUM":"140"}
+[specify] Warning: Git repository not detected; skipped branch creation for 140-legacy-cleanup-boundaries
+rc=0
+--- payload ---
+payload_chars=100
+payload_bytes=202
+payload_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+--- placement ---
+generated_spec_file_inside_sandbox=.specify/specs/140-legacy-cleanup-boundaries/requirements.md
+copied_to=.specify/specs/140-legacy-cleanup-boundaries/requirements.md
+fixed_identity_correction=applied (script ran in sandbox with max spec number 139 -> FEATURE_NUM 140; BRANCH_NAME 140-legacy-cleanup-boundaries; no branch created or switched; sandbox is gitignored scratch under .specify/.tmp/)
+sandbox_cleanup=removed after copy

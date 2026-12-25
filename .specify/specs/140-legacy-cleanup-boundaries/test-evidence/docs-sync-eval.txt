@@ -1,0 +1,5 @@
+# docs-sync evaluation — 140-legacy-cleanup-boundaries (requirements stage, 2026-12-25)
+# Evaluated per .specify/shared/workflow/docs-step.md
+conclusion: 无需记录 (no product docs changed at requirements stage)
+details: requirements stage wrote only .specify/specs/140-legacy-cleanup-boundaries/{requirements.md,checklists/requirements.md,test-evidence/*} and the two lifecycle carrier notes (.specify/features.md, .specify/features/140-legacy-cleanup-boundaries.md); no docs/ page, template, command, skill or script was changed, so no docs update is required at this stage. Downstream plan Fact Impact Sweep / implement docs sync will cover any affected upgrade/migrate documentation.
+product_docs_change_required: no

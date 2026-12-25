@@ -1,0 +1,55 @@
+# Historical verification — 140-legacy-cleanup-boundaries requirements stage (2026-12-25)
+# All readings read-only from local git objects in this worktree; dated record.
+slug_roster_source=all-history union of agents/templates/*.agent.md
+slug_roster_count=28
+slug_roster=knowledge-manager,module-designer,qa-engineer,reporter,requirements-analyst,sdd-analysis-worker,sdd-checklist-worker,sdd-clarify-analyzer,sdd-debt-fixer,sdd-debt-governor,sdd-executor,sdd-implement-coordinator,sdd-implement-executor,sdd-observer,sdd-plan-coordinator,sdd-plan-executor,sdd-requirement-analyzer,sdd-review-coordinator,sdd-review-executor,sdd-stage-integrator,sdd-stage-verifier,sdd-task-coordinator,sdd-task-executor,skill-verifier,structure-adjuster,system-designer,test-engineer,ux-analyst
+slug_roster_matches_brief=True
+9c5b_.claude/agents_file_count=25
+9c5b_.claude/agents_name_samples=['.claude/agents/dogfood-executor.md', '.claude/agents/framework-engineer.md', '.claude/agents/reporter.md']
+9c5b_.github/agents_file_count=25
+9c5b_.github/agents_name_samples=['.github/agents/dogfood-executor.agent.md', '.github/agents/framework-engineer.agent.md', '.github/agents/reporter.agent.md']
+9c5b_.opencode/agents_file_count=25
+9c5b_.opencode/agents_name_samples=['.opencode/agents/dogfood-executor.md', '.opencode/agents/framework-engineer.md', '.opencode/agents/reporter.md']
+9c5b_render_manifest_entries=28
+9c5b_render_manifest_removed_dir_entries=0
+9c5b_render_manifest_top_dirs=['.qoder/agents']
+0d7519521_date=2026-11-26
+0d7519521_manifest_numstat=5	305	.specify/agents/.render-manifest.json
+0d7519521_removed_lines=302
+claudeignore_base_9c5b_sha256=a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8 bytes=822
+claudeignore_initial_pre_45d2_sha256=b3f7e23d845c38f47a4fc92b62ce5393a7f86e72b85048e624c096ac608cdb55 bytes=562
+copilotignore_a3052a81d_sha256=c6e084bf6a2e5959e86ccfd53adee5ad0376e2480743f5130ea3163247295590 bytes=472
+copilotignore_67d96a5c7_sha256=d8649c3f2027ba42c66152d1a8b673db018c1e79971be72952274cf518ff8c04 bytes=479
+claudeignore_all_history_distinct_digests=['a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8', 'b3f7e23d845c38f47a4fc92b62ce5393a7f86e72b85048e624c096ac608cdb55']
+copilotignore_all_history_distinct_digests=['c6e084bf6a2e5959e86ccfd53adee5ad0376e2480743f5130ea3163247295590', 'd8649c3f2027ba42c66152d1a8b673db018c1e79971be72952274cf518ff8c04']
+commit 29cfe0f4b = 29cfe0f4b 2026-05-14 add support for claude code
+commit 45d2ffdd9 = 45d2ffdd9 2026-11-25 feat(105-runtime-store-layout): land P3 memory/injection preservation and tools domain (T017–T024)
+commit a3052a81d = a3052a81d 2025-10-30 feat(copilot): add prompts, instructions, and ignore for Spec Kit
+commit 67d96a5c7 = 67d96a5c7 2026-01-29 add skills
+commit 9c5b6398f = 9c5b6398f 2026-12-24 update
+commit 5b3773f89 = 5b3773f89 2026-08-14 feat(agents): per-tool render pipeline replaces symlink distribution (040 US3)
+5b3773f89_parent_has_ensure_per_file_agent_links=True
+5b3773f89_parent_has_whole_dir_symlink_migration=True
+5b3773f89_parent_links_templates_instances=True
+# current code anchors (src/specify_cli/__init__.py)
+# OBSOLETE-ASSET-REGISTRY:START -> [791]
+# OBSOLETE-ASSET-REGISTRY:END -> [946]
+def _enumerate_legacy_asset_decisions -> [2370]
+def plan_obsolete_framework_asset_removals -> [2447]
+def plan_obsolete_framework_asset_preservations -> [2514]
+def _prune_stale_legacy_render_manifest -> [2526]
+def cleanup_obsolete_framework_assets -> [2560]
+def _migrate_obsolete_decisions -> [4066]
+def _migrate_obsolete_items -> [4080]
+def _migrate_plan_migration_residue -> [4444]
+def _migrate_store_prune_empty_dirs -> [4609]
+def _migrate_archive_object -> [4938]
+def _migrate_execute_item -> [5238]
+_LEGACY_ASSET_KINDS = ( -> [2267]
+_OBSOLETE_CLAUDEIGNORE_SHA256 = ( -> [936]
+_LEGACY_RENDERED_AGENT_DIRS = ( -> [941]
+_LEGACY_COMPAT_SYMLINKS = { -> [925]
+current_legacy_kinds=removed-command,removed-compat-symlink,removed-ignore-file,removed-rendered-agent
+current_obsolete_claudeignore_digest_count=1
+current_reason_literals=digest-mismatch,manifest-hash-mismatch,symlink-target-mismatch,wrong-type
+current_cleanup_legacy_branch=target.unlink() only (no directory prune)

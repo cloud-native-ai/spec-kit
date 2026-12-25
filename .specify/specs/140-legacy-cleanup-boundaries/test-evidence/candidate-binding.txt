@@ -1,0 +1,10 @@
+# Candidate binding — 140-legacy-cleanup-boundaries (requirements stage, 2026-12-25)
+features_md_data_rows=133
+total_features_line=**Total Features**: 133
+max_feature_id=139
+feature_140_present=False
+feature_114=('114', 'Driver Stability Hardening（驱动流程稳定性加固）', 'Ready for Review', '.specify/features/114-driver-stability-hardening.md', '.specify/specs/114-driver-stability-hardening/requirements.md')
+feature_138=('138', 'Agent Support Rebalance（代理支持集再平衡）', 'Ready for Review', '.specify/features/138-agent-support-rebalance.md', '.specify/specs/138-agent-support-rebalance/requirements.md')
+feature_139=('139', 'Efficiency Retrospective（效率回顾）', 'Ready for Review', '.specify/features/139-efficiency-retrospective.md', '.specify/specs/139-efficiency-retrospective/requirements.md')
+reuse_first_decision=new standalone Feature 140 (fixed identity per brief)
+reuse_first_basis=No existing Feature owns the four legacy cleanup boundary extensions (unregistered/legacy-distributed removed-product agent residue, empty-dir prune to removed product root, historical claudeignore digest set, copilotignore + plain-file compat aliases); Feature 138 remains the predecessor whose four-kind cleanup contract 140 extends and whose FR-005 directory clause 140 supersedes; binding 140 into 138 would overload a Ready-for-Review feature and blur the explicit supersession; Feature 114 is driver stability, unrelated.
