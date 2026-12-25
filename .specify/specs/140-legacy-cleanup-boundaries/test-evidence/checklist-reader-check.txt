@@ -1,0 +1,5 @@
+doc-consistency-check: verify
+checked_at: 2026-12-25T08:36:30Z
+faces: reader=pass
+files_scanned: 1
+findings: 0

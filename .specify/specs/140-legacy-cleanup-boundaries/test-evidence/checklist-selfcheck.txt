@@ -1,0 +1,6 @@
+items=60 contiguous_unique=True range=CHK001..CHK060
+fr_total=24 fr_referenced=24 fr_missing=[]
+sc_total=10 sc_referenced=10 sc_missing=[]
+edge_anchor_items=15 us_anchors=[] section_anchors=['138 FR-005 取代边界', 'Assumptions', 'Clarifications', 'Execution Premises', 'Ignore 文件与兼容别名', 'Open Questions', 'Related Feature', 'Removed-product agent 目录：路径模式与判定优先级', 'Requirements', 'Success Criteria', '保留原因（reason）封闭集', '候选类型（kind）封闭集', '框架 Agent 模板名册', '清理边界模型', '空目录安全 prune 规则']
+forbidden_leading_hits=[]
+dimension_tag_missing=[]

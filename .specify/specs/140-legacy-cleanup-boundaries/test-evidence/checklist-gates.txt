@@ -1,0 +1,72 @@
+# Deterministic gates — 140-legacy-cleanup-boundaries (checklist stage)
+# Date: 2026-12-25 · stage: checklist · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+# stage_base: 167003a9a94a18770dd064b72479658d6e7314da (U4 tasks records checkpoint 04)
+# feature base: 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+# plan commit: 2b81f3339 (approved baseline)
+# Test budget: docs-only stage (new dated checklist + stage evidence + wrap-up records) — E3 status=not-run-docs-only (test-evidence/checklist.jsonl); no pytest run, no --full.
+# plan-owned artifacts: zero changes (PLAN-EDIT: none)
+
+## 1. validate-checklist
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md --requirements .specify/specs/140-legacy-cleanup-boundaries/requirements.md --json
+# full JSON payload in test-evidence/checklist-validator-requirements-quality-2026-12-25.json
+status=ok errors=0 warnings=0 scanned: lines=107 items=60 traceable=60 ratio=1.0
+checks: chk-contiguous=pass(0) traceability=pass(0) forbidden-leading=pass(0) file-line=pass(0) soft-cap=pass(0)
+rc=0
+
+## 2. validate-requirements (0/0 recheck)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/140-legacy-cleanup-boundaries/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 414 lines, 34 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0
+# full output in test-evidence/checklist-requirements-validator.txt
+
+## 3. flow-class-check lookup (read once at stage start, saved in test-evidence/checklist-flow-class.txt)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:140-legacy-cleanup-boundaries"
+unit_id: spec:140-legacy-cleanup-boundaries
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## 4. doc-consistency-check reader face
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md
+doc-consistency-check: verify
+checked_at: 2026-12-25T08:36:30Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+# full output in test-evidence/checklist-reader-check.txt
+
+## 5. checklist self-check
+items=60 contiguous_unique=True range=CHK001..CHK060
+fr_total=24 fr_referenced=24 fr_missing=[]
+sc_total=10 sc_referenced=10 sc_missing=[]
+edge_anchor_items=15 us_anchors=[] section_anchors=15
+forbidden_leading_hits=[]
+dimension_tag_missing=[]
+rc=0
+# full output in test-evidence/checklist-selfcheck.txt
+
+## 6. mirror / command-copy consistency
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok templates/ == .specify/templates/ (22 files, byte-identical); skills/external/ == .specify/skills/ (540); skills/internal/ == .specify/skills/internal/ (163); agents/ == .specify/agents/templates/ (20); scripts/ == .specify/scripts/ (148); shared/ == .specify/shared/ (153)
+rc=0
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+rc=0
+
+## 7. E3
+test-evidence/checklist.jsonl: status=not-run-docs-only (stage_base=167003a9a94a18770dd064b72479658d6e7314da); no test suite run; --full not used
