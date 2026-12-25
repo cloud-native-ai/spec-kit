@@ -1,0 +1,29 @@
+# T056 — close-out receipt record (implement pkg6)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+
+receipt_path=.specify/retention/closeout/20261225T124259Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-implement.md
+receipt_written_at=20261225T124259Z
+unit_id=skill:implement-feature
+run_id=r20261225T072425Z-140a
+stage=implement
+candidate_close_out_tree_C=38eb8139a7caa3e1dc732ae6a18c05fbc128844b
+close_out_commit=this commit (first parent = CLOSURE_READING_COMMIT 38eb8139a7caa3e1dc732ae6a18c05fbc128844b)
+closure_reading_payload=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict.json
+closure_reading_verdict=accept
+closure_reading_claimed_status=Planned
+closure_reading_exit_code=0
+stage_evidence_index=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/stage-evidence-index.md
+
+## Covered records (all committed once by the single close-out commit)
+record=Run Determination :: .specify/session/20261225T124222Z-run-determination-skill-implement-feature-r20261225t072425z.md :: action=committed(new)
+record=Exec Quant :: .specify/exec-quant/records/20261225T124225099077Z-b1a01251.json :: action=committed(new)
+record=Feedback :: .specify/feedback/20261225T124229Z-skill-implement-feature.md :: action=committed(new)
+record=Close-out receipt :: .specify/retention/closeout/20261225T124259Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-implement.md :: action=committed(new)
+record=T056 receipt record :: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/close-out-receipt.txt :: action=committed(new)
+
+## Carrier flip (same single close-out commit)
+carrier_1=.specify/features.md (140 row Planned → Implemented; Last Updated header + 140 row note updated; Total Features 134; other rows/statuses untouched: 138/139/114 Ready for Review)
+carrier_2=.specify/features/140-legacy-cleanup-boundaries.md (Status Planned → Implemented; Last Updated updated; implement Status Tracking row appended)
+
+## Post-close-out (follow-up commit)
+closure_verdict_rerun_pending_in=test-evidence/closure-verdict-rerun.json + verification.md GATE-7 + implement-gates.txt GATE-7 + verification.md post-close-out containment reading
