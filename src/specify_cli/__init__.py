@@ -2856,6 +2856,34 @@ def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
     return True
 
 
+def _prune_legacy_empty_ancestors(project_path: Path, disposed_paths) -> None:
+    """Remove empty ancestors of successfully disposed legacy candidates."""
+    project_path = Path(project_path)
+    ancestors: Set[str] = set()
+    for rel in sorted({path for path in disposed_paths if path}):
+        for parent in Path(rel).parents:
+            parent_rel = parent.as_posix()
+            if parent_rel in ("", "."):
+                continue
+            if Path(parent_rel).parts[0] not in _LEGACY_PRODUCT_ROOT_DIRS:
+                continue
+            if not _ancestors_are_real_dirs(project_path, parent_rel):
+                continue
+            ancestors.add(parent_rel)
+    ordered = sorted(
+        ancestors, key=lambda rel: (-len(Path(rel).parts), rel)
+    )
+    for rel in ordered:
+        target = project_path / rel
+        st = _lstat_or_none(target)
+        if st is None or not stat.S_ISDIR(st.st_mode):
+            continue
+        try:
+            os.rmdir(target)
+        except OSError:
+            continue
+
+
 def cleanup_obsolete_framework_assets(
     project_path: Path,
     ai_assistant: str,
@@ -2878,6 +2906,7 @@ def cleanup_obsolete_framework_assets(
     Returns the list of removed paths (relative to ``project_path``) for reporting.
     """
     removed: List[str] = []
+    disposed_legacy: List[str] = []
     project_path = Path(project_path)
     decisions = plan_obsolete_framework_asset_removals(project_path, ai_assistant)
     preserved = plan_obsolete_framework_asset_preservations(
@@ -2913,11 +2942,13 @@ def cleanup_obsolete_framework_assets(
         elif kind in _LEGACY_ASSET_KINDS:
             target.unlink()
             removed.append(decision["path"])
+            disposed_legacy.append(decision["path"])
         else:  # obsolete-template / obsolete-command / obsolete-command-template
             target.unlink()
             removed.append(decision["path"])
 
     _prune_stale_legacy_render_manifest(project_path)
+    _prune_legacy_empty_ancestors(project_path, disposed_legacy)
 
     for entry in preserved:
         line = f"{entry['path']} ({entry['reason']})"
@@ -3101,6 +3132,7 @@ def copy_local_templates(
     script_type: str,
     is_current_dir: bool = False,
     tracker: Optional[StepTracker] = None,
+    summary: Optional["InitializationResultSummary"] = None,
 ) -> Path:
     """Copy local templates to create a new project.
     Returns project_path.
@@ -3390,13 +3422,13 @@ def copy_local_templates(
                     f"rendering agents for {ai_assistant}",
                 )
             render_stats = render_agents_for_tool(project_path, ai_assistant)
-            summary = (
+            render_summary = (
                 f"rendered {render_stats['rendered']} agents for {ai_assistant}"
             )
             if render_stats["backups"]:
-                summary += f" ({len(render_stats['backups'])} hand-edited backups)"
+                render_summary += f" ({len(render_stats['backups'])} hand-edited backups)"
             if render_stats["unmapped"]:
-                summary += (
+                render_summary += (
                     f"; unmapped intents on {len(render_stats['unmapped'])} agent(s)"
                 )
                 unmapped_keys = sorted(
@@ -3407,9 +3439,9 @@ def copy_local_templates(
                     }
                 )
                 if unmapped_keys:
-                    summary += f": {', '.join(unmapped_keys)}"
+                    render_summary += f": {', '.join(unmapped_keys)}"
             if tracker:
-                tracker.complete("local-templates", summary)
+                tracker.complete("local-templates", render_summary)
 
         # Structural cleanup: remove obsolete framework-owned skills, commands,
         # and templates left behind by earlier versions (upgrade path), plus the
@@ -3417,7 +3449,9 @@ def copy_local_templates(
         # framework's own enumerated artifacts; user content is safe.
         if tracker:
             tracker.start("local-templates", "cleaning obsolete framework assets")
-        cleanup_obsolete_framework_assets(project_path, ai_assistant, tracker)
+        cleanup_obsolete_framework_assets(
+            project_path, ai_assistant, tracker, summary=summary
+        )
 
     except Exception as e:
         last_step = ""
@@ -5988,6 +6022,30 @@ def _migrate_build_plan(ctx, *, mode):
     )
 
 
+def _migrate_disposed_legacy_paths(plan) -> List[str]:
+    disposed: List[str] = []
+    seen: Set[str] = set()
+    for item in plan.items:
+        if (
+            item.dimension != "migration-residue"
+            or item.mechanism != "archive"
+            or item.disposition != "archive"
+            or item.status != "done"
+        ):
+            continue
+        if not any(
+            f"#plan_obsolete_framework_asset_removals:{kind}" in str(entry)
+            for entry in item.evidence
+            for kind in _LEGACY_ASSET_KINDS
+        ):
+            continue
+        if item.target in seen:
+            continue
+        seen.add(item.target)
+        disposed.append(item.target)
+    return disposed
+
+
 def _migrate_plan_and_run(ctx, *, apply_mode, receipt_file, started_at):
     """Plan and, in apply mode, execute — all while the reference tree lives.
 
@@ -6018,6 +6076,9 @@ def _migrate_plan_and_run(ctx, *, apply_mode, receipt_file, started_at):
                 archives=list(ctx.archives),
             )
         _prune_stale_legacy_render_manifest(ctx.workspace)
+        _prune_legacy_empty_ancestors(
+            ctx.workspace, _migrate_disposed_legacy_paths(plan)
+        )
 
     outcome, exit_code = _migrate_apply_outcome(plan)
     receipt_status = "aborted" if store_status == "aborted" else "completed"
@@ -6726,6 +6787,7 @@ def init(
     console.print(f"[cyan]Selected AI assistant:[/cyan] {selected_ai}")
     console.print(f"[cyan]Selected script type:[/cyan] {selected_script}")
 
+    summary = InitializationResultSummary()
     tracker = StepTracker("Initialize Specify Project", plain=True)
 
     tracker.add("local-check", "Check for local templates")
@@ -6746,7 +6808,12 @@ def init(
 
             # Use local templates
             copy_local_templates(
-                project_path, selected_ai, selected_script, here, tracker
+                project_path,
+                selected_ai,
+                selected_script,
+                here,
+                tracker,
+                summary=summary,
             )
         else:
             tracker.error("local-check", "not found")
