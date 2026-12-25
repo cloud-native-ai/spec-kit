@@ -1,0 +1,441 @@
+# T045 — write boundary and historical dated-record read-only containment check (US5)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-33 (FR-001, FR-017, FR-021, FR-024, SC-007, SC-009)
+
+## Claim (C-29 five elements)
+baseline=4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+comparison_unit=repo-relative changed path set = git diff --name-only <base> ∪ git ls-files --others --exclude-standard (per-path classification)
+allowed_difference_set=140 spec subtree (.specify/specs/140-legacy-cleanup-boundaries/**) ∪ two lifecycle carriers (.specify/features.md, .specify/features/140-legacy-cleanup-boundaries.md) ∪ 6 EAS delivery members (src/specify_cli/__init__.py, docs/reference/commands/migrate.md, tests/fixtures/ai_tools_support.py, tests/contract/test_legacy_asset_cleanup_contract.py, tests/contract/test_legacy_cleanup_boundaries_contract.py, tests/contract/test_legacy_cleanup_single_source_guard_contract.py) ∪ newly added (not in base) wrap-up records under .specify/session/, .specify/exec-quant/records/, .specify/feedback/, .specify/retention/closeout/ whose path or content carries run_id r20261225T072425Z-140a (mechanically filtered; no hand-maintained list)
+complement_assertion=every other path byte-identical to base, explicitly including baseline-present four wrap-up stores and historical dated paths; 138 requirements diff empty
+structural_invariants=features.md data rows 134 == Total Features 134; lifecycle carriers consistent; **Input** 100 chars / 202 UTF-8 bytes / SHA-256 94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf; no push/branch/worktree operation; no main-repo or state-spine write
+
+## Comparison unit (full sorted path set; captured at T045 before writing this evidence file; the evidence file itself and later T046–T050 evidence files are within the 140 spec subtree allowed category)
+comparison_count=174
+path=.specify/exec-quant/records/20261225T073426233283Z-a1e1c713.json
+path=.specify/exec-quant/records/20261225T074439662597Z-76074fea.json
+path=.specify/exec-quant/records/20261225T082032433259Z-b05b9d12.json
+path=.specify/exec-quant/records/20261225T083224816943Z-39aecc64.json
+path=.specify/exec-quant/records/20261225T083654159959Z-cd537ef7.json
+path=.specify/exec-quant/records/20261225T114243034351Z-55caffe7.json
+path=.specify/features.md
+path=.specify/features/140-legacy-cleanup-boundaries.md
+path=.specify/feedback/20261225T073432Z-skill-create-requirements.md
+path=.specify/feedback/20261225T074456Z-speckit-clarify.md
+path=.specify/feedback/20261225T082032Z-skill-create-plan.md
+path=.specify/feedback/20261225T083231Z-skill-create-tasks.md
+path=.specify/feedback/20261225T083704Z-skill-create-checklist.md
+path=.specify/feedback/20261225T114249Z-speckit-analyze.md
+path=.specify/retention/closeout/20261225T073441Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-requirements.md
+path=.specify/retention/closeout/20261225T074508Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-clarify.md
+path=.specify/retention/closeout/20261225T082048Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-plan.md
+path=.specify/retention/closeout/20261225T083236Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-tasks.md
+path=.specify/retention/closeout/20261225T083720Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-checklist.md
+path=.specify/retention/closeout/20261225T114259Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-analyze.md
+path=.specify/session/20261225T073421Z-run-determination-skill-create-requirements-r20261225t072425.md
+path=.specify/session/20261225T074437Z-run-determination-speckit-clarify-r20261225t072425z-140a.md
+path=.specify/session/20261225T082027Z-run-determination-skill-create-plan-r20261225t072425z-140a.md
+path=.specify/session/20261225T083224Z-run-determination-skill-create-tasks-r20261225t072425z-140a.md
+path=.specify/session/20261225T083656Z-run-determination-skill-create-checklist-r20261225t072425z-1.md
+path=.specify/session/20261225T114239Z-run-determination-speckit-analyze-r20261225t072425z-140a.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/digest.json
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/findings.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/report.md
+path=.specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/round.json
+path=.specify/specs/140-legacy-cleanup-boundaries/baseline-failed.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checklists/requirements.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checkpoints/01-requirements.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checkpoints/02-clarify.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checkpoints/03-plan.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checkpoints/04-tasks.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checkpoints/05-checklist.md
+path=.specify/specs/140-legacy-cleanup-boundaries/checkpoints/06-analyze.md
+path=.specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md
+path=.specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md
+path=.specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md
+path=.specify/specs/140-legacy-cleanup-boundaries/coverage-baseline.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/data-model.md
+path=.specify/specs/140-legacy-cleanup-boundaries/feature-ref.md
+path=.specify/specs/140-legacy-cleanup-boundaries/notes/pre-change-measurements.md
+path=.specify/specs/140-legacy-cleanup-boundaries/notes/red-first-evidence.md
+path=.specify/specs/140-legacy-cleanup-boundaries/plan.md
+path=.specify/specs/140-legacy-cleanup-boundaries/quickstart.md
+path=.specify/specs/140-legacy-cleanup-boundaries/requirements.md
+path=.specify/specs/140-legacy-cleanup-boundaries/research.md
+path=.specify/specs/140-legacy-cleanup-boundaries/tasks.md
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-docs-sync-eval.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-repair-r1-count-recheck.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-repair-r4-roster-source-recheck.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-01.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-02.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-03.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-04.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-05.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-06.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-07.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/candidate-binding.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-docs-sync-eval.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-flow-class.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-gates.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-reader-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-requirements-validator.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-selfcheck.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-validator-requirements-quality-2026-12-25.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-binding-rescan.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-docs-sync-eval.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-flow-class-lookup.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-overlap.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-pre-analyze.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-reader-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-taxonomy-scan.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-validator.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-verbatim-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/containment-claims-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/coverage-accounting.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/decomposition-plan.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/dirty-file-baseline.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/docs-sync-eval.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/e2-baseline-run.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/eas-snapshot-34b3e367.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/fact-impact-sweep.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/failure-semantics-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/flow-class-lookup-before.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/flow-class-lookup.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/four-kinds-nonregression.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/history-verification.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/idempotence-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg1-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg2-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg3-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg4-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/manifest-lifecycle-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/mutation-drill.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/obsolete-kinds-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/overlap-plan.json
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/overlap.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/pinned-test-set-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/pkg2-legacy-asset-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-audit.md
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-derived-coverage.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-docs-sync-eval.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-gates.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-measurements.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/pre-analyze-tasks.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/pre-analyze.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/red-run-asset-cleanup-t009.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/red-run-boundaries-t007.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/red-run-single-source-t008.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/requirements-validator.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/requirements.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/scaffold.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/single-source-guard-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/supersession-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-flow-class.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-gates.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-gitignore-gate.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-measurements.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-validator.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks.jsonl
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/test-obligation-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/us1-guard-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/us2-guard-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/us3-guard-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/us4-failed.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/us4-guard-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/user-zero-touch-check.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/verbatim-check-tasks.txt
+path=.specify/specs/140-legacy-cleanup-boundaries/test-evidence/verbatim-check.txt
+path=docs/reference/commands/migrate.md
+path=src/specify_cli/__init__.py
+path=tests/contract/test_legacy_asset_cleanup_contract.py
+path=tests/contract/test_legacy_cleanup_boundaries_contract.py
+path=tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+path=tests/fixtures/ai_tools_support.py
+
+## Category split and outside count
+category[spec-subtree]_count=142
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-01/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-02/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-03/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-04/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-05/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/digest.json
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/findings.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/report.md
+  .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/round.json
+  .specify/specs/140-legacy-cleanup-boundaries/baseline-failed.txt
+  .specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md
+  .specify/specs/140-legacy-cleanup-boundaries/checklists/requirements.md
+  .specify/specs/140-legacy-cleanup-boundaries/checkpoints/01-requirements.md
+  .specify/specs/140-legacy-cleanup-boundaries/checkpoints/02-clarify.md
+  .specify/specs/140-legacy-cleanup-boundaries/checkpoints/03-plan.md
+  .specify/specs/140-legacy-cleanup-boundaries/checkpoints/04-tasks.md
+  .specify/specs/140-legacy-cleanup-boundaries/checkpoints/05-checklist.md
+  .specify/specs/140-legacy-cleanup-boundaries/checkpoints/06-analyze.md
+  .specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md
+  .specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md
+  .specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md
+  .specify/specs/140-legacy-cleanup-boundaries/coverage-baseline.txt
+  .specify/specs/140-legacy-cleanup-boundaries/data-model.md
+  .specify/specs/140-legacy-cleanup-boundaries/feature-ref.md
+  .specify/specs/140-legacy-cleanup-boundaries/notes/pre-change-measurements.md
+  .specify/specs/140-legacy-cleanup-boundaries/notes/red-first-evidence.md
+  .specify/specs/140-legacy-cleanup-boundaries/plan.md
+  .specify/specs/140-legacy-cleanup-boundaries/quickstart.md
+  .specify/specs/140-legacy-cleanup-boundaries/requirements.md
+  .specify/specs/140-legacy-cleanup-boundaries/research.md
+  .specify/specs/140-legacy-cleanup-boundaries/tasks.md
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-docs-sync-eval.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-repair-r1-count-recheck.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-repair-r4-roster-source-recheck.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-01.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-02.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-03.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-04.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-05.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-06.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check-round-07.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze-report-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/analyze.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/candidate-binding.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-docs-sync-eval.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-flow-class.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-gates.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-reader-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-requirements-validator.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-selfcheck.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-validator-requirements-quality-2026-12-25.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-binding-rescan.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-docs-sync-eval.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-flow-class-lookup.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-overlap.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-pre-analyze.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-reader-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-taxonomy-scan.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-validator.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-verbatim-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/containment-claims-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/coverage-accounting.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/decomposition-plan.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/dirty-file-baseline.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/docs-sync-eval.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/e2-baseline-run.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/eas-snapshot-34b3e367.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/fact-impact-sweep.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/failure-semantics-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/flow-class-lookup-before.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/flow-class-lookup.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/four-kinds-nonregression.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/history-verification.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/idempotence-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg1-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg2-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg3-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg4-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/manifest-lifecycle-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/mutation-drill.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/obsolete-kinds-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/overlap-plan.json
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/overlap.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/pinned-test-set-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/pkg2-legacy-asset-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-audit.md
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-derived-coverage.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-docs-sync-eval.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-gates.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-measurements.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/pre-analyze-tasks.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/pre-analyze.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/red-run-asset-cleanup-t009.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/red-run-boundaries-t007.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/red-run-single-source-t008.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/requirements-validator.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/requirements.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/scaffold.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/single-source-guard-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/supersession-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-flow-class.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-gates.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-gitignore-gate.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-measurements.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-validator.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks.jsonl
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/test-obligation-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us1-guard-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us2-guard-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us3-guard-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us4-failed.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us4-guard-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/user-zero-touch-check.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/verbatim-check-tasks.txt
+  .specify/specs/140-legacy-cleanup-boundaries/test-evidence/verbatim-check.txt
+category[lifecycle-carrier]_count=2
+  .specify/features.md
+  .specify/features/140-legacy-cleanup-boundaries.md
+category[EAS-delivery]_count=6
+  docs/reference/commands/migrate.md
+  src/specify_cli/__init__.py
+  tests/contract/test_legacy_asset_cleanup_contract.py
+  tests/contract/test_legacy_cleanup_boundaries_contract.py
+  tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+  tests/fixtures/ai_tools_support.py
+category[wrapup-new-run_id]_count=24
+  .specify/exec-quant/records/20261225T073426233283Z-a1e1c713.json
+  .specify/exec-quant/records/20261225T074439662597Z-76074fea.json
+  .specify/exec-quant/records/20261225T082032433259Z-b05b9d12.json
+  .specify/exec-quant/records/20261225T083224816943Z-39aecc64.json
+  .specify/exec-quant/records/20261225T083654159959Z-cd537ef7.json
+  .specify/exec-quant/records/20261225T114243034351Z-55caffe7.json
+  .specify/feedback/20261225T073432Z-skill-create-requirements.md
+  .specify/feedback/20261225T074456Z-speckit-clarify.md
+  .specify/feedback/20261225T082032Z-skill-create-plan.md
+  .specify/feedback/20261225T083231Z-skill-create-tasks.md
+  .specify/feedback/20261225T083704Z-skill-create-checklist.md
+  .specify/feedback/20261225T114249Z-speckit-analyze.md
+  .specify/retention/closeout/20261225T073441Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-requirements.md
+  .specify/retention/closeout/20261225T074508Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-clarify.md
+  .specify/retention/closeout/20261225T082048Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-plan.md
+  .specify/retention/closeout/20261225T083236Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-tasks.md
+  .specify/retention/closeout/20261225T083720Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-checklist.md
+  .specify/retention/closeout/20261225T114259Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-analyze.md
+  .specify/session/20261225T073421Z-run-determination-skill-create-requirements-r20261225t072425.md
+  .specify/session/20261225T074437Z-run-determination-speckit-clarify-r20261225t072425z-140a.md
+  .specify/session/20261225T082027Z-run-determination-skill-create-plan-r20261225t072425z-140a.md
+  .specify/session/20261225T083224Z-run-determination-skill-create-tasks-r20261225t072425z-140a.md
+  .specify/session/20261225T083656Z-run-determination-skill-create-checklist-r20261225t072425z-1.md
+  .specify/session/20261225T114239Z-run-determination-speckit-analyze-r20261225t072425z-140a.md
+category[outside]_count=0
+outside_count=0
+
+## Wrap-up newly-added enumeration (mechanically filtered by run_id predicate)
+wrapup_added_count=24
+wrapup_added=.specify/exec-quant/records/20261225T073426233283Z-a1e1c713.json
+wrapup_added=.specify/exec-quant/records/20261225T074439662597Z-76074fea.json
+wrapup_added=.specify/exec-quant/records/20261225T082032433259Z-b05b9d12.json
+wrapup_added=.specify/exec-quant/records/20261225T083224816943Z-39aecc64.json
+wrapup_added=.specify/exec-quant/records/20261225T083654159959Z-cd537ef7.json
+wrapup_added=.specify/exec-quant/records/20261225T114243034351Z-55caffe7.json
+wrapup_added=.specify/feedback/20261225T073432Z-skill-create-requirements.md
+wrapup_added=.specify/feedback/20261225T074456Z-speckit-clarify.md
+wrapup_added=.specify/feedback/20261225T082032Z-skill-create-plan.md
+wrapup_added=.specify/feedback/20261225T083231Z-skill-create-tasks.md
+wrapup_added=.specify/feedback/20261225T083704Z-skill-create-checklist.md
+wrapup_added=.specify/feedback/20261225T114249Z-speckit-analyze.md
+wrapup_added=.specify/retention/closeout/20261225T073441Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-requirements.md
+wrapup_added=.specify/retention/closeout/20261225T074508Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-clarify.md
+wrapup_added=.specify/retention/closeout/20261225T082048Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-plan.md
+wrapup_added=.specify/retention/closeout/20261225T083236Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-tasks.md
+wrapup_added=.specify/retention/closeout/20261225T083720Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-checklist.md
+wrapup_added=.specify/retention/closeout/20261225T114259Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-analyze.md
+wrapup_added=.specify/session/20261225T073421Z-run-determination-skill-create-requirements-r20261225t072425.md
+wrapup_added=.specify/session/20261225T074437Z-run-determination-speckit-clarify-r20261225t072425z-140a.md
+wrapup_added=.specify/session/20261225T082027Z-run-determination-skill-create-plan-r20261225t072425z-140a.md
+wrapup_added=.specify/session/20261225T083224Z-run-determination-skill-create-tasks-r20261225t072425z-140a.md
+wrapup_added=.specify/session/20261225T083656Z-run-determination-skill-create-checklist-r20261225t072425z-1.md
+wrapup_added=.specify/session/20261225T114239Z-run-determination-speckit-analyze-r20261225t072425z-140a.md
+
+## Drift guard
+wrapup_existing_modified_or_deleted_count=0 []
+wrapup_added_predicate_fail_count=0 []
+wrapup_raw_diff_statuses=['A'] count=24 (all A = only new files; zero M/D/R)
+drift_guard_every_added_matches_run_id=True
+drift_guard_no_existing_modified_or_deleted=True
+drift_guard_recorded_equals_recomputed=True
+
+## Complement readings
+git_diff_exit_code_138_requirements_=0 (empty diff)
+historical_dated_changed_count=0 []
+other_specs_changed_count=0 []
+baseline_present_wrapup_store_entries_modified_or_deleted=0
+baseline_present_paths_modified_or_deleted_overall_count=5
+complement_outside_count=0
+complement_verdict=PASS (comparison unit is exhaustive diff set; outside count 0 => every other tracked path byte-identical to base; all untracked paths are in allowed set)
+
+## Structural invariants
+features_data_rows=134
+total_features_line=**Total Features**: 134
+row140_status=Planned
+detail_status_planned=True
+row138_status=Ready for Review; row139_status=Ready for Review; row114_status=Ready for Review
+requirements_status_draft=True
+input_chars=100
+input_utf8_bytes=202
+input_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+input_matches_expected=True
+
+## Workspace / write boundary readings
+branch=140-legacy-cleanup-boundaries
+worktree_count=2
+worktree=/storage/project/cloud-native-ai/spec-kit                                                                 4867a11a5 [master]
+worktree=/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries  1e86ed31e [140-legacy-cleanup-boundaries]
+upstream=none
+push_performed=False (no push executed by this package)
+branch_switch_or_worktree_operation=False (branch remains 140-legacy-cleanup-boundaries; worktree list unchanged from start)
+main_repo_state_spine_path=.../.specify/state/140-legacy-cleanup-boundaries.md
+main_repo_state_spine_sha256=5c312e5487d348a2b896b78dd518593ec1cbe8388feb7e3d471bb8972d28d999
+main_repo_state_spine_mtime_before_pkg5=2026-12-25 20:25:03 +0800 size=32336
+main_repo_state_spine_main_repo_git_status=''
+main_repo_or_state_spine_write=False (state spine read-only; mtime/size unchanged from pre-pkg5 reading; no write by this package)
+
+VERDICT: PASS — outside_count=0; wrap-up newly-added filter drift guard passed (24/24 run_id match, 0 existing modified/deleted); complement readings empty; structural invariants hold.

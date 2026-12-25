@@ -1,0 +1,47 @@
+# T047 — lifecycle carrier invariants and pending implement close-out edits (US6)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-34 (FR-022, SC-009)
+
+## Current carrier readings (certified, not flipped)
+
+- `.specify/features.md`:
+  - `**Total Features**: 134`
+  - data rows (rows whose second field is numeric): 134
+  - 140 row Status: `Planned`
+  - rows added vs base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c`: `140` only (no other row added or removed)
+  - existing rows changed vs base (excluding 140): 0
+  - 138 Status: `Ready for Review`; 139 Status: `Ready for Review`; 114 Status: `Ready for Review`
+- `.specify/features/140-legacy-cleanup-boundaries.md`:
+  - `**Status**: Planned`
+  - Status Tracking rows: 3 (requirements / plan / tasks); no implement row yet
+  - only feature-detail file changed/added vs base under `.specify/features/`: `A .specify/features/140-legacy-cleanup-boundaries.md` (other detail files untouched)
+- `.specify/specs/140-legacy-cleanup-boundaries/requirements.md`: `**Status**: Draft` (authoring annotation retained)
+- Current `tasks.md` state: 56 task rows, 39 closed (`[X]`), 17 open (`[ ]`): T040–T056 — therefore the lifecycle carriers MUST NOT be flipped at this point.
+
+## Pre-flip hard-gate blockers present now (MUST NOT flip)
+
+- open task rows: 17 (T040–T056) -> blocker present
+- `verification.md` absent -> SC status rows and smoke record not yet emitted; final-path criteria not all `pass` -> blocker present
+- `test-evidence/implement-gates.txt` absent -> GATE-1…GATE-6 pre-flip readings absent -> blocker present
+- `test-evidence/closure-verdict.json` absent, `test-evidence/stage-evidence-index.md` absent -> record-based hard gate reading on candidate close-out tree absent / not `accept` -> blocker present
+- `test-evidence/close-out-receipt.txt` absent (owned by T056) -> close-out receipt not yet landed
+
+No carrier was flipped in this task. No plan-owned artifact was touched (`PLAN-EDIT: none`).
+
+## Exact pending close-out edits (landed only by T056 in one single implement close-out commit)
+
+1. Candidate close-out tree C committed with all task rows `[X]`, verification SC status rows/smoke complete, `git status --porcelain` empty, both carriers still `Planned`.
+2. Run `closure-acceptance-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --repo . --json-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict.json`; require exit 0, `verdict=accept`, `claimed_status=Planned`.
+3. Write `test-evidence/stage-evidence-index.md` identity rows:
+   - `CLOSURE_READING_COMMIT=<candidate tree C sha>`
+   - `CLOSURE_READING_TREE_STATE=candidate-close-out-tree`
+   - `CLOSURE_READING_AT=<ISO-8601 Z>`
+4. Same single implement close-out commit (carrying `closure-verdict.json` payload + identity rows):
+   - `.specify/features.md` 140 row `Planned` → `Implemented`; `**Last Updated**` updated; `**Total Features**` stays 134; all other feature rows/details/statuses untouched (138/139/114 remain Ready for Review)
+   - `.specify/features/140-legacy-cleanup-boundaries.md` `**Status**` `Planned` → `Implemented`; `**Last Updated**` updated; add implement Status Tracking row; other detail files untouched
+   - confirm `git rev-parse <close-out commit>^ == CLOSURE_READING_COMMIT` (no commit between reading and flip)
+   - write close-out receipt in `.specify/retention/closeout/` and record it in `test-evidence/close-out-receipt.txt`
+5. After the close-out commit, independently rerun `closure-acceptance-check.py ... --json-out test-evidence/closure-verdict-rerun.json` on the exact close-out tree (both carriers `Implemented`; never overwrite execution-side `closure-verdict.json`); confirm exit 0 `verdict=accept` `claimed_status=Implemented`; record GATE-7 readings in `verification.md` and `test-evidence/implement-gates.txt`.
+6. If `verdict != accept` (including `block`), MUST NOT flip carriers and MUST NOT emit completion; record reasons and raise an anomaly; exit 2 is an input defect repaired and re-run on the same tree.
+
+VERDICT: PASS for carrier certification and pending-edit planning; carriers remain `Planned`; no premature flip.

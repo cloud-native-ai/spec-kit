@@ -85,6 +85,22 @@ The `store-layout` dimension moves every declared runtime store from the retired
 
 A rerun after a completed relocation is `clean` with zero moves and the retired container stays absent. An interrupted apply resumes from the receipt's own records: already-moved entries are verified against their recorded digests and never moved twice; a digest mismatch (a concurrent writer changed the object) fails the run with `status=aborted`, every moved entry still recorded for resume.
 
+## Legacy cleanup boundaries
+
+The `migration-residue` dimension includes removed-product legacy cleanup candidates for the three removed product roots (`.claude`, `.github`, `.opencode`). Candidate kinds are a closed set of seven: `removed-command`, `removed-compat-symlink`, `removed-ignore-file`, `removed-rendered-agent`, `removed-legacy-agent-symlink`, `removed-unregistered-agent-render`, `removed-compat-alias-file`.
+
+- `removed-legacy-agent-symlink` — a removed-product agent directory that is itself a symlink, or a direct symlink child inside that real directory, whose lexically normalized target lies inside `<project>/.specify/agents` (including dangling links). A directory symlink is never descended and its manifest entries are left untouched.
+- `removed-unregistered-agent-render` — a regular file inside a real removed-product agent directory whose directory-specific filename pattern (`.claude/agents/<slug>.md`, `.github/agents/<slug>.agent.md`, `.opencode/agents/<slug>.md`) matches and whose slug belongs to the pinned framework agent template roster, with no valid render-manifest entry.
+- `removed-compat-alias-file` — a plain-file instruction alias (`CLAUDE.md`, `.claude/project_rules.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`) whose bytes exactly equal `<project>/.specify/instructions.md`.
+- `removed-ignore-file` — `.claudeignore` or `.copilotignore` matching its own historical retired-template digest family; the two families are never cross-matched.
+- Existing `removed-command` and `removed-compat-symlink` semantics are unchanged; the three skills aliases (`.github/skills`, `.claude/skills`, `.opencode/skills`) in non-symlink form are always preserved.
+
+Manifest entries, hashes, symlinks and non-regular forms follow a fixed precedence; framework-provable ownership is required and every other form is preserved. Preserved and conflict items are non-blocking and named in plan and receipt `notes` as `legacy-preserved: <path> (<reason>)`, with `reason` from the closed set `digest-mismatch`, `manifest-hash-mismatch`, `symlink-target-mismatch`, `wrong-type`, `unregistered-agent-slug`. Invalid render-manifest keys stay in the existing `rejected:` / `refuse` channel and are not counted as preserved items.
+
+After successful disposal (`--apply` only; dry-run never prunes), only ancestors of the successfully disposed legacy candidates are considered for empty-directory pruning: real empty directories are removed bottom-up, including the removed product roots `.claude`, `.github` and `.opencode`, but never the project root. Non-empty directories, symlinks, user settings, `.qoder/` and `.dsh/` active tool directories, unrelated empty directories and `.specify/archive/migrate/<run-id>/` archives are untouched; an `rmdir` failure leaves that directory in place without recursive deletion. Stale render-manifest cleanup runs before this prune.
+
+Feature 140 supersedes only the directory-deletion limitation of Feature 138 FR-005 ("legacy candidates are unlinked only; directories are not deleted") for the legacy candidate set; all other Feature 138 FR-005 semantics remain in effect and the Feature 138 requirements file stays read-only.
+
 ## Boundaries
 
 - **`specify init`** — this command is the one-shot closeout after `specify install` + `specify init`; it performs neither install nor init. A missing `.specify/` is repaired by `specify init`, never by this command.

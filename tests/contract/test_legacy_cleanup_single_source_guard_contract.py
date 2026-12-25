@@ -129,6 +129,19 @@ PRODUCTION_ROOTS = (
     ".specify/agents/templates",
 )
 
+# Declared legitimate non-registry uses of removed-product directory names:
+# a tool-directory signal map and two scanner skip lists. They mix product
+# roots with non-product entries, so they are not copies of the product-root
+# closed set. Any collection composed solely of product-root literals is
+# still reported here and everywhere else on the production surface.
+LEGITIMATE_NON_REGISTRY_PRODUCT_ROOT_FILES = frozenset(
+    {
+        "scripts/python/history-utils.py",
+        "scripts/python/scan-confirmation-gates.py",
+        "scripts/python/scan-temp-usage.py",
+    }
+)
+
 
 def _region_slices(text: str):
     start = text.find(REGION_START)
@@ -302,6 +315,17 @@ def _collection_values(node):
     return values
 
 
+def _is_declared_non_registry_product_root_use(label: str, values) -> bool:
+    normalized = label
+    if label.startswith(".specify/scripts/") and (
+        ROOT / label[len(".specify/"):]
+    ).is_file():
+        normalized = label[len(".specify/"):]
+    return normalized in LEGITIMATE_NON_REGISTRY_PRODUCT_ROOT_FILES and not (
+        set(values) <= set(PRODUCT_ROOT_DIRS)
+    )
+
+
 def _scan_python_tree(tree: ast.AST, label: str):
     violations = []
     for node in ast.walk(tree):
@@ -333,7 +357,9 @@ def _scan_python_tree(tree: ast.AST, label: str):
                     f"second agent-dir pattern literal in {label}: {sorted(pattern_hits)}"
                 )
             if prod_roots := (set(values) & set(PRODUCT_ROOT_DIRS)):
-                if len(prod_roots) >= 2:
+                if len(prod_roots) >= 2 and not _is_declared_non_registry_product_root_use(
+                    label, values
+                ):
                     violations.append(
                         f"second product-root literal in {label}: {sorted(prod_roots)}"
                     )
@@ -465,6 +491,24 @@ def test_mutation_drill_flips_red_and_restores_green(tmp_path: Path):
     temp_source.write_text(duplicate_digest, encoding="utf-8")
     violations = _source_violations(temp_source.read_text(encoding="utf-8"))
     assert any("digest" in item for item in violations), violations
+
+    # inject a duplicate product-root closed set outside the region -> red
+    duplicate_product_roots = original + (
+        '\n_DUPLICATE_PRODUCT_ROOTS = (".claude", ".github", ".opencode")\n'
+    )
+    temp_source.write_text(duplicate_product_roots, encoding="utf-8")
+    violations = _source_violations(temp_source.read_text(encoding="utf-8"))
+    assert any("product-root" in item for item in violations), violations
+
+    # the declared non-registry tool/skip lists stay exempt, but an exact
+    # product-root closed-set copy inside those files still flips red
+    synthetic_copy = ast.parse(
+        '_COPIED_PRODUCT_ROOTS = (".claude", ".github", ".opencode")\n'
+    )
+    violations = _scan_python_tree(
+        synthetic_copy, "scripts/python/history-utils.py"
+    )
+    assert any("product-root" in item for item in violations), violations
 
     # drop one roster slug from the authorized region -> red
     dropped = _drop_slug_from_region(original, "reporter")

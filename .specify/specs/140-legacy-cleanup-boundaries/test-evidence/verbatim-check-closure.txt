@@ -1,0 +1,39 @@
+# T050 — closure re-verification of `**Input**` verbatim fidelity and requirements-stage delivery evidence (US6)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner: FR-001, FR-023, SC-008, SC-009, SC-010
+
+## 1. `**Input**` payload recomputation (read-only requirements.md)
+
+source=.specify/specs/140-legacy-cleanup-boundaries/requirements.md
+window=`**Input**: User description: "` prefix .. closing `"` (prefix/closing quote excluded)
+recomputed_chars=100
+recomputed_utf8_bytes=202
+recomputed_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+expected_chars=100
+expected_utf8_bytes=202
+expected_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+all_three_equal=True
+requirements_status_draft=True
+verdict=PASS
+
+## 2. Requirements-stage read-only evidence set presence and internal consistency
+
+| Evidence file | Present | SHA-256 (custody reading) | Internal consistency check |
+|---|---|---|---|
+| `verbatim-check.txt` | True | `801c50d6f0d297aa5086cb12232278b5d6fc9463c1dcfc728f00107b42979529` | extracted_chars=100, extracted_utf8_bytes=202, extracted_sha256 equals recomputed payload and expected; extracted==expected -> consistent |
+| `requirements-validator.txt` | True | `91664f5de96f450a83a590a516fb88793dd66957189984b76257780783b3eaf6` | `status: ok`, 0 error(s) / 0 warning(s); scanned 403 lines / 34 definition rows / 0 shared strings (dated requirements-stage capture; later analyze repairs expanded lines to 414 while current validator rerun remains status ok 0/0 with 34 definition rows) |
+| `flow-class-lookup.txt` | True | `2649f6cffe785dcff31bbd4db8e565e28c8111261bc427f75ef08ee602550afb` | `flow_class: execution`, `flow_type: -`, `source: declaration`, `marker: null` — matches current flow-class-check lookup |
+| `pre-analyze.txt` | True | `c2cff5a16e7765a7f9b66f8e60b3cd784c521d6124b6e3c16a24f6cde0387a64` | `decision=pass`, errors=0, advisories=0 (requirements-stage capture); current `pre-analyze-check --stage requirements` rerun still `decision=pass errors=0` (6 advisory missing-path references to illustrative `.specify/agents-other` / `.specify/...` only; no errors) |
+| `decomposition-plan.txt` | True | `d79dc6dfe24b9c2ba8de410d0dc73ed0f48af91d742210e269511fa2808c96fc` | JSON `mode=plan`, `decision=proceed`, `measured.fr_count=24`, ceilings 120/160 — matches FR count 24 |
+| `overlap.txt` | True | `75aefb31f151a5a73c797754d0dfc1a998291a83ef35f4b80b94d487279acca2` | `current=140-legacy-cleanup-boundaries checked=1 overlaps=0 decision=clear` — requirements-stage snapshot before delivery declaration; later plan overlap=28 adjudicated in feature-ref §7 is consistent progression |
+| `candidate-binding.txt` | True | `0435c032139cc32e9d9b502f158344d8ad9ccd2a667d511a0a1c0518da97b7ff` | requirements-stage pre-add snapshot: data rows 133, `**Total Features**: 133`, max id 139, feature_140_present=False; reuse-first decision new standalone Feature 140; current carriers show 134 rows / Total 134 / 140 present (the recorded 133->134 add completed) |
+| `history-verification.txt` | True | `081db4d9c1866f12ec65ce0f8559fc941b823858409084719db7b0d12a0b307e` | slug_roster_count=28, parsed roster length 28, matches brief=True, matches current source `_FRAMEWORK_AGENT_TEMPLATE_SLUGS` (28 slugs) True; four digests/source commits and historical git readings intact (dated snapshot) |
+
+## 3. Cross-file consistency summary
+
+- All eight listed read-only evidence files exist and are non-empty; none was modified by pkg5 (custody hashes above; they remain the requirements-stage dated records).
+- `verbatim-check.txt` values, current recomputation from requirements.md and expected brief values all agree on 100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`.
+- Stage-gate readings in the evidence set agree with their owners (validator ok 0/0; flow-class execution/-/declaration; pre-analyze pass; decomposition proceed fr=24; overlap clear; candidate binding 133->134; history roster 28 matching source).
+- No evidence file was edited to fabricate agreement; the line-count/overlap differences are dated-stage vs current-stage evolution explained above.
+
+VERDICT: PASS — `**Input**` verbatim fidelity reconfirmed (100/202/94348a69...) and the requirements-stage delivery evidence set is present and internally consistent at closure.

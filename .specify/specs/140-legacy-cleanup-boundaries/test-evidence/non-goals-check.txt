@@ -1,0 +1,47 @@
+# T049 — non-goals and framework constraints verification (US6)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-36 (FR-024, SC-006, SC-009)
+
+## 1. No new runtime platform / scheduler / second registry / database / service / persistent index / scoring / third-party dependency
+
+- Changed paths vs base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` across delivery surfaces:
+  - `git diff --name-status <base> -- src` → only `M src/specify_cli/__init__.py`
+  - `scripts`, `shared`, `templates`, `skills`, `agents`, `seed`, `pyproject.toml` → 0 changed paths each
+  - overall diff statuses: A=165, M=5, D=0, R=0 (no deletion/rename anywhere)
+  - untracked paths outside `.specify/specs/140-legacy-cleanup-boundaries/`: 0
+- Added imports in `src/specify_cli/__init__.py`: `posixpath`, `stat` (both Python standard library only); removed imports: 0. No third-party runtime dependency added; `pyproject.toml` unchanged (`requires-python = ">=3.8"`, `target-version = "py38"`).
+- Added-line keyword scan (src/tests/docs changed files, 3072 added lines): no `requests`, `urllib`, `socket`, `httpx`, `http://`, `https://`, `multiprocessing`, `schedule`, `apscheduler`, `sqlite`, `psycopg`, `pymysql`, `sqlalchemy`; the single `threading` hit is a comment describing the init summary threading path (no new concurrency platform).
+- No new data/registry file was created: the only production file changed is `src/specify_cli/__init__.py`; all new closed-domain literals live in the existing `OBSOLETE-ASSET-REGISTRY` region (single-source guard green).
+
+## 2. Six official supported assistants keep behavior and CLI surface
+
+- `tests/contract/test_agent_support_set_contract.py` + `tests/contract/test_qoder_family_render_contract.py` via `SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh ... --workers 4`: 42 passed, exit 0.
+- Official key set `_OFFICIAL_ASSISTANTS` = `codex`, `qodercli`, `deepseek-harness`, `hermes`, `qoder`, `qoder-ide` unchanged (fixture diff has 0 deleted lines).
+- Legacy candidate decisions remain assistant-key independent and were verified byte-equal across all six official keys (pkg4 `four-kinds-nonregression.txt`); CLI decorator/option lines in production source diff: 0 (`@app.command` / `typer.Option` / `typer.Argument` / command defs unchanged; only test uses `typer.testing.CliRunner`).
+
+## 3. `.qoder/`, `.dsh/` active tool directories and user settings untouched
+
+- `git diff --name-status <base> -- .qoder` = 0; `-- .dsh` = 0; `-- .claude` = 0.
+- pkg4 `user-zero-touch-check.txt`: user files/dirs/settings (`.claude/settings.local.json`, `.claude/commands/my-custom.md`, `.qoder/...`, `.dsh/keep.txt`, user dirs, unrelated empty dir) present and byte-identical after cleanup; none reported as candidates/preserved; ancestor symlink subtrees zero touch.
+
+## 4. No deletion outside candidate enumeration
+
+- Candidate/prune boundaries verified by `test_product_root_prune_boundaries_and_failure_stop`, `test_empty_ancestor_prune_to_product_root`, `test_preserved_reasons_and_reporting`, `test_init_migrate_same_source_and_surface_union` (all in T046 26 passed / exit 0); user content zero touch per `user-zero-touch-check.txt`.
+- Repository-level diff has 0 deleted/renamed paths; disposal deletes only enumerated candidate files/symlinks and prunes only empty ancestors of successfully disposed candidates inside removed product roots.
+
+## 5. No network or external facts
+
+- No network import/URL in added lines (scan above); all evidence/number readings come from local git objects, local scripts and local tests; no external service or fact source was contacted; no push performed.
+
+## 6. Python >=3.8 and existing CLI argument syntax compatibility
+
+- `ast.parse(..., feature_version=(3, 8))` on changed Python files (`src/specify_cli/__init__.py`, `tests/fixtures/ai_tools_support.py`, all three changed/added contract test files) → 0 failures.
+- `pyproject.toml` unchanged (`requires-python = ">=3.8"`, mypy target py38); CLI decorator/option diff in production source = 0.
+- CLI contract tests (`test_agent_support_set_contract.py`, `test_qoder_family_render_contract.py`, `test_migrate_distribution_assembly.py` in T044) green.
+
+## 7. Existing obsolete cleanup semantics not weakened
+
+- T046 US5 batch (26 passed, exit 0) includes `tests/contract/test_legacy_asset_cleanup_contract.py::test_existing_obsolete_kinds_keep_their_scope_and_semantics` plus the re-pinned legacy contract; pkg4 regression batch `us4-guard-check.txt` recorded 94 passed including `tests/contract/test_cleanup_obsolete_assets.py`, `test_migrate_engine_contract.py`, `test_migrate_planner.py`, `test_migrate_distribution_assembly.py`.
+- Only the allowed C-31 re-pins changed; `obsolete-skill-dir` / `obsolete-skill-file` / `obsolete-template` / `obsolete-command` / `obsolete-command-template` and store-dimension prune behavior untouched.
+
+VERDICT: PASS — all non-goals and framework constraints hold; no new platform/registry/dependency; official assistants and CLI surface preserved; active tool dirs/user settings untouched; no out-of-enumeration deletion; no network; Python >=3.8 compatible; existing obsolete cleanup semantics not weakened.

@@ -2921,9 +2921,12 @@ def cleanup_obsolete_framework_assets(
     ONLY the enumerated, framework-owned artifacts in ``_OBSOLETE_SKILLS``,
     ``_OBSOLETE_SKILL_FILES``, ``_OBSOLETE_COMMANDS``, and ``_OBSOLETE_TEMPLATES``
     — restricted to the ``.specify/`` tree and the active agent's command
-    directory — plus the four enumerated removed-product legacy kinds. Legacy
-    candidates are unlinked as files/symlinks only; user-authored content and
-    directories are never touched. The candidate set comes from
+    directory — plus the seven enumerated removed-product legacy kinds. Legacy
+    candidates are files/symlinks unlinked in place (symlinks without touching
+    their targets); only empty ancestor directories left by successfully
+    disposed legacy candidates are pruned bottom-up up to the removed product
+    roots. User-authored content and non-empty user directories are never
+    touched. The candidate set comes from
     ``plan_obsolete_framework_asset_removals()`` — the same decision function
     the migrate planner consumes (FR-009).
 
@@ -3471,8 +3474,10 @@ def copy_local_templates(
 
         # Structural cleanup: remove obsolete framework-owned skills, commands,
         # and templates left behind by earlier versions (upgrade path), plus the
-        # four removed-product legacy candidate kinds. Scope is strictly the
-        # framework's own enumerated artifacts; user content is safe.
+        # seven removed-product legacy candidate kinds (successfully disposed
+        # legacy candidates may prune empty ancestors up to removed product
+        # roots). Scope is strictly the framework's own enumerated artifacts;
+        # user content is safe.
         if tracker:
             tracker.start("local-templates", "cleaning obsolete framework assets")
         cleanup_obsolete_framework_assets(

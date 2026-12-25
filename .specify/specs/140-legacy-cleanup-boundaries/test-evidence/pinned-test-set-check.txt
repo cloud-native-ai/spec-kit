@@ -1,0 +1,52 @@
+# T043 — pinned test file set and re-pin verification (US5)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-31 (FR-019, FR-020, SC-006)
+
+## Exact changed test file set vs base 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+
+- M `tests/contract/test_legacy_asset_cleanup_contract.py` (re-pinned per C-31)
+- A `tests/contract/test_legacy_cleanup_boundaries_contract.py` (new behavior guard, 12 exact nodes)
+- A `tests/contract/test_legacy_cleanup_single_source_guard_contract.py` (new single-source guard, 3 nodes; C-28 false-positive correction in T040 recorded in mutation-drill.txt)
+- M `tests/fixtures/ai_tools_support.py` (feature-delivery fixture additions only)
+- untracked files under `tests/`: 0
+
+## Re-pin checks: tests/contract/test_legacy_asset_cleanup_contract.py
+
+- `LEGACY_KINDS` len=7: `removed-command,removed-compat-symlink,removed-ignore-file,removed-rendered-agent,removed-legacy-agent-symlink,removed-unregistered-agent-render,removed-compat-alias-file`
+- `PRESERVE_REASONS` len=5: `digest-mismatch,manifest-hash-mismatch,symlink-target-mismatch,wrong-type,unregistered-agent-slug`
+- fixture additions: `.copilotignore`, plain `.claude/project_rules.md` alias, unregistered roster render, child symlink target `.specify/agents/target.md`; expected-list entries updated
+- `.claude/project_rules.md` plain-file expectation `wrong-type` → `digest-mismatch`: True
+- container-directory assertion replaced by empty-ancestor/empty-product-root removal (`.claude/agents`, `.github`, `.opencode` absent; `.claude/commands`/`.claude` retained due to user content) while user-content assertions stay: True
+- `_preserved_fixture` creates a real `.opencode/agents/` directory (`write_agent_directory(root, ".opencode/agents")`) before registering stale entry `gone.md`: True
+- existing stale-cleanup assertion `".opencode/agents/gone.md" not in manifest["entries"]` retained (unchanged assertion, now at line 396): True
+- non-real-prefix retention counterexample `test_non_real_prefix_stale_manifest_entries_are_retained` present (missing prefix + dir-symlink prefix entries retained): True
+- header/docstring/case names synced to "seven enumerated legacy candidate kinds"/seven categories: True
+- node count: 11 `def test_` entries (base had 10; two nodes renamed/re-pinned for seven-kind closed set and prune, and one new non-real-prefix retention counterexample added)
+
+## Re-pin checks: tests/fixtures/ai_tools_support.py
+
+- Protected constants byte-unchanged vs base (AST source segment compare):
+  - `RETIRED_CLAUDEIGNORE_SHA256` True
+  - `RETIRED_CLAUDEIGNORE_CONTENT` True
+  - `LEGACY_COMPAT_SYMLINKS` True
+- Deleted lines in diff: 0 (additions only)
+- New helpers/constants present: `RETIRED_CLAUDEIGNORE_LEGACY_SHA256`, `RETIRED_COPILOTIGNORE_SHA256`, `RETIRED_COPILOTIGNORE_CONTENT`, `FRAMEWORK_AGENT_TEMPLATE_SLUGS`, `LEGACY_AGENT_DIR_LAYOUTS`, `write_copilotignore`, `write_agent_directory`, `write_unregistered_agent_render`, `write_plain_instruction_alias`, `write_agent_dir_symlink`, `write_ancestor_symlink`, `write_missing_prefix_stale_manifest_entry`, `write_dirlink_prefix_stale_manifest_entry` — all True
+
+## New guard node sets
+
+- `tests/contract/test_legacy_cleanup_boundaries_contract.py`: 12 exact nodes (match C-31 list exactly):
+  `test_agent_dir_symlink_lexical_and_no_descent`, `test_manifest_priority_and_hash_gate`, `test_unregistered_agent_render_roster_and_patterns`, `test_ignore_digest_families`, `test_plain_file_instruction_alias_byte_gate`, `test_skills_alias_non_symlink_preserved`, `test_empty_ancestor_prune_to_product_root`, `test_product_root_prune_boundaries_and_failure_stop`, `test_preserved_reasons_and_reporting`, `test_init_migrate_same_source_and_surface_union`, `test_migrate_dry_run_zero_write_and_apply_prunes`, `test_init_and_migrate_idempotence`
+- `tests/contract/test_legacy_cleanup_single_source_guard_contract.py`: 3 nodes:
+  `test_registry_region_constants_and_source_pins`, `test_no_second_registry_literal_in_production_surface`, `test_mutation_drill_flips_red_and_restores_green`
+
+## Coincidental hit files untouched (from plan.md § Fact Impact Sweep)
+
+Checked 28 coincidental paths vs base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` with `git diff --quiet`: changed=0.
+- test files: `test_docs_evidence_gate.py`, `test_mieb_engine.py`, `test_structure_review_judgement.py`, `test_structure_review_scenarios.py`, `test_docs_utils_obligation.py`, `test_cleanup_obsolete_assets.py`, `test_migrate_engine_contract.py`, `test_qoder_family_render_contract.py`, `test_coaching_wiring_contract.py`, `test_migrate_us3_crossversion.py`, `test_migrate_us2_safety.py`, `test_agent_support_set_contract.py`, `test_migrate_planner.py`, `test_agents_creation.py`, `test_no_organize_agents_refs.py`, `test_sanitize_checks_mirror.py`, `test_sanitize_checks_migration.py`, `test_zero_sdd_workflow_references.py`, `test_sanitize_us2.py`, `test_registry_completeness.py`, `test_analyze_report_persistence.py`, `test_anchor_layout_migrate.py`, `test_migrate_distribution_assembly.py`
+- docs/templates: `docs/reference/skills/memory.md`, `docs/reference/agents/templates-and-agents.md`, `docs/tutorials/installation.md`, `templates/commands/migrate.md`, `.qoder/commands/speckit.migrate.md`
+
+## Non-test delivery surfaces
+
+`git diff --name-only <base> -- templates shared skills scripts agents seed` = 0 changed paths each (no unintended edits outside declared faces).
+
+VERDICT: PASS — exact pinned test file set matches C-31; re-pins limited to declared C-31 changes; coincidental hit files untouched.

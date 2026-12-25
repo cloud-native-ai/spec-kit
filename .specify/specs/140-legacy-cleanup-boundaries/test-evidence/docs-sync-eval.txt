@@ -9,3 +9,23 @@ product_docs_change_required: no
 conclusion: 无需记录 (no product docs changed at tasks stage)
 details: tasks stage wrote only .specify/specs/140-legacy-cleanup-boundaries/{tasks.md,coverage-baseline.txt,test-evidence/*} and the two lifecycle carrier records (.specify/features.md, .specify/features/140-legacy-cleanup-boundaries.md); no docs/ page, template, command, skill or script was changed, so no docs update is required at this stage. Implement stage owns the docs/reference/commands/migrate.md update (T044).
 sync_mirrors_check: python3 .specify/scripts/python/sync-mirrors.py --check → rc 0 (no NEW drift); python3 scripts/python/regen-command-copies.py --check → rc 0.
+
+# docs-sync evaluation — 140-legacy-cleanup-boundaries (implement pkg5 T044, 2026-12-25)
+# Evaluated per .specify/shared/workflow/docs-step.md
+conclusion: 需记录（目标文档 docs/reference/commands/migrate.md；已同趟落地）
+target_document: docs/reference/commands/migrate.md
+landed:
+- migration-residue 的 removed-product legacy 清理候选（七 kind 闭集：既有四类 + removed-legacy-agent-symlink / removed-unregistered-agent-render / removed-compat-alias-file；两族 ignore 摘要门控与普通文件指令别名字节门控）
+- 成功处置（仅 --apply）后的空祖先/空 removed 产品根（.claude/.github/.opencode）自底向上 prune 边界：项目根、非空目录、symlink、用户设置、.qoder/.dsh、无关空目录与 .specify/archive/migrate/<run-id>/ 保留；rmdir 失败即停；manifest 清理先于 prune
+- plan/receipt notes 的 `legacy-preserved: <path> (<reason>)` 非阻塞点名与五值 reason 闭集；非法 manifest 键走 rejected:/refuse 通道不计入 preserved
+- 138 FR-005 取代边界（仅取代「仅 unlink 不删目录」限制，其余语义不变，138 requirements 只读）
+preserved_faces: options 表、outcome/exit-code 表、receipt/archive 路径与 anchor merge/store layout relocation/boundaries 原文逐字保留
+not_changed: templates/commands/migrate.md、.qoder/commands/speckit.migrate.md、.specify/instructions.md（未新增顶层 instructions 节）、其他 docs/
+glossary: 无需新增项目术语（闭集词汇 owner 为 requirements § 清理边界模型 与运行期 OBSOLETE-ASSET-REGISTRY）
+checks:
+- python3 .specify/scripts/python/sync-mirrors.py --check → rc 0 (6 pairs + 6 projections ok)
+- python3 scripts/python/regen-command-copies.py --check → rc 0
+- SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_migrate_distribution_assembly.py --serial → 7 passed, exit 0
+- docs/templates/.qoder/instructions changed vs base: only docs/reference/commands/migrate.md (M)
+- stale strings ("four enumerated removed-product legacy kinds" / "unlinked as files/symlinks only" / "four removed-product legacy candidate kinds") in src/specify_cli/__init__.py: 0 occurrences
+deferred: T053 implement-stage docs-sync evaluation may add its closure conclusion in this same evidence file.

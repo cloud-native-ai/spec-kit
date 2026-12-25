@@ -1,0 +1,51 @@
+# T042 — test obligation and re-pin rules verification (US5)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-30 (FR-020, SC-006)
+# Abbreviations: boundaries = tests/contract/test_legacy_cleanup_boundaries_contract.py; asset = tests/contract/test_legacy_asset_cleanup_contract.py; single_source = tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+
+## 1. FR-004…FR-016 test obligation matrix (Tests Mode ON, written first at T006–T009 before implementation)
+
+| FR | Primary test nodes | Positive | Negative | Priority / precedence | Idempotence | Dry-run zero write | Archive recoverable | User-content zero-touch | Prune boundaries |
+|---|---|---|---|---|---|---|---|---|---|
+| FR-004 | single_source::test_registry_region_constants_and_source_pins; boundaries::test_unregistered_agent_render_roster_and_patterns | roster 28/layouts 3 pinned & roster slug render candidate | non-roster slug preserved `unregistered-agent-slug` | single-source region pins | guard mutation restores green | n/a | n/a | n/a | n/a |
+| FR-005 | boundaries::test_agent_dir_symlink_lexical_and_no_descent; test_manifest_priority_and_hash_gate | dir symlink/child symlink lexical match -> `removed-legacy-agent-symlink` | out-of-root/bad target -> `symlink-target-mismatch`, ancestor symlink zero judgment | manifest entry wins over symlink (`wrong-type`) | manifest entries retained across unlink/cleanup | n/a | n/a | target `.specify/agents` bytes unchanged; ancestor symlink zero touch | n/a |
+| FR-006 | boundaries::test_unregistered_agent_render_roster_and_patterns | exact suffix strip + roster member -> `removed-unregistered-agent-render` | custom/wrong suffix/non-roster -> `unregistered-agent-slug` | no recursion into subdir | n/a | n/a | n/a | custom renders preserved; nested dir `wrong-type` | n/a |
+| FR-007 | boundaries::test_manifest_priority_and_hash_gate | manifest hash match -> `removed-rendered-agent` | hash mismatch/missing sha -> `manifest-hash-mismatch`; symlink/dir/FIFO manifest hits -> `wrong-type` | valid manifest entry stops before unregistered branches; dual-key valid wins; illegal key targets protected; entries retained | dirty workspace cleanup stable | n/a | n/a | preserved files/entries untouched | n/a |
+| FR-008 | boundaries::test_ignore_digest_families; single_source guard | two `.claudeignore` digests -> `removed-ignore-file` | modified content -> `digest-mismatch`; symlink/dir -> `wrong-type`; cross-family no match | per-family digest gate | guard restores | n/a | n/a | user-customized file preserved | n/a |
+| FR-009 | boundaries::test_ignore_digest_families; single_source guard | two `.copilotignore` digests -> `removed-ignore-file` | modified content -> `digest-mismatch`; wrong type; cross-family no match | per-family digest gate | n/a | n/a | n/a | user-customized preserved | n/a |
+| FR-010 | boundaries::test_plain_file_instruction_alias_byte_gate | plain alias byte-identical to instructions -> `removed-compat-alias-file` | unequal/ref missing/ref symlink/ref dir/unreadable -> `digest-mismatch`; dir -> `wrong-type` | symlink branch precedes plain-file branch; ancestor symlink safety | n/a | n/a | n/a | reference/alias untouched otherwise | n/a |
+| FR-011 | boundaries::test_skills_alias_non_symlink_preserved | symlink exact target -> `removed-compat-symlink` | non-symlink regular/dir -> preserved `wrong-type`; wrong symlink target -> `symlink-target-mismatch` | symlink branch first | n/a | n/a | n/a | directory contents hash unchanged; zero descent | n/a |
+| FR-012 | boundaries::test_empty_ancestor_prune_to_product_root | shared empty product root pruned bottom-up | unrelated empty dir preserved; non-empty ancestor stops | D deduplicated global depth/path ordering; S only successfully disposed candidates | n/a | n/a | n/a | `.qoder`/`.dsh`/user settings preserved | exact prune-to-product-root |
+| FR-013 | boundaries::test_product_root_prune_boundaries_and_failure_stop; test_migrate_dry_run_zero_write_and_apply_prunes | archive dirs/project root preserved; rmdir failure stops that dir only | symlink/non-empty/outside-product-root skip; ancestor symlink excluded from D | global sort once per D; write manifest cleanup before prune | n/a | dry-run zero write/no prune | archive dir unaffected | user content untouched | boundary + failure stop |
+| FR-014 | boundaries::test_migrate_dry_run_zero_write_and_apply_prunes; test_init_and_migrate_idempotence; asset::test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes | apply archive-first -> archived path exists, receipt recover recomputes, originals removed | repeated run zero changes; retained illegal key keeps blocked/exit 3 with stable refuse/preserved | union over detected surfaces deduplicated/sorted | repeat init/migrate zero candidates/changes | dry-run tree state before == after, no receipt file | archive-to path and recover rows asserted | user content preserved | prune after disposal |
+| FR-015 | asset::test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries; test_non_real_prefix_stale_manifest_entries_are_retained; boundaries::test_manifest_priority_and_hash_gate; test_init_and_migrate_idempotence | stale valid entry cleaned under real prefix | missing/dir-symlink prefix entries retained; existing dir/FIFO entries retained; traversal key rejected | write cleanup before prune; illegal key retained when lexically targeting existing path | second cleanup no candidates | dry-run no prune | archive-first preserved | preserved entries not rewritten | stale-cleanup scope only |
+| FR-016 | boundaries::test_preserved_reasons_and_reporting; asset::test_preserved_candidates_use_closed_reasons_and_sorted_shape; test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors | init summary/preserved + terminal lines; migrate plan/receipt notes `legacy-preserved: <path> (<reason>)` | closed reason domain; rejected/refuse not in preserved; illegal key not counted preserved | sorted `(path, reason)`; at most one record per path | repeat reporting stable | n/a | n/a | preserved items not deleted/rewritten; user content zero touch | n/a |
+
+## 2. Existing assertion integrity (no delete / skip / relax; only C-31 pins)
+
+- Changed test files vs base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` (`git diff --name-status`): 
+  - M `tests/contract/test_legacy_asset_cleanup_contract.py`
+  - A `tests/contract/test_legacy_cleanup_boundaries_contract.py`
+  - A `tests/contract/test_legacy_cleanup_single_source_guard_contract.py`
+  - M `tests/fixtures/ai_tools_support.py`
+  - untracked test files: 0 (none besides the A files above)
+- `tests/contract/test_legacy_asset_cleanup_contract.py` deleted lines audit: only the C-31 re-pinned container-directory assertion `assert (root / directory).is_dir(), f"{directory} directory was wrongly deleted"` was removed and replaced by empty-ancestor/empty-product-root removal assertions while user-content retention assertions stay; all other `-` lines are docstring/comment/name updates or closed-set fixture additions; no assertion was skipped, xfailed, or relaxed.
+- `tests/fixtures/ai_tools_support.py`: 0 deleted lines (only additions); `RETIRED_CLAUDEIGNORE_SHA256`, `RETIRED_CLAUDEIGNORE_CONTENT`, `LEGACY_COMPAT_SYMLINKS` byte-identical to base (AST source-segment compare: all True).
+- Skip/xfail scan across the three guard/test files: 0 matches for `pytest.skip`, `pytest.mark.skip`, `xfail`.
+- T040 single-source guard correction: false-positive exception for three declared legitimate non-registry product-root collections; no assertion deleted/skipped/relaxed; added duplicate-product-root injection and synthetic exact-copy red checks (mutation-drill.txt).
+
+## 3. Test execution entry and full-suite budget
+
+- Recorded test invocations in `test-evidence/` + `notes/` all use `SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh` with `--serial` (single file/node) or `--workers 4` (small set).
+- `--full` appears exactly once as an invocation: T001 E2 baseline `run-tests.sh --full --names-out .../baseline-failed.txt` (`test-evidence/e2-baseline-run.txt`, `notes/pre-change-measurements.md`); no second `--full` in implement.
+- T040 guard run: `run-tests.sh tests/contract/test_legacy_cleanup_single_source_guard_contract.py --serial` → 3 passed, exit 0.
+
+## 4. Red-capability evidence (T010 + T040)
+
+- T010 red-first (before implementation edits): `notes/red-first-evidence.md` records:
+  - boundaries new guard T007: exit_code=1, 11 failed names, evidence `test-evidence/red-run-boundaries-t007.txt`
+  - single-source new guard T008: exit_code=1, 3 failed names, evidence `test-evidence/red-run-single-source-t008.txt`
+  - re-pinned asset test T009: exit_code=1, 7 failed names, evidence `test-evidence/red-run-asset-cleanup-t009.txt`
+- T040 mutation drill (temporary copy, source untouched): duplicate roster/digest/product-root injections and dropped roster slug all flip red; restore flips green; readings in `test-evidence/mutation-drill.txt`.
+
+VERDICT: PASS — FR-004…FR-016 test obligation covered first/red-first; no existing assertion deleted/skipped/relaxed; only C-31 re-pins changed; unique test entry honored; no extra `--full`; red-capability evidence recorded.

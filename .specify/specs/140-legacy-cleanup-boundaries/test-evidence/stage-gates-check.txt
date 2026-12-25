@@ -1,0 +1,45 @@
+# T048 — stage gates, evidence and wrap-up records check (US6)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-35 (FR-023, SC-008, SC-010)
+
+## 1. Stage gate readings and E3 records under .specify/specs/140-legacy-cleanup-boundaries/test-evidence/
+
+- requirements stage gate readings present: `requirements-validator.txt` (status ok, 0 error / 0 warning, 403 lines / 34 definition rows / 0 shared strings), `flow-class-lookup.txt` (execution / - / source=declaration), `pre-analyze.txt` (pass, 0/0), `decomposition-plan.txt` (proceed, fr_count=24), `overlap.txt` (clear, 0 overlaps), `verbatim-check.txt`, `history-verification.txt`, `candidate-binding.txt`, `dirty-file-baseline.txt`, `requirements.jsonl`.
+- plan stage gate readings present: `plan-gates.txt` (validate-requirements ok 0/0 414 lines; flow-class execution / - / declaration; validate-decision-tensions ok 6 records 0/0; clause_extract 13+14+9=36 contiguous; pre-analyze --stage plan pass 0 error / 31 expected missing-path advisories; overlap decision=overlap checked=122 current_paths=2 overlaps=28 adjudicated 28/28; sync-mirrors rc 0; regen rc 0; 138 requirements diff 0), `plan.jsonl`, `plan-audit.md`, `fact-impact-sweep.txt`, `overlap-plan.json`, `eas-snapshot-34b3e367.txt`.
+- tasks stage gate readings present: `tasks-gates.txt` (validate-tasks PASS 0/0 56 rows / 36 green claims; decomposition --mode tasks proceed fr=24 task=56; pre-analyze --stage tasks pass 0 error / 44 expected missing-path advisories; account-clause-coverage status ok claimed 36 / FR 24/24 / beyond-baseline 0; flow-class execution / - / declaration), `tasks-validator.txt`, `coverage-accounting.txt`, `plan-derived-coverage.txt`, `pre-analyze-tasks.txt`, `tasks-flow-class.txt`, `tasks.jsonl`.
+- E3 records: each of `requirements.jsonl`, `plan.jsonl`, `tasks.jsonl` has 1 row with the six fields `[stage,row_type,status,selection_basis,changed_paths,evidence_ptr]`, `status=not-run-docs-only`; the six-field schema carries no `run_id` field (run_id `r20261225T072425Z-140a` is carried by the stage wrap-up records and close-out receipts listed below; this limitation is stated truthfully as in the Feature 139 precedent).
+
+## 2. Wrap-up records per stage unit-id (run_id r20261225T072425Z-140a)
+
+| unit_id | Run Determination (session) | Exec Quant (record) | Feedback (entry) | Close-out receipt | Threshold Notice / Token Reflection |
+|---|---|---|---|---|---|
+| skill:create-requirements | `.specify/session/20261225T073421Z-run-determination-skill-create-requirements-r20261225t072425.md` | `.specify/exec-quant/records/20261225T073426233283Z-a1e1c713.json` | `.specify/feedback/20261225T073432Z-skill-create-requirements.md` | `.specify/retention/closeout/20261225T073441Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-requirements.md` | composition=false so no notice sent; non-blocking, no pause, no automated transmission; Token Reflection present, exact token counts not fabricated (`not_evaluated`) |
+| skill:create-plan | `.specify/session/20261225T082027Z-run-determination-skill-create-plan-r20261225t072425z-140a.md` | `.specify/exec-quant/records/20261225T082032433259Z-b05b9d12.json` | `.specify/feedback/20261225T082032Z-skill-create-plan.md` | `.specify/retention/closeout/20261225T082048Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-plan.md` | should_prompt=true but routing bit false -> no notice; non-blocking, no external transmission; Token Reflection present, exact tokens not fabricated (`not_evaluated`) |
+| skill:create-tasks | `.specify/session/20261225T083224Z-run-determination-skill-create-tasks-r20261225t072425z-140a.md` | `.specify/exec-quant/records/20261225T083224816943Z-39aecc64.json` | `.specify/feedback/20261225T083231Z-skill-create-tasks.md` | `.specify/retention/closeout/20261225T083236Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-tasks.md` | should_prompt=true — non-blocking Threshold Notice only; no pause, no automated transmission; Token Reflection present, exact tokens not fabricated (`not_evaluated`) |
+| skill:implement-feature (later) | PENDING at T048 (owned by T056 single implement close-out) | PENDING | PENDING | PENDING (T056 writes `.specify/retention/closeout/` receipt + `test-evidence/close-out-receipt.txt`) | pending implement close-out; not fabricated; T045 allowed-set provision covers newly added run_id wrap-up records |
+
+- All three stage records verified present and carrying `run_id=r20261225T072425Z-140a`, `unit_id` matching, `feature=140-legacy-cleanup-boundaries`, `feature_id=140`.
+- Run Determination records show complexity `complex`, qualification `qualified`; axes `token_consumption/elapsed/artifact_correctness/satisfaction = not_evaluated` (source unavailable / no declared checks); routing `trigger_feedback=false`; no fabricated numeric values.
+- Exec Quant records: `unit_id` matches, `run_id_resolution=explicit`, quality fields `not_evaluated`; no fabricated values.
+- Feedback entries: local files under `.specify/feedback/`, feature/feature_id set, `token-efficiency` marker present in optimization points; threshold notice is non-blocking and no external transmission occurred (no package/network action invoked).
+- `skill:implement-feature` wrap-up records are absent at T048 because the implement close-out (T056) has not occurred yet; recorded truthfully as pending, nothing fabricated (Feature 139 T055 precedent).
+
+## 3. Plan-stage gate evidence integrity (re-verified on current tree)
+
+| Gate | plan-gates.txt original reading | current re-verification |
+|---|---|---|
+| validate-requirements.py | status ok, 0 error / 0 warning, 414 lines / 34 definition rows / 0 shared strings, rc 0 | status ok, 0 error / 0 warning, 414 lines / 34 rows / 0 shared strings, rc 0 |
+| flow-class-check.py --action lookup | execution / - / source=declaration, rc 0 | execution / - / source=declaration, rc 0 |
+| pre-analyze-check.py --stage plan | decision=pass, errors=0, advisories=31 expected missing-path, rc 0 | decision=pass, errors=0, advisories=6 (remaining illustrative missing paths only; planned test files now exist), rc 0 |
+| validate-decision-tensions.py | status ok, 6 records, 0/0, rc 0 | status ok, 6 records, 0/0, rc 0 |
+| clause_extract.py | md-bold-closed 13 + 14 + 9 = 36, C-01..C-36 contiguous unique, rc 0 | md-bold-closed 13 + 14 + 9 = 36, rc 0 |
+| overlap-check.py | decision=overlap, checked=122, current_paths=2, overlaps=28, all 28 adjudicated in feature-ref §7 | overlap-plan.json overlaps=28; feature-ref §7 adjudicated rows=28; 28/28 |
+| sync-mirrors.py --check | rc 0 (6 pairs + 6 projections ok) | rc 0 (6 pairs + 6 projections ok; T044 recheck) |
+| regen-command-copies.py --check | rc 0 | rc 0 (T044 recheck) |
+
+## 4. Non-blocking notice / no external transmission
+
+- Feedback entries are local files only; no outbound/network/transmission surface was added or invoked; no push performed.
+- Close-out receipts explicitly record non-blocking threshold notice behavior (no pause, no automated transmission); Token Reflection discloses no exact token source and fabricates no numeric value.
+
+VERDICT: PASS for present stage gates/evidence/wrap-up (requirements/plan/tasks checked and consistent); later skill:implement-feature wrap-up and close-out receipt truthfully pending T056 implement close-out (no fabrication).

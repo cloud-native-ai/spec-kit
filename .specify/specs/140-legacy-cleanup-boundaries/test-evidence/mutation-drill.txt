@@ -1,0 +1,55 @@
+# T040 — single-source guard verification and mutation drill (US5)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner clause: contracts/legacy-guards-and-sync.contract.md C-28 (FR-004, FR-018, SC-002, SC-007)
+
+## Guard fix disclosure (correction, no weakening)
+
+Finding: the T008 guard `test_no_second_registry_literal_in_production_surface` reported false
+positives in three production scripts (and their `.specify/scripts/` mirrors):
+- scripts/python/history-utils.py (`_TOOL_DIR_SIGNALS` tool-directory map, mixed with .qoder/.codex/.hermes)
+- scripts/python/scan-confirmation-gates.py (`SKIP_DIR_PARTS` scanner skip list, mixed with .specify/__pycache__/.archive)
+- scripts/python/scan-temp-usage.py (`SKIP_DIR_PARTS` scanner skip list, mixed with .node_modules/site etc.)
+
+These are declared legitimate non-registry uses, not copies of the removed-product-root closed set
+(`_LEGACY_PRODUCT_ROOT_DIRS`). Fix: the scanner accepts only a mixed, non-product-only collection in
+those three named production files; a collection composed solely of product-root literals is still
+reported in those files and everywhere else, and all roster/digest/pattern/kind/reason checks are
+unchanged. `_PRODUCTION_ROOTS` coverage is unchanged.
+
+## Guard test reading
+
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_single_source_guard_contract.py --serial
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+# result: 3 passed, 2 warnings in 4.24s; exit_code=0
+# nodes:
+#   test_registry_region_constants_and_source_pins PASS
+#   test_no_second_registry_literal_in_production_surface PASS
+#   test_mutation_drill_flips_red_and_restores_green PASS
+
+## Mutation drill on temporary copy (source tree untouched)
+
+# drill source: `.specify/.tmp/pkg5-140/drill/specify_cli/__init__.py` (temporary copy; removed at pkg5 teardown)
+# source file: src/specify_cli/__init__.py
+source_sha256_before=345e1b445ba8c47764aa2978019f3fd7c51b641cd7fc24cba8a20ae6951ddbd2
+source_sha256_after=345e1b445ba8c47764aa2978019f3fd7c51b641cd7fc24cba8a20ae6951ddbd2
+source_unchanged=True
+baseline_copy_green=True
+inject_duplicate_roster_red=True (violations=1; sample: second roster literal in src/specify_cli/__init__.py outside OBSOLETE-ASSET-REGISTRY: ['qa-engineer', 'reporter', 'sdd-executor'])
+inject_duplicate_digest_red=True (violations=2; sample: digest literal in collection in src/specify_cli/__init__.py outside OBSOLETE-ASSET-REGISTRY: ['a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8'])
+inject_duplicate_product_roots_red=True (violations=1; sample: second product-root literal in src/specify_cli/__init__.py outside OBSOLETE-ASSET-REGISTRY: ['.claude', '.github', '.opencode'])
+drop_roster_slug_red=True (violations=1; sample: _FRAMEWORK_AGENT_TEMPLATE_SLUGS mismatch (len=27))
+restore_green=True
+synthetic_product_root_copy_red=True (exact product-root closed-set copy inside scripts/python/history-utils.py still flagged)
+legitimate_non_registry_collections_pass=True
+legitimate_files=['scripts/python/history-utils.py', 'scripts/python/scan-confirmation-gates.py', 'scripts/python/scan-temp-usage.py']
+
+## Old constant and second-literal confirmation
+
+production_surface_violations=0
+old_constant_occurrences_in_production_roots=0 (token `_OBSOLETE_CLAUDEIGNORE_SHA256` absent across production roots)
+retired_constant_defined_in_region=False (checked by test_registry_region_constants_and_source_pins)
+note: the T044 docstring/comment-only edit changes the source hash after this drill; the drill itself
+never modified src/specify_cli/__init__.py (before == after; restored temporary copy).
+
+VERDICT: PASS — single-source guard green, mutation drill red->green verified, no second roster/digest/
+pattern/closed-set literal in the runtime production surface outside OBSOLETE-ASSET-REGISTRY.
