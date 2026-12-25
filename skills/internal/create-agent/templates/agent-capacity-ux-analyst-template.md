@@ -7,7 +7,7 @@ supervisor: true
 capacity-scope: ux-analyst
 model-tier: auto
 capability-tools: [Read, Grep, Glob, Write, Edit]
-skills: [document-utils, draw-diagram]
+skills: [document-utils]
 run-turn-budget: 500
 display-color: cyan
 ---
@@ -110,4 +110,3 @@ Framework skills and agent definitions install together, so every skill I declar
 | Skill | When to use |
 |-------|-------------|
 | document-utils | Produce UX analysis reports and deliverables |
-| draw-diagram | Draw diagrams (UML / architecture / flow / sequence / data visualization / hand-drawn / whiteboard) via the unified front door, which routes to the best-fit internal engine layer |

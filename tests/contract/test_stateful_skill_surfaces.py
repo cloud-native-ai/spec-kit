@@ -319,7 +319,7 @@ def test_shared_string_consistency():
 def test_attribute_scan_unit_legality():
     attribute = _load_sibling("test_stateful_skill_attribute")
     rels = [rel for rel, _ in attribute.iter_skill_files()]
-    assert len(rels) == 122, f"scan unit yields {len(rels)} files, expected 122"
+    assert len(rels) == 120, f"scan unit yields {len(rels)} files, expected 120"
     for rel in rels:
         assert rel.startswith(("skills/", ".specify/skills/")), (
             f"scan unit leaked a non-skill path: {rel}")

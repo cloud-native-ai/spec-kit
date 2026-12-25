@@ -179,7 +179,6 @@ legend（三面含义只在此声明一次，24 格不重复）：**结构 = 实
 | skill:create-skills | execution | behavior-oracle |  | 交付技能实体；以再运行与校验判定 |
 | skill:database-utils | execution | behavior-oracle |  | 交付查询结果；以 SQL 执行行为判定 |
 | skill:document-utils | execution | behavior-oracle |  | 交付读写后的文档文件；以产物可打开与可渲染判定 |
-| skill:draw-diagram | execution | behavior-oracle |  | 交付图源与渲染产物；以渲染结果与结构判定 |
 | skill:git-utils | execution | behavior-oracle |  | 交付平台对象与分支状态；以平台行为判定 |
 | skill:humanize-conclusion | expression | reader-oracle |  | 首批成员执行体；保真与自然度由读者判定（W4 承载唯一读取） |
 | skill:improve-docs | expression | reader-oracle |  | 改进后的文档；读者面判定，与 /speckit.docs 同类 |

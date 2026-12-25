@@ -144,7 +144,7 @@ COMMAND_BASELINE = frozenset(
 SKILL_BASELINE = frozenset(
     {
         "create-docs", "create-pages", "create-skills", "database-utils",
-        "document-utils", "draw-diagram", "git-utils", "humanize-conclusion",
+        "document-utils", "git-utils", "humanize-conclusion",
         "improve-docs", "improve-skills", "merge-skills", "sdd-house-keeping",
         "sdd-loop-driver", "sdd-project-setup", "ssh-utils", "coaching-skills", "analyze-artifacts",
         "archive-session", "clarify-artifact", "code-review",
@@ -162,7 +162,7 @@ SKILL_BASELINE = frozenset(
     }
 )
 assert len(COMMAND_BASELINE) == 33
-assert len(SKILL_BASELINE) == 61
+assert len(SKILL_BASELINE) == 60
 
 # Contract C-2: the four payload classes and where the release package carries them.
 FORCE_INCLUDE_EXPECTED = {

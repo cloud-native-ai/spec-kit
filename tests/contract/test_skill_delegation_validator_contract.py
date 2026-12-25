@@ -324,7 +324,7 @@ def test_checker_repo_tree_pass_and_exit_zero(tmp_path: Path):
     assert payload["action"] == "check"
     assert payload["tree_mode"] == "framework-source"
     assert payload["verdict"] == "pass"
-    assert payload["skills_checked"] == 61
+    assert payload["skills_checked"] == 60
     assert payload["findings"] == []
     assert payload["fact"] == "skill-delegation"
 
@@ -333,7 +333,7 @@ def test_checker_repo_tree_pass_and_exit_zero(tmp_path: Path):
     )
     assert text.returncode == 0, text.stderr
     non_empty = [line for line in text.stdout.splitlines() if line.strip()]
-    assert non_empty[-1] == "skill-delegation-check: verdict=pass skills=61 findings=0"
+    assert non_empty[-1] == "skill-delegation-check: verdict=pass skills=60 findings=0"
 
     default_repo = _run_checker(["--action", "check", "--format", "json"], cwd=tmp_path)
     assert default_repo.returncode == 0, default_repo.stderr
@@ -750,4 +750,4 @@ def test_backfilled_tree_has_zero_findings():
     payload = _parse_json(proc)
     assert payload["verdict"] == "pass"
     assert payload["findings"] == []
-    assert payload["skills_checked"] == 61
+    assert payload["skills_checked"] == 60

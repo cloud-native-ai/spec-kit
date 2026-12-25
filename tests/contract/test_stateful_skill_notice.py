@@ -395,8 +395,8 @@ def test_standalone_block_matches_fixture():
 
 def test_compiled_skill_faces_are_registry_owned():
     faces = skill_faces()
-    assert len(faces) == 60, (
-        f"expected 60 compiled skill faces, found {len(faces)}")
+    assert len(faces) == 59, (
+        f"expected 59 compiled skill faces, found {len(faces)}")
     for path in faces:
         _check_skill_face(path.read_text(encoding="utf-8"),
                           str(path.relative_to(ROOT)))

@@ -7,7 +7,7 @@ supervisor: true
 capacity-scope: requirements-analyst
 model-tier: auto
 capability-tools: [Read, Grep, Glob, Bash, Write, Edit]
-skills: [draw-diagram, memory-recall, memory-record, coaching-skills, study-kb, study-online]
+skills: [memory-recall, memory-record, coaching-skills, study-kb, study-online]
 run-turn-budget: 500
 display-color: blue
 ---
@@ -118,7 +118,6 @@ Framework skills and agent definitions install together, so every skill I declar
 
 | Skill | When to use |
 |-------|-------------|
-| draw-diagram | Draw diagrams (UML / architecture / flow / sequence / data visualization / hand-drawn / whiteboard) via the unified front door, which routes to the best-fit internal engine layer |
 | memory-recall | Recall prior requirements, clarifications, and decisions before analyzing a new request |
 | memory-record | Persist clarifications, assumptions, and requirement decisions for later reuse |
 | coaching-skills | Coach one skill through a real work item: state the expectation first, observe the real execution, then hand back the micro-adjustment plan |

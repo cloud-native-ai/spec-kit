@@ -163,8 +163,8 @@ def test_every_distributed_skill_carries_a_legal_value():
     for rel, path in iter_skill_files():
         scanned += 1
         check_skill(rel, path.read_text(encoding="utf-8"))
-    assert scanned == 122, (
-        f"scan unit read {scanned} SKILL.md files, expected 122 (61 framework + 61 mirror)")
+    assert scanned == 120, (
+        f"scan unit read {scanned} SKILL.md files, expected 120 (60 framework + 60 mirror)")
 
 
 def test_scan_unit_exclusions():

@@ -242,6 +242,8 @@ SURFACES = (
 
 def engine_names() -> set[str]:
     """The six engine layer names, read out of the routing matrix's value table."""
+    if not ROUTING_MATRIX.is_file():
+        pytest.skip("draw-diagram skill migrated out of spec-kit to cloud-native-tools/cws-diagram")
     text = ROUTING_MATRIX.read_text(encoding="utf-8")
     section = text.split("### 0.2", 1)[1].split("### 0.3", 1)[0]
     names = set()
