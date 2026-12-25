@@ -1,0 +1,10 @@
+# U6 post-merge gate — Feature 140-legacy-cleanup-boundaries (2026-12-25)
+# Clean detached worktree @ master 9f2a2b205d8274ac23bbf286bf7d28e56a9c50b5 (not dirty main tree)
+baseline_failed_names=291
+postmerge_failed_names=287
+name_level_compare=comm -13 baseline postmerge -> new_failures: 0
+fixed_names=4 (comm -23)
+verdict=PASS
+feature_caused_new_failures=0
+attributed=None
+evidence=postmerge-suite.txt; postmerge-failed.txt; postmerge-new-failures.txt; postmerge-fixed.txt
