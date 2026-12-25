@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "round": 2,
+  "recorded_at": "2026-12-25T09:17:58Z",
+  "mode": "full",
+  "verdict": "findings",
+  "scope": "round-02 full cross-artifact analysis after repair-r1 f694cd411 across three disjoint read-domain workers (a1: requirements/checklists/registry/detail/constitution/brief; a2: plan/data-model/research/quickstart/feature-ref; a3: 3 contracts/tasks/coverage-baseline), plus cross-round continuity from round-01 ledger.",
+  "passes_run": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "sampling": "Full re-run of all 3 disjoint read domains (no sampling shortcuts) on the post-repair-r1 state; 20 worker findings (0 CRITICAL / 6 HIGH / 8 MEDIUM / 6 LOW) deduplicated against round-01 ledger (9 folded into existing IDs, 11 new IDs). Validation wave: all 6 round-02 HIGH detections sent to 6 fresh-context read-only external validators — 6 sent / 6 confirm / 0 downgrade / 0 reject. Read-only proof git status --porcelain before the detection wave, after the detection wave, and after the validation wave: all 0 lines (readonly-proof-before-r2.txt / readonly-proof-after-r2.txt / readonly-proof-after-verify-r2.txt).",
+  "touched_loci": [
+    ".specify/features.md:150",
+    ".specify/features/140-legacy-cleanup-boundaries.md:42",
+    ".specify/features/140-legacy-cleanup-boundaries.md:58",
+    ".specify/features/140-legacy-cleanup-boundaries.md:6",
+    ".specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md:8",
+    ".specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md:90",
+    ".specify/specs/140-legacy-cleanup-boundaries/checklists/requirements.md:37",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:11",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:12",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:13",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:15",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:21",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:9",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md:11",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md:13",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md:22",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md:10",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md:11",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md:14",
+    ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md:9",
+    ".specify/specs/140-legacy-cleanup-boundaries/coverage-baseline.txt:2",
+    ".specify/specs/140-legacy-cleanup-boundaries/data-model.md:103",
+    ".specify/specs/140-legacy-cleanup-boundaries/data-model.md:140",
+    ".specify/specs/140-legacy-cleanup-boundaries/data-model.md:150",
+    ".specify/specs/140-legacy-cleanup-boundaries/data-model.md:37",
+    ".specify/specs/140-legacy-cleanup-boundaries/feature-ref.md:67",
+    ".specify/specs/140-legacy-cleanup-boundaries/feature-ref.md:77",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:100",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:107",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:111",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:17",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:189",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:19",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:254",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:365",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:367",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:414",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:428",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:434",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:53",
+    ".specify/specs/140-legacy-cleanup-boundaries/plan.md:84",
+    ".specify/specs/140-legacy-cleanup-boundaries/quickstart.md:102",
+    ".specify/specs/140-legacy-cleanup-boundaries/quickstart.md:68",
+    ".specify/specs/140-legacy-cleanup-boundaries/quickstart.md:76",
+    ".specify/specs/140-legacy-cleanup-boundaries/quickstart.md:94",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:102",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:112",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:123",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:125",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:126",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:127",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:131",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:140",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:152",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:283",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:284",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:286",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:289",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:291",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:301",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:314",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:324",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:329",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:330",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:62",
+    ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:89",
+    ".specify/specs/140-legacy-cleanup-boundaries/research.md:159",
+    ".specify/specs/140-legacy-cleanup-boundaries/research.md:165",
+    ".specify/specs/140-legacy-cleanup-boundaries/research.md:34",
+    ".specify/specs/140-legacy-cleanup-boundaries/research.md:73",
+    ".specify/specs/140-legacy-cleanup-boundaries/research.md:85",
+    ".specify/specs/140-legacy-cleanup-boundaries/research.md:88",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:109",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:111",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:121",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:122",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:157",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:176",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:179",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:192",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:196",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:197",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:213",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:223",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:225",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:26",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:27",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:314",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:315",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:36",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:95",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:96",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:97",
+    ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:98",
+    "pyproject.toml:8",
+    "src/specify_cli/__init__.py:2542",
+    "src/specify_cli/__init__.py:2587",
+    "src/specify_cli/__init__.py:3094"
+  ],
+  "reused_domains": [],
+  "carried": [
+    {
+      "id": "A-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "A-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "A-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "A-04",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "D-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-01",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-02",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-03",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-04",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-05",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-06",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-07",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-08",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-09",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-10",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-11",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-12",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-13",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-14",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "I-15",
+      "disposition": "fixed",
+      "reason": ""
+    },
+    {
+      "id": "I-16",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-01",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-02",
+      "disposition": "open",
+      "reason": ""
+    },
+    {
+      "id": "U-03",
+      "disposition": "open",
+      "reason": ""
+    }
+  ],
+  "digest_provenance": {
+    "I-01": "supplied",
+    "I-02": "supplied",
+    "I-06": "supplied",
+    "I-12": "supplied",
+    "I-13": "supplied",
+    "I-15": "supplied"
+  },
+  "digest_authority": {
+    "I-01": 2,
+    "I-02": 2,
+    "I-06": 2,
+    "I-12": 2,
+    "I-13": 2,
+    "I-15": 2
+  }
+}

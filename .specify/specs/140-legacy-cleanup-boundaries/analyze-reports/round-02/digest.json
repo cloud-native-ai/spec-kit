@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "round": 2,
+  "entries": {
+    "I-01": {
+      "locus": ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:330",
+      "after_text": "- **SC-010**: 历史与来源证据记录完整且零编造：`test-evidence/history-verification.txt` 记录并复核 28 个 slug 名册（与 brief 逐项相等）、9c5b6398f 三类目录各 25 文件与渲染命名、该树 manifest 对三目录 0 条目（28 条全属 `.qoder/agents/`）、四摘要及来源 commit、旧式 symlink 实现证据与当前代码锚点；`test-evidence/analyze-repair-r1-count-recheck.txt` 复测 `0d7519521` 删除 75 条 manifest 条目（100 → 25，`.claude/agents`/`.github/agents`/`.opencode/agents` 各 25 条；`--numstat` 5/305 为增删行数而非条目数）；`docs-sync-eval.txt` 记录本阶段文档同步结论；所有数字均有可复算来源，无编造或估算值 **Path**: supporting",
+      "sha256": "c43f64fcd47cc6c0cd02fd3c71ed5668c547c0709d6328c9d9c3395ac0d456b7"
+    },
+    "I-02": {
+      "locus": ".specify/specs/140-legacy-cleanup-boundaries/requirements.md:102",
+      "after_text": "| `wrong-type` | 形态不符：普通文件门控路径（`.claudeignore`、`.copilotignore`、`removed-command` 路径等）为 symlink/目录/其它非普通文件；symlink-only 路径（三组 skills 别名 `.github/skills`、`.claude/skills`、`.opencode/skills`）的非 symlink 存在形态（普通文件/真实目录/其它，保留并上报）；四条指令别名普通文件形态为目录/其它非普通非 symlink（其普通文件形态按 FR-010 字节门控判 `removed-compat-alias-file` 或 `digest-mismatch`，不归本 reason）；removed 产品 agent 目录内非普通且非 symlink 的直接子项（目录等，不下降）；manifest 命中项为 symlink 或非普通文件 |",
+      "sha256": "cf4f710b4cd19640459702779747169afda7f27473f95fa67af7beb38149685c"
+    },
+    "I-06": {
+      "locus": ".specify/specs/140-legacy-cleanup-boundaries/quickstart.md:68",
+      "after_text": "**前提**：(1) 三组夹具均由 `tests/fixtures/ai_tools_support.py` 在 pytest `tmp_path` 构造：夹具 A 在 `.claude/commands`、`.claude/agents`、`.github/prompts`、`.opencode/command` 只放可处置 legacy 候选，并含根级 `CLAUDE.md`/`.claudeignore`/`.copilotignore` 候选与一个预先存在的无关空目录；夹具 B 在候选之外另含 `.claude/settings.local.json`、用户文件、`.qoder/`、`.dsh/`；夹具 C 构造普通空祖先链并以测试内 monkeypatch 令 `os.rmdir` 仅对该目标祖先抛 `OSError` 以确定性演练 `rmdir` 失败（不得把目标目录自身设为只读——POSIX `rmdir` 权限取决于父目录而非目标目录自身；若改用父目录只读变体须在 teardown 恢复写权限）；(2) init 清理经 `cleanup_obsolete_framework_assets(root, key)` 调用；migrate 经 CLI 或 `_migrate_plan_and_run` 调用；(3) 断言运行前后树快照与 monkeypatch/权限复原。",
+      "sha256": "c71feea2b546efc1aec3485ff6fe866087a40240d175e757e39e7756c5252d81"
+    },
+    "I-12": {
+      "locus": ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md:11",
+      "after_text": "- **C-30** (test obligation and re-pin rules): 下游实现 MUST 先写/更新测试（宪法 IV），覆盖 FR-004…FR-016 每一项正例、反例、优先级、幂等、dry-run 零写入、archive 可恢复、用户内容零触碰与 prune 边界；既有断言 MUST NOT 被删除、跳过或放宽，仅当闭集扩展或 138 FR-005 取代关系确需重钉时更新 pin（C-31 列明）；测试执行唯一入口 MUST 为 `.specify/scripts/bash/run-tests.sh`（定向用 `--serial` / `--workers 4`；除 implement 起点 T001 的全量 baseline 槽位恰一次 `--full` 外，严禁 `--full`）；新增守卫 MUST 具备转红能力并留验证记录；plan 阶段为文档型阶段不运行测试套件。 (FR-020; SC-006)",
+      "sha256": "1f4e83d54c228b9d8556522be21c684b9559556713d8626f0ba7b98b73ef981d"
+    },
+    "I-13": {
+      "locus": ".specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md:21",
+      "after_text": "- **C-13** (agent-dir priority state machine and mutual exclusion): removed 产品 agent 目录判定 MUST 按固定顺序命中即止：① 目录本身为 symlink（C-04）→ ② 真实目录直接子项有合法 manifest 条目（C-05）→ ②' 直接子项被非法 manifest 键经 POSIX `/` 词法规范化后靶向（保护：不进入候选谓词、不产生保留项记录、不被删除或归档；非法键本身走 `rejected:` / `refuse` 通道）→ ③ 无合法 manifest 且非非法键靶向且子项为 symlink（C-06）→ ④ 无合法 manifest 且非非法键靶向且子项为普通文件（C-07）→ ⑤ 其它形态 `wrong-type`；该优先级 MUST 保证同一路径不同时出现在候选与保留集合、不重复出现；目录 symlink 分支 MUST 零下降、其前缀 manifest 条目零处置。 (FR-003, FR-005, FR-006, FR-007; SC-001)",
+      "sha256": "a82c7949f95a6769e727caf3b360af33127473da5cc730136778abc887e614bf"
+    },
+    "I-15": {
+      "locus": ".specify/specs/140-legacy-cleanup-boundaries/tasks.md:197",
+      "after_text": "- [ ] T045 [US5] [blockedBy: T044] Verify the write boundary and historical dated-record read-only discipline as a decidable containment claim: baseline `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c`, comparison unit = repo-relative changed path set (`git diff --name-only 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` ∪ `git ls-files --others --exclude-standard`), allowed difference set = 140 spec subtree (`.specify/specs/140-legacy-cleanup-boundaries/**`), two lifecycle carriers (`.specify/features.md` header/140 row/`Total Features`, `.specify/features/140-legacy-cleanup-boundaries.md`), the 6 EAS delivery members declared in `plan.md` § Expected Artifact Set (feature-delivery 3 + pinned-test 3), and this run's wrap-up record paths (`.specify/session/`, `.specify/exec-quant/records/`, `.specify/feedback/`, `.specify/retention/closeout/`), with zero paths outside that set; complement assertion = every other path byte-identical to base and historical dated paths (other `.specify/specs/` archives, `.specify/archive/`, `.specify/history/`, `.specify/knowledge/`, existing `.specify/feedback/` entries, `docs/reference/history/`) untouched, with `git diff --exit-code 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c -- .specify/specs/138-agent-support-rebalance/requirements.md` empty; structural invariants (`**Total Features**: 134` equals 134 data rows, lifecycle carriers consistent, `**Input**` payload stays 100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7febf7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`); no push/branch/worktree operation and no main-repo or state-spine write; record the path set, outside count (0) and complement readings in `.specify/specs/140-legacy-cleanup-boundaries/test-evidence/dated-readonly-check.txt` — 承载 FR-001, FR-017, FR-021, FR-024, SC-007, SC-009 [green: contracts/legacy-guards-and-sync.contract.md#C-33]",
+      "sha256": "0873f77c456e12f2b9530a5b87cf94ec34cc20fb47d2cfa4e3c55496048acb54"
+    }
+  }
+}
