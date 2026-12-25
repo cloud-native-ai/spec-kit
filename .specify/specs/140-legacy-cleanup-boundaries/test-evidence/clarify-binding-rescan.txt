@@ -1,0 +1,11 @@
+# Clarify binding rescan — Feature 140 (2026-12-25, Mode A Feature Linkage)
+decision=keep Feature 140 binding (new standalone Feature; no competing owner; precedent 139/138 unchanged)
+features_md_data_rows=134
+total_features_line=**Total Features**: 134
+feature_140_status=Draft
+feature_138_status=Ready for Review
+feature_139_status=Ready for Review
+feature_114_status=Ready for Review
+feature_140_detail_present=True
+candidates_scanned=138(predecessor, Ready for Review), 114(driver stability, unrelated), 140(current new Feature)
+binding_rationale=140 owns the four legacy cleanup boundary extensions (unregistered/legacy-distributed agent residue, empty-dir prune to removed product root, historical claudeignore digest set, copilotignore + plain-file compat aliases); Feature 138 remains predecessor; no existing Feature claims these boundary extensions.

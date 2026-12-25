@@ -1,0 +1,56 @@
+# Clarify taxonomy coverage scan & report — Feature 140-legacy-cleanup-boundaries (2026-12-25)
+
+**Operating mode**: A (post-requirements, pre-plan) — clarifying `.specify/specs/140-legacy-cleanup-boundaries/requirements.md`
+**Prerequisites**: `check-prerequisites.sh --json --paths-only` → REPO_ROOT=worktree, BRANCH=140-legacy-cleanup-boundaries, REQUIREMENT_ID=140, MODE=A, WRITABLE=true
+**Writability probe**: target requirements.md and spec dir both writable (write-bit stat + probe) → proceed
+**Flow class**: execution / - / source=declaration (one lookup at stage start; see `clarify-flow-class-lookup.txt`)
+**Same-author gate**: objective-analysis-gate does NOT fire — requirements.md was authored by the prior requirements-stage execution (a different agent/process), i.e. independent authorship already supplies fresh context; coverage scan performed by direct bounded read and recorded here (no subagent delegation needed for this leaf run)
+**Interactive questions**: 0 (unattended run: self-adjudicated Q/A rows with recorded basis/assumptions; cap 5 respected, exactly 5 rows written back)
+**Bounded answer space**: yes — each of the 5 residual under-specifications was resolved by a closed reading grounded in brief §2, existing code anchors and existing contract tests; no escalation to `/speckit.interview` needed
+
+## Taxonomy coverage table (Mode A)
+
+| Category | Status | Resolution / disposition |
+|---|---|---|
+| Feature Linkage | Clear | Related Feature binds new standalone Feature 140 (reuse-first adjudication table); clarify rescan confirms 134 data rows / Total Features 134 / 140 Draft / 138·139·114 unchanged, no competing owner → keep binding (`clarify-binding-rescan.txt`) |
+| Functional Scope & Behavior | Clear | Four gaps + out-of-scope (existing obsolete kinds unchanged, non-goals FR-024) explicit; residual boundary details resolved by Q1–Q3 and synced into FR-005…FR-012 / model tables |
+| Domain & Data Model | Partial → Resolved | Closed kind (7) / reason (5) sets, record shapes, sorting, roster, digests, patterns, prune record present; Q1 pins lexical normalization / path-segment prefix / slug suffix rules, Q3 pins per-path-family digest membership & alias reference form, Q4 pins reason reuse & closed-set owner (`unregistered-agent-slug`, `digest-mismatch` reuse; `_LEGACY_ASSET_KINDS` into OBSOLETE-ASSET-REGISTRY) |
+| Interaction & UX Flow | Partial → Resolved | Q4 pins preserved reporting channels/shapes: init `"<path> (<reason>)"` in `summary.preserved` + console; migrate `"legacy-preserved: <path> (<reason>)"` in plan `notes` & receipt `notes` (no new receipt field); `(path, reason)` ascending; rejected manifest keys stay on `rejected:` / refuse channel |
+| Non-Functional Quality Attributes | Partial → Resolved | Safety/confinement/idempotency covered; Q1 pins lexical non-realpath normalization & sibling-prefix exclusion; Q2 pins dry-run zero-write/no-prune and single-chain failure isolation |
+| Integration & External Dependencies | Clear | No external services; init/migrate same decision function, union-dedup, archive-first in `.specify/archive/migrate/<run-id>/`, offline |
+| Edge Cases & Failure Handling | Partial → Resolved | Edge cases already cover dangling symlinks, manifest mismatch precedence, missing reference, settings.local.json, active dirs, permissions, dry-run drift; Q1 adds `..`/parent-root escape & sibling-prefix, Q2 adds prune input-set/timing/single-chain failure, Q3 adds canonical-symlink/unreadable & empty/oversize-free comparison |
+| Constraints & Tradeoffs | Clear | 138 FR-005 supersession scope, no new platform/deps, Python >=3.8, single-source, user-content zero-touch; Q2/Q4 add affected test-pin re-pin boundary |
+| Terminology & Consistency | Clear | Canonical kind/reason/roster names fixed (A-12); Q4 ratifies reason set stays five values with no alias reason |
+| Completion Signals | Clear | SC-001…SC-010 measurable; SC-006 re-pin clause updated for supersession; gates re-run with evidence |
+| Misc / Placeholders | Clear | No `[NEEDS CLARIFICATION]` markers; Open Questions Q-01/Q-02 remain deferred with owner/timing (plan-owned) — Q5 records clarify review |
+| Deferred-by-assumption | Clear | A-01…A-15 scanned: every entry records a fixed value/scope boundary/environment fact with no competing named alternative and no later-phase decision-maker nominated (A-04/A-05/A-07/A-08/A-12 sharpened, none left tentative); Q-01/Q-02 are Open Questions (plan-owned deferred), not assumption entries |
+
+## Deferred-by-assumption scan detail
+
+- A-01 flow class value — fixed; A-02 scaffold sandbox fact — fixed; A-03 roster dated snapshot — fixed; A-04 full-history digest enumeration — fixed closure at base (future discovery is a new-change trigger, not an open choice); A-05 lexical normalization — sharpened in Q1; A-06 directory-symlink sole subject — fixed; A-07 prune scope — sharpened in Q2; A-08 reference gate — sharpened in Q3; A-09 user-content zero-touch — fixed; A-10 requirements docs-only — fixed; A-11 offline — fixed; A-12 literal naming — ratified in Q4; A-13 supersession scope — fixed; A-14 Feature ID namespace — fixed; A-15 early-distribution evidence — fixed boundary.
+- No assumption entry adopts a tentative option or nominates plan/tasks/implement as decision-maker; the two plan-owned deferred items live in `## Open Questions` (Q-01, Q-02) and stay `deferred`.
+
+## Questions asked & answered (5 rows, Session 2026-12-25)
+
+1. Q1 — unregistered / legacy-distributed agent boundary: lexical normalization (`abspath`+`normpath`, no realpath, `..` folded, escaping project root = outside), path-segment prefix (sibling `agents-other` outside), directory-symlink precedence & non-descent, slug case-sensitive suffix strip, manifest precedence (`manifest-hash-mismatch` outranks roster; manifest symlink → `wrong-type`), custom/name-mismatch → `unregistered-agent-slug`.
+2. Q2 — empty-dir prune: success set S (init actually removed legacy candidates; migrate apply `status=done` legacy `migration-residue` archive items), unified after disposition phase, deduped strict ancestors depth-desc, "became empty" ⇔ on S ancestor chain & empty now, stop above product root (project root never removed), single-chain failure isolation, dry-run zero-write/no-prune, archive dir out of scope; only existing 138 "container dirs stay" assertion re-pinned.
+3. Q3 — ignore / alias gates: per-path-family digest sets (no cross-match), shared `removed-ignore-file` kind distinguished by path, alias reference must be lstat regular readable file (non-symlink/non-dir), full byte-for-byte equality (no size cap/truncation/normalization/min length), read failure → `digest-mismatch`, skills non-symlink → `wrong-type` preserved.
+4. Q4 — preserved reasons/reporting: reason set stays five values (alias mismatch reuses `digest-mismatch`; custom/name-mismatch = `unregistered-agent-slug`), kind/reason literals (incl. relocating `_LEGACY_ASSET_KINDS`) owned in `OBSOLETE-ASSET-REGISTRY`, existing init/migrate reporting channels & sorting, rejected manifest keys excluded from the closed set.
+5. Q5 — clarify stage evidence/gates: docs-only write surface, one flow-class lookup reused, post-edit gates & evidence files, `**Input**` verbatim recomputed, E3 six-field `clarify.jsonl` with `stage_base`, wrap-up records + gitignore-gate + close-out receipt, `PLAN-EDIT: none`, concurrency `requested=24 / effective=1 / effective_reason=single-unit`, Q-01/Q-02 stay deferred.
+
+## Coverage summary
+
+| Bucket | Count | Items |
+|---|---|---|
+| Resolved (adjudicated, written back) | 5 | Q1–Q5; FR-005…FR-012 / FR-016 / FR-018 / FR-020, SC-001…SC-006, model tables, A-05/A-07/A-08/A-12 synced |
+| Deferred (plan-owned, explicit) | 2 + naming | Q-01 (contract/test/doc pin inventory), Q-02 (upgrade/migrate doc coverage); constant naming/grouping in the registry region |
+| Clear (no question material) | 8 categories + Deferred-by-assumption | Feature Linkage, Functional Scope, Integration & External Dependencies, Constraints & Tradeoffs, Terminology, Completion Signals, Misc/Placeholders, Deferred-by-assumption |
+| Outstanding | 0 | — |
+
+## Report
+
+- Mode: A — clarifying `.specify/specs/140-legacy-cleanup-boundaries/requirements.md`
+- Questions asked & answered: 5 / 5 (unattended self-adjudication; 0 interactive)
+- Sections touched: header unchanged; § 清理边界模型 (保留原因表 + 记录形态 + agent 目录判定 + ignore/别名表 + prune 规则 + 138 FR-005 取代边界); FR-005..FR-012, FR-016, FR-018, FR-020; SC-006; A-05, A-07, A-08, A-12; Open Questions (clarify review note); `## Clarifications` (new Session 2026-12-25 with 5 Q/A rows)
+- Live counts after clarify: FR 24 / SC 10 (unchanged), Assumptions 15 (unchanged; A-05/A-07/A-08/A-12 refined), Edge Cases 13 (unchanged), User Stories 6 / Acceptance Scenarios 21 (unchanged), definition rows 34 (unchanged), Clarifications rows 5 (new session), file lines 414 (validator scanned)
+- `**Input**`: verbatim preserved — 100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7febf7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf` (`clarify-verbatim-check.txt`, all three equal)

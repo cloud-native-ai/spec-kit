@@ -1,0 +1,9 @@
+# Clarify gate — reader declaration check (doc-consistency-check --faces reader) — 2026-12-25 (stage_base=8e67f49cf2a7942660bec348abdef580d6422a34)
+command: python3 .specify/scripts/python/doc-consistency-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --faces reader
+--- stdout+stderr ---
+doc-consistency-check: verify
+checked_at: 2026-12-25T07:43:44Z
+faces: reader=not-applicable
+files_scanned: 2
+findings: 0
+rc=0

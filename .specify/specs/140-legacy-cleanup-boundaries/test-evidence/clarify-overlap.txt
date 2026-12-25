@@ -1,0 +1,6 @@
+# Clarify gate — overlap-check — 2026-12-25 (stage_base=8e67f49cf2a7942660bec348abdef580d6422a34)
+command: python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --repo .
+--- stdout ---
+overlap-check: current=140-legacy-cleanup-boundaries checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "140-legacy-cleanup-boundaries", "checked_specs": ["140-legacy-cleanup-boundaries"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-25T07:43:44Z"}
+rc=0

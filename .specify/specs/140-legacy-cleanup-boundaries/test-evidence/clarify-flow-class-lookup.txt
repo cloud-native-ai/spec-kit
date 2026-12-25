@@ -1,0 +1,12 @@
+# Clarify stage — flow-class lookup — 2026-12-25 (stage_base=8e67f49cf2a7942660bec348abdef580d6422a34)
+# Read once at stage start (before any edit) per the command template's one-read rule; the result is reused for every clarify-stage judgement.
+command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:140-legacy-cleanup-boundaries"
+--- stdout+stderr ---
+unit_id: spec:140-legacy-cleanup-boundaries
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0

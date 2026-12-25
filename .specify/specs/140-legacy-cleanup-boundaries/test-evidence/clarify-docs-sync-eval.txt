@@ -1,0 +1,5 @@
+# docs-sync evaluation — 140-legacy-cleanup-boundaries (clarify stage, 2026-12-25)
+# Evaluated per .specify/shared/workflow/docs-step.md
+conclusion: 无需记录 (no product docs changed at clarify stage)
+details: clarify stage wrote only .specify/specs/140-legacy-cleanup-boundaries/requirements.md (clarification adjudications + synchronized model/FR/SC/Assumption/Open Questions text) and dated clarify evidence files under test-evidence/; no docs/ page, template, command, skill or script was changed, so no docs update is required at this stage. Downstream plan Fact Impact Sweep / implement docs sync will cover any affected upgrade/migrate documentation.
+product_docs_change_required: no

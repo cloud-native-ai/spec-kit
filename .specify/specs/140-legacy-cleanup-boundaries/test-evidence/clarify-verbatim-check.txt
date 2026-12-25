@@ -1,0 +1,12 @@
+# Verbatim check AFTER clarify — Feature 140 requirements `**Input**` payload
+# Method: extract content between `**Input**: User description: "` and the closing `"` from .specify/specs/140-legacy-cleanup-boundaries/requirements.md; recompute Unicode char length, UTF-8 byte length, SHA-256; compare against brief §1 canonical repr (ast.literal_eval of the quoted repr).
+extracted_chars=100
+extracted_utf8_bytes=202
+extracted_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+expected_chars=100
+expected_utf8_bytes=202
+expected_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+chars_equal=True
+bytes_equal=True
+sha256_equal=True
+verdict=PASS (all three equal)
