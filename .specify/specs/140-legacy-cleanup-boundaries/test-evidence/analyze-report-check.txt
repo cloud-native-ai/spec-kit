@@ -1,0 +1,14 @@
+# analyze-report-check — 140-legacy-cleanup-boundaries (analyze finalize, 2026-12-25)
+# command: python3 -B .specify/scripts/python/analyze-report-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --round <NN> --repo . --json
+# checker output JSON per round: test-evidence/analyze-report-check-round-0N.json
+
+round-01: status=ok exit_code=0 errors=0 warnings=0 ledger_count=24 resolved=0 carried_over=0 new=24 excluded_rejected=0 digest_verdicts={}
+round-02: status=ok exit_code=0 errors=0 warnings=0 ledger_count=35 resolved=6 carried_over=18 new=11 excluded_rejected=0 digest_verdicts={'match': 6}
+round-03: status=ok exit_code=0 errors=0 warnings=0 ledger_count=53 resolved=12 carried_over=23 new=18 excluded_rejected=0 digest_verdicts={'match': 12}
+round-04: status=ok exit_code=0 errors=0 warnings=0 ledger_count=58 resolved=15 carried_over=38 new=5 excluded_rejected=0 digest_verdicts={'match': 15}
+round-05: status=ok exit_code=0 errors=0 warnings=0 ledger_count=71 resolved=21 carried_over=37 new=13 excluded_rejected=0 digest_verdicts={'match': 21}
+round-06: status=ok exit_code=0 errors=0 warnings=0 ledger_count=82 resolved=25 carried_over=46 new=11 excluded_rejected=0 digest_verdicts={'match': 25}
+round-07: status=ok exit_code=0 errors=0 warnings=0 ledger_count=93 resolved=31 carried_over=50 new=11 excluded_rejected=1 digest_verdicts={'match': 33}
+
+all_rounds_ok: yes
+round-07 round.json verdict=findings mode=full
