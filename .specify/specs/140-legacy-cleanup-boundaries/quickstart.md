@@ -34,7 +34,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "agent_dir_symlink_lexical_and_no_descent or manifest_priority_and_hash_gate or unregistered_agent_render_roster_and_patterns" --serial
 ```
 
-**期望（route (b)，钉住于 `test_legacy_cleanup_boundaries_contract.py`）**：目录本身 symlink 指向 `.specify/agents` → `removed-legacy-agent-symlink`，指向 `.specify/agents-other`/项目外/不可读 → `symlink-target-mismatch` 且零下降、其前缀 manifest 条目零候选零删除；真实目录内有 manifest 哈希相符 → `removed-rendered-agent`，哈希不符/缺 sha → `manifest-hash-mismatch`（即使 slug 在名册），manifest 命中项为 symlink/目录 → `wrong-type`；无 manifest 子 symlink 指向 `.specify/agents` 内（含悬空）→ `removed-legacy-agent-symlink`；普通文件按目录后缀一次剥离且 slug ∈ 28 名册 → `removed-unregistered-agent-render`，自定义/名称不符/错误目录后缀 → `unregistered-agent-slug`；真实子目录 → `wrong-type`；全部记录按 `(path, kind)` / `(path, reason)` 升序且同路径互斥；若 render manifest 含非法键且其 POSIX `/` 词法规范化后指向某直接子项，则在无合法 manifest 条目时该子项不进入候选/保留、不被删除或归档（非法键走 `rejected:`/refuse 通道）；同一直接子项同时有合法键与非法键时合法命中优先（如哈希相符→`removed-rendered-agent`），非法键仍走 `rejected:`/refuse 通道。
+**期望（route (b)，钉住于 `test_legacy_cleanup_boundaries_contract.py`）**：目录本身 symlink 指向 `.specify/agents` → `removed-legacy-agent-symlink`，指向 `.specify/agents-other`/项目外/不可读 → `symlink-target-mismatch` 且零下降、其前缀 manifest 条目零候选零删除；目标规范化对绝对与相对目标统一 `abspath`+`normpath`（绝对路径 `normpath` 折叠 `.`/`..`/重复 `/`）；真实目录内有 manifest 哈希相符 → `removed-rendered-agent`，哈希不符/缺 sha → `manifest-hash-mismatch`（即使 slug 在名册），manifest 命中项为 symlink/目录 → `wrong-type`；无合法 manifest 条目且非非法键词法靶向的子 symlink 指向 `.specify/agents` 内（含悬空）→ `removed-legacy-agent-symlink`；同前提下普通文件按目录后缀一次剥离且 slug ∈ 28 名册 → `removed-unregistered-agent-render`，自定义/名称不符/错误目录后缀 → `unregistered-agent-slug`；同前提下真实子目录 → `wrong-type`；全部记录按 `(path, kind)` / `(path, reason)` 升序且同路径互斥；若 render manifest 含非法键且其 POSIX `/` 词法规范化后指向某直接子项，则在无合法 manifest 条目时该子项不进入候选/保留、不被删除或归档（非法键走 `rejected:`/refuse 通道）；同一直接子项同时有合法键与非法键时合法命中优先（如哈希相符→`removed-rendered-agent`），非法键仍走 `rejected:`/refuse 通道。
 **Teardown**：pytest `tmp_path` 自动清理（S-10 无残留）。
 
 ## S-3 — `.claudeignore` / `.copilotignore` 摘要族（route (b)）
@@ -73,7 +73,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "empty_ancestor_prune_to_product_root or product_root_prune_boundaries_and_failure_stop" --serial
 ```
 
-**期望（route (b)）**：夹具 A 中空祖先与空产品根（`.claude`/`.github`/`.opencode`）自底向上被移除，根级候选移除后项目根不被 prune，预先存在的无关空目录保留；夹具 B 中 `.claude`（因 `settings.local.json`）、任何非空产品根、用户文件、`.qoder/`、`.dsh/`、`.specify/archive/migrate/<run-id>/` 全部保留，prune 在非空层停止；夹具 C 中注入的 `os.rmdir` `OSError` 使目标祖先保留目录且不递归强制，链止于该处，其它链照常成功。
+**期望（route (b)）**：夹具 A 中空祖先与空产品根（`.claude`/`.github`/`.opencode`）满足逐级判据时 MUST 自底向上被移除，根级候选移除后项目根不被 prune，预先存在的无关空目录保留；夹具 B 中 `.claude`（因 `settings.local.json`）、任何非空产品根、用户文件、`.qoder/`、`.dsh/`、`.specify/archive/migrate/<run-id>/` 全部保留，prune 在非空层停止；夹具 C 中注入的 `os.rmdir` `OSError` 使目标祖先保留目录且不递归强制，链止于该处，其它链照常成功。
 **Teardown**：pytest `tmp_path` 自动清理。
 
 ## S-6 — migrate dry-run 零写入与 apply archive-first（route (b)）

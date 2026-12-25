@@ -9,7 +9,7 @@
 
 ## Summary
 
-补齐 Feature 138 留下的 removed-product legacy 清理边界：在既有单一决策函数 `_enumerate_legacy_asset_decisions` / `plan_obsolete_framework_asset_removals` 中新增三类框架可证明归属候选——旧式 symlink 分发残留（目录本身或直接子 symlink 规范化落在 `<project>/.specify/agents/` 内，纯词法+路径段边界、目录 symlink 零下降）、未登记框架模板渲染文件（目录命名模式一次剥离 + 28-slug 全历史名册）、普通文件形态指令兼容别名（字节全等于 `<project>/.specify/instructions.md`）；把 `.claudeignore` 历史两版摘要与 `.copilotignore` 历史两版摘要按路径族门控纳入 `removed-ignore-file`；保留 reason 闭集扩展为五值（新增 `unregistered-agent-slug`）。成功处置 legacy 候选后，对成功处置集合 S 的严格祖先链做共享 helper 的安全空目录 prune（真实目录 + `rmdir` 原子成功 + 位于 `.claude`/`.github`/`.opencode` 产品根内，清到空产品根、项目根永不移除、单链失败即停）；该规则显式取代 Feature 138 FR-005 的「仅 unlink 不删目录」限制，其余 138 语义与既有 obsolete kinds 不变。全部字面量单一 owner 归位 `OBSOLETE-ASSET-REGISTRY` 授权区；init 与 migrate 同源、dry-run 零写入、apply archive-first、幂等、保留项闭集非阻塞点名、用户内容零触碰；测试重钉 + 两个新守卫、migrate 参考页同步；不新增平台/注册表/数据文件/依赖。
+补齐 Feature 138 留下的 removed-product legacy 清理边界：在既有单一决策函数 `_enumerate_legacy_asset_decisions` / `plan_obsolete_framework_asset_removals` 中新增三类框架可证明归属候选——旧式 symlink 分发残留（目录本身或直接子 symlink 规范化落在 `<project>/.specify/agents/` 内，纯词法+路径段边界、目录 symlink 零下降）、未登记框架模板渲染文件（目录命名模式一次剥离 + 28-slug 全历史名册）、普通文件形态指令兼容别名（字节全等于 `<project>/.specify/instructions.md`）；把 `.claudeignore` 历史两版摘要与 `.copilotignore` 历史两版摘要按路径族门控纳入 `removed-ignore-file`；保留 reason 闭集扩展为五值（新增 `unregistered-agent-slug`）。成功处置 legacy 候选后，对成功处置集合 S 的严格祖先链做共享 helper 的安全空目录 prune（真实目录且为空、位于 `.claude`/`.github`/`.opencode` 产品根内时 MUST 移除，`rmdir` 失败按停止语义保留，清到空产品根、项目根永不移除、单链失败即停）；该规则显式取代 Feature 138 FR-005 的「仅 unlink 不删目录」限制，其余 138 语义与既有 obsolete kinds 不变。全部字面量单一 owner 归位 `OBSOLETE-ASSET-REGISTRY` 授权区；init 与 migrate 同源、dry-run 零写入、apply archive-first、幂等、保留项闭集非阻塞点名、用户内容零触碰；测试重钉 + 两个新守卫、migrate 参考页同步；不新增平台/注册表/数据文件/依赖。
 
 ## Technical Context
 
@@ -81,18 +81,18 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 
 ### T-002 — 旧式 agent symlink 纯词法判定且目录 symlink 零下降，而不是 realpath 跟随或按目标内容清理
 
-- **decision**: 链接目标只用 `abspath`+`normpath` 纯词法规范化（不 `realpath`、不要求目标存在，悬空链接按链接文本判定），按路径段边界判定是否落在 `<project>/.specify/agents` 内；agent 目录本身是 symlink 时把该链接作为唯一判定对象、绝不下降枚举内容或处置其前缀 manifest 条目（C-04/C-06/C-13）。
+- **decision**: 链接目标只用 `abspath`+`normpath` 纯词法规范化（绝对与相对目标同法：绝对路径经 `normpath` 折叠 `.`/`..`/重复 `/`，相对路径与链接父目录拼接后 `abspath`+`normpath`；不 `realpath`、不要求目标存在，悬空链接按链接文本判定），按路径段边界判定是否落在 `<project>/.specify/agents` 内；agent 目录本身是 symlink 时把该链接作为唯一判定对象、绝不下降枚举内容或处置其前缀 manifest 条目（C-04/C-06/C-13）。
 - **antithesis**: 用 `realpath` 解析到真实目标后按目标目录归属判定，或在目录为 symlink 时仍递归检查子项/按 manifest 清理目标侧文件；当目标侧存在嵌套符号链接链或挂载点差异、且用户希望「实际落在框架 agents 目录」的链接都能被识别时它更优——判定更贴近最终落点。
 - **binding_constraints**:
   - pole_a: 词法确定性与安全边界优先：判定只用 `abspath`+`normpath` 且绝不穿过 symlink 下降或触碰目标；`..`/悬空/兄弟目录在词法层一次判清。
   - pole_b: 归属判定应对最终落点准确：经多级 symlink 链或挂载点最终落到 `.specify/agents` 内的旧式残留也应被识别为框架自产，否则残留无法收敛。
-- **discriminating_evidence**: 夹具构造目录/子项 symlink 目标为绝对路径、相对 `../`、悬空、`.specify/agents-other`、指向项目外与含多级 symlink 链的路径：选定方案对落入词法前缀者判候选且仅 `unlink` 链接本身，对兄弟目录/项目外判 `symlink-target-mismatch`，目录 symlink + manifest 条目夹具中目标侧文件哈希/mtime 不变且 manifest 条目零候选；realpath 方案会把指向 `agents-other` 经链解析到 `.specify/agents` 的情形误判或反向漏判，或下降触碰目标。结果二值（纯词法分类全对且目标零触碰 / 出现误判或目标被删）。
+- **discriminating_evidence**: 夹具构造目录/子项 symlink 目标为绝对路径（含点段如 `/ws/x/../.specify/agents`）、相对 `../`、悬空、`.specify/agents-other`、指向项目外与含多级 symlink 链的路径：选定方案对落入词法前缀者判候选且仅 `unlink` 链接本身，对兄弟目录/项目外判 `symlink-target-mismatch`，目录 symlink + manifest 条目夹具中目标侧文件哈希/mtime 不变且 manifest 条目零候选；realpath 方案会把指向 `agents-other` 经链解析到 `.specify/agents` 的情形误判或反向漏判，或下降触碰目标。结果二值（纯词法分类全对且目标零触碰 / 出现误判或目标被删）。
 - **expected_sacrifice**: SC-001 Source ↓ 经由间接 symlink 链最终落到 `.specify/agents`、但词法文本不落在其内的残留不会被自动识别，需要用户手工清理；纯词法判定对路径拼接边界更敏感。
 - **revision_trigger**: 若真实升级夹具中大量框架自产旧式 symlink 采用间接链且被保留到不可接受，或用户明确要求跟随链判定 → 新建 dated 证据并重开 clarify 修订归属判据（仍须保持目标零删除与目录 symlink 不下降）。
 
 ### T-003 — 空祖先 prune 由 S 严格祖先链 + 共享 helper 实现，而不是递归清扫或完全不 prune
 
-- **decision**: 新增共享 helper `_prune_legacy_empty_ancestors(project_path, disposed_paths)`；输入集合 S 只含本次成功处置的 legacy 候选路径，取其全部严格祖先按深度降序/路径字典序逐项尝试，仅真实目录 + `rmdir` 原子成功 + 首段属于 `.claude`/`.github`/`.opencode` 的路径被移除（含空产品根），单链失败即停、不递归强制（C-17/C-18/C-19）。
+- **decision**: 新增共享 helper `_prune_legacy_empty_ancestors(project_path, disposed_paths)`；输入集合 S 只含本次成功处置的 legacy 候选路径，取其全部严格祖先按深度降序/路径字典序逐项尝试，仅真实目录且为空、首段属于 `.claude`/`.github`/`.opencode` 的路径 MUST 被移除（含空产品根；`rmdir` 失败按停止语义保留），单链失败即停、不递归强制（C-17/C-18/C-19）。
 - **antithesis**: 处置后按 removed 产品根递归清扫所有空目录（或在 `.claude/`/`.github/`/`.opencode/` 下 `find -empty -delete` 式清理），或完全不 prune 仅保留 138 现状；当用户希望一次回收所有历史空目录且认为产品根下空目录均属框架时递归清扫更简单彻底，而完全不 prune 最保守。
 - **binding_constraints**:
   - pole_a: 升级后目录状态应完全收敛：removed 产品根下所有空目录（含历史遗留、非本次产生的空目录）都应被回收，避免目录噪声长期残留。

@@ -1,0 +1,12 @@
+# Analyze repair-r4 roster source recheck — 140-legacy-cleanup-boundaries (2026-12-25)
+# Read-only git history enumeration in this worktree; dated record.
+# command: git log --all --name-only --pretty=format: -- 'agents/templates/*.agent.md' | sort -u
+agents/templates/*.agent.md all-history path count=0
+# command: git log --all --name-only --pretty=format: -- '.specify/agents/templates/*.agent.md' | sort -u
+.specify/agents/templates/*.agent.md all-history path count=28
+.specify/agents/templates/*.agent.md slug count=28
+slugs=knowledge-manager,module-designer,qa-engineer,reporter,requirements-analyst,sdd-analysis-worker,sdd-checklist-worker,sdd-clarify-analyzer,sdd-debt-fixer,sdd-debt-governor,sdd-executor,sdd-implement-coordinator,sdd-implement-executor,sdd-observer,sdd-plan-coordinator,sdd-plan-executor,sdd-requirement-analyzer,sdd-review-coordinator,sdd-review-executor,sdd-stage-integrator,sdd-stage-verifier,sdd-task-coordinator,sdd-task-executor,skill-verifier,structure-adjuster,system-designer,test-engineer,ux-analyst
+slug_roster_matches_requirements_snapshot=True
+# command: git log --all --name-only --pretty=format: -- 'agents/*.agent.md' | sed 's#.*/##; s/\.agent\.md$//' | sort -u
+agents/*.agent.md all-history slug count=29 (includes code-reviewer; NOT used as roster source, must not be mixed into the roster)
+correction=.specify/agents/templates/*.agent.md is the roster source path in live spec artifacts; test-evidence/history-verification.txt line 3 retains the superseded literal `agents/templates/*.agent.md` (dated record, not rewritten; this record supersedes that path reading)
