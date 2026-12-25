@@ -1,0 +1,218 @@
+### /speckit.review
+unit: /speckit.review   run: r20261225T072425Z-140a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261225T072425Z-140a clean=false findings=4
+persisted: .specify/session/20261225T125755Z-run-determination-speckit-review-r20261225t072425z-140a.md
+rd_rc=0
+exec-quant: recorded /speckit.review run=r20261225T072425Z-140a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries/.specify/exec-quant/records/20261225T125756211685Z-90b2a14f.json
+eq_rc=0
+{
+  "id": "20261225T125756Z-speckit-review",
+  "path": ".specify/feedback/20261225T125756Z-speckit-review.md",
+  "duplicate": false,
+  "count_since_submission": 1028,
+  "open_count": 169,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 169,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+### skill:review-sdd-process
+unit: skill:review-sdd-process   run: r20261225T072425Z-140a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261225T072425Z-140a clean=false findings=4
+persisted: .specify/session/20261225T125756Z-run-determination-skill-review-sdd-process-r20261225t072425z.md
+rd_rc=0
+exec-quant: recorded skill:review-sdd-process run=r20261225T072425Z-140a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries/.specify/exec-quant/records/20261225T125756887777Z-1ffc8592.json
+eq_rc=0
+{
+  "id": "20261225T125757Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261225T125757Z-skill-review-sdd-process.md",
+  "duplicate": false,
+  "count_since_submission": 1029,
+  "open_count": 170,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 170,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+### skill:review-feature-quality
+unit: skill:review-feature-quality   run: r20261225T072425Z-140a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261225T072425Z-140a clean=false findings=4
+persisted: .specify/session/20261225T125757Z-run-determination-skill-review-feature-quality-r20261225t072.md
+rd_rc=0
+exec-quant: recorded skill:review-feature-quality run=r20261225T072425Z-140a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries/.specify/exec-quant/records/20261225T125757552821Z-b04610dc.json
+eq_rc=0
+{
+  "id": "20261225T125757Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261225T125757Z-skill-review-feature-quality.md",
+  "duplicate": false,
+  "count_since_submission": 1030,
+  "open_count": 171,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 171,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+### skill:code-review
+unit: skill:code-review   run: r20261225T072425Z-140a
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261225T072425Z-140a clean=false findings=4
+persisted: .specify/session/20261225T125757Z-run-determination-skill-code-review-r20261225t072425z-140a.md
+rd_rc=0
+exec-quant: recorded skill:code-review run=r20261225T072425Z-140a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries/.specify/exec-quant/records/20261225T125758221058Z-827e910e.json
+eq_rc=0
+{
+  "id": "20261225T125758Z-skill-code-review",
+  "path": ".specify/feedback/20261225T125758Z-skill-code-review.md",
+  "duplicate": false,
+  "count_since_submission": 1031,
+  "open_count": 172,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 172,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+### feedback re-record with feature metadata (same run/unit keys, same timestamps)
+{
+  "id": "20261225T125756Z-speckit-review",
+  "path": ".specify/feedback/20261225T125756Z-speckit-review.md",
+  "duplicate": true,
+  "count_since_submission": 1031,
+  "open_count": 172,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 172,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "id": "20261225T125757Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261225T125757Z-skill-review-sdd-process.md",
+  "duplicate": true,
+  "count_since_submission": 1031,
+  "open_count": 172,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 172,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "id": "20261225T125757Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261225T125757Z-skill-review-feature-quality.md",
+  "duplicate": true,
+  "count_since_submission": 1031,
+  "open_count": 172,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 172,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "id": "20261225T125758Z-skill-code-review",
+  "path": ".specify/feedback/20261225T125758Z-skill-code-review.md",
+  "duplicate": true,
+  "count_since_submission": 1031,
+  "open_count": 172,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 172,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+### feedback re-record (retry after non-interactive removal)
+{
+  "id": "20261225T125756Z-speckit-review",
+  "path": ".specify/feedback/20261225T125756Z-speckit-review.md",
+  "duplicate": false,
+  "count_since_submission": 1028,
+  "open_count": 169,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 169,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "id": "20261225T125757Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261225T125757Z-skill-review-sdd-process.md",
+  "duplicate": false,
+  "count_since_submission": 1029,
+  "open_count": 170,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 170,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "id": "20261225T125757Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261225T125757Z-skill-review-feature-quality.md",
+  "duplicate": false,
+  "count_since_submission": 1030,
+  "open_count": 171,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 171,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0
+{
+  "id": "20261225T125758Z-skill-code-review",
+  "path": ".specify/feedback/20261225T125758Z-skill-code-review.md",
+  "duplicate": false,
+  "count_since_submission": 1031,
+  "open_count": 172,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 172,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+fb_rc=0

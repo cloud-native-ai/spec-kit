@@ -1,0 +1,1 @@
+{"record":".specify/specs/140-legacy-cleanup-boundaries/code-review.md","counts":{"blocking":0,"important":1,"suggestion":3,"nitpick":3,"question":1,"praise":3},"blocking_entries":0,"gate":"allow"}

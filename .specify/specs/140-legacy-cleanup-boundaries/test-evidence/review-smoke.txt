@@ -1,0 +1,14 @@
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_boundaries_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, anyio-4.12.1, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py ............   [100%]
+
+============================= 12 passed in 27.30s ==============================
+smoke_rc=0

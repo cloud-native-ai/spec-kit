@@ -1,0 +1,17 @@
+# Review script interface verification (Feature 140)
+## changed code paths in REVIEW_BASE..REVIEW_HEAD (src/ scripts/ tests/ docs/)
+docs/reference/commands/migrate.md
+src/specify_cli/__init__.py
+tests/contract/test_legacy_asset_cleanup_contract.py
+tests/contract/test_legacy_cleanup_boundaries_contract.py
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+tests/fixtures/ai_tools_support.py
+## script-interface contract applicability
+changed paths under scripts/: 0 (no new or changed functional script)
+changed paths under tests/fixtures/: tests/fixtures/ai_tools_support.py (pytest fixture helper module, not a script entrypoint)
+## changed CLI module import check
+import=ok
+main_callable=True
+import_rc=0
+app_is_typer=True
+app_rc=0

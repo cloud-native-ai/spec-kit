@@ -1,0 +1,9 @@
+# Analyze report checker re-run at REVIEW_HEAD ae99fc9da (read-only; post-implement tree)
+# recorded analyze finalize checkers at 27b6d3f1b: all_rounds_ok=yes (test-evidence/analyze-report-check.txt)
+round-01 status=ok errors=[]
+round-02 status=fail errors=[('digest-authority-mismatch', 'I-15'), ('fixed-not-closed', 'I-15')]
+round-03 status=fail errors=[('digest-authority-mismatch', 'I-14'), ('fixed-not-closed', 'I-14'), ('fixed-not-closed', 'I-15')]
+round-04 status=fail errors=[('fixed-not-closed', 'I-14'), ('fixed-not-closed', 'I-15')]
+round-05 status=fail errors=[('digest-authority-mismatch', 'C-06'), ('fixed-not-closed', 'C-06'), ('fixed-not-closed', 'I-14'), ('fixed-not-closed', 'I-15')]
+round-06 status=fail errors=[('fixed-not-closed', 'C-06'), ('fixed-not-closed', 'I-14'), ('fixed-not-closed', 'I-15')]
+round-07 status=fail errors=[('fixed-not-closed', 'C-06'), ('fixed-not-closed', 'I-14'), ('fixed-not-closed', 'I-15')]

@@ -1,0 +1,6 @@
+base=7db93c5ac47363cfe678ca68d304f549d6929c8c
+head=ae99fc9da6c6e8cde0bf4f7e7fa3d60d8ebab263
+base_source=explicit
+changed_files=67
+triage=run
+basis=code path in the committed delta: src/specify_cli/__init__.py tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_legacy_cleanup_boundaries_contract.py tests/contract/test_legacy_cleanup_single_source_guard_contract.py tests/fixtures/ai_tools_support.py

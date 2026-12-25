@@ -1,0 +1,18 @@
+# Review independent scope/dated checks (REVIEW_HEAD ae99fc9da)
+## plan-owned diff vs approved baseline 945dc8421 (excluding tasks.md task marks)
+count=0
+## 138 requirements diff vs base 4867a11a5
+0
+## non-140 spec paths changed vs base 4867a11a5
+0
+## other dated records changed vs base (sample prefixes)
+0
+## features.md diff vs 7db93c5ac (140 range)
+ .specify/features.md                               | 4 ++--
+ .specify/features/140-legacy-cleanup-boundaries.md | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+## other features rows status changed vs base
+rows changed: [('140', (None, 'Implemented'))]
+data rows: 134 Total Features: **Total Features**: 134
+## mirror-tracked dirs delta in review range
+0

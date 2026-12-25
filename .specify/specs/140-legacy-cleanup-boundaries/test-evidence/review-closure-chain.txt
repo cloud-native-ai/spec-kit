@@ -1,0 +1,22 @@
+# Review closure chain verification (read-only)
+## git rev-parse 40e2b54ee^
+38eb8139a7caa3e1dc732ae6a18c05fbc128844b
+## git rev-parse 38eb8139a
+38eb8139a7caa3e1dc732ae6a18c05fbc128844b
+## CLOSURE_READING_COMMIT in stage-evidence-index.md
+10:CLOSURE_READING_COMMIT=38eb8139a7caa3e1dc732ae6a18c05fbc128844b
+11:CLOSURE_READING_TREE_STATE=candidate-close-out-tree
+12:CLOSURE_READING_AT=2026-12-25T12:41:39Z
+39:| implement close-out (flip) | this commit (first parent = `CLOSURE_READING_COMMIT` `38eb8139a7caa3e1dc732ae6a18c05fbc128844b`) | `test-evidence/closure-verdict.json` payload; these identity rows; `Planned → Implemented` on both carriers; `test-evidence/close-out-receipt.txt`; implement-feature wrap-up records; close-out receipt under `.specify/retention/closeout/` |
+## first-parent chain
+5ae80ce73 docs(140-legacy-cleanup-boundaries): implement pkg6 post-close-out containment readings (T056)
+40e2b54ee docs(140-legacy-cleanup-boundaries): implement pkg6 close-out — closure accept + carriers Implemented (T056)
+38eb8139a chore(140-legacy-cleanup-boundaries): implement pkg6 mark T051–T056 complete
+cadd7316b docs(140-legacy-cleanup-boundaries): implement pkg6 quickstart verification gates (T051–T055)
+## payloads
+.specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict.json verdict=accept claimed=Planned final_path={'blocked': 0, 'deferred': 0, 'fail': 0, 'partial': 0, 'pass': 7, 'total': 7, 'unknown': 0} reasons=[] tasks={'closed': 56, 'deferred': 0, 'in_progress': 0, 'open': 0}
+.specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict-rerun.json verdict=accept claimed=Implemented final_path={'blocked': 0, 'deferred': 0, 'fail': 0, 'partial': 0, 'pass': 7, 'total': 7, 'unknown': 0} reasons=[] tasks={'closed': 56, 'deferred': 0, 'in_progress': 0, 'open': 0}
+## carriers
+features.md:140 Status=Implemented
+detail **Status**: Implemented
+**Total Features**: 134

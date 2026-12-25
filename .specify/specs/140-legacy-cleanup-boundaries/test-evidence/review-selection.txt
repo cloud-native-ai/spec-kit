@@ -1,0 +1,21 @@
+# Review targeted selection — Feature 140 (review stage)
+# selection_basis: targeted-set-v1; stage_base=ae99fc9da6c6e8cde0bf4f7e7fa3d60d8ebab263
+# review range: REVIEW_BASE=7db93c5ac47363cfe678ca68d304f549d6929c8c .. REVIEW_HEAD=ae99fc9da6c6e8cde0bf4f7e7fa3d60d8ebab263 (67 changed files)
+# rationale:
+#   - directly changed/new guard tests (26 nodes): tests/contract/test_legacy_cleanup_boundaries_contract.py (12),
+#     tests/contract/test_legacy_cleanup_single_source_guard_contract.py (3), tests/contract/test_legacy_asset_cleanup_contract.py (11)
+#   - existing cleanup/legacy/migrate regression modules over the changed src/specify_cli/__init__.py surfaces:
+#     test_cleanup_obsolete_assets.py, test_cleanup_idempotency.py, test_cleanup_resume.py, test_legacy_removal.py,
+#     test_migrate_engine_contract.py, test_migrate_distribution_assembly.py, tests/unit/test_migrate_planner.py,
+#     test_migrate_cli_surface.py, test_migrate_template.py, test_agent_support_set_contract.py,
+#     test_qoder_family_render_contract.py, tests/integration/test_migrate_us3_crossversion.py,
+#     tests/integration/test_ai_tools_init_all_assistants.py, test_agent_surface_docs.py
+#   - close-out hard gate / ARC / script interface / distribution parity / registry completeness:
+#     test_closure_hard_gate.py, test_closure_acceptance_check.py, test_script_interface_contract.py,
+#     test_scripts_distribution_parity.py, test_registry_completeness.py
+#   - docs/reference/commands/migrate.md delta is covered by test_migrate_distribution_assembly.py (DOC faces)
+# command:
+#   SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 \
+#     --names-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/review-targeted-failed.txt <22 modules>
+# result: recorded in review-targeted.rc / review-targeted.txt / review-targeted-failed.txt / review-new-failures.txt
+# evidence: review-selection.txt, review-selected-paths.txt, review-changed-paths.txt, review-base.txt, review-triage.txt
