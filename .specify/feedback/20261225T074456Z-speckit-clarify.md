@@ -1,0 +1,26 @@
+---
+id: "20261225T074456Z-speckit-clarify"
+unit_id: "/speckit.clarify"
+unit_type: "command"
+run_id: "r20261225T072425Z-140a"
+scope: "local"
+probe: "speckit-clarify-wrapup"
+kind: "internal"
+slice: "commands"
+feature: "140-legacy-cleanup-boundaries"
+feature_id: "140"
+partial: false
+created: "2026-12-25T07:44:56Z"
+summary: "Clarify stage for line 140-legacy-cleanup-boundaries (Mode A on requirements.md): taxonomy coverage scan + 5 self-adjudicated Q/A rows written to ## Clarifications Session 2026-12-25 (legacy agent bou"
+---
+
+## Review
+Clarify stage for line 140-legacy-cleanup-boundaries (Mode A on requirements.md): taxonomy coverage scan + 5 self-adjudicated Q/A rows written to ## Clarifications Session 2026-12-25 (legacy agent boundary lexical/prefix/precedence; empty-dir prune execution contract; ignore/alias gates; preserved reason closed-set/owner/reporting channels; clarify gates/E3). Synced into model tables, FR-005..FR-012/FR-016/FR-018/FR-020, SC-006, A-05/A-07/A-08/A-12 and Open Questions clarify review; Q-01/Q-02 stay deferred (plan-owned); FR/SC/Assumption counts unchanged (24/10/15); Input verbatim preserved (100 chars / 202 bytes / SHA-256 94348a69...). Gates: validate-requirements ok 0/0 (414 lines / 34 definition rows / 0 shared strings); pre-analyze --stage requirements pass 0 error / 0 advisory (fr=24 sc=10); overlap clear; flow-class execution/-/declaration (one read); reader not-applicable; binding rescan keep 140 (134 rows, 140 Draft, 138/139/114 untouched); gitignore-gate classify 12 intended + 0 outside; E3 clarify.jsonl not-run-docs-only stage_base=8e67f49cf; artifact commit b1c7dca96; PLAN-EDIT none; no test suite/--full; no push/branch/worktree.
+
+## Optimization Points
+- 1) Clarify (Mode A) for line 140-legacy-cleanup-boundaries completed a taxonomy coverage scan of requirements.md (FR 24 / SC 10 / A 15 / 414 lines / 34 definition rows) and wrote back 5 self-adjudicated Q/A rows: legacy-distributed/unregistered agent boundary (lexical abspath+normpath no realpath, path-segment prefix excluding agents-other, directory-symlink precedence/non-descent, case-sensitive suffix strip, manifest precedence, unregistered-agent-slug); empty-dir prune execution contract (success set S = init actually removed legacy candidates / migrate apply status=done legacy migration-residue archive items, unified after disposition phase, deduped strict ancestors depth-desc, single-chain rmdir failure isolation, stop above product root, dry-run zero-write/no-prune); ignore/alias gates (per-path-family digest sets, shared removed-ignore-file kind by path, canonical instructions.md must be lstat regular readable file, full byte equality no size cap/normalization/min length, skills non-symlink wrong-type preserved); preserved reason/reporting (reason set stays 5 values, alias mismatch reuses digest-mismatch, _LEGACY_ASSET_KINDS into OBSOLETE-ASSET-REGISTRY, init summary.preserved + migrate notes/receipt notes shapes, rejected manifest keys excluded); clarify-stage gates/evidence/E3 contract.
+- 2) Synced adjudications into model sections + FR-005..FR-012 / FR-016 / FR-018 / FR-020, SC-006, A-05/A-07/A-08/A-12 and Open Questions clarify review; Q-01/Q-02 kept deferred (plan-owned); FR/SC/Assumption counts unchanged (24/10/15); **Input** verbatim preserved (100 chars / 202 UTF-8 bytes / SHA-256 94348a6962325f37e7febf7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf, all three equal).
+- 3) Gates after edit: validate-requirements status ok 0 error / 0 warning (414 lines / 34 definition rows / 0 shared strings); pre-analyze --stage requirements decision=pass 0 error / 0 advisory (fr=24 sc=10); overlap-check decision=clear (no declaration artifact; cross-feature overlap still plan-owned Fact Impact Sweep); flow-class lookup execution / - / source=declaration read once; reader check not-applicable 0 findings; binding rescan keep Feature 140 (134 data rows, Total Features 134, 140 Draft, 138/139/114 Ready for Review untouched); gitignore-gate classify all 12 candidates intended, 0 untracked-unignored-outside-candidates (47 pre-existing tracked-ignored findings untouched); E3 clarify.jsonl not-run-docs-only six fields with stage_base=8e67f49cf2a7942660bec348abdef580d6422a34; artifact commit b1c7dca96c803b84c10a4f6a78b6537284b7dfff; PLAN-EDIT none; no test suite/--full; no push/branch/worktree changes; concurrency requested=24 / effective=1 / effective_reason=single-unit.
+- 4) Same-author detection gate did not fire (requirements.md authored by the prior requirements-stage execution, a different agent/process), recorded in test-evidence/clarify-taxonomy-scan.txt; coverage scan done by direct bounded read with no subagent dispatch overhead; all 5 residual under-specifications closed without escalating to /speckit.interview.
+- 5) token-efficiency: used targeted Read ranges, Grep and one Python field projection for features.md (avoided re-dumping the monolithic Last Updated line after the first oversized output); no whole-file injection; exact token counts unavailable and not fabricated; marker token-efficiency.
+- 6) Docs Sync Eval: clarify stage touched no docs/ page, template, command, skill or script; conclusion 无需记录 recorded in test-evidence/clarify-docs-sync-eval.txt; downstream plan/implement own affected upgrade/migrate documentation.
