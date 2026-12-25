@@ -99,7 +99,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "preserved_reasons_and_reporting" --serial
 ```
 
-**期望（route (b)）**：每个保留项以 `{path, reason}` 出现且 `reason` ∈ 五值闭集；init 路径的 `summary.preserved` 含 `"<path> (<reason>)"`、终端输出同形；migrate plan 与 receipt `notes` 含 `"legacy-preserved: <path> (<reason>)"`；按 `(path, reason)` 升序；同路径至多一条；保留项本身不置 blocked/refuse（仅有保留项且无候选时 dry-run 为 `clean`/退出 0；有可处置候选的 dry-run 为 `planned`/退出 1）；render manifest 非法键只在 `rejected:` / `refuse` 通道出现且不计入保留计数（其词法靶向的直接子项不进入候选/保留、不被删除或归档）（含非法键时 dry-run 至少 `planned`/退出 1，apply 后 `blocked`/退出 3 属既有非法键通道，非保留项所致）。
+**期望（route (b)）**：每个保留项以 `{path, reason}` 出现且 `reason` ∈ 五值闭集；init 路径的 `summary.preserved` 含 `"<path> (<reason>)"`、终端输出同形；migrate plan 与 receipt `notes` 含 `"legacy-preserved: <path> (<reason>)"`；按 `(path, reason)` 升序；同路径至多一条；保留项本身不置 blocked/refuse（仅有保留项且无候选时 dry-run 为 `clean`/退出 0；有可处置候选的 dry-run 为 `planned`/退出 1）；render manifest 非法键只在 `rejected:` / `refuse` 通道出现且不计入保留计数（其词法靶向的直接子项不进入候选/保留、不被删除或归档；写入型 cleanup/apply 仅移除词法靶向不能形成既存工作区路径的非法键条目，靶向存在的非法键条目与目标子项保留）（含非法键时 dry-run 至少 `planned`/退出 1，apply 后 `blocked`/退出 3 属既有非法键通道，非保留项所致）。
 **Teardown**：pytest `tmp_path` 自动清理。
 
 ## S-8 — 同源决策、去重与幂等（route (b)）

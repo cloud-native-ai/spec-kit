@@ -16,7 +16,7 @@
 **Language/Version**: Python `>=3.8`（`pyproject.toml` 既有 `requires-python`；实测 Python 3.11.11）
 **Primary Dependencies**: 无新增第三方依赖；既有 `typer`/`rich`/`httpx[socks]`/`platformdirs`/`readchar`/`truststore` 不变；仅使用标准库 `os`/`pathlib`/`hashlib`/`json`/`shutil` 与既有 CLI 代码
 **Storage**: 文件系统 + 既有 render manifest（`.specify/agents/.render-manifest.json`）与 migrate archive/receipt（`.specify/archive/migrate/<run-id>/`、`.specify/migrate/receipts/<run-id>.json`）；无数据库/缓存/持久索引/第二注册表;字面量 owner 为 `src/specify_cli/__init__.py` 的 `OBSOLETE-ASSET-REGISTRY` 授权区
-**Testing**: pytest 经唯一入口 `.specify/scripts/bash/run-tests.sh`（定向单文件 `--serial`、小集 `--workers 4`；除 implement 起点 T001 唯一一次全量 baseline 槽位外严禁 `--full`）；plan 阶段为文档型（E3 `not-run-docs-only`）；实现阶段：2 个新契约守卫文件 + 2 个受影响测试文件修改（1 契约 + 1 feature-delivery 夹具）；文档：1 参考页更新（`docs/reference/commands/migrate.md`）；其余命中 coincidental
+**Testing**: pytest 经唯一入口 `.specify/scripts/bash/run-tests.sh`（定向单文件 `--serial`、小集 `--workers 4`；`--full` 仅限框架两槽位预算：implement 起点 T001 的 baseline 槽位恰一次，closure 槽位在 review 通过后由驱动/独立校验单元执行且不属 implement 调用；任何非槽位调用严禁 `--full`）；plan 阶段为文档型（E3 `not-run-docs-only`）；实现阶段：2 个新契约守卫文件 + 2 个受影响测试文件修改（1 契约 + 1 feature-delivery 夹具）；文档：1 参考页更新（`docs/reference/commands/migrate.md`）；其余命中 coincidental
 **Target Platform**: POSIX/Linux 开发宿主；CLI 跨平台 Python 3.8+；不联网
 **Project Type**: single（框架源 `src/specify_cli/__init__.py` + 同仓 `.specify/` 运行时投影，two hats）
 **Performance Goals**: 无吞吐指标；确定性/幂等优先（候选与保留列表排序稳定、重复运行零变化、字节比较一次读取、prune O(ancestors)）
@@ -50,12 +50,12 @@
 | XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 无新顶层目录；临时根 `.specify/.tmp/qs-140-*` 已忽略；spec/evidence 落既有 spec 子树 |
 | XVIII | Grounded Naming | ✅ Pass | 新 kind/reason 沿用 requirements 已裁定命名（A-12）；常量名由 plan 依 sibling 风格（`_FRAMEWORK_AGENT_TEMPLATE_SLUGS` 等）并全引用一致 |
 | XIX | Self-Explanatory Structure (不言自明) | ✅ Pass | 单一授权区汇集闭集与来源；保留项 reason 闭集让用户直接读懂保留原因；改动聚焦「清理边界补齐」一个维度 |
-| XX | Efficient Test Execution (Concurrent by Default) | ✅ Pass | 定向测试经唯一入口 `--serial`/`--workers 4`；不缩选择/不跳过；plan 阶段 docs-only 不运行套件；实现全量遵循既有两槽位 |
+| XX | Efficient Test Execution (Concurrent by Default) | ✅ Pass | 定向测试经唯一入口 `--serial`/`--workers 4`；不缩选择/不跳过；plan 阶段 docs-only 不运行套件；测试预算遵循 efficiency-model §2.1 两槽位：implement 只消耗 T001 baseline 槽位恰一次 `--full`，closure 槽位由驱动在 review 通过后、合并前执行 |
 | XXI | Script Interface Contract (Declared, Zero-Side-Effect) | ✅ Pass | 无新增/修改功能脚本；既有 CLI 入口与 `--help`/`--version` 语义不变（C-36） |
 | XXII | Re-Anchoring (不忘初心 · 温故而知新) | ✅ Pass | 本 plan 入口重读规则/状态脊；plan 阶段每步按规则复核并记录 on-track；审计后复检 |
 | XXIII | AI-Generated Code Review Policy | ✅ Pass | 变更由 AI 撰写，实现后按 `.specify/workflow/git.md` 的 AI review 流程；本阶段不落实现/不 push |
 | XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | `specify migrate` 保持 external 人类入口、形态不变；不新增 human command/surface；保留项 notes 仅在既有通道出现 |
-| XXV | Commission Fidelity (委托保真) | ✅ Pass | `requirements.md` `**Input**` 逐字保留（100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7febf7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`，C-33）；四项点名与两条口径约束逐项落 FR/条款 |
+| XXV | Commission Fidelity (委托保真) | ✅ Pass | `requirements.md` `**Input**` 逐字保留（100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`，C-33）；四项点名与两条口径约束逐项落 FR/条款 |
 | XXVI | Gitignore Discipline (忽略纪律) | ✅ Pass | 新写入均为已跟踪 spec 子树/证据/载体；临时根用 `.specify/.tmp/`；提交前 `gitignore-gate.py classify`；无未忽略 scratch（C-33/C-35） |
 
 **Gates Status**: ✅ 26 Pass + 0 Partial + 0 Fail；无无理由 Fail。

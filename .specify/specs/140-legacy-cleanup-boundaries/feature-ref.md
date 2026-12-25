@@ -128,7 +128,7 @@
 
 ## 8. Scope Closure
 
-- **允许差异集（机械定义）**：本 spec 设计 bundle + 阶段证据（`.specify/specs/140-legacy-cleanup-boundaries/**`）、两生命周期载体（`.specify/features.md` 的 140 行/表头 Last Updated/Total Features、`.specify/features/140-legacy-cleanup-boundaries.md`）、本运行新增的 wrap-up 记录路径（`.specify/session/`、`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/`，同 requirements SC-009）；实现阶段再加 `src/specify_cli/__init__.py`、`docs/reference/commands/migrate.md` 与 §6 四个测试文件。
-- **补集断言**：上述之外的文件相对 base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` 逐字节一致；历史 dated 记录与非 140 特性行零修改；Feature 138 requirements 相对 base diff 为空。
-- **结构不变量**：`.specify/features.md` 数据行 = 134 = `**Total Features**: 134`；140 两载体同为 Planned；requirements validator 0 error / 0 warning；`**Input**` 逐字（100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7febf7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`）。
+- **允许差异集（机械定义）**：本 spec 设计 bundle + 阶段证据（`.specify/specs/140-legacy-cleanup-boundaries/**`）、两生命周期载体（`.specify/features.md` 的 140 行/表头 Last Updated/Total Features、`.specify/features/140-legacy-cleanup-boundaries.md`）、本运行新增且路径或内容携带 run_id `r20261225T072425Z-140a` 的 wrap-up 记录文件（仅新增文件；对上述四目录内相对基线的新增路径按该 run_id 过滤机械派生并在 T045 证据记录枚举，基线已存在的 `.specify/session/`、`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/` 条目归补集 MUST 逐字节不变）；实现阶段再加 `src/specify_cli/__init__.py`、`docs/reference/commands/migrate.md` 与 §6 四个测试文件。
+- **补集断言**：上述之外的文件相对 base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` 逐字节一致（含基线已存在的 `.specify/session/`、`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/` 条目）；历史 dated 记录与非 140 特性行零修改；Feature 138 requirements 相对 base diff 为空。
+- **结构不变量**：`.specify/features.md` 数据行 = 134 = `**Total Features**: 134`；140 两载体同为 Planned；requirements validator 0 error / 0 warning；`**Input**` 逐字（100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`）。
 - **封闭取值域**：7 kind / 5 reason / 28 roster / 2×2 digests / 3 layouts / 3 product roots；全部 owner 在 `OBSOLETE-ASSET-REGISTRY` 授权区，测试以字面量钉住。

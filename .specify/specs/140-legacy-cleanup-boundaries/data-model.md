@@ -122,7 +122,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
             - symlink/非普通文件 ─────────▶ preserve wrong-type
             （命中即止，不回退 symlink/名册规则）
        a'. 无合法 manifest entry 且被非法 manifest 键词法靶向?
-            - 是（非合法键经 POSIX `/` 词法规范化 == 本直接子项）──▶ 保护：不候选、不保留、不删除/归档；非法键走 rejected:/refuse 通道
+            - 是（非合法键经 POSIX `/` 词法规范化 == 本直接子项）──▶ 保护：不候选、不保留、不删除/归档；非法键走 rejected:/refuse 通道；写入型清理仅在词法靶向不能形成既存工作区路径时移除该非法键条目，靶向存在则保留条目
        b. 无合法 manifest entry 且非非法键靶向且 symlink ──目标在 .specify/agents 内──▶ candidate removed-legacy-agent-symlink
                                        └─否则──────────────────────▶ preserve symlink-target-mismatch
        c. 无合法 manifest entry 且非非法键靶向且普通文件 ──名称符合本目录模式且 slug ∈ 名册──▶ candidate removed-unregistered-agent-render
@@ -150,7 +150,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 | 保留项（`manifest-hash-mismatch`/`wrong-type`） | entry 保留 | C-05/C-27 |
 | 目标文件已不存在的陈旧 legacy entry | 写入型 cleanup/apply 静默清理，不入报告 | C-27 |
 | 目录本身为 symlink 的前缀下 entry | 不当作候选、不删除/改写目标文件、不按候选规则考察；stale 清理仅按既有规则对路径已不存在条目执行 | C-04/C-27 |
-| 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标；其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项不进入 C-06/C-07 候选谓词、不删除/归档，不产生保留项记录 | C-15/C-20/C-27 |
+| 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标；其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项不进入 C-06/C-07 候选谓词、不删除/归档，不产生保留项记录；写入型清理仅在词法靶向不能形成既存工作区路径（无法规范化、越出工作区或目标不存在）时移除该键条目，靶向存在则保留条目以维持 C-05/C-13 保护与跨轮幂等 | C-15/C-20/C-27 |
 | 非 legacy 路径 entry | 不触碰 | C-27 |
 
 ### E-11 — Registry Constant Owner（授权区常量表）
@@ -222,7 +222,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **V-13**：保留项在 init `summary.preserved`/终端与 migrate plan/receipt `notes` 以闭集 reason 非阻塞点名、`(path, reason)` 升序；非法 manifest 键走 `rejected:`/`refuse` 且不计入保留计数。
 - **V-14**：init 与 migrate 决策集合逐项相等；migrate 多 detected surfaces 去重无重复。
 - **V-15**：重复运行 init/migrate 幂等；apply 后再次 dry-run 无 legacy 条目。
-- **V-16**：manifest 陈旧/已移除条目被清理，保留项条目保留，非 legacy 条目不变。
+- **V-16**：manifest 陈旧/已移除条目被清理，保留项条目保留，非 legacy 条目不变；非法键条目仅在词法靶向不能形成既存工作区路径时清理，靶向存在则保留以维持 C-05/C-13 保护与幂等。
 - **V-17**：既有四类 legacy 与既有 obsolete kinds 回归测试通过（仅 C-31 列明 pin 重钉）。
 - **V-18**：单源守卫转绿；向授权区外注入第二份名册/摘要/清单或删去名册成员时守卫转红（变异演练）。
 - **V-19**：feature 138 的 requirements 文件相对 base 逐字节一致（`git diff <base> -- ...138.../requirements.md` 为空）。

@@ -53,4 +53,4 @@
 - Questions asked & answered: 5 / 5 (unattended self-adjudication; 0 interactive)
 - Sections touched: header unchanged; § 清理边界模型 (保留原因表 + 记录形态 + agent 目录判定 + ignore/别名表 + prune 规则 + 138 FR-005 取代边界); FR-005..FR-012, FR-016, FR-018, FR-020; SC-006; A-05, A-07, A-08, A-12; Open Questions (clarify review note); `## Clarifications` (new Session 2026-12-25 with 5 Q/A rows)
 - Live counts after clarify: FR 24 / SC 10 (unchanged), Assumptions 15 (unchanged; A-05/A-07/A-08/A-12 refined), Edge Cases 13 (unchanged), User Stories 6 / Acceptance Scenarios 21 (unchanged), definition rows 34 (unchanged), Clarifications rows 5 (new session), file lines 414 (validator scanned)
-- `**Input**`: verbatim preserved — 100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7febf7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf` (`clarify-verbatim-check.txt`, all three equal)
+- `**Input**`: verbatim preserved — 100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf` (`clarify-verbatim-check.txt`, all three equal)
