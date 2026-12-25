@@ -1,0 +1,16 @@
+# Plan-derived coverage evidence — 140-legacy-cleanup-boundaries (tasks stage, 2026-12-25)
+eas_members=18
+coverage_table_rows=21
+eas_members_uncovered=0
+eas_orphan_entries=0
+affected_pinned_entries=3 (F-1..F-6,F-11,F-12)
+affected_pinned_entry=tests/contract/test_legacy_asset_cleanup_contract.py
+affected_pinned_entry=tests/fixtures/ai_tools_support.py
+affected_pinned_entry=docs/reference/commands/migrate.md
+claims contracts/legacy-candidate-boundaries.contract.md: count=13 unique=13 sorted=True range=C-01..C-13
+claims contracts/legacy-disposal-and-prune.contract.md: count=14 unique=14 sorted=True range=C-14..C-27
+claims contracts/legacy-guards-and-sync.contract.md: count=9 unique=9 sorted=True range=C-28..C-36
+total_claims=36 unique=36
+# Recompute: awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' plan.md | grep -c '^| `' -> 18
+# Recompute: python parse Plan-Derived Coverage table rows -> 21 = 18 expected-artifact + 3 affected-pinned-test
+# Recompute: grep -cE '^- \*\*C-[0-9]+\*\*' contracts/*.md -> 13 + 14 + 9 = 36

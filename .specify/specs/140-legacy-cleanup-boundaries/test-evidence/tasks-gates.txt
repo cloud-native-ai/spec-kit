@@ -1,0 +1,75 @@
+# Deterministic gates — 140-legacy-cleanup-boundaries (tasks stage)
+# Date: 2026-12-25 · stage: tasks · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+# stage_base: d1f2aab7efc64dd9b3725fa1bec407fdd4ab7c88 (plan close-out checkpoint 03)
+# feature base: 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+# plan commit: 2b81f3339 (approved baseline)
+# Test budget: docs-only stage (tasks artifacts only) — E3 status=not-run-docs-only (test-evidence/tasks.jsonl); no pytest run, no --full.
+# plan-owned artifacts: zero changes (PLAN-EDIT: none; `git diff --exit-code 2b81f3339 -- plan.md research.md data-model.md contracts/ quickstart.md feature-ref.md` empty)
+
+## 1. Coverage baseline freeze
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --freeze > .specify/specs/140-legacy-cleanup-boundaries/coverage-baseline.txt
+rc=0
+# frozen-from: .specify/specs/*/contracts/* excluding 140-legacy-cleanup-boundaries | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: d1f2aab7efc6 | files: 472 (parsed 365 + named 107)
+lines=787 (2 header + 785 names)
+
+## 2. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/140-legacy-cleanup-boundaries/tasks.md
+PASS: .specify/specs/140-legacy-cleanup-boundaries/tasks.md — 0 error(s), 0 warning(s)
+task_rows=56 green_claims=36 (unique 36; 13+14+9; ascending per contract)
+rc=0
+# full JSON in test-evidence/tasks-validator.txt
+
+## 3. decomposition-check --mode tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/140-legacy-cleanup-boundaries/requirements.md --tasks .specify/specs/140-legacy-cleanup-boundaries/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 24, "task_count": 56, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-25T08:31:21Z"}
+rc=0
+
+## 4. pre-analyze-check --stage tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --stage tasks --spec-dir .specify/specs/140-legacy-cleanup-boundaries --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=44 waived=0
+{"stage": "tasks", "summary": {"errors": 0, "advisories": 44, "waived": 0, "fr": 24, "sc": 10, "tasks": 56, "clauses": 36, "files": 11}, "advisory_breakdown": {"missing-path/advisory": 44}}
+rc=0
+# advisories are expected: missing-path for planned implementation paths not yet created at tasks stage; 0 errors.
+# detailed summary in test-evidence/pre-analyze-tasks.txt
+
+## 5. account-clause-coverage (claim-time accounting)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries
+claimed clauses (this feature): 36
+baseline: .specify/specs/140-legacy-cleanup-boundaries/coverage-baseline.txt (785 names)
+uncovered beyond baseline: 0
+FR universe: 24
+FR claimed: 24
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 36, scanned files 475, clause universe 3858, FR universe 24
+0 error(s), 1 warning(s) (parse doubt: 1 zero-clause positive-form file, owner-level, does not block)
+status: ok
+rc=0
+# full output in test-evidence/coverage-accounting.txt
+
+## 6. flow-class-check lookup (read once at stage start, saved in test-evidence/tasks-flow-class.txt)
+unit_id: spec:140-legacy-cleanup-boundaries
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## 7. Plan-Derived Coverage recompute (in test-evidence/plan-derived-coverage.txt)
+eas_members=18
+coverage_table_rows=21
+eas_members_uncovered=0
+eas_orphan_entries=0
+affected_pinned_entries=3
+total_claims=36 unique=36
+
+## 8. clause_extract
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/140-legacy-cleanup-boundaries/contracts/*.contract.md | grep -E 'form=|clauses='
+legacy-candidate-boundaries.contract.md	form=md-bold-closed	clauses=13
+legacy-disposal-and-prune.contract.md	form=md-bold-closed	clauses=14
+legacy-guards-and-sync.contract.md	form=md-bold-closed	clauses=9
+rc=0
+
+## 9. E3
+test-evidence/tasks.jsonl: status=not-run-docs-only (stage_base=d1f2aab7efc64dd9b3725fa1bec407fdd4ab7c88); no test suite run; --full not used

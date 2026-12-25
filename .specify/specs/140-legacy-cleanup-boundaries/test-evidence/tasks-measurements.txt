@@ -1,0 +1,28 @@
+# tasks-stage measurements — 2026-12-25 (read-only checks; worktree-relative)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+branch: 140-legacy-cleanup-boundaries
+tasks_stage_base: d1f2aab7efc64dd9b3725fa1bec407fdd4ab7c88
+feature_base: 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+plan_commit: 2b81f3339
+python_version: 3.11.11
+requirements_lines: 413
+fr_definitions: 24
+sc_definitions: 10
+sc_naive_grep_trap: 20 (naive `grep -c '^- \*\*SC-[0-9]'` also matches the 10 `- **SC-NNN Source**:` rows in Measurement Sources; definition denominator is 10)
+contract_clauses: 36 (legacy-candidate-boundaries 13 + legacy-disposal-and-prune 14 + legacy-guards-and-sync 9; md-bold-closed; contiguous C-01..C-36)
+eas_fixed_members: 18 (standard-spec-stage 10 + feature-delivery 3 + pinned-test 3 + lifecycle-target 2)
+fact_impact_sweep_facts: 12 (F-1..F-12); affected_fact_classes: 8 (F-1..F-6, F-11, F-12); affected_unique_paths: 3
+contracts_files: 3; data_model_entities: 12 (E-01..E-12); invariants: 16 (I-01..I-16); validation_rules: 20 (V-01..V-20)
+quickstart_scenarios: 10 (S-1..S-10)
+task_rows: 56; phases: 9
+task_phase_counts: Setup 5 / Foundational 5 / US1 6 / US2 6 / US3 7 / US4 10 / US5 7 / US6 4 / Polish 6
+green_clause_claims: 36 unique (candidate 13 / disposal 14 / guards 9), ascending per contract, zero duplicate
+fr_quoted_in_task_rows: 24/24; sc_quoted_in_task_rows: 10/10
+coverage_baseline: lines 787 (2 header + 785 names); base-sha d1f2aab7efc6; frozen-from files 472 (parsed 365 + named 107)
+claim_time_accounting: scanned 475 files (parsed 368 + named 107); clause universe 3858; claimed 36; FR 24/24; uncovered beyond baseline 0; status ok
+existing_paths_present: src/specify_cli/__init__.py; tests/contract/test_legacy_asset_cleanup_contract.py; tests/fixtures/ai_tools_support.py; docs/reference/commands/migrate.md; .specify/specs/140-legacy-cleanup-boundaries/requirements.md; contracts/*
+planned_paths_absent_at_tasks_stage: tests/contract/test_legacy_cleanup_boundaries_contract.py; tests/contract/test_legacy_cleanup_single_source_guard_contract.py; notes/; verification.md; baseline-failed.txt
+lifecycle_state: .specify/features.md Total Features 134, 134 data rows; 140 row Planned; 138/139/114 Ready for Review
+tests_marker_precondition: tests/contract/test_legacy_asset_cleanup_contract.py carries 10 test nodes; .specify/scripts/bash/run-tests.sh supports --serial / --workers / --full / --names-out
+scratch_ignore: .specify/.tmp/qs-140-valid verdict=ignored
+test_budget: docs-only stage; no pytest run; no --full; E3 status=not-run-docs-only

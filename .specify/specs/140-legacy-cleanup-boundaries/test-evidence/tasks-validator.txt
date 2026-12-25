@@ -1,0 +1,224 @@
+{
+  "file": ".specify/specs/140-legacy-cleanup-boundaries/tasks.md",
+  "errors": [],
+  "warnings": [],
+  "status": "PASS",
+  "green_claims": [
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-01",
+      "task_id": "T011",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-02",
+      "task_id": "T011",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-03",
+      "task_id": "T011",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-04",
+      "task_id": "T012",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-05",
+      "task_id": "T013",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-06",
+      "task_id": "T014",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-07",
+      "task_id": "T015",
+      "phase": "## Phase 3: User Story 1 - 框架可证明归属的未登记/旧式分发 removed-product agent 残留清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-08",
+      "task_id": "T017",
+      "phase": "## Phase 4: User Story 2 - 旧版 `.claudeignore`、`.copilotignore` 与普通文件形态兼容别名清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-09",
+      "task_id": "T018",
+      "phase": "## Phase 4: User Story 2 - 旧版 `.claudeignore`、`.copilotignore` 与普通文件形态兼容别名清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-10",
+      "task_id": "T019",
+      "phase": "## Phase 4: User Story 2 - 旧版 `.claudeignore`、`.copilotignore` 与普通文件形态兼容别名清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-11",
+      "task_id": "T020",
+      "phase": "## Phase 4: User Story 2 - 旧版 `.claudeignore`、`.copilotignore` 与普通文件形态兼容别名清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-12",
+      "task_id": "T021",
+      "phase": "## Phase 4: User Story 2 - 旧版 `.claudeignore`、`.copilotignore` 与普通文件形态兼容别名清理 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-14",
+      "task_id": "T023",
+      "phase": "## Phase 5: User Story 3 - 清理后空目录安全 prune 到 removed 产品根 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-15",
+      "task_id": "T024",
+      "phase": "## Phase 5: User Story 3 - 清理后空目录安全 prune 到 removed 产品根 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-16",
+      "task_id": "T025",
+      "phase": "## Phase 5: User Story 3 - 清理后空目录安全 prune 到 removed 产品根 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-17",
+      "task_id": "T026",
+      "phase": "## Phase 5: User Story 3 - 清理后空目录安全 prune 到 removed 产品根 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-18",
+      "task_id": "T027",
+      "phase": "## Phase 5: User Story 3 - 清理后空目录安全 prune 到 removed 产品根 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-19",
+      "task_id": "T028",
+      "phase": "## Phase 5: User Story 3 - 清理后空目录安全 prune 到 removed 产品根 (Priority: P1) 🎯 MVP 成员"
+    },
+    {
+      "contract_file": "contracts/legacy-candidate-boundaries.contract.md",
+      "clause_id": "C-13",
+      "task_id": "T030",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-20",
+      "task_id": "T031",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-21",
+      "task_id": "T032",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-22",
+      "task_id": "T033",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-23",
+      "task_id": "T034",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-24",
+      "task_id": "T035",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-25",
+      "task_id": "T036",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-26",
+      "task_id": "T037",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-disposal-and-prune.contract.md",
+      "clause_id": "C-27",
+      "task_id": "T038",
+      "phase": "## Phase 6: User Story 4 - 同源决策、空目录/归档语义、幂等与保留项非阻塞点名 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-28",
+      "task_id": "T040",
+      "phase": "## Phase 7: User Story 5 - 138 FR-005 取代、单一来源闭集与文档/测试同步 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-29",
+      "task_id": "T041",
+      "phase": "## Phase 7: User Story 5 - 138 FR-005 取代、单一来源闭集与文档/测试同步 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-30",
+      "task_id": "T042",
+      "phase": "## Phase 7: User Story 5 - 138 FR-005 取代、单一来源闭集与文档/测试同步 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-31",
+      "task_id": "T043",
+      "phase": "## Phase 7: User Story 5 - 138 FR-005 取代、单一来源闭集与文档/测试同步 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-32",
+      "task_id": "T044",
+      "phase": "## Phase 7: User Story 5 - 138 FR-005 取代、单一来源闭集与文档/测试同步 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-33",
+      "task_id": "T045",
+      "phase": "## Phase 7: User Story 5 - 138 FR-005 取代、单一来源闭集与文档/测试同步 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-34",
+      "task_id": "T047",
+      "phase": "## Phase 8: User Story 6 - requirements 阶段交付、确定性门禁与生命周期载体 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-35",
+      "task_id": "T048",
+      "phase": "## Phase 8: User Story 6 - requirements 阶段交付、确定性门禁与生命周期载体 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/legacy-guards-and-sync.contract.md",
+      "clause_id": "C-36",
+      "task_id": "T049",
+      "phase": "## Phase 8: User Story 6 - requirements 阶段交付、确定性门禁与生命周期载体 (Priority: P2)"
+    }
+  ]
+}
