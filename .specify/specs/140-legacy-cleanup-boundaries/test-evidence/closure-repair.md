@@ -16,7 +16,7 @@ and `tests/fixtures/ai_tools_support.py` was not in the allowlist.
 
 ## Change
 
-- `tests/contract/test_store_layout_live_refs.py:86-88` — added
+- `tests/contract/test_store_layout_live_refs.py:88-89` — added
   `tests/fixtures/ai_tools_support.py` to `LEGACY_TEST_FILES` (legacy fixture carrier, same family
   as `tests/fixtures/migrate-097/builders.py`), with a one-line comment noting it carries the
   retired literal inside the old `.claudeignore` template content fixture (Feature 140).
@@ -46,7 +46,7 @@ Exit code: 0
 ```
 4 workers [26 items]
 ..........................                                               [100%]
-======================= 26 passed, 10 warnings in 18.57s =======================
+======================= 26 passed, 10 warnings in 19.44s =======================
 ```
 
 ### 3. Mirror check
