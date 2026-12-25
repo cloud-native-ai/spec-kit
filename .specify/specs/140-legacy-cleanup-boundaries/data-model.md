@@ -26,7 +26,7 @@
 | `path` | string | 同 E-01 |
 | `reason` | enum(5) | `digest-mismatch`、`manifest-hash-mismatch`、`symlink-target-mismatch`、`wrong-type`、`unregistered-agent-slug`；封闭集 owner `_LEGACY_PRESERVE_REASONS` |
 
-**排序**：按 `(path, reason)` 升序；同一 `path` 至多一条。**语义映射**：`unregistered-agent-slug` 同时覆盖「名称不符合本目录模式」与「slug 不属于名册」；指令别名内容不符复用 `digest-mismatch`；`wrong-type` 覆盖形态不符（含三组 skills 别名非 symlink 形态）。**不计入**：render manifest 非法键不属于本实体，走 `rejected:` / `refuse` 通道，且其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项在无合法 manifest 条目时不进入候选谓词或其它形态保留谓词、不产生保留项记录（含 `wrong-type`）、不被删除/归档（同一直接子项若另有合法 manifest 条目命中，合法命中优先，见 E-08 2a/C-05）。
+**排序**：按 `(path, reason)` 升序；同一 `path` 至多一条。**语义映射**：`unregistered-agent-slug` 同时覆盖「名称不符合本目录模式」与「slug 不属于名册」；指令别名内容不符复用 `digest-mismatch`；`wrong-type` 覆盖形态不符（含三组 skills 别名非 symlink 形态）。**不计入**：render manifest 非法键不属于本实体，走 `rejected:` / `refuse` 通道，且其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项在无合法 manifest 条目时不进入候选谓词或其它形态保留谓词、不产生保留项记录（含 `wrong-type`；`manifest-hash-mismatch` 仅适用于合法 manifest 条目命中项）、不被删除/归档（同一直接子项若另有合法 manifest 条目命中，合法命中优先，见 E-08 2a/C-05）。
 
 ### E-03 — Framework Agent Template Roster（框架 Agent 模板名册）
 
@@ -139,7 +139,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 |---|---|---|---|
 | init `summary.preserved` + 终端 | `"<path> (<reason>)"` | `(path, reason)` 升序 | init 入口 MUST 创建 `InitializationResultSummary` 并经 `copy_local_templates(..., summary=...)` 线程化传入 `cleanup_obsolete_framework_assets`；`summary` 参数保持可选以兼容既有直接调用；不阻塞清理 |
 | init attention / 终端（非法 manifest 键） | `"<path> (rejected: <reason>)"` | 既有顺序 | 不进 reason 闭集、不计入保留项计数 |
-| migrate plan `notes` + receipt `notes` | `"legacy-preserved: <path> (<reason>)"` | `(path, reason)` 升序 | 不新增 receipt 字段；不阻塞/不置 blocked |
+| migrate plan `notes` + receipt `notes` | `"legacy-preserved: <path> (<reason>)"` | `(path, reason)` 升序 | 不新增 receipt 字段；保留项不阻塞/不置 blocked（render manifest 非法键 refuse 项不属保留项；含被保留非法键时 migrate `--apply` outcome=blocked/exit 3 见 E-10/V-15/C-25） |
 | migrate refuse items（非法 manifest 键） | `MigrateItem(disposition=refuse)`，reason 含 `invalid-manifest-path` | 既有排序 | 不进 reason 闭集 |
 
 ### E-10 — Manifest Entry Lifecycle（manifest 条目边界）
@@ -150,7 +150,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 | 保留项（`manifest-hash-mismatch`/`wrong-type`，含 manifest 命中目录/FIFO/设备） | entry 保留（`lstat` 存在即非 stale） | C-05/C-27 |
 | 目标 `lstat` 严格不存在（ENOENT）且 removed 产品 agent 目录前缀为真实目录的陈旧 legacy entry | 写入型 cleanup/apply 静默清理，不入报告；前缀非真实目录或 `lstat` 其它失败保守保留 | C-27 |
 | 目录本身为 symlink 的前缀下 entry | 不当作候选、不入保留项、不删除/改写目标文件、不按候选规则考察；该前缀 manifest 条目零处置（写入型清理 MUST 跳过，无论链接保留或已被 `unlink` 致前缀不存在，条目保留在 manifest） | C-04/C-13/C-27 |
-| 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标；其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项在无合法 manifest 条目时不进入 C-06/C-07 候选谓词、不删除/归档，不产生保留项记录（同一直接子项若另有合法 manifest 条目命中，合法命中优先按 E-08 2a/C-05 判定）；写入型清理仅在词法靶向不能形成既存工作区路径（无法规范化、越出工作区或目标不存在）时移除该键条目，靶向存在则保留条目以维持 C-05/C-13 保护与跨轮幂等 | C-15/C-20/C-27 |
+| 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标；其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项在无合法 manifest 条目时不进入 C-06/C-07 候选谓词、不删除/归档，不产生保留项记录（同一直接子项若另有合法 manifest 条目命中，合法命中优先按 E-08 2a/C-05 判定）；写入型清理仅在词法靶向不能形成既存工作区路径（无法规范化、越出工作区或目标不存在）时移除该键条目，靶向存在则保留条目以维持 C-05/C-13 保护与跨轮幂等（含该被保留非法键的 migrate `--apply` 每轮 outcome 维持 `blocked`/exit 3，refuse 集合稳定、零文件/目录变化） | C-15/C-20/C-27 |
 | 非 legacy 路径 entry | 不触碰 | C-27 |
 
 ### E-11 — Registry Constant Owner（授权区常量表）
@@ -202,7 +202,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **I-12（prune 安全）**：真实目录、为空且位于产品根内时 MUST 移除（`rmdir` 原子检查）；非空/symlink/`rmdir` 失败即停并保留；不递归强制。
 - **I-13（归档免疫）**：`.specify/archive/migrate/<run-id>/` 永不受 prune 影响；归档先于原位删除。
 - **I-14（dry-run 零写入）**：migrate dry-run 零文件系统变化、零 prune、不写 receipt 文件。
-- **I-15（幂等）**：重复 init cleanup / migrate `--apply` 无候选、无变化、退出成功、保留上报稳定。
+- **I-15（幂等）**：重复 init cleanup / migrate `--apply` 无候选、无文件/目录变化、保留上报稳定；在无 refused/blocked/failed 项的已收敛工作区退出成功，存在被保留的非法 manifest 键 refuse 项时 migrate `--apply` outcome 维持 `blocked`（exit 3）且 refuse/保留集合稳定（零变化幂等读数）。
 - **I-16（单源授权）**：运行期生产源码中 E-11 字面量只出现在 `OBSOLETE-ASSET-REGISTRY` 授权区；测试以字面量钉住以检测漂移（测试 guard pin 与规格 dated snapshot 为合法重复）。
 
 ## 校验规则（V-01…V-20）
@@ -221,7 +221,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **V-12**：prune 遇非空/symlink/`rmdir` 失败仅跳过该目录、不递归、D 中其它目录照常评估；归档目录完整；祖先段为 symlink 的目录不入 D、不评估。
 - **V-13**：保留项在 init `summary.preserved`/终端与 migrate plan/receipt `notes` 以闭集 reason 非阻塞点名、`(path, reason)` 升序；非法 manifest 键走 `rejected:`/`refuse` 且不计入保留计数。
 - **V-14**：init 与 migrate 决策集合逐项相等；migrate 多 detected surfaces 去重无重复。
-- **V-15**：重复运行 init/migrate 幂等；apply 后再次 dry-run 无 legacy 条目。
+- **V-15**：重复运行 init/migrate 幂等（无新候选、无变化、保留与 refuse 集合稳定；无 refused/blocked/failed 项时退出成功，含被保留非法 manifest 键 refuse 项时 migrate `--apply` 维持 `blocked`/exit 3）；apply 后再次 dry-run 无 legacy 候选条目（被保留非法键 refuse 项按 C-15 持续出现、集合稳定）。
 - **V-16**：manifest 陈旧条目清理仅限目标 `lstat` 严格不存在（ENOENT）且 removed 产品 agent 目录前缀为真实目录的合法 legacy 条目；保留项条目（含 manifest 命中目录/FIFO/设备）保留，非 legacy 条目不变；目录 symlink 前缀条目零处置保留（链接保留或已 `unlink` 两种情形）；非法键条目仅在词法靶向不能形成既存工作区路径时清理，靶向存在则保留以维持 C-05/C-13 保护与幂等；清理先于空祖先 prune 执行。
 - **V-17**：既有四类 legacy 与既有 obsolete kinds 回归测试通过（仅 C-31 列明 pin 重钉）。
 - **V-18**：单源守卫转绿；在临时副本生产源码向授权区外注入第二份名册/摘要/清单或删去名册成员时守卫转红（变异演练）。

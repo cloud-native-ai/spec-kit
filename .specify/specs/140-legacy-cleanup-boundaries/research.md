@@ -137,7 +137,7 @@
 1. `test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files` → 重命名/重钉为按 prune 规则断言空祖先与空产品根移除、非空用户目录保留（仅此断言按 138 FR-005 取代关系重钉）。
 2. `_preserved_fixture` 的 `.claude/project_rules.md` reason `wrong-type` → `digest-mismatch`（FR-010 内容门控）。
 3. 闭集 pin `LEGACY_KINDS` / `PRESERVE_REASONS` 扩展并同步 fixture 正反例（FR-003、FR-018）。
-4. 其余命中（支持集 dogfooding、archive 路径形状、模板/文档投影、obsolete-kind 清理）经分类为 coincidental，不改断言。
+4. 其余命中（支持集 dogfooding、archive 路径形状、模板/文档投影、obsolete-kind 清理）经分类为 coincidental，不改断言；5. `_preserved_fixture`（`tests/contract/test_legacy_asset_cleanup_contract.py:137–163`）未创建 `.opencode/agents` 真实目录却在 `:163` 登记 `.opencode/agents/gone.md` 陈旧条目，`:347` 断言该条目被静默清理；按 C-27（目标 `lstat` 严格 ENOENT 且 removed 产品 agent 目录前缀为真实目录）该断言会翻转为保守保留 → 重钉：fixture 先创建真实 `.opencode/agents/` 目录使原断言继续成立（不删/不放宽），并新增前缀非真实目录（缺失/目录 symlink）时条目保守保留反例。
 
 ### M-15 — 数据模型与算法前置核验
 

@@ -26,7 +26,7 @@ python3 .specify/scripts/python/sync-mirrors.py --check
 
 ## S-2 — 三类新增候选与优先级矩阵（route (b)）
 
-**前提**：(1) 新契约测试 `tests/contract/test_legacy_cleanup_boundaries_contract.py` 已落盘且可运行；(2) 夹具由 `tests/fixtures/ai_tools_support.py` 在 pytest `tmp_path` 构造；(3) 未安装实现时用 `PYTHONPATH=src` 指向本 worktree 实现；(4) `plan_obsolete_framework_asset_removals(root, key)` 与 `plan_obsolete_framework_asset_preservations(root, key)` 可导入；(5) 含双键夹具：同一直接子项同时有合法 manifest 键与词法指向该子项的非法 manifest 键，用于钉住合法命中优先裁定；(6) 含目录 symlink 前缀 manifest 条目夹具（目标缺失的 stale 条目与目标为已存在目录/FIFO 的条目；目录 symlink 保留与已被 `unlink` 后各一例）与祖先段 symlink 夹具（如 `.claude` 指向工作区内/外目录，验证 `.claude/agents` 及其子树零候选/零保留/零删除/零改写/不下降/不入 D）；(7) 含写入型 cleanup/apply 清理夹具（init cleanup 与 migrate apply 后目录 symlink 前缀 manifest 条目仍保留，已存在目录/FIFO 的 manifest 条目保留，真实目录下已移除渲染条目的 stale 条目被清理）。
+**前提**：(1) 新契约测试 `tests/contract/test_legacy_cleanup_boundaries_contract.py` 已落盘且可运行；(2) 夹具由 `tests/fixtures/ai_tools_support.py` 在 pytest `tmp_path` 构造；(3) 未安装实现时用 `PYTHONPATH=src` 指向本 worktree 实现；(4) `plan_obsolete_framework_asset_removals(root, key)` 与 `plan_obsolete_framework_asset_preservations(root, key)` 可导入；(5) 含双键夹具：同一直接子项同时有合法 manifest 键与词法指向该子项的非法 manifest 键，用于钉住合法命中优先裁定；(6) 含目录 symlink 前缀 manifest 条目夹具（目标缺失的 stale 条目与目标为已存在目录/FIFO 的条目；目录 symlink 保留与已被 `unlink` 后各一例）与祖先段 symlink 夹具（如 `.claude` 指向工作区内/外目录，验证 `.claude/agents` 及其子树零候选/零保留/零删除/零改写/不下降/不入 D）；(7) 含写入型 cleanup/apply 清理夹具（init cleanup 与 migrate apply 后目录 symlink 前缀 manifest 条目仍保留，已存在目录/FIFO 的 manifest 条目保留，真实目录下已移除渲染条目的 stale 条目被清理，removed 产品 agent 目录不存在（前缀非真实目录）的 stale 条目保守保留）。
 
 ```bash
 PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
@@ -73,7 +73,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "empty_ancestor_prune_to_product_root or product_root_prune_boundaries_and_failure_stop" --serial
 ```
 
-**期望（route (b)）**：夹具 A 中空祖先与空产品根（`.claude`/`.github`/`.opencode`）满足逐目录判据时 MUST 自底向上被移除（含共享产品根 `.claude`：其在 `.claude/commands` 与 `.claude/agents` 两个更深祖先均移除后被评估移除），根级候选移除后项目根不被 prune，预先存在的无关空目录保留；夹具 B 中 `.claude`（因 `settings.local.json`）、任何非空产品根、用户文件、`.qoder/`、`.dsh/`、`.specify/archive/migrate/<run-id>/` 全部保留，prune 在非空层跳过并保留；夹具 C 中注入的 `os.rmdir` `OSError` 使目标祖先保留目录且不递归强制，仅跳过该目录，D 中其它目录照常成功；祖先段为 symlink 的目录不入 D、不评估、零删除；写入型 manifest 清理先于 prune（真实目录前缀下已移除渲染条目的 stale 条目被清理，目录 symlink 前缀条目零处置保留）。
+**期望（route (b)）**：夹具 A 中空祖先与空产品根（`.claude`/`.github`/`.opencode`）满足逐目录判据时 MUST 自底向上被移除（含共享产品根 `.claude`：其在 `.claude/commands` 与 `.claude/agents` 两个更深祖先均移除后被评估移除），根级候选移除后项目根不被 prune，预先存在的无关空目录保留；夹具 B 中 `.claude`（因 `settings.local.json`）、任何非空产品根、用户文件、`.qoder/`、`.dsh/`、`.specify/archive/migrate/<run-id>/` 全部保留，prune 在非空层跳过并保留；夹具 C 中注入的 `os.rmdir` `OSError` 使目标祖先保留目录且不递归强制，仅跳过该目录，D 中其它目录照常成功；祖先段为 symlink 的目录不入 D、不评估、零删除；写入型 manifest 清理先于 prune（真实目录前缀下已移除渲染条目的 stale 条目被清理，目录 symlink 前缀条目零处置保留，removed 产品 agent 目录不存在（前缀非真实目录）的 stale 条目保守保留在 manifest）。
 **Teardown**：pytest `tmp_path` 自动清理。
 
 ## S-6 — migrate dry-run 零写入与 apply archive-first（route (b)）
@@ -99,7 +99,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "preserved_reasons_and_reporting" --serial
 ```
 
-**期望（route (b)）**：每个保留项以 `{path, reason}` 出现且 `reason` ∈ 五值闭集；init 路径的 `summary.preserved` 含 `"<path> (<reason>)"`、终端输出同形；migrate plan 与 receipt `notes` 含 `"legacy-preserved: <path> (<reason>)"`；按 `(path, reason)` 升序；同路径至多一条；保留项本身不置 blocked/refuse（仅有保留项且无候选时 dry-run 为 `clean`/退出 0；有可处置候选的 dry-run 为 `planned`/退出 1）；render manifest 非法键只在 `rejected:` / `refuse` 通道出现且不计入保留计数（其词法靶向的直接子项在无合法 manifest 条目时不进入候选/保留、不被删除或归档，同一直接子项若另有合法 manifest 条目命中则合法命中优先；写入型 cleanup/apply 仅移除词法靶向不能形成既存工作区路径的非法键条目，靶向存在的非法键条目与目标子项保留）（含非法键时 dry-run 至少 `planned`/退出 1，apply 后 `blocked`/退出 3 属既有非法键通道，非保留项所致）。
+**期望（route (b)）**：每个保留项以 `{path, reason}` 出现且 `reason` ∈ 五值闭集；init 路径的 `summary.preserved` 含 `"<path> (<reason>)"`、终端输出同形；migrate plan 与 receipt `notes` 含 `"legacy-preserved: <path> (<reason>)"`；按 `(path, reason)` 升序；同路径至多一条；保留项本身不置 blocked/refuse（仅有保留项且无候选时 dry-run 为 `clean`/退出 0；有可处置候选的 dry-run 为 `planned`/退出 1）；render manifest 非法键只在 `rejected:` / `refuse` 通道出现且不计入保留计数（其词法靶向的直接子项在无合法 manifest 条目时不进入候选/保留、不被删除或归档，同一直接子项若另有合法 manifest 条目命中则合法命中优先；写入型 cleanup/apply 仅移除词法靶向不能形成既存工作区路径的非法键条目，靶向存在的非法键条目与目标子项保留）（含非法键时 dry-run 至少 `planned`/退出 1，apply 后 `blocked`/退出 3 属既有非法键通道，非保留项所致；若非法键被保留在 manifest（词法靶向既存路径），重复 apply 仍维持 `blocked`/退出 3、零变化且 refuse 集合稳定）。
 **Teardown**：pytest `tmp_path` 自动清理。
 
 ## S-8 — 同源决策、去重与幂等（route (b)）
@@ -112,7 +112,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "init_migrate_same_source_and_surface_union or init_and_migrate_idempotence" --serial
 ```
 
-**期望（route (b)）**：init 与 migrate 的可处置候选 `{path, kind}` 集合逐项相等；migrate 多 surface 结果按路径去重且 sorted；apply 后再次 dry-run 无 legacy 条目；二次 init/migrate 无候选、无树变化、退出成功；保留项上报稳定。
+**期望（route (b)）**：init 与 migrate 的可处置候选 `{path, kind}` 集合逐项相等；migrate 多 surface 结果按路径去重且 sorted；apply 后再次 dry-run 无 legacy 候选条目（被保留非法键 refuse 项按 C-15 持续出现、集合稳定）；二次 init/migrate 无候选、无树变化；无 refused/blocked/failed 项的已收敛工作区退出成功，含被保留的非法 manifest 键 refuse 项时 migrate `--apply` 维持 `blocked`（exit 3）、零树变化且 refuse 与保留上报稳定（幂等读数）。
 **Teardown**：pytest `tmp_path` 自动清理。
 
 ## S-9 — 单源守卫、变异演练与历史只读（route (a) + (b)）

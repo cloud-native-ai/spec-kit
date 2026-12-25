@@ -81,12 +81,12 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 
 ### T-002 — 旧式 agent symlink 纯词法判定且目录 symlink 零下降，而不是 realpath 跟随或按目标内容清理
 
-- **decision**: 链接目标只用 `abspath`+`normpath` 纯词法规范化（绝对与相对目标同法：绝对路径经 `normpath` 折叠 `.`/`..`/重复 `/`，相对路径与链接父目录拼接后 `abspath`+`normpath`；不 `realpath`、不要求目标存在，悬空链接按链接文本判定），按路径段边界判定是否落在 `<project>/.specify/agents` 内；agent 目录本身是 symlink 时（仅当其祖先段均通过全局祖先路径安全谓词；`.claude` 等祖先为 symlink 时零判定/零触碰/不下降）把该链接作为唯一判定对象、绝不下降枚举内容；其前缀 manifest 条目零候选零处置（不当作候选、不入保留项、不删除或改写目标文件、不按候选规则考察；写入型 `_prune_stale_legacy_render_manifest` 跳过该前缀条目，无论链接保留或已 `unlink`，条目保留在 manifest）；stale 清理范围 ① 以 `lstat` 严格 ENOENT 且 removed 产品 agent 目录前缀为真实目录为界（已存在目录/FIFO/设备等不是 stale，保留项条目不动）（C-04/C-06/C-13/C-27）。
+- **decision**: 链接目标只用 `abspath`+`normpath` 纯词法规范化（绝对与相对目标同法：绝对路径经 `normpath` 折叠 `.`/`..`/重复 `/`，相对路径与链接父目录拼接后 `abspath`+`normpath`；不 `realpath`、不要求目标存在，悬空链接按链接文本判定），按路径段边界判定是否落在 `<project>/.specify/agents` 内；agent 目录本身是 symlink 时（仅当其祖先段均通过全局祖先路径安全谓词；`.claude` 等祖先为 symlink 时零判定/零触碰/不下降）把该链接作为唯一判定对象、绝不下降枚举内容；其前缀 manifest 条目零候选零处置（不当作候选、不入保留项、不删除或改写目标文件、不按候选规则考察；写入型 `_prune_stale_legacy_render_manifest` 跳过该前缀条目，无论链接保留或已 `unlink`，条目保留在 manifest）；stale 清理范围 ① 以 `lstat` 严格 ENOENT 且 removed 产品 agent 目录前缀为真实目录为界（已存在目录/FIFO/设备等不是 stale，保留项条目不动）；既有 `_preserved_fixture` 在 :163 写入 `.opencode/agents/gone.md` 陈旧条目前须先创建真实 `.opencode/agents/` 目录（使既有 :347 静默清理断言在 C-27 真实目录前缀语义下继续成立、断言不改），并新增前缀非真实目录（目录缺失或目录 symlink）时条目保守保留在 manifest 的反例（C-04/C-06/C-13/C-27）。
 - **antithesis**: 用 `realpath` 解析到真实目标后按目标目录归属判定，或在目录为 symlink 时仍递归检查子项/按 manifest 清理目标侧文件；当目标侧存在嵌套符号链接链或挂载点差异、且用户希望「实际落在框架 agents 目录」的链接都能被识别时它更优——判定更贴近最终落点。
 - **binding_constraints**:
   - pole_a: 词法确定性与安全边界优先：判定只用 `abspath`+`normpath` 且绝不穿过 symlink 下降或触碰目标；`..`/悬空/兄弟目录在词法层一次判清。
   - pole_b: 归属判定应对最终落点准确：经多级 symlink 链或挂载点最终落到 `.specify/agents` 内的旧式残留也应被识别为框架自产，否则残留无法收敛。
-- **discriminating_evidence**: 夹具构造目录/子项 symlink 目标为绝对路径（含点段如 `/ws/x/../.specify/agents`）、相对 `../`、悬空、`.specify/agents-other`、指向项目外与含多级 symlink 链的路径：选定方案对落入词法前缀者判候选且仅 `unlink` 链接本身，对兄弟目录/项目外判 `symlink-target-mismatch`，目录 symlink + manifest 条目夹具中目标侧文件哈希/mtime 不变、manifest 条目零候选且在 init cleanup 与 migrate apply 的写入型 stale 清理后仍保留（链接保留与被 `unlink` 后各验一次）；祖先段 symlink（如 `.claude` 指向工作区内/外目录）夹具零候选/零保留/零删除/零改写/不下降/不入 D；目标为已存在目录/FIFO 的 manifest 命中项保留 `wrong-type` 且条目不被清理；realpath 方案会把指向 `agents-other` 经链解析到 `.specify/agents` 的情形误判或反向漏判，或下降触碰目标。结果二值（纯词法分类全对且目标零触碰 / 出现误判或目标被删）。
+- **discriminating_evidence**: 夹具构造目录/子项 symlink 目标为绝对路径（含点段如 `/ws/x/../.specify/agents`）、相对 `../`、悬空、`.specify/agents-other`、指向项目外与含多级 symlink 链的路径：选定方案对落入词法前缀者判候选且仅 `unlink` 链接本身，对兄弟目录/项目外判 `symlink-target-mismatch`，目录 symlink + manifest 条目夹具中目标侧文件哈希/mtime 不变、manifest 条目零候选且在 init cleanup 与 migrate apply 的写入型 stale 清理后仍保留（链接保留与被 `unlink` 后各验一次）；祖先段 symlink（如 `.claude` 指向工作区内/外目录）夹具零候选/零保留/零删除/零改写/不下降/不入 D；目标为已存在目录/FIFO 的 manifest 命中项保留 `wrong-type` 且条目不被清理；既有 `_preserved_fixture` 先创建真实 `.opencode/agents/` 目录后 :347 仍断言 `.opencode/agents/gone.md` 条目被清理，另验证前缀缺失/目录 symlink 时 stale 条目保守保留；realpath 方案会把指向 `agents-other` 经链解析到 `.specify/agents` 的情形误判或反向漏判，或下降触碰目标。结果二值（纯词法分类全对且目标零触碰 / 出现误判或目标被删）。
 - **expected_sacrifice**: SC-001 Source ↓ 经由间接 symlink 链最终落到 `.specify/agents`、但词法文本不落在其内的残留不会被自动识别，需要用户手工清理；纯词法判定对路径拼接边界更敏感。
 - **revision_trigger**: 若真实升级夹具中大量框架自产旧式 symlink 采用间接链且被保留到不可接受，或用户明确要求跟随链判定 → 新建 dated 证据并重开 clarify 修订归属判据（仍须保持目标零删除与目录 symlink 不下降）。
 
@@ -119,7 +119,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **binding_constraints**:
   - pole_a: 测试文件面应保持最小并沿用既有 family 组织：尽量集中在既有 legacy 契约文件与少量 helper，降低收集时间与维护成本。
   - pole_b: 失败归因必须清晰、责任隔离：行为矩阵、单源漂移与变异演练应各有独立守卫面，便于 tasks/implement 逐项认领与定位。
-- **discriminating_evidence**: 运行定向测试与变异演练：选定方案下既有契约重钉集中在 1 文件 4 处已知断言、行为矩阵在独立文件逐条失败可定位、单源守卫在注入重复名册时唯一转红；单文件方案下守卫与行为失败混在同一模块难以区分且文件超千行；逐谓词拆文件会放大维护面且与既有 legacy 家庭惯例不符。结果二值（定向测试通过且变异演练转红 / 断言丢失或守卫无判别力）。
+- **discriminating_evidence**: 运行定向测试与变异演练：选定方案下既有契约重钉集中在 1 文件 5 处已知点（含 `_preserved_fixture` stale 条目真实目录前缀修正）、行为矩阵在独立文件逐条失败可定位、单源守卫在注入重复名册时唯一转红；单文件方案下守卫与行为失败混在同一模块难以区分且文件超千行；逐谓词拆文件会放大维护面且与既有 legacy 家庭惯例不符。结果二值（定向测试通过且变异演练转红 / 断言丢失或守卫无判别力）。
 - **expected_sacrifice**: SC-006 Source ↓ 新增两份测试文件与夹具 helper 增加了维护面与收集时间，且需在两处同步更新闭集字面量 pin（测试字面量为合法重复）。
 - **revision_trigger**: 若后续 legacy 清理相关守卫超过三个文件或夹具 helper 出现跨文件漂移 → 重开评估合并守卫文件或抽取共享 fixture 模块（不得删除转红演练）。
 
@@ -234,7 +234,7 @@ tests/fixtures/           # ai_tools_support.py：legacy 夹具 helper 扩展
 - **command**: `grep -rnE 'digest-mismatch|manifest-hash-mismatch|symlink-target-mismatch|wrong-type' tests/ --include='*.py'`
 - **reading**: hits
 - **hits**:
-  - affected `tests/contract/test_legacy_asset_cleanup_contract.py`（17 行）— current: `PRESERVE_REASONS` 4 值（:38–:43）、`_preserved_fixture` 期望 `.claude/project_rules.md` → `wrong-type`（:180）— expected re-pin: `PRESERVE_REASONS` 5 值、`.claude/project_rules.md` 普通文件内容不符 → `digest-mismatch`、新增 `unregistered-agent-slug` 例
+  - affected `tests/contract/test_legacy_asset_cleanup_contract.py`（17 行）— current: `PRESERVE_REASONS` 4 值（:38–:43）、`_preserved_fixture` 期望 `.claude/project_rules.md` → `wrong-type`（:180）— expected re-pin: `PRESERVE_REASONS` 5 值、`.claude/project_rules.md` 普通文件内容不符 → `digest-mismatch`、新增 `unregistered-agent-slug` 例（同一 `_preserved_fixture` 的 stale 条目夹具修正见 F-4/F-6）
   - coincidental `tests/contract/test_docs_evidence_gate.py` — reason: `wrong-type-note` / `wrong-type-kind` 为 docs evidence JSON 字段名，与 legacy reason 无关
   - coincidental `tests/contract/test_mieb_engine.py` — reason: 注释 "wrong-typed fields" 为通用英文短语
   - coincidental `tests/contract/test_structure_review_judgement.py` — reason: `digest-mismatch` 为 structure-review 引擎 finding code，与 legacy 无关
@@ -260,7 +260,7 @@ tests/fixtures/           # ai_tools_support.py：legacy 夹具 helper 扩展
 - **command**: `grep -rnE 'plan_obsolete_framework_asset_removals|plan_obsolete_framework_asset_preservations|cleanup_obsolete_framework_assets|_migrate_obsolete_decisions|_prune_stale_legacy_render_manifest|_enumerate_legacy_asset_decisions' tests/ --include='*.py'`
 - **reading**: hits
 - **hits**:
-  - affected `tests/contract/test_legacy_asset_cleanup_contract.py`（19 行）— current: 四类候选集合与容器目录保留断言 — expected re-pin: 按 C-01/C-31 扩展闭集与 prune 断言
+  - affected `tests/contract/test_legacy_asset_cleanup_contract.py`（19 行）— current: 四类候选集合与容器目录保留断言；`_preserved_fixture`（:137–:163）未创建 `.opencode/agents` 真实目录却在 :163 登记 `.opencode/agents/gone.md`，:347 断言该陈旧条目被静默清理 — expected re-pin: 按 C-01/C-31 扩展闭集与 prune 断言；`_preserved_fixture` 在 :163 前先创建真实 `.opencode/agents/` 目录使既有 :347 清理断言继续成立（不删/不放宽），并新增前缀非真实目录（目录缺失或目录 symlink）时 stale 条目保守保留在 manifest 的反例
   - coincidental `tests/contract/test_cleanup_obsolete_assets.py`（8 行）— reason: 既有 obsolete kinds 用例；其 legacy 用例保留 `my-custom.md` 使 `.claude/commands` 非空，prune 无变化
   - coincidental `tests/contract/test_migrate_engine_contract.py`（4 行）— reason: 同源等价断言针对 `build_legacy_project` 既有 obsolete 构造，不含 removed-product 候选
   - coincidental `tests/contract/test_qoder_family_render_contract.py`（3 行）— reason: 断言 `.qoder/` 零候选零触碰；prune 不触 `.qoder/`
@@ -284,7 +284,7 @@ tests/fixtures/           # ai_tools_support.py：legacy 夹具 helper 扩展
 - **command**: `grep -rnE '\.claude/agents|\.github/agents|\.opencode/agents' tests/ --include='*.py'`
 - **reading**: hits
 - **hits**:
-  - affected `tests/contract/test_legacy_asset_cleanup_contract.py`（32 行）— current: legacy 渲染夹具与期望列表 — expected re-pin: 保留既有三类旧渲染用例并新增目录 symlink/未登记渲染/保留 slug 用例
+  - affected `tests/contract/test_legacy_asset_cleanup_contract.py`（32 行）— current: legacy 渲染夹具与期望列表，含 :163 `_preserved_fixture` 的 `.opencode/agents/gone.md` 陈旧条目登记（未创建真实 `.opencode/agents` 目录）与 :347 断言该条目被静默清理 — expected re-pin: 保留既有三类旧渲染用例并新增目录 symlink/未登记渲染/保留 slug 用例；`_preserved_fixture` 先创建真实 `.opencode/agents/` 目录以保留 :347 原断言，并新增前缀非真实目录（缺失/目录 symlink）保守保留反例
   - coincidental `tests/contract/test_agent_support_set_contract.py`（3 行，:946/:950/:954）— reason: repo dogfooding 的 removed_paths 存在性断言，方向为「不存在」，不受清理新增影响
   - coincidental `tests/unit/test_migrate_planner.py`（6 行，:325–:343）— reason: `_migrate_archive_target` 路径形状合法性断言，`.claude/agents/old.md` 仍为合法归档形状
   - coincidental `tests/integration/test_agents_creation.py`（4 行，:41–:65）— reason: 断言模板不直接指向 `.github/agents/`，与清理无关
@@ -426,7 +426,7 @@ Backfilled after the artifacts landed on disk (2026-12-25; counts measured from 
 | SC-002 | US2 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）+ `test_legacy_cleanup_single_source_guard_contract.py`（摘要集合 pin）：两族四摘要、跨族不匹配、改内容/symlink/目录保留；C-02, C-08, C-24, C-26 |
 | SC-003 | US2 场景 3 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：普通文件字节全等/不等/参考无效/目录/skills 非 symlink 保留、七条 symlink 不回归；C-09, C-10, C-11, C-23, C-24, C-26 |
 | SC-004 | US3 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：init/migrate prune 到产品根、非空/symlink/用户/活动目录/无关空目录/归档目录保留、`rmdir` 失败即停（S-5 夹具以 monkeypatch `os.rmdir` 注入确定性 `OSError`）；quickstart S-5；C-14, C-17, C-18, C-19, C-23, C-26 |
-| SC-005 | US4 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）+ `test_legacy_asset_cleanup_contract.py`（重钉后）：同源集合相等、多 surface 去重、dry-run 零写入、apply archive-first/recover、幂等、保留排序；C-01, C-14, C-15, C-16, C-17, C-19, C-20, C-25, C-26 |
+| SC-005 | US4 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）+ `test_legacy_asset_cleanup_contract.py`（重钉后）：同源集合相等、多 surface 去重、dry-run 零写入、apply archive-first/recover、幂等（含被保留非法键 refuse 项时 migrate `--apply` 维持 `blocked`/exit 3、零变化且 refuse/保留集合稳定）、保留排序；C-01, C-14, C-15, C-16, C-17, C-19, C-20, C-25, C-26 |
 | SC-006 | US4 场景 4 | `tests/contract/test_legacy_asset_cleanup_contract.py`（重钉后）+ `test_cleanup_obsolete_assets.py`、`test_migrate_engine_contract.py`、`test_migrate_planner.py`、`test_migrate_distribution_assembly.py`、`test_agent_support_set_contract.py`、`test_qoder_family_render_contract.py`（断言不改）+ 新守卫；C-01, C-05, C-09, C-11, C-12, C-14, C-15, C-16, C-20, C-22, C-23, C-24, C-27, C-30, C-31, C-36 |
 | SC-007 | US5 场景 1 | `tests/contract/test_legacy_cleanup_single_source_guard_contract.py`（新增，单源 + 变异演练）+ `git diff 4867a11a5 -- .specify/specs/138-agent-support-rebalance/requirements.md` 为空 + `test-evidence/plan-docs-sync-eval.txt`（docs-sync 评估）；C-01, C-02, C-03, C-21, C-28, C-29, C-32, C-33 |
 | SC-008 | US6 场景 1 | requirements 阶段证据：`test-evidence/verbatim-check.txt`（100/202/`94348a69…` 三项全等）、`requirements-validator.txt`（0/0）、`flow-class-lookup.txt`（execution/-/declaration）、`pre-analyze.txt`（pass）、`decomposition-plan.txt`（proceed）、`overlap.txt`、`requirements.jsonl`（E3 `not-run-docs-only` 六字段）与 requirements wrap-up 记录；C-35 |
