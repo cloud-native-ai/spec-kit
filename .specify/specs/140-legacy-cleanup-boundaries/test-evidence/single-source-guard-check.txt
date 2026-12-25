@@ -1,0 +1,44 @@
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_single_source_guard_contract.py --serial
+# started_at: 2026-12-25T12:03:29Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py .F.   [100%]
+
+=================================== FAILURES ===================================
+____________ test_no_second_registry_literal_in_production_surface _____________
+
+    def test_no_second_registry_literal_in_production_surface():
+        text = SOURCE.read_text(encoding="utf-8")
+        violations = _production_violations(text)
+>       assert violations == [], "\n".join(violations)
+E       AssertionError: second product-root literal in scripts/python/history-utils.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in scripts/python/scan-confirmation-gates.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in scripts/python/scan-temp-usage.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in .specify/scripts/python/history-utils.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in .specify/scripts/python/scan-confirmation-gates.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in .specify/scripts/python/scan-temp-usage.py: ['.claude', '.github', '.opencode']
+E       assert ["second prod...'.opencode']"] == []
+E         
+E         Left contains 6 more items, first extra item: "second product-root literal in scripts/python/history-utils.py: ['.claude', '.github', '.opencode']"
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py:441: AssertionError
+=============================== warnings summary ===============================
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_no_second_registry_literal_in_production_surface
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_no_second_registry_literal_in_production_surface
+  <unknown>:2: DeprecationWarning: invalid escape sequence '\.'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_no_second_registry_literal_in_production_surface
+=================== 1 failed, 2 passed, 2 warnings in 4.18s ====================
+# finished_at: 2026-12-25T12:03:35Z
+# exit_code: 1

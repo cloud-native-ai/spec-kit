@@ -1,0 +1,41 @@
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_boundaries_contract.py -k "ignore_digest_families or plain_file_instruction_alias_byte_gate or skills_alias_non_symlink_preserved" --serial
+# started_at: 2026-12-25T12:03:27Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_boundaries_contract.py -k ignore_digest_families or plain_file_instruction_alias_byte_gate or skills_alias_non_symlink_preserved
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items / 9 deselected / 3 selected
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py ...            [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 3 passed, 9 deselected, 2 warnings in 0.20s ==================
+# finished_at: 2026-12-25T12:03:29Z
+# exit_code: 0
+
+## T021 removed-command re-verification
+removed_command_candidates=6
+  .claude/commands/speckit.plan.md removed-command
+  .claude/commands/speckit.specify.md removed-command
+  .github/prompts/speckit.plan.prompt.md removed-command
+  .github/prompts/speckit.specify.prompt.md removed-command
+  .opencode/command/speckit.plan.md removed-command
+  .opencode/command/speckit.specify.md removed-command
+wrong_type_preserved=3
+  .claude/commands/speckit.requirements.md wrong-type
+  .github/prompts/speckit.requirements.prompt.md wrong-type
+  .opencode/command/speckit.requirements.md wrong-type
+removed_command_recheck=pass

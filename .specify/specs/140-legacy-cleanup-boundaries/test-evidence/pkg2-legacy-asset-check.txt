@@ -1,0 +1,87 @@
+## selected legacy contract nodes (pkg2 scope)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py -k "seven_legacy_kinds or preserved_candidates or plan_functions or cleanup_reports_preserved or non_real_prefix or manifest_traversal" --serial
+# started_at: 2026-12-25T12:03:35Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_asset_cleanup_contract.py -k seven_legacy_kinds or preserved_candidates or plan_functions or cleanup_reports_preserved or non_real_prefix or manifest_traversal
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 11 items / 3 deselected / 8 selected
+
+tests/contract/test_legacy_asset_cleanup_contract.py ...F....            [100%]
+
+=================================== FAILURES ===================================
+______ test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38327/test_cleanup_removes_seven_leg0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f41927ad810>
+
+    def test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors(
+        tmp_path: Path, capsys
+    ):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+        decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+    
+        capsys.readouterr()
+        removed, _summary = _call_cleanup(root, "qodercli")
+        out = capsys.readouterr()
+    
+        assert set(removed) == {d["path"] for d in decisions}
+        for path, _kind in expected:
+            assert not _exists_any(root / path), f"{path} was not removed"
+        # Feature 140 supersedes the 138 FR-005 no-directory-deletion limit: empty
+        # ancestors and empty product roots are pruned while only user-content
+        # container directories stay.
+>       assert not _exists_any(root / ".claude/agents")
+E       AssertionError: assert not True
+E        +  where True = _exists_any((PosixPath('/tmp/pytest-of-agent/pytest-38327/test_cleanup_removes_seven_leg0/ws') / '.claude/agents'))
+
+tests/contract/test_legacy_asset_cleanup_contract.py:343: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors
+============ 1 failed, 7 passed, 3 deselected, 2 warnings in 4.71s =============
+# finished_at: 2026-12-25T12:03:41Z
+# exit_code: 1
+
+## existing obsolete cleanup regression nodes
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_cleanup_obsolete_assets.py --serial
+# started_at: 2026-12-25T12:03:41Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_cleanup_obsolete_assets.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 6 items
+
+tests/contract/test_cleanup_obsolete_assets.py ......                    [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 2 warnings in 0.14s =========================
+# finished_at: 2026-12-25T12:03:42Z
+# exit_code: 0

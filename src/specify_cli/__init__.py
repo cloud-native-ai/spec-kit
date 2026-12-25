@@ -20,11 +20,13 @@ import hashlib
 import json
 import os
 import platform
+import posixpath
 import re
 import secrets
 import shlex
 import shutil
 import ssl
+import stat
 import subprocess
 import sys
 import tempfile
@@ -932,17 +934,95 @@ _LEGACY_COMPAT_SYMLINKS = {
     ".opencode/skills": ".specify/skills",
 }
 
-# Retired .claudeignore template digest (base 9c5b6398 templates/claudeignore-template).
-_OBSOLETE_CLAUDEIGNORE_SHA256 = (
-    "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8"
+# Legacy candidate decision closed domains (Feature 140).
+_LEGACY_ASSET_KINDS = (
+    "removed-command",
+    "removed-compat-symlink",
+    "removed-ignore-file",
+    "removed-rendered-agent",
+    "removed-legacy-agent-symlink",
+    "removed-unregistered-agent-render",
+    "removed-compat-alias-file",
+)
+
+# Preserved/conflict reasons (Feature 140).
+_LEGACY_PRESERVE_REASONS = (
+    "digest-mismatch",
+    "manifest-hash-mismatch",
+    "symlink-target-mismatch",
+    "wrong-type",
+    "unregistered-agent-slug",
+)
+
+# Framework agent template slug roster: union of all historical
+# .specify/agents/templates/*.agent.md filenames (28 slugs, alphabetical).
+_FRAMEWORK_AGENT_TEMPLATE_SLUGS = (
+    "knowledge-manager",
+    "module-designer",
+    "qa-engineer",
+    "reporter",
+    "requirements-analyst",
+    "sdd-analysis-worker",
+    "sdd-checklist-worker",
+    "sdd-clarify-analyzer",
+    "sdd-debt-fixer",
+    "sdd-debt-governor",
+    "sdd-executor",
+    "sdd-implement-coordinator",
+    "sdd-implement-executor",
+    "sdd-observer",
+    "sdd-plan-coordinator",
+    "sdd-plan-executor",
+    "sdd-requirement-analyzer",
+    "sdd-review-coordinator",
+    "sdd-review-executor",
+    "sdd-stage-integrator",
+    "sdd-stage-verifier",
+    "sdd-task-coordinator",
+    "sdd-task-executor",
+    "skill-verifier",
+    "structure-adjuster",
+    "system-designer",
+    "test-engineer",
+    "ux-analyst",
+)
+
+# Removed-product agent directory layouts: (directory, render suffix).
+_LEGACY_AGENT_DIR_LAYOUTS = (
+    (".claude/agents/", ".md"),
+    (".github/agents/", ".agent.md"),
+    (".opencode/agents/", ".md"),
 )
 
 # Manifest-registered rendered agent directories owned by removed products.
-_LEGACY_RENDERED_AGENT_DIRS = (
-    ".claude/agents/",
-    ".github/agents/",
-    ".opencode/agents/",
+_LEGACY_RENDERED_AGENT_DIRS = tuple(
+    directory for directory, _suffix in _LEGACY_AGENT_DIR_LAYOUTS
 )
+
+# Retired ignore template digests by path family:
+# .claudeignore: 9c5b6398f base template and 29cfe0f4b (2026-05-14 first
+#   template, before 45d2ffdd9); .copilotignore: a3052a81d (2025-10-30) and
+#   67d96a5c7 (2026-01-29, 9c5b content).
+_OBSOLETE_IGNORE_SHA256 = {
+    ".claudeignore": (
+        "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8",
+        "b3f7e23d845c38f47a4fc92b62ce5393a7f86e72b85048e624c096ac608cdb55",
+    ),
+    ".copilotignore": (
+        "c6e084bf6a2e5959e86ccfd53adee5ad0376e2480743f5130ea3163247295590",
+        "d8649c3f2027ba42c66152d1a8b673db018c1e79971be72952274cf518ff8c04",
+    ),
+}
+
+# Plain-file instruction aliases derived from the compat symlink targets.
+_LEGACY_COMPAT_ALIAS_FILE_PATHS = tuple(
+    rel
+    for rel, target in _LEGACY_COMPAT_SYMLINKS.items()
+    if target == ".specify/instructions.md"
+)
+
+# Removed product root directories eligible for empty-ancestor prune.
+_LEGACY_PRODUCT_ROOT_DIRS = (".claude", ".github", ".opencode")
 # OBSOLETE-ASSET-REGISTRY:END
 
 # ---------------------------------------------------------------------------
@@ -2264,14 +2344,6 @@ def ensure_agent_layer_dirs(root_path: Path,
     return agents_root
 
 
-_LEGACY_ASSET_KINDS = (
-    "removed-command",
-    "removed-compat-symlink",
-    "removed-ignore-file",
-    "removed-rendered-agent",
-)
-
-
 def _workspace_rel(project_path: Path, target: Path) -> str:
     try:
         return target.relative_to(project_path).as_posix()
@@ -2285,6 +2357,81 @@ def _normalised_link_destination(link: Path, link_text: str) -> str:
     else:
         candidate = os.path.join(str(link.parent), link_text)
     return os.path.normpath(os.path.abspath(candidate))
+
+
+def _lstat_or_none(path: Path):
+    try:
+        return os.lstat(path)
+    except OSError:
+        return None
+
+
+def _ancestors_are_real_dirs(project_path: Path, rel: str) -> bool:
+    current = Path(project_path)
+    for part in Path(rel).parts[:-1]:
+        current = current / part
+        st = _lstat_or_none(current)
+        if st is None or not stat.S_ISDIR(st.st_mode):
+            return False
+    return True
+
+
+def _path_has_ancestor_symlink(project_path: Path, rel: str) -> bool:
+    current = Path(project_path)
+    for part in Path(rel).parts[:-1]:
+        current = current / part
+        st = _lstat_or_none(current)
+        if st is None:
+            return False
+        if stat.S_ISLNK(st.st_mode):
+            return True
+        if not stat.S_ISDIR(st.st_mode):
+            return False
+    return False
+
+
+def _lexical_link_destination(link: Path) -> Optional[str]:
+    try:
+        link_text = os.readlink(link)
+    except OSError:
+        return None
+    return _normalised_link_destination(link, link_text)
+
+
+def _legacy_link_within_agents(project_path: Path, link: Path) -> bool:
+    actual = _lexical_link_destination(link)
+    if actual is None:
+        return False
+    agents_root = os.path.normpath(
+        os.path.abspath(str(Path(project_path) / ".specify" / "agents"))
+    )
+    return actual == agents_root or actual.startswith(agents_root + os.sep)
+
+
+def _lexical_manifest_target_rel(key) -> Optional[str]:
+    if not isinstance(key, str) or not key:
+        return None
+    if "\x00" in key or "\\" in key:
+        return None
+    if key.startswith("/") or re.match(r"^[A-Za-z]:", key):
+        return None
+    normalized = posixpath.normpath(key)
+    if normalized in ("", ".", "..") or normalized.startswith("../"):
+        return None
+    if normalized.startswith("/"):
+        return None
+    return normalized
+
+
+def _legacy_render_prefix_is_real_dir(project_path: Path, rel: str) -> bool:
+    for directory in _LEGACY_RENDERED_AGENT_DIRS:
+        if rel.startswith(directory):
+            prefix = directory.rstrip("/")
+            if not _ancestors_are_real_dirs(project_path, prefix):
+                return False
+            st = _lstat_or_none(Path(project_path) / prefix)
+            return st is not None and stat.S_ISDIR(st.st_mode)
+    return False
 
 
 def _legacy_command_stems() -> Set[str]:
@@ -2373,10 +2520,15 @@ def _enumerate_legacy_asset_decisions(project_path: Path):
     removals: List[dict] = []
     preservations: List[dict] = []
 
+    def _safe(rel: str) -> bool:
+        return _ancestors_are_real_dirs(project_path, rel)
+
     # 1) Removed-product commands: exact paths and canonical/obsolete stems.
     for directory, pattern in _LEGACY_COMMAND_LAYOUTS:
         for stem in sorted(_legacy_command_stems()):
             rel = f"{directory}/{pattern.format(stem=stem)}"
+            if not _safe(rel):
+                continue
             target = project_path / rel
             if target.is_symlink():
                 preservations.append({"path": rel, "reason": "wrong-type"})
@@ -2385,59 +2537,186 @@ def _enumerate_legacy_asset_decisions(project_path: Path):
             elif target.exists():
                 preservations.append({"path": rel, "reason": "wrong-type"})
 
-    # 2) Removed-product compatibility symlinks: seven exact aliases.
+    # 2) Removed-product compatibility aliases: symlink branch first, then
+    #    plain-file instruction aliases and non-symlink skills aliases.
     for rel, expected_rel in _LEGACY_COMPAT_SYMLINKS.items():
+        if not _safe(rel):
+            continue
         target = project_path / rel
-        if target.is_symlink():
-            actual = _normalised_link_destination(target, os.readlink(target))
+        st = _lstat_or_none(target)
+        if st is None:
+            continue
+        if stat.S_ISLNK(st.st_mode):
+            actual = _lexical_link_destination(target)
             expected = os.path.normpath(
                 os.path.abspath(str(project_path / expected_rel))
             )
-            if actual == expected:
+            if actual is not None and actual == expected:
                 removals.append({"path": rel, "kind": "removed-compat-symlink"})
             else:
                 preservations.append(
                     {"path": rel, "reason": "symlink-target-mismatch"}
                 )
-        elif target.exists():
+        elif rel in _LEGACY_COMPAT_ALIAS_FILE_PATHS:
+            if stat.S_ISREG(st.st_mode):
+                reference = project_path / ".specify" / "instructions.md"
+                reference_st = _lstat_or_none(reference)
+                reference_ok = (
+                    _ancestors_are_real_dirs(
+                        project_path, ".specify/instructions.md"
+                    )
+                    and reference_st is not None
+                    and stat.S_ISREG(reference_st.st_mode)
+                )
+                matched = False
+                if reference_ok:
+                    try:
+                        matched = target.read_bytes() == reference.read_bytes()
+                    except OSError:
+                        matched = False
+                if matched:
+                    removals.append(
+                        {"path": rel, "kind": "removed-compat-alias-file"}
+                    )
+                else:
+                    preservations.append(
+                        {"path": rel, "reason": "digest-mismatch"}
+                    )
+            else:
+                preservations.append({"path": rel, "reason": "wrong-type"})
+        else:
             preservations.append({"path": rel, "reason": "wrong-type"})
 
-    # 3) Retired .claudeignore: exact template digest gate.
-    ignore_rel = ".claudeignore"
-    ignore_target = project_path / ignore_rel
-    if ignore_target.is_symlink():
-        preservations.append({"path": ignore_rel, "reason": "wrong-type"})
-    elif ignore_target.is_file():
-        digest = hashlib.sha256(ignore_target.read_bytes()).hexdigest()
-        if digest == _OBSOLETE_CLAUDEIGNORE_SHA256:
-            removals.append({"path": ignore_rel, "kind": "removed-ignore-file"})
+    # 3) Retired ignore files: per-path-family digest gates.
+    for ignore_rel in sorted(_OBSOLETE_IGNORE_SHA256):
+        if not _safe(ignore_rel):
+            continue
+        target = project_path / ignore_rel
+        st = _lstat_or_none(target)
+        if st is None:
+            continue
+        if stat.S_ISLNK(st.st_mode):
+            preservations.append({"path": ignore_rel, "reason": "wrong-type"})
+        elif stat.S_ISREG(st.st_mode):
+            try:
+                digest = hashlib.sha256(target.read_bytes()).hexdigest()
+            except OSError:
+                digest = None
+            if digest in set(_OBSOLETE_IGNORE_SHA256[ignore_rel]):
+                removals.append(
+                    {"path": ignore_rel, "kind": "removed-ignore-file"}
+                )
+            else:
+                preservations.append(
+                    {"path": ignore_rel, "reason": "digest-mismatch"}
+                )
         else:
-            preservations.append({"path": ignore_rel, "reason": "digest-mismatch"})
-    elif ignore_target.exists():
-        preservations.append({"path": ignore_rel, "reason": "wrong-type"})
+            preservations.append({"path": ignore_rel, "reason": "wrong-type"})
 
-    # 4) Removed-product rendered agents recorded in the render manifest.
+    # 4) Removed-product agent directories: dir symlink, manifest priority,
+    #    unregistered symlink/render children and protected illegal-key targets.
     manifest_entries = _read_render_manifest_entries(project_path)
-    for rel in sorted(manifest_entries):
-        if not _is_legacy_rendered_agent_path(rel):
+    protected_children: Set[str] = set()
+    for key in manifest_entries:
+        if _workspace_target_rejection(project_path, key) is None:
             continue
-        target = _workspace_confined_target(project_path, rel)
-        if target is None:
-            continue  # rejected unsafe key: never a candidate, never removed
-        if not (target.exists() or target.is_symlink()):
-            continue  # stale manifest entry: cleaned silently on write paths
-        if target.is_symlink() or not target.is_file():
-            preservations.append({"path": rel, "reason": "wrong-type"})
+        lexical_rel = _lexical_manifest_target_rel(key)
+        if lexical_rel is not None:
+            protected_children.add(lexical_rel)
+
+    for dir_rel, suffix in _LEGACY_AGENT_DIR_LAYOUTS:
+        dir_path_rel = dir_rel.rstrip("/")
+        if not _safe(dir_path_rel):
             continue
-        entry = manifest_entries.get(rel)
-        recorded = entry.get("sha256") if isinstance(entry, dict) else None
-        actual = hashlib.sha256(target.read_bytes()).hexdigest()
-        if recorded and actual == recorded:
-            removals.append({"path": rel, "kind": "removed-rendered-agent"})
-        else:
-            preservations.append(
-                {"path": rel, "reason": "manifest-hash-mismatch"}
-            )
+        dir_path = project_path / dir_path_rel
+        dir_st = _lstat_or_none(dir_path)
+        if dir_st is None:
+            continue
+        if stat.S_ISLNK(dir_st.st_mode):
+            if _legacy_link_within_agents(project_path, dir_path):
+                removals.append(
+                    {
+                        "path": dir_path_rel,
+                        "kind": "removed-legacy-agent-symlink",
+                    }
+                )
+            else:
+                preservations.append(
+                    {"path": dir_path_rel, "reason": "symlink-target-mismatch"}
+                )
+            continue
+        if not stat.S_ISDIR(dir_st.st_mode):
+            continue
+        try:
+            child_names = sorted(os.listdir(dir_path))
+        except OSError:
+            continue
+        for name in child_names:
+            child_rel = f"{dir_rel}{name}"
+            if not _safe(child_rel):
+                continue
+            child_path = project_path / child_rel
+            child_st = _lstat_or_none(child_path)
+            if child_st is None:
+                continue
+            if child_rel in manifest_entries:
+                entry = manifest_entries.get(child_rel)
+                if stat.S_ISLNK(child_st.st_mode) or not stat.S_ISREG(
+                    child_st.st_mode
+                ):
+                    preservations.append(
+                        {"path": child_rel, "reason": "wrong-type"}
+                    )
+                    continue
+                recorded = entry.get("sha256") if isinstance(entry, dict) else None
+                try:
+                    actual = hashlib.sha256(child_path.read_bytes()).hexdigest()
+                except OSError:
+                    actual = None
+                if recorded and actual == recorded:
+                    removals.append(
+                        {"path": child_rel, "kind": "removed-rendered-agent"}
+                    )
+                else:
+                    preservations.append(
+                        {"path": child_rel, "reason": "manifest-hash-mismatch"}
+                    )
+                continue
+            if child_rel in protected_children:
+                continue
+            if stat.S_ISLNK(child_st.st_mode):
+                if _legacy_link_within_agents(project_path, child_path):
+                    removals.append(
+                        {
+                            "path": child_rel,
+                            "kind": "removed-legacy-agent-symlink",
+                        }
+                    )
+                else:
+                    preservations.append(
+                        {
+                            "path": child_rel,
+                            "reason": "symlink-target-mismatch",
+                        }
+                    )
+                continue
+            if stat.S_ISREG(child_st.st_mode):
+                slug = None
+                if name.endswith(suffix) and len(name) > len(suffix):
+                    slug = name[: -len(suffix)]
+                if slug in _FRAMEWORK_AGENT_TEMPLATE_SLUGS:
+                    removals.append(
+                        {
+                            "path": child_rel,
+                            "kind": "removed-unregistered-agent-render",
+                        }
+                    )
+                else:
+                    preservations.append(
+                        {"path": child_rel, "reason": "unregistered-agent-slug"}
+                    )
+                continue
+            preservations.append({"path": child_rel, "reason": "wrong-type"})
 
     removals.sort(key=lambda entry: (entry["path"], entry["kind"]))
     preservations.sort(key=lambda entry: (entry["path"], entry["reason"]))
@@ -2524,7 +2803,7 @@ def plan_obsolete_framework_asset_preservations(
 
 
 def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
-    """Drop manifest entries for removed/missing legacy rendered agent files."""
+    """Drop stale legacy render entries within the Feature 140 cleanup scope."""
     project_path = Path(project_path)
     manifest_path = project_path / ".specify" / "agents" / _AGENT_MANIFEST_NAME
     if not manifest_path.is_file():
@@ -2540,13 +2819,33 @@ def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
     changed = False
     for rel, entry in entries.items():
         if _workspace_target_rejection(project_path, rel) is not None:
-            changed = True
-            continue
-        if _is_legacy_rendered_agent_path(rel):
-            target = project_path / rel
-            if not (target.exists() or target.is_symlink()):
+            lexical_rel = _lexical_manifest_target_rel(rel)
+            if lexical_rel is None:
                 changed = True
                 continue
+            if _path_has_ancestor_symlink(project_path, lexical_rel):
+                kept[rel] = entry
+                continue
+            try:
+                os.lstat(project_path / lexical_rel)
+            except FileNotFoundError:
+                changed = True
+                continue
+            except OSError:
+                kept[rel] = entry
+                continue
+            kept[rel] = entry
+            continue
+        if _is_legacy_rendered_agent_path(rel):
+            if _legacy_render_prefix_is_real_dir(project_path, rel):
+                try:
+                    os.lstat(project_path / rel)
+                except FileNotFoundError:
+                    changed = True
+                    continue
+                except OSError:
+                    kept[rel] = entry
+                    continue
         kept[rel] = entry
     if not changed:
         return False
