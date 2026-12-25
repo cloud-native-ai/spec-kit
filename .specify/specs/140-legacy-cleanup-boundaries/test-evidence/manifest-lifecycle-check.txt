@@ -1,0 +1,25 @@
+# T038 — manifest entry lifecycle boundary verification (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t038
+
+t038_manifest_cleans_valid_stale_real_prefix_only=pass
+t038_manifest_retains_existing_dir_fifo_sock_symlink_regular=pass
+t038_manifest_retains_invalid_key_exact_existing_path=pass
+t038_manifest_cleans_unformable_or_missing_invalid_keys=pass
+t038_dirlink_prefix_valid_entry_retained_after_unlink=pass
+t038_non_legacy_and_missing_prefix_entries_untouched=pass
+t038_dirlink_prefix_preserved_entries_zero_disposition=pass
+t038_manifest_cleanup_before_prune_order=pass
+t038_migrate_apply_manifest_lifecycle_retained_key_blocked_stable=pass
+t038_preserved_fixture_real_opencode_agents_dir=pass line=199 stale_assertion_line=396
+RC=0
+
+## Readings
+- `_prune_stale_legacy_render_manifest` (:2810-2880) cleans only: (a) valid legacy render entries whose removed-product agent directory prefix is a real directory (`lstat` non-symlink) and whose target is strictly ENOENT (`os.lstat` raises FileNotFoundError); existing directory/FIFO/socket/symlink/regular file entries are kept; (b) invalid manifest keys without a formable existing in-workspace lexical target (escaping/absolute/unformable or missing target) are cleaned, while invalid keys whose lexical target exists are retained.
+- Init cleanup fixture: cleaned `.claude/agents/good.md` (removed candidate) + `.claude/agents/stale-missing.md` (ENOENT real prefix) + invalid keys `.claude/./agents/does-not-exist.md`, `.claude/agents/../../../outside.md`, `/abs/.claude/agents/x.md`; retained preserved entries (`edited.md`, `regularhit.md`, `dirhit.md`, `fifohit.md`, `sockhit.md`, `linkhit.md`), protected illegal-key entries (`.claude//agents/protected.md`, `.claude/./agents/protected-dir`), non-legacy entry `.specify/agents/target.md`, missing-prefix valid entry `.github/agents/missing-prefix.md`, and directory-symlink prefix valid entry `.opencode/agents/target.md` (link unlinked in that run, `.opencode` pruned). Target files byte-identical; stale entry absent from preserved/terminal report.
+- Invalid keys under a directory-symlink prefix while the link is preserved stay untouched (`.github//agents/missing.md` retained); valid-key entries remain zero-disposition both while the link is preserved and after it was unlinked.
+- Manifest cleanup runs before empty-ancestor prune: `.github/agents/reporter.agent.md` candidate + stale `.github/agents/gone.agent.md` under real `.github/agents`; stale entry was cleaned while the prefix was still real, then `.github/agents` and `.github` were pruned.
+- Migrate `--apply` fixture: removed candidate entry cleaned, stale entry cleaned, preserved entry retained, protected illegal key retained; dir-symlink prefix valid entry retained after archive while invalid keys whose lexical targets vanished were cleaned; retained illegal key keeps outcome `blocked` exit 3 across repeated applies with identical manifest entries and zero tree change (excluding `.specify/migrate/receipts/`); target file content unchanged.
+- Pinned-test fixture check (read-only): `tests/contract/test_legacy_asset_cleanup_contract.py:199` creates a real `.opencode/agents/` directory (`write_agent_directory(root, ".opencode/agents")`); the existing stale-cleanup assertion at line 396 remains valid (`".opencode/agents/gone.md" not in manifest["entries"]`), and the missing/symlink-prefix stale-entry retention cases are covered by `test_non_real_prefix_stale_manifest_entries_are_retained` (passed in the 94-test regression batch).
+- Fix applied during verification (src/specify_cli/__init__.py only): `_prune_stale_legacy_render_manifest` now accepts unlinked/archived directory-symlink prefixes (`_legacy_dir_symlink_prefixes` :2805, `_migrate_dir_symlink_prefixes` :6051) and explicitly skips valid prefix entries for both preserved and unlinked states; invalid keys still follow C-27(b) so cross-run idempotence holds.
+- manifest_lifecycle_check=pass

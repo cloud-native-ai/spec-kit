@@ -2802,9 +2802,30 @@ def plan_obsolete_framework_asset_preservations(
     return preservations
 
 
-def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
+def _legacy_dir_symlink_prefixes(paths) -> List[str]:
+    dirs = {directory.rstrip("/") for directory in _LEGACY_RENDERED_AGENT_DIRS}
+    return sorted({path for path in paths if path in dirs})
+
+
+def _prune_stale_legacy_render_manifest(
+    project_path: Path, unlinked_dir_symlink_prefixes=None
+) -> bool:
     """Drop stale legacy render entries within the Feature 140 cleanup scope."""
     project_path = Path(project_path)
+    dir_prefixes = {
+        str(prefix).rstrip("/")
+        for prefix in (unlinked_dir_symlink_prefixes or ())
+        if str(prefix).rstrip("/")
+    }
+
+    def _under_dir_symlink_prefix(rel: Optional[str]) -> bool:
+        if not rel:
+            return False
+        return any(
+            rel == prefix or rel.startswith(prefix + "/")
+            for prefix in dir_prefixes
+        )
+
     manifest_path = project_path / ".specify" / "agents" / _AGENT_MANIFEST_NAME
     if not manifest_path.is_file():
         return False
@@ -2818,8 +2839,8 @@ def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
     kept = {}
     changed = False
     for rel, entry in entries.items():
+        lexical_rel = _lexical_manifest_target_rel(rel)
         if _workspace_target_rejection(project_path, rel) is not None:
-            lexical_rel = _lexical_manifest_target_rel(rel)
             if lexical_rel is None:
                 changed = True
                 continue
@@ -2837,6 +2858,9 @@ def _prune_stale_legacy_render_manifest(project_path: Path) -> bool:
             kept[rel] = entry
             continue
         if _is_legacy_rendered_agent_path(rel):
+            if _under_dir_symlink_prefix(rel):
+                kept[rel] = entry
+                continue
             if _legacy_render_prefix_is_real_dir(project_path, rel):
                 try:
                     os.lstat(project_path / rel)
@@ -2947,7 +2971,9 @@ def cleanup_obsolete_framework_assets(
             target.unlink()
             removed.append(decision["path"])
 
-    _prune_stale_legacy_render_manifest(project_path)
+    _prune_stale_legacy_render_manifest(
+        project_path, _legacy_dir_symlink_prefixes(disposed_legacy)
+    )
     _prune_legacy_empty_ancestors(project_path, disposed_legacy)
 
     for entry in preserved:
@@ -6022,6 +6048,18 @@ def _migrate_build_plan(ctx, *, mode):
     )
 
 
+def _migrate_dir_symlink_prefixes(plan) -> List[str]:
+    candidates: List[str] = []
+    for item in plan.items:
+        if not any(
+            "#plan_obsolete_framework_asset_removals:" in str(entry)
+            for entry in item.evidence
+        ):
+            continue
+        candidates.append(item.target)
+    return _legacy_dir_symlink_prefixes(candidates)
+
+
 def _migrate_disposed_legacy_paths(plan) -> List[str]:
     disposed: List[str] = []
     seen: Set[str] = set()
@@ -6075,7 +6113,9 @@ def _migrate_plan_and_run(ctx, *, apply_mode, receipt_file, started_at):
                 items=[entry.to_dict() for entry in plan.items],
                 archives=list(ctx.archives),
             )
-        _prune_stale_legacy_render_manifest(ctx.workspace)
+        _prune_stale_legacy_render_manifest(
+            ctx.workspace, _migrate_dir_symlink_prefixes(plan)
+        )
         _prune_legacy_empty_ancestors(
             ctx.workspace, _migrate_disposed_legacy_paths(plan)
         )

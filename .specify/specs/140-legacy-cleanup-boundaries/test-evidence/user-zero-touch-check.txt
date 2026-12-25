@@ -1,0 +1,18 @@
+# T034 — user-content zero-touch verification (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t034
+
+t034_user_files_dirs_settings_zero_touch=pass
+t034_non_candidate_not_reported=pass
+t034_preserved_content_unchanged=pass
+t034_skills_alias_nonsymlink_no_descent=pass
+t034_ancestor_symlink_subtree_zero_touch=pass
+RC=0
+
+## Readings
+- Fixture covered non-candidate user files/directories: `.claude/settings.local.json`, `.claude/commands/my-custom.md`, `.claude/custom-dir/keep.txt`, `.qoder/commands/speckit.plan.md`, `.qoder/agents/shared.agent.md`, `.qoder/settings.local.json`, `.dsh/keep.txt`, `user-dir/notes.txt`, `empty-unrelated`, `.specify/instructions.md` — all present and byte-identical after cleanup; none appeared in candidate or preserved reports.
+- Preserved enumerated content stayed byte-identical: `.claude/agents/custom-agent.md` (`unregistered-agent-slug`), `.claude/agents/edited.md` (`manifest-hash-mismatch`), `.claudeignore` (`digest-mismatch`), `.claude/project_rules.md` (`digest-mismatch`), `.github/skills/` (real directory + `keep.txt`, `wrong-type`, zero descent).
+- Candidate disposal happened in the same run (`.opencode/agents/reporter.md` removed, empty `.opencode` product root pruned) while `.claude`, `.qoder`, `.dsh` and unrelated empty directory remained, proving the zero-touch boundary alongside disposal.
+- Ancestor-symlink fixture (`.claude` -> `real-claude`, `.opencode` -> `real-opencode`): zero candidates, zero preserved records for those paths, zero cleanup changes, targets and user content untouched.
+- Supporting test nodes passed in the full boundaries run (12 passed / rc 0): `test_skills_alias_non_symlink_preserved`, `test_preserved_reasons_and_reporting`, `test_product_root_prune_boundaries_and_failure_stop`, `test_init_migrate_same_source_and_surface_union`.
+- user_zero_touch_check=pass

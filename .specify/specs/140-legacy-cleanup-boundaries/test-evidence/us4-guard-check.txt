@@ -1,0 +1,92 @@
+# US4 guard readings + T030/T031 verification (Feature 140 implement pkg4 US4, T039)
+# date: 2026-12-25
+# note: probe command for T030/T031: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" <section>
+
+## T030 — removed-product agent decision priority state machine / mutual exclusion
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t030
+t030_dir_symlink_first_and_no_descent=pass
+t030_manifest_priority_and_illegal_key_protection=pass
+t030_protected_no_record=pass (.github/agents/qa-engineer.agent.md, protected-dir, protected-fifo.agent.md)
+t030_dual_key_valid_manifest_wins=pass (.github/agents/dual.agent.md -> removed-rendered-agent)
+t030_ancestor_safety_predicate=pass (.opencode ancestor symlink zero records/touch)
+t030_candidates=5
+t030_preserved=7
+t030_mutual_exclusion_unique_sorted=pass
+# anchors in src/specify_cli/__init__.py:
+#   _enumerate_legacy_asset_decisions :2517; _safe helper :2523 (called for commands :2530, compat :2543, ignore :2592, agent dir :2629, child :2656)
+#   hit-and-stop order: dir symlink :2635 -> manifest entry :2662 -> illegal-key protected :2685 -> child symlink :2687 -> regular file :2703 -> other form wrong-type :2719
+#   deterministic sorts: removals.sort (path, kind) :2721, preservations.sort (path, reason) :2722
+# supporting nodes passed in the full 12-node boundaries run: test_agent_dir_symlink_lexical_and_no_descent, test_manifest_priority_and_hash_gate, test_unregistered_agent_render_roster_and_patterns
+
+## T031 — preserved report closed shape and ordering across init and migrate
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t031
+t031_init_summary_preserved_sorted_closed=pass
+t031_init_terminal_preserved_lines=pass
+t031_illegal_key_rejected_not_preserved=pass
+t031_migrate_plan_receipt_notes_sorted_shape=pass
+t031_preserved_does_not_block_apply=pass (outcome=applied exit=0)
+t031_no_new_receipt_field=pass
+t031_illegal_key_refuse_not_preserved_blocks_apply=pass (outcome=blocked exit=3)
+t031_preserved_still_reported_under_blocked=pass
+# anchors: init summary.add_preserved :2982 and terminal console.print :2984; migrate legacy-preserved notes :4835; receipt notes = plan.notes (no new receipt field)
+# supporting node passed in T039 guard command: test_preserved_reasons_and_reporting
+
+## T032–T038 evidence files recorded
+# supersession-check.txt (T032), obsolete-kinds-check.txt (T033), user-zero-touch-check.txt (T034),
+# four-kinds-nonregression.txt (T035), idempotence-check.txt (T036), failure-semantics-check.txt (T037),
+# manifest-lifecycle-check.txt (T038).
+
+## T039 command 1 — US4 guard nodes (exact)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_boundaries_contract.py -k "preserved_reasons_and_reporting or init_migrate_same_source_and_surface_union or init_and_migrate_idempotence" --serial
+START=2026-12-25T12:21:43Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_boundaries_contract.py -k preserved_reasons_and_reporting or init_migrate_same_source_and_surface_union or init_and_migrate_idempotence
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+collected 12 items / 9 deselected / 3 selected
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py ...            [100%]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 3 passed, 9 deselected, 2 warnings in 21.10s =================
+RC=0
+END=2026-12-25T12:22:06Z
+
+## T039 additional full boundaries contract file (post-fix verification)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_boundaries_contract.py --serial
+# started=2026-12-25T12:21:14Z finished=2026-12-25T12:21:43Z
+# reading: 12 passed, 2 warnings in 27.24s; RC=0
+
+## T039 command 2 — existing regression batch (exact)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/contract/test_migrate_distribution_assembly.py tests/unit/test_migrate_planner.py tests/contract/test_agent_support_set_contract.py tests/contract/test_qoder_family_render_contract.py --workers 4 --names-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us4-failed.txt
+START=2026-12-25T12:22:09Z
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/contract/test_migrate_distribution_assembly.py tests/unit/test_migrate_planner.py tests/contract/test_agent_support_set_contract.py tests/contract/test_qoder_family_render_contract.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+created: 4/4 workers
+4 workers [94 items]
+
+........................................................................ [ 76%]
+......................                                                   [100%]
+======================== 94 passed, 8 warnings in 6.83s ========================
+# failed-name list written: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/us4-failed.txt (0 entries) passes=1
+RC=0
+END=2026-12-25T12:22:18Z
+
+## Post-fix single-source guard reading (pre-existing failure, unchanged from pkg2)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_single_source_guard_contract.py --serial
+# started=2026-12-25T12:22:18Z finished=2026-12-25T12:22:23Z
+# reading: 1 failed, 2 passed, 2 warnings in 4.17s; RC=1
+# failure: test_no_second_registry_literal_in_production_surface — identical 6 pre-existing "second product-root literal" findings in
+#   scripts/python/history-utils.py, scripts/python/scan-confirmation-gates.py, scripts/python/scan-temp-usage.py and their .specify/scripts/python copies,
+#   already recorded with the same 1-failed/2-passed reading in test-evidence/single-source-guard-check.txt (pkg2).
+# pkg4 src fix adds no registry literal or collection; T039's two required commands are rc 0. Single-source guard remediation/owner is T040/US5.
+
+us4_guard_check=pass (pass=97, failed=0 across T039 required commands; additional pre-existing single-source reading 1 failed/2 passed recorded truthfully)

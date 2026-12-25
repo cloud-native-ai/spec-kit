@@ -1,0 +1,50 @@
+# T032 — Feature 138 FR-005 supersession boundary verification (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/check_t032.py "$PWD"
+# note: probe script lived in git-ignored scratch .specify/.tmp/pkg4-140 (cleaned at work-item end);
+#       checks use read-only git/grep/file reads only.
+
+START=2026-12-25T12:22:43Z
+t032_138_requirements_diff_rc= 0
+t032_138_requirements_diff_output_bytes= 0
+t032_140_requirements_supersession_declaration=pass (requirements.md:157-159, FR-017)
+t032_140_contract_supersession_declaration=pass (contracts/legacy-disposal-and-prune.contract.md C-21)
+t032_140_plan_feature_ref_carrier_declarations=pass
+t032_138_fr005_mention_files= 27
+  mention: .specify/features.md
+  mention: .specify/features/140-legacy-cleanup-boundaries.md
+  mention: .specify/feedback/20261225T073432Z-skill-create-requirements.md
+  mention: .specify/feedback/20261225T083704Z-skill-create-checklist.md
+  mention: .specify/retention/closeout/20261225T073441Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-requirements.md
+  mention: .specify/retention/closeout/20261225T074508Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-clarify.md
+  mention: .specify/retention/closeout/20261225T082048Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-plan.md
+  mention: .specify/retention/closeout/20261225T083236Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-tasks.md
+  mention: .specify/retention/closeout/20261225T083720Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-checklist.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/findings.jsonl
+  mention: .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-06/report.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/analyze-reports/round-07/findings.jsonl
+  mention: .specify/specs/140-legacy-cleanup-boundaries/checklists/requirements-quality-2026-12-25.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/checklists/requirements.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/feature-ref.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/plan.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/requirements.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/research.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/tasks.md
+  mention: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/checklist-selfcheck.txt
+  mention: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/clarify-taxonomy-scan.txt
+  mention: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/pkg2-legacy-asset-check.txt
+  mention: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/plan-docs-sync-eval.txt
+  mention: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/tasks-validator.txt
+  mention: tests/contract/test_legacy_asset_cleanup_contract.py
+t032_non_140_supersession_hits= 0 []
+t032_supersession_statement_only_in_140_artifacts_and_run_records=pass
+RC=0
+END=2026-12-25T12:22:43Z
+
+## Readings
+- `git diff --exit-code 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c -- .specify/specs/138-agent-support-rebalance/requirements.md`: rc 0, empty output (0 bytes) — historical dated record byte-identical.
+- 140 requirements explicitly supersede only the "unlink only / no directory deletion" directory limitation of 138 FR-005 (requirements.md §138 FR-005 取代边界 lines 157-159, FR-017) while declaring remaining 138 semantics (four existing gates, `{path,kind}`/`{path,reason}` closed sets and ordering, user-content zero-touch, init/migrate same source, idempotence, non-blocking naming) stay inherited.
+- 140 contract C-21, plan, feature-ref and the 140 lifecycle carrier carry the same scoped declaration; mention search outside 140 artifacts/run records (and the 140 pinned-test deliverable `tests/contract/test_legacy_asset_cleanup_contract.py`) returned 0 hits.
+- supersession_check=pass

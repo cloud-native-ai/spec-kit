@@ -1,0 +1,19 @@
+# T035 — existing four legacy kinds non-regression verification (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t035
+
+t035_four_existing_kinds_candidates_and_disposal=pass
+t035_current_claudeignore_digest_in_family_set=pass
+t035_seven_compat_symlinks_regression=pass
+t035_candidate_decisions_key_independent=pass
+t035_four_kind_candidates=15
+t035_preserved_reason_behavior_nonregression=pass
+RC=0
+
+## Readings
+- Fixture covered the four existing kinds: 3 `removed-command` candidates (`.claude/commands/speckit.requirements.md`, `.github/prompts/speckit.plan.prompt.md`, `.opencode/command/speckit.specify.md`), all 7 `removed-compat-symlink` aliases (`CLAUDE.md`, `.claude/project_rules.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`, `.github/skills`, `.claude/skills`, `.opencode/skills`), 2 `removed-ignore-file` (`.claudeignore` / `.copilotignore`), and 3 manifest-registered hash-matching `removed-rendered-agent` files (`.claude/agents/old-claude.md`, `.github/agents/old-gh.agent.md`, `.opencode/agents/old-oc.md`) → 15 candidates, sorted by `(path, kind)`, disposed and idempotent on repeat.
+- Current `.claudeignore` digest `a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8` is still present in `_OBSOLETE_IGNORE_SHA256[".claudeignore"]`; `_LEGACY_COMPAT_SYMLINKS` has the 7 existing aliases.
+- Candidate decisions for the four kinds are byte-equal across `codex`, `qodercli`, `deepseek-harness`, `hermes`, `qoder`, `qoder-ide` (independent of `ai_assistant`).
+- Preserved reason behavior non-regression: changed `.claudeignore` → `digest-mismatch`, mismatched `CLAUDE.md` symlink → `symlink-target-mismatch`, manifest hash mismatch → `manifest-hash-mismatch`, directory at `.github/skills` → `wrong-type`; all retained.
+- Supporting test nodes passed in regression batch (94 passed / rc 0): `test_seven_legacy_kinds_are_enumerated_sorted_and_key_independent`, `test_preserved_candidates_use_closed_reasons_and_sorted_shape`, `test_plan_functions_are_pure_and_support_key_independence`, `test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors`, `test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries`.
+- four_kinds_nonregression=pass

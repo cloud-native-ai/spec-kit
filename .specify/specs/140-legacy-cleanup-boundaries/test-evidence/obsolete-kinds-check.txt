@@ -1,0 +1,28 @@
+# T033 — existing obsolete kinds unchanged (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: see sections below (probe .specify/.tmp/pkg4-140/verify_us4.py t033 + git diff vs base)
+
+START=2026-12-25T12:22:43Z
+--- git diff base hunk lines mentioning existing obsolete kinds / store prune (expect none) ---
+diff_hits=0
+--- anchors ---
+2883:def _prune_legacy_empty_ancestors(project_path: Path, disposed_paths) -> None:
+2955:        elif kind == "obsolete-skill-file":
+2961:            skill_root = project_path.joinpath(*parts[:3])
+2966:        elif kind in _LEGACY_ASSET_KINDS:
+4968:def _migrate_store_prune_empty_dirs(root) -> None:
+--- probe ---
+t033_obsolete_kinds_scope_disposal_idempotence=pass
+t033_skill_file_bounded_prune_not_merged_into_shared_legacy_prune=pass
+t033_obsolete_kinds=obsolete-command,obsolete-command-template,obsolete-skill-dir,obsolete-skill-file,obsolete-template
+t033_store_prune_empty_dirs_semantics=pass
+RC=0
+END=2026-12-25T12:22:43Z
+
+## Readings
+- Base-vs-worktree diff (`git diff --unified=0 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c -- src/specify_cli/__init__.py`) has 0 added/removed lines touching `_migrate_store_prune_empty_dirs` or the existing obsolete kind handlers (`obsolete-skill-dir`, `obsolete-skill-file`, `obsolete-template`, `obsolete-command`, `obsolete-command-template`) — their scope, deletion and idempotence semantics are unchanged.
+- `obsolete-skill-dir` still uses directory removal (`shutil.rmtree`); `obsolete-skill-file` still removes the file and runs its own bounded empty-parent loop stopping at `.specify/skills/<skill>` (`skill_root` at :2961), proven by the probe (`create-docs` / `create-pages` skill dirs remain even when empty, nested `scripts/` dirs pruned, unrelated `/empty-skill` and `/empty-unrelated` dirs untouched).
+- Shared legacy prune is separate: `_prune_legacy_empty_ancestors` exists at :2883 and is invoked only with `disposed_legacy` (legacy candidates); it never handles `obsolete-skill-file` paths.
+- `_migrate_store_prune_empty_dirs` (:4968) probe: empty `a/b` removed, non-empty `a/c/keep.txt` retained, `a` retained, repeated call idempotent, symlink root skipped.
+- Supporting test nodes passed in the T039 regression batch (94 passed / rc 0): `test_existing_obsolete_kinds_keep_their_scope_and_semantics`, `tests/contract/test_cleanup_obsolete_assets.py` (5 nodes: `test_removes_obsolete_skills_commands_and_templates`, `test_preserves_current_and_user_assets`, `test_cleanup_is_idempotent`, `test_symlinked_obsolete_skill_is_not_deleted`, `test_registries_are_nonempty_and_derived_from_history`).
+- obsolete_kinds_check=pass

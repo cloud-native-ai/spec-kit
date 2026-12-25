@@ -1,0 +1,21 @@
+# T037 — failure semantics of enumeration and disposal verification (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t037
+
+t037_symlink_read_failure_preserves_symlink_target_mismatch=pass
+t037_ignore_and_alias_read_failure_preserves_digest_mismatch=pass
+t037_alias_reference_read_failure_preserves_digest_mismatch=pass
+t037_init_unlink_failure_propagates_no_prune_failed_target_kept=pass
+t037_migrate_archive_failure_status_failed_not_in_S_other_item_pruned=pass
+t037_migrate_archive_failure_outcome=blocked exit=3 (other item non-blocking)
+t037_rmdir_failure_skips_only_that_directory_no_recursive_delete=pass
+RC=0
+
+## Readings
+- Symlink link-text read failure (injected `OSError` via `os.readlink` for `.claude/agents`, `.github/agents/link.md`, `CLAUDE.md`): all three preserved as `symlink-target-mismatch`, zero candidates.
+- Ignore regular-file read failure (injected `Path.read_bytes` `OSError` on `.claudeignore` with otherwise-matching retired content) and alias read failure (`CLAUDE.md` equal to instructions): both preserved as `digest-mismatch`, zero candidates. Alias reference read failure (injected `OSError` only on `.specify/instructions.md`): `CLAUDE.md` preserved as `digest-mismatch`.
+- Init disposal failure: injected `Path.unlink` `OSError` on `.github/prompts/speckit.requirements.prompt.md` propagated out of `cleanup_obsolete_framework_assets` (not swallowed); earlier sorted candidate `.claude/commands/speckit.plan.md` was unlinked but its now-empty `.claude/commands` ancestor remained (prune not reached), failed target remained in place.
+- Migrate archive failure: injected `shutil.move` `OSError` for `.claude/commands/speckit.plan.md`; that item became `status=failed` with reason containing `injected archive move failure` and remained in place untouched; the other legacy item `.github/prompts/speckit.requirements.prompt.md` became `status=done`, archived and its `.github/prompts` / `.github` ancestors pruned (failed item excluded from S); run completed with outcome `blocked` exit 3 per existing migrate outcome table (`blocked` = refused/blocked/failed remain after apply), other item processed non-blocking.
+- `rmdir` failure: injected `OSError` only for `.github/prompts`; `.claude/agents` + `.claude` and `.opencode/command` + `.opencode` pruned, `.github/prompts` and `.github` kept, no recursive/forced deletion, unrelated empty dir and project root kept, each D directory attempted exactly once.
+- Supporting test node `test_product_root_prune_boundaries_and_failure_stop` passed in the 12-node boundaries run (12 passed / rc 0); `run-tests.sh` used for all test invocations.
+- failure_semantics_check=pass

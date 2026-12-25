@@ -1,0 +1,19 @@
+# T036 — idempotence and recoverability verification (Feature 140 implement pkg4 US4)
+# date: 2026-12-25
+# command: PYTHONPATH=src:tests /usr/bin/python3 .specify/.tmp/pkg4-140/verify_us4.py "$PWD" t036
+
+t036_init_repeat_no_candidates_no_changes_stable_preserved=pass
+t036_migrate_apply_archives_recoverable_stays_under_archive=pass
+t036_migrate_repeat_converged_success_no_changes=pass
+t036_migrate_dry_run_after_apply_no_legacy_items=pass
+t036_retained_illegal_key_blocked_exit3_idempotent_zero_change=pass
+t036_retained_illegal_key_refuse_appears_in_after_dry_run=pass
+RC=0
+
+## Readings
+- Init cleanup repeat: first run removed `.claude/commands/speckit.plan.md` and `.claude/agents/reporter.md`; second run returned `[]`, tree snapshot identical; preserved report `[".github/skills (wrong-type)"]` identical on both runs.
+- Migrate converge: first `--apply` exit 0 / outcome `applied`; both legacy items `status=done` with `archiveTo` under `.specify/archive/migrate/<run-id>/`, archived bytes equal to original pre-apply bytes, originals removed, receipt `recover` lines contain each `archiveTo` and target path; preserved notes `["legacy-preserved: .github/skills (wrong-type)"]`.
+- Second `--apply` on converged workspace exit 0 / outcome `clean`, tree unchanged (excluding `.specify/migrate/receipts/`), preserved notes identical; subsequent dry-run exit 0 / outcome `clean`, zero legacy candidate items, tree unchanged.
+- Retained illegal manifest key (`.claude/./agents/protected.md` lexically targeting existing `.claude/agents/protected.md`): first and second `--apply` both exit 3 / outcome `blocked`, refuse item target/reason (`invalid-manifest-path`) and preserved notes stable, tree snapshot identical, protected child and manifest key retained; dry-run after apply exit 1 / outcome `planned`, zero legacy candidate items, refuse item still appears stably, preserved notes identical.
+- Supporting test nodes passed: `test_init_and_migrate_idempotence`, `test_migrate_dry_run_zero_write_and_apply_prunes`, `test_migrate_rejects_manifest_traversal_key_and_keeps_legal_archive` (all in the 12-node boundaries file run, 12 passed / rc 0).
+- idempotence_check=pass
