@@ -66,4 +66,29 @@ intended-deliverable classification: implemented via `gitignore-gate.py classify
 GATE-6_verdict: PASS
 
 ## GATE-7 — record-based hard gate readings and post-close-out containment
-pending T056 (candidate close-out tree C reading, close-out flip, rerun and post-close-out containment reading appended below after T056)
+candidate_close_out_tree_C: 38eb8139a7caa3e1dc732ae6a18c05fbc128844b (git status --porcelain empty; both carriers Planned; Total Features 134)
+preflip_command: python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --repo . --json-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict.json
+preflip_at: 2026-12-25T12:41:39Z
+preflip_exit_code=0
+preflip_verdict=accept
+preflip_claimed_status=Planned
+preflip_reasons=[]
+preflip_waived=[]
+preflip_final_path: pass=7 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=7
+preflip_tasks: closed=56 open=0 in_progress=0 deferred=0
+preflip_completion_conditions: all true
+preflip_payload: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict.json
+identity_rows: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/stage-evidence-index.md (CLOSURE_READING_COMMIT=38eb8139a7caa3e1dc732ae6a18c05fbc128844b; CLOSURE_READING_TREE_STATE=candidate-close-out-tree; CLOSURE_READING_AT=2026-12-25T12:41:39Z)
+close_out_commit: 40e2b54ee17bd48fb00dfe44b0e50cbb28809ed6 (first parent 38eb8139a7caa3e1dc732ae6a18c05fbc128844b == CLOSURE_READING_COMMIT; carries payload + identity rows + receipt + wrap-up records + both carriers Planned→Implemented; Total Features 134; 138/139/114 Ready for Review)
+rerun_command: python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --repo . --json-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict-rerun.json
+rerun_at: 2026-12-25T12:43:25Z
+rerun_exit_code=0
+rerun_verdict=accept
+rerun_claimed_status=Implemented
+rerun_reasons=[]
+rerun_waived=[]
+rerun_final_path: pass=7 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=7
+rerun_tasks: closed=56 open=0 in_progress=0 deferred=0
+rerun_payload: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/closure-verdict-rerun.json (execution-side closure-verdict.json not overwritten: accept/Planned)
+post_closeout_containment: comparison_unit=199 paths (198 tracked + 1 untracked) = spec_subtree 163 / carriers 2 / eas 6 / wrap_new 28 / outside 0; baseline-present four wrap-up stores non-A entries 0; historical dated diffs 0; non-140 spec changes 0; 138 requirements diff 0; features 134 rows == Total 134; 140 Implemented; 138/139/114 Ready for Review; detail Implemented + 4 tracking rows; **Input** 100/202/94348a69…; PLAN-EDIT none
+GATE-7_verdict: PASS
