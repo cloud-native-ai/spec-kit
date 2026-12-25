@@ -1,8 +1,9 @@
 """Contract guard: legacy asset cleanup, preserve/conflict report, migrate parity.
 
-Feature 138 clauses C-34..C-38 and FR-005: four enumerated legacy candidate kinds,
-closed preserve reasons, deterministic ordering, assistant-key independence, init /
-migrate same-source, archive-first migrate apply and non-candidate zero-touch.
+Feature 138 clauses C-34..C-38 and FR-005, extended by Feature 140 C-01/C-31:
+seven enumerated legacy candidate kinds, closed preserve reasons, deterministic
+ordering, assistant-key independence, init / migrate same-source, archive-first
+migrate apply, empty-ancestor prune and non-candidate zero-touch.
 """
 
 from __future__ import annotations
@@ -17,13 +18,24 @@ import pytest
 
 import specify_cli as sc
 from fixtures.ai_tools_support import (
+    DEFAULT_INSTRUCTIONS_CONTENT,
     LEGACY_COMPAT_SYMLINKS,
+    RETIRED_COPILOTIGNORE_CONTENT,
     add_render_manifest_entry,
+    write_agent_child_symlink,
+    write_agent_directory,
+    write_copilotignore,
+    write_dirlink_prefix_stale_manifest_entry,
+    write_directory,
+    write_file,
     write_legacy_claudeignore,
     write_legacy_command,
     write_legacy_compat_symlink,
     write_legacy_rendered_agent,
+    write_missing_prefix_stale_manifest_entry,
+    write_plain_instruction_alias,
     write_qoder_shared_agent,
+    write_unregistered_agent_render,
 )
 
 pytestmark = pytest.mark.contract
@@ -34,14 +46,21 @@ LEGACY_KINDS = (
     "removed-compat-symlink",
     "removed-ignore-file",
     "removed-rendered-agent",
+    "removed-legacy-agent-symlink",
+    "removed-unregistered-agent-render",
+    "removed-compat-alias-file",
 )
 PRESERVE_REASONS = (
     "digest-mismatch",
     "manifest-hash-mismatch",
     "symlink-target-mismatch",
     "wrong-type",
+    "unregistered-agent-slug",
 )
 RETIRED_DIGEST = "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8"
+RETIRED_COPILOTIGNORE_DIGEST = (
+    "d8649c3f2027ba42c66152d1a8b673db018c1e79971be72952274cf518ff8c04"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -84,16 +103,27 @@ def _seed_canonical(root: Path) -> None:
 
 def _removal_fixture(root: Path):
     _seed_canonical(root)
+    write_file(root, ".specify/agents/target.md", "# target\n")
     write_legacy_command(root, "claude", "requirements")
     write_legacy_command(root, "claude", "converge")
     write_legacy_command(root, "copilot", "plan")
     write_legacy_command(root, "opencode", "specify")
     write_legacy_claudeignore(root)
+    write_copilotignore(root)
     for link_rel in LEGACY_COMPAT_SYMLINKS:
+        if link_rel == ".claude/project_rules.md":
+            continue
         write_legacy_compat_symlink(root, link_rel)
+    write_plain_instruction_alias(
+        root, ".claude/project_rules.md", DEFAULT_INSTRUCTIONS_CONTENT
+    )
     write_legacy_rendered_agent(root, ".claude/agents/old-claude.md")
     write_legacy_rendered_agent(root, ".github/agents/old-gh.agent.md")
     write_legacy_rendered_agent(root, ".opencode/agents/old-oc.md")
+    write_unregistered_agent_render(root, ".claude/agents", "reporter")
+    write_agent_child_symlink(
+        root, ".github/agents", "legacy-link.md", ".specify/agents/target.md"
+    )
 
     # non-candidate user files / directories (must be zero-touch and unreported)
     (root / ".claude" / "settings.local.json").write_text("{}\n", encoding="utf-8")
@@ -115,12 +145,15 @@ def _removal_fixture(root: Path):
     expected = sorted(
         [
             (".claude/agents/old-claude.md", "removed-rendered-agent"),
+            (".claude/agents/reporter.md", "removed-unregistered-agent-render"),
             (".claude/commands/speckit.converge.md", "removed-command"),
             (".claude/commands/speckit.requirements.md", "removed-command"),
-            (".claude/project_rules.md", "removed-compat-symlink"),
+            (".claude/project_rules.md", "removed-compat-alias-file"),
             (".claude/skills", "removed-compat-symlink"),
             (".claudeignore", "removed-ignore-file"),
+            (".copilotignore", "removed-ignore-file"),
             ("CLAUDE.md", "removed-compat-symlink"),
+            (".github/agents/legacy-link.md", "removed-legacy-agent-symlink"),
             (".github/agents/old-gh.agent.md", "removed-rendered-agent"),
             (".github/copilot-instructions.md", "removed-compat-symlink"),
             (".github/prompts/speckit.plan.prompt.md", "removed-command"),
@@ -146,9 +179,11 @@ def _preserved_fixture(root: Path):
         content="# hand edited\n",
         manifest_hash="0" * 64,
     )
+    # unregistered-agent-slug: custom slug render is preserved
+    write_unregistered_agent_render(root, ".claude/agents", "custom-agent")
     # symlink-target-mismatch
     write_legacy_compat_symlink(root, "CLAUDE.md", target_rel="other.md")
-    # wrong-type: regular file at compat symlink candidate path
+    # digest-mismatch: regular file at plain-file instruction alias path
     p = root / ".claude" / "project_rules.md"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("not a symlink\n", encoding="utf-8")
@@ -159,7 +194,9 @@ def _preserved_fixture(root: Path):
     cmd_link.parent.mkdir(parents=True, exist_ok=True)
     cmd_link.symlink_to("../instructions.md")
 
-    # stale manifest entry: path no longer exists -> silently cleaned on write
+    # stale manifest entry: real ".opencode/agents/" prefix, path no longer exists
+    # -> silently cleaned on write (C-27 real-directory-prefix scope)
+    write_agent_directory(root, ".opencode/agents")
     add_render_manifest_entry(root, ".opencode/agents/gone.md", "1" * 64)
 
     # non-candidate user assets / Qoder shared surface
@@ -176,8 +213,9 @@ def _preserved_fixture(root: Path):
 
     expected = sorted(
         [
+            (".claude/agents/custom-agent.md", "unregistered-agent-slug"),
             (".claude/agents/edited.md", "manifest-hash-mismatch"),
-            (".claude/project_rules.md", "wrong-type"),
+            (".claude/project_rules.md", "digest-mismatch"),
             (".claudeignore", "digest-mismatch"),
             (".github/skills", "wrong-type"),
             (".opencode/command/speckit.plan.md", "wrong-type"),
@@ -210,7 +248,7 @@ def _reported_text(summary, capsys_out: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def test_four_legacy_kinds_are_enumerated_sorted_and_key_independent(tmp_path: Path):
+def test_seven_legacy_kinds_are_enumerated_sorted_and_key_independent(tmp_path: Path):
     root = tmp_path / "ws"
     expected = _removal_fixture(root)
     preserver = _preserver()
@@ -226,12 +264,17 @@ def test_four_legacy_kinds_are_enumerated_sorted_and_key_independent(tmp_path: P
         preserved = preserver(root, assistant)
         assert preserved == []
         assert [p["path"] for p in decisions if p["kind"] == "removed-ignore-file"] == [
-            ".claudeignore"
+            ".claudeignore",
+            ".copilotignore",
         ]
 
     assert (
         hashlib.sha256((root / ".claudeignore").read_bytes()).hexdigest()
         == RETIRED_DIGEST
+    )
+    assert (
+        hashlib.sha256((root / ".copilotignore").read_bytes()).hexdigest()
+        == RETIRED_COPILOTIGNORE_DIGEST
     )
 
 
@@ -280,7 +323,7 @@ def test_plan_functions_are_pure_and_support_key_independence(tmp_path: Path):
 # ---------------------------------------------------------------------------
 
 
-def test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files(
+def test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors(
     tmp_path: Path, capsys
 ):
     root = tmp_path / "ws"
@@ -294,9 +337,15 @@ def test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files(
     assert set(removed) == {d["path"] for d in decisions}
     for path, _kind in expected:
         assert not _exists_any(root / path), f"{path} was not removed"
-    # legacy kinds only unlink files/symlinks; container directories stay
-    for directory in (".claude/commands", ".github/prompts", ".opencode/command"):
-        assert (root / directory).is_dir(), f"{directory} directory was wrongly deleted"
+    # Feature 140 supersedes the 138 FR-005 no-directory-deletion limit: empty
+    # ancestors and empty product roots are pruned while only user-content
+    # container directories stay.
+    assert not _exists_any(root / ".claude/agents")
+    assert (root / ".claude/commands").is_dir()
+    assert (root / ".claude").is_dir()
+    assert not _exists_any(root / ".github")
+    assert not _exists_any(root / ".opencode")
+    assert (root / ".specify/agents/target.md").is_file()
     # preserved / non-candidate content is zero-touch
     for keep in (
         ".claude/settings.local.json",
@@ -349,7 +398,7 @@ def test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries(
     )
     assert ".claude/agents/edited.md" in manifest["entries"]
 
-    # candidate paths outside the four enumerated categories must not be reported
+    # candidate paths outside the seven enumerated categories must not be reported
     for not_candidate in (
         ".claude/settings.local.json",
         ".claude/commands/my-custom.md",
@@ -422,14 +471,23 @@ def _migrate_workspace(tmp_path: Path) -> Path:
     workspace = tmp_path / "migrate-ws"
     sc.copy_local_templates(workspace, "codex", "sh", is_current_dir=False)
     (workspace / ".specify" / "instructions.md").write_text("# Instructions\n", encoding="utf-8")
+    write_file(workspace, ".specify/agents/target.md", "# target\n")
     write_legacy_command(workspace, "claude", "requirements")
     write_legacy_command(workspace, "copilot", "plan")
     write_legacy_command(workspace, "opencode", "specify")
     write_legacy_claudeignore(workspace)
+    write_copilotignore(workspace)
     write_legacy_compat_symlink(workspace, "CLAUDE.md")
     write_legacy_compat_symlink(workspace, ".github/skills")
     write_legacy_rendered_agent(workspace, ".claude/agents/old-claude.md")
     write_legacy_rendered_agent(workspace, ".github/agents/old-gh.agent.md")
+    write_unregistered_agent_render(workspace, ".opencode/agents", "reporter")
+    write_plain_instruction_alias(
+        workspace, ".claude/project_rules.md", DEFAULT_INSTRUCTIONS_CONTENT
+    )
+    write_agent_child_symlink(
+        workspace, ".github/agents", "legacy-link.md", ".specify/agents/target.md"
+    )
     # preserved candidate: manifest hash mismatch
     write_legacy_rendered_agent(
         workspace,
@@ -476,10 +534,14 @@ def test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes(tmp_path:
         ".github/prompts/speckit.plan.prompt.md": "removed-command",
         ".opencode/command/speckit.specify.md": "removed-command",
         ".claudeignore": "removed-ignore-file",
+        ".copilotignore": "removed-ignore-file",
         "CLAUDE.md": "removed-compat-symlink",
         ".github/skills": "removed-compat-symlink",
         ".claude/agents/old-claude.md": "removed-rendered-agent",
         ".github/agents/old-gh.agent.md": "removed-rendered-agent",
+        ".claude/project_rules.md": "removed-compat-alias-file",
+        ".github/agents/legacy-link.md": "removed-legacy-agent-symlink",
+        ".opencode/agents/reporter.md": "removed-unregistered-agent-render",
     }
     preserved = (".opencode/agents/edited.md", "manifest-hash-mismatch")
 
@@ -540,6 +602,12 @@ def test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes(tmp_path:
     )
     assert (workspace / preserved[0]).exists()
     assert (workspace / ".claude" / "commands" / "my-custom.md").exists()
+    assert (workspace / ".claude" / "commands").is_dir()
+    assert (workspace / ".claude").is_dir()
+    assert not _exists_any(workspace / ".claude" / "agents")
+    assert (workspace / ".opencode" / "agents").is_dir()
+    assert not _exists_any(workspace / ".github")
+    assert (workspace / ".specify" / "agents" / "target.md").is_file()
     assert (workspace / ".qoder" / "agents" / "shared.agent.md").exists()
     assert (workspace / ".qoder" / "settings.local.json").exists()
 
@@ -566,6 +634,41 @@ def test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes(tmp_path:
         f"legacy-preserved: {preserved[0]} ({preserved[1]})" in note
         for note in after_payload.get("notes", [])
     )
+
+
+def test_non_real_prefix_stale_manifest_entries_are_retained(tmp_path: Path):
+    root = tmp_path / "ws"
+    _seed_canonical(root)
+    write_missing_prefix_stale_manifest_entry(
+        root, ".github/agents", "missing-prefix.md"
+    )
+    write_dirlink_prefix_stale_manifest_entry(
+        root,
+        ".opencode/agents",
+        ".specify/agents-other",
+        "dirlink-stale.md",
+    )
+    assert not _exists_any(root / ".github" / "agents")
+    assert _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "qodercli")) == []
+    preserved = sc.plan_obsolete_framework_asset_preservations(root, "qodercli")
+    assert [
+        (entry["path"], entry["reason"]) for entry in preserved
+    ] == [(".opencode/agents", "symlink-target-mismatch")]
+
+    removed, _summary = _call_cleanup(root, "qodercli")
+    assert removed == []
+    manifest = json.loads(
+        (root / ".specify" / "agents" / ".render-manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert ".github/agents/missing-prefix.md" in manifest["entries"], (
+        "stale entry under a missing directory prefix must be retained"
+    )
+    assert ".opencode/agents/dirlink-stale.md" in manifest["entries"], (
+        "stale entry under a directory-symlink prefix must be retained"
+    )
+    assert (root / ".opencode/agents").is_symlink()
 
 
 TRAVERSAL_KEY = ".claude/agents/../../../../outside"

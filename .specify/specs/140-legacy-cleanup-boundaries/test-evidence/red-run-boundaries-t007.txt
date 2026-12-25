@@ -1,0 +1,540 @@
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_boundaries_contract.py --serial
+# started_at: 2026-12-25T11:55:30Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_boundaries_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py FFFFF.FFFFFF   [100%]
+
+=================================== FAILURES ===================================
+________________ test_agent_dir_symlink_lexical_and_no_descent _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_agent_dir_symlink_lexical0')
+
+    def test_agent_dir_symlink_lexical_and_no_descent(tmp_path: Path):
+        preserver = sc.plan_obsolete_framework_asset_preservations
+    
+        # (a) relative directory symlink -> .specify/agents: candidate, no descent,
+        # prefix manifest entries retained after unlink (link-unlinked state).
+        root = tmp_path / "dir-link-relative"
+        _seed_canonical(root)
+        write_file(root, ".specify/agents/keep.md", "# target\n")
+        target_digest = hashlib.sha256(
+            (root / ".specify/agents/keep.md").read_bytes()
+        ).hexdigest()
+        write_agent_dir_symlink(root, ".claude/agents", ".specify/agents")
+        add_render_manifest_entry(root, ".claude/agents/keep.md", target_digest)
+        add_render_manifest_entry(root, ".claude/agents/missing.md", "1" * 64)
+    
+        removals = _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "codex"))
+>       assert _pairs(removals, "kind") == [
+            (".claude/agents", "removed-legacy-agent-symlink")
+        ]
+E       AssertionError: assert [('.claude/ag...dered-agent')] == [('.claude/ag...ent-symlink')]
+E         
+E         At index 0 diff: ('.claude/agents/keep.md', 'removed-rendered-agent') != ('.claude/agents', 'removed-legacy-agent-symlink')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:218: AssertionError
+_____________________ test_manifest_priority_and_hash_gate _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_manifest_priority_and_has0')
+
+    def test_manifest_priority_and_hash_gate(tmp_path: Path):
+        root = tmp_path / "manifest-priority"
+        _seed_canonical(root)
+        write_agent_directory(root, ".claude/agents")
+    
+        # valid matching manifest entry -> removed-rendered-agent
+        write_agent_render(root, ".claude/agents", "good.md", "# good\n")
+        good_digest = hashlib.sha256((root / ".claude/agents/good.md").read_bytes()).hexdigest()
+        add_render_manifest_entry(root, ".claude/agents/good.md", good_digest)
+    
+        # hash mismatch on a roster slug -> manifest-hash-mismatch (no render fallback)
+        write_agent_render(root, ".claude/agents", "reporter.md", "# edited\n")
+        add_render_manifest_entry(root, ".claude/agents/reporter.md", "0" * 64)
+    
+        # missing sha in manifest entry -> manifest-hash-mismatch
+        write_agent_render(root, ".claude/agents", "nosha.md", "# nosha\n")
+        add_render_manifest_entry(root, ".claude/agents/nosha.md", "placeholder")
+        manifest = _read_manifest(root)
+        del manifest["entries"][".claude/agents/nosha.md"]["sha256"]
+        (root / ".specify/agents/.render-manifest.json").write_text(
+            json.dumps(manifest, indent=2), encoding="utf-8"
+        )
+    
+        # manifest hit symlink -> wrong-type, never removed-legacy-agent-symlink
+        write_file(root, ".specify/agents/target.md", "# target\n")
+        write_agent_child_symlink(
+            root, ".claude/agents", "linkhit.md", ".specify/agents/target.md"
+        )
+        add_render_manifest_entry(root, ".claude/agents/linkhit.md", "1" * 64)
+    
+        # manifest hit directory and FIFO -> wrong-type, entries retained
+        write_directory(root, ".claude/agents/dirhit.md")
+        add_render_manifest_entry(root, ".claude/agents/dirhit.md", "2" * 64)
+        write_fifo(root / ".claude/agents" / "fifohit.md")
+        add_render_manifest_entry(root, ".claude/agents/fifohit.md", "3" * 64)
+    
+        # dual-key fixture: same child has a valid key and an illegal key; valid hit wins
+        write_agent_render(root, ".claude/agents", "dual.md", "# dual\n")
+        dual_digest = hashlib.sha256((root / ".claude/agents/dual.md").read_bytes()).hexdigest()
+        add_render_manifest_entry(root, ".claude/agents/dual.md", dual_digest)
+        add_render_manifest_entry(root, ".claude/./agents/dual.md", "f" * 64)
+    
+        # illegal key lexical target with no valid manifest entry: protected child
+        write_unregistered_agent_render(root, ".claude/agents", "qa-engineer", "# protected\n")
+        add_render_manifest_entry(root, ".claude//agents/qa-engineer.md", "4" * 64)
+    
+        # illegal key whose lexical target does not exist
+        add_render_manifest_entry(root, ".claude/./agents/does-not-exist.md", "5" * 64)
+    
+        # stale valid entry under a real directory prefix
+        add_render_manifest_entry(root, ".claude/agents/stale-missing.md", "6" * 64)
+    
+        removals = _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "codex"))
+        removal_pairs = _assert_sorted_unique(_pairs(removals, "kind"), "kind")
+        assert removal_pairs == [
+            (".claude/agents/dual.md", "removed-rendered-agent"),
+            (".claude/agents/good.md", "removed-rendered-agent"),
+        ]
+    
+        preserved = _assert_sorted_unique(_preserved_pairs(root), "reason")
+        assert preserved == sorted(
+            [
+                (".claude/agents/dirhit.md", "wrong-type"),
+                (".claude/agents/fifohit.md", "wrong-type"),
+                (".claude/agents/linkhit.md", "wrong-type"),
+                (".claude/agents/nosha.md", "manifest-hash-mismatch"),
+                (".claude/agents/reporter.md", "manifest-hash-mismatch"),
+            ]
+        )
+        assert set(removal_pairs).isdisjoint(set(preserved))
+        assert not any(path == ".claude/agents/qa-engineer.md" for path, _ in preserved)
+    
+        summary = sc.InitializationResultSummary()
+        removed = _call_cleanup(root, summary=summary)
+        assert set(removed) == {".claude/agents/dual.md", ".claude/agents/good.md"}
+        for keep in (
+            ".claude/agents/reporter.md",
+            ".claude/agents/nosha.md",
+            ".claude/agents/linkhit.md",
+            ".claude/agents/dirhit.md",
+            ".claude/agents/fifohit.md",
+            ".claude/agents/qa-engineer.md",
+        ):
+            assert _exists_any(root / keep), f"{keep} must be preserved"
+    
+        manifest = _read_manifest(root)
+        for kept_entry in (
+            ".claude/agents/linkhit.md",
+            ".claude/agents/dirhit.md",
+            ".claude/agents/fifohit.md",
+            ".claude/agents/reporter.md",
+            ".claude/agents/nosha.md",
+            ".claude//agents/qa-engineer.md",
+        ):
+>           assert kept_entry in manifest["entries"], kept_entry
+E           AssertionError: .claude//agents/qa-engineer.md
+E           assert '.claude//agents/qa-engineer.md' in {'.claude/agents/dirhit.md': {'sha256': '2222222222222222222222222222222222222222222222222222222222222222', 'source': ...11111111111111111111111111', 'source': 'legacy fixture'}, '.claude/agents/nosha.md': {'source': 'legacy fixture'}, ...}
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:456: AssertionError
+----------------------------- Captured stdout call -----------------------------
+.claude/agents/dirhit.md (wrong-type)
+.claude/agents/fifohit.md (wrong-type)
+.claude/agents/linkhit.md (wrong-type)
+.claude/agents/nosha.md (manifest-hash-mismatch)
+.claude/agents/reporter.md (manifest-hash-mismatch)
+.claude/./agents/does-not-exist.md (rejected: key has an empty or '.' segment)
+.claude/./agents/dual.md (rejected: key has an empty or '.' segment)
+.claude//agents/qa-engineer.md (rejected: key has an empty or '.' segment)
+______________ test_unregistered_agent_render_roster_and_patterns ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_unregistered_agent_render0')
+
+    def test_unregistered_agent_render_roster_and_patterns(tmp_path: Path):
+        root = tmp_path / "roster-patterns"
+        _seed_canonical(root)
+        assert len(FRAMEWORK_AGENT_TEMPLATE_SLUGS) == 28
+        assert tuple(sorted(FRAMEWORK_AGENT_TEMPLATE_SLUGS)) == FRAMEWORK_AGENT_TEMPLATE_SLUGS
+    
+        for slug in FRAMEWORK_AGENT_TEMPLATE_SLUGS:
+            write_unregistered_agent_render(root, ".claude/agents", slug)
+        write_unregistered_agent_render(root, ".github/agents", "test-engineer")
+        write_unregistered_agent_render(root, ".opencode/agents", "ux-analyst")
+    
+        # non-roster / wrong suffix / case sensitivity / real subdirectory
+        write_unregistered_agent_render(root, ".claude/agents", "framework-engineer")
+        write_agent_render(root, ".claude/agents", "Reporter.md")
+        write_agent_render(root, ".github/agents", "reporter.md")
+        write_agent_render(root, ".claude/agents", "reporter.agent.md")
+        write_directory(root, ".claude/agents/nested")
+        write_file(root, ".claude/agents/nested/reporter.md", "# nested\n")
+        write_directory(root, ".opencode/agents/looks-like.md")
+    
+        # child symlink inside a real agent dir is the symlink kind, not a render kind
+        write_file(root, ".specify/agents/x.md", "# x\n")
+        write_agent_child_symlink(
+            root, ".github/agents", "legacy-sym.md", ".specify/agents/x.md"
+        )
+    
+        expected_candidates = sorted(
+            [(agent_render_rel(".claude/agents", slug), "removed-unregistered-agent-render")
+             for slug in FRAMEWORK_AGENT_TEMPLATE_SLUGS]
+            + [
+                (".github/agents/test-engineer.agent.md", "removed-unregistered-agent-render"),
+                (".opencode/agents/ux-analyst.md", "removed-unregistered-agent-render"),
+                (".github/agents/legacy-sym.md", "removed-legacy-agent-symlink"),
+            ]
+        )
+        removals = _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "codex"))
+        removal_pairs = _assert_sorted_unique(_pairs(removals, "kind"), "kind")
+>       assert removal_pairs == expected_candidates
+E       AssertionError: assert [] == [('.claude/ag...render'), ...]
+E         
+E         Right contains 31 more items, first extra item: ('.claude/agents/knowledge-manager.md', 'removed-unregistered-agent-render')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:509: AssertionError
+_________________________ test_ignore_digest_families __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_ignore_digest_families0')
+
+    def test_ignore_digest_families(tmp_path: Path):
+        matching_cases = (
+            (".claudeignore", RETIRED_CLAUDEIGNORE_CONTENT),
+            (".claudeignore", RETIRED_CLAUDEIGNORE_LEGACY_CONTENT),
+            (".copilotignore", RETIRED_COPILOTIGNORE_EARLY_CONTENT),
+            (".copilotignore", RETIRED_COPILOTIGNORE_CONTENT),
+        )
+        for index, (rel, content) in enumerate(matching_cases):
+            root = tmp_path / f"ignore-match-{index}"
+            _seed_canonical(root)
+            write_file(root, rel, content)
+            removals = _pairs(
+                _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "codex")),
+                "kind",
+            )
+>           assert removals == [(rel, "removed-ignore-file")], (rel, removals)
+E           AssertionError: ('.claudeignore', [])
+E           assert [] == [('.claudeign...ignore-file')]
+E             
+E             Right contains one more item: ('.claudeignore', 'removed-ignore-file')
+E             Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:562: AssertionError
+_________________ test_plain_file_instruction_alias_byte_gate __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_plain_file_instruction_al0')
+
+    def test_plain_file_instruction_alias_byte_gate(tmp_path: Path):
+        # all four plain aliases equal to the reference -> candidates
+        root_equal = tmp_path / "alias-equal"
+        root_equal.mkdir()
+        write_specify_instructions(root_equal, DEFAULT_INSTRUCTIONS_CONTENT)
+        for rel in INSTRUCTION_ALIASES:
+            write_plain_instruction_alias(root_equal, rel, DEFAULT_INSTRUCTIONS_CONTENT)
+        removals = _legacy_decisions(
+            sc.plan_obsolete_framework_asset_removals(root_equal, "codex")
+        )
+>       assert _assert_sorted_unique(_pairs(removals, "kind"), "kind") == sorted(
+            [(rel, "removed-compat-alias-file") for rel in INSTRUCTION_ALIASES]
+        )
+E       AssertionError: assert [] == [('.claude/pr...-alias-file')]
+E         
+E         Right contains 4 more items, first extra item: ('.claude/project_rules.md', 'removed-compat-alias-file')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:640: AssertionError
+__________________ test_empty_ancestor_prune_to_product_root ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_empty_ancestor_prune_to_p0')
+
+    def test_empty_ancestor_prune_to_product_root(tmp_path: Path):
+        root = tmp_path / "prune-to-product-root"
+        _seed_canonical(root)
+        write_legacy_rendered_agent(root, ".claude/agents/old.md")
+        write_legacy_command(root, "claude", "plan")
+        write_legacy_command(root, "copilot", "plan")
+        write_legacy_command(root, "opencode", "plan")
+        write_legacy_compat_symlink(root, "CLAUDE.md")
+        write_file(root, ".claudeignore", RETIRED_CLAUDEIGNORE_CONTENT)
+        write_file(root, ".copilotignore", RETIRED_COPILOTIGNORE_CONTENT)
+        write_directory(root, "empty-unrelated")
+        write_directory(root, ".qoder/empty")
+        write_directory(root, ".dsh/empty")
+    
+        removals = _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "codex"))
+        expected = _assert_sorted_unique(_pairs(removals, "kind"), "kind")
+>       assert expected == sorted(
+            [
+                (".claude/agents/old.md", "removed-rendered-agent"),
+                (".claude/commands/speckit.plan.md", "removed-command"),
+                (".github/prompts/speckit.plan.prompt.md", "removed-command"),
+                (".opencode/command/speckit.plan.md", "removed-command"),
+                (".claudeignore", "removed-ignore-file"),
+                (".copilotignore", "removed-ignore-file"),
+                ("CLAUDE.md", "removed-compat-symlink"),
+            ]
+        )
+E       AssertionError: assert [('.claude/ag...pat-symlink')] == [('.claude/ag...ommand'), ...]
+E         
+E         At index 3 diff: ('.github/prompts/speckit.plan.prompt.md', 'removed-command') != ('.copilotignore', 'removed-ignore-file')
+E         Right contains one more item: ('CLAUDE.md', 'removed-compat-symlink')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:873: AssertionError
+_____________ test_product_root_prune_boundaries_and_failure_stop ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_product_root_prune_bounda0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f667a342e50>
+
+    def test_product_root_prune_boundaries_and_failure_stop(tmp_path: Path, monkeypatch):
+        # user content and non-empty product roots stop prune at the right boundary
+        root = tmp_path / "prune-boundaries"
+        _seed_canonical(root)
+        write_unregistered_agent_render(root, ".claude/agents", "reporter")
+        write_legacy_command(root, "claude", "plan")
+        write_file(root, ".claude/commands/my-custom.md", "# custom\n")
+        write_file(root, ".claude/settings.local.json", "{}\n")
+        write_directory(root, ".github/skills")
+        write_file(root, ".github/skills/keep.txt", "keep\n")
+        write_legacy_command(root, "copilot", "plan")
+        write_legacy_command(root, "opencode", "plan")
+        write_file(root, ".qoder/active.md", "q\n")
+        write_file(root, ".dsh/active.md", "d\n")
+        skills_before = (root / ".github/skills/keep.txt").read_bytes()
+    
+        removed = _call_cleanup(root)
+>       assert set(removed) == {
+            ".claude/agents/reporter.md",
+            ".claude/commands/speckit.plan.md",
+            ".github/prompts/speckit.plan.prompt.md",
+            ".opencode/command/speckit.plan.md",
+        }
+E       AssertionError: assert {'.claude/com...ckit.plan.md'} == {'.claude/age...ckit.plan.md'}
+E         
+E         Extra items in the right set:
+E         '.claude/agents/reporter.md'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:929: AssertionError
+----------------------------- Captured stdout call -----------------------------
+.github/skills (wrong-type)
+_____________________ test_preserved_reasons_and_reporting _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_preserved_reasons_and_rep0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f667a235c50>
+
+    def test_preserved_reasons_and_reporting(tmp_path: Path, capsys):
+        # direct init cleanup summary + terminal reporting
+        root = tmp_path / "reporting-direct"
+        _seed_canonical(root)
+        write_file(root, ".claudeignore", "# user customized ignore\n")
+        write_legacy_rendered_agent(
+            root,
+            ".claude/agents/edited.md",
+            content="# hand edited\n",
+            manifest_hash="0" * 64,
+        )
+        write_symlink(root, "CLAUDE.md", "missing-target.md")
+        write_directory(root, ".github/skills")
+        write_unregistered_agent_render(root, ".claude/agents", "custom-slug")
+        write_file(root, ".claude/agents/protected.md", "# protected\n")
+        add_render_manifest_entry(root, ".claude/./agents/protected.md", "a" * 64)
+    
+        expected_pairs = sorted(
+            [
+                (".claude/agents/edited.md", "manifest-hash-mismatch"),
+                (".claude/agents/custom-slug.md", "unregistered-agent-slug"),
+                (".claudeignore", "digest-mismatch"),
+                (".github/skills", "wrong-type"),
+                ("CLAUDE.md", "symlink-target-mismatch"),
+            ]
+        )
+>       assert _preserved_pairs(root) == expected_pairs
+E       AssertionError: assert [('.claude/ag...et-mismatch')] == [('.claude/ag...et-mismatch')]
+E         
+E         At index 0 diff: ('.claude/agents/edited.md', 'manifest-hash-mismatch') != ('.claude/agents/custom-slug.md', 'unregistered-agent-slug')
+E         Right contains one more item: ('CLAUDE.md', 'symlink-target-mismatch')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:1051: AssertionError
+_______________ test_init_migrate_same_source_and_surface_union ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_init_migrate_same_source_0')
+
+    def test_init_migrate_same_source_and_surface_union(tmp_path: Path):
+        root = _make_migrate_workspace(tmp_path, "same-source")
+        write_directory(root, ".specify/agents")
+        write_file(root, ".specify/agents/target.md", "# target\n")
+    
+        write_legacy_command(root, "claude", "requirements")
+        write_legacy_command(root, "copilot", "plan")
+        write_legacy_rendered_agent(root, ".github/agents/old-gh.agent.md")
+        write_unregistered_agent_render(root, ".claude/agents", "reporter")
+        write_agent_child_symlink(
+            root, ".opencode/agents", "legacy-link.md", ".specify/agents/target.md"
+        )
+        write_legacy_compat_symlink(root, "CLAUDE.md")
+        write_plain_instruction_alias(
+            root, ".opencode/instructions.md", DEFAULT_INSTRUCTIONS_CONTENT
+        )
+        write_file(root, ".claudeignore", RETIRED_CLAUDEIGNORE_CONTENT)
+        write_copilotignore(root, RETIRED_COPILOTIGNORE_CONTENT)
+    
+        # preserved + non-candidate user content
+        write_legacy_rendered_agent(
+            root,
+            ".claude/agents/edited.md",
+            content="# hand edit\n",
+            manifest_hash="0" * 64,
+        )
+        write_directory(root, ".github/skills")
+        write_file(root, ".claude/commands/my-custom.md", "# custom\n")
+        write_file(root, ".qoder/custom.md", "# qoder custom\n")
+        write_file(root, ".dsh/keep.txt", "keep\n")
+    
+        before = _tree_state(root)
+        init_decisions = _legacy_decisions(
+            sc.plan_obsolete_framework_asset_removals(root, "codex")
+        )
+        init_pairs = _assert_sorted_unique(_pairs(init_decisions, "kind"), "kind")
+>       assert {kind for _, kind in init_pairs} == set(LEGACY_KINDS)
+E       AssertionError: assert {'removed-com...ndered-agent'} == {'removed-com...d-agent', ...}
+E         
+E         Extra items in the right set:
+E         'removed-unregistered-agent-render'
+E         'removed-legacy-agent-symlink'
+E         'removed-compat-alias-file'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:1209: AssertionError
+_______________ test_migrate_dry_run_zero_write_and_apply_prunes _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_migrate_dry_run_zero_writ0')
+
+    def test_migrate_dry_run_zero_write_and_apply_prunes(tmp_path: Path):
+        workspace = _make_migrate_workspace(tmp_path, "migrate-prune")
+        write_directory(workspace, ".specify/agents")
+        write_file(workspace, ".specify/agents/target.md", "# target\n")
+    
+        write_legacy_command(workspace, "claude", "plan")
+        write_legacy_rendered_agent(workspace, ".claude/agents/old.md")
+        write_unregistered_agent_render(workspace, ".github/agents", "reporter")
+        write_legacy_command(workspace, "copilot", "requirements")
+        write_unregistered_agent_render(workspace, ".opencode/agents", "test-engineer")
+        write_agent_child_symlink(
+            workspace,
+            ".opencode/agents",
+            "legacy-link.md",
+            ".specify/agents/target.md",
+        )
+        write_plain_instruction_alias(
+            workspace, ".opencode/instructions.md", DEFAULT_INSTRUCTIONS_CONTENT
+        )
+        write_file(workspace, ".claudeignore", RETIRED_CLAUDEIGNORE_CONTENT)
+        write_copilotignore(workspace, RETIRED_COPILOTIGNORE_CONTENT)
+        write_legacy_compat_symlink(workspace, "CLAUDE.md")
+    
+        write_legacy_rendered_agent(
+            workspace,
+            ".claude/agents/edited.md",
+            content="# hand edit\n",
+            manifest_hash="0" * 64,
+        )
+        write_unregistered_agent_render(workspace, ".claude/agents", "custom-agent")
+        write_file(workspace, ".claude/commands/my-custom.md", "# custom\n")
+        write_file(workspace, ".claude/settings.local.json", "{}\n")
+    
+        expected_candidates = _assert_sorted_unique(
+            _pairs(
+                _legacy_decisions(
+                    sc.plan_obsolete_framework_asset_removals(workspace, "codex")
+                ),
+                "kind",
+            ),
+            "kind",
+        )
+>       assert set(expected_candidates) == {
+            (".claude/commands/speckit.plan.md", "removed-command"),
+            (".claude/agents/old.md", "removed-rendered-agent"),
+            (".github/agents/reporter.agent.md", "removed-unregistered-agent-render"),
+            (".github/prompts/speckit.requirements.prompt.md", "removed-command"),
+            (".opencode/agents/test-engineer.md", "removed-unregistered-agent-render"),
+            (".opencode/agents/legacy-link.md", "removed-legacy-agent-symlink"),
+            (".opencode/instructions.md", "removed-compat-alias-file"),
+            (".claudeignore", "removed-ignore-file"),
+            (".copilotignore", "removed-ignore-file"),
+            ("CLAUDE.md", "removed-compat-symlink"),
+        }
+E       AssertionError: assert {('.claude/ag...pat-symlink')} == {('.claude/ag...ommand'), ...}
+E         
+E         Extra items in the right set:
+E         ('.opencode/agents/legacy-link.md', 'removed-legacy-agent-symlink')
+E         ('.copilotignore', 'removed-ignore-file')
+E         ('.opencode/instructions.md', 'removed-compat-alias-file')
+E         ('.opencode/agents/test-engineer.md', 'removed-unregistered-agent-render')
+E         ('.github/agents/reporter.agent.md', 'removed-unregistered-agent-render')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:1325: AssertionError
+______________________ test_init_and_migrate_idempotence _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38316/test_init_and_migrate_idempote0')
+
+    def test_init_and_migrate_idempotence(tmp_path: Path):
+        # init cleanup repeated: second run removes nothing and changes no bytes
+        root_init = tmp_path / "init-idempotence"
+        _seed_canonical(root_init)
+        write_legacy_command(root_init, "claude", "plan")
+        write_unregistered_agent_render(root_init, ".claude/agents", "reporter")
+        write_directory(root_init, ".github/skills")
+        write_file(root_init, ".github/skills/keep.txt", "keep\n")
+    
+        first_summary = sc.InitializationResultSummary()
+        first_removed = _call_cleanup(root_init, summary=first_summary)
+>       assert set(first_removed) == {
+            ".claude/commands/speckit.plan.md",
+            ".claude/agents/reporter.md",
+        }
+E       AssertionError: assert {'.claude/com...ckit.plan.md'} == {'.claude/age...ckit.plan.md'}
+E         
+E         Extra items in the right set:
+E         '.claude/agents/reporter.md'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_boundaries_contract.py:1434: AssertionError
+----------------------------- Captured stdout call -----------------------------
+.github/skills (wrong-type)
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_agent_dir_symlink_lexical_and_no_descent
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_manifest_priority_and_hash_gate
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_unregistered_agent_render_roster_and_patterns
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_ignore_digest_families
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_plain_file_instruction_alias_byte_gate
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_empty_ancestor_prune_to_product_root
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_product_root_prune_boundaries_and_failure_stop
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_preserved_reasons_and_reporting
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_init_migrate_same_source_and_surface_union
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_migrate_dry_run_zero_write_and_apply_prunes
+FAILED tests/contract/test_legacy_cleanup_boundaries_contract.py::test_init_and_migrate_idempotence
+=================== 11 failed, 1 passed, 2 warnings in 3.16s ===================
+# finished_at: 2026-12-25T11:55:34Z
+# exit_code: 1

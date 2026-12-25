@@ -1,0 +1,227 @@
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py --serial
+# started_at: 2026-12-25T11:55:48Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_asset_cleanup_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 11 items
+
+tests/contract/test_legacy_asset_cleanup_contract.py FF.FF.FFF..         [100%]
+
+=================================== FAILURES ===================================
+______ test_seven_legacy_kinds_are_enumerated_sorted_and_key_independent _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_seven_legacy_kinds_are_en0')
+
+    def test_seven_legacy_kinds_are_enumerated_sorted_and_key_independent(tmp_path: Path):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+        preserver = _preserver()
+    
+        for assistant in ("qodercli", "codex", "qoder-ide"):
+            decisions = sc.plan_obsolete_framework_asset_removals(root, assistant)
+            legacy = _legacy_decisions(decisions)
+>           assert legacy == expected, (assistant, legacy)
+E           AssertionError: ('qodercli', [('.claude/agents/old-claude.md', 'removed-rendered-agent'), ('.claude/commands/speckit.converge.md', 're...ymlink'), ('.claudeignore', 'removed-ignore-file'), ('.github/agents/old-gh.agent.md', 'removed-rendered-agent'), ...])
+E           assert [('.claude/ag...-agent'), ...] == [('.claude/ag...ymlink'), ...]
+E             
+E             At index 1 diff: ('.claude/commands/speckit.converge.md', 'removed-command') != ('.claude/agents/reporter.md', 'removed-unregistered-agent-render')
+E             Right contains 4 more items, first extra item: ('.opencode/command/speckit.specify.md', 'removed-command')
+E             Use -v to get more diff
+
+tests/contract/test_legacy_asset_cleanup_contract.py:259: AssertionError
+________ test_preserved_candidates_use_closed_reasons_and_sorted_shape _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_preserved_candidates_use_0')
+
+    def test_preserved_candidates_use_closed_reasons_and_sorted_shape(tmp_path: Path):
+        root = tmp_path / "ws"
+        expected = _preserved_fixture(root)
+        preserver = _preserver()
+    
+        for assistant in ("qodercli", "codex"):
+            decisions = sc.plan_obsolete_framework_asset_removals(root, assistant)
+            assert _legacy_decisions(decisions) == []
+    
+            preserved = preserver(root, assistant)
+            pairs = [(entry["path"], entry["reason"]) for entry in preserved]
+>           assert pairs == expected, pairs
+E           AssertionError: [('.claude/agents/edited.md', 'manifest-hash-mismatch'), ('.claude/project_rules.md', 'wrong-type'), ('.claudeignore',.../skills', 'wrong-type'), ('.opencode/command/speckit.plan.md', 'wrong-type'), ('CLAUDE.md', 'symlink-target-mismatch')]
+E           assert [('.claude/ag...et-mismatch')] == [('.claude/ag...g-type'), ...]
+E             
+E             At index 0 diff: ('.claude/agents/edited.md', 'manifest-hash-mismatch') != ('.claude/agents/custom-agent.md', 'unregistered-agent-slug')
+E             Right contains one more item: ('CLAUDE.md', 'symlink-target-mismatch')
+E             Use -v to get more diff
+
+tests/contract/test_legacy_asset_cleanup_contract.py:292: AssertionError
+______ test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_cleanup_removes_seven_leg0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f95eb008550>
+
+    def test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors(
+        tmp_path: Path, capsys
+    ):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+        decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+    
+        capsys.readouterr()
+        removed, _summary = _call_cleanup(root, "qodercli")
+        out = capsys.readouterr()
+    
+        assert set(removed) == {d["path"] for d in decisions}
+        for path, _kind in expected:
+>           assert not _exists_any(root / path), f"{path} was not removed"
+E           AssertionError: .claude/agents/reporter.md was not removed
+E           assert not True
+E            +  where True = _exists_any((PosixPath('/tmp/pytest-of-agent/pytest-38318/test_cleanup_removes_seven_leg0/ws') / '.claude/agents/reporter.md'))
+
+tests/contract/test_legacy_asset_cleanup_contract.py:339: AssertionError
+_ test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_cleanup_reports_preserved0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f95eb008190>
+
+    def test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries(
+        tmp_path: Path, capsys
+    ):
+        root = tmp_path / "ws"
+        expected = _preserved_fixture(root)
+        before = _tree_state(root)
+    
+        capsys.readouterr()
+        removed, summary = _call_cleanup(root, "qodercli")
+        out = capsys.readouterr()
+        reported = _reported_text(summary, out.out + out.err)
+    
+        assert removed == []
+        for path, _reason in expected:
+            assert _exists_any(root / path), f"preserved candidate {path} was deleted"
+        for path, reason in expected:
+>           assert path in reported, f"preserved path {path} not reported"
+E           AssertionError: preserved path .claude/agents/custom-agent.md not reported
+E           assert '.claude/agents/custom-agent.md' in '.claude/agents/edited.md (manifest-hash-mismatch)\n.claude/project_rules.md (wrong-type)\n.claudeignore (digest-misma...h)\n.github/skills (wrong-type)\n.opencode/command/speckit.plan.md (wrong-type)\nCLAUDE.md (symlink-target-mismatch)\n'
+
+tests/contract/test_legacy_asset_cleanup_contract.py:391: AssertionError
+______ test_migrate_decisions_share_init_source_without_detected_surfaces ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_migrate_decisions_share_i0')
+
+    def test_migrate_decisions_share_init_source_without_detected_surfaces(tmp_path: Path):
+        root = tmp_path / "ws"
+        expected = _removal_fixture(root)
+        ctx = sc.MigrateContext(
+            root, "client", ROOT / "scripts" / "python", surfaces={}
+        )
+        decisions = sc._migrate_obsolete_decisions(ctx)
+        legacy = _legacy_decisions(decisions)
+>       assert legacy == expected
+E       AssertionError: assert [('.claude/ag...-agent'), ...] == [('.claude/ag...ymlink'), ...]
+E         
+E         At index 1 diff: ('.claude/commands/speckit.converge.md', 'removed-command') != ('.claude/agents/reporter.md', 'removed-unregistered-agent-render')
+E         Right contains 4 more items, first extra item: ('.opencode/command/speckit.specify.md', 'removed-command')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_asset_cleanup_contract.py:526: AssertionError
+______ test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_migrate_dry_run_zero_writ0')
+
+    def test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes(tmp_path: Path):
+        workspace = _migrate_workspace(tmp_path)
+        legacy_targets = {
+            ".claude/commands/speckit.requirements.md": "removed-command",
+            ".github/prompts/speckit.plan.prompt.md": "removed-command",
+            ".opencode/command/speckit.specify.md": "removed-command",
+            ".claudeignore": "removed-ignore-file",
+            ".copilotignore": "removed-ignore-file",
+            "CLAUDE.md": "removed-compat-symlink",
+            ".github/skills": "removed-compat-symlink",
+            ".claude/agents/old-claude.md": "removed-rendered-agent",
+            ".github/agents/old-gh.agent.md": "removed-rendered-agent",
+            ".claude/project_rules.md": "removed-compat-alias-file",
+            ".github/agents/legacy-link.md": "removed-legacy-agent-symlink",
+            ".opencode/agents/reporter.md": "removed-unregistered-agent-render",
+        }
+        preserved = (".opencode/agents/edited.md", "manifest-hash-mismatch")
+    
+        before = _tree_state(workspace)
+        dry_result, dry_text = _invoke_migrate(workspace)
+        assert dry_result.exit_code == 1, _combined_result(dry_result)
+        payload = json.loads(dry_text)
+        assert payload["mode"] == "dry-run"
+        assert payload["outcome"] == "planned"
+        assert _tree_state(workspace) == before, "dry-run must write nothing"
+        assert not (workspace / ".specify" / "memory" / "migrate").exists()
+    
+        legacy_items = {}
+        for item in payload["items"]:
+            evidence = " ".join(item.get("evidence", []))
+            if "#plan_obsolete_framework_asset_removals:" in evidence:
+                legacy_items[item["target"]] = item
+>       assert set(legacy_items) == set(legacy_targets), sorted(legacy_items)
+E       AssertionError: ['.claude/agents/old-claude.md', '.claude/commands/speckit.requirements.md', '.claudeignore', '.github/agents/old-gh.agent.md', '.github/prompts/speckit.plan.prompt.md', '.github/skills', ...]
+E       assert {'.claude/age.../skills', ...} == {'.claude/age...link.md', ...}
+E         
+E         Extra items in the right set:
+E         '.opencode/agents/reporter.md'
+E         '.github/agents/legacy-link.md'
+E         '.claude/project_rules.md'
+E         '.copilotignore'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_asset_cleanup_contract.py:562: AssertionError
+___________ test_non_real_prefix_stale_manifest_entries_are_retained ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38318/test_non_real_prefix_stale_man0')
+
+    def test_non_real_prefix_stale_manifest_entries_are_retained(tmp_path: Path):
+        root = tmp_path / "ws"
+        _seed_canonical(root)
+        write_missing_prefix_stale_manifest_entry(
+            root, ".github/agents", "missing-prefix.md"
+        )
+        write_dirlink_prefix_stale_manifest_entry(
+            root,
+            ".opencode/agents",
+            ".specify/agents-other",
+            "dirlink-stale.md",
+        )
+        assert not _exists_any(root / ".github" / "agents")
+        assert _legacy_decisions(sc.plan_obsolete_framework_asset_removals(root, "qodercli")) == []
+        preserved = sc.plan_obsolete_framework_asset_preservations(root, "qodercli")
+>       assert [
+            (entry["path"], entry["reason"]) for entry in preserved
+        ] == [(".opencode/agents", "symlink-target-mismatch")]
+E       AssertionError: assert [] == [('.opencode/...et-mismatch')]
+E         
+E         Right contains one more item: ('.opencode/agents', 'symlink-target-mismatch')
+E         Use -v to get more diff
+
+tests/contract/test_legacy_asset_cleanup_contract.py:654: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_seven_legacy_kinds_are_enumerated_sorted_and_key_independent
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_preserved_candidates_use_closed_reasons_and_sorted_shape
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_cleanup_removes_seven_legacy_kinds_and_prunes_empty_ancestors
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_cleanup_reports_preserved_candidates_and_cleans_stale_manifest_entries
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_migrate_decisions_share_init_source_without_detected_surfaces
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_migrate_dry_run_zero_write_and_apply_archive_first_with_notes
+FAILED tests/contract/test_legacy_asset_cleanup_contract.py::test_non_real_prefix_stale_manifest_entries_are_retained
+=================== 7 failed, 4 passed, 2 warnings in 7.65s ====================
+# finished_at: 2026-12-25T11:55:57Z
+# exit_code: 1

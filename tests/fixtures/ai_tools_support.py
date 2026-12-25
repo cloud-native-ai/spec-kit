@@ -97,6 +97,152 @@ LEGACY_COMPAT_SYMLINKS = {
 
 RENDER_MANIFEST_REL = ".specify/agents/.render-manifest.json"
 
+RETIRED_CLAUDEIGNORE_LEGACY_SHA256 = (
+    "b3f7e23d845c38f47a4fc92b62ce5393a7f86e72b85048e624c096ac608cdb55"
+)
+RETIRED_CLAUDEIGNORE_LEGACY_CONTENT = (
+    "# Claude Code ignore defaults for Spec Kit projects\n"
+    "# Keep this file focused on high-noise, generated, local, or sensitive paths.\n"
+    "\n"
+    "# Dependencies and build output\n"
+    "node_modules/\n"
+    "build/\n"
+    "dist/\n"
+    "coverage/\n"
+    "\n"
+    "# Python cache and environments\n"
+    "__pycache__/\n"
+    "*.pyc\n"
+    ".venv/\n"
+    "venv/\n"
+    "\n"
+    "# Logs and temporary files\n"
+    "*.log\n"
+    "*.tmp\n"
+    "*.swp\n"
+    "*.swo\n"
+    "\n"
+    "# Local environment and secrets\n"
+    ".env\n"
+    ".env.*\n"
+    "*.pem\n"
+    "*.key\n"
+    "secrets/\n"
+    "\n"
+    "# VCS and editor noise\n"
+    ".git/\n"
+    ".vscode/\n"
+    ".idea/\n"
+    "\n"
+    "# Keep required Spec Kit workflow artifacts visible\n"
+    "!.specify/instructions.md\n"
+    "!.specify/memory/\n"
+    "!.specify/specs/\n"
+    "!.claude/commands/\n"
+)
+
+RETIRED_COPILOTIGNORE_EARLY_SHA256 = (
+    "c6e084bf6a2e5959e86ccfd53adee5ad0376e2480743f5130ea3163247295590"
+)
+RETIRED_COPILOTIGNORE_EARLY_CONTENT = (
+    "# Python\n"
+    "__pycache__/\n"
+    "*.py[cod]\n"
+    "*$py.class\n"
+    "*.so\n"
+    ".Python\n"
+    "build/\n"
+    "develop-eggs/\n"
+    "dist/\n"
+    "downloads/\n"
+    "eggs/\n"
+    ".eggs/\n"
+    "lib/\n"
+    "lib64/\n"
+    "parts/\n"
+    "sdist/\n"
+    "var/\n"
+    "wheels/\n"
+    "*.egg-info/\n"
+    ".installed.cfg\n"
+    "*.egg\n"
+    "\n"
+    "# Virtual environments\n"
+    "venv/\n"
+    "ENV/\n"
+    "env/\n"
+    ".venv\n"
+    "\n"
+    "# IDE\n"
+    ".vscode/\n"
+    ".idea/\n"
+    "*.swp\n"
+    "*.swo\n"
+    ".DS_Store\n"
+    "\n"
+    "# Project specific\n"
+    "*.log\n"
+    ".env\n"
+    ".env.local\n"
+    "*.lock\n"
+    "\n"
+    "# Spec Kit-specific files\n"
+    ".genreleases/\n"
+    "*.zip\n"
+    "sdd-*/\n"
+    "# Additional patterns for Copilot indexing exclusion\n"
+    ".clinerules/\n"
+    ".github/\n"
+    ".lingma/\n"
+    ".trae/\n"
+    ".qoder/\n"
+)
+RETIRED_COPILOTIGNORE_SHA256 = (
+    "d8649c3f2027ba42c66152d1a8b673db018c1e79971be72952274cf518ff8c04"
+)
+RETIRED_COPILOTIGNORE_CONTENT = (
+    RETIRED_COPILOTIGNORE_EARLY_CONTENT + "media/\n"
+)
+
+FRAMEWORK_AGENT_TEMPLATE_SLUGS = (
+    "knowledge-manager",
+    "module-designer",
+    "qa-engineer",
+    "reporter",
+    "requirements-analyst",
+    "sdd-analysis-worker",
+    "sdd-checklist-worker",
+    "sdd-clarify-analyzer",
+    "sdd-debt-fixer",
+    "sdd-debt-governor",
+    "sdd-executor",
+    "sdd-implement-coordinator",
+    "sdd-implement-executor",
+    "sdd-observer",
+    "sdd-plan-coordinator",
+    "sdd-plan-executor",
+    "sdd-requirement-analyzer",
+    "sdd-review-coordinator",
+    "sdd-review-executor",
+    "sdd-stage-integrator",
+    "sdd-stage-verifier",
+    "sdd-task-coordinator",
+    "sdd-task-executor",
+    "skill-verifier",
+    "structure-adjuster",
+    "system-designer",
+    "test-engineer",
+    "ux-analyst",
+)
+
+LEGACY_AGENT_DIR_LAYOUTS = (
+    (".claude/agents/", ".md"),
+    (".github/agents/", ".agent.md"),
+    (".opencode/agents/", ".md"),
+)
+
+DEFAULT_INSTRUCTIONS_CONTENT = "# Instructions\n"
+
 _FIXTURE_SURFACE_PATHS = (
     "templates/commands/constitution.md",
     "templates/commands/feature.md",
@@ -287,6 +433,198 @@ def write_legacy_rendered_agent(
         add_render_manifest_entry(project, rel_path, digest)
     assert_fixture_surface_exists(project, [rel_path])
     return path
+
+
+def write_file(project: Path, rel_path: str, content: str = "") -> Path:
+    path = project / rel_path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return path
+
+
+def write_directory(project: Path, rel_path: str) -> Path:
+    path = project / rel_path
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def write_symlink(project: Path, rel_path: str, link_text: str) -> Path:
+    link = project / rel_path
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.is_symlink() or link.exists():
+        if link.is_dir() and not link.is_symlink():
+            raise IsADirectoryError(f"cannot replace directory with symlink: {link}")
+        link.unlink()
+    link.symlink_to(link_text)
+    return link
+
+
+def write_workspace_symlink(
+    project: Path,
+    rel_path: str,
+    target_rel: str,
+    *,
+    absolute: bool = False,
+) -> Path:
+    target = project / target_rel
+    if absolute:
+        link_text = (
+            os.path.normpath(str(target))
+            if os.path.isabs(target_rel)
+            else os.path.abspath(str(target))
+        )
+    else:
+        link_text = os.path.relpath(str(target), start=str((project / rel_path).parent))
+    return write_symlink(project, rel_path, link_text)
+
+
+def write_fifo(path: Path) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_symlink() or path.exists():
+        path.unlink()
+    os.mkfifo(path)
+    return path
+
+
+def write_copilotignore(
+    project: Path, content: Optional[str] = None
+) -> Path:
+    rel = ".copilotignore"
+    path = project / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        RETIRED_COPILOTIGNORE_CONTENT if content is None else content,
+        encoding="utf-8",
+    )
+    assert_fixture_surface_exists(project, [rel])
+    return path
+
+
+def agent_dir_layout(dir_rel: str):
+    directory = dir_rel if dir_rel.endswith("/") else dir_rel + "/"
+    for layout_dir, suffix in LEGACY_AGENT_DIR_LAYOUTS:
+        if layout_dir == directory:
+            return layout_dir, suffix
+    raise KeyError(f"unknown removed-product agent directory: {dir_rel!r}")
+
+
+def agent_render_rel(dir_rel: str, slug: str) -> str:
+    directory, suffix = agent_dir_layout(dir_rel)
+    return f"{directory}{slug}{suffix}"
+
+
+def write_agent_directory(project: Path, dir_rel: str) -> Path:
+    directory, _suffix = agent_dir_layout(dir_rel)
+    return write_directory(project, directory)
+
+
+def write_agent_render(
+    project: Path,
+    dir_rel: str,
+    filename: str,
+    content: str = "# rendered agent\n",
+) -> Path:
+    directory, _suffix = agent_dir_layout(dir_rel)
+    return write_file(project, f"{directory}{filename}", content)
+
+
+def write_unregistered_agent_render(
+    project: Path,
+    dir_rel: str,
+    slug: str = "reporter",
+    content: str = "# unregistered framework render\n",
+) -> Path:
+    return write_file(project, agent_render_rel(dir_rel, slug), content)
+
+
+def write_agent_dir_symlink(
+    project: Path,
+    dir_rel: str,
+    target_rel: str,
+    *,
+    absolute: bool = False,
+) -> Path:
+    directory, _suffix = agent_dir_layout(dir_rel)
+    rel_path = directory.rstrip("/")
+    return write_workspace_symlink(
+        project, rel_path, target_rel, absolute=absolute
+    )
+
+
+def write_ancestor_symlink(
+    project: Path,
+    product_root: str,
+    target_rel: str,
+    *,
+    absolute: bool = False,
+) -> Path:
+    return write_workspace_symlink(
+        project, product_root, target_rel, absolute=absolute
+    )
+
+
+def write_agent_child_symlink(
+    project: Path,
+    dir_rel: str,
+    filename: str,
+    target_rel: str,
+    *,
+    absolute: bool = False,
+) -> Path:
+    directory, _suffix = agent_dir_layout(dir_rel)
+    return write_workspace_symlink(
+        project, f"{directory}{filename}", target_rel, absolute=absolute
+    )
+
+
+def write_missing_prefix_stale_manifest_entry(
+    project: Path,
+    dir_rel: str,
+    filename: str,
+    sha256: str = "1" * 64,
+) -> Path:
+    directory, _suffix = agent_dir_layout(dir_rel)
+    return add_render_manifest_entry(project, f"{directory}{filename}", sha256)
+
+
+def write_real_dir_stale_manifest_entry(
+    project: Path,
+    dir_rel: str,
+    filename: str,
+    sha256: str = "1" * 64,
+) -> Path:
+    write_agent_directory(project, dir_rel)
+    directory, _suffix = agent_dir_layout(dir_rel)
+    return add_render_manifest_entry(project, f"{directory}{filename}", sha256)
+
+
+def write_dirlink_prefix_stale_manifest_entry(
+    project: Path,
+    dir_rel: str,
+    target_rel: str,
+    filename: str,
+    sha256: str = "1" * 64,
+    *,
+    absolute: bool = False,
+) -> Path:
+    write_agent_dir_symlink(project, dir_rel, target_rel, absolute=absolute)
+    directory, _suffix = agent_dir_layout(dir_rel)
+    return add_render_manifest_entry(project, f"{directory}{filename}", sha256)
+
+
+def write_specify_instructions(
+    project: Path, content: str = DEFAULT_INSTRUCTIONS_CONTENT
+) -> Path:
+    return write_file(project, ".specify/instructions.md", content)
+
+
+def write_plain_instruction_alias(
+    project: Path,
+    rel_path: str,
+    content: str = DEFAULT_INSTRUCTIONS_CONTENT,
+) -> Path:
+    return write_file(project, rel_path, content)
 
 
 def make_resource_with_skills(

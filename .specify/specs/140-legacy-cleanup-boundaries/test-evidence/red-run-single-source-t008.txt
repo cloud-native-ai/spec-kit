@@ -1,0 +1,108 @@
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_single_source_guard_contract.py --serial
+# started_at: 2026-12-25T11:55:40Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py FFF   [100%]
+
+=================================== FAILURES ===================================
+________________ test_registry_region_constants_and_source_pins ________________
+
+    def test_registry_region_constants_and_source_pins():
+        text = SOURCE.read_text(encoding="utf-8")
+        violations = _source_violations(text)
+>       assert violations == [], "\n".join(violations)
+E       AssertionError: missing registry constant in region: _LEGACY_ASSET_KINDS
+E         missing registry constant in region: _LEGACY_PRESERVE_REASONS
+E         missing registry constant in region: _FRAMEWORK_AGENT_TEMPLATE_SLUGS
+E         missing registry constant in region: _LEGACY_AGENT_DIR_LAYOUTS
+E         missing registry constant in region: _OBSOLETE_IGNORE_SHA256
+E         missing registry constant in region: _LEGACY_COMPAT_ALIAS_FILE_PATHS
+E         missing registry constant in region: _LEGACY_PRODUCT_ROOT_DIRS
+E         retired constant still defined in region: _OBSOLETE_CLAUDEIGNORE_SHA256
+E         registry region missing source comment token: 29cfe0f4b
+E         registry region missing source comment token: 9c5b6398f
+E         registry region missing source comment token: a3052a81d
+E         registry region missing source comment token: 67d96a5c7
+E         registry region missing source comment token: .specify/agents/templates
+E         second kind closed-set literal in src/specify_cli/__init__.py outside OBSOLETE-ASSET-REGISTRY: ['removed-command', 'removed-compat-symlink', 'removed-ignore-file', 'removed-rendered-agent']
+E         registry constant assigned outside authorized region: _LEGACY_ASSET_KINDS
+E         retired constant referenced outside: _OBSOLETE_CLAUDEIGNORE_SHA256
+E       assert ['missing reg...E_PATHS', ...] == []
+E         
+E         Left contains 16 more items, first extra item: 'missing registry constant in region: _LEGACY_ASSET_KINDS'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py:435: AssertionError
+____________ test_no_second_registry_literal_in_production_surface _____________
+
+    def test_no_second_registry_literal_in_production_surface():
+        text = SOURCE.read_text(encoding="utf-8")
+        violations = _production_violations(text)
+>       assert violations == [], "\n".join(violations)
+E       AssertionError: missing registry constant in region: _LEGACY_ASSET_KINDS
+E         missing registry constant in region: _LEGACY_PRESERVE_REASONS
+E         missing registry constant in region: _FRAMEWORK_AGENT_TEMPLATE_SLUGS
+E         missing registry constant in region: _LEGACY_AGENT_DIR_LAYOUTS
+E         missing registry constant in region: _OBSOLETE_IGNORE_SHA256
+E         missing registry constant in region: _LEGACY_COMPAT_ALIAS_FILE_PATHS
+E         missing registry constant in region: _LEGACY_PRODUCT_ROOT_DIRS
+E         retired constant still defined in region: _OBSOLETE_CLAUDEIGNORE_SHA256
+E         registry region missing source comment token: 29cfe0f4b
+E         registry region missing source comment token: 9c5b6398f
+E         registry region missing source comment token: a3052a81d
+E         registry region missing source comment token: 67d96a5c7
+E         registry region missing source comment token: .specify/agents/templates
+E         second kind closed-set literal in src/specify_cli/__init__.py outside OBSOLETE-ASSET-REGISTRY: ['removed-command', 'removed-compat-symlink', 'removed-ignore-file', 'removed-rendered-agent']
+E         registry constant assigned outside authorized region: _LEGACY_ASSET_KINDS
+E         retired constant referenced outside: _OBSOLETE_CLAUDEIGNORE_SHA256
+E         second product-root literal in scripts/python/history-utils.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in scripts/python/scan-confirmation-gates.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in scripts/python/scan-temp-usage.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in .specify/scripts/python/history-utils.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in .specify/scripts/python/scan-confirmation-gates.py: ['.claude', '.github', '.opencode']
+E         second product-root literal in .specify/scripts/python/scan-temp-usage.py: ['.claude', '.github', '.opencode']
+E       assert ['missing reg...E_PATHS', ...] == []
+E         
+E         Left contains 22 more items, first extra item: 'missing registry constant in region: _LEGACY_ASSET_KINDS'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py:441: AssertionError
+_______________ test_mutation_drill_flips_red_and_restores_green _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-38317/test_mutation_drill_flips_red_0')
+
+    def test_mutation_drill_flips_red_and_restores_green(tmp_path: Path):
+        original = SOURCE.read_text(encoding="utf-8")
+        original_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+        temp_source = tmp_path / "specify_cli" / "__init__.py"
+        temp_source.parent.mkdir(parents=True, exist_ok=True)
+        temp_source.write_text(original, encoding="utf-8")
+    
+>       assert _source_violations(temp_source.read_text(encoding="utf-8")) == []
+E       AssertionError: assert ['missing reg...E_PATHS', ...] == []
+E         
+E         Left contains 16 more items, first extra item: 'missing registry constant in region: _LEGACY_ASSET_KINDS'
+E         Use -v to get more diff
+
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py:451: AssertionError
+=============================== warnings summary ===============================
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_no_second_registry_literal_in_production_surface
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_no_second_registry_literal_in_production_surface
+  <unknown>:2: DeprecationWarning: invalid escape sequence '\.'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_registry_region_constants_and_source_pins
+FAILED tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_no_second_registry_literal_in_production_surface
+FAILED tests/contract/test_legacy_cleanup_single_source_guard_contract.py::test_mutation_drill_flips_red_and_restores_green
+======================== 3 failed, 2 warnings in 3.78s =========================
+# finished_at: 2026-12-25T11:55:45Z
+# exit_code: 1
