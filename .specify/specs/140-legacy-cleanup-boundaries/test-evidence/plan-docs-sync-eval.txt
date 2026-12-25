@@ -1,0 +1,16 @@
+# Plan-stage docs-sync evaluation — 140-legacy-cleanup-boundaries (2026-12-25)
+
+evaluation: 需记录（下游 implement 同趟更新；plan 阶段为文档型阶段不改 docs）
+target_documents:
+- docs/reference/commands/migrate.md (owner for external `specify migrate` behavior)
+points_to_land:
+- migration-residue 中 removed-product legacy 清理候选类别（commands / compat symlinks / ignore digests / rendered agents / legacy agent symlinks / unregistered roster renders / plain-file instruction aliases）
+- 成功处置后空祖先与空 removed 产品根（.claude/.github/.opencode）安全 prune 到产品根、项目根/归档/活动目录不触碰
+- `legacy-preserved: <path> (<reason>)` 非阻塞 notes 与 rejected/refuse（invalid-manifest-path）通道
+- 138 FR-005「仅 unlink 不删目录」限制被显式取代（仅指针，不复制 138 条款）
+not_affected:
+- templates/commands/migrate.md（薄投影，不新增维度，不改模板/副本）
+- docs/tutorials/installation.md、docs/reference/agents/templates-and-agents.md（不同面）
+- shared/、skills/、scripts/、.specify/instructions.md（不新增常驻节/规则/脚本）
+glossary: 无需新增术语（闭集词汇归 requirements § 清理边界模型 与运行期 OBSOLETE-ASSET-REGISTRY）
+conclusion: docs-sync 评估完成；目标文档与要点交 implement 阶段同趟落地（FR-019 / C-32）

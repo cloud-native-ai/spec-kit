@@ -1,0 +1,247 @@
+# Fact Impact Sweep — 140-legacy-cleanup-boundaries plan stage (2026-12-25)
+# Scope: live tree (tests/ + delivery surfaces); excludes .git, .specify/specs/140-*, dated records under .specify/specs/138-* and docs/reference/history
+# Base commit: 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c; stage HEAD: c7704120da653a648f7f49ef4bb4f2aa066c1bfe
+
+## F-1 token: legacy candidate kind literals
+$ grep -rnE "removed-command|removed-compat-symlink|removed-ignore-file|removed-rendered-agent" tests/ --include="*.py"
+tests/contract/test_legacy_asset_cleanup_contract.py:33:    "removed-command",
+tests/contract/test_legacy_asset_cleanup_contract.py:34:    "removed-compat-symlink",
+tests/contract/test_legacy_asset_cleanup_contract.py:35:    "removed-ignore-file",
+tests/contract/test_legacy_asset_cleanup_contract.py:36:    "removed-rendered-agent",
+tests/contract/test_legacy_asset_cleanup_contract.py:117:            (".claude/agents/old-claude.md", "removed-rendered-agent"),
+tests/contract/test_legacy_asset_cleanup_contract.py:118:            (".claude/commands/speckit.converge.md", "removed-command"),
+tests/contract/test_legacy_asset_cleanup_contract.py:119:            (".claude/commands/speckit.requirements.md", "removed-command"),
+tests/contract/test_legacy_asset_cleanup_contract.py:120:            (".claude/project_rules.md", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:121:            (".claude/skills", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:122:            (".claudeignore", "removed-ignore-file"),
+tests/contract/test_legacy_asset_cleanup_contract.py:123:            ("CLAUDE.md", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:124:            (".github/agents/old-gh.agent.md", "removed-rendered-agent"),
+tests/contract/test_legacy_asset_cleanup_contract.py:125:            (".github/copilot-instructions.md", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:126:            (".github/prompts/speckit.plan.prompt.md", "removed-command"),
+tests/contract/test_legacy_asset_cleanup_contract.py:127:            (".github/skills", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:128:            (".opencode/agents/old-oc.md", "removed-rendered-agent"),
+tests/contract/test_legacy_asset_cleanup_contract.py:129:            (".opencode/command/speckit.specify.md", "removed-command"),
+tests/contract/test_legacy_asset_cleanup_contract.py:130:            (".opencode/instructions.md", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:131:            (".opencode/skills", "removed-compat-symlink"),
+tests/contract/test_legacy_asset_cleanup_contract.py:157:    # wrong-type: symlink at removed-command candidate path
+tests/contract/test_legacy_asset_cleanup_contract.py:228:        assert [p["path"] for p in decisions if p["kind"] == "removed-ignore-file"] == [
+tests/contract/test_legacy_asset_cleanup_contract.py:475:        ".claude/commands/speckit.requirements.md": "removed-command",
+tests/contract/test_legacy_asset_cleanup_contract.py:476:        ".github/prompts/speckit.plan.prompt.md": "removed-command",
+tests/contract/test_legacy_asset_cleanup_contract.py:477:        ".opencode/command/speckit.specify.md": "removed-command",
+tests/contract/test_legacy_asset_cleanup_contract.py:478:        ".claudeignore": "removed-ignore-file",
+tests/contract/test_legacy_asset_cleanup_contract.py:479:        "CLAUDE.md": "removed-compat-symlink",
+tests/contract/test_legacy_asset_cleanup_contract.py:480:        ".github/skills": "removed-compat-symlink",
+tests/contract/test_legacy_asset_cleanup_contract.py:481:        ".claude/agents/old-claude.md": "removed-rendered-agent",
+tests/contract/test_legacy_asset_cleanup_contract.py:482:        ".github/agents/old-gh.agent.md": "removed-rendered-agent",
+tests/fixtures/ai_tools_support.py:200:    """Write one `removed-command` candidate path for a removed key."""
+tests/fixtures/ai_tools_support.py:212:    """Create one `removed-compat-symlink` candidate with a relative target."""
+tests/fixtures/ai_tools_support.py:277:    """Write one `removed-rendered-agent` candidate and (by default) its manifest entry."""
+[hits] 32
+
+## F-2 token: legacy preserve reason literals
+$ grep -rnE "digest-mismatch|manifest-hash-mismatch|symlink-target-mismatch|wrong-type" tests/ --include="*.py"
+tests/contract/test_structure_review_scenarios.py:46:    "conforming-decomposable", "digest-mismatch", "class-shape-contradiction",
+tests/contract/test_mieb_engine.py:13:- C-22 — the three input documents' structural rules: missing/empty/wrong-typed fields, a
+tests/contract/test_legacy_asset_cleanup_contract.py:39:    "digest-mismatch",
+tests/contract/test_legacy_asset_cleanup_contract.py:40:    "manifest-hash-mismatch",
+tests/contract/test_legacy_asset_cleanup_contract.py:41:    "symlink-target-mismatch",
+tests/contract/test_legacy_asset_cleanup_contract.py:42:    "wrong-type",
+tests/contract/test_legacy_asset_cleanup_contract.py:140:    # digest-mismatch
+tests/contract/test_legacy_asset_cleanup_contract.py:142:    # manifest-hash-mismatch
+tests/contract/test_legacy_asset_cleanup_contract.py:149:    # symlink-target-mismatch
+tests/contract/test_legacy_asset_cleanup_contract.py:151:    # wrong-type: regular file at compat symlink candidate path
+tests/contract/test_legacy_asset_cleanup_contract.py:155:    # wrong-type: directory at compat symlink candidate path
+tests/contract/test_legacy_asset_cleanup_contract.py:157:    # wrong-type: symlink at removed-command candidate path
+tests/contract/test_legacy_asset_cleanup_contract.py:179:            (".claude/agents/edited.md", "manifest-hash-mismatch"),
+tests/contract/test_legacy_asset_cleanup_contract.py:180:            (".claude/project_rules.md", "wrong-type"),
+tests/contract/test_legacy_asset_cleanup_contract.py:181:            (".claudeignore", "digest-mismatch"),
+tests/contract/test_legacy_asset_cleanup_contract.py:182:            (".github/skills", "wrong-type"),
+tests/contract/test_legacy_asset_cleanup_contract.py:183:            (".opencode/command/speckit.plan.md", "wrong-type"),
+tests/contract/test_legacy_asset_cleanup_contract.py:184:            ("CLAUDE.md", "symlink-target-mismatch"),
+tests/contract/test_legacy_asset_cleanup_contract.py:484:    preserved = (".opencode/agents/edited.md", "manifest-hash-mismatch")
+tests/contract/test_structure_review_judgement.py:319:    proc = _json_run(_record("digest-mismatch.reading.yaml"))
+tests/contract/test_structure_review_judgement.py:325:    assert "digest-mismatch" in [f["code"] for f in payload["findings"]]
+tests/contract/test_structure_review_judgement.py:390:    assert _finding_codes(proc) == ["digest-mismatch"]
+tests/contract/test_docs_evidence_gate.py:821:    cases.append(("wrong-type-note", _write(
+tests/contract/test_docs_evidence_gate.py:822:        bad_dir / "wrong-type-note.json",
+tests/contract/test_docs_evidence_gate.py:827:    cases.append(("wrong-type-kind", _write(
+tests/contract/test_docs_evidence_gate.py:828:        bad_dir / "wrong-type-kind.json",
+tests/unit/test_docs_utils_obligation.py:525:                        "render-digest-mismatch", "exempt-chronological", "trace-incomplete"}
+tests/unit/test_docs_utils_obligation.py:957:    """A rendered face whose bytes no longer match the record's `sha256` reads `stale` / `render-digest-mismatch`.
+tests/unit/test_docs_utils_obligation.py:971:        "stale", "render-digest-mismatch")
+[hits] 29
+
+## F-3 token: retired ignore digests, constants, fixture helpers
+$ grep -rnE "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8|b3f7e23d845c38f47a4fc92b62ce5393a7f86e72b85048e624c096ac608cdb55|c6e084bf6a2e5959e86ccfd53adee5ad0376e2480743f5130ea3163247295590|d8649c3f2027ba42c66152d1a8b673db018c1e79971be72952274cf518ff8c04|_OBSOLETE_CLAUDEIGNORE_SHA256|RETIRED_CLAUDEIGNORE_CONTENT|legacy_claudeignore" tests/ --include="*.py"
+tests/contract/test_legacy_asset_cleanup_contract.py:22:    write_legacy_claudeignore,
+tests/contract/test_legacy_asset_cleanup_contract.py:44:RETIRED_DIGEST = "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8"
+tests/contract/test_legacy_asset_cleanup_contract.py:91:    write_legacy_claudeignore(root)
+tests/contract/test_legacy_asset_cleanup_contract.py:141:    write_legacy_claudeignore(root, content="# user customized ignore\n")
+tests/contract/test_legacy_asset_cleanup_contract.py:428:    write_legacy_claudeignore(workspace)
+tests/fixtures/ai_tools_support.py:26:    "a2320c302b2de27e4a7af4e7e9bbace7c4c5b9673c4c60e48ade9cd2915d74f8"
+tests/fixtures/ai_tools_support.py:28:RETIRED_CLAUDEIGNORE_CONTENT = (
+tests/fixtures/ai_tools_support.py:224:def legacy_claudeignore_rel() -> str:
+tests/fixtures/ai_tools_support.py:228:def write_legacy_claudeignore(
+tests/fixtures/ai_tools_support.py:232:    rel = legacy_claudeignore_rel()
+tests/fixtures/ai_tools_support.py:236:        RETIRED_CLAUDEIGNORE_CONTENT if content is None else content,
+tests/fixtures/ai_tools_support.py:339:            RETIRED_CLAUDEIGNORE_CONTENT, encoding="utf-8"
+[hits] 12
+
+## F-4 token: legacy decision API names
+$ grep -rnE "plan_obsolete_framework_asset_removals|plan_obsolete_framework_asset_preservations|cleanup_obsolete_framework_assets|_migrate_obsolete_decisions|_prune_stale_legacy_render_manifest|_enumerate_legacy_asset_decisions" tests/ --include="*.py"
+tests/contract/test_cleanup_obsolete_assets.py:5:that were renamed/removed in earlier versions. ``cleanup_obsolete_framework_assets``
+tests/contract/test_cleanup_obsolete_assets.py:19:    cleanup_obsolete_framework_assets,
+tests/contract/test_cleanup_obsolete_assets.py:87:    removed = cleanup_obsolete_framework_assets(tmp_path, "qoder")
+tests/contract/test_cleanup_obsolete_assets.py:135:    cleanup_obsolete_framework_assets(tmp_path, "qoder")
+tests/contract/test_cleanup_obsolete_assets.py:161:    first = cleanup_obsolete_framework_assets(tmp_path, "qoder")
+tests/contract/test_cleanup_obsolete_assets.py:162:    second = cleanup_obsolete_framework_assets(tmp_path, "qoder")
+tests/contract/test_cleanup_obsolete_assets.py:178:    removed = cleanup_obsolete_framework_assets(tmp_path, "qoder")
+tests/contract/test_cleanup_obsolete_assets.py:193:    cleanup_obsolete_framework_assets(tmp_path, "qodercli")
+tests/contract/test_coaching_wiring_contract.py:383:    removed = _cli().cleanup_obsolete_framework_assets(project, "qoder")
+tests/contract/test_coaching_wiring_contract.py:398:    removed = _cli().cleanup_obsolete_framework_assets(project, "qoder")
+tests/contract/test_legacy_asset_cleanup_contract.py:66:    fn = getattr(sc, "plan_obsolete_framework_asset_preservations", None)
+tests/contract/test_legacy_asset_cleanup_contract.py:67:    assert callable(fn), "plan_obsolete_framework_asset_preservations is missing"
+tests/contract/test_legacy_asset_cleanup_contract.py:191:    fn = sc.cleanup_obsolete_framework_assets
+tests/contract/test_legacy_asset_cleanup_contract.py:219:        decisions = sc.plan_obsolete_framework_asset_removals(root, assistant)
+tests/contract/test_legacy_asset_cleanup_contract.py:244:        decisions = sc.plan_obsolete_framework_asset_removals(root, assistant)
+tests/contract/test_legacy_asset_cleanup_contract.py:269:    first = sc.plan_obsolete_framework_asset_removals(root, "codex")
+tests/contract/test_legacy_asset_cleanup_contract.py:270:    second = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+tests/contract/test_legacy_asset_cleanup_contract.py:288:    decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+tests/contract/test_legacy_asset_cleanup_contract.py:400:    decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+tests/contract/test_legacy_asset_cleanup_contract.py:466:    decisions = sc._migrate_obsolete_decisions(ctx)
+tests/contract/test_legacy_asset_cleanup_contract.py:469:    assert sc.plan_obsolete_framework_asset_removals(root, "codex") and legacy
+tests/contract/test_legacy_asset_cleanup_contract.py:498:        if "#plan_obsolete_framework_asset_removals:" in evidence:
+tests/contract/test_legacy_asset_cleanup_contract.py:506:        assert f"#plan_obsolete_framework_asset_removals:{kind}" in " ".join(
+tests/contract/test_legacy_asset_cleanup_contract.py:526:        if "#plan_obsolete_framework_asset_removals:" in " ".join(
+tests/contract/test_legacy_asset_cleanup_contract.py:560:        if "#plan_obsolete_framework_asset_removals:removed-" in " ".join(
+tests/contract/test_legacy_asset_cleanup_contract.py:592:    decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+tests/contract/test_legacy_asset_cleanup_contract.py:598:        for entry in sc.plan_obsolete_framework_asset_preservations(root, "qodercli")
+tests/contract/test_legacy_asset_cleanup_contract.py:652:        if "#plan_obsolete_framework_asset_removals:" in " ".join(item.get("evidence", []))
+tests/contract/test_legacy_asset_cleanup_contract.py:673:        and "#plan_obsolete_framework_asset_removals:" in " ".join(item.get("evidence", []))
+tests/contract/test_migrate_engine_contract.py:260:    obsolete_decisions = specify_cli.plan_obsolete_framework_asset_removals(
+tests/contract/test_migrate_engine_contract.py:268:        specify_cli.cleanup_obsolete_framework_assets(cleanup_copy, "qoder")
+tests/contract/test_migrate_engine_contract.py:285:        specify_cli.cleanup_obsolete_framework_assets
+tests/contract/test_migrate_engine_contract.py:288:    assert "plan_obsolete_framework_asset_removals(" in cleanup_source
+tests/contract/test_qoder_family_render_contract.py:458:    decisions = sc.plan_obsolete_framework_asset_removals(root, "qodercli")
+tests/contract/test_qoder_family_render_contract.py:460:    preserver = getattr(sc, "plan_obsolete_framework_asset_preservations", None)
+tests/contract/test_qoder_family_render_contract.py:465:    sc.cleanup_obsolete_framework_assets(root, "qodercli")
+tests/integration/test_migrate_us3_crossversion.py:192:        for decision in specify_cli.plan_obsolete_framework_asset_removals(
+[hits] 37
+
+## F-5 wording: 'container dirs stay / only unlink' claims
+$ grep -rnE "container director|only .unlink.|only unlink|without_deleting_dirs|directories stay|directory was wrongly deleted|不删目录|仅 .unlink.|不删除目录" tests/ docs/ templates/ shared/ skills/ scripts/ --include="*.py" --include="*.md" --include="*.sh" --exclude-dir=138-agent-support-rebalance
+tests/contract/test_legacy_asset_cleanup_contract.py:283:def test_cleanup_removes_four_legacy_kinds_without_deleting_dirs_or_user_files(
+tests/contract/test_legacy_asset_cleanup_contract.py:297:    # legacy kinds only unlink files/symlinks; container directories stay
+tests/contract/test_legacy_asset_cleanup_contract.py:299:        assert (root / directory).is_dir(), f"{directory} directory was wrongly deleted"
+docs/reference/skills/memory.md:55:system has no shared container directory and no scalar state (req 055).
+[hits] 4
+
+## F-6 token: removed-product agent directory paths in tests
+$ grep -rnE "\.claude/agents|\.github/agents|\.opencode/agents" tests/ --include="*.py"
+tests/contract/test_agent_support_set_contract.py:946:        ".claude/agents",
+tests/contract/test_agent_support_set_contract.py:950:        ".github/agents",
+tests/contract/test_agent_support_set_contract.py:954:        ".opencode/agents",
+tests/contract/test_legacy_asset_cleanup_contract.py:94:    write_legacy_rendered_agent(root, ".claude/agents/old-claude.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:95:    write_legacy_rendered_agent(root, ".github/agents/old-gh.agent.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:96:    write_legacy_rendered_agent(root, ".opencode/agents/old-oc.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:117:            (".claude/agents/old-claude.md", "removed-rendered-agent"),
+tests/contract/test_legacy_asset_cleanup_contract.py:124:            (".github/agents/old-gh.agent.md", "removed-rendered-agent"),
+tests/contract/test_legacy_asset_cleanup_contract.py:128:            (".opencode/agents/old-oc.md", "removed-rendered-agent"),
+tests/contract/test_legacy_asset_cleanup_contract.py:145:        ".claude/agents/edited.md",
+tests/contract/test_legacy_asset_cleanup_contract.py:163:    add_render_manifest_entry(root, ".opencode/agents/gone.md", "1" * 64)
+tests/contract/test_legacy_asset_cleanup_contract.py:179:            (".claude/agents/edited.md", "manifest-hash-mismatch"),
+tests/contract/test_legacy_asset_cleanup_contract.py:316:        ".claude/agents/old-claude.md",
+tests/contract/test_legacy_asset_cleanup_contract.py:317:        ".github/agents/old-gh.agent.md",
+tests/contract/test_legacy_asset_cleanup_contract.py:318:        ".opencode/agents/old-oc.md",
+tests/contract/test_legacy_asset_cleanup_contract.py:347:    assert ".opencode/agents/gone.md" not in manifest["entries"], (
+tests/contract/test_legacy_asset_cleanup_contract.py:350:    assert ".claude/agents/edited.md" in manifest["entries"]
+tests/contract/test_legacy_asset_cleanup_contract.py:431:    write_legacy_rendered_agent(workspace, ".claude/agents/old-claude.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:432:    write_legacy_rendered_agent(workspace, ".github/agents/old-gh.agent.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:436:        ".opencode/agents/edited.md",
+tests/contract/test_legacy_asset_cleanup_contract.py:481:        ".claude/agents/old-claude.md": "removed-rendered-agent",
+tests/contract/test_legacy_asset_cleanup_contract.py:482:        ".github/agents/old-gh.agent.md": "removed-rendered-agent",
+tests/contract/test_legacy_asset_cleanup_contract.py:484:    preserved = (".opencode/agents/edited.md", "manifest-hash-mismatch")
+tests/contract/test_legacy_asset_cleanup_contract.py:551:    assert ".claude/agents/old-claude.md" not in manifest["entries"]
+tests/contract/test_legacy_asset_cleanup_contract.py:552:    assert ".github/agents/old-gh.agent.md" not in manifest["entries"]
+tests/contract/test_legacy_asset_cleanup_contract.py:553:    assert ".opencode/agents/edited.md" in manifest["entries"]
+tests/contract/test_legacy_asset_cleanup_contract.py:571:TRAVERSAL_KEY = ".claude/agents/../../../../outside"
+tests/contract/test_legacy_asset_cleanup_contract.py:581:    write_legacy_rendered_agent(root, ".claude/agents/legal.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:595:    assert ".claude/agents/legal.md" in decision_paths
+tests/contract/test_legacy_asset_cleanup_contract.py:607:    assert ".claude/agents/legal.md" in removed
+tests/contract/test_legacy_asset_cleanup_contract.py:617:    assert ".claude/agents/legal.md" not in manifest["entries"]
+tests/contract/test_legacy_asset_cleanup_contract.py:633:    write_legacy_rendered_agent(root, ".claude/agents/legal.md")
+tests/contract/test_legacy_asset_cleanup_contract.py:654:    assert ".claude/agents/legal.md" in legacy_targets
+tests/contract/test_legacy_asset_cleanup_contract.py:672:        if item["target"] == ".claude/agents/legal.md"
+tests/contract/test_legacy_asset_cleanup_contract.py:683:    assert ".claude/agents/legal.md" not in manifest["entries"]
+tests/unit/test_migrate_planner.py:325:        ws, run_id, ".claude/agents/old.md"
+tests/unit/test_migrate_planner.py:326:    ) == archive_root / ".claude/agents/old.md"
+tests/unit/test_migrate_planner.py:332:        ".claude/agents/../../../../outside",
+tests/unit/test_migrate_planner.py:335:        ".claude/agents//evil.md",
+tests/unit/test_migrate_planner.py:336:        ".claude/agents/./evil.md",
+tests/unit/test_migrate_planner.py:343:            ws, "../escape", ".claude/agents/old.md"
+tests/integration/test_agents_creation.py:41:            assert ".github/agents/" not in line, (
+tests/integration/test_agents_creation.py:42:                f"Template still targets .github/agents/ directly: {line}"
+tests/integration/test_agents_creation.py:64:            if ".github/agents/" in line:
+tests/integration/test_agents_creation.py:65:                pytest.fail(f"agent_id still references .github/agents/: {line}")
+[hits] 45
+
+## F-7 token: new kind/reason/constant literals (expected zero-hit)
+$ grep -rnE "removed-legacy-agent-symlink|removed-unregistered-agent-render|removed-compat-alias-file|unregistered-agent-slug|_FRAMEWORK_AGENT_TEMPLATE_SLUGS|_OBSOLETE_IGNORE_SHA256|_LEGACY_PRESERVE_REASONS|_LEGACY_AGENT_DIR_LAYOUTS|_LEGACY_PRODUCT_ROOT_DIRS|_LEGACY_COMPAT_ALIAS_FILE_PATHS" tests/ src/ scripts/ templates/ shared/ skills/ docs/ --include="*.py" --include="*.md" --include="*.sh" --include="*.yaml"
+[hits] 0
+
+## F-8 wording: legacy-preserved note shape
+$ grep -rn "legacy-preserved" tests/ --include="*.py"
+tests/contract/test_legacy_asset_cleanup_contract.py:512:        f"legacy-preserved: {preserved[0]} ({preserved[1]})" in note
+tests/contract/test_legacy_asset_cleanup_contract.py:538:        f"legacy-preserved: {preserved[0]} ({preserved[1]})" in note
+tests/contract/test_legacy_asset_cleanup_contract.py:566:        f"legacy-preserved: {preserved[0]} ({preserved[1]})" in note
+[hits] 3
+
+## F-9 token: OBSOLETE-ASSET-REGISTRY markers and _LEGACY_ASSET_KINDS in tests
+$ grep -rnE "OBSOLETE-ASSET-REGISTRY|_LEGACY_ASSET_KINDS" tests/ --include="*.py"
+tests/contract/test_coaching_wiring_contract.py:20:``scripts/python/sanitize-utils.py`` carry an ``OBSOLETE-ASSET-REGISTRY`` block that names
+tests/contract/test_coaching_wiring_contract.py:70:SANCTIONED_START = "# OBSOLETE-ASSET-REGISTRY:START"
+tests/contract/test_coaching_wiring_contract.py:71:SANCTIONED_END = "# OBSOLETE-ASSET-REGISTRY:END"
+tests/contract/test_coaching_wiring_contract.py:152:    """Occurrences outside a sanctioned OBSOLETE-ASSET-REGISTRY block."""
+tests/contract/test_no_organize_agents_refs.py:85:_REGISTRY_START = "OBSOLETE-ASSET-REGISTRY:START"
+tests/contract/test_no_organize_agents_refs.py:86:_REGISTRY_END = "OBSOLETE-ASSET-REGISTRY:END"
+tests/unit/test_sanitize_checks_mirror.py:137:        "# OBSOLETE-ASSET-REGISTRY-START\n"
+tests/unit/test_sanitize_checks_mirror.py:140:        "# OBSOLETE-ASSET-REGISTRY-END\n",
+tests/unit/test_sanitize_checks_migration.py:82:        "# OBSOLETE-ASSET-REGISTRY:START\n"
+tests/unit/test_sanitize_checks_migration.py:84:        "# OBSOLETE-ASSET-REGISTRY:END\n",
+tests/integration/test_zero_sdd_workflow_references.py:31:_REGISTRY_START = "OBSOLETE-ASSET-REGISTRY:START"
+tests/integration/test_zero_sdd_workflow_references.py:32:_REGISTRY_END = "OBSOLETE-ASSET-REGISTRY:END"
+tests/integration/test_sanitize_us2.py:63:        "# OBSOLETE-ASSET-REGISTRY:START\n"
+tests/integration/test_sanitize_us2.py:65:        "# OBSOLETE-ASSET-REGISTRY:END\n",
+[hits] 14
+
+## F-10 count: Total Features header pins in tests
+$ grep -rn "Total Features" tests/ --include="*.py"
+tests/contract/test_anchor_layout_migrate.py:129:        "# Current\n\n**Last Updated**: 2026-02-01\n**Total Features**: 2\n\n"
+tests/contract/test_anchor_layout_migrate.py:134:        "# Legacy\n\n**Last Updated**: 2026-03-01\n**Total Features**: 2\n\n"
+tests/contract/test_anchor_layout_migrate.py:145:    assert "**Total Features**: 3" in merged
+tests/contract/test_analyze_report_persistence.py:1737:    header = re.search(r"Total Features\**\s*:\s*\**\s*(\d+)", features_text)
+tests/contract/test_registry_completeness.py:50:    m = re.search(r"\*?\*?Total Features\*?\*?:\s*(\d+)", text)
+tests/contract/test_registry_completeness.py:51:    assert m, "features.md header lacks Total Features count"
+tests/integration/test_migrate_us2_safety.py:394:        "**Total Features**: 2\n\n| ID | Name |\n|----|------|\n"
+tests/integration/test_migrate_us2_safety.py:400:        "**Total Features**: 2\n\n| ID | Name |\n|----|------|\n"
+tests/integration/test_migrate_us2_safety.py:424:    assert "**Total Features**: 3" in merged
+[hits] 9
+
+## F-11 wording: 'four legacy / four enumerated' claims
+$ grep -rniE "four (legacy|enumerated|removed-product)|四类 legacy" tests/ docs/ --include="*.py" --include="*.md" --exclude-dir=138-agent-support-rebalance --exclude-dir=history
+tests/contract/test_legacy_asset_cleanup_contract.py:3:Feature 138 clauses C-34..C-38 and FR-005: four enumerated legacy candidate kinds,
+tests/contract/test_legacy_asset_cleanup_contract.py:352:    # candidate paths outside the four enumerated categories must not be reported
+[hits] 2
+
+## F-12 wording: migrate docs/template legacy-cleanup surfaces
+$ grep -rnE "obsolete residue|legacy|claudeignore|copilotignore|legacy-preserved" docs/reference/commands/migrate.md templates/commands/migrate.md tests/contract/test_migrate_distribution_assembly.py
+docs/reference/commands/migrate.md:6:One-shot convergence after `specify install` + `specify init`: compares a workspace against the assets of the currently installed CLI, reports every difference (dry-run, the default), and with `--apply` converges the workspace — obsolete residue is archived (recoverable), missing assets are written, edited framework files are replaced with the old content archived first, anchor-layout drift is relocated or merged, and legacy runtime stores are relocated byte-identically into their new top-level `.specify/<store>/` roots. Every destructive step is archive-first and recorded in the run receipt, so `--apply` is the single write authorization and executes in both interactive and non-interactive environments. The command performs neither install nor init.
+docs/reference/commands/migrate.md:52:Archive-not-delete: the original object is copied into the run's archive before any new content lands, and the legacy copy is removed only after its archive copy is verified, so every destructive step is recoverable. Recovery follows the receipt's `recover` field. An interrupted apply leaves a `status=running` receipt (or `aborted` after a store-layout failure); the next run reports the interrupted stage and continues from that receipt's own records without moving the same object twice. A dry-run writes no receipt file — its receipt body travels in the stdout envelope only.
+docs/reference/commands/migrate.md:58:The `anchor-layout` dimension compares the legacy anchors (`{features,constitution,glossary,register,tools}.md` kept inside the retired store container — see the framework-map tombstone row) with their current location (`.specify/<anchor>.md`) and never silently picks a winner:
+docs/reference/commands/migrate.md:62:| only the legacy anchor exists | relocate it, archive-first |
+docs/reference/commands/migrate.md:63:| the current location holds the packaged placeholder | archive the placeholder and install the legacy real content |
+docs/reference/commands/migrate.md:64:| only the legacy anchor is a placeholder | archive the legacy placeholder; the current file stays |
+docs/reference/commands/migrate.md:65:| both sides are byte-identical | archive the legacy duplicate |
+docs/reference/commands/migrate.md:66:| both sides hold real content | merge: `features.md` unions table rows by feature ID with the current row winning on duplicates and legacy-only rows appended; other anchors keep the current file and append the legacy content under a fixed merge marker |
+docs/reference/commands/migrate.md:77:| legacy content only | `archive` / `relocate`: the `entries[]` manifest (relpath, class, digest, from→to, status) is written to the run receipt before the first move, then every entry moves byte-identically; recovery is the reverse move of every `moved` row |
+[hits] 9

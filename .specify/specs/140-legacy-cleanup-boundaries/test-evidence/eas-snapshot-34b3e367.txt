@@ -1,0 +1,25 @@
+# Expected Artifact Set snapshot — 140-legacy-cleanup-boundaries (2026-12-25)
+member_count=18
+list_sha256=34b3e3674ad49789033e510379905d92bde0bc85e97bc9cb0d0ebe5009d86455
+declaration_form=standard
+lifecycle_target=present
+
+member | category | action
+.specify/features.md | lifecycle-target | modify
+.specify/features/140-legacy-cleanup-boundaries.md | lifecycle-target | modify
+.specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-candidate-boundaries.contract.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-disposal-and-prune.contract.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/contracts/legacy-guards-and-sync.contract.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/data-model.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/feature-ref.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/plan.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/quickstart.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/research.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/tasks.md | standard-spec-stage | create
+.specify/specs/140-legacy-cleanup-boundaries/verification.md | standard-spec-stage | create
+docs/reference/commands/migrate.md | feature-delivery | modify
+src/specify_cli/__init__.py | feature-delivery | modify
+tests/contract/test_legacy_asset_cleanup_contract.py | pinned-test | modify
+tests/contract/test_legacy_cleanup_boundaries_contract.py | pinned-test | create
+tests/contract/test_legacy_cleanup_single_source_guard_contract.py | pinned-test | create
+tests/fixtures/ai_tools_support.py | feature-delivery | modify

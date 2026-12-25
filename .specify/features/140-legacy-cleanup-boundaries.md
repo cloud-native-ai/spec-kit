@@ -3,9 +3,9 @@
 **Feature ID**: 140
 **Name**: Legacy Cleanup Boundaries（遗留清理边界补齐）
 **Description**: 补齐 Feature 138 之后已移除产品（claude / copilot / opencode）遗留物清理的四类边界缺口：未登记/旧式分发的 removed-product agent 残留（仅框架可证明归属的两类——旧式 symlink 分发目标落在 `.specify/agents/` 内、名册 slug 命中的未登记框架模板渲染文件；manifest 哈希不符、自定义 slug、非普通形态保留上报）、清理后空目录自底向上安全 prune（含 `.claude` / `.github` / `.opencode` removed 产品根，不越过项目根；显式取代 138 FR-005 的不删目录限制）、旧版 `.claudeignore` 历史两版摘要集合、`.copilotignore` 历史两版摘要门控与普通文件形态兼容别名内容门控（四条指令别名字节等于 `.specify/instructions.md` 才清理；三组 skills 别名非 symlink 形态保留）。保持单一决策函数同源、闭集 kind/reason 与字面量授权区单一 owner、init 删除 / migrate dry-run 零写入 / apply archive-first / 幂等、用户内容零触碰与历史 dated 记录只读。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-25
-**Last Updated**: 2026-12-25（requirements 落盘：FR-001…FR-024 / SC-001…SC-010 / A-01…A-15 / RS-001…RS-004 / EP-001…EP-006；闭集 kind 七值（既有四 + `removed-legacy-agent-symlink` / `removed-unregistered-agent-render` / `removed-compat-alias-file`）、reason 五值（既有四 + `unregistered-agent-slug`）、28 项框架模板 slug 名册 dated 快照与四摘要历史核验；空目录 prune 规则与 138 FR-005 显式取代边界；`**Input**` 逐字承载 100 chars / 202 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`；`validate-requirements.py` status ok 0 error / 0 warning（403 行 / 34 definition rows / 0 shared strings）；`flow-class-check.py --action lookup` execution / - / source=declaration；`pre-analyze-check.py --stage requirements` pass（0 error / 0 advisory）；`decomposition-check.py --mode plan` proceed（fr_count=24）；`overlap-check.py` clear；E3 `not-run-docs-only`；Total Features 133 → 134；既有 138/139/114 等行状态未动；`PLAN-EDIT: none`）
+**Last Updated**: 2026-12-25（plan 落盘：plan.md / research.md / data-model.md / 3 contracts C-01…C-36 / quickstart.md / feature-ref.md；EAS 18 成员；Fact Impact Sweep F-1…F-12（affected: 3 unique paths / 8 fact classes）；同作者审计 A/B；overlap 28 条裁决；确定性门；两载体 Draft → Planned、Total Features 保持 134；PLAN-EDIT: plan-owned 新建（正常））2026-12-25（requirements 落盘：FR-001…FR-024 / SC-001…SC-010 / A-01…A-15 / RS-001…RS-004 / EP-001…EP-006；闭集 kind 七值（既有四 + `removed-legacy-agent-symlink` / `removed-unregistered-agent-render` / `removed-compat-alias-file`）、reason 五值（既有四 + `unregistered-agent-slug`）、28 项框架模板 slug 名册 dated 快照与四摘要历史核验；空目录 prune 规则与 138 FR-005 显式取代边界；`**Input**` 逐字承载 100 chars / 202 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf`；`validate-requirements.py` status ok 0 error / 0 warning（403 行 / 34 definition rows / 0 shared strings）；`flow-class-check.py --action lookup` execution / - / source=declaration；`pre-analyze-check.py --stage requirements` pass（0 error / 0 advisory）；`decomposition-check.py --mode plan` proceed（fr_count=24）；`overlap-check.py` clear；E3 `not-run-docs-only`；Total Features 133 → 134；既有 138/139/114 等行状态未动；`PLAN-EDIT: none`）
 
 **Readers**: spec-kit 维护者、框架代理与贡献者（需要核定遗留清理边界闭集、实现/评审相应代码与测试者）、以及需要核对 Feature 140 的清理边界、138 FR-005 取代关系与阶段证据的下游项目读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` 的全局基准读者判定。
 **Reading scenario**: 当需要核对 Feature 140 的四类清理边界、闭集 kind/reason 与判定优先级、名册/摘要单一来源、空目录 prune 边界、138 FR-005 取代声明、生命周期状态或 requirements 阶段证据时打开本文档。
@@ -41,8 +41,8 @@ Requirements 阶段（2026-12-25，无人值守自裁决；线 `140-legacy-clean
 
 ## Planned Delivery
 
-- **Expected artifact set**: 待 plan 阶段落定（plan-owned；本阶段不复制或预填）
-- **Fact impact sweep**: 待 plan 阶段落定（plan-owned；本阶段不复制或预填）
+- **Expected artifact set**: `.specify/specs/140-legacy-cleanup-boundaries/plan.md` § `### Expected Artifact Set` — form `standard`
+- **Fact impact sweep**: `.specify/specs/140-legacy-cleanup-boundaries/plan.md` § `## Fact Impact Sweep` — `affected: 3 unique paths / 8 fact classes`
 
 ## Implementation Notes
 
@@ -76,3 +76,4 @@ Requirements 阶段（2026-12-25，无人值守自裁决；线 `140-legacy-clean
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-25 | requirements | Draft | FR-001…FR-024 / SC-001…SC-010 / A-01…A-15 / RS-001…RS-004 / EP-001…EP-006；`**Input**` 100 chars / 202 bytes / SHA-256 `94348a69…`；validator ok 0/0（403 行 / 34 definition rows / 0 shared strings）；flow-class execution / - / source=declaration；pre-analyze --stage requirements pass（0 error / 0 advisory）；decomposition --mode plan proceed（fr=24）；overlap clear；E3 not-run-docs-only；Total Features 133 → 134；既有行状态未动；`PLAN-EDIT: none` |
+| 2026-12-25 | plan | Planned | 设计 bundle 落盘：`plan.md`（26 Pass Constitution Check；6 条 Decision Tensions T-001…T-006；EAS 18 成员；Fact Impact Sweep F-1…F-12；EP-001…EP-006）+ `research.md`（M-01…M-16 / R-01…R-12）+ `data-model.md`（E-01…E-12 / I-01…I-16 / V-01…V-20）+ 3 contracts 36 条款 C-01…C-36 + `quickstart.md`（S-1…S-10）+ `feature-ref.md`；同作者审计 A/B；overlap 28 条裁决；确定性门全绿；两载体 Draft → Planned、Total Features 保持 134；`PLAN-EDIT: plan-owned 新建（正常）` |

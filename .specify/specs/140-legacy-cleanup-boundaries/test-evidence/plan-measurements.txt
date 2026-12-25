@@ -1,0 +1,21 @@
+# Plan-stage measurements — 140-legacy-cleanup-boundaries (2026-12-25)
+worktree=/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+branch=140-legacy-cleanup-boundaries
+base_commit=4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+stage_head=c7704120da653a648f7f49ef4bb4f2aa066c1bfe
+src_specify_cli_init_lines=6762
+src_specify_cli_init_bytes=258788
+docs_migrate_reference_lines=98
+test_legacy_contract_lines=691
+test_cleanup_obsolete_lines=219
+test_migrate_engine_lines=289
+test_migrate_planner_lines=372
+test_migrate_distribution_lines=165
+test_agent_support_lines=1026
+fixture_ai_tools_lines=396
+quickstart_scenarios=10
+fact_impact_affected_unique_paths=3
+fact_impact_affected_fact_classes=8
+overlap_checked_specs=122
+overlap_current_paths=2
+overlap_rows=28
