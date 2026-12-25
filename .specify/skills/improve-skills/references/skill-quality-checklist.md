@@ -9,6 +9,7 @@ Use this checklist when improving a Skill after a real execution. The focus is e
 - The resolved canonical SKILL.md was re-read before editing if recent edits, formatters, or refresh scripts may have changed it.
 - User feedback, corrections, and requested behavior changes are captured.
 - Tool failures, test failures, terminal errors, or validation gaps are captured when relevant.
+- Host-resource signals from the execution window are captured when relevant: OOM/kill messages, process or tab/window counts, memory pressure or RSS trends, disk growth, rate limits (429), timeouts, and user reports about resource consumption.
 - Changed files and manual fixes from the execution are reviewed, with generated manifests separated from hand-edited Skill files.
 - Timestamp-only generated manifest diffs are identified as validation churn, not behavior change.
 - Facts are separated from assumptions or general preferences.
@@ -18,7 +19,8 @@ Use this checklist when improving a Skill after a real execution. The focus is e
 - Each issue has an observed symptom.
 - Each issue has a likely cause in the current Skill instructions or resources.
 - Each issue has a desired next-run behavior.
-- Issues are grouped by failure mode: trigger/discovery, scope inference, missing context, wrong tool choice, unsafe step, unclear output, validation gap, constraint non-compliance, or resource/reference issue.
+- Issues are grouped by failure mode: trigger/discovery, scope inference, missing context, wrong tool choice, unsafe step, unclear output, validation gap, constraint non-compliance, resource/reference issue, or **resource footprint / host exhaustion** (leak, unbounded accumulation, missing bound, missing reclaim or observability — see [resource-efficiency-lens.md](./resource-efficiency-lens.md)).
+- The step-2 research note answers the lens's six questions (consumption / release / accumulation / bound / observability / cheaper path) and records the leave-check answer, or records that the lens does not apply.
 - Before any observation is labeled a pitfall or recorded into memory / agent guides / references, it passes the misuse-vs-pitfall reflection gate (expected behavior under a wrong method is not a pitfall; see loop-playbook `### Misuse-vs-pitfall reflection gate`).
 - Wrong-method observations are fixed as explicit method-selection decision branches (intent → correct tool/flag/entry point), optionally with a one-line misuse guard — never as pitfall entries blaming the tool for its designed behavior.
 - One-off environment noise is excluded unless the Skill should handle it in future runs; successful fallback warnings are tracked as validation notes, not root causes.
@@ -40,6 +42,18 @@ Use this checklist when improving a Skill after a real execution. The focus is e
 - Repeated manual checks become checklist items or deterministic scripts when useful.
 - Broad principle-only changes are avoided unless supported by execution evidence.
 - Detailed lessons are distilled into reusable guidance rather than copied as raw logs.
+- Resource remediation lands as a deterministic mechanism (ledger, budget + refusal, reclaim, reuse, status) in the target's scripts — never as advice prose the executor must remember.
+
+## Resource Footprint and Efficiency
+
+- Each resource the Skill consumes has a named release path that survives failure/abort (`finally`/trap/timeout), or the boundedness is recorded as intentional.
+- Cross-run accumulation is classified: bounded per-run cost vs unbounded growth (the OOM class).
+- A bound exists (cap/budget/timeout/batch size/concurrency) and reaching it produces an explicit refusal with an actionable exit code (and a reason-required override where legitimate).
+- A cheaper path was checked before adding a mechanism: reuse before create, request-level API over UI automation, incremental over full re-scan, batch over per-item.
+- Consumption is observable (read-only status/counts/verdict) without blocking when the channel is down.
+- The target's L1 carries the obligation line and an acceptance condition naming the lifecycle; the mechanism lives in its scripts, not in SKILL.md prose.
+- Before/after counts are quoted from the host, or runtime validation is explicitly deferred; a bounded flow was checked as the reverse case.
+- Ownership boundary holds: reclaim closes only what the Skill created; user windows/processes/files are never closed, killed or deleted as a shortcut.
 
 ## Frontmatter
 

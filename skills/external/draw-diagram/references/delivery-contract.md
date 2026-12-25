@@ -22,6 +22,7 @@
 - 分工边界：该表只管**页面骨架**（背景、卡片、标题、正文、图框、复现性附录、暗色模式、打印）；**图表内部**的样式（d3 的 `.axis` / `.tooltip`、ECharts 的 option 配色等）归各引擎自己，写在该表之后即可，MUST NOT 反向覆盖骨架的排版变量。
 - 该文件头部的注释即**期望的页面结构**：类名可省略，只写语义标签（`main` / `h1` / `figure` + `figcaption` / `section` / `details`）也有完整样式 —— 没有模板的引擎据此组装即可，不必自带 `template.html`。
 - 交付的图片**默认保持原尺寸、溢出时横向滚动**，不等比缩小（把 760px 的图压到手机宽度，图上文字会小到不可读，与「尺寸以能读清正文文字为准」冲突）；确需缩小时（小图、缩略图）给 `figure` 加 `class="fit"`。
+- **容器随图选型（宽图必须全宽承载）**：图固有宽超过卡片限宽（`--measure`）时，MUST 给图框 `figure` 加 `class="wide"`（样式表已提供：图框突破卡片铺满视口、初始视口锚定左端）；MUST NOT 把宽图塞进窄卡片再靠长距离滚动补救。溢出滚动容器内的居中只允许 **flex 容器 + `margin-inline:auto`**（flex 的 auto margin 溢出时归 0，左端保持可达）或 `safe center`；block 布局上的裸 `auto`/`center` 会把左半截推出 `scrollLeft` 可达范围，属硬缺陷。交付前跑 `scripts/check-delivery-container.py` 核验（D6 #17）。
 
 ## D2 源文件与渲染图一并保留（分包归位见 D8）
 
@@ -104,6 +105,7 @@ HTML 说明文字讲的是**系统本身**，不是**这张图**：
 | 14 | **仅交互交付**：逐声明 form 复现一次「输入 → 可见变化」通过，或注明以代码证据口径替代（判据 owner：`semantic-model.md` § 交互语义与验收；交付侧义务见 D7.3） |
 | 15 | **视觉编码**：`encoding_plan` 所有条目被图例逐项覆盖；图例内嵌于源或同 figure 的 `legend.svg` 在盘且真实可见，语义色 ≤5；校验报告通过 [legend-mechanism.md](./legend-mechanism.md) |
 | 16 | **交付物干净（D8/D5）**：交付 HTML 与图内标签零过程信息（裁决过程/维护注记/待决事项/验收记录）；交付目录根只含 HTML+渲染图+图例+manifest+（交互时）vendor/数据文件；源码、LDM/冻结记录、验收报告、复现与说明文档全部在源码包 |
+| 17 | **容器适配**：`scripts/check-delivery-container.py --html <交付HTML>` 退出 0 —— 内联样式无「溢出不可达」居中（裸 auto/center 作用于原尺寸图片）、宽图 figure 带 `wide` 全宽承载、图片相对路径在盘（D1 容器条款） |
 
 ## D7 交互式网页交付（`interactivity_intent.level ≠ none` 时适用）
 

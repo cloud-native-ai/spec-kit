@@ -164,18 +164,31 @@ code, pre, kbd {
 figure.diagram, figure:has(> img), figure:has(> svg) {
   margin: 1.5em 0;
   overflow-x: auto;
+  /* flex 容器：img 的 auto margin 只吸收正剩余空间，溢出时归 0（左端可达），见下方注释 */
+  display: flex;
+  flex-direction: column;
 }
 
 /* 交付的图片（PNG/SVG 文件）带固有像素尺寸：**保持原尺寸、溢出时横向滚动**。
    等比缩小到手机宽度会把图上文字压到 ~5px，等于不可读 —— 宁可滚动。
    确需缩小时（小图、缩略图）给 figure 加 class="fit"。
-   居中用 margin-inline:auto 而非 text-align:center：后者在内容溢出时
-   会把左半截推到滚动可达范围之外（负向 scrollLeft 不存在）。 */
-figure img { display: block; max-width: none; margin-inline: auto; }
+   居中用 flex 容器 + img margin-inline:auto 实现「safe center」语义：
+   flex 布局规范规定 auto margin 只吸收**正**剩余空间，溢出时归 0（起始对齐、左端可达）；
+   而 block 布局的 margin:auto 在溢出时会把负剩余空间塞进起始侧（CSS 2.1 §10.3.3），
+   左半截落在 scrollLeft 可达范围之外——这是实测缺陷，禁止退回 block+auto/center。 */
+figure img { display: block; max-width: none; margin-inline: auto; flex-shrink: 0; }
 figure.fit img { max-width: 100%; }
 
 /* 内联 SVG（脚本渲染的响应式图表）按容器缩放是它的设计意图，保持 */
-figure svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+figure svg { display: block; max-width: 100%; height: auto; margin-inline: auto; flex-shrink: 0; }
+
+/* 宽图承载（D1 容器条款）：图固有宽 > 卡片限宽时给 figure 加 class="wide" ——
+   图框突破卡片宽度限制铺满视口（留页面边距），滚动距离最短、初始视口锚定左端。
+   页面骨架仍是卡片；只有图框全宽，正文说明不受影响。 */
+figure.wide {
+  width: calc(100vw - 2 * clamp(12px, 4vw, 32px));
+  margin-left: calc(50% - 50vw + clamp(12px, 4vw, 32px));
+}
 
 figcaption {
   margin-top: .8em;

@@ -1,0 +1,3521 @@
+{
+  "projectProfile": {
+    "schemaVersion": 1,
+    "kind": "project-profile",
+    "status": "ok",
+    "repoRoot": ".",
+    "filters": {
+      "ignorePatterns": [],
+      "ignoredCount": 0,
+      "ignoredSample": []
+    },
+    "projectInfo": {
+      "name": "🌱 Spec Kit",
+      "description": "",
+      "readmeTitle": "🌱 Spec Kit",
+      "evidence": [
+        "README.md:h1"
+      ],
+      "primaryLanguages": [
+        {
+          "language": "python",
+          "sourceFiles": 469,
+          "testFiles": 812
+        },
+        {
+          "language": "javascript",
+          "sourceFiles": 160,
+          "testFiles": 14
+        },
+        {
+          "language": "typescript",
+          "sourceFiles": 0,
+          "testFiles": 1
+        }
+      ],
+      "frameworks": [],
+      "sourceFiles": 629,
+      "testFiles": 827,
+      "measuredSourceLines": null,
+      "sourceLineStatus": "skipped",
+      "sourceLineMethod": "not measured by default; use --measure-source-lines to count tracked readable primary source files only",
+      "sourceRoots": [
+        {
+          "path": ".specify",
+          "files": 366
+        },
+        {
+          "path": "scripts",
+          "files": 132
+        },
+        {
+          "path": "skills",
+          "files": 128
+        },
+        {
+          "path": "src",
+          "files": 3
+        }
+      ],
+      "entryCandidates": [
+        {
+          "path": ".specify/archive/migrate/20261125T063252Z-85acd362/scripts/js/better-harness/session-analysis/index.mjs",
+          "language": "javascript",
+          "score": 65
+        },
+        {
+          "path": ".specify/scripts/js/better-harness/agent-customize/index.mjs",
+          "language": "javascript",
+          "score": 65
+        },
+        {
+          "path": ".specify/scripts/js/better-harness/agent-customize/providers/index.mjs",
+          "language": "javascript",
+          "score": 65
+        },
+        {
+          "path": ".specify/scripts/js/better-harness/agent-lint/index.mjs",
+          "language": "javascript",
+          "score": 65
+        },
+        {
+          "path": ".specify/scripts/js/better-harness/coding-agent-practices/asset-eval/index.mjs",
+          "language": "javascript",
+          "score": 65
+        }
+      ],
+      "manifests": [
+        {
+          "path": ".specify/scripts/js/better-harness/package.json",
+          "kind": "node",
+          "scripts": []
+        },
+        {
+          "path": ".specify/skills/database-utils/requirements.txt",
+          "kind": "python",
+          "scripts": []
+        },
+        {
+          "path": ".specify/skills/document-utils/requirements.txt",
+          "kind": "python",
+          "scripts": []
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+          "kind": "node",
+          "scripts": [
+            "build",
+            "start"
+          ]
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/mermaid/server/package.json",
+          "kind": "node",
+          "scripts": [
+            "start"
+          ]
+        },
+        {
+          "path": "pyproject.toml",
+          "kind": "toml",
+          "scripts": []
+        },
+        {
+          "path": "scripts/js/better-harness/package.json",
+          "kind": "node",
+          "scripts": []
+        },
+        {
+          "path": "skills/external/database-utils/requirements.txt",
+          "kind": "python",
+          "scripts": []
+        }
+      ]
+    },
+    "agentInstructions": {
+      "count": 1,
+      "rootCount": 1,
+      "nestedCount": 0,
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "scope": "."
+        }
+      ],
+      "status": "thin",
+      "suggestedMinimum": 3,
+      "suggestedAdditional": 2,
+      "sourceFilesPerInstruction": 629,
+      "sourceFilesUnderNestedInstructions": 0,
+      "nestedSourceFileCoveragePercent": 0,
+      "suggestedScopes": [
+        {
+          "path": ".specify/scripts",
+          "sourceFiles": 132
+        },
+        {
+          "path": ".specify/skills",
+          "sourceFiles": 128
+        },
+        {
+          "path": "skills/external",
+          "sourceFiles": 115
+        },
+        {
+          "path": ".specify/archive",
+          "sourceFiles": 106
+        },
+        {
+          "path": "scripts/js",
+          "sourceFiles": 66
+        },
+        {
+          "path": "scripts/python",
+          "sourceFiles": 66
+        },
+        {
+          "path": "skills/internal",
+          "sourceFiles": 13
+        },
+        {
+          "path": "src/specify_cli",
+          "sourceFiles": 2
+        }
+      ],
+      "reasons": [
+        "root AGENTS.md present",
+        "AGENTS.md count 1 is below suggested minimum 3 for source scale",
+        "large source tree has no nested AGENTS.md coverage"
+      ]
+    },
+    "languages": [
+      {
+        "language": "python",
+        "files": 1281,
+        "sourceFiles": 469,
+        "testFiles": 812,
+        "roots": [
+          {
+            "name": "tests/contract",
+            "count": 476
+          },
+          {
+            "name": ".specify/skills",
+            "count": 141
+          },
+          {
+            "name": "skills/external",
+            "count": 128
+          },
+          {
+            "name": "tests/integration",
+            "count": 115
+          },
+          {
+            "name": "tests/unit",
+            "count": 112
+          },
+          {
+            "name": ".specify/archive",
+            "count": 98
+          },
+          {
+            "name": ".specify/scripts",
+            "count": 66
+          },
+          {
+            "name": "scripts/python",
+            "count": 66
+          }
+        ]
+      },
+      {
+        "language": "javascript",
+        "files": 174,
+        "sourceFiles": 160,
+        "testFiles": 14,
+        "roots": [
+          {
+            "name": ".specify/scripts",
+            "count": 66
+          },
+          {
+            "name": "scripts/js",
+            "count": 66
+          },
+          {
+            "name": "tests/js",
+            "count": 14
+          },
+          {
+            "name": ".specify/skills",
+            "count": 10
+          },
+          {
+            "name": "skills/external",
+            "count": 10
+          },
+          {
+            "name": ".specify/archive",
+            "count": 8
+          }
+        ]
+      },
+      {
+        "language": "typescript",
+        "files": 1,
+        "sourceFiles": 0,
+        "testFiles": 1,
+        "roots": [
+          {
+            "name": "tests/fixtures",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "manifests": [
+      {
+        "path": ".specify/scripts/js/better-harness/package.json",
+        "kind": "node",
+        "scripts": []
+      },
+      {
+        "path": ".specify/skills/database-utils/requirements.txt",
+        "kind": "python",
+        "scripts": []
+      },
+      {
+        "path": ".specify/skills/document-utils/requirements.txt",
+        "kind": "python",
+        "scripts": []
+      },
+      {
+        "path": ".specify/skills/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+        "kind": "node",
+        "scripts": [
+          "build",
+          "start"
+        ]
+      },
+      {
+        "path": ".specify/skills/draw-diagram/references/types/mermaid/server/package.json",
+        "kind": "node",
+        "scripts": [
+          "start"
+        ]
+      },
+      {
+        "path": "pyproject.toml",
+        "kind": "toml",
+        "scripts": []
+      },
+      {
+        "path": "scripts/js/better-harness/package.json",
+        "kind": "node",
+        "scripts": []
+      },
+      {
+        "path": "skills/external/database-utils/requirements.txt",
+        "kind": "python",
+        "scripts": []
+      },
+      {
+        "path": "skills/external/document-utils/requirements.txt",
+        "kind": "python",
+        "scripts": []
+      },
+      {
+        "path": "skills/external/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+        "kind": "node",
+        "scripts": [
+          "build",
+          "start"
+        ]
+      },
+      {
+        "path": "skills/external/draw-diagram/references/types/mermaid/server/package.json",
+        "kind": "node",
+        "scripts": [
+          "start"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "sourceRoots": [
+      {
+        "path": ".specify",
+        "files": 366
+      },
+      {
+        "path": "scripts",
+        "files": 132
+      },
+      {
+        "path": "skills",
+        "files": 128
+      },
+      {
+        "path": "src",
+        "files": 3
+      }
+    ],
+    "entryCandidates": [
+      {
+        "path": ".specify/archive/migrate/20261125T063252Z-85acd362/scripts/js/better-harness/session-analysis/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/scripts/js/better-harness/agent-customize/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/scripts/js/better-harness/agent-customize/providers/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/scripts/js/better-harness/agent-lint/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/scripts/js/better-harness/coding-agent-practices/asset-eval/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/scripts/js/better-harness/session-analysis/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/skills/draw-diagram/references/types/excalidraw/scripts/server/server.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": ".specify/skills/draw-diagram/references/types/mermaid/server/server.js",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "scripts/js/better-harness/agent-customize/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "scripts/js/better-harness/agent-customize/providers/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "scripts/js/better-harness/agent-lint/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "scripts/js/better-harness/coding-agent-practices/asset-eval/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "scripts/js/better-harness/session-analysis/index.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "skills/external/draw-diagram/references/types/excalidraw/scripts/server/server.mjs",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      },
+      {
+        "path": "skills/external/draw-diagram/references/types/mermaid/server/server.js",
+        "language": "javascript",
+        "score": 65,
+        "reasons": [
+          "entrypoint naming convention"
+        ]
+      }
+    ],
+    "corePathHints": [],
+    "totals": {
+      "trackedFiles": 20417,
+      "trackedFilesBeforeFilters": 20417,
+      "sourceFiles": 629,
+      "testFiles": 827,
+      "generatedOrDependencyFiles": 80,
+      "sourceLines": null,
+      "sourceLineMeasurement": "skipped",
+      "readableSourceFiles": 0,
+      "unreadableSourceFiles": 0
+    }
+  },
+  "gitHistoryProfile": {
+    "schemaVersion": 1,
+    "kind": "git-history-profile",
+    "status": "ok",
+    "repoRoot": ".",
+    "filters": {
+      "ignorePatterns": [],
+      "ignoredCount": 0,
+      "ignoredSample": []
+    },
+    "range": {
+      "maxCommits": 500,
+      "analyzedCommits": 500,
+      "newest": "d864277",
+      "oldest": "7306db1"
+    },
+    "confidence": {
+      "confidence": "low",
+      "reasons": [
+        "history span is only 8 days",
+        "bounded at maxCommits=500"
+      ]
+    },
+    "historyWindows": [
+      {
+        "days": 30,
+        "since": "2026-11-25T02:40:16.000Z",
+        "analyzedCommits": 500,
+        "trendLabel": "recent-hotspots",
+        "interpretation": "recent window for spotting recent hotspots from bounded git history.",
+        "hotFiles": [
+          {
+            "path": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 7,
+            "added": 2550,
+            "deleted": 536,
+            "churn": 3086,
+            "lastTouched": "e080ced"
+          },
+          {
+            "path": ".specify/scripts/python/path-time-positioning.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 6,
+            "added": 1597,
+            "deleted": 378,
+            "churn": 1975,
+            "lastTouched": "ffdd34a"
+          },
+          {
+            "path": "scripts/python/path-time-positioning.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 6,
+            "added": 1597,
+            "deleted": 378,
+            "churn": 1975,
+            "lastTouched": "ffdd34a"
+          },
+          {
+            "path": ".specify/scripts/python/mieb-assessment.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 4,
+            "added": 918,
+            "deleted": 8,
+            "churn": 926,
+            "lastTouched": "53275c8"
+          },
+          {
+            "path": "scripts/python/mieb-assessment.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 4,
+            "added": 918,
+            "deleted": 8,
+            "churn": 926,
+            "lastTouched": "53275c8"
+          },
+          {
+            "path": ".specify/scripts/python/skill-delegation-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 3,
+            "added": 789,
+            "deleted": 7,
+            "churn": 796,
+            "lastTouched": "c3625cd"
+          },
+          {
+            "path": "scripts/python/skill-delegation-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 3,
+            "added": 789,
+            "deleted": 7,
+            "churn": 796,
+            "lastTouched": "c3625cd"
+          },
+          {
+            "path": ".specify/skills/sdd-loop-driver/scripts/loop-state.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 2097,
+            "deleted": 83,
+            "churn": 2180,
+            "lastTouched": "eaf7b13"
+          },
+          {
+            "path": ".specify/scripts/python/analyze-report-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 909,
+            "deleted": 1,
+            "churn": 910,
+            "lastTouched": "8005374"
+          },
+          {
+            "path": "scripts/python/analyze-report-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 909,
+            "deleted": 1,
+            "churn": 910,
+            "lastTouched": "8005374"
+          }
+        ],
+        "supportingHotFiles": [
+          {
+            "path": ".specify/features.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 64,
+            "added": 130,
+            "deleted": 123,
+            "churn": 253,
+            "lastTouched": "48ae771"
+          },
+          {
+            "path": ".specify/specs/134-skill-delegation/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 18,
+            "added": 623,
+            "deleted": 105,
+            "churn": 728,
+            "lastTouched": "f664c91"
+          },
+          {
+            "path": ".specify/specs/135-path-time-positioning/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 18,
+            "added": 583,
+            "deleted": 110,
+            "churn": 693,
+            "lastTouched": "f5f5b9a"
+          },
+          {
+            "path": ".specify/specs/133-loop-state-recovery/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 16,
+            "added": 473,
+            "deleted": 74,
+            "churn": 547,
+            "lastTouched": "39b1b71"
+          },
+          {
+            "path": ".specify/specs/130-mieb-bounded-overdelivery/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 587,
+            "deleted": 63,
+            "churn": 650,
+            "lastTouched": "e5f5f53"
+          },
+          {
+            "path": ".specify/specs/132-pinning-audit/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 438,
+            "deleted": 61,
+            "churn": 499,
+            "lastTouched": "a28241f"
+          },
+          {
+            "path": ".specify/specs/133-loop-state-recovery/verification.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 226,
+            "deleted": 6,
+            "churn": 232,
+            "lastTouched": "e080ced"
+          },
+          {
+            "path": ".specify/specs/137-file-spacetime-coordinate/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 12,
+            "added": 679,
+            "deleted": 258,
+            "churn": 937,
+            "lastTouched": "84bdbe4"
+          },
+          {
+            "path": ".specify/specs/126-analyze-report-persistence/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 12,
+            "added": 56,
+            "deleted": 53,
+            "churn": 109,
+            "lastTouched": "1c4264f"
+          },
+          {
+            "path": ".specify/specs/136-sdd-loop-efficiency/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 11,
+            "added": 500,
+            "deleted": 52,
+            "churn": 552,
+            "lastTouched": "e7bdadb"
+          }
+        ],
+        "hotPaths": [
+          {
+            "path": "scripts/python",
+            "commits": 20
+          },
+          {
+            "path": ".specify/scripts",
+            "commits": 18
+          },
+          {
+            "path": "skills/external",
+            "commits": 9
+          },
+          {
+            "path": ".specify/skills",
+            "commits": 4
+          }
+        ]
+      },
+      {
+        "days": 90,
+        "since": "2026-09-26T02:40:16.000Z",
+        "analyzedCommits": 500,
+        "trendLabel": "sustained-hotspots",
+        "interpretation": "sustained window for spotting sustained hotspots from bounded git history.",
+        "hotFiles": [
+          {
+            "path": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 7,
+            "added": 2550,
+            "deleted": 536,
+            "churn": 3086,
+            "lastTouched": "e080ced"
+          },
+          {
+            "path": ".specify/scripts/python/path-time-positioning.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 6,
+            "added": 1597,
+            "deleted": 378,
+            "churn": 1975,
+            "lastTouched": "ffdd34a"
+          },
+          {
+            "path": "scripts/python/path-time-positioning.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 6,
+            "added": 1597,
+            "deleted": 378,
+            "churn": 1975,
+            "lastTouched": "ffdd34a"
+          },
+          {
+            "path": ".specify/scripts/python/mieb-assessment.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 4,
+            "added": 918,
+            "deleted": 8,
+            "churn": 926,
+            "lastTouched": "53275c8"
+          },
+          {
+            "path": "scripts/python/mieb-assessment.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 4,
+            "added": 918,
+            "deleted": 8,
+            "churn": 926,
+            "lastTouched": "53275c8"
+          },
+          {
+            "path": ".specify/scripts/python/skill-delegation-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 3,
+            "added": 789,
+            "deleted": 7,
+            "churn": 796,
+            "lastTouched": "c3625cd"
+          },
+          {
+            "path": "scripts/python/skill-delegation-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 3,
+            "added": 789,
+            "deleted": 7,
+            "churn": 796,
+            "lastTouched": "c3625cd"
+          },
+          {
+            "path": ".specify/skills/sdd-loop-driver/scripts/loop-state.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 2097,
+            "deleted": 83,
+            "churn": 2180,
+            "lastTouched": "eaf7b13"
+          },
+          {
+            "path": ".specify/scripts/python/analyze-report-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 909,
+            "deleted": 1,
+            "churn": 910,
+            "lastTouched": "8005374"
+          },
+          {
+            "path": "scripts/python/analyze-report-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 909,
+            "deleted": 1,
+            "churn": 910,
+            "lastTouched": "8005374"
+          }
+        ],
+        "supportingHotFiles": [
+          {
+            "path": ".specify/features.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 64,
+            "added": 130,
+            "deleted": 123,
+            "churn": 253,
+            "lastTouched": "48ae771"
+          },
+          {
+            "path": ".specify/specs/134-skill-delegation/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 18,
+            "added": 623,
+            "deleted": 105,
+            "churn": 728,
+            "lastTouched": "f664c91"
+          },
+          {
+            "path": ".specify/specs/135-path-time-positioning/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 18,
+            "added": 583,
+            "deleted": 110,
+            "churn": 693,
+            "lastTouched": "f5f5b9a"
+          },
+          {
+            "path": ".specify/specs/133-loop-state-recovery/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 16,
+            "added": 473,
+            "deleted": 74,
+            "churn": 547,
+            "lastTouched": "39b1b71"
+          },
+          {
+            "path": ".specify/specs/130-mieb-bounded-overdelivery/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 587,
+            "deleted": 63,
+            "churn": 650,
+            "lastTouched": "e5f5f53"
+          },
+          {
+            "path": ".specify/specs/132-pinning-audit/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 438,
+            "deleted": 61,
+            "churn": 499,
+            "lastTouched": "a28241f"
+          },
+          {
+            "path": ".specify/specs/133-loop-state-recovery/verification.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 226,
+            "deleted": 6,
+            "churn": 232,
+            "lastTouched": "e080ced"
+          },
+          {
+            "path": ".specify/specs/137-file-spacetime-coordinate/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 12,
+            "added": 679,
+            "deleted": 258,
+            "churn": 937,
+            "lastTouched": "84bdbe4"
+          },
+          {
+            "path": ".specify/specs/126-analyze-report-persistence/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 12,
+            "added": 56,
+            "deleted": 53,
+            "churn": 109,
+            "lastTouched": "1c4264f"
+          },
+          {
+            "path": ".specify/specs/136-sdd-loop-efficiency/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 11,
+            "added": 500,
+            "deleted": 52,
+            "churn": 552,
+            "lastTouched": "e7bdadb"
+          }
+        ],
+        "hotPaths": [
+          {
+            "path": "scripts/python",
+            "commits": 20
+          },
+          {
+            "path": ".specify/scripts",
+            "commits": 18
+          },
+          {
+            "path": "skills/external",
+            "commits": 9
+          },
+          {
+            "path": ".specify/skills",
+            "commits": 4
+          }
+        ]
+      },
+      {
+        "days": 180,
+        "since": "2026-06-28T02:40:16.000Z",
+        "analyzedCommits": 500,
+        "trendLabel": "legacy-or-long-range-hotspots",
+        "interpretation": "long-range window for spotting legacy or long range hotspots from bounded git history.",
+        "hotFiles": [
+          {
+            "path": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 7,
+            "added": 2550,
+            "deleted": 536,
+            "churn": 3086,
+            "lastTouched": "e080ced"
+          },
+          {
+            "path": ".specify/scripts/python/path-time-positioning.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 6,
+            "added": 1597,
+            "deleted": 378,
+            "churn": 1975,
+            "lastTouched": "ffdd34a"
+          },
+          {
+            "path": "scripts/python/path-time-positioning.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 6,
+            "added": 1597,
+            "deleted": 378,
+            "churn": 1975,
+            "lastTouched": "ffdd34a"
+          },
+          {
+            "path": ".specify/scripts/python/mieb-assessment.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 4,
+            "added": 918,
+            "deleted": 8,
+            "churn": 926,
+            "lastTouched": "53275c8"
+          },
+          {
+            "path": "scripts/python/mieb-assessment.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 4,
+            "added": 918,
+            "deleted": 8,
+            "churn": 926,
+            "lastTouched": "53275c8"
+          },
+          {
+            "path": ".specify/scripts/python/skill-delegation-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 3,
+            "added": 789,
+            "deleted": 7,
+            "churn": 796,
+            "lastTouched": "c3625cd"
+          },
+          {
+            "path": "scripts/python/skill-delegation-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 3,
+            "added": 789,
+            "deleted": 7,
+            "churn": 796,
+            "lastTouched": "c3625cd"
+          },
+          {
+            "path": ".specify/skills/sdd-loop-driver/scripts/loop-state.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 2097,
+            "deleted": 83,
+            "churn": 2180,
+            "lastTouched": "eaf7b13"
+          },
+          {
+            "path": ".specify/scripts/python/analyze-report-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 909,
+            "deleted": 1,
+            "churn": 910,
+            "lastTouched": "8005374"
+          },
+          {
+            "path": "scripts/python/analyze-report-check.py",
+            "language": "python",
+            "role": "source",
+            "supporting": false,
+            "commits": 2,
+            "added": 909,
+            "deleted": 1,
+            "churn": 910,
+            "lastTouched": "8005374"
+          }
+        ],
+        "supportingHotFiles": [
+          {
+            "path": ".specify/features.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 64,
+            "added": 130,
+            "deleted": 123,
+            "churn": 253,
+            "lastTouched": "48ae771"
+          },
+          {
+            "path": ".specify/specs/134-skill-delegation/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 18,
+            "added": 623,
+            "deleted": 105,
+            "churn": 728,
+            "lastTouched": "f664c91"
+          },
+          {
+            "path": ".specify/specs/135-path-time-positioning/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 18,
+            "added": 583,
+            "deleted": 110,
+            "churn": 693,
+            "lastTouched": "f5f5b9a"
+          },
+          {
+            "path": ".specify/specs/133-loop-state-recovery/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 16,
+            "added": 473,
+            "deleted": 74,
+            "churn": 547,
+            "lastTouched": "39b1b71"
+          },
+          {
+            "path": ".specify/specs/130-mieb-bounded-overdelivery/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 587,
+            "deleted": 63,
+            "churn": 650,
+            "lastTouched": "e5f5f53"
+          },
+          {
+            "path": ".specify/specs/132-pinning-audit/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 438,
+            "deleted": 61,
+            "churn": 499,
+            "lastTouched": "a28241f"
+          },
+          {
+            "path": ".specify/specs/133-loop-state-recovery/verification.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 13,
+            "added": 226,
+            "deleted": 6,
+            "churn": 232,
+            "lastTouched": "e080ced"
+          },
+          {
+            "path": ".specify/specs/137-file-spacetime-coordinate/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 12,
+            "added": 679,
+            "deleted": 258,
+            "churn": 937,
+            "lastTouched": "84bdbe4"
+          },
+          {
+            "path": ".specify/specs/126-analyze-report-persistence/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 12,
+            "added": 56,
+            "deleted": 53,
+            "churn": 109,
+            "lastTouched": "1c4264f"
+          },
+          {
+            "path": ".specify/specs/136-sdd-loop-efficiency/tasks.md",
+            "language": null,
+            "role": "documentation",
+            "supporting": true,
+            "commits": 11,
+            "added": 500,
+            "deleted": 52,
+            "churn": 552,
+            "lastTouched": "e7bdadb"
+          }
+        ],
+        "hotPaths": [
+          {
+            "path": "scripts/python",
+            "commits": 20
+          },
+          {
+            "path": ".specify/scripts",
+            "commits": 18
+          },
+          {
+            "path": "skills/external",
+            "commits": 9
+          },
+          {
+            "path": ".specify/skills",
+            "commits": 4
+          }
+        ]
+      }
+    ],
+    "languageTouchCounts": [
+      {
+        "language": "python",
+        "touches": 53
+      }
+    ],
+    "hotFiles": [
+      {
+        "path": "skills/external/sdd-loop-driver/scripts/loop-state.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 7,
+        "added": 2550,
+        "deleted": 536,
+        "churn": 3086,
+        "lastTouched": "e080ced"
+      },
+      {
+        "path": ".specify/scripts/python/path-time-positioning.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 6,
+        "added": 1597,
+        "deleted": 378,
+        "churn": 1975,
+        "lastTouched": "ffdd34a"
+      },
+      {
+        "path": "scripts/python/path-time-positioning.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 6,
+        "added": 1597,
+        "deleted": 378,
+        "churn": 1975,
+        "lastTouched": "ffdd34a"
+      },
+      {
+        "path": ".specify/scripts/python/mieb-assessment.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 4,
+        "added": 918,
+        "deleted": 8,
+        "churn": 926,
+        "lastTouched": "53275c8"
+      },
+      {
+        "path": "scripts/python/mieb-assessment.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 4,
+        "added": 918,
+        "deleted": 8,
+        "churn": 926,
+        "lastTouched": "53275c8"
+      },
+      {
+        "path": ".specify/scripts/python/skill-delegation-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 3,
+        "added": 789,
+        "deleted": 7,
+        "churn": 796,
+        "lastTouched": "c3625cd"
+      },
+      {
+        "path": "scripts/python/skill-delegation-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 3,
+        "added": 789,
+        "deleted": 7,
+        "churn": 796,
+        "lastTouched": "c3625cd"
+      },
+      {
+        "path": ".specify/skills/sdd-loop-driver/scripts/loop-state.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 2,
+        "added": 2097,
+        "deleted": 83,
+        "churn": 2180,
+        "lastTouched": "eaf7b13"
+      },
+      {
+        "path": ".specify/scripts/python/analyze-report-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 2,
+        "added": 909,
+        "deleted": 1,
+        "churn": 910,
+        "lastTouched": "8005374"
+      },
+      {
+        "path": "scripts/python/analyze-report-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 2,
+        "added": 909,
+        "deleted": 1,
+        "churn": 910,
+        "lastTouched": "8005374"
+      },
+      {
+        "path": "scripts/python/structure-review-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 2,
+        "added": 827,
+        "deleted": 3,
+        "churn": 830,
+        "lastTouched": "18c8972"
+      },
+      {
+        "path": "scripts/python/feedback-utils.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 2,
+        "added": 98,
+        "deleted": 7,
+        "churn": 105,
+        "lastTouched": "2543663"
+      },
+      {
+        "path": ".specify/scripts/python/pin-audit.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 841,
+        "deleted": 0,
+        "churn": 841,
+        "lastTouched": "4782214"
+      },
+      {
+        "path": "scripts/python/pin-audit.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 841,
+        "deleted": 0,
+        "churn": 841,
+        "lastTouched": "f844956"
+      },
+      {
+        "path": ".specify/scripts/python/structure-review-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 824,
+        "deleted": 0,
+        "churn": 824,
+        "lastTouched": "6cf7831"
+      },
+      {
+        "path": ".specify/skills/improve-skills/scripts/test_redline_check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 183,
+        "deleted": 0,
+        "churn": 183,
+        "lastTouched": "6702eef"
+      },
+      {
+        "path": "skills/external/improve-skills/scripts/test_redline_check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 183,
+        "deleted": 0,
+        "churn": 183,
+        "lastTouched": "6702eef"
+      },
+      {
+        "path": ".specify/skills/improve-skills/scripts/redline-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 89,
+        "deleted": 19,
+        "churn": 108,
+        "lastTouched": "6702eef"
+      },
+      {
+        "path": "skills/external/improve-skills/scripts/redline-check.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 89,
+        "deleted": 19,
+        "churn": 108,
+        "lastTouched": "6702eef"
+      },
+      {
+        "path": ".specify/skills/sdd-loop-driver/scripts/wp-gate.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 102,
+        "deleted": 0,
+        "churn": 102,
+        "lastTouched": "ee737b3"
+      },
+      {
+        "path": "skills/external/sdd-loop-driver/scripts/wp-gate.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 102,
+        "deleted": 0,
+        "churn": 102,
+        "lastTouched": "182a08f"
+      },
+      {
+        "path": ".specify/scripts/python/feedback-utils.py",
+        "language": "python",
+        "role": "source",
+        "supporting": false,
+        "commits": 1,
+        "added": 67,
+        "deleted": 6,
+        "churn": 73,
+        "lastTouched": "2543663"
+      }
+    ],
+    "supportingHotFiles": [
+      {
+        "path": ".specify/features.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 64,
+        "added": 130,
+        "deleted": 123,
+        "churn": 253,
+        "lastTouched": "48ae771"
+      },
+      {
+        "path": ".specify/specs/134-skill-delegation/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 18,
+        "added": 623,
+        "deleted": 105,
+        "churn": 728,
+        "lastTouched": "f664c91"
+      },
+      {
+        "path": ".specify/specs/135-path-time-positioning/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 18,
+        "added": 583,
+        "deleted": 110,
+        "churn": 693,
+        "lastTouched": "f5f5b9a"
+      },
+      {
+        "path": ".specify/specs/133-loop-state-recovery/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 16,
+        "added": 473,
+        "deleted": 74,
+        "churn": 547,
+        "lastTouched": "39b1b71"
+      },
+      {
+        "path": ".specify/specs/130-mieb-bounded-overdelivery/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 13,
+        "added": 587,
+        "deleted": 63,
+        "churn": 650,
+        "lastTouched": "e5f5f53"
+      },
+      {
+        "path": ".specify/specs/132-pinning-audit/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 13,
+        "added": 438,
+        "deleted": 61,
+        "churn": 499,
+        "lastTouched": "a28241f"
+      },
+      {
+        "path": ".specify/specs/133-loop-state-recovery/verification.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 13,
+        "added": 226,
+        "deleted": 6,
+        "churn": 232,
+        "lastTouched": "e080ced"
+      },
+      {
+        "path": ".specify/specs/137-file-spacetime-coordinate/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 12,
+        "added": 679,
+        "deleted": 258,
+        "churn": 937,
+        "lastTouched": "84bdbe4"
+      },
+      {
+        "path": ".specify/specs/126-analyze-report-persistence/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 12,
+        "added": 56,
+        "deleted": 53,
+        "churn": 109,
+        "lastTouched": "1c4264f"
+      },
+      {
+        "path": ".specify/specs/136-sdd-loop-efficiency/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 11,
+        "added": 500,
+        "deleted": 52,
+        "churn": 552,
+        "lastTouched": "e7bdadb"
+      },
+      {
+        "path": ".specify/specs/133-loop-state-recovery/test-evidence/implement.jsonl",
+        "language": null,
+        "role": "test",
+        "supporting": true,
+        "commits": 11,
+        "added": 13,
+        "deleted": 0,
+        "churn": 13,
+        "lastTouched": "a167c42"
+      },
+      {
+        "path": ".specify/specs/131-pre-action-structure-review/tasks.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 10,
+        "added": 472,
+        "deleted": 38,
+        "churn": 510,
+        "lastTouched": "e50bc3f"
+      },
+      {
+        "path": ".specify/features/135-path-time-positioning.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 10,
+        "added": 123,
+        "deleted": 15,
+        "churn": 138,
+        "lastTouched": "a2889d9"
+      },
+      {
+        "path": ".specify/shared/definitions/skill-delegation-definitions.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 9,
+        "added": 345,
+        "deleted": 3,
+        "churn": 348,
+        "lastTouched": "0dcc76b"
+      },
+      {
+        "path": "shared/definitions/skill-delegation-definitions.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 9,
+        "added": 345,
+        "deleted": 3,
+        "churn": 348,
+        "lastTouched": "0dcc76b"
+      },
+      {
+        "path": ".specify/features/134-skill-delegation.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 9,
+        "added": 143,
+        "deleted": 20,
+        "churn": 163,
+        "lastTouched": "5159733"
+      },
+      {
+        "path": ".specify/features/136-sdd-loop-efficiency.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 9,
+        "added": 129,
+        "deleted": 22,
+        "churn": 151,
+        "lastTouched": "5c86e78"
+      },
+      {
+        "path": ".specify/features/132-pinning-audit.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 9,
+        "added": 128,
+        "deleted": 18,
+        "churn": 146,
+        "lastTouched": "7bcb128"
+      },
+      {
+        "path": ".specify/features/137-file-spacetime-coordinate.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 8,
+        "added": 106,
+        "deleted": 25,
+        "churn": 131,
+        "lastTouched": "28a5d39"
+      },
+      {
+        "path": ".specify/specs/130-mieb-bounded-overdelivery/test-evidence/implement.jsonl",
+        "language": null,
+        "role": "test",
+        "supporting": true,
+        "commits": 8,
+        "added": 8,
+        "deleted": 0,
+        "churn": 8,
+        "lastTouched": "81744e2"
+      },
+      {
+        "path": ".specify/shared/definitions/path-time-positioning-definitions.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 310,
+        "deleted": 108,
+        "churn": 418,
+        "lastTouched": "28286c4"
+      },
+      {
+        "path": "shared/definitions/path-time-positioning-definitions.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 310,
+        "deleted": 108,
+        "churn": 418,
+        "lastTouched": "28286c4"
+      },
+      {
+        "path": ".specify/specs/135-path-time-positioning/verification.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 215,
+        "deleted": 74,
+        "churn": 289,
+        "lastTouched": "f97bb1c"
+      },
+      {
+        "path": ".specify/specs/133-loop-state-recovery/notes/red-first-evidence.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 232,
+        "deleted": 1,
+        "churn": 233,
+        "lastTouched": "e080ced"
+      },
+      {
+        "path": ".specify/specs/131-pre-action-structure-review/verification.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 123,
+        "deleted": 2,
+        "churn": 125,
+        "lastTouched": "b191f4a"
+      },
+      {
+        "path": ".specify/features/065-loop-interruption-recovery.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 32,
+        "deleted": 7,
+        "churn": 39,
+        "lastTouched": "0941647"
+      },
+      {
+        "path": ".specify/shared/definitions/framework-map.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 19,
+        "deleted": 7,
+        "churn": 26,
+        "lastTouched": "4782214"
+      },
+      {
+        "path": "shared/definitions/framework-map.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 7,
+        "added": 19,
+        "deleted": 7,
+        "churn": 26,
+        "lastTouched": "4782214"
+      },
+      {
+        "path": ".specify/features/130-mieb-bounded-overdelivery.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 6,
+        "added": 119,
+        "deleted": 9,
+        "churn": 128,
+        "lastTouched": "0324324"
+      },
+      {
+        "path": ".specify/features/131-pre-action-structure-review.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 6,
+        "added": 113,
+        "deleted": 13,
+        "churn": 126,
+        "lastTouched": "ec82931"
+      },
+      {
+        "path": ".specify/specs/137-file-spacetime-coordinate/verification.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 6,
+        "added": 122,
+        "deleted": 2,
+        "churn": 124,
+        "lastTouched": "3856def"
+      },
+      {
+        "path": "skills/external/sdd-loop-driver/SKILL.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 6,
+        "added": 13,
+        "deleted": 4,
+        "churn": 17,
+        "lastTouched": "eaf7b13"
+      },
+      {
+        "path": "tests/contract/test_analyze_report_persistence.py",
+        "language": "python",
+        "role": "test",
+        "supporting": true,
+        "commits": 5,
+        "added": 1891,
+        "deleted": 13,
+        "churn": 1904,
+        "lastTouched": "60992b4"
+      },
+      {
+        "path": "tests/contract/test_path_time_positioning_owner.py",
+        "language": "python",
+        "role": "test",
+        "supporting": true,
+        "commits": 5,
+        "added": 635,
+        "deleted": 47,
+        "churn": 682,
+        "lastTouched": "f97bb1c"
+      },
+      {
+        "path": ".specify/specs/137-file-spacetime-coordinate/requirements.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 5,
+        "added": 506,
+        "deleted": 99,
+        "churn": 605,
+        "lastTouched": "28a5d39"
+      },
+      {
+        "path": "tests/contract/test_skill_delegation_surfaces_contract.py",
+        "language": "python",
+        "role": "test",
+        "supporting": true,
+        "commits": 5,
+        "added": 459,
+        "deleted": 17,
+        "churn": 476,
+        "lastTouched": "6780700"
+      },
+      {
+        "path": ".specify/specs/137-file-spacetime-coordinate/data-model.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 5,
+        "added": 208,
+        "deleted": 17,
+        "churn": 225,
+        "lastTouched": "55e6514"
+      },
+      {
+        "path": ".specify/specs/134-skill-delegation/verification.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 5,
+        "added": 166,
+        "deleted": 47,
+        "churn": 213,
+        "lastTouched": "f2588fd"
+      },
+      {
+        "path": ".specify/specs/136-sdd-loop-efficiency/verification.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 5,
+        "added": 198,
+        "deleted": 9,
+        "churn": 207,
+        "lastTouched": "32c6ae8"
+      },
+      {
+        "path": ".specify/specs/132-pinning-audit/data-model.md",
+        "language": null,
+        "role": "documentation",
+        "supporting": true,
+        "commits": 5,
+        "added": 174,
+        "deleted": 23,
+        "churn": 197,
+        "lastTouched": "9989095"
+      }
+    ],
+    "hotPaths": [
+      {
+        "path": "scripts/python",
+        "commits": 20
+      },
+      {
+        "path": ".specify/scripts",
+        "commits": 18
+      },
+      {
+        "path": "skills/external",
+        "commits": 9
+      },
+      {
+        "path": ".specify/skills",
+        "commits": 4
+      }
+    ],
+    "supportingHotPaths": [
+      {
+        "path": ".specify/specs",
+        "commits": 1937
+      },
+      {
+        "path": ".specify/exec-quant",
+        "commits": 232
+      },
+      {
+        "path": "tests/fixtures",
+        "commits": 138
+      },
+      {
+        "path": ".specify/feedback",
+        "commits": 131
+      },
+      {
+        "path": ".specify/session",
+        "commits": 106
+      },
+      {
+        "path": "tests/contract",
+        "commits": 91
+      },
+      {
+        "path": ".specify/skills",
+        "commits": 88
+      },
+      {
+        "path": ".specify/retention",
+        "commits": 79
+      },
+      {
+        "path": ".specify",
+        "commits": 69
+      },
+      {
+        "path": ".specify/features",
+        "commits": 69
+      },
+      {
+        "path": "skills/external",
+        "commits": 69
+      },
+      {
+        "path": ".specify/shared",
+        "commits": 48
+      },
+      {
+        "path": "shared/definitions",
+        "commits": 31
+      },
+      {
+        "path": "skills/internal",
+        "commits": 23
+      },
+      {
+        "path": "tests/unit",
+        "commits": 15
+      },
+      {
+        "path": "shared/declarations",
+        "commits": 13
+      },
+      {
+        "path": "tests/integration",
+        "commits": 11
+      },
+      {
+        "path": ".specify/agents",
+        "commits": 9
+      },
+      {
+        "path": ".specify/evidence",
+        "commits": 9
+      },
+      {
+        "path": ".specify/scripts",
+        "commits": 7
+      },
+      {
+        "path": "scripts/bash",
+        "commits": 7
+      },
+      {
+        "path": "templates/commands",
+        "commits": 7
+      },
+      {
+        "path": ".claude/commands",
+        "commits": 6
+      },
+      {
+        "path": ".github/prompts",
+        "commits": 6
+      },
+      {
+        "path": ".opencode/command",
+        "commits": 6
+      },
+      {
+        "path": "docs/reference",
+        "commits": 6
+      },
+      {
+        "path": "feedback",
+        "commits": 6
+      },
+      {
+        "path": "shared/workflow",
+        "commits": 4
+      },
+      {
+        "path": ".specify/templates",
+        "commits": 3
+      },
+      {
+        "path": "templates",
+        "commits": 3
+      }
+    ],
+    "coChangePaths": [
+      {
+        "paths": [
+          ".specify/scripts",
+          "scripts/python"
+        ],
+        "commits": 16
+      },
+      {
+        "paths": [
+          ".specify/skills",
+          "skills/external"
+        ],
+        "commits": 2
+      }
+    ]
+  },
+  "dependencyGovernance": {
+    "schemaVersion": "1.0.0",
+    "kind": "dependency-governance",
+    "status": "ok",
+    "repoRoot": ".",
+    "analyzerVersion": "v5",
+    "elapsedMs": 667.016,
+    "source": {
+      "fileListStrategy": "filesystem-walk",
+      "fileCount": 20694,
+      "staleDays": 180,
+      "now": "2026-12-25T02:40:16.981Z"
+    },
+    "summary": {
+      "ecosystemCount": 2,
+      "ecosystems": [
+        "node",
+        "python"
+      ],
+      "manifestCount": 101,
+      "lockfileCount": 2,
+      "dependencyFileCount": 103,
+      "staleDependencyFiles": [],
+      "updateAutomation": {
+        "count": 0,
+        "files": []
+      },
+      "auditSignals": {
+        "count": 0,
+        "files": []
+      },
+      "alertEvidence": {
+        "status": "unverified",
+        "count": 0,
+        "files": []
+      },
+      "findings": [
+        {
+          "id": "dependency-update-automation-missing",
+          "severity": "Medium",
+          "evidenceStrength": "Static configuration evidence",
+          "title": "No dependency update automation config found",
+          "passCheck": "Add or cite Dependabot, Renovate, Snyk, or an equivalent host-native dependency update workflow."
+        }
+      ],
+      "riskLevel": "medium"
+    },
+    "files": {
+      "manifests": [
+        {
+          "path": ".specify/archive/specs/092-non-disposable/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/scripts/js/better-harness/package.json",
+          "role": "manifest",
+          "ecosystem": "node"
+        },
+        {
+          "path": ".specify/skills/database-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/skills/document-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node"
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/mermaid/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node"
+        },
+        {
+          "path": ".specify/specs/071-review-code-integration/test-evidence/requirements-remediation-validate.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/test-evidence/requirements-checks.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/074-goal-team-sdd-unification/test-evidence/requirements-checks.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/078-coaching-skills/test-evidence/requirements-fix-status.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/080-humanize-run-output/test-evidence/requirements-fix-status.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-concurrent-impl-readout.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-mirror-observation.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-probe-tests.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-u4-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/085-sdd-temporary-goal-team/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/086-efficient-test-execution/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-repair-analyze-loop1.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-repair-round3.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-revision-2026-11-06.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-unit-correction-2026-11-06.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/089-script-interface-contract/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/091-auto-git-closeout/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/094-goal-team-parallel/test-evidence/requirements-baseline-probe.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-flow-class.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-glossary-add.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-glossary-conflict.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-validator-initial.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-flow-class-lookup.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-glossary-add.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-glossary-conflict.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-sc-map.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-flow-class-lookup.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-glossary-add.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-glossary-conflict.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/098-suite-speed-optimizations/test-evidence/requirements-baseline-probe.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/100-seal-slice-archive/test-evidence/requirements-measurements.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/105-runtime-store-layout/test-evidence/requirements-validator-addendum.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/105-runtime-store-layout/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/107-decision-governance/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/108-team-view-degradation/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/108-team-view-degradation/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-exec-quant.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-feedback-record.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-run-determination.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/111-general-best-practices/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-exec-quant.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-feedback-record.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-run-determination.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/113-surface-interface-classification/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/114-driver-stability-hardening/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/115-closure-hard-gate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/116-red-run-evidence/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/117-plan-fact-impact/test-evidence/requirements-pre-analyze.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/117-plan-fact-impact/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-exec-quant.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-feedback-record.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-flow-class.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-pre-analyze-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-pre-analyze.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-run-determination.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/119-driver-gate-batch/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/120-pinning-methodology/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/121-stateful-skills/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair1-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair2-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair3-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair4-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/123-commission-fidelity/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/124-docs-pattern-discipline/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/125-gitignore-discipline/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/126-analyze-report-persistence/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/127-deterministic-checklist-gate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/128-requirements-sc-acceptance/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/129-docs-evidence-gate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/130-mieb-bounded-overdelivery/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/131-pre-action-structure-review/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/132-pinning-audit/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/133-loop-state-recovery/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/134-skill-delegation/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/135-path-time-positioning/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/136-sdd-loop-efficiency/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": ".specify/specs/137-file-spacetime-coordinate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": "pyproject.toml",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": "scripts/js/better-harness/package.json",
+          "role": "manifest",
+          "ecosystem": "node"
+        },
+        {
+          "path": "skills/external/database-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": "skills/external/document-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        },
+        {
+          "path": "skills/external/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node"
+        },
+        {
+          "path": "skills/external/draw-diagram/references/types/mermaid/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node"
+        },
+        {
+          "path": "test-evidence/requirements-gate-repair.txt",
+          "role": "manifest",
+          "ecosystem": "python"
+        }
+      ],
+      "lockfiles": [
+        {
+          "path": ".specify/skills/draw-diagram/references/types/mermaid/server/package-lock.json",
+          "role": "lockfile",
+          "ecosystem": "node"
+        },
+        {
+          "path": "skills/external/draw-diagram/references/types/mermaid/server/package-lock.json",
+          "role": "lockfile",
+          "ecosystem": "node"
+        }
+      ],
+      "dependency": [
+        {
+          "path": ".specify/archive/specs/092-non-disposable/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-09T20:32:51+08:00",
+          "lastTouchedAgeDays": 45,
+          "stale": false
+        },
+        {
+          "path": ".specify/scripts/js/better-harness/package.json",
+          "role": "manifest",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-07-29T15:30:42+08:00",
+          "lastTouchedAgeDays": 148,
+          "stale": false
+        },
+        {
+          "path": ".specify/skills/database-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-18T22:47:20+08:00",
+          "lastTouchedAgeDays": 36,
+          "stale": false
+        },
+        {
+          "path": ".specify/skills/document-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-19T01:48:11+08:00",
+          "lastTouchedAgeDays": 36,
+          "stale": false
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-10-12T22:12:51+08:00",
+          "lastTouchedAgeDays": 73,
+          "stale": false
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/mermaid/server/package-lock.json",
+          "role": "lockfile",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-10-12T22:12:51+08:00",
+          "lastTouchedAgeDays": 73,
+          "stale": false
+        },
+        {
+          "path": ".specify/skills/draw-diagram/references/types/mermaid/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-10-12T22:12:51+08:00",
+          "lastTouchedAgeDays": 73,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/071-review-code-integration/test-evidence/requirements-remediation-validate.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-10-27T15:13:09+08:00",
+          "lastTouchedAgeDays": 58,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/test-evidence/requirements-checks.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-11T13:23:41+08:00",
+          "lastTouchedAgeDays": 43,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/074-goal-team-sdd-unification/test-evidence/requirements-checks.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-11T01:14:48+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/078-coaching-skills/test-evidence/requirements-fix-status.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-10-30T14:24:07+08:00",
+          "lastTouchedAgeDays": 55,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/080-humanize-run-output/test-evidence/requirements-fix-status.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-10-31T14:07:12+08:00",
+          "lastTouchedAgeDays": 54,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-concurrent-impl-readout.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-05T20:24:57+08:00",
+          "lastTouchedAgeDays": 49,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-05T20:24:57+08:00",
+          "lastTouchedAgeDays": 49,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-mirror-observation.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-05T20:24:57+08:00",
+          "lastTouchedAgeDays": 49,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-scope-update-probe-tests.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-05T20:24:57+08:00",
+          "lastTouchedAgeDays": 49,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/083-mechanism-policy-separation/test-evidence/requirements-u4-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-05T20:24:57+08:00",
+          "lastTouchedAgeDays": 49,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/085-sdd-temporary-goal-team/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-06T10:56:07+08:00",
+          "lastTouchedAgeDays": 48,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/086-efficient-test-execution/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-06T12:07:00+08:00",
+          "lastTouchedAgeDays": 48,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-repair-analyze-loop1.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-07T00:13:44+08:00",
+          "lastTouchedAgeDays": 48,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-repair-round3.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-07T00:13:44+08:00",
+          "lastTouchedAgeDays": 48,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-revision-2026-11-06.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-07T00:13:44+08:00",
+          "lastTouchedAgeDays": 48,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/088-speckit-visualization/test-evidence/requirements-unit-correction-2026-11-06.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-07T00:13:44+08:00",
+          "lastTouchedAgeDays": 48,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/089-script-interface-contract/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-09T03:10:14+08:00",
+          "lastTouchedAgeDays": 46,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/091-auto-git-closeout/test-evidence/requirements-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-09T10:27:03+08:00",
+          "lastTouchedAgeDays": 46,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/094-goal-team-parallel/test-evidence/requirements-baseline-probe.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-09T17:39:02+08:00",
+          "lastTouchedAgeDays": 45,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-flow-class.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T14:09:10+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-glossary-add.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T14:09:10+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-glossary-conflict.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T14:09:10+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-validator-initial.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T14:09:10+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/095-superagent-role/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T14:09:10+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-flow-class-lookup.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:23:00+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-glossary-add.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:23:00+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-glossary-conflict.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:23:00+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-sc-map.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T23:28:16+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/096-sdd-observer-agent/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:23:00+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-flow-class-lookup.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:30:53+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-glossary-add.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:30:53+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-glossary-conflict.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:30:53+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/097-speckit-migrate-command/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:30:53+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/098-suite-speed-optimizations/test-evidence/requirements-baseline-probe.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:33:32+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/100-seal-slice-archive/test-evidence/requirements-measurements.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-11T09:55:01+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/105-runtime-store-layout/test-evidence/requirements-validator-addendum.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-25T11:41:25+08:00",
+          "lastTouchedAgeDays": 29,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/105-runtime-store-layout/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-25T10:42:00+08:00",
+          "lastTouchedAgeDays": 29,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/107-decision-governance/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-25T22:00:11+08:00",
+          "lastTouchedAgeDays": 29,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/108-team-view-degradation/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-26T15:27:28+08:00",
+          "lastTouchedAgeDays": 28,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/108-team-view-degradation/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-26T15:25:58+08:00",
+          "lastTouchedAgeDays": 28,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-exec-quant.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T15:27:13+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-feedback-record.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T15:27:13+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-run-determination.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T15:27:13+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T15:27:13+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/110-context-management/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T15:26:40+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/111-general-best-practices/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T15:24:25+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-exec-quant.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T16:29:44+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-feedback-record.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T16:29:44+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-run-determination.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T16:29:44+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T16:29:44+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/112-decision-batch-panel/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-27T16:28:57+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/113-surface-interface-classification/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-28T09:19:21+08:00",
+          "lastTouchedAgeDays": 27,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/114-driver-stability-hardening/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T01:54:00+08:00",
+          "lastTouchedAgeDays": 25,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/115-closure-hard-gate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:31:23+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/116-red-run-evidence/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:30:31+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/117-plan-fact-impact/test-evidence/requirements-pre-analyze.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:30:58+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/117-plan-fact-impact/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:30:58+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-exec-quant.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:35:59+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-feedback-record.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:35:59+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-flow-class.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:34:24+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-pre-analyze-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:35:59+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-pre-analyze.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:34:24+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-run-determination.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:35:59+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-validator-postcommit.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:35:59+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/118-implement-branch-traceability/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:34:24+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/119-driver-gate-batch/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-30T16:33:17+08:00",
+          "lastTouchedAgeDays": 24,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/120-pinning-methodology/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-02T19:18:59+08:00",
+          "lastTouchedAgeDays": 22,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/121-stateful-skills/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-04T12:30:59+08:00",
+          "lastTouchedAgeDays": 20,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair1-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-09T12:19:13+08:00",
+          "lastTouchedAgeDays": 15,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair2-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-09T14:11:42+08:00",
+          "lastTouchedAgeDays": 15,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair3-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-09T15:46:41+08:00",
+          "lastTouchedAgeDays": 15,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-repair4-gates.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-09T17:07:57+08:00",
+          "lastTouchedAgeDays": 15,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/122-super-sub-channel/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-09T12:13:09+08:00",
+          "lastTouchedAgeDays": 15,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/123-commission-fidelity/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-10T12:29:15+08:00",
+          "lastTouchedAgeDays": 14,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/124-docs-pattern-discipline/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-11T14:30:19+08:00",
+          "lastTouchedAgeDays": 13,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/125-gitignore-discipline/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-14T21:03:15+08:00",
+          "lastTouchedAgeDays": 10,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/126-analyze-report-persistence/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-16T16:04:38+08:00",
+          "lastTouchedAgeDays": 8,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/127-deterministic-checklist-gate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-16T16:08:23+08:00",
+          "lastTouchedAgeDays": 8,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/128-requirements-sc-acceptance/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-16T16:08:22+08:00",
+          "lastTouchedAgeDays": 8,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/129-docs-evidence-gate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-16T16:04:30+08:00",
+          "lastTouchedAgeDays": 8,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/130-mieb-bounded-overdelivery/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-18T10:50:09+08:00",
+          "lastTouchedAgeDays": 6,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/131-pre-action-structure-review/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-18T10:51:32+08:00",
+          "lastTouchedAgeDays": 6,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/132-pinning-audit/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-18T10:53:06+08:00",
+          "lastTouchedAgeDays": 6,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/133-loop-state-recovery/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-18T10:51:01+08:00",
+          "lastTouchedAgeDays": 6,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/134-skill-delegation/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-21T15:19:19+08:00",
+          "lastTouchedAgeDays": 3,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/135-path-time-positioning/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-22T18:33:31+08:00",
+          "lastTouchedAgeDays": 2,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/136-sdd-loop-efficiency/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-22T23:51:42+08:00",
+          "lastTouchedAgeDays": 2,
+          "stale": false
+        },
+        {
+          "path": ".specify/specs/137-file-spacetime-coordinate/test-evidence/requirements-validator.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-12-23T12:04:55+08:00",
+          "lastTouchedAgeDays": 1,
+          "stale": false
+        },
+        {
+          "path": "pyproject.toml",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-25T13:32:12+08:00",
+          "lastTouchedAgeDays": 29,
+          "stale": false
+        },
+        {
+          "path": "scripts/js/better-harness/package.json",
+          "role": "manifest",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-07-29T15:30:42+08:00",
+          "lastTouchedAgeDays": 148,
+          "stale": false
+        },
+        {
+          "path": "skills/external/database-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-18T22:47:20+08:00",
+          "lastTouchedAgeDays": 36,
+          "stale": false
+        },
+        {
+          "path": "skills/external/document-utils/requirements.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-19T01:48:11+08:00",
+          "lastTouchedAgeDays": 36,
+          "stale": false
+        },
+        {
+          "path": "skills/external/draw-diagram/references/types/excalidraw/scripts/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-10-12T22:12:51+08:00",
+          "lastTouchedAgeDays": 73,
+          "stale": false
+        },
+        {
+          "path": "skills/external/draw-diagram/references/types/mermaid/server/package-lock.json",
+          "role": "lockfile",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-10-12T22:12:51+08:00",
+          "lastTouchedAgeDays": 73,
+          "stale": false
+        },
+        {
+          "path": "skills/external/draw-diagram/references/types/mermaid/server/package.json",
+          "role": "manifest",
+          "ecosystem": "node",
+          "lastTouchedAt": "2026-10-12T22:12:51+08:00",
+          "lastTouchedAgeDays": 73,
+          "stale": false
+        },
+        {
+          "path": "test-evidence/requirements-gate-repair.txt",
+          "role": "manifest",
+          "ecosystem": "python",
+          "lastTouchedAt": "2026-11-10T16:36:17+08:00",
+          "lastTouchedAgeDays": 44,
+          "stale": false
+        }
+      ]
+    },
+    "availableVersions": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "speckit.evidence-findings",
+  "target": "skill:draw-diagram",
+  "runId": "ev-20261225-064143-draw-diagram",
+  "window": {
+    "since": null,
+    "until": null
+  },
+  "platforms": [
+    "qoder"
+  ],
+  "lanes": {
+    "session": {
+      "status": "available"
+    },
+    "project": {
+      "status": "unavailable",
+      "reason": "lane not requested"
+    },
+    "assets": {
+      "status": "available"
+    },
+    "runs": {
+      "status": "unavailable",
+      "reason": "lane not requested"
+    },
+    "feedback": {
+      "status": "unavailable",
+      "reason": "lane not requested"
+    }
+  },
+  "evidence": [
+    {
+      "id": "ev-001",
+      "lane": "session",
+      "evidenceState": "Exercised",
+      "summary": "59 task episode(s) observed on qoder; 5 candidate(s) admitted, 0 with user corrections.",
+      "evidenceRefs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "signals": {
+        "taskEpisodes": 59,
+        "candidates": 5,
+        "userCorrections": 0
+      },
+      "privacyNote": "redacted-semantic-facet"
+    },
+    {
+      "id": "ev-002",
+      "lane": "assets",
+      "evidenceState": "Present",
+      "summary": "Asset baseline (qoder): status complete, 16 lint finding(s), inventory available.",
+      "evidenceRefs": [
+        "coding-agent-practices/asset-baseline"
+      ],
+      "signals": {
+        "lintFindings": 16
+      }
+    }
+  ],
+  "findingsDigest": "sha256:086ff60f9c1b3e563b8e94985b4b50791a791eb94388cc2b9b8821e78e6cdf5d"
+}

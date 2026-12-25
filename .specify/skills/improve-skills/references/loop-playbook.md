@@ -62,6 +62,24 @@ keep/change/drop 决策有据可依。
 **反模式**:只对照规范清单打勾、把"看起来不规整"当成缺陷、在未读 references/scripts 的情况下
 断言优化空间——这三种都是 conformance theater,产出的编辑没有决策基础。
 
+### 策略取值调查（§2 bullet 的细则）
+
+问「where does the policy take its value?」时，把目标技能引用的环境文件——它读取的输入、
+写出的产物、点名的配置/目标目录——与正文一起读：正文硬编码环境路径、用户目录或默认落点，
+或者某条必需规则只活在这些外部文件里，都是 misplaced policy。症状类与判据的 owner 是
+`.specify/shared/definitions/mechanism-policy-definitions.md` § Misplacement Symptoms——
+复用其判断，不在此复述。修复方向：取值来自用户或运行时环境（候选类别见 Step 3 的
+`policy source missing or ambiguous`）。
+
+### 执行环境与资源视角（常驻）
+
+每个 loop 的调研笔记都要包含一节「宿主机资源开销与效率」：按
+[`./resource-efficiency-lens.md`](./resource-efficiency-lens.md) 的六个 Step-2 问题作答
+（一次运行消耗什么 / 谁释放 / 是否跨轮累积 / 有无上界 / 可否观测 / 有无更省的路径）。
+只审计指令正确性而不问「一次运行会留下什么」，会把只开不关、无预算、无回收的技能判成
+已改进，直到宿主机 OOM。资源类问题的缺陷定性仍受 HC5 约束：需要症状或用户报告；没有
+症状时只作观测记录或待验候选。
+
 ---
 
 ## Step 3 — Evidence collection detail
@@ -151,6 +169,8 @@ optimization direction.
 
 Group observations by failure mode: trigger/discovery, scope inference, missing context,
 wrong tool choice, unsafe step, unclear output, validation gap, resource/reference issue,
+**resource footprint / host exhaustion** (leaks, unbounded accumulation, missing bound,
+missing reclaim or observability — see [resource-efficiency-lens.md](./resource-efficiency-lens.md)),
 **constraint non-compliance** (diagnose as a constraint-*placement* problem per
 [constraint-placement.md](./constraint-placement.md) before rewording the rule), or
 **cross-skill ownership boundary**.
@@ -282,6 +302,13 @@ the failing step over adding broad new rules; convert repeated user corrections 
 explicit decision branches.
 
 Governing pattern: *deterministic logic → code, judgment logic → LLM.*
+
+**Efficiency & lifecycle codification** (when the resource lens found a cost): replace the
+wasteful step with the cheaper path (reuse before create, request-level over UI, incremental
+over full re-scan, batch over per-item), and make the resource lifecycle deterministic —
+ownership ledger, budget + explicit refusal, reclaim, read-only status — in the target's
+scripts rather than as prose advice. Pattern catalogue, judgment rules and anti-patterns:
+[`./resource-efficiency-lens.md`](./resource-efficiency-lens.md) `## Remediation patterns`.
 
 **Identify deterministic fragments.** Path derivation, sequence/number incrementing, state
 detection, format/input validation, condition-branch decision trees, input/output transforms,
@@ -423,6 +450,15 @@ tracked team state (`.specify/teams/` in Spec Kit projects) mid-run can block `g
 
 If a combined validation command returns only partial output or omits later checks, rerun the
 missing checks individually before concluding validation passed.
+
+### Resource check (when the resource lens found a cost)
+
+Quote the before/after counts measured on the host (pages/tabs, processes, RSS, disk) or mark
+runtime validation deferred; exercise the bound (the refusal fires with its exit code) and
+the reclaim (the count returns to baseline). RED-GREEN applies: run the resource-creating
+path past the bound and confirm the mechanism — not the prose — stops it, and run a
+bounded flow as the reverse case. Procedure and what-NOT-to-do:
+[`./resource-efficiency-lens.md`](./resource-efficiency-lens.md) `## Step-8 validation`.
 
 ### Gate-tool self-scan false positives
 
