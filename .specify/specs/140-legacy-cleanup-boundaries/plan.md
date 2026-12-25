@@ -16,7 +16,7 @@
 **Language/Version**: Python `>=3.8`（`pyproject.toml` 既有 `requires-python`；实测 Python 3.11.11）
 **Primary Dependencies**: 无新增第三方依赖；既有 `typer`/`rich`/`httpx[socks]`/`platformdirs`/`readchar`/`truststore` 不变；仅使用标准库 `os`/`pathlib`/`hashlib`/`json`/`shutil` 与既有 CLI 代码
 **Storage**: 文件系统 + 既有 render manifest（`.specify/agents/.render-manifest.json`）与 migrate archive/receipt（`.specify/archive/migrate/<run-id>/`、`.specify/migrate/receipts/<run-id>.json`）；无数据库/缓存/持久索引/第二注册表;字面量 owner 为 `src/specify_cli/__init__.py` 的 `OBSOLETE-ASSET-REGISTRY` 授权区
-**Testing**: pytest 经唯一入口 `.specify/scripts/bash/run-tests.sh`（定向单文件 `--serial`、小集 `--workers 4`；`--full` 仅限框架两槽位预算：implement 起点 T001 的 baseline 槽位恰一次，closure 槽位在 review 通过后由驱动/独立校验单元执行且不属 implement 调用；任何非槽位调用严禁 `--full`）；plan 阶段为文档型（E3 `not-run-docs-only`）；实现阶段：2 个新契约守卫文件 + 2 个受影响测试文件修改（1 契约 + 1 feature-delivery 夹具）；文档：1 参考页更新（`docs/reference/commands/migrate.md`）；其余命中 coincidental
+**Testing**: pytest 经唯一入口 `.specify/scripts/bash/run-tests.sh`（定向单文件 `--serial`、小集 `--workers 4`；`--full` 仅限框架两槽位预算：implement 起点 T001 的 baseline 槽位恰一次，closure 槽位在 review 通过后由驱动/独立校验单元执行且不属 implement 调用；任何非槽位调用严禁 `--full`）；plan 阶段为文档型（E3 `not-run-docs-only`）；实现阶段：2 个新契约守卫文件 + 2 个受影响测试文件修改（1 契约 + 1 feature-delivery 夹具；新增行为守卫含双键 manifest 夹具：同一直接子项同时有合法键与非法键，合法命中优先）；文档：1 参考页更新（`docs/reference/commands/migrate.md`）；其余命中 coincidental
 **Target Platform**: POSIX/Linux 开发宿主；CLI 跨平台 Python 3.8+；不联网
 **Project Type**: single（框架源 `src/specify_cli/__init__.py` + 同仓 `.specify/` 运行时投影，two hats）
 **Performance Goals**: 无吞吐指标；确定性/幂等优先（候选与保留列表排序稳定、重复运行零变化、字节比较一次读取、prune O(ancestors)）
@@ -75,7 +75,7 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **binding_constraints**:
   - pole_a: 宪法 XIV 与 requirements FR-002/FR-004/FR-018 要求所有清单字面量只在唯一 sanctioned 授权区、决策只有一处实现；已有 guardrail 测试把 `OBSOLETE-ASSET-REGISTRY` 区间视为唯一合法位置。
   - pole_b: 变更应保持模块边界清晰、改动局部化：新增名册/摘要/判定宜放在独立模块或数据文件按关注点演进，避免单文件继续膨胀与每处修改触发全局回归。
-- **discriminating_evidence**: 运行单源守卫测试：选定方案下授权区外零命中、授权区内常量精确等于 requirements dated snapshot 且变异（向区外注入第二份名册/删一 slug）转红；独立模块方案会让授权区外命中 ≥1 或需要放宽既有 guardrail 的 sanctioned 区域 → 结果二值（单源守卫通过且转红有效 / 单源被破坏）。
+- **discriminating_evidence**: 运行单源守卫测试：选定方案下运行期生产面授权区外零命中（测试 guard pin 与 dated snapshot 除外）、授权区内常量精确等于 requirements dated snapshot 且变异（在临时副本生产源码向区外注入第二份名册/摘要清单或删一 slug）转红；独立模块方案会让授权区外命中 ≥1 或需要放宽既有 guardrail 的 sanctioned 区域 → 结果二值（单源守卫通过且转红有效 / 单源被破坏）。
 - **expected_sacrifice**: SC-007 Source ↓ 单一授权区与单函数让 `src/specify_cli/__init__.py` 继续膨胀、改动一处需回归全部 legacy 夹具，不能按关注点独立演进。
 - **revision_trigger**: 若授权区所在函数复杂度被测量为阻塞性维护成本（例如连续两次评审指出无法安全修改），或仓库出现新的 sanctioned 注册表机制 → 重开评估拆分模块但保留单一 owner 与守卫（不得产生第二份清单）。
 
@@ -422,7 +422,7 @@ Backfilled after the artifacts landed on disk (2026-12-25; counts measured from 
 
 | SC | Acceptance scenario | Verification path / evidence |
 |----|---------------------|-----------------------------|
-| SC-001 | US1 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：目录/子项 symlink 词法归属与不下降、manifest 优先级、未登记渲染名册、自定义/错误后缀/slug 保留、排序互斥；C-01, C-03, C-04, C-05, C-06, C-07, C-13, C-23, C-26, C-27 |
+| SC-001 | US1 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：目录/子项 symlink 词法归属与不下降、manifest 优先级（含双键夹具：同一直接子项同时有合法 manifest 键与非法 manifest 键，合法命中优先；无合法条目时非法键靶向子项受保护且不删除/归档）、未登记渲染名册、自定义/错误后缀/slug 保留、排序互斥；C-01, C-03, C-04, C-05, C-06, C-07, C-13, C-23, C-26, C-27 |
 | SC-002 | US2 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）+ `test_legacy_cleanup_single_source_guard_contract.py`（摘要集合 pin）：两族四摘要、跨族不匹配、改内容/symlink/目录保留；C-02, C-08, C-24, C-26 |
 | SC-003 | US2 场景 3 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：普通文件字节全等/不等/参考无效/目录/skills 非 symlink 保留、七条 symlink 不回归；C-09, C-10, C-11, C-23, C-24, C-26 |
 | SC-004 | US3 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：init/migrate prune 到产品根、非空/symlink/用户/活动目录/无关空目录/归档目录保留、`rmdir` 失败即停（S-5 夹具以 monkeypatch `os.rmdir` 注入确定性 `OSError`）；quickstart S-5；C-14, C-17, C-18, C-19, C-23, C-26 |
