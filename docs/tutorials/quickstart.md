@@ -129,9 +129,6 @@ Use the `improve-skills` skill to iterate on existing skills:
 Spec Kit ships with these skills ready to use:
 
 - `study-code` — Deep architecture analysis reports
-- `draw-diagram` — System architecture diagrams via PlantUML
-- `draw-diagram` — Data visualizations via Apache ECharts
-- `draw-diagram` — Interactive D3.js visualizations
 - `create-skills` / `improve-skills` — Skill lifecycle management
 - `create-agent` / `improve-agent` — Agent template lifecycle management
 - `coaching-skills` — Coach a skill through one real run: expectation first, then the real execution, then the micro-adjustment plan
