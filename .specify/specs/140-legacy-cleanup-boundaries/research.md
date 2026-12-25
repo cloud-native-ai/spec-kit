@@ -85,7 +85,7 @@
 - 28-slug 名册与来源 `agents/templates/*.agent.md` 全历史并集（`test-evidence/history-verification.txt`：`slug_roster_count=28`、`slug_roster_matches_brief=True`）。
 - 9c5b6398f 三类 removed 产品 agent 目录各 25 文件：`.claude/agents/<slug>.md`、`.github/agents/<slug>.agent.md`、`.opencode/agents/<slug>.md`；该树 manifest 对三目录 0 条（28 条全属 `.qoder/agents/`）。
 - 四摘要与来源 commit：`.claudeignore` `a2320c30…`（9c5b 模板 822 B）、`b3f7e23d…`（`29cfe0f4b` 初版 562 B）；`.copilotignore` `c6e084bf…`（`a3052a81d` 472 B）、`d8649c3f…`（`67d96a5c7` 479 B）；全历史 blob 枚举各恰 2 个不同摘要。
-- `5b3773f89^` 旧式 per-file/whole-dir symlink 分发实现证明残留目标形态；`0d7519521` 删除 300 条 manifest 条目。
+- `5b3773f89^` 旧式 per-file/whole-dir symlink 分发实现证明残留目标形态；`0d7519521` 删除 75 条 manifest 条目（100 → 25，三 removed 产品目录各 25 条；`--numstat` 5/305 为增删行数）。
 
 ### M-07 — 文档与分发表面
 
@@ -142,7 +142,7 @@
 ### M-15 — 数据模型与算法前置核验
 
 - 纯词法路径判定可实现为：`project_root = os.path.normpath(os.path.abspath(str(project_path)))`、`agents_root = os.path.normpath(os.path.abspath(str(project_path / ".specify" / "agents")))`；`_normalised_link_destination(link, os.readlink(link))` 复用既有 helper；「位于其下」用 `actual == agents_root or actual.startswith(agents_root + os.sep)` 实现路径段边界；目录 symlink 检查用 `Path.is_symlink()`（lstat）。
-- 空祖先 prune 输入集合可由 `Path(rel).parents` 严格祖先相对项目根得到（排除 `.`）；按 `(-len(Path(rel).parts), rel)` 排序；逐项要求 `lstat` 真实目录（`not is_symlink()` 且 `is_dir()`）并调用 `os.rmdir` 捕获 `OSError` 后继续；首段 ∈ `{".claude", ".github", ".opencode"}` 才尝试。
+- 空祖先 prune 输入集合可由 `Path(rel).parents` 严格祖先相对项目根得到（排除 `.`）；按 `(-len(Path(rel).parts), rel)` 排序；逐项要求 `lstat` 真实目录（`not is_symlink()` 且 `is_dir()`）并调用 `os.rmdir` 捕获 `OSError` 后继续；首段 ∈ `{".claude", ".github", ".opencode"}` 才尝试；`rmdir` 失败测试确定性构造见 quickstart S-5 / data-model E-07（monkeypatch `os.rmdir` 抛 `OSError`；POSIX 权限取决于父目录，目标目录自身只读不触发失败）。
 - migrate `--apply` 成功处置集合 S 的识别：`plan.items` 中 `dimension=="migration-residue"`、`mechanism=="archive"`、`disposition=="archive"`、`status=="done"`，且 evidence 任一串以 `src/specify_cli/__init__.py#plan_obsolete_framework_asset_removals:` 开头且尾段 ∈ `_LEGACY_ASSET_KINDS`；现有 evidence 形态（:4093–:4096）已实测确认可解析。
 
 ### M-16 — Fact Impact Sweep 汇总与基线
@@ -157,7 +157,7 @@
 - **R-02（决策函数形态）**：仍由单一 `_enumerate_legacy_asset_decisions` 产出 `(removals, preservations)`；在其内部按族拆分私有 helper（兼容别名 symlink/普通文件、ignore 摘要族、agent 目录优先级），不新增对外决策入口；init 与 migrate 只消费 `plan_obsolete_framework_asset_removals`/`plan_obsolete_framework_asset_preservations`（FR-002，C-01）。
 - **R-03（词法判定 helper）**：复用 `_normalised_link_destination`；新增 `_legacy_link_within_agents(project_path, link) -> bool`（捕获 `OSError`；仅当 `readlink` 成功且规范化目标等于 `agents_root` 或按路径段边界位于其下时返回 `True`，读取失败/越界返回 `False`），目标读取失败按 `symlink-target-mismatch` 保留；目录 symlink 判定先于所有子项规则且不下降（FR-005/007，C-04/C-13）。
 - **R-04（目录 symlink 与 manifest 交互）**：构造 `dir_symlink_prefixes` 集合；manifest 遍历遇到落在该前缀的 entry 直接 `continue`（不成候选、不保留、不按候选规则考察、不删/不改写目标文件）；`_prune_stale_legacy_render_manifest` 仍只丢弃路径已不存在的 stale entry 且不解析/删除目标文件（FR-005/007/015，C-04/C-05/C-27）。
-- **R-05（未登记渲染文件）**：对三个真实目录用 `os.scandir`/`sorted(iterdir)` 只看直接子项；有 manifest 键的子项跳过（由 manifest 分支负责）；无 manifest 的 symlink 按 R-03；普通文件按目录后缀大小写敏感剥离一次后精确查 `_FRAMEWORK_AGENT_TEMPLATE_SLUGS`；其余形态 `wrong-type` 且不递归（FR-006/007，C-06/C-07）。
+- **R-05（未登记渲染文件）**：对三个真实目录用 `os.scandir`/`sorted(iterdir)` 只看直接子项；有合法 manifest 键的子项跳过（由 manifest 分支负责）；被非法 manifest 键词法靶向的子项同样跳过候选谓词且不删除/归档（非法键走拒绝通道）；无合法 manifest 且非非法键靶向的 symlink 按 R-03；无合法 manifest 且非非法键靶向的普通文件按目录后缀大小写敏感剥离一次后精确查 `_FRAMEWORK_AGENT_TEMPLATE_SLUGS`；其余形态 `wrong-type` 且不递归（FR-006/007，C-06/C-07）。
 - **R-06（ignore 摘要族）**：按 `_OBSOLETE_IGNORE_SHA256` 顺序遍历两个路径族；普通文件读取失败视为无法建立摘要匹配 → `digest-mismatch`（与 FR-010 别名读取失败同口径，保守零删除）；两族集合互不交叉（FR-008/009，C-08/C-26）。
 - **R-07（指令别名普通文件门控）**：symlink 分支优先不变；非 symlink 且是普通文件时，只对 `_LEGACY_COMPAT_ALIAS_FILE_PATHS` 四条做参考文件比较（参考必须 lstat 普通文件且可读，非 symlink/非目录，读取失败或不全等 → `digest-mismatch`，别名读取失败同样）；目录/其它非普通非 symlink → `wrong-type`；skills 别名非 symlink 一律 `wrong-type` 保留（FR-010/011，C-09/C-10/C-11）。
 - **R-08（prune helper 共享）**：新增私有 helper `_prune_legacy_empty_ancestors(project_path, disposed_paths)`（放在 legacy 决策 helper 邻近、`MIGRATE-ENGINE` 段之外，供 init cleanup 与 `_migrate_plan_and_run` 调用）；不新增维度、不改 receipt 字段；init 在循环后调用，migrate 在 apply 项执行与 manifest prune 后调用（FR-012/013/014，C-17/C-18/C-19）。

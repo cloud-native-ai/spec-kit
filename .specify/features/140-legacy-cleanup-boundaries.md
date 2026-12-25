@@ -25,7 +25,7 @@ Requirements 阶段（2026-12-25，无人值守自裁决；线 `140-legacy-clean
 - **旧版 ignore 与普通文件别名（US2）**：`.claudeignore` 历史两摘要（`a2320c30…`、`b3f7e23d…`）与 `.copilotignore` 历史两摘要（`c6e084bf…`、`d8649c3f…`）均入 `removed-ignore-file` 摘要门控；四条指令别名普通文件字节等于 `.specify/instructions.md` 才为 `removed-compat-alias-file`，否则保留 `digest-mismatch`/`wrong-type`；三组 skills 别名非 symlink 形态一律保留；既有七条 symlink 精确目标门控不变（FR-008…FR-011、SC-002、SC-003）。
 - **清理后空目录 prune（US3）**：仅对成功处置的 legacy 候选祖先目录自底向上 prune，真实目录且已空方可移除，可越过并移除空 `.claude` / `.github` / `.opencode` 产品根，不越过项目根；非空/symlink/用户设置（`settings.local.json`）/用户文件/`.qoder/`/`.dsh/`/无关空目录/归档目录零触碰；dry-run 零写入、apply archive-first（FR-012…FR-014、SC-004、SC-005）。
 - **同源与单一来源（US4/US5）**：新旧候选全部落在同一决策函数，init/migrate 同源、migrate 并集去重；字面量清单只在 `OBSOLETE-ASSET-REGISTRY`；保留项闭集 reason 确定性排序非阻塞点名；显式取代 138 FR-005 的「仅 unlink 不删目录」限制（138 文件只读不改）；文档/测试同步归下游（FR-002、FR-003、FR-015…FR-020、SC-005…SC-007）。
-- **生命周期与证据（US5/US6）**：两载体 `Draft`、`Total Features` 133 → 134、其他既有行状态未动；`PLAN-EDIT: none`；历史核验读数（28 slug 名册、9c5b 渲染命名与 manifest 0 条目、0d7519521 删除 300 条、四摘要来源 commit、旧 symlink 实现）落 `test-evidence/history-verification.txt`；E3 `not-run-docs-only`。
+- **生命周期与证据（US5/US6）**：两载体 `Draft`、`Total Features` 133 → 134、其他既有行状态未动；`PLAN-EDIT: none`；历史核验读数（28 slug 名册、9c5b 渲染命名与 manifest 0 条目、0d7519521 删除 75 条 manifest 条目（100 → 25）、四摘要来源 commit、旧 symlink 实现）落 `test-evidence/history-verification.txt`；E3 `not-run-docs-only`。
 - **门读数**：`validate-requirements.py` status ok（0 error / 0 warning；403 行 / 34 definition rows / 0 shared strings）；`flow-class-check.py --action lookup` → `execution` / `-` / `source=declaration`（声明前脚手架占位读数为 `declaration-malformed`，记于 `test-evidence/flow-class-lookup-before.txt`）；`pre-analyze-check.py --stage requirements` decision=pass（0 error / 0 advisory）；`decomposition-check.py --mode plan` decision=proceed（fr_count=24）；`overlap-check.py` decision=clear（当前无 delivery 声明；跨特性重叠归属交 plan Fact Impact Sweep）。
 
 Tasks 阶段（2026-12-25，无人值守；线 `140-legacy-cleanup-boundaries`；run `r20261225T072425Z-140a`）：
@@ -55,7 +55,7 @@ Tasks 阶段（2026-12-25，无人值守；线 `140-legacy-cleanup-boundaries`�
 
 - 本阶段为文档型阶段：E3 `not-run-docs-only`（六字段见 `test-evidence/requirements.jsonl`），未运行测试套件、未使用 `--full`；`PLAN-EDIT: none`。
 - 全部闭集取值域与判定优先级以 `requirements.md` § 清理边界模型 为唯一声明 owner；运行期字面量（名册、摘要、模式、kind/reason）只落在 `src/specify_cli/__init__.py` 的 `OBSOLETE-ASSET-REGISTRY` 授权区；下游 plan/tasks/implement 与测试按路径引用，不得另立第二份清单或数据文件。
-- 28 项名册与四份历史摘要已用本地 git 只读复核（`test-evidence/history-verification.txt`）：28 slug 与 brief 列表逐项相等；`.claudeignore` / `.copilotignore` 全历史各恰 2 个摘要；`9c5b6398f` 三类 agent 目录各 25 文件且该树 manifest 对三目录 0 条目；`0d7519521` 一次删除 300 条其它工具 manifest 条目。
+- 28 项名册与四份历史摘要已用本地 git 只读复核（`test-evidence/history-verification.txt`）：28 slug 与 brief 列表逐项相等；`.claudeignore` / `.copilotignore` 全历史各恰 2 个摘要；`9c5b6398f` 三类 agent 目录各 25 文件且该树 manifest 对三目录 0 条目；`0d7519521` 一次删除 75 条其它工具 manifest 条目（100 → 25，`.claude/agents`/`.github/agents`/`.opencode/agents` 各 25 条；`--numstat` 5/305 为增删行数），复测见 `test-evidence/analyze-repair-r1-count-recheck.txt`。
 - 目录本身为 legacy symlink 时不得下降或按 manifest 条目处置该前缀下的文件，避免穿过 symlink 删除 `.specify/agents/` 内框架文件（FR-005、FR-007、A-06）。
 - `**Input**` 的逐字节保真由 `test-evidence/verbatim-check.txt` 复算锁定（100 chars / 202 bytes / SHA-256 `94348a69…`），clarify/plan 阶段不得改写。
 - Feature reuse-first 裁决：四类清理边界与闭集扩展不由既有 Feature 拥有，按固定身份新建 Feature 140；Feature 138 作为前序被引用且其文件保持只读；不修改 138/139/114 等既有行状态。

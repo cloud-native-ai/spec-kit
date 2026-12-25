@@ -64,7 +64,7 @@
 | SC-007 | US5 场景 1 | `tests/contract/test_legacy_cleanup_single_source_guard_contract.py`（授权区单源/无第二份/名册 28/摘要 4/kind 7/reason 5/变异转红）+ `git diff 4867a11a5 -- .specify/specs/138-agent-support-rebalance/requirements.md` 为空 + `test-evidence/plan-docs-sync-eval.txt`（docs-sync 评估）；C-01, C-02, C-03, C-21, C-28, C-29, C-32, C-33 |
 | SC-008 | US6 场景 1 | requirements 阶段证据：`test-evidence/verbatim-check.txt`（100/202/`94348a69…`）、`requirements-validator.txt`（0/0）、`flow-class-lookup.txt`、`pre-analyze.txt`、`decomposition-plan.txt`、`overlap.txt`、`requirements.jsonl` 与 requirements wrap-up 记录；C-35 |
 | SC-009 | US6 场景 2 | requirements 阶段证据：`test-evidence/candidate-binding.txt`（133→134 / Total 匹配）、`requirements-validator.txt`、`dirty-file-baseline.txt`、`gitignore-gate.txt`、`requirements.jsonl` 与 requirements close-out receipt；结构不变量（140 `Draft`、requirements `Status: Draft`、他行不变、历史 diff 0、未 push/切分支/worktree、`PLAN-EDIT: none`）；C-29, C-33, C-34, C-36 |
-| SC-010 | US5 场景 2 | `test-evidence/history-verification.txt`（28 名册、9c5b 命名、0d7519521、四摘要/来源 commit、旧 symlink 证据、代码锚点）+ `test-evidence/plan-gates.txt` + `fact-impact-sweep.txt`（零编造、命令可重跑）；C-35 |
+| SC-010 | US5 场景 2 | `test-evidence/history-verification.txt`（28 名册、9c5b 命名、0d7519521 numstat 5/305、四摘要/来源 commit、旧 symlink 证据、代码锚点）+ `test-evidence/analyze-repair-r1-count-recheck.txt`（0d7519521 移除 75 条 manifest 条目，100 → 25）+ `test-evidence/plan-gates.txt` + `fact-impact-sweep.txt`（零编造、命令可重跑）；C-35 |
 
 ## 5. 交付面与 EAS 结构摘要
 

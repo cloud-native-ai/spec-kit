@@ -1,0 +1,32 @@
+# Analyze repair-r1 count recheck — 140-legacy-cleanup-boundaries (2026-12-25)
+# Dated re-measurement; corrects the 300-entry wording carried by the requirements-stage record.
+# Commit measured: 0d751952184087b87380a8323e0800f34e69a9ac (2026-11-26)
+# First parent: 76dde66f7059f60fa6fef82e10681a6f5a7c3e49
+# Second parent: f193107839f37395b26e9a6a2ce299b3ae0c5517
+# Commands (read-only, run from the line worktree at the repair commit):
+#   git show 0d7519521^1:.specify/agents/.render-manifest.json | python3 -c 'import json,sys; d=json.load(sys.stdin); e=d.get("entries",d); print(len(e))'
+#   git show 0d7519521^2:.specify/agents/.render-manifest.json | python3 -c 'import json,sys; d=json.load(sys.stdin); e=d.get("entries",d); print(len(e))'
+#   git show 0d7519521:.specify/agents/.render-manifest.json | python3 -c 'import json,sys; d=json.load(sys.stdin); e=d.get("entries",d); print(len(e))'
+#   git diff --numstat 0d7519521^1 0d7519521 -- .specify/agents/.render-manifest.json
+#   git diff --numstat 0d7519521^2 0d7519521 -- .specify/agents/.render-manifest.json
+#   git show 0d7519521^1:.specify/agents/.render-manifest.json | wc -l
+#   git show 0d7519521:.specify/agents/.render-manifest.json | wc -l
+entries_before=100
+entries_before_by_dir=.claude/agents=25,.github/agents=25,.opencode/agents=25,.qoder/agents=25
+entries_after=25
+entries_after_by_dir=.qoder/agents=25
+entries_removed=75
+entries_removed_by_dir=.claude/agents=25,.github/agents=25,.opencode/agents=25
+keys_added=0
+first_parent_76dde66f7_entries=100
+second_parent_f19310783_entries=100
+numstat_first_parent=5	305	.specify/agents/.render-manifest.json
+numstat_second_parent=1	301	.specify/agents/.render-manifest.json
+manifest_lines_before=407
+manifest_lines_after=107
+removed_entry_object_lines=75*4=300
+max_entry_count_across_40_manifest_revisions=100 (at 40bbc03d4)
+history_verification_removed_lines=302 (line-count metric recorded at requirements stage; not an entry count)
+reading=0d7519521 removed 75 manifest entries (100 -> 25), not 300; 305 is the first-parent numstat deleted-line count and 300 is the deleted entry-object line count (75 x 4); no manifest revision in history ever held 300 entries.
+# Earlier requirements-stage evidence_ptr text mentioning 300 is superseded by this dated recheck; the
+# dated requirements-stage record itself is not rewritten.

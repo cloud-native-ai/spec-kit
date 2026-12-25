@@ -26,7 +26,7 @@
 | `path` | string | 同 E-01 |
 | `reason` | enum(5) | `digest-mismatch`、`manifest-hash-mismatch`、`symlink-target-mismatch`、`wrong-type`、`unregistered-agent-slug`；封闭集 owner `_LEGACY_PRESERVE_REASONS` |
 
-**排序**：按 `(path, reason)` 升序；同一 `path` 至多一条。**语义映射**：`unregistered-agent-slug` 同时覆盖「名称不符合本目录模式」与「slug 不属于名册」；指令别名内容不符复用 `digest-mismatch`；`wrong-type` 覆盖形态不符（含三组 skills 别名非 symlink 形态）。**不计入**：render manifest 非法键不属于本实体，走 `rejected:` / `refuse` 通道。
+**排序**：按 `(path, reason)` 升序；同一 `path` 至多一条。**语义映射**：`unregistered-agent-slug` 同时覆盖「名称不符合本目录模式」与「slug 不属于名册」；指令别名内容不符复用 `digest-mismatch`；`wrong-type` 覆盖形态不符（含三组 skills 别名非 symlink 形态）。**不计入**：render manifest 非法键不属于本实体，走 `rejected:` / `refuse` 通道，且其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项不进入候选谓词、不被删除/归档。
 
 ### E-03 — Framework Agent Template Roster（框架 Agent 模板名册）
 
@@ -105,7 +105,7 @@ for rel in sorted(ancestors, key=lambda r: (-len(Path(r).parts), r)):
         continue
 ```
 
-**语义**：排序按深度降序/同深度字典序；`rmdir` 是空目录原子检查；非空、symlink、权限/竞态失败 → 跳过并保留（其祖先因仍含它而自然保留）；单链失败不影响其它链；项目根永不在 A 内；归档目录 `.specify/...` 首段不属产品根，天然排除。
+**语义**：排序按深度降序/同深度字典序；`rmdir` 是空目录原子检查；非空、symlink、权限/竞态失败 → 跳过并保留（其祖先因仍含它而自然保留）；单链失败不影响其它链；项目根永不在 A 内；归档目录 `.specify/...` 首段不属产品根，天然排除。POSIX `rmdir` 的权限取决于父目录写+执行权限而非目标目录自身只读；夹具以测试内 monkeypatch `os.rmdir` 仅对目标祖先抛 `OSError` 确定性演练失败（或把目标父目录设为只读并在 teardown 恢复），不得依赖把目标目录自身设为只读。
 
 ### E-08 — Decision Priority State Machine（判定状态机）
 
@@ -121,9 +121,11 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
             - 哈希不符/缺失 sha256 ───────▶ preserve manifest-hash-mismatch
             - symlink/非普通文件 ─────────▶ preserve wrong-type
             （命中即止，不回退 symlink/名册规则）
-       b. 无 manifest entry 且 symlink ──目标在 .specify/agents 内──▶ candidate removed-legacy-agent-symlink
+       a'. 无合法 manifest entry 且被非法 manifest 键词法靶向?
+            - 是（非合法键经 POSIX `/` 词法规范化 == 本直接子项）──▶ 保护：不候选、不保留、不删除/归档；非法键走 rejected:/refuse 通道
+       b. 无合法 manifest entry 且非非法键靶向且 symlink ──目标在 .specify/agents 内──▶ candidate removed-legacy-agent-symlink
                                        └─否则──────────────────────▶ preserve symlink-target-mismatch
-       c. 无 manifest entry 且普通文件 ──名称符合本目录模式且 slug ∈ 名册──▶ candidate removed-unregistered-agent-render
+       c. 无合法 manifest entry 且非非法键靶向且普通文件 ──名称符合本目录模式且 slug ∈ 名册──▶ candidate removed-unregistered-agent-render
                                        └─否则──────────────────────────▶ preserve unregistered-agent-slug
        d. 其它非普通非 symlink 形态 ────▶ preserve wrong-type（不递归）
   3. dir 不存在 ──▶ 无候选、无保留
@@ -148,7 +150,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 | 保留项（`manifest-hash-mismatch`/`wrong-type`） | entry 保留 | C-05/C-27 |
 | 目标文件已不存在的陈旧 legacy entry | 写入型 cleanup/apply 静默清理，不入报告 | C-27 |
 | 目录本身为 symlink 的前缀下 entry | 不当作候选、不删除/改写目标文件、不按候选规则考察；stale 清理仅按既有规则对路径已不存在条目执行 | C-04/C-27 |
-| 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标 | C-15/C-20/C-27 |
+| 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标；其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项不进入 C-06/C-07 候选谓词、不删除/归档，不产生保留项记录 | C-15/C-20/C-27 |
 | 非 legacy 路径 entry | 不触碰 | C-27 |
 
 ### E-11 — Registry Constant Owner（授权区常量表）
@@ -208,8 +210,8 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **V-01**：`plan_obsolete_framework_asset_removals(root, key)` 对所有官方 key 返回同一 legacy 候选集合（键无关）。
 - **V-02**：全部候选/保留记录 `kind`/`reason` 属于闭集且列表有序。
 - **V-03**：目录 symlink 指向 `.specify/agents` / 其子路径（含 `../` 归一化与悬空）→ `removed-legacy-agent-symlink`；指向 `.specify/agents-other`、项目外或不可读文本 → `symlink-target-mismatch`；其前缀 manifest 条目零候选、目标文件零删除。
-- **V-04**：真实目录内 manifest 哈希相符 → `removed-rendered-agent`；哈希不符/缺 sha → `manifest-hash-mismatch`（即使 slug 在名册）；manifest 命中项为 symlink/目录 → `wrong-type`。
-- **V-05**：无 manifest 的子 symlink 按 V-03 判定；普通文件按目录后缀一次剥离：名册成员 → `removed-unregistered-agent-render`，否则 → `unregistered-agent-slug`；子目录 → `wrong-type` 且不递归。
+- **V-04**：真实目录内 manifest 哈希相符 → `removed-rendered-agent`；哈希不符/缺 sha → `manifest-hash-mismatch`（即使 slug 在名册）；manifest 命中项为 symlink/目录 → `wrong-type`；非法 manifest 键词法规范化后指向的直接子项不进入候选/保留、不被删除/归档（非法键走 `rejected:`/`refuse` 通道）。
+- **V-05**：无合法 manifest 条目且非非法 manifest 键词法靶向的子 symlink 按 V-03 判定；同条件下普通文件按目录后缀一次剥离：名册成员 → `removed-unregistered-agent-render`，否则 → `unregistered-agent-slug`；子目录 → `wrong-type` 且不递归。
 - **V-06**：`.claudeignore` 两摘要、`.copilotignore` 两摘要普通文件必为 `removed-ignore-file`；不跨族匹配（用另一族摘要写入 → `digest-mismatch`）；改内容 → `digest-mismatch`；symlink/目录 → `wrong-type`。
 - **V-07**：四条指令别名普通文件等于 `.specify/instructions.md` → `removed-compat-alias-file`；不等、参考缺失/symlink/目录/不可读、别名读取失败 → `digest-mismatch`；目录形态 → `wrong-type`。
 - **V-08**：七条 symlink 精确目标行为不变（正确目标含悬空 → `removed-compat-symlink`；错误 → `symlink-target-mismatch`）；三组 skills 非 symlink 形态 → `wrong-type` 保留且内容零修改。
