@@ -29,3 +29,21 @@ checks:
 - docs/templates/.qoder/instructions changed vs base: only docs/reference/commands/migrate.md (M)
 - stale strings ("four enumerated removed-product legacy kinds" / "unlinked as files/symlinks only" / "four removed-product legacy candidate kinds") in src/specify_cli/__init__.py: 0 occurrences
 deferred: T053 implement-stage docs-sync evaluation may add its closure conclusion in this same evidence file.
+
+# docs-sync evaluation — 140-legacy-cleanup-boundaries (implement pkg6 T053 closure, 2026-12-25)
+# Evaluated per .specify/shared/workflow/docs-step.md
+conclusion: 需记录已落（目标文档 docs/reference/commands/migrate.md；implement 阶段同趟更新），收口复评无新增文档变更需求
+target_document: docs/reference/commands/migrate.md
+landed_at: T044 (implement pkg5); unchanged since (T053 re-verified)
+implement_closure_recheck:
+- product documentation changes vs base `4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c` limited to: M docs/reference/commands/migrate.md (git diff --name-status <base> -- docs templates .specify/instructions.md .qoder .codex .hermes .dsh → single line)
+- templates/commands/migrate.md and command copies (.qoder/commands/speckit.migrate.md, .specify/commands/migrate.md) vs base: unchanged (empty diff)
+- .specify/instructions.md vs base: unchanged → no instructions top-level section added
+- migrate reference page required faces green: tests/contract/test_migrate_distribution_assembly.py → 7 passed, exit 0
+checks:
+- python3 .specify/scripts/python/sync-mirrors.py --check → rc 0 (6 pairs byte-identical + 6 projections ok)
+- python3 scripts/python/regen-command-copies.py --check → rc 0 (OK: all per-tool command copies match the source templates.)
+- SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_migrate_distribution_assembly.py --serial → 7 passed, exit 0
+glossary: 无需新增项目术语（闭集词汇 owner 为 requirements § 清理边界模型 与运行期 OBSOLETE-ASSET-REGISTRY）
+no_new_docs_update_needed: true (implement closure produced only evidence/verification/tasks rows in the 140 spec subtree; no user-facing capability doc change beyond T044)
+verdict: PASS

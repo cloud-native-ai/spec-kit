@@ -1,0 +1,69 @@
+# Implement Completion Gate readings — Feature 140 (T054 re-validation, pkg6)
+# Date: 2026-12-25 (UTC 2026-12-25T12:39Z–12:47Z)
+# Stage: implement (pkg6, T054) | Run: r20261225T072425Z-140a
+# Workspace: .specify/.tmp/sdd-loop/worktrees/140-legacy-cleanup-boundaries
+# Base (scope closure referent): 4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+# Candidate close-out tree C commit: recorded at T056 (this file is committed before C; GATE-7 appended after T056)
+
+## GATE-1 — related guard suite zero NEW failures vs recorded baseline
+command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_boundaries_contract.py tests/contract/test_legacy_cleanup_single_source_guard_contract.py tests/contract/test_legacy_asset_cleanup_contract.py tests/fixtures/ai_tools_support.py --workers 4 --names-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/final-targeted-failed.txt
+started_at: 2026-12-25T12:39:13Z
+finished_at: 2026-12-25T12:39:34Z
+exit_code=0
+result: 26 passed, 10 warnings (pytest wall 18.86s)
+failed_names_file: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/final-targeted-failed.txt (0 entries)
+raw_capture: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/final-targeted-run.txt
+pinned_regression_command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_asset_cleanup_contract.py tests/contract/test_cleanup_obsolete_assets.py tests/contract/test_migrate_engine_contract.py tests/contract/test_migrate_distribution_assembly.py tests/unit/test_migrate_planner.py tests/contract/test_agent_support_set_contract.py tests/contract/test_qoder_family_render_contract.py --workers 4 --names-out .specify/specs/140-legacy-cleanup-boundaries/test-evidence/final-regression-failed.txt
+pinned_regression_started_at: 2026-12-25T12:39:37Z
+pinned_regression_finished_at: 2026-12-25T12:39:47Z
+pinned_regression_exit_code=0
+pinned_regression_result: 94 passed, 8 warnings (pytest wall 6.87s); failed-name file 0 entries
+pinned_regression_raw_capture: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/final-regression-run.txt
+baseline_file: .specify/specs/140-legacy-cleanup-boundaries/baseline-failed.txt (291 entries)
+new_failed_names_reading: both final failed-name files have 0 entries; `comm -13 baseline-failed.txt final-targeted-failed.txt` (default locale) → 0 lines, rc 0; `comm -13 baseline-failed.txt final-regression-failed.txt` → 0 lines, rc 0. Note: `LC_ALL=C comm -13` on the raw baseline prints a sort-order warning (baseline is sorted under the default locale: `sort -c` rc 0; `LC_ALL=C sort -c` rc 1); since the final lists are empty and sorted-both comparison (`comm -13 <(LC_ALL=C sort baseline) <(LC_ALL=C sort final)`) also yields 0 lines, NEW failures = 0.
+no_second_full_run: true (only T001 used `--full`; this task used `--workers 4` / `--serial`)
+GATE-1_verdict: PASS (zero new failures; 26 passed + 94 passed, exit 0)
+
+## GATE-2 — every mirror obligation verified byte-identical
+command: python3 .specify/scripts/python/sync-mirrors.py --check → rc=0 (templates 22 / skills/external 540 / skills/internal 163 / agents 20 / scripts 148 / shared 153 byte-identical; 6 projections ok)
+command: python3 scripts/python/regen-command-copies.py --check → rc=0 (OK: all per-tool command copies match the source templates.)
+command: SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_migrate_distribution_assembly.py --serial → 7 passed, exit 0 (reference required faces green)
+reading: `src/specify_cli/__init__.py` and `docs/reference/commands/migrate.md` are in no MIRROR_PAIR / generated copy (grep in sync-mirrors.py: 0 hits); `templates/commands/migrate.md`, `.qoder/commands/speckit.migrate.md`, `.specify/commands/migrate.md` unchanged vs base (empty `git diff --stat`)
+baseline: plan-stage rc0 with same 6 pairs + 6 projections (148 scripts files already baseline)
+GATE-2_verdict: PASS
+
+## GATE-3 — zero open task rows and deferred markers valid
+command: grep -cE '^- \[[ >]\]' .specify/specs/140-legacy-cleanup-boundaries/tasks.md → 0
+command: grep -cE '^- \[~\]' .specify/specs/140-legacy-cleanup-boundaries/tasks.md → 0
+command: grep -cE '^- \[~\] T[0-9]{3}.*<!-- deferred: .+ -->' .specify/specs/140-legacy-cleanup-boundaries/tasks.md → 0
+closed_rows: 56 (56/56)
+deferred_tasks= (empty in verification.md line 109)
+note: remaining close-out task rows T051–T056 marked `[X]` before this gate reading (candidate-tree-C preparation, matching the 139 T063 pattern); mark lands in the candidate-tree-C commit
+GATE-3_verdict: PASS
+
+## GATE-4 — every final-path criterion pass and smoke record present
+SC-001..SC-007_status=pass count: 7/7 (final-path criteria)
+SC-008_status=pass (supporting); SC-009_status=pass (supporting); SC-010_status=pass (supporting)
+smoke_command occurrences: 1
+smoke_exit_code=0 occurrences: 1
+smoke_evidence_path occurrences: 1 → .specify/specs/140-legacy-cleanup-boundaries/test-evidence/smoke-run.txt (exists, 1221 bytes, non-empty)
+smoke_run: `PYTHONPATH=src SPECKIT_PYTHON=/usr/bin/python3 bash .specify/scripts/bash/run-tests.sh tests/contract/test_legacy_cleanup_boundaries_contract.py --serial` → 12 passed in 27.39s, exit 0 (`.specify/specs/140-legacy-cleanup-boundaries/test-evidence/smoke-run.txt`)
+closure_precheck_readonly: `python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries --repo . --json` → verdict=accept, claimed_status=Planned, final_path={pass:7, blocked:0, deferred:0, partial:0, fail:0, unknown:0, total:7}, tasks={closed:56, open:0, in_progress:0, deferred:0}, smoke present/exit 0/evidence exists, reasons=[]; rc 0 (read-only; no payload written)
+GATE-4_verdict: PASS
+
+## GATE-5 — red-run record complete and valid
+(A) awk block scan (exact GATE-5 command over verification.md): rc=0 (3 labeled blocks; each has all five keys exactly once; no red_run key outside a red-run block)
+(B) red_run_exit_code total: 3 == 3 numeric non-zero (all 1)
+(C) red_run_failing_count total: 3 == 3 positive (11, 3, 7)
+(D) red_run_evidence_path: all 3 resolve to existing non-empty files — red-run-boundaries-t007.txt 28849 bytes; red-run-single-source-t008.txt 7654 bytes; red-run-asset-cleanup-t009.txt 13315 bytes
+(E) red_run_command total: 3 == 3 non-empty
+RUN→READ agreement: block T007 count 11 == names 11 (unique 11, all under tests/contract/test_legacy_cleanup_boundaries_contract.py); T008 count 3 == names 3 (unique 3, all under tests/contract/test_legacy_cleanup_single_source_guard_contract.py); T009 count 7 == names 7 (unique 7, all under tests/contract/test_legacy_asset_cleanup_contract.py); every red-first claim cites a label that exists and covers the same test set; no `none reported:` sentinel needed
+GATE-5_verdict: PASS
+
+## GATE-6 — Gitignore Discipline two checkpoints recorded
+pre-write check-ignore: `python3 .specify/scripts/python/gitignore-gate.py check-ignore .specify/.tmp/qs-140-rehearsal` → `{"results":[{"path":".specify/.tmp/qs-140-rehearsal","verdict":"ignored"}]}`, rc 0 (executed before the first scratch write; recorded in notes/quickstart-run.md; scratch cleaned at S-10 with residual 0)
+intended-deliverable classification: implemented via `gitignore-gate.py classify` for each pkg6 staging candidate set, recorded in `.specify/specs/140-legacy-cleanup-boundaries/test-evidence/implement-pkg6-gitignore-gate.txt` (candidate sets A–D: denied candidates 0, all intended; not staged otherwise)
+GATE-6_verdict: PASS
+
+## GATE-7 — record-based hard gate readings and post-close-out containment
+pending T056 (candidate close-out tree C reading, close-out flip, rerun and post-close-out containment reading appended below after T056)

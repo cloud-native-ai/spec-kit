@@ -1,0 +1,88 @@
+# T055 — clause coverage accounting and scope-closure containment reading (pkg6)
+# Feature: 140-legacy-cleanup-boundaries · run_id: r20261225T072425Z-140a · date: 2026-12-25
+# Owner: FR-018, FR-021, SC-007, SC-009
+# Captured on the pre-close-out working tree (all 56 task rows [X]; both carriers still Planned; before the candidate-tree-C commit)
+
+## 1. Clause coverage accounting (re-run)
+
+command: python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/140-legacy-cleanup-boundaries > .specify/specs/140-legacy-cleanup-boundaries/test-evidence/coverage-accounting.txt
+exit_code=0
+claimed_clauses=36
+clause_universe=3858
+scanned_files=475
+FR_universe=24
+FR_claimed=24
+FR_uncovered=0
+uncovered_beyond_baseline=0
+baseline_internal_uncovered=785
+baseline_delta=0 (baseline holds 785 names)
+status=ok
+coverage_baseline_untouched=true (`coverage-baseline.txt` frozen at tasks stage with base-sha d1f2aab7efc6; implement only read)
+evidence: .specify/specs/140-legacy-cleanup-boundaries/test-evidence/coverage-accounting.txt
+
+## 2. Scope-closure containment claim (C-29 five elements, C-33)
+
+baseline=4867a11a58f6f41f7b0cc8b83cf4bf19e0b1eb4c
+comparison_unit=repo-relative changed path set = `git diff --name-only <base>` (181 tracked) ∪ `git ls-files --others --exclude-standard` (8 untracked) = 189 paths (captured before this evidence file and the remaining pkg6 evidence files were written; later pkg6 files are within the 140 spec subtree allowed category)
+allowed_difference_set=140 spec subtree `.specify/specs/140-legacy-cleanup-boundaries/**` ∪ two lifecycle carriers (`.specify/features.md`, `.specify/features/140-legacy-cleanup-boundaries.md`) ∪ 6 EAS delivery members (src/specify_cli/__init__.py, docs/reference/commands/migrate.md, tests/fixtures/ai_tools_support.py, tests/contract/test_legacy_asset_cleanup_contract.py, tests/contract/test_legacy_cleanup_boundaries_contract.py, tests/contract/test_legacy_cleanup_single_source_guard_contract.py) ∪ newly added (not in base) wrap-up record files under `.specify/session/`, `.specify/exec-quant/records/`, `.specify/feedback/`, `.specify/retention/closeout/` whose path or content carries run_id `r20261225T072425Z-140a` (mechanically filtered from the comparison unit; no hand-maintained list)
+complement_assertion=every path outside the allowed set byte-identical to base; baseline-present four wrap-up store entries byte-identical; historical dated paths diff 0; 138 requirements diff 0
+
+### Classification of the 189-path comparison unit
+
+- spec_subtree (`.specify/specs/140-legacy-cleanup-boundaries/**`): 157
+- lifecycle_carriers: 2 — `.specify/features.md`, `.specify/features/140-legacy-cleanup-boundaries.md`
+- eas_delivery_members: 6 — src/specify_cli/__init__.py; docs/reference/commands/migrate.md; tests/fixtures/ai_tools_support.py; tests/contract/test_legacy_asset_cleanup_contract.py; tests/contract/test_legacy_cleanup_boundaries_contract.py; tests/contract/test_legacy_cleanup_single_source_guard_contract.py
+- wrapup_new_run_id: 24 (mechanically derived enumeration below)
+- outside: 0
+
+### Mechanically derived new wrap-up records (24)
+
+```
+.specify/exec-quant/records/20261225T073426233283Z-a1e1c713.json
+.specify/exec-quant/records/20261225T074439662597Z-76074fea.json
+.specify/exec-quant/records/20261225T082032433259Z-b05b9d12.json
+.specify/exec-quant/records/20261225T083224816943Z-39aecc64.json
+.specify/exec-quant/records/20261225T083654159959Z-cd537ef7.json
+.specify/exec-quant/records/20261225T114243034351Z-55caffe7.json
+.specify/feedback/20261225T073432Z-skill-create-requirements.md
+.specify/feedback/20261225T074456Z-speckit-clarify.md
+.specify/feedback/20261225T082032Z-skill-create-plan.md
+.specify/feedback/20261225T083231Z-skill-create-tasks.md
+.specify/feedback/20261225T083704Z-skill-create-checklist.md
+.specify/feedback/20261225T114249Z-speckit-analyze.md
+.specify/retention/closeout/20261225T073441Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-requirements.md
+.specify/retention/closeout/20261225T074508Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-clarify.md
+.specify/retention/closeout/20261225T082048Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-plan.md
+.specify/retention/closeout/20261225T083236Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-tasks.md
+.specify/retention/closeout/20261225T083720Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-checklist.md
+.specify/retention/closeout/20261225T114259Z-r20261225T072425Z-140a-140-legacy-cleanup-boundaries-analyze.md
+.specify/session/20261225T073421Z-run-determination-skill-create-requirements-r20261225t072425.md
+.specify/session/20261225T074437Z-run-determination-speckit-clarify-r20261225t072425z-140a.md
+.specify/session/20261225T082027Z-run-determination-skill-create-plan-r20261225t072425z-140a.md
+.specify/session/20261225T083224Z-run-determination-skill-create-tasks-r20261225t072425z-140a.md
+.specify/session/20261225T083656Z-run-determination-skill-create-checklist-r20261225t072425z-1.md
+.specify/session/20261225T114239Z-run-determination-speckit-analyze-r20261225t072425z-140a.md
+```
+
+### Drift guard / complement readings
+
+- outside_count=0; outside_paths=[]
+- baseline-present four wrap-up stores: `git diff --name-status <base> -- .specify/session .specify/exec-quant/records .specify/feedback .specify/retention/closeout` contains only `A` entries; modified/deleted/renamed existing entries = 0; newly added paths under those dirs all match the run_id predicate (recorded enumeration equals recomputed filter; drift guard pass)
+- historical dated paths diff: `git diff --name-only <base> -- .specify/specs/138-agent-support-rebalance .specify/archive .specify/history .specify/knowledge docs/reference/history` → 0 lines
+- non-140 spec paths changed: 0
+- `git diff --exit-code <base> -- .specify/specs/138-agent-support-rebalance/requirements.md` → empty (0 lines)
+- docs/templates/scripts/shared/skills/agents/seed/pyproject diffs vs base: only `M docs/reference/commands/migrate.md` (required delivery; no mirror pair)
+- no `.bak`/`.backup`/`.orig` files present
+
+## 3. Structural invariants
+
+- `.specify/features.md`: data rows = 134; `**Total Features**: 134`; 140 row Status = `Planned`; other rows status vs base changed = 0; 138 = `Ready for Review`, 139 = `Ready for Review`, 114 = `Ready for Review`; diff hunks vs base only line 6 (Last Updated) + 140 row addition
+- `.specify/features/140-legacy-cleanup-boundaries.md`: `**Status**: Planned`; Status Tracking rows = 3 (requirements/plan/tasks); no implement row yet
+- `requirements.md`: `validate-requirements.py` status ok, 0 error / 0 warning (414 lines / 34 definition rows / 0 shared strings); `**Input**` payload 100 chars / 202 UTF-8 bytes / SHA-256 `94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf` (all three equal)
+- branch `140-legacy-cleanup-boundaries`; no branch switch, worktree create/remove or push; no main-repo or state-spine write; `PLAN-EDIT: none`
+
+## 4. Pending append (T056)
+
+The implement close-out commit (payload, identity rows, carrier `Planned → Implemented` flip, close-out receipt and implement-feature wrap-up records) and the independent post-close-out rerun/post-close-out containment reading are recorded by T056 in this same spec evidence directory and appended to `verification.md` / `implement-gates.txt`.
+
+VERDICT: PASS — claimed clauses 36 / FR 24/24 / uncovered-beyond-baseline 0 / status ok; comparison unit 189 paths all inside the allowed difference set (outside 0); complement and historical dated diffs 0; structural invariants hold.
