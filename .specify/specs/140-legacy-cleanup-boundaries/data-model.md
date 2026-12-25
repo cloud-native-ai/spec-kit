@@ -80,7 +80,7 @@
 | 字段 | 类型 | 约束 |
 |---|---|---|
 | `S` | set[string] | 本次运行实际成功处置的 legacy 候选路径；init：legacy kind 且 `unlink` 成功；migrate `--apply`：`dimension=="migration-residue"`、`mechanism=="archive"`、`disposition=="archive"`、`status=="done"` 且 evidence 指向 `#plan_obsolete_framework_asset_removals:<kind>`（`kind ∈ _LEGACY_ASSET_KINDS`）；去重；失败/拒绝项不入 S |
-| `D` | ordered list[string] | S 的全部严格祖先去重构成的祖先目录集合（工作区相对 POSIX，排除项目根 `.`），按 `(-段数, 路径字符串)` 全局排序；每个目录恰好评估一次（全局去重集合一次排序，非按候选祖先链分别遍历的「试过即弃」；共享祖先深度较浅，必在全部更深祖先评估完成后才被评估）；不扫描 D 之外任何目录 |
+| `D` | ordered list[string] | S 的全部严格祖先去重构成的祖先目录集合（工作区相对 POSIX，排除项目根 `.`），按 `(-段数, 路径字符串)` 全局排序；每个目录恰好评估一次（全局去重集合一次排序，非按候选祖先链分别遍历的「试过即弃」；共享祖先深度较浅，必在全部更深祖先评估完成后才被评估）；不扫描 D 之外任何目录；D 生成与评估 MUST 应用祖先路径安全谓词：任一祖先段为 symlink（或非真实目录）的目录不入 D、不评估（正常情形下 S 候选已通过该谓词；该过滤防御竞态）；写入型 `_prune_stale_legacy_render_manifest` 清理先于本 helper 执行 |
 | `product_roots` | tuple(3) | `_LEGACY_PRODUCT_ROOT_DIRS = (".claude", ".github", ".opencode")`；仅 `a` 的首段属于该集合才尝试（含产品根本身） |
 
 **算法（伪代码，唯一实现）**：
@@ -94,7 +94,7 @@ for s in disposed:
         if rel not in ("", "."):
             ancestors.add(rel)
 for rel in sorted(ancestors, key=lambda r: (-len(Path(r).parts), r)):
-    if Path(rel).parts[0] not in _LEGACY_PRODUCT_ROOT_DIRS:
+    if Path(rel).parts[0] not in _LEGACY_PRODUCT_ROOT_DIRS or not ancestors_are_real_dirs(project_path, rel):
         continue
     target = project_path / rel
     if target.is_symlink() or not target.is_dir():
@@ -105,17 +105,17 @@ for rel in sorted(ancestors, key=lambda r: (-len(Path(r).parts), r)):
         continue
 ```
 
-**语义**：排序按深度降序/同深度字典序；`rmdir` 是空目录原子检查；满足首段属于产品根、真实目录且为空时 MUST 移除（`rmdir` 原子尝试），非空、symlink、权限/竞态失败 → 跳过并保留（其祖先因仍含它而自然保留）；单个目录失败不影响 D 中其它目录的评估；共享祖先深度较浅，必在全部更深祖先评估完成后才被评估，兄弟分支清空后空祖先/空产品根随之被移除；项目根永不在 D 内；归档目录 `.specify/...` 首段不属产品根，天然排除。POSIX `rmdir` 的权限取决于父目录写+执行权限而非目标目录自身只读；夹具以测试内 monkeypatch `os.rmdir` 仅对目标祖先抛 `OSError` 确定性演练失败（或把目标父目录设为只读并在 teardown 恢复），不得依赖把目标目录自身设为只读。
+**语义**：排序按深度降序/同深度字典序；`rmdir` 是空目录原子检查；满足首段属于产品根、真实目录且为空时 MUST 移除（`rmdir` 原子尝试），非空、symlink、权限/竞态失败 → 跳过并保留（其祖先因仍含它而自然保留）；单个目录失败不影响 D 中其它目录的评估；共享祖先深度较浅，必在全部更深祖先评估完成后才被评估，兄弟分支清空后空祖先/空产品根随之被移除；项目根永不在 D 内；归档目录 `.specify/...` 首段不属产品根，天然排除。`ancestors_are_real_dirs(project_path, rel)` 检查自工作区根至 `rel` 末段之前的每个祖先段 `lstat` 为真实目录（非 symlink）；任一祖先段为 symlink（或非真实目录）即不进入 D、不评估（与 requirements § 记录形态与排序 的祖先路径安全谓词一致）。写入型 `_prune_stale_legacy_render_manifest` 清理 MUST 先于空祖先 prune 执行（使真实目录前缀下已移除渲染条目的 stale 清理仍见真实目录）；legacy kind 处置的 unlink-only 限定（C-14）不含本节祖先空目录 prune（独立 carve-out）。POSIX `rmdir` 的权限取决于父目录写+执行权限而非目标目录自身只读；夹具以测试内 monkeypatch `os.rmdir` 仅对目标祖先抛 `OSError` 确定性演练失败（或把目标父目录设为只读并在 teardown 恢复），不得依赖把目标目录自身设为只读。
 
 ### E-08 — Decision Priority State Machine（判定状态机）
 
 **Owner**：`_enumerate_legacy_asset_decisions`。
 
 ```text
-removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/）
-  1. dir 本身 symlink? ──目标在 .specify/agents 内──▶ candidate removed-legacy-agent-symlink
-                        └─否则──────────────────────▶ preserve symlink-target-mismatch   [不下降，其前缀 manifest 条目不考察]
-  2. dir 真实目录，直接子项：
+removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/；先应用祖先路径安全谓词：任一祖先段为 symlink 的路径及子树零判定/零触碰/不下降）
+  1. dir 本身 symlink（仅祖先段均真实目录）? ──目标在 .specify/agents 内──▶ candidate removed-legacy-agent-symlink
+                        └─否则──────────────────────▶ preserve symlink-target-mismatch   [不下降，其前缀 manifest 条目零处置/不考察，写入型 stale 清理跳过]
+  2. dir 真实目录（且祖先段均真实目录），直接子项：
        a. 有合法 manifest entry?
             - 普通文件 且 sha256 == 记录 ──▶ candidate removed-rendered-agent
             - 哈希不符/缺失 sha256 ───────▶ preserve manifest-hash-mismatch
@@ -131,7 +131,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
   3. dir 不存在 ──▶ 无候选、无保留
 ```
 
-其余候选族：commands（既有）→ compat symlinks（既有，C-09）→ 指令别名普通文件（C-10）→ 三组 skills 非 symlink 保留（C-11）→ ignore 摘要族（C-08）；manifest 条目遍历（C-05/C-27）跳过目录 symlink 前缀。全局最后按 `(path, kind)` / `(path, reason)` 排序。
+其余候选族：commands（既有）→ compat symlinks（既有，C-09）→ 指令别名普通文件（C-10）→ 三组 skills 非 symlink 保留（C-11）→ ignore 摘要族（C-08）；全部族先应用祖先路径安全谓词（任一祖先段为 symlink 的路径及子树不入候选/保留、不删除/改写、不下降；参考文件 `.specify/instructions.md` 祖先段含 symlink 亦按参考无效），manifest 条目遍历与写入型清理跳过目录 symlink 前缀条目（零处置，条目保留）。全局最后按 `(path, kind)` / `(path, reason)` 排序。
 
 ### E-09 — Preservation Reporting Surface（保留项上报面）
 
@@ -146,10 +146,10 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 
 | 情形 | 处置 | 依据 |
 |---|---|---|
-| legacy 候选（`removed-rendered-agent`）成功移除/归档 | 写入型路径 `_prune_stale_legacy_render_manifest` 删除对应 entry | C-16/C-27 |
-| 保留项（`manifest-hash-mismatch`/`wrong-type`） | entry 保留 | C-05/C-27 |
-| 目标文件已不存在的陈旧 legacy entry | 写入型 cleanup/apply 静默清理，不入报告 | C-27 |
-| 目录本身为 symlink 的前缀下 entry | 不当作候选、不删除/改写目标文件、不按候选规则考察；stale 清理仅按既有规则对路径已不存在条目执行 | C-04/C-27 |
+| legacy 候选（`removed-rendered-agent`）成功移除/归档 | 写入型路径 `_prune_stale_legacy_render_manifest` 删除对应 entry（目录 symlink 前缀条目按零处置保留除外） | C-16/C-27 |
+| 保留项（`manifest-hash-mismatch`/`wrong-type`，含 manifest 命中目录/FIFO/设备） | entry 保留（`lstat` 存在即非 stale） | C-05/C-27 |
+| 目标 `lstat` 严格不存在（ENOENT）且 removed 产品 agent 目录前缀为真实目录的陈旧 legacy entry | 写入型 cleanup/apply 静默清理，不入报告；前缀非真实目录或 `lstat` 其它失败保守保留 | C-27 |
+| 目录本身为 symlink 的前缀下 entry | 不当作候选、不入保留项、不删除/改写目标文件、不按候选规则考察；该前缀 manifest 条目零处置（写入型清理 MUST 跳过，无论链接保留或已被 `unlink` 致前缀不存在，条目保留在 manifest） | C-04/C-13/C-27 |
 | 非法 manifest key（绝对/含 `..`/含 `\\`/空段等） | `rejected:` attention / `refuse`（`invalid-manifest-path`），不删目标；其 POSIX `/` 词法规范化后指向的真实 removed 产品 agent 目录直接子项在无合法 manifest 条目时不进入 C-06/C-07 候选谓词、不删除/归档，不产生保留项记录（同一直接子项若另有合法 manifest 条目命中，合法命中优先按 E-08 2a/C-05 判定）；写入型清理仅在词法靶向不能形成既存工作区路径（无法规范化、越出工作区或目标不存在）时移除该键条目，靶向存在则保留条目以维持 C-05/C-13 保护与跨轮幂等 | C-15/C-20/C-27 |
 | 非 legacy 路径 entry | 不触碰 | C-27 |
 
@@ -194,11 +194,11 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **I-04（确定性排序）**：候选 `(path, kind)` 升序；保留 `(path, reason)` 升序；同一输入重复计算顺序一致。
 - **I-05（键无关）**：legacy 判定独立于 `ai_assistant` 与 detected surfaces。
 - **I-06（纯函数）**：`plan_obsolete_framework_asset_removals` / `plan_obsolete_framework_asset_preservations` 不写盘。
-- **I-07（词法路径）**：symlink 目标规范化纯词法（`abspath`+`normpath`，无 `realpath`、不要求存在）；路径段边界判定归属。
-- **I-08（不下降）**：目录 symlink 分支零下降；非普通子项不递归；skills 非 symlink 目录不下降。
-- **I-09（零触碰目标）**：处置 symlink 候选只 `unlink` 链接；不得删除链接目标（含 `.specify/agents/` 内容）。
+- **I-07（词法路径）**：symlink 目标规范化纯词法（`abspath`+`normpath`，无 `realpath`、不要求存在）；路径段边界判定归属。祖先路径安全谓词另以 `lstat` 检查祖先段真实目录，先于全部判定。
+- **I-08（不下降）**：目录 symlink 分支零下降；非普通子项不递归；skills 非 symlink 目录不下降；祖先段为 symlink 的路径及子树零判定、零触碰、不下降。
+- **I-09（零触碰目标）**：处置 symlink 候选只 `unlink` 链接；不得删除链接目标（含 `.specify/agents/` 内容）；目录 symlink 前缀 manifest 条目零处置（写入型 stale 清理跳过，条目保留）。
 - **I-10（字节全等）**：指令别名普通文件仅在字节与 `.specify/instructions.md` 完全相等时候选。
-- **I-11（prune 输入闭包）**：仅 S 的全部严格祖先去重集合 D 可被评估（全局排序、每个目录恰好评估一次）；不做全局空目录扫描；项目根不在祖先集合。
+- **I-11（prune 输入闭包）**：仅 S 的全部严格祖先去重集合 D 可被评估（D 过滤祖先段为 symlink/非真实目录的路径；全局排序、每个目录恰好评估一次）；不做全局空目录扫描；项目根不在祖先集合；写入型 manifest 清理先于 prune 执行。
 - **I-12（prune 安全）**：真实目录、为空且位于产品根内时 MUST 移除（`rmdir` 原子检查）；非空/symlink/`rmdir` 失败即停并保留；不递归强制。
 - **I-13（归档免疫）**：`.specify/archive/migrate/<run-id>/` 永不受 prune 影响；归档先于原位删除。
 - **I-14（dry-run 零写入）**：migrate dry-run 零文件系统变化、零 prune、不写 receipt 文件。
@@ -209,20 +209,20 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 
 - **V-01**：`plan_obsolete_framework_asset_removals(root, key)` 对所有官方 key 返回同一 legacy 候选集合（键无关）。
 - **V-02**：全部候选/保留记录 `kind`/`reason` 属于闭集且列表有序。
-- **V-03**：目录 symlink 指向 `.specify/agents` / 其子路径（含 `../` 归一化与悬空）→ `removed-legacy-agent-symlink`；指向 `.specify/agents-other`、项目外或不可读文本 → `symlink-target-mismatch`；其前缀 manifest 条目零候选、目标文件零删除。
+- **V-03**：目录 symlink 指向 `.specify/agents` / 其子路径（含 `../` 归一化与悬空）→ `removed-legacy-agent-symlink`；指向 `.specify/agents-other`、项目外或不可读文本 → `symlink-target-mismatch`；其前缀 manifest 条目零候选、零处置、目标文件零删除；写入型 stale 清理后该前缀条目仍保留在 manifest（链接保留或已被 `unlink` 两种情形）；祖先段为 symlink 的路径零判定、零触碰、不进入 D。
 - **V-04**：真实目录内 manifest 哈希相符 → `removed-rendered-agent`；哈希不符/缺 sha → `manifest-hash-mismatch`（即使 slug 在名册）；manifest 命中项为 symlink/目录 → `wrong-type`；非法 manifest 键词法规范化后指向的直接子项在无合法 manifest 条目时不进入候选/保留、不被删除/归档（同一直接子项若另有合法 manifest 条目命中，合法命中优先：哈希相符→`removed-rendered-agent`、不符/缺 sha→`manifest-hash-mismatch`、symlink/非普通→`wrong-type`；非法键走 `rejected:`/`refuse` 通道）。
-- **V-05**：无合法 manifest 条目且非非法 manifest 键词法靶向的子 symlink 按 V-03 判定；同条件下普通文件按目录后缀一次剥离：名册成员 → `removed-unregistered-agent-render`，否则 → `unregistered-agent-slug`；同条件下其它非普通非 symlink 形态（目录、设备、FIFO 等）→ `wrong-type` 且不递归。
+- **V-05**：无合法 manifest 条目且非非法 manifest 键词法靶向的子 symlink 按 V-03 判定；同条件下普通文件按目录后缀一次剥离：名册成员 → `removed-unregistered-agent-render`，否则 → `unregistered-agent-slug`；同条件下其它非普通非 symlink 形态（目录、设备、FIFO 等）→ `wrong-type` 且不递归，其 manifest 条目（若存在）因 `lstat` 存在而非 stale、MUST 保留。
 - **V-06**：`.claudeignore` 两摘要、`.copilotignore` 两摘要普通文件必为 `removed-ignore-file`；不跨族匹配（用另一族摘要写入 → `digest-mismatch`）；改内容 → `digest-mismatch`；symlink/目录 → `wrong-type`。
 - **V-07**：四条指令别名普通文件等于 `.specify/instructions.md` → `removed-compat-alias-file`；不等、参考缺失/symlink/目录/不可读、别名读取失败 → `digest-mismatch`；目录形态 → `wrong-type`。
 - **V-08**：七条 symlink 精确目标行为不变（正确目标含悬空 → `removed-compat-symlink`；错误 → `symlink-target-mismatch`）；三组 skills 非 symlink 形态 → `wrong-type` 保留且内容零修改。
-- **V-09**：init cleanup 移除候选后，空祖先与空产品根被移除；非空目录、用户文件、`settings.local.json`、`.qoder/`、`.dsh/`、无关空目录保留；项目根保留。
+- **V-09**：init cleanup 移除候选后，空祖先与空产品根被移除；非空目录、用户文件、`settings.local.json`、`.qoder/`、`.dsh/`、无关空目录保留；项目根保留；祖先段为 symlink 的路径不进入候选或 D、零触碰；写入型 manifest 清理先于 prune。
 - **V-10**：migrate dry-run 前后树快照零差异；apply 后归档件存在于 `.specify/archive/migrate/<run-id>/`，receipt `recover` 可复算，原位已删且空祖先已 prune。
 - **V-11**：S 仅含成功处置候选；失败/拒绝项不入 S，其目录保留。
-- **V-12**：prune 遇非空/symlink/`rmdir` 失败仅跳过该目录、不递归、D 中其它目录照常评估；归档目录完整。
+- **V-12**：prune 遇非空/symlink/`rmdir` 失败仅跳过该目录、不递归、D 中其它目录照常评估；归档目录完整；祖先段为 symlink 的目录不入 D、不评估。
 - **V-13**：保留项在 init `summary.preserved`/终端与 migrate plan/receipt `notes` 以闭集 reason 非阻塞点名、`(path, reason)` 升序；非法 manifest 键走 `rejected:`/`refuse` 且不计入保留计数。
 - **V-14**：init 与 migrate 决策集合逐项相等；migrate 多 detected surfaces 去重无重复。
 - **V-15**：重复运行 init/migrate 幂等；apply 后再次 dry-run 无 legacy 条目。
-- **V-16**：manifest 陈旧/已移除条目被清理，保留项条目保留，非 legacy 条目不变；非法键条目仅在词法靶向不能形成既存工作区路径时清理，靶向存在则保留以维持 C-05/C-13 保护与幂等。
+- **V-16**：manifest 陈旧条目清理仅限目标 `lstat` 严格不存在（ENOENT）且 removed 产品 agent 目录前缀为真实目录的合法 legacy 条目；保留项条目（含 manifest 命中目录/FIFO/设备）保留，非 legacy 条目不变；目录 symlink 前缀条目零处置保留（链接保留或已 `unlink` 两种情形）；非法键条目仅在词法靶向不能形成既存工作区路径时清理，靶向存在则保留以维持 C-05/C-13 保护与幂等；清理先于空祖先 prune 执行。
 - **V-17**：既有四类 legacy 与既有 obsolete kinds 回归测试通过（仅 C-31 列明 pin 重钉）。
 - **V-18**：单源守卫转绿；在临时副本生产源码向授权区外注入第二份名册/摘要/清单或删去名册成员时守卫转红（变异演练）。
 - **V-19**：feature 138 的 requirements 文件相对 base 逐字节一致（`git diff <base> -- ...138.../requirements.md` 为空）。

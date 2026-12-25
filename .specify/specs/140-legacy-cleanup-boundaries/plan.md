@@ -9,7 +9,7 @@
 
 ## Summary
 
-补齐 Feature 138 留下的 removed-product legacy 清理边界：在既有单一决策函数 `_enumerate_legacy_asset_decisions` / `plan_obsolete_framework_asset_removals` 中新增三类框架可证明归属候选——旧式 symlink 分发残留（目录本身或直接子 symlink 规范化落在 `<project>/.specify/agents/` 内，纯词法+路径段边界、目录 symlink 零下降）、未登记框架模板渲染文件（目录命名模式一次剥离 + 28-slug 全历史名册）、普通文件形态指令兼容别名（字节全等于 `<project>/.specify/instructions.md`）；把 `.claudeignore` 历史两版摘要与 `.copilotignore` 历史两版摘要按路径族门控纳入 `removed-ignore-file`；保留 reason 闭集扩展为五值（新增 `unregistered-agent-slug`）。成功处置 legacy 候选后，对成功处置集合 S 的全部严格祖先去重集合 D 做共享 helper 的安全空目录 prune（按深度降序/同深度路径字典序全局排序、每个目录恰好评估一次，共享祖先在全部更深祖先评估完成后才被评估；真实目录且为空、位于 `.claude`/`.github`/`.opencode` 产品根内时 MUST 移除，`rmdir` 失败按跳过语义保留，清到空产品根、项目根永不移除、单个目录失败跳过不影响 D 中其它目录）；该规则显式取代 Feature 138 FR-005 的「仅 unlink 不删目录」限制，其余 138 语义与既有 obsolete kinds 不变。全部字面量单一 owner 归位 `OBSOLETE-ASSET-REGISTRY` 授权区；init 与 migrate 同源、dry-run 零写入、apply archive-first、幂等、保留项闭集非阻塞点名、用户内容零触碰；测试重钉 + 两个新守卫、migrate 参考页同步；不新增平台/注册表/数据文件/依赖。
+补齐 Feature 138 留下的 removed-product legacy 清理边界：在既有单一决策函数 `_enumerate_legacy_asset_decisions` / `plan_obsolete_framework_asset_removals` 中新增三类框架可证明归属候选——旧式 symlink 分发残留（目录本身或直接子 symlink 规范化落在 `<project>/.specify/agents/` 内，纯词法+路径段边界、目录 symlink 零下降）、未登记框架模板渲染文件（目录命名模式一次剥离 + 28-slug 全历史名册）、普通文件形态指令兼容别名（字节全等于 `<project>/.specify/instructions.md`）；把 `.claudeignore` 历史两版摘要与 `.copilotignore` 历史两版摘要按路径族门控纳入 `removed-ignore-file`；保留 reason 闭集扩展为五值（新增 `unregistered-agent-slug`）。成功处置 legacy 候选后，对成功处置集合 S 的全部严格祖先去重集合 D 做共享 helper 的安全空目录 prune（按深度降序/同深度路径字典序全局排序、每个目录恰好评估一次，共享祖先在全部更深祖先评估完成后才被评估；真实目录且为空、位于 `.claude`/`.github`/`.opencode` 产品根内时 MUST 移除，`rmdir` 失败按跳过语义保留，清到空产品根、项目根永不移除、单个目录失败跳过不影响 D 中其它目录）；该规则显式取代 Feature 138 FR-005 的「仅 unlink 不删目录」限制，其余 138 语义与既有 obsolete kinds 不变。全部字面量单一 owner 归位 `OBSOLETE-ASSET-REGISTRY` 授权区；init 与 migrate 同源、dry-run 零写入、apply archive-first、幂等、保留项闭集非阻塞点名、用户内容零触碰；全局祖先路径安全谓词（自工作区根起祖先段全为真实目录，任一祖先为 symlink 的路径及子树零判定/零触碰/不下降/不入 D）；目录 symlink 前缀 manifest 条目零处置（写入型 `_prune_stale_legacy_render_manifest` 跳过该前缀条目，范围 ① 以 `lstat` 严格 ENOENT 判定且清理先于空祖先 prune）；测试重钉 + 两个新守卫、migrate 参考页同步；不新增平台/注册表/数据文件/依赖。
 
 ## Technical Context
 
@@ -20,7 +20,7 @@
 **Target Platform**: POSIX/Linux 开发宿主；CLI 跨平台 Python 3.8+；不联网
 **Project Type**: single（框架源 `src/specify_cli/__init__.py` + 同仓 `.specify/` 运行时投影，two hats）
 **Performance Goals**: 无吞吐指标；确定性/幂等优先（候选与保留列表排序稳定、重复运行零变化、字节比较一次读取、prune O(ancestors)）
-**Constraints**: 单一决策函数与单一授权区；纯词法 symlink 判定（无 `realpath`）；目录 symlink 零下降；prune 只碰 S 严格祖先且止于产品根；用户内容、活动工具目录、设置文件、归档目录、项目根零触碰；archive-first；dry-run 零写入；Python >=3.8；不新增 instructions 顶层节；历史 dated 记录（含 138）只读；不 push/切分支/建删 worktree
+**Constraints**: 单一决策函数与单一授权区；纯词法 symlink 判定（无 `realpath`）；目录 symlink 零下降；祖先路径段全为真实目录（祖先 symlink 零穿越）；目录 symlink 前缀 manifest 条目零处置（含写入型 stale 清理跳过，范围 ① `lstat` ENOENT 且清理先于 prune）；prune 只碰 S 严格祖先且止于产品根；用户内容、活动工具目录、设置文件、归档目录、项目根零触碰；archive-first；dry-run 零写入；Python >=3.8；不新增 instructions 顶层节；历史 dated 记录（含 138）只读；不 push/切分支/建删 worktree
 **Scale/Scope**: 24 FR / 10 SC / 36 条款 C-01…C-36 / 12 实体 E-01…E-12 / 16 不变量 I-01…I-16 / 20 校验规则 V-01…V-20 / 10 场景 S-1…S-10；代码变更集中 1 个模块、1 个参考页、2 新测试 + 2 测试文件修改、2 生命周期载体；EAS 18 成员
 
 ## Constitution Check
@@ -81,23 +81,23 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 
 ### T-002 — 旧式 agent symlink 纯词法判定且目录 symlink 零下降，而不是 realpath 跟随或按目标内容清理
 
-- **decision**: 链接目标只用 `abspath`+`normpath` 纯词法规范化（绝对与相对目标同法：绝对路径经 `normpath` 折叠 `.`/`..`/重复 `/`，相对路径与链接父目录拼接后 `abspath`+`normpath`；不 `realpath`、不要求目标存在，悬空链接按链接文本判定），按路径段边界判定是否落在 `<project>/.specify/agents` 内；agent 目录本身是 symlink 时把该链接作为唯一判定对象、绝不下降枚举内容或处置其前缀 manifest 条目（C-04/C-06/C-13）。
+- **decision**: 链接目标只用 `abspath`+`normpath` 纯词法规范化（绝对与相对目标同法：绝对路径经 `normpath` 折叠 `.`/`..`/重复 `/`，相对路径与链接父目录拼接后 `abspath`+`normpath`；不 `realpath`、不要求目标存在，悬空链接按链接文本判定），按路径段边界判定是否落在 `<project>/.specify/agents` 内；agent 目录本身是 symlink 时（仅当其祖先段均通过全局祖先路径安全谓词；`.claude` 等祖先为 symlink 时零判定/零触碰/不下降）把该链接作为唯一判定对象、绝不下降枚举内容；其前缀 manifest 条目零候选零处置（不当作候选、不入保留项、不删除或改写目标文件、不按候选规则考察；写入型 `_prune_stale_legacy_render_manifest` 跳过该前缀条目，无论链接保留或已 `unlink`，条目保留在 manifest）；stale 清理范围 ① 以 `lstat` 严格 ENOENT 且 removed 产品 agent 目录前缀为真实目录为界（已存在目录/FIFO/设备等不是 stale，保留项条目不动）（C-04/C-06/C-13/C-27）。
 - **antithesis**: 用 `realpath` 解析到真实目标后按目标目录归属判定，或在目录为 symlink 时仍递归检查子项/按 manifest 清理目标侧文件；当目标侧存在嵌套符号链接链或挂载点差异、且用户希望「实际落在框架 agents 目录」的链接都能被识别时它更优——判定更贴近最终落点。
 - **binding_constraints**:
   - pole_a: 词法确定性与安全边界优先：判定只用 `abspath`+`normpath` 且绝不穿过 symlink 下降或触碰目标；`..`/悬空/兄弟目录在词法层一次判清。
   - pole_b: 归属判定应对最终落点准确：经多级 symlink 链或挂载点最终落到 `.specify/agents` 内的旧式残留也应被识别为框架自产，否则残留无法收敛。
-- **discriminating_evidence**: 夹具构造目录/子项 symlink 目标为绝对路径（含点段如 `/ws/x/../.specify/agents`）、相对 `../`、悬空、`.specify/agents-other`、指向项目外与含多级 symlink 链的路径：选定方案对落入词法前缀者判候选且仅 `unlink` 链接本身，对兄弟目录/项目外判 `symlink-target-mismatch`，目录 symlink + manifest 条目夹具中目标侧文件哈希/mtime 不变且 manifest 条目零候选；realpath 方案会把指向 `agents-other` 经链解析到 `.specify/agents` 的情形误判或反向漏判，或下降触碰目标。结果二值（纯词法分类全对且目标零触碰 / 出现误判或目标被删）。
+- **discriminating_evidence**: 夹具构造目录/子项 symlink 目标为绝对路径（含点段如 `/ws/x/../.specify/agents`）、相对 `../`、悬空、`.specify/agents-other`、指向项目外与含多级 symlink 链的路径：选定方案对落入词法前缀者判候选且仅 `unlink` 链接本身，对兄弟目录/项目外判 `symlink-target-mismatch`，目录 symlink + manifest 条目夹具中目标侧文件哈希/mtime 不变、manifest 条目零候选且在 init cleanup 与 migrate apply 的写入型 stale 清理后仍保留（链接保留与被 `unlink` 后各验一次）；祖先段 symlink（如 `.claude` 指向工作区内/外目录）夹具零候选/零保留/零删除/零改写/不下降/不入 D；目标为已存在目录/FIFO 的 manifest 命中项保留 `wrong-type` 且条目不被清理；realpath 方案会把指向 `agents-other` 经链解析到 `.specify/agents` 的情形误判或反向漏判，或下降触碰目标。结果二值（纯词法分类全对且目标零触碰 / 出现误判或目标被删）。
 - **expected_sacrifice**: SC-001 Source ↓ 经由间接 symlink 链最终落到 `.specify/agents`、但词法文本不落在其内的残留不会被自动识别，需要用户手工清理；纯词法判定对路径拼接边界更敏感。
 - **revision_trigger**: 若真实升级夹具中大量框架自产旧式 symlink 采用间接链且被保留到不可接受，或用户明确要求跟随链判定 → 新建 dated 证据并重开 clarify 修订归属判据（仍须保持目标零删除与目录 symlink 不下降）。
 
 ### T-003 — 空祖先 prune 由 S 去重祖先集合 + 共享 helper 实现，而不是递归清扫或完全不 prune
 
-- **decision**: 新增共享 helper `_prune_legacy_empty_ancestors(project_path, disposed_paths)`；输入集合 S 只含本次成功处置的 legacy 候选路径，将其全部严格祖先去重构成目录集合 D（排除项目根），按深度降序/路径字典序全局排序、D 中每个目录恰好评估一次（全局去重集合一次排序，非按候选祖先链分别遍历的「试过即弃」；共享祖先在全部更深祖先评估完成后才被评估），仅真实目录且为空、首段属于 `.claude`/`.github`/`.opencode` 的路径 MUST 被移除（含空产品根；`rmdir` 失败按跳过语义保留），单个目录失败不影响 D 中其它目录、不递归强制（C-17/C-18/C-19）。
+- **decision**: 新增共享 helper `_prune_legacy_empty_ancestors(project_path, disposed_paths)`；输入集合 S 只含本次成功处置的 legacy 候选路径，将其全部严格祖先去重构成目录集合 D（排除项目根），按深度降序/路径字典序全局排序、D 中每个目录恰好评估一次（全局去重集合一次排序，非按候选祖先链分别遍历的「试过即弃」；共享祖先在全部更深祖先评估完成后才被评估），D 生成与评估 MUST 过滤任一祖先段为 symlink（或非真实目录）的目录（不入 D、不评估；防御竞态），写入型 `_prune_stale_legacy_render_manifest` 清理先于 helper 执行，仅真实目录且为空、首段属于 `.claude`/`.github`/`.opencode` 的路径 MUST 被移除（含空产品根；`rmdir` 失败按跳过语义保留），单个目录失败不影响 D 中其它目录、不递归强制（C-17/C-18/C-19；legacy kind 处置 unlink-only 限定不含此祖先空目录 prune carve-out）。
 - **antithesis**: 处置后按 removed 产品根递归清扫所有空目录（或在 `.claude/`/`.github/`/`.opencode/` 下 `find -empty -delete` 式清理），或完全不 prune 仅保留 138 现状；当用户希望一次回收所有历史空目录且认为产品根下空目录均属框架时递归清扫更简单彻底，而完全不 prune 最保守。
 - **binding_constraints**:
   - pole_a: 升级后目录状态应完全收敛：removed 产品根下所有空目录（含历史遗留、非本次产生的空目录）都应被回收，避免目录噪声长期残留。
   - pole_b: 删除范围必须可由本次处置证据链证明最小：只碰本次成功处置集合 S 的严格祖先，不扫描/不删除 S 链之外任何空目录，活动目录/用户设置/项目根永不动。
-- **discriminating_evidence**: 夹具含仅由候选填充的 `.claude/commands`、`.github/prompts`、`.opencode/command` + 一个预先存在的无关空目录 + `.claude/settings.local.json` + `.qoder/`/`.dsh/`：选定方案移除空祖先与空产品根、保留无关空目录与全部用户/活动/设置路径，`rmdir` 失败夹具以 monkeypatch `os.rmdir` 对目标祖先注入 `OSError`（POSIX 权限取决于父目录；不依赖目标目录自身只读）保留目录且 D 中其它目录继续评估；递归清扫方案会删除无关空目录而判红，完全不 prune 方案会让空产品根存在而判红。结果二值（仅 S 祖先链为空者被删 / 多删或漏删）。
+- **discriminating_evidence**: 夹具含仅由候选填充的 `.claude/commands`、`.github/prompts`、`.opencode/command` + 一个预先存在的无关空目录 + `.claude/settings.local.json` + `.qoder/`/`.dsh/`：选定方案移除空祖先与空产品根、保留无关空目录与全部用户/活动/设置路径，`rmdir` 失败夹具以 monkeypatch `os.rmdir` 对目标祖先注入 `OSError`（POSIX 权限取决于父目录；不依赖目标目录自身只读）保留目录且 D 中其它目录继续评估；祖先段为 symlink 的目录不入 D、不评估；写入型 manifest 清理先于 prune（目录 symlink 前缀条目保留、真实目录 stale 条目清理）；递归清扫方案会删除无关空目录而判红，完全不 prune 方案会让空产品根存在而判红。结果二值（仅 S 祖先链为空者被删 / 多删或漏删）。
 - **expected_sacrifice**: SC-004 Source ↓ 处置前已存在但不在本次 S 祖先链上的空目录不会顺带回收，用户若要清理需另行处理；prune 不能作为通用空目录清理器使用。
 - **revision_trigger**: 若实测出现大量「旧版本已删文件但空目录长期残留、且不在 S 链上」导致升级后目录噪声不可接受 → 经 dated 证据与用户裁定重开，评估显式授权的独立清理入口（不得把全局扫描静默并入 init/migrate）。
 
@@ -422,7 +422,7 @@ Backfilled after the artifacts landed on disk (2026-12-25; counts measured from 
 
 | SC | Acceptance scenario | Verification path / evidence |
 |----|---------------------|-----------------------------|
-| SC-001 | US1 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：目录/子项 symlink 词法归属与不下降、manifest 优先级（含双键夹具：同一直接子项同时有合法 manifest 键与非法 manifest 键，合法命中优先；无合法条目时非法键靶向子项受保护且不删除/归档）、未登记渲染名册、自定义/错误后缀/slug 保留、排序互斥；C-01, C-03, C-04, C-05, C-06, C-07, C-13, C-23, C-26, C-27 |
+| SC-001 | US1 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：目录/子项 symlink 词法归属与不下降、manifest 优先级（含双键夹具：同一直接子项同时有合法 manifest 键与非法 manifest 键，合法命中优先；无合法条目时非法键靶向子项受保护且不删除/归档）、未登记渲染名册、自定义/错误后缀/slug 保留、排序互斥；祖先段 symlink 零触碰（零候选/零保留/零删除/不入 D）、目录 symlink 前缀 manifest 条目零处置（写入型 stale 清理后条目保留）、已存在目录/FIFO 命中项 `wrong-type` 保留且条目不清除；C-01, C-03, C-04, C-05, C-06, C-07, C-13, C-23, C-26, C-27 |
 | SC-002 | US2 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）+ `test_legacy_cleanup_single_source_guard_contract.py`（摘要集合 pin）：两族四摘要、跨族不匹配、改内容/symlink/目录保留；C-02, C-08, C-24, C-26 |
 | SC-003 | US2 场景 3 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：普通文件字节全等/不等/参考无效/目录/skills 非 symlink 保留、七条 symlink 不回归；C-09, C-10, C-11, C-23, C-24, C-26 |
 | SC-004 | US3 场景 1 | `tests/contract/test_legacy_cleanup_boundaries_contract.py`（新增）：init/migrate prune 到产品根、非空/symlink/用户/活动目录/无关空目录/归档目录保留、`rmdir` 失败即停（S-5 夹具以 monkeypatch `os.rmdir` 注入确定性 `OSError`）；quickstart S-5；C-14, C-17, C-18, C-19, C-23, C-26 |
