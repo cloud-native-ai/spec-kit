@@ -73,14 +73,14 @@
 
 **参考文件规则**：`.specify/instructions.md` MUST 为 lstat 普通文件且可读（非 symlink/非目录）；比较为全量逐字节相等（无大小上限、不截断、无编码/换行归一化、无最小长度门槛）。**优先级**：symlink 分支先于普通文件分支。
 
-### E-07 — Empty-Directory Prune Record（成功处置集合 S 与祖先链）
+### E-07 — Empty-Directory Prune Record（成功处置集合 S 与去重祖先集合）
 
 **Owner**：共享 helper `_prune_legacy_empty_ancestors(project_path, disposed_paths)`。
 
 | 字段 | 类型 | 约束 |
 |---|---|---|
 | `S` | set[string] | 本次运行实际成功处置的 legacy 候选路径；init：legacy kind 且 `unlink` 成功；migrate `--apply`：`dimension=="migration-residue"`、`mechanism=="archive"`、`disposition=="archive"`、`status=="done"` 且 evidence 指向 `#plan_obsolete_framework_asset_removals:<kind>`（`kind ∈ _LEGACY_ASSET_KINDS`）；去重；失败/拒绝项不入 S |
-| `A` | ordered list[string] | S 的全部严格祖先（工作区相对 POSIX，排除项目根 `.`），按 `(-段数, 路径字符串)` 排序；同一目录只尝试一次；不扫描 A 之外任何目录 |
+| `D` | ordered list[string] | S 的全部严格祖先去重构成的祖先目录集合（工作区相对 POSIX，排除项目根 `.`），按 `(-段数, 路径字符串)` 全局排序；每个目录恰好评估一次（全局去重集合一次排序，非按候选祖先链分别遍历的「试过即弃」；共享祖先深度较浅，必在全部更深祖先评估完成后才被评估）；不扫描 D 之外任何目录 |
 | `product_roots` | tuple(3) | `_LEGACY_PRODUCT_ROOT_DIRS = (".claude", ".github", ".opencode")`；仅 `a` 的首段属于该集合才尝试（含产品根本身） |
 
 **算法（伪代码，唯一实现）**：
@@ -105,7 +105,7 @@ for rel in sorted(ancestors, key=lambda r: (-len(Path(r).parts), r)):
         continue
 ```
 
-**语义**：排序按深度降序/同深度字典序；`rmdir` 是空目录原子检查；满足首段属于产品根、真实目录且为空时 MUST 移除（`rmdir` 原子尝试），非空、symlink、权限/竞态失败 → 跳过并保留（其祖先因仍含它而自然保留）；单链失败不影响其它链；项目根永不在 A 内；归档目录 `.specify/...` 首段不属产品根，天然排除。POSIX `rmdir` 的权限取决于父目录写+执行权限而非目标目录自身只读；夹具以测试内 monkeypatch `os.rmdir` 仅对目标祖先抛 `OSError` 确定性演练失败（或把目标父目录设为只读并在 teardown 恢复），不得依赖把目标目录自身设为只读。
+**语义**：排序按深度降序/同深度字典序；`rmdir` 是空目录原子检查；满足首段属于产品根、真实目录且为空时 MUST 移除（`rmdir` 原子尝试），非空、symlink、权限/竞态失败 → 跳过并保留（其祖先因仍含它而自然保留）；单个目录失败不影响 D 中其它目录的评估；共享祖先深度较浅，必在全部更深祖先评估完成后才被评估，兄弟分支清空后空祖先/空产品根随之被移除；项目根永不在 D 内；归档目录 `.specify/...` 首段不属产品根，天然排除。POSIX `rmdir` 的权限取决于父目录写+执行权限而非目标目录自身只读；夹具以测试内 monkeypatch `os.rmdir` 仅对目标祖先抛 `OSError` 确定性演练失败（或把目标父目录设为只读并在 teardown 恢复），不得依赖把目标目录自身设为只读。
 
 ### E-08 — Decision Priority State Machine（判定状态机）
 
@@ -198,7 +198,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **I-08（不下降）**：目录 symlink 分支零下降；非普通子项不递归；skills 非 symlink 目录不下降。
 - **I-09（零触碰目标）**：处置 symlink 候选只 `unlink` 链接；不得删除链接目标（含 `.specify/agents/` 内容）。
 - **I-10（字节全等）**：指令别名普通文件仅在字节与 `.specify/instructions.md` 完全相等时候选。
-- **I-11（prune 输入闭包）**：仅 S 的严格祖先链可被尝试；不做全局空目录扫描；项目根不在祖先集合。
+- **I-11（prune 输入闭包）**：仅 S 的全部严格祖先去重集合 D 可被评估（全局排序、每个目录恰好评估一次）；不做全局空目录扫描；项目根不在祖先集合。
 - **I-12（prune 安全）**：真实目录、为空且位于产品根内时 MUST 移除（`rmdir` 原子检查）；非空/symlink/`rmdir` 失败即停并保留；不递归强制。
 - **I-13（归档免疫）**：`.specify/archive/migrate/<run-id>/` 永不受 prune 影响；归档先于原位删除。
 - **I-14（dry-run 零写入）**：migrate dry-run 零文件系统变化、零 prune、不写 receipt 文件。
@@ -218,7 +218,7 @@ removed-product agent dirs（.claude/agents/ .github/agents/ .opencode/agents/�
 - **V-09**：init cleanup 移除候选后，空祖先与空产品根被移除；非空目录、用户文件、`settings.local.json`、`.qoder/`、`.dsh/`、无关空目录保留；项目根保留。
 - **V-10**：migrate dry-run 前后树快照零差异；apply 后归档件存在于 `.specify/archive/migrate/<run-id>/`，receipt `recover` 可复算，原位已删且空祖先已 prune。
 - **V-11**：S 仅含成功处置候选；失败/拒绝项不入 S，其目录保留。
-- **V-12**：prune 遇非空/symlink/`rmdir` 失败仅停该链、不递归、其它链照常；归档目录完整。
+- **V-12**：prune 遇非空/symlink/`rmdir` 失败仅跳过该目录、不递归、D 中其它目录照常评估；归档目录完整。
 - **V-13**：保留项在 init `summary.preserved`/终端与 migrate plan/receipt `notes` 以闭集 reason 非阻塞点名、`(path, reason)` 升序；非法 manifest 键走 `rejected:`/`refuse` 且不计入保留计数。
 - **V-14**：init 与 migrate 决策集合逐项相等；migrate 多 detected surfaces 去重无重复。
 - **V-15**：重复运行 init/migrate 幂等；apply 后再次 dry-run 无 legacy 条目。

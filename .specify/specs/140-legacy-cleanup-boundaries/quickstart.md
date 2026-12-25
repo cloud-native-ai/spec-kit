@@ -73,7 +73,7 @@ PYTHONPATH=src bash .specify/scripts/bash/run-tests.sh \
   -k "empty_ancestor_prune_to_product_root or product_root_prune_boundaries_and_failure_stop" --serial
 ```
 
-**期望（route (b)）**：夹具 A 中空祖先与空产品根（`.claude`/`.github`/`.opencode`）满足逐级判据时 MUST 自底向上被移除，根级候选移除后项目根不被 prune，预先存在的无关空目录保留；夹具 B 中 `.claude`（因 `settings.local.json`）、任何非空产品根、用户文件、`.qoder/`、`.dsh/`、`.specify/archive/migrate/<run-id>/` 全部保留，prune 在非空层停止；夹具 C 中注入的 `os.rmdir` `OSError` 使目标祖先保留目录且不递归强制，链止于该处，其它链照常成功。
+**期望（route (b)）**：夹具 A 中空祖先与空产品根（`.claude`/`.github`/`.opencode`）满足逐目录判据时 MUST 自底向上被移除（含共享产品根 `.claude`：其在 `.claude/commands` 与 `.claude/agents` 两个更深祖先均移除后被评估移除），根级候选移除后项目根不被 prune，预先存在的无关空目录保留；夹具 B 中 `.claude`（因 `settings.local.json`）、任何非空产品根、用户文件、`.qoder/`、`.dsh/`、`.specify/archive/migrate/<run-id>/` 全部保留，prune 在非空层跳过并保留；夹具 C 中注入的 `os.rmdir` `OSError` 使目标祖先保留目录且不递归强制，仅跳过该目录，D 中其它目录照常成功。
 **Teardown**：pytest `tmp_path` 自动清理。
 
 ## S-6 — migrate dry-run 零写入与 apply archive-first（route (b)）

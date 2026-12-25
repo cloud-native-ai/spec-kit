@@ -142,7 +142,7 @@
 ### M-15 — 数据模型与算法前置核验
 
 - 纯词法路径判定可实现为：`project_root = os.path.normpath(os.path.abspath(str(project_path)))`、`agents_root = os.path.normpath(os.path.abspath(str(project_path / ".specify" / "agents")))`；`_normalised_link_destination(link, os.readlink(link))` 复用既有 helper；「位于其下」用 `actual == agents_root or actual.startswith(agents_root + os.sep)` 实现路径段边界；目录 symlink 检查用 `Path.is_symlink()`（lstat）。
-- 空祖先 prune 输入集合可由 `Path(rel).parents` 严格祖先相对项目根得到（排除 `.`）；按 `(-len(Path(rel).parts), rel)` 排序；逐项要求 `lstat` 真实目录（`not is_symlink()` 且 `is_dir()`）并调用 `os.rmdir` 捕获 `OSError` 后继续；首段 ∈ `{".claude", ".github", ".opencode"}` 才尝试；`rmdir` 失败测试确定性构造见 quickstart S-5 / data-model E-07（monkeypatch `os.rmdir` 抛 `OSError`；POSIX 权限取决于父目录，目标目录自身只读不触发失败）。
+- 空祖先 prune 输入集合 D 由 S 去重后每个候选的 `Path(rel).parents` 严格祖先相对项目根得到并去重（排除 `.`）；按 `(-len(Path(rel).parts), rel)` 全局排序；对 D 中每个目录恰好评估一次（共享祖先在全部更深祖先评估完成后才被评估）：要求 `lstat` 真实目录（`not is_symlink()` 且 `is_dir()`）并调用 `os.rmdir` 捕获 `OSError` 后跳过、继续评估 D 中其它目录；首段 ∈ `{".claude", ".github", ".opencode"}` 才尝试；`rmdir` 失败测试确定性构造见 quickstart S-5 / data-model E-07（monkeypatch `os.rmdir` 抛 `OSError`；POSIX 权限取决于父目录，目标目录自身只读不触发失败）。
 - migrate `--apply` 成功处置集合 S 的识别：`plan.items` 中 `dimension=="migration-residue"`、`mechanism=="archive"`、`disposition=="archive"`、`status=="done"`，且 evidence 任一串以 `src/specify_cli/__init__.py#plan_obsolete_framework_asset_removals:` 开头且尾段 ∈ `_LEGACY_ASSET_KINDS`；现有 evidence 形态（:4093–:4096）已实测确认可解析。
 
 ### M-16 — Fact Impact Sweep 汇总与基线
