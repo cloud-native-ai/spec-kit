@@ -1,0 +1,17 @@
+# Verbatim check — Feature 140 requirements `**Input**` payload (implement T004 re-verification)
+# Method: extract content between `User description: "` and its closing `"` from .specify/specs/140-legacy-cleanup-boundaries/requirements.md line 14; recompute Unicode char length, UTF-8 byte length, SHA-256; compare against the commission canonical values.
+source: .specify/specs/140-legacy-cleanup-boundaries/requirements.md
+marker_index: 936
+payload_line: 14
+extracted_chars=100
+extracted_utf8_bytes=202
+extracted_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+expected_chars=100
+expected_utf8_bytes=202
+expected_sha256=94348a6962325f37e7feb7f0c47ba72ab3b13f629957539792fc6df1e98f1aaf
+chars_equal=True
+bytes_equal=True
+sha256_equal=True
+verdict=PASS (all three equal)
+git_diff_exit_code=0
+requirements_uncommitted_diff=empty (git diff --exit-code HEAD -- .specify/specs/140-legacy-cleanup-boundaries/requirements.md)
