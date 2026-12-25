@@ -85,6 +85,8 @@ EXACT_OCCURRENCE_FILES = {
 # anchor-layout / sanitize-legacy / store-layout legacy fixtures) plus the two guard files.
 LEGACY_TEST_FILES = (
     "tests/fixtures/migrate-097/builders.py",
+    # Feature 140: carries the retired literal inside the old .claudeignore template content fixture.
+    "tests/fixtures/ai_tools_support.py",
     "tests/integration/test_migrate_us1_converge.py",
     "tests/integration/test_migrate_us2_safety.py",
     "tests/integration/test_store_layout_migration_us1_us2.py",
