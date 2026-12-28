@@ -72,3 +72,14 @@ src/specify_cli/_source_commit.json
 
 # Local lint gate cache (ruff — see [tool.ruff] in pyproject.toml)
 .ruff_cache/
+
+### 由 daily-code-env-patrol P5 维护（gitignore-guard）：自动追加的噪声规则 ###
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.tox/
+htmlcov/
+.coverage
+*~
+.specify/memory/feedback/packages/*.zip
+.ipynb_checkpoints/
