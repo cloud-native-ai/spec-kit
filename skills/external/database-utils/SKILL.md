@@ -1,12 +1,6 @@
 ---
 name: database-utils
-description: |
-  Execute read-only SQL queries against MySQL and PostgreSQL protocol databases.
-  Supports MySQL, PostgreSQL, ClickHouse (PostgreSQL wire protocol), and Apache Doris/SelectDB (MySQL protocol).
-  Use when: querying databases, exploring schemas/tables, running SELECT queries for data analysis,
-  checking database contents.
-  Triggers: "MySQL", "PostgreSQL", "database", "SQL", "query", "ClickHouse", "Doris", "SelectDB",
-  "数据库", "查询", "SQL查询", "数据库查询", "表结构", "数据分析"
+description: "对 MySQL、PostgreSQL、ClickHouse、Doris/SelectDB 执行只读 SQL 查询与库表结构探索。当用户提到数据库查询、SQL、表结构、数据分析时使用。"
 skill_id: "<SKILL:.specify/skills/database-utils/SKILL.md>"
 license: MIT
 metadata:

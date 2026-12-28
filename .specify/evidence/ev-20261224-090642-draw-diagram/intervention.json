@@ -1,0 +1,35 @@
+{
+  "targetFinding": "user-emphasis: three-layer refinement for draw-diagram — semantic card + intent disambiguation + second-correction handling (L1), problem-time hit-index symptom routing (L2 wiring), dispatch brief + structured receipt contract with bounded supervision (composite partial gap), pushdown to shape exit 0 without deleting contract content; evidence lanes: 41 findings (session 59 episodes / 5 candidates / 0 user corrections — none draw-diagram-specific; feedback lane project-level recurring themes only, degenerate; no observed negative finding → candidates frozen from user emphasis + implementation research + composite standing candidate; per HC5 no Unobserved item treated as a defect)",
+  "change": "front-door L1/L2 refinement: SKILL.md Step 0 semantic card + second-correction rule; new references/intent-guide.md (semantic card, intent disambiguation table, follow-up/correction handling); new references/hit-index.md (semantic hit + symptom hit tables) wired via Document Map and Workflow pointer; new references/execution-receipt.md (dispatch brief minimal fields, receipt fields, front-door consumption rubric with bounded correction) wired via Dispatch Contract / Step 4 / Step 5 / quality-gate / delivery-contract; new references/self-improvement.md (pushdown of Self-Improvement Contract, fixes canonical-source vs mirror self-contradiction); Evaluation Form 处置与回用 de-duplicated to evaluation-form.md owner; Boundary/Engine Layers/Document Map compressed; front-door legacy path idioms fixed (6 docs + 4 test docstrings + 2 provenance verification paths); progressive-disclosure.md aligned with the actual engine-layer scripts layout and new references; mirror regenerated via sync-mirrors.py --write --only skills/external/draw-diagram",
+  "baselineRunId": "ev-20261224-090642-draw-diagram",
+  "expectedSignal": {
+    "signalKey": "draw_diagram_semantic_card_symptom_routing_receipt_contract",
+    "direction": "improve"
+  },
+  "outcome": "pending",
+  "note": "下一次真实绘图任务（含用户后续纠正或跨区边共线/后端不可达等有症状的请求）作为可比运行；在此之前不宣称已改善。独立 RED-GREEN 压力复测由父代理另派验证者执行（叶子不派子代理）；基线文本摘录见 /Users/liuqiming.lqm/tmp/improve-skills-20261224/draw/redgreen-baseline.md。",
+  "deferred": [
+    "engine-layer legacy path idioms (~80 .specify/scripts/* refs in references/types/**): rewriting would add ~50 missing tokens to the frozen provenance baselines; unlock = a dedicated loop that updates the provenance baseline allow-list with reasons in the same change",
+    "provenance_check pre-existing red (exit 3, 6 findings / 42 missing tokens at HEAD; current run 40 missing tokens — zero new drift, 2 tokens newly covered): baseline reconciliation needs an adjudication between adding reasoned allowances to frozen baselines vs restoring the dropped tokens (ANOMALY reported to orchestrator)",
+    "format-conversion.md §4 plantuml/echarts readback '待运行时验证' stays Unobserved until a real artifact run",
+    "self-optimization flywheel: assessed not-applicable (no subject-keyed deterministic state machine; routing knowledge already owned by arena ledger + routing-matrix; no repeated per-subject failure evidence)"
+  ],
+  "verification": {
+    "shape": "exit 0 (pass) — est_tokens_controllable 5015 -> 4992 (delta -23), lines 172 -> 170, Workflow 44 lines (same as baseline), flags-outside-contract 25 -> 24 (Wrap-up only, AUTO-GENERATED)",
+    "redline": "PASS — automation 0 signals (RL-FOCUS-01 not-applicable), sensitive-info 4 (unchanged)",
+    "mirror": "sync-mirrors.py --check --only skills/external/draw-diagram: ok, 258 files byte-identical",
+    "skillTests": "92 passed, 2 skipped, 26 subtests passed (same as HEAD baseline)",
+    "contractSelection": "19 affected contract test files: 16 failed / 205 passed — failure-set diff against clean HEAD worktree identical (diff exit 0, zero regression); the 16 failures are pre-existing at HEAD",
+    "linkCheck": "732 links checked, 32 pre-existing problems (engine-layer legacy .specify/scripts/* link targets + x.png/x.svg placeholders); diff vs HEAD baseline: 0 new problems",
+    "provenance": "exit 3 at HEAD and after edits; missing tokens 42 -> 40 (zero new missing tokens; 2 tokens now covered by the new reference); pre-existing red reported as ANOMALY",
+    "boundary": "engine-layer grep for ^## Feedback / ^## Evaluation Form / skill_id = 0 hits; front-door boundary & no-public-render lines preserved; no render service was contacted (no preflight executed for rendering this round)"
+  },
+  "followup": {
+    "runId": "redgreen-draw-diagram-20261224 + parent-fix-65fa18a82",
+    "independentVerifier": "external qodercli leaf (read-only), workdir=spec-kit, harness=.specify/instructions.md; report=/Users/liuqiming.lqm/tmp/improve-skills-20261224/verify-draw/report.md",
+    "redGreen": "B1-S1 PASS(narrowed: four-slot card + single discriminating question + '优化一下' not an optimize authorization); B1-S1b PASS; B1-S2 PASS(with reservation, wording fixed by parent); B2-S3/S3b inconclusive (HEAD Document Map + style-preset/self-deploy already carried the same knowledge — hit-index adds symptom-triggered lookup, not new behavior); B3-S4 PASS; B3-S4b PASS. Load proofs quoted verbatim; verifier corrected three over-claims in the dispatch brief (RED '直接开画'/'无明文'/'只能泛泛建议' falsified against HEAD).",
+    "verifierFindingsFixed": "D-1 drawio pitfalls pointer (no best-practices/ dir) → conditional pointer; D-2 '优化一下排版' wording → explicit '本身不构成明示授权'; D-3 'Step 2.5' dangling anchors (8 refs in 4 files) → 'Step 2 Preflight'; D-4 downgrade carrier → manifest unresolved / axes not pass / receipt status not complete; D-5 scripts path idiom note in hit-index & execution-receipt headers; D-6 merge-provenance '首行' → '开头 Re-verify 段'. Commit 65fa18a82 (source + mirror).",
+    "verificationAfterFix": "shape exit 0; redline PASS; mirror 258 byte-identical; skill tests 92 passed/2 skipped/26 subtests; 19-file contract selection failure set identical to HEAD baseline and to leaf's after-run (16 pre-existing, 0 new); link check 733 links / 24 unique pre-existing problems, 0 new; provenance exit 3 unchanged (6 findings, 40 missing tokens, 0 new).",
+    "outcome": "pending"
+  }
+}

@@ -167,7 +167,7 @@ def test_axes_and_network_boundaries():
     commands = sorted((ROOT / "templates" / "commands").glob("*.md"))
     skills = sorted((ROOT / "skills").glob("*/*/SKILL.md"))
     assert len(commands) == 33, f"command count changed: {len(commands)}"
-    assert len(skills) == 61, f"skill count changed: {len(skills)}"
+    assert len(skills) == 60, f"skill count changed: {len(skills)}"
 
     ledger = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "python" / "flow-class-check.py"),

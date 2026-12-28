@@ -33,6 +33,7 @@ Summarize:
 - Detected runtime mode (Spec Kit project vs standalone) and which Spec-Kit-specific steps were skipped
 - Skill capabilities and directory structure
 - `SKILL.md` path and `skill_id`
+- The skill level decision (project-level by default; global-level only by explicit promotion)
 - The statefulness decision (stateless, or stateful with the declared state kinds) per `.specify/shared/definitions/stateful-skill-definitions.md`
 - Example prompts
 - Which built-in agents the Skill was propagated to (or "none" if no role match)

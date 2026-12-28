@@ -1,6 +1,6 @@
 ---
 name: create-skills
-description: This skill can create new Spec Kit Skills from user input or conversation history. Use this when the user mentions ["create a skill", "new skill", "make a skill", "skill creation", "添加技能", "创建skill", "新建skill"]
+description: "从用户输入或对话历史创建新的 Spec Kit / Agent Skill（默认项目级，升格全局需显式操作）。当用户提到创建技能、新建 skill、添加技能时使用。"
 skill_id: "<SKILL:.specify/skills/create-skills/SKILL.md>"
 classification: external
 ---
@@ -44,13 +44,14 @@ If the description is missing, derive it from the current conversation or ask on
 ### 2. Determine SKILL_HOME and metadata
 
 - **skill name** determines `SKILL_HOME`. Example: `name = "testing"` → `SKILL_HOME = <skills-root>/testing/` (root resolved per Step 0: `.specify/skills/` in a Spec Kit project; the project `skills/` root or the host skills directory otherwise).
+- **Skill level (project vs global) — new Skills are project-level by default**: every Skill carries one level attribute. A newly created Skill is **project-level** and lands in the current project's skills root resolved below. **Global-level is never the default**: making a Skill globally available (moving it into a global skills library, or wiring it through a host-level load directory such as `$HOME/*`) is a separate, explicit **promotion** performed only when the user asks for it — never as part of creation. Record the level in the completion report.
 - **description** must include keywords and trigger scenarios; avoid vague descriptions.
 - **Statefulness**: judge per `.specify/shared/definitions/stateful-skill-definitions.md`; record optional `stateful` (absent = stateless).
 - **Both layers before any write**: read the policy items this creation needs (where the new skill's runtime inputs come from, where its outputs land), then judge them with the owner's read-judge-stop check (§ Consumption Contract of `.specify/shared/definitions/mechanism-policy-definitions.md`), and stop on any item that has no value or two readings. A policy item the user did not state is **missing**, not a default to be invented. This check runs **before** the writability touch-test below and before the first file of § 3 — the touch-test writes a probe file, so a stop leaves no half product behind. **Policy missing** vs **environment error** are different wordings with different follow-ups (the user never said which one / the user named it but the path cannot be read): never report one as the other. A new skill is **named**, never resolved from a reference form — the naming grammar belongs to the skill-reference owner cited in § 1 and is not restated here.
 - **Writability pre-flight (fail fast)**: before drafting any content, touch-test the parent directory of `SKILL_HOME` (e.g. `mkdir -p "$SKILL_HOME" && touch "$SKILL_HOME/.wtest"`). **Do not delete the probe file** — on hosts enforcing file protection, `rm` can trip `SAFE_DELETE_REQUIRED` and the cleanup becomes the failure; later probes overwrite it in place. Report an unwritable target up front instead of discovering it at the first write; the ownership causes and the `sudo chown` remedy are in [`./references/standalone-mode.md`](./references/standalone-mode.md) `## Host-directory ownership`.
 
-Storage location options (`SKILL_HOME`) — the root is an **input resolved per Step 0**, never a hard dependency:
-- `.specify/skills/<name>/` — project-level primary **in Spec Kit project mode** (optional integration; when present it is the natural root for a Spec Kit project)
+Storage location options (`SKILL_HOME`) — the root is an **input resolved per Step 0**, never a hard dependency. All options below are project-level roots (the default level); a global-level target requires the explicit promotion step above:
+- `.specify/skills/<name>/` — project-level primary **in Spec Kit project mode** (optional integration; when present it is the natural root for a Spec Kit project; when the project declares a dedicated bucket for create-skills outputs, e.g. `.specify/skills/customized/<name>/`, use that bucket)
 - project `skills/<name>/` — the generic project-level root (framework-source or standalone code projects)
 - host skills directory `<skills-dir>/<name>/` — standalone mode (the directory the host agent application loads skills from)
 - `.github/skills/<name>/` — compatibility entry (symlink, not primary)

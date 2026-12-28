@@ -1,0 +1,40 @@
+{
+  "targetFinding": "ev-001",
+  "change": "improve-skills 新增常驻「执行环境与资源开销/效率」视角（用户要求 + profiles-browsers 2026-12-25 标签页 OOM 案例）：(1) 新建 references/resource-efficiency-lens.md 为 owner（为何、Step-2 六问、资源类别表、证据与判定规则、8 条确定性补救模式、Step-8 资源验证、禁止事项、leave-check）；(2) SKILL.md Workflow §2 新增 Host & resource footprint 调研 bullet 并指向该文件，§4 失败模式增列 resource footprint / host exhaustion，§8 新增 Resource check 门禁，Resources 表登记新文件；为不增加超预算债务，压缩 §2 策略取值 bullet（细则吸收进 loop-playbook §Step 2）、删除 Quality Checklist 中与 §7 重复的 delegation 声明句、精简 §3/§4/§5/§8 若干冗词（可控正文 5907→5905，delta −2）；(3) loop-playbook Step 2/4/5/8、skill-quality-checklist 增补接线与新节 Resource Footprint and Efficiency；镜像 .specify/skills/improve-skills 同步。",
+  "baselineRunId": "ev-20261225-024014-improve-skills",
+  "expectedSignal": {
+    "signalKey": "userCorrections",
+    "direction": "reduce"
+  },
+  "outcome": "pending",
+  "note": "证据栈 41 条 findings 为通用项目/反馈主题，无资源开销信号；本轮启动依据=用户明确要求（最高优先级，明确以 profiles-browsers 只开不关导致宿主机 OOM 为例）+ 上一轮执行窗口实测。资源类结果的验收以目标技能下一轮运行的主机实测（页数/进程/RSS）为准，evidence compare 无可比信号时保持 Unobserved。",
+  "verification": {
+    "shapeGate": {
+      "exit": 10,
+      "before_controllable_tokens": 5907,
+      "after_controllable_tokens": 5905,
+      "delta": -2,
+      "exception": "pre-existing over-budget baseline (step-2 read already exited 10); delta negative"
+    },
+    "redlineGate": {
+      "exit": 0,
+      "verdict": "PASS"
+    },
+    "contractTests": {
+      "files": 29,
+      "baseline": "34 failed / 590 passed",
+      "after": "34 failed / 590 passed",
+      "failureSetDiff": "identical",
+      "envGaps": [
+        "test_humanize_command_surface.py",
+        "test_agent_skill_enablement.py: cannot collect on python3.14 (no PyYAML)"
+      ]
+    },
+    "mirrorParity": {
+      "suite": "tests/contract/test_mirror_parity_suite.py",
+      "result": "1066 passed",
+      "diff": "skills/external/improve-skills == .specify/skills/improve-skills (excluding __pycache__)"
+    },
+    "links": "0 broken markdown links in both copies"
+  }
+}

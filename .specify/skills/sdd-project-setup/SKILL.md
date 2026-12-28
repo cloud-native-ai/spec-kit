@@ -1,6 +1,6 @@
 ---
 name: sdd-project-setup
-description: SDD 项目框架 bootstrap 手册（可独立运行）——把目标项目（本地或远端）安装或刷新到 `.specify/` 基线：机制盘点（deterministic absent/degraded/partial/complete）、specify CLI 安装（python 解析阶梯 + 三源 pip 回退；Python 全缺绝不自动安装、报错退出）、specify init / instructions 刷新、constitution 与首批内容（feature/docs/anchor/goal/agents/team 按需），随后把周期性调协、强化、验证、记录回收与候选清单 handoff 给 sdd-house-keeping。当用户说「初始化 spec-kit」「项目接入 SDD」「框架就绪检查」「调协项目框架」「sdd-project-setup」，或 sdd-loop-driver 的 preflight 发现目标项目无 .specify/ 或机制退化时加载本手册；项目已初始化且本次只需维护时，直接加载 sdd-house-keeping。
+description: "SDD 项目框架 bootstrap：初始化/刷新 .specify 基线（specify CLI、instructions、constitution 等），后续周期性维护交接给 sdd-house-keeping。当用户提到初始化 spec-kit、项目接入 SDD、框架就绪检查时使用。"
 skill_id: "<SKILL:.specify/skills/sdd-project-setup/SKILL.md>"
 classification: external
 ---

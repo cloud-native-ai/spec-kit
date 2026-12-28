@@ -1,0 +1,11 @@
+{
+ "targetFinding": "ev-001",
+ "evidenceNote": "真实驱动来源=用户截图+本轮实测（非基线条目）：4101px 鱼骨图在 960px 卡片内 block 布局 margin-inline:auto 把图左缘推到 -2941px（scrollLeft 不可达），页面打开即中段空白。RED 复现脚本 red_center_overflow.py exit 1；修复后 headless Chromium 实测左端可达/全宽承载/右端可滚达，check-delivery-container.py 对旧页 fail(2 violations) 对新页 pass，契约测试 101 passed。",
+ "change": "delivery.css: figure 改 flex 容器（auto margin 溢出归 0）+ figure.wide 全宽承载规则；delivery-contract.md: D1 容器随图选型条款 + D6 #17；新增 scripts/check-delivery-container.py 与 tests/test_delivery_container.py（RED-GREEN 含反向合法样本）",
+ "baselineRunId": "ev-20261225-064143-draw-diagram",
+ "expectedSignal": {
+  "signalKey": "delivery-container-left-edge-reachable",
+  "direction": "improve"
+ },
+ "outcome": "pending"
+}

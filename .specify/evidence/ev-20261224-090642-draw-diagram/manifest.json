@@ -1,0 +1,30 @@
+{
+  "runId": "ev-20261224-090642-draw-diagram",
+  "target": "skill:draw-diagram",
+  "created": "2026-12-24T09:06:42Z",
+  "lanes": {
+    "session": {
+      "status": "available"
+    },
+    "project": {
+      "status": "available"
+    },
+    "assets": {
+      "status": "available"
+    },
+    "runs": {
+      "status": "partial",
+      "teamsScanned": 26
+    },
+    "feedback": {
+      "status": "available",
+      "entries": 998
+    }
+  },
+  "engine": {
+    "engineSubsetPath": "scripts/js/better-harness",
+    "upstreamCommit": "b2e621d",
+    "nodeVersion": "26.3.1"
+  },
+  "findingsDigest": "sha256:377fa238bdb6c54baac55b9f272b7119c2e4d5d68fd5f2a334b2573e7b4b3fab"
+}

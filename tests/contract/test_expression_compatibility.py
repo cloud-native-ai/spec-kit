@@ -805,11 +805,19 @@ ALLOWED_POST_BASELINE_CHANGES = {
             "`policy source missing or ambiguous` candidate) and FR-026 (the § Input "
             "Contract target-identifier declaration), pinned by "
             "tests/contract/test_mechanism_policy_skill_wiring.py and "
-            "tests/contract/test_skill_reference_consumers.py"
+            "tests/contract/test_skill_reference_consumers.py. "
+            "2026-12-24 composite-skill methodology: § 2 gains the built-in composite-target "
+            "detection bullet and the Resources index lists the new "
+            "references/composite-skill-optimization.md (the three-layer L1/L2/L3 optimization "
+            "methodology for *-workspace skills); the step-5 push-down and step-7 downstream-"
+            "wiring bullets were slimmed to pointers (delta absorbed, controllable tokens "
+            "5816 -> 5792). The Feature 083 markers stay pinned by the wiring tests above; "
+            "the markers below witness only this loop's added content. Each entry records the "
+            "drift; it authorizes no other."
         ),
-        "markers": ("policy source missing or ambiguous",
-                    "shared/definitions/mechanism-policy-definitions.md",
-                    "shared/definitions/skill-reference-definitions.md"),
+        "markers": ("Composite-target detection",
+                    "composite-skill-optimization.md"),
+        "added_markers": True,
     },
     "skills/external/merge-skills/SKILL.md": {
         "reason": (

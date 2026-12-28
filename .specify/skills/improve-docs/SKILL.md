@@ -1,7 +1,6 @@
 ---
 name: improve-docs
-description: |
-  This skill can improve an existing document in the project documentation space — correct inaccurate or stale content, close a completeness gap, restructure an unreadable page, repair broken links and anchors, fix content that breaks the site build, promote a matured note, or annotate a superseded decision — driven by reader feedback, review findings, and deterministic engine findings rather than taste. Use this when the user mentions ["improve docs", "improve documentation", "fix the doc", "update the doc", "doc is wrong", "doc is outdated", "documentation feedback", "doc quality", "rewrite this doc", "split this doc", "supersede decision", "annotate ADR", "改进文档", "优化文档", "修正文档", "文档过时", "文档不准确", "文档看不懂", "文档反馈", "文档质量", "补充文档", "拆分文档", "废弃决策", "笔记转正"]
+description: "改进已有文档：修正过时内容、补全缺口、重构可读性、修复链接与锚点。Use this when the user mentions 改进文档、修正文档、文档过时、补全文档。"
 skill_id: "<SKILL:.specify/skills/improve-docs/SKILL.md>"
 classification: external
 ---

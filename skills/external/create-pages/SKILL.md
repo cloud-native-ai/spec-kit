@@ -1,20 +1,6 @@
 ---
 name: create-pages
-description: |
-  Publish a project's documentation as a static site — the optional presentation
-  layer on top of a documentation space, delivered as a three-stage pipeline:
-  local doc library (the docs directory) → Hugo-rendered static site
-  (docs/public) → pages service (local preview / aoneci / github). Rendering
-  prefers the Hugo Book theme and completes the site navigation (sidebar order,
-  labels, section landing pages) from the live docs tree. Content is
-  mounted, never copied, and everything the skill writes stays inside the docs
-  directory except the one CI file a hosting platform requires at the repository
-  root. Use when the user mentions ["setup pages", "hugo build", "hugo serve",
-  "deploy docs", "create-pages", "documentation site", "Hugo", "hugo site",
-  "Hugo Book", "hugo-book", "theme", "static site", "hugo.toml", "site build",
-  "publish docs", "gh-pages", "aoneci", "sidebar", "navigation",
-  "文档构建", "页面部署", "CI配置", "静态网站", "文档站点", "文档网站",
-  "对外呈现", "发布文档", "本地预览", "主题", "导航", "侧边栏", "目录结构"]
+description: "把项目文档发布为静态站点（Hugo Book 主题）：本地构建、预览、AoneCI/GitHub Pages 发布。当用户提到静态网站、Hugo、文档站点、部署文档时使用。"
 skill_id: "<SKILL:.specify/skills/create-pages/SKILL.md>"
 classification: external
 ---

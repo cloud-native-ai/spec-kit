@@ -56,6 +56,8 @@ python3 .specify/scripts/python/evidence-utils.py --action collect --target <uni
 
 下一轮同目标 Step A 之后运行 `--action compare`:预期信号改善 → 干预标 `Outcome-supported`;无可比数据 → 保持 `Unobserved`。**禁止**在缺乏前后证据对比时宣称"已修复"。
 
+> **targetFinding 取值约束**:`--action compare` 严格校验该字符串必须是基线 findings.json 中真实存在的证据条目 id(不存在即抛 CliError)。当本轮驱动是用户方向/实测命令面而基线无 per-skill 缺陷条目时,选一条真实存在的基线条目 id(如 session 道汇总条目)作锚,另用 `evidenceNote` 字段说明真实驱动来源——**不得**把 "user-direction" 等描述性文字填进 `targetFinding`(2026-12-24 aone-workspace 轮实测)。
+
 ## Notes for embedders
 
 - 本步骤插入消费单元的证据输入位置(通常替代原"从历史回忆执行效果"类步骤),不改变该单元的收尾 Feedback 步骤。

@@ -1,6 +1,6 @@
 ---
 name: study-online
-description: 联网调查——把研究问题拆成可核查的子问题，检索并抓取权威来源，为每条结论建立带 URL、发布/更新日期与访问日期的证据，按置信度与来源冲突如实汇编成可索引报告。Use when the user mentions "study online", "study-online", "联网调查", "网上调研", "网络调研", "web research", "online research", "查资料", "最新信息", "外部资料", "best practices", "external references", "业内做法", "生态/竞品调查", "source verification", "事实核查", "引用来源".
+description: "联网调查：拆解问题、检索权威来源、建立带 URL 与日期的证据并如实汇编报告。当用户提到联网调查、网上调研、查资料、事实核查时使用。"
 skill_id: "<SKILL:.specify/skills/study-online/SKILL.md>"
 classification: external
 ---

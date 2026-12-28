@@ -21,15 +21,6 @@
 # Re-measured 2026-11-05 (implement, part 6) with the T032 append of the screen's remaining
 # candidates: **32 rows**. The earlier count stays as the reading it was, not as the current one.
 
-# D1 unsatisfied: the deliverable is a diagram package, not a harness asset.
-# Engine the unit does reach: its six engine layers are selected per run, so the one deterministic
-# framework engine the unit's text invokes unconditionally is the feedback record it writes for
-# itself (`SKILL.md` § Self-Improvement Contract, `python3 …/.specify/scripts/python/feedback-utils.py
-# --action record`). A row names one carrier; this is that one, measured with `grep -n`.
-- unit: skills/external/draw-diagram/SKILL.md
-  carrier: scripts/python/feedback-utils.py
-  anchor: skills/external/draw-diagram/SKILL.md#Step 4: 验收与回报
-
 # D1 unsatisfied: the deliverable is a query result over a configured database.
 # Engine the unit does reach: its own dispatcher, `scripts/query.py` (`SKILL.md` § Usage).
 - unit: skills/external/database-utils/SKILL.md

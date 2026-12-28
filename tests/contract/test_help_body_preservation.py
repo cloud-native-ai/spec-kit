@@ -20,7 +20,6 @@ SAMPLES = {
     "skills/external/sdd-loop-driver/scripts/watch-target.sh": ["--raw-stream", "0 DONE", "15 INCOMPLETE"],
     "skills/external/sdd-loop-driver/scripts/stage-runner.sh": ["Exit code equals"],
     "skills/external/sdd-loop-driver/scripts/run-stage.sh": ["--line-id", "--registry"],
-    "skills/external/draw-diagram/references/types/excalidraw/scripts/render-excalidraw.sh": ["Usage: render-excalidraw.sh"],
     "skills/internal/code-review/scripts/git-delta-review.sh": ["USAGE:"],
 }
 

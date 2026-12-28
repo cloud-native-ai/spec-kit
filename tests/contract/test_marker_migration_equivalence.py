@@ -44,7 +44,7 @@ def test_zero_divergence_on_current_tree():
         new_verdict = path_external
         rows.append((relative.as_posix(), value, old_verdict, new_verdict))
 
-    assert len(rows) == 61, f"the skill surface set changed: {len(rows)} rows"
+    assert len(rows) == 60, f"the skill surface set changed: {len(rows)} rows"
 
     divergent = [row for row in rows if row[2] != row[3]]
     assert divergent == [], (
@@ -53,6 +53,6 @@ def test_zero_divergence_on_current_tree():
     )
     old_count = sum(1 for row in rows if row[2])
     new_count = sum(1 for row in rows if row[3])
-    assert (old_count, new_count) == (18, 18), (
+    assert (old_count, new_count) == (17, 17), (
         f"C-505: the third-party counts must agree; old={old_count} new={new_count}"
     )

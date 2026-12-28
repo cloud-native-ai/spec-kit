@@ -1,14 +1,6 @@
 ---
 name: document-utils
-description: |
-  Create, read, edit and check office documents — Word (.docx), PDF, PowerPoint (.pptx)
-  and Excel (.xlsx) — with one permissively licensed Python stack, and apply a visual
-  theme to any of them.
-  Use when the user mentions "Word", "docx", "PDF", "PowerPoint", "pptx", "Excel", "xlsx",
-  "spreadsheet", "presentation", "slides", "deck", "report", "memo", "letter", "template",
-  "theme", "文档", "Word文档", "PDF文件", "表格", "电子表格", "幻灯片", "演示文稿",
-  "主题", "财务模型", "报告", or any request to produce, read, edit, or analyze
-  office document files.
+description: "Word/PDF/PPT/Excel 文档创建、读取、编辑与检查（含视觉主题）。当用户提到 Word、docx、PDF、PPT、Excel、表格、幻灯片时使用。"
 skill_id: "<SKILL:.specify/skills/document-utils/SKILL.md>"
 license: MIT
 metadata:
