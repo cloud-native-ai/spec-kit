@@ -31,7 +31,7 @@
 
 - 单仓库 Python CLI：`src/`、`tests/`、`templates/`、`scripts/`、`docs/` 均位于仓库根目录
 - 规格与设计产物位于 `.specify/specs/006-add-qoder-support/`
-- Feature 跟踪位于 `.specify/memory/`
+- Feature 跟踪位于 `.specify/`
 
 ## Phase 1: Setup (Shared Infrastructure)
 
@@ -49,11 +49,11 @@
 
 **⚠️ CRITICAL**: 本阶段完成前，不应开始任何用户故事实现
 
-- [X] T004 Update approved assistant governance whitelist to include Qoder in .specify/memory/constitution.md
+- [X] T004 Update approved assistant governance whitelist to include Qoder in .specify/constitution.md
 - [X] T005 [P] Align planning gate language with approved Qoder support in templates/plan-template.md
 - [X] T006 [P] Align agent/provider whitelist guidance with Qoder in templates/commands/agents.md
 - [X] T007 [P] Add shared assistant matrix invariants for Qoder support in tests/unit/test_qoder_support_matrix.py
-- [X] T008 Record task-splitting notes and shared asset impact in .specify/memory/features/020.md
+- [X] T008 Record task-splitting notes and shared asset impact in .specify/features/020-qoder-support.md
 
 **Checkpoint**: 治理与共享支持矩阵已到位，用户故事可按优先级推进
 
@@ -145,7 +145,7 @@
 
 - [X] T032 [P] Regenerate compatibility links and Qoder project rules in scripts/bash/generate-instructions.sh
 - [X] T033 Run end-to-end Qoder quickstart validation and capture final audit notes in .specify/specs/006-add-qoder-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` + quickstart.md § Validation Notes (2026-12-15)
-- [X] T034 [P] Refresh feature index timestamp while keeping Feature 020 status implemented in .specify/memory/features.md
+- [X] T034 [P] Refresh feature index timestamp while keeping Feature 020 status implemented in .specify/features.md
 
 ---
 

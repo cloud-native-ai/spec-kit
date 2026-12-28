@@ -89,7 +89,7 @@ touch a path from an unconfirmed group and assert red).
 Repair evidence lands in `.specify/specs/<spec-dir>/test-evidence/` — for this feature
 `.specify/specs/092-non-disposable/test-evidence/` — **one file per run**, and MUST carry four segments:
 (i) the detection readings before and after, (ii) the changed-path list, (iii) the corpus entry ids, (iv) the
-disposition class (§ `data-model.md` E-7). Evidence MUST NOT be written into `.specify/memory/sanitize/findings.json`
+disposition class (§ `data-model.md` E-7). Evidence MUST NOT be written into `.specify/sanitize/findings.json`
 or into `.specify/history/`, and no second evidence store may be created. A mutation leg removes one of the four
 segments and asserts red.
 

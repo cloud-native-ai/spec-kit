@@ -9,8 +9,8 @@
 |------|-------|
 | Feature ID / status | 065 / `Draft → Planned` at the end of this plan run |
 | Binding form | New Feature bound at `/speckit.clarify` (Mode A) on 2026-10-21 |
-| Registry row | `.specify/memory/features.md` row 065 |
-| Detail file | `.specify/memory/features/065.md` |
+| Registry row | `.specify/features.md` row 065 |
+| Detail file | `.specify/features/065-loop-interruption-recovery.md` |
 | Owner surfaces | Existing mechanisms stay with their owners: 058 (U0–U6, spine, sentinels, U4/U5, watcher verdicts), 063 (fast lane, test budget, plan constraint, plan-owned artifacts), 064 (Registry, envelope, lease, reservation, ownership) |
 | New surface | `references/state-awareness.md` (rules), `skills/external/sdd-loop-driver/scripts/loop-state.py` (engine), watchbeat marker, spine machine segment, recovery record/actions |
 
@@ -79,7 +79,7 @@ This plan does not create a new Feature, merge or split an existing one, or chan
 |----|----------------|
 | SC-001 | Integration S1 accident replay (NR-17); no manual per-file inspection |
 | SC-002 | SN-28–SN-37 + eight-form fixtures (NR-15/NR-17); zero false `unwatched` on a fresh marker |
-| SC-003 | RC-11–RC-18; commit path assertions in `test_loop_state.py` |
+| SC-003 | RC-11–RC-18; commit path assertions in `test_loop_state_engine.py` |
 | SC-004 | RC-19–RC-24; `attempts/` inventory and zero-deletion assertions |
 | SC-005 | RC-25–RC-31; handoff four-element assertions; no-kill check |
 | SC-006 | SP-17–SP-22; valid/invalid/legacy spine matrix |
@@ -99,11 +99,11 @@ This plan does not create a new Feature, merge or split an existing one, or chan
 | `skills/external/sdd-loop-driver/scripts/loop-state.py` | NEW engine (snapshot/recover/check-spine/self-test) |
 | `.specify/skills/sdd-loop-driver/**` | Generated mirror via `sync-mirrors.py --write --only skills/external/sdd-loop-driver` |
 | `docs/reference/skills/sdd-loop-driver.md` | Entry, actions, watchbeat/lifecycle, relationship to watcher/Registry |
-| `tests/unit/test_loop_state.py` | NEW unit suite |
-| `tests/contract/test_sdd_loop_driver_state_awareness.py` | NEW contract suite |
-| `tests/integration/test_loop_state_interruption_matrix.py` | NEW integration matrix |
+| `tests/unit/test_loop_state_engine.py` | NEW unit suite |
+| `tests/contract/test_loop_state_contract.py` + `tests/contract/test_loop_state_check_spine_contract.py` + `tests/contract/test_loop_state_recovery_contract.py` | NEW contract suites |
+| `tests/integration/test_loop_state_recovery_matrix.py` | NEW integration matrix |
 | `tests/contract/test_sdd_loop_driver_skill.py` | Update pinned H2 and mirror file lists only |
-| `.specify/memory/features.md`, `.specify/memory/features/065.md` | Status `Draft → Planned`, last-updated and plan note |
+| `.specify/features.md`, `.specify/features/065-loop-interruption-recovery.md` | Status `Draft → Planned`, last-updated and plan note |
 | `.specify/specs/065-loop-interruption-recovery/` | This plan, research, data-model, contracts, quickstart, feature-ref |
 
 ## Related features and boundaries

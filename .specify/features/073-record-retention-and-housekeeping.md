@@ -19,7 +19,7 @@
 ## Key Changes
 
 1. **`record-retention.py`**：独立协调引擎，动作 `scan / distill / plan / apply / status / args-manifest`；通过 importlib 复用 exec-quant / feedback / memory / run-determination 的 schema 解析，不复制字段规则。
-2. **新存储 `.specify/memory/retention/`**：`summaries/<store>/`（月度计数/投影，append-only）、`receipts/`（每消费一条一张）、`plans/`（`confirmed: false`）、`ledger/`（每批回收审计 + 计数守恒）。
+2. **新存储 `.specify/retention/`**：`summaries/<store>/`（月度计数/投影，append-only）、`receipts/`（每消费一条一张）、`plans/`（`confirmed: false`）、`ledger/`（每批回收审计 + 计数守恒）。
 3. **回收门槛**：exec-quant 可解析 + 被摘要覆盖；feedback processed/ignored + 载体；run-determination settled + 被摘要覆盖；session 笔记有 promotion/ephemeral 回执；统一 30 天宽限；open/unsettled/unreadable/unclassified 永不回收。
 4. **apply 安全门**：`confirmed: true`、回执复核、宽限复核、git 干净（非 git 需 `--allow-unversioned`）、计数守恒 `remaining + retired = original`、失败不回滚并如实报告。
 5. **sanitize retention lane**：`--lane materials|retention|all`；materials 七阶段与确认门不变；retention lane R1–R5 使用独立计划/回执/ledger，不写 findings 台账。

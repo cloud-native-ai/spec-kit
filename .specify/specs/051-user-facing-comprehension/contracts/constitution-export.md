@@ -61,9 +61,9 @@ DOUBLE_LANDING_WATCHLIST = (
 
 ## 活动宪章侧
 
-**C-11** `.specify/memory/constitution.md` MUST 含一条标题为 `### XV. User-Facing Comprehension (No Jargon, With Context)` 的原则(它已含 XIV = STR-006,故只新增一条),原则总数由 14 变为 **15**;结构合规判据同 C-2…C-4。
+**C-11** `.specify/constitution.md` MUST 含一条标题为 `### XV. User-Facing Comprehension (No Jargon, With Context)` 的原则(它已含 XIV = STR-006,故只新增一条),原则总数由 14 变为 **15**;结构合规判据同 C-2…C-4。
 
-**C-12** `.specify/memory/constitution.md` 的 `**Version**:` 行前两段 MUST ≥ `(1, 12)`(实测改前为 `1.11.0`,MINOR 递增依 `templates/commands/constitution.md:66`),且文件头部 MUST 含本轮的 Sync Impact Report(前置 HTML 注释,依 `:142-148`)。断言形态对齐 `test_one_source_of_truth.py:175-180` 的版本下限先例,但 MUST NOT 复制其钉死罗马数字的做法(该既有测试 `:170` 用 regex `^### XIV\.` 钉死了活动宪章的数字,是本契约 C-8 明确要避免的形态)。
+**C-12** `.specify/constitution.md` 的 `**Version**:` 行前两段 MUST ≥ `(1, 12)`(实测改前为 `1.11.0`,MINOR 递增依 `templates/commands/constitution.md:66`),且文件头部 MUST 含本轮的 Sync Impact Report(前置 HTML 注释,依 `:142-148`)。断言形态对齐 `test_one_source_of_truth.py:175-180` 的版本下限先例,但 MUST NOT 复制其钉死罗马数字的做法(该既有测试 `:170` 用 regex `^### XIV\.` 钉死了活动宪章的数字,是本契约 C-8 明确要避免的形态)。
 
 ---
 

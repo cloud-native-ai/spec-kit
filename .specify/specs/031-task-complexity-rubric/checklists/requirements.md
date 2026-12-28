@@ -31,5 +31,5 @@
 
 ## Notes
 
-- `Related Feature` was resolved by `/speckit.clarify` (Session 2026-07-20) → **Feature 032 "Task Complexity Rubric"** (new feature, per project precedent for cross-cutting agent-behavior mechanisms). Registry updated: `.specify/memory/features/032.md` created and row added to `features.md` (total 31 → 32).
+- `Related Feature` was resolved by `/speckit.clarify` (Session 2026-07-20) → **Feature 032 "Task Complexity Rubric"** (new feature, per project precedent for cross-cutting agent-behavior mechanisms). Registry updated: `.specify/features/032-task-complexity-rubric.md` created and row added to `features.md` (total 31 → 32).
 - Exact tier count/labels and the precise thinking-depth wording are deliberately left to the planning phase (recorded under Assumptions), keeping the spec at the WHAT/WHY level.

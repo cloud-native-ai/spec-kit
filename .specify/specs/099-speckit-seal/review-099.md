@@ -87,7 +87,7 @@
 | Segment verdict | blocked | one `blocking` entry (F1 below) |
 | Gate verdict | `blocking-unresolved` | `report --summary --file` returns `gate=deny`, exit 1 (`blocking_entries=1`) |
 | Reason, when one applies | The current `code-review.md` carries one blocking entry: the split-parent P0 hole in `scripts/python/seal-utils.py` (F1 below). Under the unattended disposition the transition halts and the status stays `Implemented`. | `code-review.md` § [BLOCKING] |
-| Uncommitted scope | > **未提交范围（未评审）**: 2 个未提交路径未计入本次评审对象（.specify/memory/trigger/index.json, .specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt）；本回执不对该范围给出任何结论。 | disclosed, never concluded over; the same sentence lives in the record |
+| Uncommitted scope | > **未提交范围（未评审）**: 2 个未提交路径未计入本次评审对象（.specify/trigger/index.json, .specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt）；本回执不对该范围给出任何结论。 | disclosed, never concluded over; the same sentence lives in the record |
 | Record | /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/099-speckit-seal/.specify/specs/099-speckit-seal/code-review.md | written because the triage value is `run` |
 | Archive | none | first code-segment run for this feature |
 

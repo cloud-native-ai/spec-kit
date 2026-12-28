@@ -6,7 +6,7 @@ description: "Task list for Glossary Mechanism (spec 029, Feature 031)"
 
 **Requirement ID**: 029
 **Requirement Key**: 029-glossary-mechanism
-**Related Feature**: 031 Glossary Mechanism (from .specify/memory/features.md)
+**Related Feature**: 031 Glossary Mechanism (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/029-glossary-mechanism/`
 **Prerequisites**: plan.md (required), requirements.md (required), data-model.md, contracts/, quickstart.md
 
@@ -23,7 +23,7 @@ description: "Task list for Glossary Mechanism (spec 029, Feature 031)"
 - DoD-5: No new runtime dependencies; Principle IX (doc/prompt framework) upheld.
 - DoD-6: Validated against Success Criteria SC-001…SC-006; no regression vs the recorded pytest baseline.
 
-**DoD Status**: green
+**DoD Status**: green-with-void
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -32,7 +32,7 @@ description: "Task list for Glossary Mechanism (spec 029, Feature 031)"
 
 ## Path Conventions
 
-Framework repo (code generator). New/changed paths: `templates/`, `.specify/templates/`, `shared/workflow/`, `.specify/shared/workflow/`, `scripts/python/`, `scripts/bash/`, `templates/commands/` (+ per-tool runtime copies), `tests/`. Runtime artifact: `.specify/memory/glossary.md`.
+Framework repo (code generator). New/changed paths: `templates/`, `.specify/templates/`, `shared/workflow/`, `.specify/shared/workflow/`, `scripts/python/`, `scripts/bash/`, `templates/commands/` (+ per-tool runtime copies), `tests/`. Runtime artifact: `.specify/glossary.md`.
 
 ---
 
@@ -64,7 +64,7 @@ Framework repo (code generator). New/changed paths: `templates/`, `.specify/temp
 
 ## Phase 3: User Story 1 - Initialize glossary at instruction generation (Priority: P1) 🎯 MVP
 
-**Goal**: Running instruction generation seeds a single project-wide `.specify/memory/glossary.md` (non-destructively) and wires it as ambient context.
+**Goal**: Running instruction generation seeds a single project-wide `.specify/glossary.md` (non-destructively) and wires it as ambient context.
 
 **Independent Test**: Run `generate-instructions.sh` on a project with domain terms → a valid glossary.md exists with those terms (common words excluded), the Documentation Map lists it, and a re-run preserves existing entries.
 
@@ -80,7 +80,7 @@ Framework repo (code generator). New/changed paths: `templates/`, `.specify/temp
 - [X] T013 [US1] Add the Glossary row to the Documentation Map in `templates/instructions-template.md` per instruction-init.md C-4
 - [X] T014 [US1] Mirror the instructions-template change to `.specify/templates/instructions-template.md`; verify `diff -q` (depends: T013)
 - [X] T015 [US1] Add domain-term seeding guidance (propose observed terms as `origin=auto`/`status=proposed`, exclude common words, route collisions through the conflict protocol) to `templates/commands/instructions.md`, then propagate to per-tool runtime copies (`.claude/commands/speckit.instructions.md`, `.github/prompts/instructions.prompt.md`, `.qoder/commands/instructions.md`) per instruction-init.md C-2
-- [X] T016 [US1] Manual QA: run `generate-instructions.sh`; confirm `.specify/memory/glossary.md` created, `--action validate` passes, and the generated `.specify/instructions.md` Documentation Map lists the glossary (quickstart.md step 1)
+- [X] T016 [US1] Manual QA: run `generate-instructions.sh`; confirm `.specify/glossary.md` created, `--action validate` passes, and the generated `.specify/instructions.md` Documentation Map lists the glossary (quickstart.md step 1)
 
 **Checkpoint**: US1 fully functional and independently testable (MVP).
 
@@ -158,7 +158,7 @@ Framework repo (code generator). New/changed paths: `templates/`, `.specify/temp
 - [X] T036 [P] Verify ALL mirror pairs byte-identical: `diff -rq` for `templates/glossary-template.md` & `templates/instructions-template.md` vs `.specify/templates/`; `shared/workflow/glossary.md` vs `.specify/shared/workflow/`; and per-tool command copies vs their source templates
 - [X] T037 Run the full `pytest` suite; confirm new contract + unit tests pass and there are no regressions vs the T001 baseline
 - [X] T038 Run quickstart.md end-to-end (all 4 steps) and record results in `verification.md`
-- [X] T039 Feature review: update `.specify/memory/features/031.md` (Implementation Notes / status criteria) and `features.md` if the task breakdown exposed any change; keep status `Planned` until `/speckit.implement`
+- [X] T039 Feature review: update `.specify/features/031-glossary-mechanism.md` (Implementation Notes / status criteria) and `features.md` if the task breakdown exposed any change; keep status `Planned` until `/speckit.implement`
 
 ---
 

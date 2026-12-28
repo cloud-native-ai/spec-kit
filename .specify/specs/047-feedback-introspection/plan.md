@@ -12,7 +12,7 @@
 
 **Language/Version**: Python ≥3.8(引擎,stdlib-only);Markdown(模板/文档/报告)
 **Primary Dependencies**: 无新增 — 引擎维持 stdlib(argparse/json/zipfile/re);不触 typer/rich/httpx
-**Storage**: feedback-as-files — 条目 `.specify/memory/feedback/*.md`(YAML frontmatter)+ `index.json`(元数据+条目镜像);**新增** `introspection/` 子目录存自省报告(必须放子目录:`reindex` 对存储根做 `*.md` glob,报告若落根目录会被当成条目吸入索引);上行包 `packages/feedback-<ts>.zip`
+**Storage**: feedback-as-files — 条目 `.specify/feedback/*.md`(YAML frontmatter)+ `index.json`(元数据+条目镜像);**新增** `introspection/` 子目录存自省报告(必须放子目录:`reindex` 对存储根做 `*.md` glob,报告若落根目录会被当成条目吸入索引);上行包 `packages/feedback-<ts>.zip`
 **Testing**: pytest(marker: contract/integration),既有 `tests/contract/test_feedback_utils_cli.py` 扩展 + 新增契约文件;`tests/fixtures` + `tests/script_api.py` 惯例;全量基线纪律(先记基线,区分既有失败)
 **Target Platform**: 任意客户项目的 Linux/macOS CLI 环境(本仓 `.specify/` 自用运行时同源)
 **Project Type**: single(CLI toolkit + 模板/脚本框架源)
@@ -39,7 +39,7 @@ No standalone research.md — findings inlined below(全部来自仓内实测,�
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.10.0.001):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.10.0.001):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -92,10 +92,10 @@ templates/commands/feedback.md          # 框架源:新增 introspect 模式章�
 tests/contract/                         # 引擎/命令模板契约测试(test_feedback_utils_cli.py 扩展 + 新文件)
 docs/reference/commands/feedback.md     # 命令文档:新模式章节
 docs/reference/skills/feedback.md       # 系统文档:Layout/Engine/流程章节补自省
-.specify/memory/features/028.md         # Feature 详情:047 递进记录(已在 clarify 登记,plan 阶段补设计注记)
+.specify/features/028-feedback-mechanism.md         # Feature 详情:047 递进记录(已在 clarify 登记,plan 阶段补设计注记)
 ```
 
-**Structure Decision**: 扩展现有 feedback 子系统——引擎单文件内新增动作函数(沿用 `action_*` 分派),命令模板新增一个模式章节(沿用 `$ARGUMENTS` 关键字惯例),报告落存储域新子目录 `.specify/memory/feedback/introspection/`(运行时创建;隔离 reindex 的根部 glob)。无新顶层目录。
+**Structure Decision**: 扩展现有 feedback 子系统——引擎单文件内新增动作函数(沿用 `action_*` 分派),命令模板新增一个模式章节(沿用 `$ARGUMENTS` 关键字惯例),报告落存储域新子目录 `.specify/feedback/introspection/`(运行时创建;隔离 reindex 的根部 glob)。无新顶层目录。
 
 ### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*
 

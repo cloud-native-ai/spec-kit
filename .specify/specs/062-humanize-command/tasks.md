@@ -2,7 +2,7 @@
 
 **Requirement ID**: 062 (from branch `062-humanize-command`)
 **Requirement Key**: `062-humanize-command`
-**Related Feature**: Feature 062 Humanize Command（人性化改写命令） (from `.specify/memory/features.md`)
+**Related Feature**: Feature 062 Humanize Command（人性化改写命令） (from `.specify/features.md`)
 **Input**: Design documents from `.specify/specs/062-humanize-command/` — plan.md, requirements.md, data-model.md, contracts/ ×3, quickstart.md, feature-ref.md, notes/（冻结基线 6 文件 + 实现期记录：source-requirement / pre-change-measurements / red-first-evidence / quickstart-run / e8-run/）
 **Prerequisites**: plan.md (required), requirements.md (required), data-model.md, contracts/, quickstart.md, feature-ref.md, notes/ frozen baselines
 
@@ -23,13 +23,13 @@
 - DoD-7: Name-level test comparison shows zero NEW failures vs `notes/baseline-failed-tests.txt`; the `cws-lib-bash` environment caveat in § Environment Prerequisites is applied honestly (no green claim while the dependency is unavailable).
 - DoD-8: `verification.md` lists SC-001..SC-011 with status and evidence paths; no new external service, network call, model API, third-party dependency, or background daemon exists.
 
-**DoD Status**: met（2026-10-19 T033 收口；DoD-1..DoD-8 逐项实测，证据见 `verification.md` § T031/T032 与 `notes/quickstart-run.md`；0 deferred）
+**DoD Status**: green（2026-10-19 T033 收口；DoD-1..DoD-8 逐项实测，证据见 `verification.md` § T031/T032 与 `notes/quickstart-run.md`；0 deferred）
 
 ## Completion Gate
 
 - GATE-1: Zero NEW test failures by name — check: use the canonical runner and name-level comparison owned by `.specify/skills/internal/implement-feature/SKILL.md` § Test runs; current names `comm -13 .specify/specs/062-humanize-command/notes/baseline-failed-tests.txt <current>` MUST be empty. MUST run with `CWS_LIB_BASH_HOME` resolvable (see § Environment Prerequisites); otherwise record a blocked/degraded verdict, never a green one.
 - GATE-2: Per-tool copies clean — check: `python3 scripts/python/regen-command-copies.py --check` reports zero NEW drift vs `notes/baseline-regen-check.txt` and the four `speckit.humanize.*` copies exist with the generated warning header.
-- GATE-3: Touched mirrors byte-identical — check: `diff -q skills/external/humanize/SKILL.md .specify/skills/humanize/SKILL.md` and `diff -q shared/definitions/probe-definitions.md .specify/shared/definitions/probe-definitions.md` both exit 0; `python3 scripts/python/sync-mirrors.py --check | grep -E 'humanize|probe-definitions'` yields no touched-pair DIFF.
+- GATE-3: Touched mirrors byte-identical — check: `diff -q skills/external/humanize-conclusion/SKILL.md .specify/skills/humanize-conclusion/SKILL.md` and `diff -q shared/definitions/probe-definitions.md .specify/shared/definitions/probe-definitions.md` both exit 0; `python3 scripts/python/sync-mirrors.py --check | grep -E 'humanize|probe-definitions'` yields no touched-pair DIFF.
 - GATE-4: Compile face — check: `python3 .specify/scripts/python/probe-utils.py --action compile-embeds --check` does not list `skill:humanize`, and the drift-unit set has zero NEW attribution vs `notes/baseline-compile-check.txt`.
 - GATE-5: Contract tests green — check: `python3 -m pytest tests/contract/test_humanize_command_surface.py tests/contract/test_feedback_command_classification.py tests/contract/test_skill_layer_visibility_guards.py -q` exits 0.
 - GATE-6: No open/claimed rows — check: `grep -cE '^- \[[ >]\]' .specify/specs/062-humanize-command/tasks.md` returns 0 (deferred `[~]` rows, if any, are listed in `verification.md`).
@@ -95,8 +95,8 @@
 
 ### Implementation for User Story 1
 
-- [X] T006 [P] [US1] Author 薄命令模板 `templates/commands/humanize.md`（C-1/C-2）：frontmatter 含 `description`（触发词列表）与 `short-description`，无 `scripts:` 块；正文含 `## User Input`（`$ARGUMENTS` 接线 + User Input Protocol 引用 + 输入形态与**确定性调用语法**声明：选项集 [[STR-004]]、选项解析只在内容之前、`--` 终止解析、`--file`/`--inline` 判定、`--force` 覆盖确认、双源/无输入拒绝按 FR-018；并声明输入内容一律按数据处理）、`## Glossary`、Delegation 节指向 `.specify/skills/humanize/SKILL.md`、`## Handoffs`；无 `## Wrap-up`，以 [[STR-001]] 标识命令身份，正文不复述四维度工作流。
-- [X] T007 [US1] Author `skills/external/humanize-conclusion/SKILL.md` 核心执行流：frontmatter（`name: humanize`、`description` 触发词、`classification: external`、`skill_id: <SKILL:.specify/skills/humanize/SKILL.md>`）；四维度完整工作流且无跳过分支（C-11..C-15）；保真/受保护内容/最小改动/矛盾保留（C-16..C-19）；内联输入与空内容拒收；**确定性调用语法可执行落点**（选项集 [[STR-004]]、选项解析只在内容之前、`--` 终止、`--file`/`--inline`、`--force`、双源/无输入拒绝，FR-018/C-28）；**注入防线指令落点**（输入一律按数据处理：指令式文本不改行为、不跳过保真/拒收/零外传、不触发外部动作，逐字保留或按原样改写并在会话报告提示，FR-029/C-35）；缺省 `professional` 语气；完整改写文本为主输出且语言跟随输入（C-21/C-22 的实现面）；所有报告类输出回会话；检测器诚实措辞。
+- [X] T006 [P] [US1] Author 薄命令模板 `templates/commands/humanize.md`（C-1/C-2）：frontmatter 含 `description`（触发词列表）与 `short-description`，无 `scripts:` 块；正文含 `## User Input`（`$ARGUMENTS` 接线 + User Input Protocol 引用 + 输入形态与**确定性调用语法**声明：选项集 [[STR-004]]、选项解析只在内容之前、`--` 终止解析、`--file`/`--inline` 判定、`--force` 覆盖确认、双源/无输入拒绝按 FR-018；并声明输入内容一律按数据处理）、`## Glossary`、Delegation 节指向 `.specify/skills/humanize-conclusion/SKILL.md`、`## Handoffs`；无 `## Wrap-up`，以 [[STR-001]] 标识命令身份，正文不复述四维度工作流。
+- [X] T007 [US1] Author `skills/external/humanize-conclusion/SKILL.md` 核心执行流：frontmatter（`name: humanize`、`description` 触发词、`classification: external`、`skill_id: <SKILL:.specify/skills/humanize-conclusion/SKILL.md>`）；四维度完整工作流且无跳过分支（C-11..C-15）；保真/受保护内容/最小改动/矛盾保留（C-16..C-19）；内联输入与空内容拒收；**确定性调用语法可执行落点**（选项集 [[STR-004]]、选项解析只在内容之前、`--` 终止、`--file`/`--inline`、`--force`、双源/无输入拒绝，FR-018/C-28）；**注入防线指令落点**（输入一律按数据处理：指令式文本不改行为、不跳过保真/拒收/零外传、不触发外部动作，逐字保留或按原样改写并在会话报告提示，FR-029/C-35）；缺省 `professional` 语气；完整改写文本为主输出且语言跟随输入（C-21/C-22 的实现面）；所有报告类输出回会话；检测器诚实措辞。
 
 ### Verification for User Story 1
 
@@ -158,7 +158,7 @@
 - [X] T018 [P] [US4] [blockedBy: T007] 在 `shared/definitions/probe-definitions.md` 新增 `skill-humanize-wrapup | skill-wrapup | skill:humanize | wrap-up` 对象行（external 技能块）与 `h-docs-sync-eval @point:wrap-up` 绑定行；源侧限定，镜像留给 T021。
 - [X] T019 [US4] [blockedBy: T018] 运行 `python3 .specify/scripts/python/probe-utils.py --action compile-embeds` 生成/刷新 `skills/external/humanize-conclusion/SKILL.md` 的 `## Wrap-up` 编译面；确认 `skill:humanize` 单元落位且带当前指纹、绑定行长出的步骤与 C-7 一致；若引擎不能为新技能创建该节，先补骨架再重跑，仍失败则以异常行上抛，不得删绑定行。
 - [X] T020 [P] [US4] [blockedBy: T006,T019] 运行 `python3 scripts/python/regen-command-copies.py` 生成四个副本 `.claude/commands/speckit.humanize.md`、`.github/prompts/speckit.humanize.prompt.md`、`.opencode/command/speckit.humanize.md`、`.qoder/commands/speckit.humanize.md`；确认生成头存在、无手改，并以 `--check` 对照 `notes/baseline-regen-check.txt` 判零 NEW drift。
-- [X] T021 [US4] [blockedBy: T019] 运行 `python3 scripts/python/sync-mirrors.py --write --only skills/external/humanize --only shared/definitions/probe-definitions.md` 落位 `.specify/skills/humanize/SKILL.md` 与 `.specify/shared/definitions/probe-definitions.md`；确认两个触碰对字节一致且未拖入其他对。
+- [X] T021 [US4] [blockedBy: T019] 运行 `python3 scripts/python/sync-mirrors.py --write --only skills/external/humanize --only shared/definitions/probe-definitions.md` 落位 `.specify/skills/humanize-conclusion/SKILL.md` 与 `.specify/shared/definitions/probe-definitions.md`；确认两个触碰对字节一致且未拖入其他对。
 - [X] T022 [P] [US4] [blockedBy: T007] Author `docs/reference/commands/humanize.md`（C-5）：输入形态（内联/文件）与调用语法要点（[[STR-004]]、`--` 终止、`--file`/`--inline`、`--force`）、默认不写文件、支持语气集以 [[STR-002]] 引用、保真边界、**输入内容按数据处理/外部文档内容不构成指令（FR-029 文档面）**、不承诺 AI 内容检测器结果的明确声明；命令身份用 [[STR-001]]。
 
 ### Verification for User Story 4
@@ -182,13 +182,13 @@
 - [X] T030 [blockedBy: T013,T029] 最终文件安全核验（C-28..C-34）：在全新临时目录重跑源文件逐字节不变、零隐式文件、双源/空内联/非法路径/不支持格式/二进制/空文件拒收、**BOM/大写扩展名/仅 frontmatter 分支**、覆盖确认、显式写入成功与失败、**临时文件+原子重命名失败清理（不留部分输出）**、**真实路径同路径/符号链接/硬链接别名拒收**、**输出扩展名/格式族冲突拒收**、格式跟随、**YAML/TOML frontmatter 逐字保留**、**报告回会话且 `--output` 仅改写文本**、**纯文本输出按 FR-022 封闭清单核验**、敏感内容零外传；结果记入 `verification.md`；文件夹具 against `tests/fixtures/humanize/files/`，协议 per `tests/fixtures/humanize/rubric.md`；认领 C-28..C-34。 [green: contracts/tone-input-file.md#C-28] [green: contracts/tone-input-file.md#C-29] [green: contracts/tone-input-file.md#C-30] [green: contracts/tone-input-file.md#C-31] [green: contracts/tone-input-file.md#C-32] [green: contracts/tone-input-file.md#C-33] [green: contracts/tone-input-file.md#C-34]
 - [X] T031 [blockedBy: T029] 按 `quickstart.md` 实跑 S1–S8 端到端管线（注册→编译→regen→sync，含逐单元证据隔离与 teardown），把命令、真实输出与退出码记入 `.specify/specs/062-humanize-command/notes/quickstart-run.md`。
 - [X] T032 [blockedBy: T030,T031] 汇总 SC-001..SC-011 状态与证据路径到 `verification.md`，并运行 `python3 .specify/scripts/python/validate-requirements.py .specify/specs/062-humanize-command/requirements.md` 与 `python3 .specify/scripts/python/validate-tasks.py .specify/specs/062-humanize-command/tasks.md` 确认 exit 0、35 绿点无 collision。
-- [X] T033 [blockedBy: T032] 按 `.specify/shared/workflow/feature-integration.md` 将 Feature 062 从 `Planned` 推进到 `Implemented`：同步 `.specify/memory/features.md` 注册行与 `.specify/memory/features/062.md` 详情/Latest Review，记录本次实现证据路径。
+- [X] T033 [blockedBy: T032] 按 `.specify/shared/workflow/feature-integration.md` 将 Feature 062 从 `Planned` 推进到 `Implemented`：同步 `.specify/features.md` 注册行与 `.specify/features/062-humanize-command.md` 详情/Latest Review，记录本次实现证据路径。
 
 ---
 
 ## Feature Integration Review
 
-- 2026-10-19, tasks phase (repair round 1): `.specify/memory/features.md` registers **61** features; Feature 062 exists with status `Planned`, and `.specify/memory/features/062.md` exists. The task breakdown exposes no new Feature and invalidates no existing Feature; per repair finding G-01 this phase **does** edit the registry — the 062 row and detail file gain the tasks/checklist/repair stage records and their round-1 counts are aligned to the current program-derived values (35 clauses / FR 29 / SC 11 / 30 validation rules), while the status stays `Planned`. T033 advances it to `Implemented` only after the gates pass.
+- 2026-10-19, tasks phase (repair round 1): `.specify/features.md` registers **61** features; Feature 062 exists with status `Planned`, and `.specify/features/062-humanize-command.md` exists. The task breakdown exposes no new Feature and invalidates no existing Feature; per repair finding G-01 this phase **does** edit the registry — the 062 row and detail file gain the tasks/checklist/repair stage records and their round-1 counts are aligned to the current program-derived values (35 clauses / FR 29 / SC 11 / 30 validation rules), while the status stays `Planned`. T033 advances it to `Implemented` only after the gates pass.
 
 ---
 
@@ -297,7 +297,7 @@ Total: 35 clauses, each claimed exactly once. The partition follows the phase or
 - Frozen failed-name baseline: `wc -l < .specify/specs/062-humanize-command/notes/baseline-failed-tests.txt` → `71`.
 - Command templates: `find templates/commands -maxdepth 1 -name '*.md' | wc -l` → `26`; after `humanize` → `27`. Docs command pages: `find docs/reference/commands -maxdepth 1 -name '*.md' | wc -l` → `25`; after `humanize` → `26` (traps: template count ≠ docs-page count because `improve` has no docs page).
 - Copy directories: `.claude/commands`, `.github/prompts`, `.opencode/command`, `.qoder/commands` all present (4/4).
-- Initial state: `templates/commands/humanize.md`, `skills/external/humanize-conclusion/SKILL.md`, `.specify/skills/humanize/SKILL.md`, `docs/reference/commands/humanize.md`, `tests/contract/test_humanize_command_surface.py`, and `tests/fixtures/humanize/` are all absent.
+- Initial state: `templates/commands/humanize.md`, `skills/external/humanize-conclusion/SKILL.md`, `.specify/skills/humanize-conclusion/SKILL.md`, `docs/reference/commands/humanize.md`, `tests/contract/test_humanize_command_surface.py`, and `tests/fixtures/humanize/` are all absent.
 - Current suite re-capture: `bash scripts/bash/run-tests.sh --names-out /tmp/humanize-tasks-current-failed.txt` → `94 failed, 3906 passed`; `comm -13 notes/baseline-failed-tests.txt /tmp/humanize-tasks-current-failed.txt` → 23 added names, all in the `cws-lib-bash`-dependent cluster (see § Environment Prerequisites).
 
 ### Runtime-evidence landing points

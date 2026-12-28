@@ -1,7 +1,7 @@
 # Feature Reference — Closure Hard Gate
 
 **Requirement key**: `115-closure-hard-gate` → **Feature 115** Closure Hard Gate（闭合硬门）
-**Feature detail**: `.specify/features/115-closure-hard-gate.md` | **Registry row**: `.specify/features.md` (row 115; this plan advances `Draft → Planned`)
+**Feature detail**: `.specify/features/115-closure-hard-gate.md` | **Registry row**: `.specify/features.md` (row 115; plan-stage advanced `Draft → Planned`; current status Ready for Review)
 **Spec**: `.specify/specs/115-closure-hard-gate/requirements.md` | **Plan**: `plan.md`
 
 ## How this plan maps to the Feature

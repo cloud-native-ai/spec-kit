@@ -20,7 +20,7 @@
 - DoD-6: Quickstart S-1…S-13 are executed and their real output (with teardown) is recorded in `notes/quickstart-run.md`
 - DoD-7: The two-slot test budget stays exactly two budget slots: slot 1 `baseline` at implement start, slot 2 `closure` after review; no third full run is added for measurement. The closure stage additionally runs its same-tree `--full --serial` validation run (T061): it consumes no budget slot, is not a measurement, and is required by the parallel-consistency comparison (requirements A14, parallel-consistency C-007)
 
-**DoD Status**: met — 61/61 rows closed; T061 executed at the closure stage (2026-11-11), SC-003/SC-005 are `pass` in `verification.md`, and `deferred_tasks=` is empty. The close-out record is `verification.md`; the closure reading is `test-evidence/closure.txt` (review-repair r2, 2026-11-11).
+**DoD Status**: green — 61/61 rows closed; T061 executed at the closure stage (2026-11-11), SC-003/SC-005 are `pass` in `verification.md`, and `deferred_tasks=` is empty. The close-out record is `verification.md`; the closure reading is `test-evidence/closure.txt` (review-repair r2, 2026-11-11).
 
 ## Completion Gate
 

@@ -109,8 +109,8 @@ tests/integration/test_sdd_loop_efficiency_runner.py              # 新增（脱
 tests/integration/test_sdd_loop_efficiency_regression.py          # 新增（名称级回归）
 tests/fixtures/sdd_loop_efficiency/                               # 新增夹具（spec/stream/stub-cli/repo）
 tests/fixtures/sdd_loop_efficiency/driver-stall-fixture.py        # 新增（驱动侧卡死观测夹具）
-.specify/memory/features/058.md                                   # 扩展规划记录（状态不变）
-.specify/memory/features.md                                       # Last Updated 注记（状态不变）
+.specify/features/058-sdd-loop-driver.md                                   # 扩展规划记录（状态不变）
+.specify/features.md                                       # Last Updated 注记（状态不变）
 ```
 
 **不触碰**：`templates/commands/*`、`skills/internal/{create-plan,create-tasks,implement-feature,analyze-artifacts,review-sdd-process}/*`、watch-target 判定状态机/退出码、任何 `/speckit.*` 命令模板、probe Handler/HandlerBinding 与编译 Wrap-up 面。**CLI 能力档案由 064 拥有**：`references/cli/`、`contracts/cli-profiles.md`、`test_sdd_loop_driver_cli_profiles.py`、Probe Object `skill-sdd-loop-driver-cli-profile` 均不在本特性交付面，MUST NOT 新增、修改或复制；本特性不修改 `shared/definitions/probe-definitions.md`。

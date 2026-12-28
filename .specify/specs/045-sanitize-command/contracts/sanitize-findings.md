@@ -17,7 +17,7 @@
 
 ## 2. 台账物理契约
 
-- 位置:`.specify/memory/sanitize/findings.json`;结构 `{version, updated, findings[]}`,`version=1`。
+- 位置:`.specify/sanitize/findings.json`;结构 `{version, updated, findings[]}`,`version=1`。
 - 原子写:先写 `<path>.part` 再 `os.replace`;损坏(非法 JSON)时引擎重建为空台账并在输出 `notes` 声明(对齐 evidence-utils rebuild_index 先例)。
 - `updated` 为最近一次成功写入的 UTC ISO-8601。
 

@@ -33,7 +33,7 @@ MUST NOT reproduce the owner page's classification steps.
 
 ## C-25 — Live principle, its own numeral
 
-`.specify/memory/constitution.md` MUST carry the same title with that surface's own next free numeral (measured at
+`.specify/constitution.md` MUST carry the same title with that surface's own next free numeral (measured at
 plan time: template 18 → 19, live 19 → 20). No clause, test or plan row may assert a numeral value; the guard's
 matchers stay numeral-agnostic. The amendment MUST produce a Sync Impact Report block, a MINOR version bump
 (1.16.0 → 1.17.0) and an updated `Last Amended` date, all three in the same change.
@@ -72,7 +72,7 @@ count that stays behind is a stale pin and the guard is then red on nothing.
 The four mandatory help-content labels (`usage`, `options`, the side-effect statement, the exit codes) and the
 classification rule's step list MUST appear on the owner page and on **no** other surface. The other surfaces
 carry a summary sentence plus the path. The guard MUST assert this with a banned-literal scan over
-`templates/constitution-template.md`, `templates/instructions-template.md`, `.specify/memory/constitution.md`,
+`templates/constitution-template.md`, `templates/instructions-template.md`, `.specify/constitution.md`,
 `.specify/instructions.md` and `skills/internal/manage-constitution/SKILL.md`, judged against the owner page's own
 list (never a hand-typed second list).
 

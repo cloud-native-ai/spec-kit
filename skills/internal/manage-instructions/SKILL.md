@@ -1,6 +1,6 @@
 ---
 name: manage-instructions
-description: Generate or update the project-wide AI instruction file `.specify/instructions.md` and its per-tool compatibility symlinks as a non-destructive reconcile engine — establish the refresh base, take the section observation snapshot, recover content lost to older overwriting runs, analyze project context, converge the file section-by-section through the tolerance band (with size-budget routes R1/R2), validate coverage against the backup history, and emit the residual report; also seeds the project glossary and converges legacy registry / inline Git-Workflow sections. Use this when the user mentions ["instructions", "instructions.md", "项目指令", "生成指令文件", "更新指令", "刷新指令", "instruction refresh", "refresh instructions", "compatibility symlinks", "兼容符号链接", "CLAUDE.md", "QODER.md", "AGENTS.md", "Documentation Map"].
+description: Generate or update the project-wide AI instruction file `.specify/instructions.md` and its per-tool compatibility symlinks as a non-destructive reconcile engine — establish the refresh base, take the section observation snapshot, recover content lost to older overwriting runs, analyze project context, converge the file section-by-section through the tolerance band (with size-budget routes R1/R2), validate coverage against the backup history, and emit the residual report; also seeds the project glossary and converges legacy registry / inline Git-Workflow sections. Use this when the user mentions ["instructions", "instructions.md", "项目指令", "生成指令文件", "更新指令", "刷新指令", "instruction refresh", "refresh instructions", "compatibility symlinks", "兼容符号链接", "AGENTS.md", "QODER.md", "HERMES.md", "Documentation Map"].
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/manage-instructions/SKILL.md>"
 ---
@@ -15,8 +15,7 @@ skill_id: "<SKILL:.specify/skills/internal/manage-instructions/SKILL.md>"
 
 Generate or update `.specify/instructions.md` — the single source of truth for project-level
 AI instructions — so a fresh AI instance is immediately productive, and keep the per-tool
-compatibility symlinks (`CLAUDE.md`, `QODER.md`, `AGENTS.md`, `.github/copilot-instructions.md`,
-`.github/skills`) honest. The run is a **reconcile**: observe, diff through a tolerance band,
+compatibility symlinks honest (owner of the current alias set: `.specify/shared/workflow/symlink-model.md` — root `AGENTS.md` / `QODER.md` / `HERMES.md` plus `.qoder/project_rules.md` / `.qoder/rules/instructions.md`, and the skills links `.codex/skills` / `.qoder/skills` / `.hermes/skills`). The run is a **reconcile**: observe, diff through a tolerance band,
 converge non-destructively.
 
 Owning command: `/speckit.instructions`. Canonical extraction source:
@@ -155,10 +154,10 @@ Fallback behavior:
 
 Run `{SCRIPT}` (`.specify/scripts/bash/generate-instructions.sh`, mirrored at
 `.specify/scripts/bash/generate-instructions.sh`) to ensure the basic directory structure,
-`.copilotignore`, and template `.specify/instructions.md` exist.
+the supported ignore template (`.codexignore` from `templates/codexignore-template`), and template `.specify/instructions.md` exist.
 
 - This script handles the "heavy lifting" of creating directories, ignoring files,
-  establishing symlinks for supported AI tools (`.github`, `.qoder`, `.claude`), and cleaning
+  establishing the supported instruction-alias symlinks (root `AGENTS.md` / `QODER.md` / `HERMES.md` and `.qoder/` aliases), and cleaning
   up deprecated tool artifacts (`.clinerules`, `.lingma`, `.trae`, etc.).
 - It renders a fresh `.specify/instructions.md` from the template **only** when one does not
   already exist.

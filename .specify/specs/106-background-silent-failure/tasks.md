@@ -23,7 +23,7 @@
 - DoD-7: 行为类义务如实分类（C-34 集合）经评审/变异演练举证；四个变异演练各至少一条测试转红并留证在 `test-evidence/mutation-drill.md`；演练未转红即记守卫缺陷，不软化。
 - DoD-8: `verification.md` 逐条记录 SC-001…SC-009 的状态、命令与证据指针；`final` 路径的 SC-001 / SC-002 / SC-004 记 `pass` 并带 smoke 记录。crew 只写 `test-evidence/verification-input.md`（T035 的 crew 部分）；`verification.md` 由 spec 侧据此派生落盘（该文件对所有 crew 席位为 forbidden 领土）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

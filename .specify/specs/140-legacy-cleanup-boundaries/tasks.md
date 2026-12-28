@@ -29,7 +29,7 @@
 - DoD-11: 条款覆盖与 Plan-Derived Coverage：36 条款（C-01…C-36）逐条由任务行 `[green:]` 认领且互不重复、每契约行序严格递增（13 + 14 + 9）；`coverage-baseline.txt` 保持 tasks 阶段以 base-sha `d1f2aab7efc6` 冻结的基线（implement 只读消费、不得 `--freeze` 覆写）；`account-clause-coverage.py` 报 claimed clauses 36、FR 24/24、uncovered-beyond-baseline 0、status ok；Plan-Derived Coverage 21 行 = EAS 18 成员 + Fact Impact Sweep 3 affected unique paths，uncovered 0 / orphan 0
 - DoD-12: Wrap-up 与忽略纪律：tasks 阶段 wrap-up（Run Determination / Exec Quant / Feedback Record / Threshold Notice 非阻塞不外发 / Token Reflection 不虚构 / Docs Sync Eval / Close-out）以 unit-id `skill:create-tasks`、run_id `r20261225T072425Z-140a`、feature `140-legacy-cleanup-boundaries` 落账；`gitignore-gate.py check-ignore` / `classify` 两检查点有读数；E3 `test-evidence/tasks.jsonl` 记 `not-run-docs-only` 六字段（stage_base 取提交前 HEAD）
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

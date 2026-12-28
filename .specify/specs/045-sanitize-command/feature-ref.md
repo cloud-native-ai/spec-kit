@@ -18,7 +18,7 @@
 
 1. 命令面:`/speckit.sanitize` 模板 + 4 工具副本 + docs/reference/commands/sanitize.md + 复杂命令分类(17→18)。
 2. 引擎面:`scripts/python/sanitize-utils.py`(stdlib-only,collect/record/status/apply)×2 镜像 + Tool 记录。
-3. 存储面:`.specify/memory/sanitize/findings.json` 累积台账(稳定 ID 合并、pending→resolved 状态机、自动收敛)。
+3. 存储面:`.specify/sanitize/findings.json` 累积台账(稳定 ID 合并、pending→resolved 状态机、自动收敛)。
 4. 门控面:破坏性清理前置确认(046 两级判据破坏性桶)+ `gate-sanitize-destructive-cleanup` 必要性 probe + baseline total +1。
 5. 复用面:docs-utils 断链、sync-mirrors --check 漂移、`.specify/archive/` 归档根——零重复实现。
 

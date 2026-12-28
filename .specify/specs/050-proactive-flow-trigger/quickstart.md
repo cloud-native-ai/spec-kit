@@ -54,7 +54,7 @@ grep -c '^## Proactive Flow Trigger' AGENTS.md
 **目的**:验证一个**从未积累任何学习记录**的项目,第一天就能得到正确建议。
 
 ```bash
-# 由出厂种子建状态(幂等;首次运行即创建 .specify/memory/trigger/)
+# 由出厂种子建状态(幂等;首次运行即创建 .specify/trigger/)
 python3 scripts/python/trigger-utils.py --action init
 
 # 查看规则集:应看到 origin=seed 的规则已就位
@@ -184,7 +184,7 @@ for i in $(seq -w 1 60); do
   # V4.3 是「追加即截断」的恒真不变量:每次调用返回后行数都须 ≤ 窗口,
   # 因此无需等到 rotate 才可断言(每 10 回合抽查一次)
   if [ $((10#$i % 10)) -eq 0 ]; then
-    n=$(wc -l < .specify/memory/trigger/telemetry.jsonl)
+    n=$(wc -l < .specify/trigger/telemetry.jsonl)
     [ "$n" -le 50 ] && echo "OK   after turn $i rows=$n (<=50)" || echo "FAIL after turn $i rows=$n"
   fi
 done
@@ -194,7 +194,7 @@ python3 scripts/python/trigger-utils.py --action rules --format json > /tmp/rule
 python3 scripts/python/trigger-utils.py --action rotate
 python3 scripts/python/trigger-utils.py --action rules --format json > /tmp/rules-after.json
 diff /tmp/rules-before.json /tmp/rules-after.json && echo "OK zero loss"
-wc -l < .specify/memory/trigger/telemetry.jsonl
+wc -l < .specify/trigger/telemetry.jsonl
 ```
 
 **预期**:循环内每次抽查都输出 `OK … rows≤50`(**不必等 rotate** —— V4.3 已由"轮转后不超窗"改为"追加即截断"的恒真不变量);`diff` 无输出(晋升计数与规则状态**逐一相等**);末尾 `wc -l` ≤ 50。

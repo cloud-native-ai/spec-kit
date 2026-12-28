@@ -257,19 +257,19 @@ active/waiting ──line-owned evidence missing──> orphaned (orphan-check -
 **Runtime-record path set**（本实体拥有的封闭集；E8 之外的文档只引用）：
 
 ```text
-<worktree>/.specify/memory/feedback/
-<worktree>/.specify/memory/session/
-<worktree>/.specify/memory/knowledge/
-<worktree>/.specify/memory/exec-quant/
+<worktree>/.specify/feedback/
+<worktree>/.specify/session/
+<worktree>/.specify/knowledge/
+<worktree>/.specify/exec-quant/
 ```
 
 **Excluded stores**（明确不在本集合内，任何文档不得把它们并入运行时归档）：
 
 | Store | 排除理由 |
 |-------|----------|
-| `<worktree>/.specify/memory/evidence/` | 线级证据，随 worktree 保留/上送，不由集成合并 |
+| `<worktree>/.specify/evidence/` | 线级证据，随 worktree 保留/上送，不由集成合并 |
 | `<worktree>/.specify/history/` | 主线派生的项目知识库，不允许按线分叉合并 |
-| `<worktree>/.specify/memory/trigger/` | 宿主运行状态；line MUST NOT 写入 |
+| `<worktree>/.specify/trigger/` | 宿主运行状态；line MUST NOT 写入 |
 
 **Validation rules**
 

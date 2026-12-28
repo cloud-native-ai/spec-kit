@@ -2,7 +2,7 @@
 
 **Purpose**: 检验 Feature 090「Re-Anchoring（不忘初心 · 温故而知新）」**需求文本的写作质量**——方向锚是否可判定、五问的规则优先是否被钉住、T0/T1/T2 分层与触发是否可重算、五处面与守护面是否被点名到可验证、计数与基线主张是否可复算、clarify 裁定是否真正落回需求正文。每一条都是对需求文本（或它点名的 owner）的提问，**不是**对实现行为的检验：凡只有跑一遍产品才能回答的条目，本身就是本清单的缺陷。
 **Created**: 2026-11-09
-**Feature (Requirement Scope)**: `.specify/memory/features/090.md`（Feature 090 Re-Anchoring）
+**Feature (Requirement Scope)**: `.specify/features/090-re-anchoring.md`（Feature 090 Re-Anchoring）
 **Requirements (What)**: [../requirements.md](../requirements.md) — 10 FR / 4 SC / 2 RS / A1–A6 / 1 个 clarify session（8 组 Q/A）
 **Specifications (How, context only)**: [../plan.md](../plan.md)、[../data-model.md](../data-model.md)、[../contracts/](../contracts/)（4 页 / 31 条款）、[../tasks.md](../tasks.md)、[../feature-ref.md](../feature-ref.md)、[../quickstart.md](../quickstart.md)、[../research.md](../research.md) —— 只用于暴露需求的缺口、歧义与冲突，**从不**为它们自身打分。
 **Readers**: 需要判定「本特性的需求是否已足以进入实现与评审」的复核者——评审者、`/speckit.analyze` 的检测者、以及本线的下一阶段执行者；他们**不会**重读 owner 文档或测试源码，只依据本清单与被引用的需求行。

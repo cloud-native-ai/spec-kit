@@ -19,7 +19,7 @@ territory:
     - skills/draw-mermaid/**
     - skills/draw-plantuml/**
     - .specify/teams/draw-two-layer-structure/**
-    - .specify/memory/feedback/**
+    - .specify/feedback/**
     - shared/definitions/probe-definitions.md    # evaluation form 的 probe Class/Object 注册面（internal probe 真源）
   read:
     - skills/**
@@ -27,15 +27,15 @@ territory:
     - .specify/shared/**
     - .specify/agents/**
     - .specify/goals/draw-two-layer-structure/**
-    - .specify/memory/knowledge/visualization-skill-selection.md
-    - .specify/memory/feedback/**
+    - .specify/knowledge/visualization-skill-selection.md
+    - .specify/feedback/**
   forbidden:
     - .specify/teams/viz-skill-arena/**          # 保留的 arena 团队（D5：逐步不用、不废弃），本团队不得触碰
     - .specify/anchoring/draw-two-layer-structure/anchor.md   # authored：只经 /speckit.goal 的引擎渲染
     - shared/definitions/goal-definitions.md    # Goal 概念 owner；用户裁定属性 2 遵循原设定，本次明确不改
     - .specify/shared/definitions/goal-definitions.md   # 同上（镜像）
     - .specify/shared/definitions/probe-definitions.md  # 镜像由 sync-mirrors 生成，不手改
-    - .specify/memory/feedback/probe-map.md     # 派生物：由 feedback-utils.py --action map 重建，禁手编
+    - .specify/feedback/probe-map.md     # 派生物：由 feedback-utils.py --action map 重建，禁手编
     - templates/**                              # 框架模板中立性
   non_path:
     - { type: skill-invocation, target: 七个绘图技能的净室调用（draw-diagram 前门 + 六引擎） }
@@ -69,7 +69,7 @@ members:
     stage: executor
     type: Worker
     lifecycle: temporary
-    responsibility: S3 评价采集——核验七个技能交付后都主动征询用户评价；按「无评价 = 本次满意」口径入账，有评价则经 feedback probe 送入 .specify/memory/feedback 处置流程并回写处置结论
+    responsibility: S3 评价采集——核验七个技能交付后都主动征询用户评价；按「无评价 = 本次满意」口径入账，有评价则经 feedback probe 送入 .specify/feedback 处置流程并回写处置结论
     blockedBy: [cleanroom-verifier]
 config:
   handoff_protocol: file-path-only
@@ -118,7 +118,7 @@ binding:
 
 **本团队承接的范围**：D9 裁定「重构 → 自测 → 公测」三段工作及其**先后依赖关系**归 team 承载，不进 Goal 的 Target（Goal Target 遵循无序、无依赖边的原约定）。三段落在下面的 stage 上：**重构** = S1a–S1e（因单次派发预算所限拆为五个 stage，见 Dynamic Structure 的粒度依据），**自测** = S2，**公测** = S3。
 
-**明确不在范围内**：arena 竞技不再作为优化手段，但 `viz-skill-arena` 团队与结论账本 `.specify/memory/knowledge/visualization-skill-selection.md` 予以保留（列入 `territory.forbidden` 与 `read`）；前门对账本的三处活引用（`routing-matrix.md:3-4`、`draw-diagram/SKILL.md:66`、`:79`）不要求迁移或摘除。
+**明确不在范围内**：arena 竞技不再作为优化手段，但 `viz-skill-arena` 团队与结论账本 `.specify/knowledge/visualization-skill-selection.md` 予以保留（列入 `territory.forbidden` 与 `read`）；前门对账本的三处活引用（`routing-matrix.md:3-4`、`draw-diagram/SKILL.md:66`、`:79`）不要求迁移或摘除。
 
 ## Static Structure
 
@@ -195,7 +195,7 @@ binding:
         ".specify/teams/.work/draw-two-layer-structure/S1-refactor/probe-class-proposal.md"
       ],
       "blockedBy": ["S1d-frontdoor-destination"],
-      "quality_gate": "Class 五要素齐全；六个 Object 齐备（含补上缺失的两个）；嵌入文本与 canonical `## Feedback` 段分立不混称；未提议改 feedback-step.md；判定口径「无评价=满意、有评价经 probe 入 .specify/memory/feedback」在文本中可执行"
+      "quality_gate": "Class 五要素齐全；六个 Object 齐备（含补上缺失的两个）；嵌入文本与 canonical `## Feedback` 段分立不混称；未提议改 feedback-step.md；判定口径「无评价=满意、有评价经 probe 入 .specify/feedback」在文本中可执行"
     },
     {
       "stage_id": "S1f-drawio-bootstrap",
@@ -212,7 +212,7 @@ binding:
     {
       "stage_id": "S1g-routing-axis",
       "agent_kind": "structure-refactorer",
-      "task": "把用户裁定的**四条能力轴**落进整个套件的选择逻辑，owner 是 `skills/draw-diagram/references/routing-matrix.md`（team.md 的 `capability_axes` 只登记「轴存在」，取值与判据 MUST 只在本文件承载，禁第二处复写）。四轴：① **动态图表能力**（draw-d3js / draw-echarts 具备：可交互、可随数据刷新）；② **渲染位置**（draw-drawio / draw-excalidraw / draw-mermaid 本地渲染，**draw-plantuml 是唯一远端渲染**）；③ **版面自由度**（draw-drawio / draw-excalidraw / draw-d3js 可绘自由图表；**draw-mermaid 是文本生图**——文本须遵循语法、语法自身即携带语义，故**无法绘自由图表**；draw-echarts 受系列目录约束）；④ **语义强度与绘图约束正相关**（draw-plantuml 语义最强、约束亦最强）。要求：**(A)** **六引擎** × 四轴一张全表（d3js / drawio / echarts / excalidraw / mermaid / plantuml），每格有取值与一句依据，MUST NOT 留空或写 unknown。**draw-diagram 是前门、不是引擎**——它不渲染，故「渲染位置」「动态图表能力」等轴对它无取值，MUST NOT 为凑格数给它编造轴值；它在四轴上的角色是**据轴选引擎**，见 (D)；**(B)** 四轴与既有「独占登记 / 图类矩阵 / artifact_intent tie-break」是**正交维度而非替代**——既有三节保留，draw-drawio 补进独占登记（`.drawio` 可编辑产物、成熟 CLI 导出、标准流程图/架构图/UML 观感）、图类矩阵与 tie-break 顺序；**(C)** **draw-drawio 与 draw-excalidraw 的同轴竞争必须有判据**——二者同处「本地渲染 + 自由图表」，区分点为观感（标准工程图 vs 手绘白板）、产物（`.drawio` XML vs `.excalidraw` JSON）、导出成熟度（官方 CLI vs 需 Playwright/headless）、嵌入形态（viewer/iframe vs React 组件），须给出可判的优先序而非「皆可」；**(D)** 六个 specialist 的 frontmatter description 各自**陈述自己在四轴上的位置**并只声明引擎身份触发词，与前门不争通用图类词；draw-diagram 前门的 description 须说明它**以四轴为选引擎判据**（而非声称自己有轴位置）。硬约束：`routing-matrix.md` 行 3–4 指向竞技场结论账本 `${SKILL_WORKDIR}/.specify/memory/knowledge/visualization-skill-selection.md` 的证据源声明、以及既有 cycle 冠军与分值（如 cycle 3 R2 0.95 / 0.94、mermaid 0.755）是**dated 证据记录，MUST 逐字保留**——用户裁定 arena 团队与账本「逐步不再使用、不彻底废弃」，MUST NOT 删除或改写；新增四轴是**追加维度**，MUST NOT 以「四轴已覆盖」为由删既有判据；三条反路由红线保留并按需增补（如：不得把要求自由版面的诉求路由到 draw-mermaid/draw-plantuml）。",
+      "task": "把用户裁定的**四条能力轴**落进整个套件的选择逻辑，owner 是 `skills/draw-diagram/references/routing-matrix.md`（team.md 的 `capability_axes` 只登记「轴存在」，取值与判据 MUST 只在本文件承载，禁第二处复写）。四轴：① **动态图表能力**（draw-d3js / draw-echarts 具备：可交互、可随数据刷新）；② **渲染位置**（draw-drawio / draw-excalidraw / draw-mermaid 本地渲染，**draw-plantuml 是唯一远端渲染**）；③ **版面自由度**（draw-drawio / draw-excalidraw / draw-d3js 可绘自由图表；**draw-mermaid 是文本生图**——文本须遵循语法、语法自身即携带语义，故**无法绘自由图表**；draw-echarts 受系列目录约束）；④ **语义强度与绘图约束正相关**（draw-plantuml 语义最强、约束亦最强）。要求：**(A)** **六引擎** × 四轴一张全表（d3js / drawio / echarts / excalidraw / mermaid / plantuml），每格有取值与一句依据，MUST NOT 留空或写 unknown。**draw-diagram 是前门、不是引擎**——它不渲染，故「渲染位置」「动态图表能力」等轴对它无取值，MUST NOT 为凑格数给它编造轴值；它在四轴上的角色是**据轴选引擎**，见 (D)；**(B)** 四轴与既有「独占登记 / 图类矩阵 / artifact_intent tie-break」是**正交维度而非替代**——既有三节保留，draw-drawio 补进独占登记（`.drawio` 可编辑产物、成熟 CLI 导出、标准流程图/架构图/UML 观感）、图类矩阵与 tie-break 顺序；**(C)** **draw-drawio 与 draw-excalidraw 的同轴竞争必须有判据**——二者同处「本地渲染 + 自由图表」，区分点为观感（标准工程图 vs 手绘白板）、产物（`.drawio` XML vs `.excalidraw` JSON）、导出成熟度（官方 CLI vs 需 Playwright/headless）、嵌入形态（viewer/iframe vs React 组件），须给出可判的优先序而非「皆可」；**(D)** 六个 specialist 的 frontmatter description 各自**陈述自己在四轴上的位置**并只声明引擎身份触发词，与前门不争通用图类词；draw-diagram 前门的 description 须说明它**以四轴为选引擎判据**（而非声称自己有轴位置）。硬约束：`routing-matrix.md` 行 3–4 指向竞技场结论账本 `${SKILL_WORKDIR}/.specify/knowledge/visualization-skill-selection.md` 的证据源声明、以及既有 cycle 冠军与分值（如 cycle 3 R2 0.95 / 0.94、mermaid 0.755）是**dated 证据记录，MUST 逐字保留**——用户裁定 arena 团队与账本「逐步不再使用、不彻底废弃」，MUST NOT 删除或改写；新增四轴是**追加维度**，MUST NOT 以「四轴已覆盖」为由删既有判据；三条反路由红线保留并按需增补（如：不得把要求自由版面的诉求路由到 draw-mermaid/draw-plantuml）。",
       "inputs_from": ["S1f-drawio-bootstrap", "S1d-frontdoor-destination"],
       "outputs": [
         ".specify/teams/.work/draw-two-layer-structure/S1-refactor/routing-axis-matrix.md",
@@ -233,11 +233,11 @@ binding:
     {
       "stage_id": "S3-evaluation-intake",
       "agent_kind": "evaluation-intake",
-      "task": "核验**七个技能**在交付产物后都主动征询用户评价；按「无评价 = 本次绘制满意」口径入账；有评价则经 feedback probe 送入 .specify/memory/feedback 并跟踪处置结论反哺对应技能",
+      "task": "核验**七个技能**在交付产物后都主动征询用户评价；按「无评价 = 本次绘制满意」口径入账；有评价则经 feedback probe 送入 .specify/feedback 并跟踪处置结论反哺对应技能",
       "inputs_from": ["S2-cleanroom-verify"],
       "outputs": [".specify/teams/.work/draw-two-layer-structure/S3-evaluation-intake/channel-check.md"],
       "blockedBy": ["S2-cleanroom-verify"],
-      "quality_gate": "**七个技能**各有一条征询面证据（技能文件里的 evaluation form 段落 + 已注册 probe 对象）；.specify/memory/feedback/index.json 出现对应条目，或显式声明缺口而非静默略过"
+      "quality_gate": "**七个技能**各有一条征询面证据（技能文件里的 evaluation form 段落 + 已注册 probe 对象）；.specify/feedback/index.json 出现对应条目，或显式声明缺口而非静默略过"
     }
   ],
   "handoff_protocol": "file-path-only",

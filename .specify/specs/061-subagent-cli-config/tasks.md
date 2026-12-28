@@ -2,7 +2,7 @@
 
 **Requirement ID**: 061
 **Requirement Key**: 061-subagent-cli-config
-**Related Feature**: 061 子代理 CLI 配置管理与按派发量化（from `.specify/memory/features.md`，status Planned at tasks time）
+**Related Feature**: 061 子代理 CLI 配置管理与按派发量化（from `.specify/features.md`，status Planned at tasks time）
 **Input**: Design documents from `.specify/specs/061-subagent-cli-config/`
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/ (3), quickstart.md, feature-ref.md
 
@@ -23,7 +23,7 @@ Re-measured immediately before writing this file; commands and real output are r
 | Frozen failing baseline | `grep -c '^FAILED' .specify/specs/061-subagent-cli-config/notes/baseline-failed.txt`; `grep -c 'test_exec_quant_engine.py' …/notes/baseline-failed.txt` | **25** FAILED lines; **7** of them in `test_exec_quant_engine.py` (the affected-file set). Capture/comparison form stays owned by `.specify/skills/internal/implement-feature/SKILL.md` § **Test runs** — this row is a dated record, not a second owner |
 | Current test tree (re-run at generation) | `/Users/liuqiming.lqm/project/profiles/.venv/bin/python -m pytest tests/contract tests/integration -q --no-header -p no:cacheprovider` | `25 failed, 3287 passed, 1 skipped, 1 warning in 266.98s`. **Trap**: the pass count is 3287, not the plan's 3278 (+9), because the untracked `tests/contract/test_progress_reporting.py` is collected. The FAILED set still has 25 names and still has 7 in `test_exec_quant_engine.py`, but it differs from the frozen record by one unrelated swap: new `tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_no_live_face_file_retains_the_old_path` (measured cause: a transient `.baseline-check/` directory existed during the run and was gone afterwards — the node passes when re-run alone), gone `tests/contract/test_instructions_section_propagation.py::test_c1_live_instructions_carry_all_template_sections` (consistent with the excluded dirty instructions changes). Neither is 061; T002 MUST re-freeze against the current tree before any 061 edit |
 | Generation baseline | `python3 scripts/python/sync-mirrors.py --check`; `python3 scripts/python/regen-command-copies.py --check`; `python3 scripts/python/probe-utils.py --action compile-embeds --check` | all exit 0; templates 21 / scripts 108 / shared **51**; regen OK; compile-embeds 73 units, zero drift. **Trap**: plan.md's dated record says shared 50 — the current 51 includes the untracked `shared/guidelines/progress-reporting.md` + mirror pair, which are excluded from 061. 061's criterion is zero NEW drift on its own touched pairs, never the absolute shared count |
-| Feature registry | `awk -F'\|' '$2 ~ /^ *061 *$/ {…}' .specify/memory/features.md`; `grep -n 'Total Features' .specify/memory/features.md` | 061 status = `Planned`; `Total Features: 60` |
+| Feature registry | `awk -F'\|' '$2 ~ /^ *061 *$/ {…}' .specify/features.md`; `grep -n 'Total Features' .specify/features.md` | 061 status = `Planned`; `Total Features: 60` |
 | Dirty files excluded from 061 | `git status --short` | `progress-reporting` guideline + test, instructions mirrors/templates, `records.jsonl`, `glossary.md`, session/feedback records — none is a task target or commit target |
 
 ## Definition of Done (DoD)
@@ -255,5 +255,5 @@ Task: "Update qoder-cli.md and templates-and-agents.md"
 - Two plan decisions are registered and must be confirmed, not silently revised: (1) the defaults layer may provide `mode` as a default while it participates (C-EC-06); (2) claude + `declared` is currently unreachable because FR-008/US1-5 rejects explicit model/effort/context on claude (C-EC-09).
 - Implementation-time open points are audited by T031: stream-json `duration_ms`/usage fields are exist-only (no guessed shapes), macOS has no `/proc` so native/virtual `qoder-settings` needs `--host-cli`/`SPECKIT_HOST_CLI`, same-id re-resolve can refresh `resolved_at` (collect before re-resolve), and `log_dir` must be absolute for `dispatch.sh`.
 - Feature-list review at tasks time: 061 remains `Planned`, `Total Features: 60`, and the task breakdown exposed no new or invalidated feature; no registry edit is required by this phase.
-- Unrelated dirty files are excluded from all task targets and commits: the `progress-reporting` guideline + its test, instructions mirrors/templates, `.specify/memory/exec-quant/records.jsonl`, `.specify/memory/glossary.md`, and session/feedback records.
+- Unrelated dirty files are excluded from all task targets and commits: the `progress-reporting` guideline + its test, instructions mirrors/templates, `.specify/exec-quant/records.jsonl`, `.specify/glossary.md`, and session/feedback records.
 - No task pushes to a remote; commits are explicit-path, single-purpose, and never `git add -A`.

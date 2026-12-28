@@ -23,7 +23,7 @@
 - DoD-5: 分发一致——本次触达的每个镜像对逐字节一致且镜像引擎相对实现入口基线零新增漂移；`regen-command-copies.py --check` rc 0；fresh-init 夹具两腿绿。
 - DoD-6: SC-001…SC-008 在 `test-evidence/verification-input.md` 逐条记录状态、命令与证据指针；`final` 路径判据（SC-001…SC-004）记 `pass` 并带 smoke 记录；本特性 red-first 声称由 `verification.md` 的完整 red-run 块支撑（GATE-5）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

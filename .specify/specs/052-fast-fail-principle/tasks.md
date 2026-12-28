@@ -50,7 +50,7 @@ description: "Task list for Feature 052 — 快速失败纪律(Fast Fail)"
 - DoD-11: `verification.md` 逐条给出 SC-001…SC-015 的状态;不可得者记 `[~]` 并说明理由,MUST NOT 编造通过率
 - DoD-12: 本文件印出的**每一条派生命令都被实跑过**,其数值取自实跑输出(T046 复核);两处双重枚举(封闭处置集、子句长度上限)在各制品间锁步一致(T044 复核)
 
-**DoD Status**: met(2026-09-24 对当前树逐条复核,12/12 达成;逐项证据见 `verification.md` 的 `DoD_note`)。**其中含一处 void 项,按 § Pre-Status-Flip Gate 第 6 步显式标注而非静默折入**:GATE-3 的字面形态恒空真、其前提已被实测证伪,承担判据的是收窄到 052 提交区间的形态(见上方 GATE-3 行的 ⚠️ 注解)。另有 5 条 SC 非 `pass`(SC-001/007/009 为 partial 且各附 `unblock`;SC-008/015 为 deferred 且各附 `deferred_reason`)——这**不**构成 DoD 未达成,因为 DoD-11 的原文要求的是「逐条给出状态、不可得者说明理由、不编造通过率」,而非「全部 pass」。
+**DoD Status**: green-with-void(2026-09-24 对当前树逐条复核,12/12 达成;逐项证据见 `verification.md` 的 `DoD_note`)。**其中含一处 void 项,按 § Pre-Status-Flip Gate 第 6 步显式标注而非静默折入**:GATE-3 的字面形态恒空真、其前提已被实测证伪,承担判据的是收窄到 052 提交区间的形态(见上方 GATE-3 行的 ⚠️ 注解)。另有 5 条 SC 非 `pass`(SC-001/007/009 为 partial 且各附 `unblock`;SC-008/015 为 deferred 且各附 `deferred_reason`)——这**不**构成 DoD 未达成,因为 DoD-11 的原文要求的是「逐条给出状态、不可得者说明理由、不编造通过率」,而非「全部 pass」。
 
 ## Completion Gate
 

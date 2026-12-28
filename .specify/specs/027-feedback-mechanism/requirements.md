@@ -73,7 +73,7 @@ As an end user, I want feedback generation to occur only on long-running key flo
 - **Overlap with global review**: Local feedback must not restate a whole-project assessment; it must stay within the current operation to avoid duplicating `/speckit.review`.
 - **Efficiency regression**: If feedback starts appearing on trivial flows, this is a defect against the selective-triggering requirement.
 - **Below-threshold accumulation**: While the Feedback Store holds fewer entries than the threshold, the consolidated submission prompt MUST NOT be raised; entries simply accumulate.
-- **Concurrent writes to the store**: Multiple flows writing feedback to `.specify/memory/feedback/` must not corrupt or lose entries.
+- **Concurrent writes to the store**: Multiple flows writing feedback to `.specify/feedback/` must not corrupt or lose entries.
 
 ## Requirements *(mandatory)*
 
@@ -89,7 +89,7 @@ As an end user, I want feedback generation to occur only on long-running key flo
 - **FR-008**: Feedback MUST NOT be generated more than once per qualifying unit per run, and nested invocations MUST NOT duplicate feedback for the same unit of work.
 - **FR-009**: When an execution is aborted, interrupted, or fails before wrap-up, the framework MUST either skip feedback or clearly label it as covering a partial/failed run rather than presenting it as a complete review.
 - **FR-010**: The feedback capability MUST be applied uniformly, so that authoring a new skill (and a new complex command) results in the feedback step being present by convention rather than added ad hoc.
-- **FR-011**: Generated feedback MUST be recorded and persisted to a dedicated feedback store under `.specify/memory/feedback/`, accumulating entries across runs. When the accumulated feedback reaches a defined threshold, the framework MUST prompt the user in a single consolidated notification to submit the collected feedback to the Spec Kit developers.
+- **FR-011**: Generated feedback MUST be recorded and persisted to a dedicated feedback store under `.specify/feedback/`, accumulating entries across runs. When the accumulated feedback reaches a defined threshold, the framework MUST prompt the user in a single consolidated notification to submit the collected feedback to the Spec Kit developers.
 - **FR-012**: Feedback content MUST be produced by the executing agent's self-reflection (agent-generated). The mechanism MUST NOT require soliciting feedback content from the human user at wrap-up.
 
 ### Key Entities *(include if requirement involves data)*
@@ -98,7 +98,7 @@ As an end user, I want feedback generation to occur only on long-running key flo
 - **Feedback Trigger Policy**: The rule set that decides which flows produce feedback — "all skills by default" plus "complex commands (process-interaction criteria) only" — and explicitly excludes trivial/short flows.
 - **Target Unit**: The skill or command being evaluated; the feedback is bound to this unit's declared description/purpose so optimization points are specific to it.
 - **Global Review Report**: The existing whole-project, global-perspective feedback artifact (`/speckit.review`), referenced here only to delineate scope — local Feedback Entries complement it and must not duplicate its global scope.
-- **Feedback Store**: The accumulating collection of Feedback Entries persisted under `.specify/memory/feedback/`. Attributes (conceptual): the set of recorded entries and an accumulation count used to decide when to raise the consolidated submission prompt.
+- **Feedback Store**: The accumulating collection of Feedback Entries persisted under `.specify/feedback/`. Attributes (conceptual): the set of recorded entries and an accumulation count used to decide when to raise the consolidated submission prompt.
 - **Submission Prompt**: A consolidated, one-time notification raised when the Feedback Store reaches the defined accumulation threshold, inviting the user to submit collected feedback to the Spec Kit developers.
 
 ## Success Criteria *(mandatory)*
@@ -121,7 +121,7 @@ As an end user, I want feedback generation to occur only on long-running key flo
 - **SC-004 Source**: Timing/interaction observation of trivial-flow runs confirming zero feedback prompts; measured on a rolling sample of short flows.
 - **SC-005 Source**: Review of runs that involve nested skill/command invocation, counting feedback entries per unit per run.
 - **SC-006 Source**: Reviewer audit comparing local feedback entries to global review reports for scope overlap; measured on a rolling sample.
-- **SC-007 Source**: Inspection of the `.specify/memory/feedback/` store and run transcripts around the threshold boundary, confirming exactly one consolidated submission prompt at/after threshold and none below it.
+- **SC-007 Source**: Inspection of the `.specify/feedback/` store and run transcripts around the threshold boundary, confirming exactly one consolidated submission prompt at/after threshold and none below it.
 
 ## Assumptions
 
@@ -129,7 +129,7 @@ As an end user, I want feedback generation to occur only on long-running key flo
 - The existing `/speckit.review` command remains the owner of global/whole-project feedback; this feature adds only the distributed, local, per-operation layer and does not replace or restructure `/speckit.review`.
 - All skills qualify for feedback by default; for commands, the qualifying condition is complex process interaction — invoking third-party scripts/CLI tools, or producing/consuming another flow's I/O (FR-006).
 - Feedback is agent-generated self-reflection with no user-input step at wrap-up (FR-012).
-- The feedback store lives under `.specify/memory/feedback/`; the exact accumulation threshold value and the store's on-disk format are implementation details to be settled during `/speckit.plan`.
+- The feedback store lives under `.specify/feedback/`; the exact accumulation threshold value and the store's on-disk format are implementation details to be settled during `/speckit.plan`.
 - Agents/roles are governed indirectly through the skills and commands they run; this feature does not, in its MVP, add a separate agent-only feedback surface beyond skills and commands (agents are mentioned as sources of imperfection, addressed via the flows they execute).
 
 ## Clarifications
@@ -137,6 +137,6 @@ As an end user, I want feedback generation to occur only on long-running key flo
 ### Session 2026-07-13
 
 - Q: How should this spec be bound to a Feature (no existing match in features.md)? → A: Create new Feature 028 "Feedback Mechanism".
-- Q: Where should generated local feedback go, and who consumes it (FR-011)? → A: Record and persist to a dedicated store under `.specify/memory/feedback/`; when accumulated feedback reaches a defined threshold, prompt the user in a consolidated way to submit it to the Spec Kit developers.
+- Q: Where should generated local feedback go, and who consumes it (FR-011)? → A: Record and persist to a dedicated store under `.specify/feedback/`; when accumulated feedback reaches a defined threshold, prompt the user in a consolidated way to submit it to the Spec Kit developers.
 - Q: Who produces the feedback content at wrap-up (FR-012)? → A: The executing agent's self-reflection (agent-generated); no user-solicited input.
 - Q: What makes a command "complex enough" to require feedback (FR-006)? → A: Complex process-interaction flows — those that (a) invoke third-party scripts/CLI tools, (b) produce output consumed by another flow, or (c) consume another flow's output.

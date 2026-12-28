@@ -7,8 +7,8 @@
 | Requirement key | `111-general-best-practices` |
 | Bound Feature | **111 — General Best Practices（通用最佳实践）** |
 | Binding basis | The module is a shipped framework content layer: observations ride the existing feedback engine by pointer, the knowledge-recording obligation stays with its existing owner, and the module manifest owns the promotion procedure and generality criterion (requirements A-22). Feature 111 is a new standalone feature (no parent slice) per the stage brief. The source registry binding (ai-harness Feature 040) is not reused — the target registry has no equivalent entry, and a hard rebind would misstate ownership (requirements A-3). |
-| Registry posture | No Feature 111 row and no detail file exist today. This stage does **not** edit `.specify/features.md` or `.specify/features/111-*.md`: the stage brief forbids registry edits, and FR-009 names the later feature-registration stage as the sole exception. The `Draft → Planned` advance therefore lands with that later stage, not here. |
-| Feature detail | `.specify/features/111-general-best-practices.md` — to be created by the feature-registration stage |
+| Registry posture | Feature 111 row and detail `.specify/features/111-general-best-practices.md` now exist (current status Ready for Review). Historical plan-stage note: this stage did **not** edit `.specify/features.md` or `.specify/features/111-*.md`; the stage brief forbade registry edits, and FR-009 names the later feature-registration stage as the sole exception. The `Draft → Planned` advance therefore lands with that later stage, not here. |
+| Feature detail | `.specify/features/111-general-best-practices.md` (created by the feature-registration stage) |
 | Source plan set | `/storage/project/cloud-native-ai/ai-harness/.ah/specs/087-general-best-practices/` (content source; its contract clause ids are not reused) |
 
 ## Delivery surface (framework source → runtime mirror)

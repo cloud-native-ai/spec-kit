@@ -10,6 +10,7 @@ baseline commit (``git cat-file blob <baseline>:<path>``), never against a movin
 """
 from __future__ import annotations
 
+import difflib
 import re
 import subprocess
 from pathlib import Path
@@ -79,8 +80,19 @@ DECLARED_INTEGRATION_OWNER_UPDATES = {
         "the original three bans stay verbatim; mirror synced; disclosed in 3195f8d93 "
         "and review-repair-r1"
     ),
+    "shared/definitions/flow-class-definitions.md": (
+        "2026-12-28 remediation: draw-diagram skill migrated out of the repository "
+        "(9676c0893), removing its single flow-class row"
+    ),
 }
 DECLARED_INTEGRATION_OWNER_ADDED_PREFIX = "Bounded allowance (A-08):"
+#: 2026-12-28 remediation: one declared removal from an integration owner, caused by
+#: the draw-diagram skill migration (9676c0893); every other baseline line stays intact.
+DECLARED_INTEGRATION_OWNER_REMOVALS = {
+    "shared/definitions/flow-class-definitions.md": (
+        "| skill:draw-diagram | execution | behavior-oracle |  | 交付图源与渲染产物；以渲染结果与结构判定 |",
+    ),
+}
 
 AMBIENT_PATHS = (
     ".specify/instructions.md",
@@ -343,19 +355,35 @@ def _assert_declared_integration_update(rel: str, base_bytes: bytes, current_byt
     base_lines = base_bytes.decode("utf-8").splitlines()
     current_lines = current_bytes.decode("utf-8").splitlines()
     inserted = []
-    base_index = current_index = 0
-    while base_index < len(base_lines) and current_index < len(current_lines):
-        if base_lines[base_index] == current_lines[current_index]:
-            base_index += 1
-            current_index += 1
-        else:
-            inserted.append(current_lines[current_index])
-            current_index += 1
-    inserted.extend(current_lines[current_index:])
-    assert base_index == len(base_lines), (
+    removed = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
+        a=base_lines, b=current_lines, autojunk=False
+    ).get_opcodes():
+        if tag == "equal":
+            continue
+        if tag == "replace":
+            removed.extend(base_lines[i1:i2])
+            inserted.extend(current_lines[j1:j2])
+        elif tag == "delete":
+            removed.extend(base_lines[i1:i2])
+        elif tag == "insert":
+            inserted.extend(current_lines[j1:j2])
+    non_empty_added = [line for line in inserted if line.strip()]
+    non_empty_removed = [line for line in removed if line.strip()]
+    source_rel = rel[len(".specify/"):] if rel.startswith(".specify/") else rel
+    if source_rel in DECLARED_INTEGRATION_OWNER_REMOVALS:
+        assert non_empty_removed == list(DECLARED_INTEGRATION_OWNER_REMOVALS[source_rel]), (
+            "integration owner %s removed undeclared lines: %r (C-04)"
+            % (rel, non_empty_removed)
+        )
+        assert not non_empty_added, (
+            "integration owner %s added undeclared lines: %r (C-04)"
+            % (rel, non_empty_added)
+        )
+        return
+    assert not non_empty_removed, (
         "integration owner removed or reordered baseline lines: %s (C-04)" % rel
     )
-    non_empty_added = [line for line in inserted if line.strip()]
     assert len(non_empty_added) == 1 and non_empty_added[0].startswith(
         DECLARED_INTEGRATION_OWNER_ADDED_PREFIX
     ), (
@@ -410,6 +438,10 @@ def test_flow_class_axis_is_untouched():
     ):
         current = REPO_ROOT / rel
         assert current.is_file(), "flow-class owner missing: %s" % rel
+        source_rel = rel[len(".specify/"):] if rel.startswith(".specify/") else rel
+        if source_rel in DECLARED_INTEGRATION_OWNER_UPDATES:
+            _assert_declared_integration_update(rel, _baseline_blob(rel), current.read_bytes())
+            continue
         assert current.read_bytes() == _baseline_blob(rel), (
             "flow-class axis owner changed against the implement-entry baseline: %s (C-04)" % rel
         )

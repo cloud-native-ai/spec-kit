@@ -13,7 +13,7 @@
 
 - **C-19** 消费面
 
-- 只读 `<workspace>/.specify/memory/exec-quant/aggregated/**/records/*.json`
+- 只读 `<workspace>/.specify/exec-quant/aggregated/**/records/*.json`
   信封记录（data-model § E6）；**MUST NOT** 读本地 `records/` / `scores/`
   （US3 语境 = 聚合层；本地记录无源归因）。
 - 信封不可读（非 dict、缺 `record` 键）→ `skipped_unreadable` 计数，非阻塞。

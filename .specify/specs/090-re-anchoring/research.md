@@ -9,9 +9,9 @@ design. Every reading below was taken on 2026-11-09 against `/cws_data/cloud-nat
 ## R1 — Per-surface numbering differs legitimately
 
 `grep -cE '^### [IVXLC]+\. '` reports **21** principles in `templates/constitution-template.md` and **22** in
-`.specify/memory/constitution.md`. The live roster carries 13 project-specific principles the template does not, so the
+`.specify/constitution.md`. The live roster carries 13 project-specific principles the template does not, so the
 same rule sits at `XXI` in the template (`templates/constitution-template.md:389`) and `XXII` live
-(`.specify/memory/constitution.md:490`). `FR-002` constrains the title and the pointer, not the numeral; forcing them
+(`.specify/constitution.md:490`). `FR-002` constrains the title and the pointer, not the numeral; forcing them
 equal would break each document's self-consistency. Recorded as clarify A2 and `governance-landing.contract.md` C-1.
 
 ## R2 — Six pointer sites, zero restatement
@@ -22,7 +22,7 @@ equal would break each document's self-consistency. Recorded as clarify A2 and `
 |----------|--------|
 | `skills/internal/manage-constitution/SKILL.md` | `:264` (mandate entry body) |
 | `templates/constitution-template.md` | `:408` |
-| `.specify/memory/constitution.md` | `:509` |
+| `.specify/constitution.md` | `:509` |
 | `templates/instructions-template.md` | `:108` |
 | `.specify/instructions.md` | `:120` |
 | `shared/definitions/agent-definitions.md` | `:107` |

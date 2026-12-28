@@ -92,8 +92,8 @@ re-rules first — recorded as a task constraint, not edited from a plan stage.
 ## R8 — "Receipt" already means something else in this tree; the new receipt must borrow its *shape*, not its key
 
 `scripts/python/record-retention.py` implements *"records consume -> receipt -> retire"*: one receipt per consumed raw
-record, at `.specify/memory/retention/receipts/<stamp>-<entry_hash(store, entry_id)>.json`, keyed `(store, entry_id)`,
-with a 30-day grace window before a record file is retired (`RETENTION_REL = .specify/memory/retention`).
+record, at `.specify/retention/receipts/<stamp>-<entry_hash(store, entry_id)>.json`, keyed `(store, entry_id)`,
+with a 30-day grace window before a record file is retired (`RETENTION_REL = .specify/retention`).
 
 The close-out receipt's subject is different: *which record files this run's commit covers, and under which commit*.
 Reusing the retention key would collide with the retirement lane's `(store, entry_id)` identity and invite double-writes.

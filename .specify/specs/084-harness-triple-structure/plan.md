@@ -46,7 +46,7 @@ pointers; one gate host gains an opt-in delegation.
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, v1.15.0 — eighteen principles, in
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, v1.15.0 — eighteen principles, in
 document order, no annotation on any principle heading):
 
 | # | Principle | Compliance | Evidence |
@@ -247,7 +247,7 @@ premises live in § Execution Premises above.
 
 **Dependency artifacts (declared, never implied)** — the checker reads only the paths in this block:
 
-- `081`: `.specify/memory/features/081.md`, `.specify/specs/081-acceptance-hardening/verification.md`
+- `081`: `.specify/features/081-acceptance-hardening.md`, `.specify/specs/081-acceptance-hardening/verification.md`
 
 **Why 081 and only 081**: this feature edits a surface 081 owns and accepted — `shared/workflow/acceptance-hardening.md`
 § Closure Verdict (the `Path` value set moves to the declaration layer while its criteria, refusal text and exit-code
@@ -259,7 +259,7 @@ nothing to dispose.
 
 **Extraction readings (measured, closed three sources)**: 081's `verification.md` carries nine `SC-NNN_status` rows and
 every one reads `pass`; `deferred_tasks=` is empty on its first line; no `## Deferred` section exists anywhere in the
-feature registry (`grep -rln '^## Deferred' .specify/memory/features/` → zero hits). The extraction set therefore yields
+feature registry (`grep -rln '^## Deferred' .specify/features/` → zero hits). The extraction set therefore yields
 **zero rows**, and a zero-row source is a reading, not a disposition — inventing a locator for a row that does not exist
 would poison the join key this table exists to protect.
 

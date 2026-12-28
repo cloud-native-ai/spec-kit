@@ -2,7 +2,7 @@
 
 **Purpose**: 检验 Feature 095 需求文本（`requirements.md`）的**写作质量**——相对角色与边谓词是否可判定、super↔sub 协议与九项身份转变注入是否闭合且按指针归属、并发 / 状态同步 / 状态跟踪 / 可视化四问是否只有一套既有机制、harness 落点与指令预算是否有可验证判据、080–094 观测附录是否拒绝「运行顺利即有效」。每条都是对需求文本（或它点名的 owner 行）的提问，**不是**对实现行为的检验：凡只有跑一遍产品才能回答的条目，本身就是本清单的缺陷。
 **Created**: 2026-11-10
-**Feature (Requirement Scope)**: `.specify/features/095-superagent-role.md`（Feature 095，状态 Planned）
+**Feature (Requirement Scope)**: `.specify/features/095-superagent-role.md`（Feature 095，当前状态 Ready for Review；checklist 阶段历史值 Planned）
 **Requirements (What)**: [../requirements.md](../requirements.md) — 本轮机械读数（2026-11-10）：287 行 / 53,696 B；**38 FR**（FR-001…FR-038）；**10 SC**（SC-001…SC-010；final 7 / supporting 3）；**6 Shared Strings**（STR-001…STR-006）；5 个用户故事；10 条 Edge Cases；16 条 Clarification Q（6 条 requirements 会话 + 10 条 clarify 会话）；15 条 Assumptions（A1–A15）。
 **Specifications (How, context only)**: [../plan.md](../plan.md)（247 行 / 40,367 B；D-1…D-14；T-001 / T-002）、[../tasks.md](../tasks.md)（341 行 / 46,455 B；54 任务行）、[../data-model.md](../data-model.md)、[../contracts/](../contracts/) — **只**用于暴露需求的缺口、歧义与冲突，**从不**为它们自身打分。
 **Readers**: 需要判定「095 的需求是否足以从 checklist 放行进 analyze / implement」的复核者——`/speckit.analyze` 的检测者、`/speckit.implement` 的协调者，以及后续接手本线的编写者；他们不会重读 owner 文档或测试源码，只依据本清单、被引用的需求行与 `test-evidence/` 的机读读数取结论。

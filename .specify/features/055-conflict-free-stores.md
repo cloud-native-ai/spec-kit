@@ -11,7 +11,7 @@
 **Reading scenario**: 当需要核对 Feature 055（Conflict-Free Stores）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
 
 **Requirement**: `.specify/specs/055-conflict-free-stores/requirements.md`
-**Origin**: 用户报告——client 项目中 `.specify/memory/feedback/index.json` 频繁引发 git 合并冲突;「尽可能不要使用统一文件来记录可能被多个流程同时更新的信息」。
+**Origin**: 用户报告——client 项目中 `.specify/feedback/index.json` 频繁引发 git 合并冲突;「尽可能不要使用统一文件来记录可能被多个流程同时更新的信息」。
 
 ## Overview
 
@@ -37,7 +37,7 @@ feedback 库与 memory 库(session/knowledge)此前都采用「逐条 .md + 单�
 | `scripts/python/sanitize-utils.py` | C-7 改为「feedback/session/knowledge 的旧 index.json 存在=过期残留,repair 档,修复指向 reindex」;evidence 腿(C-8)不动 |
 | `.specify/specs/045-sanitize-command/contracts/sanitize-detection-rules.md` | C-7 条款按 req 055 修订 |
 | 测试 | 新增 `tests/contract/test_store_state_protocol.py`(13 例:迁移全字段/只读回退/幂等/并发隔离哈希证明/双分支 git 合并零冲突演示/原子性);更新 entry-schema/probe-cli/introspection/probe-entry/memory/run-determination/sanitize/evidence-lanes 等既有断言 |
-| 文档 | `docs/reference/skills/feedback.md`(布局/threshold 语义/动作表)、`docs/reference/skills/memory.md`(布局/reindex)、`.specify/memory/tools/feedback-utils.py.md`(行为规则) |
+| 文档 | `docs/reference/skills/feedback.md`(布局/threshold 语义/动作表)、`docs/reference/skills/memory.md`(布局/reindex)、`.specify/tools/feedback-utils.py.md`(行为规则) |
 | 本仓自迁移 | feedback 22 条 + session 4 + knowledge 6,三个 index.json 退役,state/ 落地 |
 
 ## Implementation Notes
@@ -56,6 +56,6 @@ feedback 库与 memory 库(session/knowledge)此前都采用「逐条 .md + 单�
 ## Known Residuals(见 requirements.md § Known Residuals)
 
 1. threshold 持久化语义变化(仅显式 `--threshold` 落盘)——有意,文档已明示。
-2. `.specify/memory/features.md` 相邻行与 054 并行分支的一次性手工冲突;治理文件本身仍是共享热点,超出存储层改造范围。
+2. `.specify/features.md` 相邻行与 054 并行分支的一次性手工冲突;治理文件本身仍是共享热点,超出存储层改造范围。
 3. 迁移提交删除 index.json 与并行分支 append 在 git 层呈 modify/delete 冲突;语义上以「删除」为正解(新引擎扫描 .md 自愈,两边条目俱在)。
 4. 同秒跨分支对同一 unit record 会撞文件名(既有属性;由「必然冲突(index)+ 偶发冲突(文件名)」收敛为仅偶发)。

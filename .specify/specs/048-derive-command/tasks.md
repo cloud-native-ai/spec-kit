@@ -23,7 +23,7 @@
 - DoD-7: 本仓 dogfood 运行已执行并如实报告(含真实死链与 403 阻塞来源的落地证据)
 - DoD-8: requirements.md 的 SC-001..SC-006 逐条在 verification.md 有状态与证据记录
 
-**DoD Status**: met
+**DoD Status**: green
 
 ## Completion Gate
 
@@ -51,7 +51,7 @@
 
 ## Phase 2: Feature Registration
 
-- [X] **T004** 注册 Feature 049 — 手工追加 7 列行至 `.specify/memory/features.md`、手工把表头 `**Total Features**` 48→49、`Last Updated`→2026-09-05;新建 `.specify/memory/features/049.md`。**MUST NOT 运行 `update-feature-index.sh`**(整体重写、输出 6 列丢掉 Spec Path、以目录 slug 与桩文本覆盖手写散文、重置全部 Status,而 `test_c3` 仍然通过——静默损坏)
+- [X] **T004** 注册 Feature 049 — 手工追加 7 列行至 `.specify/features.md`、手工把表头 `**Total Features**` 48→49、`Last Updated`→2026-09-05;新建 `.specify/features/049-derivation-command.md`。**MUST NOT 运行 `update-feature-index.sh`**(整体重写、输出 6 列丢掉 Spec Path、以目录 slug 与桩文本覆盖手写散文、重置全部 Status,而 `test_c3` 仍然通过——静默损坏)
 - [X] **T005** 验注册表计数钉 — `pytest tests/contract/test_registry_completeness.py -q` → 3 passed(49 == 49)
 
 ## Phase 3: Requirements
@@ -85,7 +85,7 @@
 - [~] **T021** [P] RED `tests/unit/test_derive_validate.py` — 同上,延后原因同一。**交付物已落地并通过**:`tests/unit/test_derive_validate.py` 存在且全绿;延后的只是**次序**,不是产物
 - [X] **T022** 实现 `scripts/python/derive-utils.py`(stdlib only,六动作,房式对齐 `goal-utils.py` / `sanitize-utils.py`:命名 `EXIT_*` 常量、`--action`/`--workspace-root`/`--format`、`.specify` 镜像 REPO_ROOT 守卫)。**端到端驱动 44/44 通过**:init(含 no-clobber / `--force` / 坏 slug 拒绝)、moves-add 槽位同构去重拒绝并返回既有 id、限定锚点、25 类缺陷逐一命中正确规则编号、stats、exit 3
 - [X] **T023** `probe-links` 离线容错 — **由真实环境证明而非仅夹具**:本仓环境 `HTTPS_PROXY=socks5://…`,stdlib urllib 无法穿越,六个 URL 全部失败,引擎返回 `access: unknown` + exit 0 + 不崩溃 + 不伪造 `dead`。任何测试不得触网
-- [X] **T024** Tool 记录 `.specify/memory/tools/derive-utils.py.md`(Scope / Description / Resource ID / Invocation & I/O / Parameters / Behavioral Rules / Exit Codes / Environment Applicability `Status: Draft` / Mirror)
+- [X] **T024** Tool 记录 `.specify/tools/derive-utils.py.md`(Scope / Description / Resource ID / Invocation & I/O / Parameters / Behavioral Rules / Exit Codes / Environment Applicability `Status: Draft` / Mirror)
 
 ## Phase 7: Command Template
 
@@ -99,13 +99,13 @@
 
 - [X] **T029** [P] `docs/reference/commands/derive.md` — `# /speckit.derive` → When to Use → Syntax → Execution Flow(九阶段)→ Output Artifacts → Boundary: derive vs research → Prerequisites → Next Steps;**不建** `README.md` / `index.md`
 - [X] **T030** [P] `shared/definitions/framework-map.md` 加 `.specify/derive/` 行(Notes 指向 `definitions/derivation-definitions.md`);另记观察:该表亦缺 `.specify/goal/` 行(既有缺口,不在本特性顺手修)
-- [X] **T031** [P] `.specify/memory/glossary.md` 追加四行(Derivation / Reasoning Move 思维算子 / Provenance Grade 溯源等级 / Derivation Chain 推导链),各指向真源
+- [X] **T031** [P] `.specify/glossary.md` 追加四行(Derivation / Reasoning Move 思维算子 / Provenance Grade 溯源等级 / Derivation Chain 推导链),各指向真源
 - [X] **T032** [P] 命令发现面**全量收敛**(不止加 derive 一行)— 四个面此前各自陈旧,单独补一行只会让覆盖更不一致,故按「全量收敛」处理:`docs/tutorials/quickstart.md` 补 5 行(derive 入 Quality Assurance & Research、feedback/sanitize/session 入 Governance & Extension、derive 入 Prerequisites & Next Steps);`docs/tutorials/installation.md` 补 6 行(derive/docs/feedback/interview/sanitize/session);`templates/vscode-settings.json` 的 `chat.promptFilesRecommendations` 13 → **25**(并重排为字典序,保留另两个键);`src/specify_cli/__init__.py` init 后的 `Optional:` 控制台行 10 → **19** 个命令。收敛后**四个面各自缺失命令数均为 0**(以 `templates/commands/*.md` 的 25 个模板为基准逐一核对)。`.vscode/settings.json` 是本仓未跟踪的本地安装产物且已与模板漂移,故**不动**——它由 `specify init` 再生成;`templates/vscode-settings.json` 的镜像经 sync-mirrors 已同步且 `--check` exit 0。quickstart.md 的 Prerequisites & Next Steps 表对更早的命令仍有缺行,属文档空间 reconcile,移交 `/speckit.docs`,本特性不顺手改
 
 ## Phase 9: Regeneration
 
 - [X] **T033** `sync-mirrors.py --write` — 扇出 `shared/`(概念锚 + probe-definitions + framework-map)、`scripts/`(**严格对**:引擎源与镜像必须同批)、并委托 `regen-command-copies.py` 生成 4 份工具副本
-- [X] **T034** `feedback-utils.py --action map` — 重建 `.specify/memory/feedback/probe-map.md`(派生视图,绝不手改);objects 72→73
+- [X] **T034** `feedback-utils.py --action map` — 重建 `.specify/feedback/probe-map.md`(派生视图,绝不手改);objects 72→73
 
 ## Phase 10: Integration, Dogfood & Close-out
 

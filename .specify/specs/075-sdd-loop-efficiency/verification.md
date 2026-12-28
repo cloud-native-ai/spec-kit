@@ -319,10 +319,10 @@ recording), **driver closure** (owned by the driver after review).
 
 ### T050 — feature registry (governance)
 
-- `.specify/memory/features/058.md` Latest Review appends the 063 implementation
+- `.specify/features/058-sdd-loop-driver.md` Latest Review appends the 063 implementation
   record and the previously missing **063 checklist-stage record**
   (`checklists/efficiency.md`, 39 items = 31 pass / 8 recorded) — F-01 closed.
-- `.specify/memory/features.md` 058 row Last Updated notes the 063 implementation.
+- `.specify/features.md` 058 row Last Updated notes the 063 implementation.
   `Total Features` stays 62; no Feature created; status stays `Implemented`.
 
 ### T051 — S7 trace, SC-010 replay, driver-stall mutations

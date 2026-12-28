@@ -36,7 +36,7 @@ Phase 0 结论以仓库内实测为准（Program-First）；每条记录给出�
 
 ## R-6 词汇表消费方式（检查器的读取模式）
 
-- `scripts/python/glossary-utils.py`（框架源；镜像 `.specify/scripts/python/`）以 `TABLE_HEADER_RE` / `SEPARATOR_RE` 解析 `.specify/memory/glossary.md` 的 Markdown 表，stdlib only、JSON 输出、退出码 0/2。
+- `scripts/python/glossary-utils.py`（框架源；镜像 `.specify/scripts/python/`）以 `TABLE_HEADER_RE` / `SEPARATOR_RE` 解析 `.specify/glossary.md` 的 Markdown 表，stdlib only、JSON 输出、退出码 0/2。
 - 检查器复用其读取模式（表行解析、变体切分），不新造解析引擎；词汇表条目计数（161 总 / 132 双语 Canonical）以 requirements 现状锚点 M-7 为 dated record，plan 不复测。
 
 ## R-7 检查器落点裁决输入（T-014 的判别证据）
@@ -80,4 +80,4 @@ Phase 0 结论以仓库内实测为准（Program-First）；每条记录给出�
 
 1. `077` 的 plan 无 `## Document Structure`（R-1 已述）——本线按当前模板补齐，不回改 077。
 2. docs-utils 既有基线从 3 漂到 4（R-3）——非本特性引入，登记不修。
-3. 本仓 `.specify/memory/glossary.md` 是**本仓客户端**的词汇表；owner 文档中的指针写作 `.specify/memory/glossary.md`（运行时路径），与 `shared/workflow/glossary.md`（协议 owner）分工：协议归后者，词条归前者（FR-005 的消费关系不变）。
+3. 本仓 `.specify/glossary.md` 是**本仓客户端**的词汇表；owner 文档中的指针写作 `.specify/glossary.md`（运行时路径），与 `shared/workflow/glossary.md`（协议 owner）分工：协议归后者，词条归前者（FR-005 的消费关系不变）。

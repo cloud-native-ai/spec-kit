@@ -96,6 +96,6 @@
 
 - `.specify/specs/084-harness-triple-structure/requirements.md`（本 Feature 首个规格；`Related Feature: 084`）
   Quality Checklist: `.specify/specs/084-harness-triple-structure/checklists/requirements.md`
-- 前序（只引用不改写）：`081-acceptance-hardening` —— 本特性按 A8(a) 把其 `Path` 取值域迁入声明层并留指针，其判定散文、拒绝消息、退出码与验收测试断言 MUST 逐字不变；反向交叉引用已写入 `.specify/memory/features/081.md` § Related Files。
+- 前序（只引用不改写）：`081-acceptance-hardening` —— 本特性按 A8(a) 把其 `Path` 取值域迁入声明层并留指针，其判定散文、拒绝消息、退出码与验收测试断言 MUST 逐字不变；反向交叉引用已写入 `.specify/features/081-acceptance-hardening.md` § Related Files。
 - 契约 owner（被引用／被改为指针）：`shared/definitions/flow-class-definitions.md`（069）、`shared/workflow/expression-gates.md`（077／069a）、`shared/workflow/feedback-step.md`（050／072）、`shared/guidelines/better-harness.md`、`shared/workflow/acceptance-hardening.md` § Closure Verdict（081）。
 - 布局判据（遵守而非扩展）：`055` 一文一件／派生索引即读即建／双写者测试；`053` 程序判定优先。

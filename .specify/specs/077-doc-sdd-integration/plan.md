@@ -39,9 +39,9 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md`，共 18 项；同作者降级说明见本节末）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md`，共 18 项；同作者降级说明见本节末）:
 
-<!-- 092 handoff: F3 — 「共 18 项」是 plan-time 快照，保留不改。名册的唯一值 owner 是 `.specify/memory/constitution.md`（2026-11-09 现值 22 条，版本 1.19.0）；引用时 MUST 重新枚举，MUST NOT 采信本行数字。参见 092 F3。 -->
+<!-- 092 handoff: F3 — 「共 18 项」是 plan-time 快照，保留不改。名册的唯一值 owner 是 `.specify/constitution.md`（2026-11-09 现值 22 条，版本 1.19.0）；引用时 MUST 重新枚举，MUST NOT 采信本行数字。参见 092 F3。 -->
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -56,7 +56,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | Pass | 全部能力落在既有文件的扩展点（一个键族、一个动作、三份 references 的分支），无新服务、无调度器、无评分器、无第二份台账（`contracts/invariants-and-distribution.md` C-001…C-003） |
 | X | Documentation Naming & Location Conventions | Pass | 新文件走既有命名面：`tests/unit/test_flow_class_spec_key.py`、`tests/contract/test_*_*.py`；spec 目录内 `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md` 为既有约定；不改动任何保留文件名 |
 | XI | Dogfooding (Self-Application) | Pass | 改动落框架源侧，`.specify/` 副本与命令副本经既有机制产出；本线自身走完整阶段链，并在 requirements 头部先行自用该字段（`requirements.md` 第 6 行） |
-| XII | Tool Reuse Over Ad-Hoc Generation | Pass | 复用两个既有引擎、`sync-mirrors.py`、`regen-command-copies.py`、`audit-test-budget.py`（明确不改）与 `clause_extract.py` 的判定；`.specify/memory/tools/` 无「特性线类别解析」同能力记录，扩展既有引擎正是预期结果 |
+| XII | Tool Reuse Over Ad-Hoc Generation | Pass | 复用两个既有引擎、`sync-mirrors.py`、`regen-command-copies.py`、`audit-test-budget.py`（明确不改）与 `clause_extract.py` 的判定；`.specify/tools/` 无「特性线类别解析」同能力记录，扩展既有引擎正是预期结果 |
 | XIII | Better-Harness Orientation (Improvement North Star) | Pass | 强化 Task Understanding（类别在链上第一个阶段可读）与 Change Validation（门禁证据成为 U4 放行前置，`contracts/driver-integration.md` C-004）；证据区分「程序判决」与「复核者判断」，不把 configured 当 used |
 | XIV | One Source of Truth (Authority & Reference Discipline) | Pass | 判据归分类 owner、算子与降级归门禁 owner、槽位归 efficiency-model §2、证据四键归 `verification-log-template.md`；七模板子节只出现 lookup 调用与两条指针，零表副本（`contracts/stage-wiring.md` C-003） |
 | XV | User-Facing Comprehension (No-Jargon, With Context) | Pass | 七模板子节面向未参与本轮的维护者：分支句用语义措辞（表达类 / 执行类）、降级句写「显示标签并保持既有门禁集」而非内部键名；`data-model.md` 每个实体给出承载位置与判定器 |
@@ -86,7 +86,7 @@ table, the rejection list or the threshold table.*
 
 ### T-001 — 类别声明落在规格头部，而不是特性索引加一列
 
-- **decision**: 类别只声明在 `requirements.md` 头部的一行字段上，`.specify/memory/features.md` 不新增类别列。
+- **decision**: 类别只声明在 `requirements.md` 头部的一行字段上，`.specify/features.md` 不新增类别列。
 - **antithesis**: 在特性索引宽表上加一列 `flow_class`（或写进 `features/<ID>.md` 的 frontmatter），注册表即成类别的唯一视图；当一个 Feature 恰对应一条规格线、且维护者已习惯「先开索引再开规格」时它更优——一次查表就能看到全仓类别分布，不必逐目录打开文件。
 - **binding_constraints**:
   - pole_a: 类别必须在该线第一个阶段的第一次门禁判定之前可读，否则第一个阶段就在错误的算子集下跑完再翻转。
@@ -245,7 +245,7 @@ N/A——Constitution Check 18 项全部 Pass，无 Fail / Partial 行需要理�
 - **PLAN-EDIT**: `quickstart.md` — S6 的计数读法改为「算子级 `passed`/`failed` + `build` 子行面级单列，不用跨级等式反推」；分类=minor。
 - **PLAN-EDIT**: `checklists/readiness-2026-10-30.md` — 追加「修复轮处置」第 20–29 行（R-01…R-07 与 5 条 LOW），使表共 29 行、29/29 可复核；分类=minor。
 
-**本轮非 plan 属主制品**：`tasks.md` 的 T016/T017/T019/T021/T028 修订属 tasks 阶段产物；`.specify/memory/features.md` 077 行与 `.specify/memory/features/077.md` 的阶段记录属 Feature 登记面——均不在本表登记。
+**本轮非 plan 属主制品**：`tasks.md` 的 T016/T017/T019/T021/T028 修订属 tasks 阶段产物；`.specify/features.md` 077 行与 `.specify/features/077-doc-sdd-integration.md` 的阶段记录属 Feature 登记面——均不在本表登记。
 
 ### 修复轮 3（minor，analyze #3，2026-10-30）
 
@@ -271,4 +271,4 @@ N/A——Constitution Check 18 项全部 Pass，无 Fail / Partial 行需要理�
 - **PLAN-EDIT**: `quickstart.md` — fix S2 to the runnable form; 分类=minor。（S2 的临时树补 `shared/definitions/` 的 owner 文档、更新 Premises 与「裸树形态」实测，并把 `tests/integration/test_expression_line_pilot.py` 列入 Pinned by；证据见 `test-evidence/pilot-expression-line.txt` § 3。）
 - **PLAN-EDIT**: `checklists/readiness-2026-10-30.md` — 处置表追加第 30–42 行（analyze #3 的 13 项）并改写覆盖范围句；分类=minor。
 
-**本轮非 plan 属主制品**：`verification.md`（SC-002/003/005/008 按试点实跑更新，属 implement 面）、`code-review.md`（Author Responses，属 review 报告面）、`.specify/memory/features.md` 与 `features/077.md`（登记面）、`.specify/state/077-doc-sdd-integration.md`（状态脊）——均不在本表登记。框架源侧的改动（`scripts/python/flow-class-check.py` 的退出码 2 标签与类别值、`templates/plan-template.md` 的 STR 指针、`skills/external/sdd-loop-driver/references/stage-prompts.md` 的载荷纪律）属实现面，不进 Plan Edits。
+**本轮非 plan 属主制品**：`verification.md`（SC-002/003/005/008 按试点实跑更新，属 implement 面）、`code-review.md`（Author Responses，属 review 报告面）、`.specify/features.md` 与 `features/077.md`（登记面）、`.specify/state/077-doc-sdd-integration.md`（状态脊）——均不在本表登记。框架源侧的改动（`scripts/python/flow-class-check.py` 的退出码 2 标签与类别值、`templates/plan-template.md` 的 STR 指针、`skills/external/sdd-loop-driver/references/stage-prompts.md` 的载荷纪律）属实现面，不进 Plan Edits。

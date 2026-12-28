@@ -229,7 +229,7 @@ python3 scripts/python/sync-mirrors.py --check
 
 - [X] T032 [US5] [blockedBy: T031] 注册表二期 binding 落行：`shared/definitions/probe-definitions.md` ## HandlerBinding 章追加三类 binding（situation / phase-boundary / confirm-gate + h-gate-evidence 行，data-model.md 为准）；`--action probes --validate` 覆盖新点
 - [X] T033 [US5] [blockedBy: T032] 二期编译与对账：`compile-embeds --write` + reconcile 绿；044 既有门控证据契约零回退（`pytest tests/ -k gate_evidence` 或对应既有测试文件）；GATE-6 复测
-- [X] T034 [P] [US5] [blockedBy: T009] 词汇表更新 `.specify/memory/glossary.md`（宿主面，无镜像对）：新增 Probe（伞形）/ Handler / HandlerBinding 三术语（origin=auto status=proposed 起步、本轮内由本运行确认），Feedback Probe 条目降为域实例表述，「埋点」消歧条目重写指向伞形定义
+- [X] T034 [P] [US5] [blockedBy: T009] 词汇表更新 `.specify/glossary.md`（宿主面，无镜像对）：新增 Probe（伞形）/ Handler / HandlerBinding 三术语（origin=auto status=proposed 起步、本轮内由本运行确认），Feedback Probe 条目降为域实例表述，「埋点」消歧条目重写指向伞形定义
 - [X] T035 [P] [US5] [blockedBy: T017] docs/reference 更新：probe 体系文档（probe 五动作 CLI 面、Handler/HandlerBinding 模型、宿主只读边界 Q6）落 `docs/reference/skills/probe.md`（或按 Documentation Map 既有 probe 文档位修正），保持 One Source of Truth 指针形态
 
 **Checkpoint**: 全生命周期点订阅面与词汇/文档接线完成。

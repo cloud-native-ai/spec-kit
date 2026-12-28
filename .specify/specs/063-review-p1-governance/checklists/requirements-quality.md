@@ -2,7 +2,7 @@
 
 **Purpose**: 作为“需求写作的单元测试”，检验 063 需求文本的清晰性、完整性、可测试性、一致性、边界与术语质量；不验证实现行为。
 **Created**: 2026-10-19
-**Feature (Requirement Scope)**: 063 Review P1 Governance（评审 P1 治理） — `.specify/memory/features/063.md`
+**Feature (Requirement Scope)**: 063 Review P1 Governance（评审 P1 治理） — `.specify/features/063-review-p1-governance.md`
 **Requirements (What)**: [requirements.md](../requirements.md)
 **Specifications (How, context only)**: [plan.md](../plan.md)、[tasks.md](../tasks.md)、[data-model.md](../data-model.md)、[contracts/](../contracts/) — 仅用于暴露需求缺口、歧义与冲突，不评价设计或实现。
 **Depth**: Standard · **Audience**: Reviewer · **Focus**: 清晰性、完整性、可测试性、一致性、边界、术语
@@ -16,7 +16,7 @@
 - [ ] CHK002 需求是否定义了“无契约集 feature 显式 skip”的落点与记录形态（写在哪里、由谁检查），使该义务可被观察而非只停留于口头？ [Completeness/Gap, Req §FR-004；对照 C-6]
 - [ ] CHK003 需求是否定义了 waiver 的存放位置、生命周期与更新规则（谁能追加、何时视为失效），而不仅是四段字段格式？ [Completeness/Gap, Req §FR-008；对照 E5]
 - [ ] CHK004 需求是否定义了 FR-017 所称“运行证据”的载体、路径与最小字段，使“调用者显式补测”的决定可被追溯？ [Completeness/Gap, Req §FR-017]
-- [ ] CHK005 需求是否定义了 `.specify/memory/register.md` 不存在、不可写或缺少指针行表头时的行为（失败、创建、还是降级）？ [Completeness/Edge Case, Req §FR-009]
+- [ ] CHK005 需求是否定义了 `.specify/register.md` 不存在、不可写或缺少指针行表头时的行为（失败、创建、还是降级）？ [Completeness/Edge Case, Req §FR-009]
 - [ ] CHK006 需求是否定义了已勾选却带 `Gap` 标签的条目、以及没有 `Req §` 引用可指向的 `Gap` 条目的处置语义（FR-006 要求回答引用 requirement 行）？ [Completeness/Gap, Req §FR-005, §FR-006]
 - [ ] CHK007 需求是否定义了 backlog 行“附证据”的形态（证据放在行内、邻近文件还是提交说明）与可解析方式？ [Completeness/Gap, Req §FR-016, §US3.4]
 
@@ -36,7 +36,7 @@
 ## 3. Requirement Consistency（一致性）
 
 - [ ] CHK018 FR-020 的“GATE-8 旁”与 FR-025 的“implement-feature SKILL 规定 red-first note 形态处”是否与代码中实际存在的锚点一致（设计已披露改为 Step 9 与 create-tasks 技能），需求文本是否应同步或显式引用该订正？ [Consistency/Conflict, Req §FR-020, §FR-025；对照 C-27/C-18]
-- [ ] CHK019 FR-026 的“所有修复 MUST 落在框架源侧”与 FR-009/FR-016 要求的 `.specify/memory/register.md` 登记、`backlog.md` 状态翻转之间，是否说明了项目记忆类写入的豁免边界？ [Consistency/Conflict, Req §FR-009, §FR-016, §FR-026；SC-014]
+- [ ] CHK019 FR-026 的“所有修复 MUST 落在框架源侧”与 FR-009/FR-016 要求的 `.specify/register.md` 登记、`backlog.md` 状态翻转之间，是否说明了项目记忆类写入的豁免边界？ [Consistency/Conflict, Req §FR-009, §FR-016, §FR-026；SC-014]
 - [ ] CHK020 FR-029 只枚举 062 的四个文件，而 SC-014/C-34 要求整个 062 目录零变更；只读范围是否在需求中统一（是否也覆盖 notes、verification、contracts、checklists）？ [Consistency/Conflict, Req §FR-029, §SC-014]
 - [ ] CHK021 FR-014 对源参数的手写枚举（含“等”）是否被明确标注为示例并让位于引擎 parser 的权威集合，从而不与 FR-030 的“MUST NOT 手写固定枚举”冲突？ [Consistency, Req §FR-014, §FR-030]
 - [ ] CHK022 当 `/speckit.review` 与“implement 之后运行的 `/speckit.checklist`”都能触发 `Implemented → Ready for Review` 时，需求是否定义了优先级、幂等语义或唯一归属？ [Consistency/Conflict, Req §FR-013, §US2.4]

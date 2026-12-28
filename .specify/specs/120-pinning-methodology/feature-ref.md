@@ -2,13 +2,13 @@
 
 **Branch**: `120-pinning-methodology` | **Date**: 2026-12-02
 **Spec**: `.specify/specs/120-pinning-methodology/requirements.md`（21 FR / 8 SC / 4 STR）
-**Registry row**: `.specify/features.md` · **Detail**: `.specify/features/120-pinning-methodology.md`（Draft → Planned at this stage）
+**Registry row**: `.specify/features.md` · **Detail**: `.specify/features/120-pinning-methodology.md`（当前状态 Ready for Review；plan 阶段历史值 Draft → Planned）
 
 ## Binding
 
 - **Feature ID / name**: 120 / Pinning Methodology（钉住方法论）— standalone feature（not a slice of Feature 109）.
 - **Why not 109**: 109 owns "how adherence is evaluated"（read-only, red line against new stores/scores）；this feature owns "how rules are pinned"（authoring methodology + distribution wiring）. The two connect by boundary pointers only（A-01；clarify ruling 2026-12-02）.
-- **Status ceiling**: this stage advances `Draft → Planned`; the `Implemented` transition belongs to `/speckit.implement`.
+- **Status note**: this plan-stage artifact advanced `Draft → Planned`; the current feature status is Ready for Review (historical ceiling note retained).
 
 ## How this plan maps to the feature
 

@@ -120,7 +120,7 @@ Measured inherited records (the FR-011 input — `grep` over each dependency's `
 
 - `071/verification.md`: `SC-001_status=partial`, `SC-006_status=partial`, `deferred_tasks=` (empty), zero `[~]` rows in `tasks.md`.
 - `077/verification.md`: `SC-002_status=partial`, `SC-005_status=partial`, `SC-008_status=partial`, `deferred_tasks=` (empty), zero `[~]` rows in `tasks.md`.
-- No feature detail in `.specify/memory/features/` carries a `## Deferred` section; the extraction therefore reads the two carriers that do exist (`verification.md` status rows and `deferred_tasks=`), which is what the checker implements.
+- No feature detail in `.specify/features/` carries a `## Deferred` section; the extraction therefore reads the two carriers that do exist (`verification.md` status rows and `deferred_tasks=`), which is what the checker implements.
 
 ## R9 — Where review's report structure can grow without renumbering
 

@@ -25,7 +25,7 @@ Step 2: Loads Claude Code-specific guidance inline:
   - Prefer Edit tool for file modifications (not Write for small changes)
   - Use Bash tool with --timeout for long-running operations
 Step 3: If execution hits an agent-specific obstacle, generates a feedback
-  document at .specify/memory/feedback/agents-claude-code-2026-06-25T14-30-00.md
+  document at .specify/feedback/agents-claude-code-2026-06-25T14-30-00.md
 ```
 
 ## Scenario 2: Running `browser-utils` Skill from Qoder
@@ -65,7 +65,7 @@ No errors. No degraded functionality.
 1. User runs browser-utils from Claude Code.
 2. Claude Code hits an obstacle: WebFetch doesn't support file:// URLs.
 3. Feedback document generated:
-   .specify/memory/feedback/browser-utils-claude-code-2026-06-25T15-00-00.md
+   .specify/feedback/browser-utils-claude-code-2026-06-25T15-00-00.md
 4. Later, user runs /speckit.improve-skills browser-utils.
 5. improve-skills discovers the feedback document.
 6. improve-skills analyzes the obstacle and suggests updating the Claude Code
@@ -99,6 +99,6 @@ skills/improve-skills/references/
   ├── claude-code-guide.md                # NEW
   └── copilot-guide.md                    # NEW
 
-.specify/memory/feedback/                 # NEW directory (empty at launch)
+.specify/feedback/                 # NEW directory (empty at launch)
   └── .gitkeep
 ```

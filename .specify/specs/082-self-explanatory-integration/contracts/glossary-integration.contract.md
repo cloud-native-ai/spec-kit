@@ -10,7 +10,7 @@ never become a second canonical entry.
 
 ## C-29 — The canonical entry exists with the ratified fields
 
-`.specify/memory/glossary.md` MUST carry exactly one entry whose canonical column is `STR-003`
+`.specify/glossary.md` MUST carry exactly one entry whose canonical column is `STR-003`
 verbatim, and that entry's `origin` MUST be `auto` and its `status` MUST be `proposed`. The entry is
 written through the store's own engine (`glossary-utils.py --action add`), never by hand-editing the
 table, so the row shape stays the store's.

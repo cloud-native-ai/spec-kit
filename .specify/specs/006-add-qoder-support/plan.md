@@ -107,7 +107,7 @@ tests/
 └── unit/
 ```
 
-**Structure Decision**: 保持现有单仓库 CLI 结构，不引入新子项目。改动集中在 `src/specify_cli/__init__.py` 的助手配置与初始化逻辑、`templates/` 的命令/计划模板、`scripts/bash/generate-instructions.sh` 的说明刷新、`docs/` 的用户可见支持面、`.specify/memory/` 的治理记录，以及后续补充的测试与发布审计。
+**Structure Decision**: 保持现有单仓库 CLI 结构，不引入新子项目。改动集中在 `src/specify_cli/__init__.py` 的助手配置与初始化逻辑、`templates/` 的命令/计划模板、`scripts/bash/generate-instructions.sh` 的说明刷新、`docs/` 的用户可见支持面、`.specify/` 的治理记录，以及后续补充的测试与发布审计。
 
 ## Complexity Tracking
 
@@ -115,7 +115,7 @@ N/A
 
 ## Phase 0: Research Review & Context
 
-- 当前 spec 目录不存在 `research.md`；本次已通过阅读 `README.md`、`docs/**`、`.specify/memory/features.md`、`.specify/memory/features/*.md`、`.specify/memory/constitution.md` 与 `tmp/patches/qoder-main/` 完成研究收敛。
+- 当前 spec 目录不存在 `research.md`；本次已通过阅读 `README.md`、`docs/**`、`.specify/features.md`、`.specify/features/*.md`、`.specify/constitution.md` 与 `tmp/patches/qoder-main/` 完成研究收敛。
 - 已确认项目是以 `src/specify_cli/__init__.py` 为主入口的 Python CLI，助手能力通过 `AGENT_CONFIG`、`copy_local_templates()` 与 `generate_commands()` 实现分发。
 - 已确认仓库已有 `.qoder/project_rules.md` 兼容链接生成逻辑，但公开文档、CLI 帮助、宪法白名单、模板治理文本仍未正式纳入 Qoder，存在显著漂移。
 - 已从上游补丁中提炼出最小可信接入模式：CLI 命令为 `qoder`、安装地址为 `https://qoder.com/cli`、命令资产目录为 `.qoder/commands/`、命令文件格式为 Markdown、参数占位符可沿用 `$ARGUMENTS`。
@@ -165,7 +165,7 @@ N/A
 
 ## Phase 2: Implementation Planning
 
-1. 更新 `.specify/memory/constitution.md`、相关模板和公开文档中的批准助手列表，将 Qoder 纳入正式支持范围。
+1. 更新 `.specify/constitution.md`、相关模板和公开文档中的批准助手列表，将 Qoder 纳入正式支持范围。
 2. 更新 `src/specify_cli/__init__.py` 中的 `AGENT_CONFIG`、`--ai` 帮助文案、CLI 检查、初始化命令生成分支与 `check()` 输出，确保 Qoder 行为与其他 CLI 型助手一致。
 3. 将 Qoder 命令资产纳入模板生成与刷新链路，覆盖新项目初始化、现有目录初始化和 `.qoder/project_rules.md` 说明同步。
 4. 更新 `templates/commands/*.md`、`templates/plan-template.md`、`templates/instructions-template.md` 等共享模板，消除硬编码的三助手白名单。

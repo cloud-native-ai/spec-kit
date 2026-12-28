@@ -11,7 +11,7 @@ Deliver visualization-driven project information collection and presentation as 
 - **WS-A (new)**: Create `skills/internal/summarize-project/` — a skill that collects project work items from workspace materials, decomposes them once into a hierarchical breakdown, renders that breakdown as a WBS chart and a Gantt chart (milestones, schedule, progress status) by delegating to `draw-plantuml`, and assembles one self-contained HTML report for external readers.
 - **WS-B (enhancement)**: Extend `skills/analysis-project/` with UML diagramming actions so its report's primary views (structure, key flows, deployment topology) are expressed as standard UML diagrams rendered via `draw-plantuml`, while lightweight Mermaid sketches remain for secondary content and all existing analysis behavior is preserved.
 
-No new runtime code: both workstreams are prompt-artifact skill packages, validated by structural contract tests. No standalone research.md — findings inlined below (all decisions resolve from internal sources: `skills/draw-plantuml/`, `skills/analysis-project/`, `.specify/memory/features/013.md`, constitution).
+No new runtime code: both workstreams are prompt-artifact skill packages, validated by structural contract tests. No standalone research.md — findings inlined below (all decisions resolve from internal sources: `skills/draw-plantuml/`, `skills/analysis-project/`, `.specify/features/013-skills-command.md`, constitution).
 
 ## Technical Context
 
@@ -29,7 +29,7 @@ No new runtime code: both workstreams are prompt-artifact skill packages, valida
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

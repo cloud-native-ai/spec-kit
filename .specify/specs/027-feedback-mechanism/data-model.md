@@ -6,7 +6,7 @@ This model is derived from the Key Entities in `requirements.md`. The feedback s
 
 ## Entity: Feedback Entry
 
-A record produced at the wrap-up of one qualifying run. Persisted as one Markdown file under `.specify/memory/feedback/<created-ts>-<unit-slug>.md` with frontmatter + body.
+A record produced at the wrap-up of one qualifying run. Persisted as one Markdown file under `.specify/feedback/<created-ts>-<unit-slug>.md` with frontmatter + body.
 
 | Field | Type | Required | Constraints / Notes |
 |-------|------|----------|---------------------|
@@ -30,7 +30,7 @@ A record produced at the wrap-up of one qualifying run. Persisted as one Markdow
 
 ## Entity: Feedback Store
 
-The accumulating collection under `.specify/memory/feedback/`, indexed by `index.json`.
+The accumulating collection under `.specify/feedback/`, indexed by `index.json`.
 
 `index.json` schema:
 

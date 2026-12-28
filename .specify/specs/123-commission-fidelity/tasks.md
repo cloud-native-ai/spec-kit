@@ -22,7 +22,7 @@
 - DoD-5: 收尾披露「待落位」状态与交接契约四项（`verification.md` + 状态脊）
 - DoD-6: registry 载体随实现事实同步（`.specify/features.md` 123 行 + `.specify/features/123-commission-fidelity.md`）
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

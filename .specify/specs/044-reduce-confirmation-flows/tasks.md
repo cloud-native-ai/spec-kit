@@ -2,7 +2,7 @@
 
 **Requirement ID**: 044 (from branch name)
 **Requirement Key**: 044-reduce-confirmation-flows
-**Related Feature**: 046 Confirmation Gate Governance (from .specify/memory/features.md)
+**Related Feature**: 046 Confirmation Gate Governance (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/044-reduce-confirmation-flows/`
 **Prerequisites**: plan.md ✅, requirements.md ✅, data-model.md ✅, contracts/ ✅(4 份), quickstart.md ✅, feature-ref.md ✅, baseline-gates.md ✅
 

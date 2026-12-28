@@ -5,6 +5,8 @@
 
 ## Success criteria
 
+> 2026-12-28 remediation note: this file carries dated implement-stage rows (39 rows, all closed at that time) plus the 2026-12-15 convergence record; the later convergence section records 162 closed / 35 deferred and `closure-acceptance-check` accept. The pre-convergence SC-003 (full-suite) fail row is historical; the machine block records `SC-003_status=pass` against the 49-name baseline.
+
 | Criterion | Path | Status | Evidence | Reading |
 |---|---|---|---|---|
 | SC-001 | final | **pass** | `test-evidence/sc001-faces.txt` | the owner page plus the five consumer faces exist, all point at `shared/definitions/re-anchoring-definitions.md`, no consumer restates the tier table or the five questions |
@@ -146,7 +148,7 @@ section is additive dated evidence.
 - The eight `contracts/nd-*.contract.md` pages already existed; their clause ids were `ND-C-NNN`, which the clause
   syntax owner (`shared/definitions/contract-clause-definitions.md` § 2: id form `C-<digits>`) cannot parse, and the
   62 `[green:]` claims in `tasks.md` cite bare `C-NNN`. Restored every clause id and intra-page cross-reference to the
-  archived 092 spelling `C-NNN`, and aligned two stale `.specify/memory/features.md` citations in
+  archived 092 spelling `C-NNN`, and aligned two stale `.specify/features.md` citations in
   `nd-acceptance-readability.contract.md` to `.specify/features.md` (matches the archived source). No clause text or
   clause count changed: 62 clauses (7 `md-heading` pages + `nd-acceptance-readability` `md-bold-closed`).
 - `validate-tasks.py .specify/specs/090-re-anchoring/tasks.md` → exit 0, `0 error(s), 0 warning(s)` (was 62

@@ -38,7 +38,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.9.1):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.9.1):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -98,7 +98,7 @@ shared/workflow/                # agent-configuration.md:软链接核验 → 渲
 skills/external/create-skills/SKILL.md、skills/internal/create-team/{references,templates}/、shared/workflow/interview-walkthrough.md  # 7-slug 枚举的机械联动
 .specify/{templates,skills,shared,agents}/  # 上述全部改动的镜像侧(sync-mirrors.py --write)
 AGENTS.md                       # Agents 注册表与分发叙述(经 /speckit.instructions 刷新,顺带修复缺 ux-analyst 的既有漂移)
-.specify/memory/glossary.md     # 新增/修订条目(见 feature-ref.md 术语节,写入需用户确认)
+.specify/glossary.md     # 新增/修订条目(见 feature-ref.md 术语节,写入需用户确认)
 ```
 
 **Structure Decision**: 不新增顶层目录;延续"代码生成器/框架"形态(`src/<package>/` + `templates/` + `skills/` + `agents/`)。唯一的新型持久产物是 `.specify/agents/.render-manifest.json` 与 `.specify/agents/.backups/`(均在既有 `_CORE_SPECIFY_ASSETS` 的 `.specify/agents` 保护伞下,不会被 init 清理误删)。

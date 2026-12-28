@@ -25,7 +25,7 @@
 ## C-3 Run Identity and Directory
 
 - `run-id` is `YYYYMMDDTHHMMSSZ-<trainee-slug>` (UTC timestamp, lowercase kebab slug of the resolved Trainee name).
-- The run directory is `.specify/memory/coaching/<run-id>/` (STR-013). The skill creates it before writing the expectation.
+- The run directory is `.specify/coaching/<run-id>/` (STR-013). The skill creates it before writing the expectation.
 - If that directory already exists, the run fails closed naming the existing path. The skill MUST NOT append a suffix or reuse the directory.
 - All four artifacts are written inside the run directory; no artifact path escapes it.
 

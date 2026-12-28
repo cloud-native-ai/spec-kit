@@ -123,7 +123,7 @@
 
 - 修 `scripts/bash/generate-instructions.sh` 使指令刷新一并同步 `shared/`,以消除"旧下游项目刷新指令后常驻章节指针悬空"这一投递窗口。该缺陷已被 Feature 051 的 SC-017 守卫覆盖并记入其 Future Evolution Suggestions;本 Feature 的 FR-077 只禁止沿用假承诺句式,不修机制。
 - 把"门控预算整数余量为 0"落成有 owner 的文档条款(建议进 `confirmation-gates.md` 的 `## 回流约束` 节)。Feature 051 已记录同一建议;本 Feature 是第三个撞上该约束的特性。
-- 修订 `feature-integration.md` 的自相矛盾(`:33` 状态机 vs `:68` 整合职责),以及 `:58,68` 指向的 `memory/feature-index.md`(不存在,真实注册表为 `.specify/memory/features.md`)。
+- 修订 `feature-integration.md` 的自相矛盾(`:33` 状态机 vs `:68` 整合职责),以及 `:58,68` 指向的 `memory/feature-index.md`(不存在,真实注册表为 `.specify/features.md`)。
 - 消解 `反空转哨兵` / `反空真哨兵` 的词形不一致:教训正文用前者,词汇表 canonical 为后者、前者登记为 variant。
 - 若子代理派发面日后出现可编程注入点(宿主工具透出可构造的提示面),可考虑把注入自检从模型执行的自查改为机械前置检查;这需要宿主能力核实,不属本 Feature。
 

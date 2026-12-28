@@ -72,7 +72,7 @@ One of the surfaces that must carry the rule. Closed set of six:
 |---|------|------|
 | 1 | Owner page | `shared/definitions/re-anchoring-definitions.md` |
 | 2 | Constitution (template) | `templates/constitution-template.md` |
-| 3 | Constitution (live) | `.specify/memory/constitution.md` |
+| 3 | Constitution (live) | `.specify/constitution.md` |
 | 4 | Instructions (template) | `templates/instructions-template.md` |
 | 5 | Instructions (live) | `.specify/instructions.md` |
 | 6 | Agent obligation | `shared/definitions/agent-definitions.md` |

@@ -23,7 +23,7 @@ Trigger rule: triggers that promise a side-effect-free mental simulation only (�
 
 - The closed set and its allowed difference set are **owned by** [`../requirements.md`](../requirements.md) § Assumptions **A10**: the hand-edited source files (count and category split stated there) plus the derived faces regenerated from them, with exactly one permitted occurrence of the old literal (the `_OBSOLETE_SKILLS` entry). This contract MUST NOT re-list that set — a second enumeration is a copy that drifts from the owner, and the residual audit needs one decidable list, not several.
 - Per-file obligations are owned by the requirements' own phrasing: FR-018 (identity coordinates), FR-022 (live wiring references), FR-023 (frozen tests). This contract adds only the constraints the requirements leave to the design: C-6's comment restatement and C-7's dated notes.
-- `shared/definitions/framework-map.md` gains the `.specify/memory/coaching/` row required by the new run directory (Constitution XVII). This is a new-directory registration, not a rename coordinate, and it introduces no occurrence of the old name.
+- `shared/definitions/framework-map.md` gains the `.specify/coaching/` row required by the new run directory (Constitution XVII). This is a new-directory registration, not a rename coordinate, and it introduces no occurrence of the old name.
 
 ## C-3 Derived Faces — Regenerated, Never Hand-Edited
 
@@ -38,7 +38,7 @@ Derived faces are not a list this contract owns either: they are whatever the ge
 | Per-tool command copies (`.claude/commands`, `.github/prompts`, `.opencode/command`, `.qoder/commands`) | `python3 scripts/python/regen-command-copies.py` (fan-out from `templates/commands/`) |
 | Per-tool agent copies (`.qoder/agents/*.agent.md`; siblings via the same renderer) | `.venv/bin/specify render-agents --ai qoder` (and the other render tools when their directories are present) |
 | Compiled `## Wrap-up` block in the skill body | `python3 scripts/python/probe-utils.py --action compile-embeds` |
-| `.specify/memory/feedback/probe-map.md` | `python3 scripts/python/probe-utils.py --action map` |
+| `.specify/feedback/probe-map.md` | `python3 scripts/python/probe-utils.py --action map` |
 
 ## C-4 Upgrade Path
 

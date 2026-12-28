@@ -40,7 +40,7 @@ SC-003_note=intentionally extended test_probe_engine_action_sets.py green before
 
 SC-004_status=pass
 SC-004_value=feedback package listing (40 files) contains 0 exec-quant/quant entries (structural exclusion, verification zip removed afterward); credential-shaped value hits=0 across all records (engine D9 scan + independent shape list in tests + value-level human re-check)
-SC-004_note=quickstart scenario-4 package-path premise corrected (zip lands under .specify/memory/feedback/packages/, 056-migrated form); jq name-grep adapted to value-level per disclaimer 13
+SC-004_note=quickstart scenario-4 package-path premise corrected (zip lands under .specify/feedback/packages/, 056-migrated form); jq name-grep adapted to value-level per disclaimer 13
 
 # -- Deferred tasks --
 

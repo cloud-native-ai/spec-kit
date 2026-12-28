@@ -23,7 +23,7 @@
 - DoD-7: BC-01…BC-06 每行都映射到一条被测试的迁移或确定性拒绝行为与证据；无只依赖运行时双路径回退或人工说明的行。
 - DoD-8: `.specify/specs/107-decision-governance/test-evidence/verification-input.md`（crew 可写的收口输入）逐条记录 SC-001…SC-010 的状态、命令与证据指针；`final` 路径判据记 `pass` 并带 smoke 记录；`verification.md` 由 spec 侧从该输入派生，crew MUST NOT 直接写（handoff/team 禁止面）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

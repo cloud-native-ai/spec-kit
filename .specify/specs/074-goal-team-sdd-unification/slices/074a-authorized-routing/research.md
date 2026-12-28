@@ -35,12 +35,12 @@ entities named rather than renumbered; validation rules keep `V-1`…`V-29` unch
 fall inside the slice and a renumbering would create a second id space for an identical set.
 
 **Evidence**:
-- `.specify/specs/074a-authorized-routing/requirements.md` § Parent Mapping (20 FR / 6 SC / 10 STR
+- `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md` § Parent Mapping (20 FR / 6 SC / 10 STR
   mapped one-by-one) and § Cross-Slice Design Attribution D-1.
 - `.specify/state/074-goal-team-sdd-unification.md` § 拆分记录（tasks U4，2026-10-28）: the two slices'
   FR sets are declared mutually exclusive and their union is the parent's 28; that declaration is
   `confirmed-user`.
-- `python3 scripts/python/clause_extract.py .specify/specs/074a-authorized-routing/contracts/*.md`
+- `python3 scripts/python/clause_extract.py .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/contracts/*.md`
   (executed; output in `test-evidence/plan-stage-checks.md`) — 47 clauses, ids contiguous
   `C-1`…`C-47`, every file canonical `md-bold-closed`.
 

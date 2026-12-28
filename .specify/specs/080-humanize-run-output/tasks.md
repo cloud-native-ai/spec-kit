@@ -25,7 +25,7 @@
 - DoD-8: `verification.md` 为 SC-001…SC-010 各记一条状态行与证据路径，无一条留空。
 - DoD-9: `notes/quickstart-run.md` 记录 quickstart S1–S7 的真实运行（每条给命令、真实输出、退出码或「本宿主不可复现 + 夹具替代」的如实标注），含 teardown 后 `.specify/.tmp/humanize/` 为空。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 
@@ -290,7 +290,7 @@ T036 的 `test_wc12_clause_test_map_is_total` 只认两种认领：套件里可�
 - [X] T027 [US4] [blockedBy: T023] 写 `skills/external/humanize-conclusion/references/run-mode.md` 的 § Output：运行模式 `--output` 的扩展名落在 `.md` / `.markdown` / `.txt` 封闭集内（运行模式没有输入格式可对齐）、写入与目标内容一致的完整五节报告并在会话回显一份摘要（摘要不替代报告、不成为第六节）、原子写（临时文件 + 重命名）、目标已存在且未给 `--force` 即拒绝覆盖且目标逐字节不变、不可写即拒绝且不留部分文件；内容模式 `--output` 语义完全不变（CM 侧见 T025）（IP-16、IP-17、RP-19、RP-20）。
 - [X] T028 [US4] [blockedBy: T012,T026] 再生成派生面并逐对陈述零漂移：`python3 scripts/python/regen-command-copies.py` 扇出四份按工具副本（`.claude/commands/`、`.github/prompts/`、`.opencode/command/`、`.qoder/commands/`），`python3 scripts/python/sync-mirrors.py --write --only skills/external` 重建 `.specify/skills/humanize/`（含 `references/`），再跑 `regen-command-copies.py --check` 与 `sync-mirrors.py --check` 均须 exit 0；随后跑 `python3 skills/external/improve-skills/scripts/skill-shape.py skills/external/humanize/SKILL.md` 判 `pass` 且正文 ≤ 5000 tokens（运行模式细则都在 `references/`，不塞正文）；全程不手改派生文件（WC-05、WC-06、WC-07）。
 - [X] T029 [US4] [blockedBy: T028] 改写 `docs/reference/commands/humanize.md`：新定位（跑一条指令 → 五节报告）＋保留旧内容模式的调用方式、一条可复制的迁移示例（同一段文本用 `--inline` 或 `--file` 调用即得改写，裸文本会被当作指令执行）、默认零写入、不承诺检测器结果、输入按数据处理；写明 `--output` 在运行模式写完整报告并回显摘要、在内容模式只写改写文本（WC-08、WC-09、CM-09）。
-- [X] T030 [US4] [blockedBy: T029] 收口措辞并登记 Feature 062：核对模板与 docs 未把内容模式写成「兼容垫片」或暗示它是新能力的向下兼容层（它是保留的既有入口）；在两处登记面做**追加**（不改既有段落）——`.specify/memory/features/062.md` 的 `## Latest Review` 追加 tasks 阶段扩展记录（本规格 36 行任务、88 条款人工指派 + T036 机器核对、五个红先行行、主契约套件载体）与 `## Key Changes` 追加一条，`.specify/memory/features.md` 的 062 行 `Last Updated` 追加 tasks 阶段标记；状态列保持 `Implemented`，不新建 Feature 行，并核对 062 行的名称/描述已是「动作输出人类友好化」口径（WC-10、WC-11、CM-10）。
+- [X] T030 [US4] [blockedBy: T029] 收口措辞并登记 Feature 062：核对模板与 docs 未把内容模式写成「兼容垫片」或暗示它是新能力的向下兼容层（它是保留的既有入口）；在两处登记面做**追加**（不改既有段落）——`.specify/features/062-humanize-command.md` 的 `## Latest Review` 追加 tasks 阶段扩展记录（本规格 36 行任务、88 条款人工指派 + T036 机器核对、五个红先行行、主契约套件载体）与 `## Key Changes` 追加一条，`.specify/features.md` 的 062 行 `Last Updated` 追加 tasks 阶段标记；状态列保持 `Implemented`，不新建 Feature 行，并核对 062 行的名称/描述已是「动作输出人类友好化」口径（WC-10、WC-11、CM-10）。
 
 **Checkpoint**: US4 可独立验证——两个旧入口给出改写文本、裸文本被执行、docs 可抄到迁移写法、四份副本与技能镜像零漂移、Feature 062 状态未动。
 

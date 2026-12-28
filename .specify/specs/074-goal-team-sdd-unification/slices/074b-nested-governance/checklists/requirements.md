@@ -2,7 +2,7 @@
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-10-29
-**Feature**: `.specify/specs/074b-nested-governance/requirements.md`（Feature 074 的切片 074b；父规格 `.specify/specs/074-goal-team-sdd-unification/requirements.md`）
+**Feature**: `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md`（Feature 074 的切片 074b；父规格 `.specify/specs/074-goal-team-sdd-unification/requirements.md`）
 
 ## Content Quality
 
@@ -34,10 +34,10 @@
 
 ### Checker evidence (the authority for every count in this file)
 
-Every count below derives from a checker run captured at execution time, never hand-typed. Full capture (command lines, exit statuses, complete output): `.specify/specs/074b-nested-governance/test-evidence/requirements-checks.txt`.
+Every count below derives from a checker run captured at execution time, never hand-typed. Full capture (command lines, exit statuses, complete output): `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/test-evidence/requirements-checks.txt`.
 
-- `python3 scripts/python/validate-requirements.py .specify/specs/074b-nested-governance/requirements.md` → `status: ok`; all five propositions pass (`id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id`, each `pass (0)`); scanned **308 lines**, **10 definition rows** (8 FR + 2 SC), **7 shared strings**; `0 error(s), 0 warning(s)`; exit 0.
-- Decomposition gate: `python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode plan --requirements .specify/specs/074b-nested-governance/requirements.md` → `{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 8, "task_count": null, "fr_ceiling": 30, "task_ceiling": 40}, "reasons": []}`, exit 0. 8 FR sits inside the 8–30 slice band.
+- `python3 scripts/python/validate-requirements.py .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` → `status: ok`; all five propositions pass (`id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id`, each `pass (0)`); scanned **308 lines**, **10 definition rows** (8 FR + 2 SC), **7 shared strings**; `0 error(s), 0 warning(s)`; exit 0.
+- Decomposition gate: `python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode plan --requirements .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` → `{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 8, "task_count": null, "fr_ceiling": 30, "task_ceiling": 40}, "reasons": []}`, exit 0. 8 FR sits inside the 8–30 slice band.
 - Cross-artifact gate before analyze: `python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/074b-nested-governance --stage requirements --repo .` → `decision=pass errors=0 advisories=0 waived=0` (`fr: 8`, `sc: 2`, `files: 1`). An earlier run of this same gate reported 5 `dangling-id` errors on the 074a cross-slice ids written as `FR 020` / `FR 018` / `FR 014`; they were rewritten in place to the `074a 本地 FR 020` form (the space form the projection convention already uses for parent ids) and the gate was re-run to `pass`. The re-run, not the first run, is the stamp above.
 
 ### Projection fidelity (programmatic, not by eye)
@@ -83,7 +83,7 @@ This is a framework-governance specification, so "non-technical stakeholder" is 
 
 ### Recorded deviation for downstream stages
 
-The `**Requirement Branch**` field records the live branch `074b-nested-governance`, and `**Parent Feature Branch**` records `074-goal-team-sdd-unification`. The slice branch does not match the `^[0-9]+-<slug>` shape the scaffold script recognises, so `check-prerequisites.sh` cannot derive `REQUIREMENT_ID` from it and would resolve `REQUIREMENTS_DIR` to the parent spec. Downstream stages MUST target `.specify/specs/074b-nested-governance/` explicitly; the parent spec is read-only for this slice. This is a consequence of the confirmed two-slice split, not a defect introduced here.
+The `**Requirement Branch**` field records the live branch `074b-nested-governance`, and `**Parent Feature Branch**` records `074-goal-team-sdd-unification`. The slice branch does not match the `^[0-9]+-<slug>` shape the scaffold script recognises, so `check-prerequisites.sh` cannot derive `REQUIREMENT_ID` from it and would resolve `REQUIREMENTS_DIR` to the parent spec. Downstream stages MUST target `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/` explicitly; the parent spec is read-only for this slice. This is a consequence of the confirmed two-slice split, not a defect introduced here.
 
 ### Route decision for this stage
 

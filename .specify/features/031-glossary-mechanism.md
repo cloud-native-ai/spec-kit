@@ -16,7 +16,7 @@ Voice/dictated input frequently corrupts domain terms into phonetically similar 
 
 ## Latest Review
 
-2026-11-22 implementation audit: the active artifact is `.specify/glossary.md`, not the historical `.specify/memory/glossary.md`. `glossary-utils.py` provides init/list/add/remove/detect-conflict/validate, and instruction generation plus core commands are wired to the current path.
+2026-11-22 implementation audit: the active artifact is `.specify/glossary.md`, not the historical `.specify/glossary.md`. `glossary-utils.py` provides init/list/add/remove/detect-conflict/validate, and instruction generation plus core commands are wired to the current path.
 
 Historical review — Spec (029-glossary-mechanism) clarified 2026-07-16; plan and Phase 1 design artifacts were generated the same day.
 
@@ -49,7 +49,7 @@ Historical review — Spec (029-glossary-mechanism) clarified 2026-07-16; plan a
 
 ## Status Tracking
 
-- **Draft**: Feature row first added to `.specify/memory/features.md`.
+- **Draft**: Feature row first added to `.specify/features.md`.
 - **Planned**: `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md` exist for spec 029-glossary-mechanism; Constitution Check has no unjustified Fail rows. *(current state)*
 - **Implemented**: `tasks.md` has zero `[ ]` rows AND `verification.md` records a pass/deferred status for every Success Criterion (SC-001…SC-006).
 - **Ready for Review**: All deferred tasks resolved/waived and review evidence produced.

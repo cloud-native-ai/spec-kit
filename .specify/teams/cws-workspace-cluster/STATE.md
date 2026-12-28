@@ -32,7 +32,7 @@
 
 Cycle 1 产出 12 条改进点（P1–P12，全文见 runs/20260730T094500Z-report.md ③）。
 **状态：P1–P12 全部已采纳并落地**（2026-07-30，用户批准"all"；Feature 039，
-详情 `.specify/memory/features/039.md`；三阶段实施，测试零回归 38F/1040P）。
+详情 `.specify/features/039-harvested-harness-improvements.md`；三阶段实施，测试零回归 38F/1040P）。
 
 已剔除清单（spec-kit 已具备，下轮不再蒸馏）：continuous loop 纪律、evidenceState 7 态、
 memory-as-files、feedback/run-log、teams 四模式、tools 定义记录。

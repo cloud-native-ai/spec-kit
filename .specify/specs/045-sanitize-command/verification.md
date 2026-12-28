@@ -10,7 +10,7 @@ baseline_failed_names=44(baseline-failed.txt,冻结于 T001;全套件 44 failed 
 
 SC-001_status=pass
 SC-001_value=夹具 + 本仓 dogfood 双源
-SC-001_note=夹具:tests/fixtures/sanitize/stale-todo/parked-todo.md 复刻真实案例,tests/integration/test_sanitize_us1.py::test_us1_collect_record_status_flow 断言发现携带 commit 级证据引用(green)。dogfood(T031):本仓真实运行 collect→record,`.specify/memory/sanitize/findings.json` 落账 stale-residue 发现 1 条,evidenceRefs=[1a090c72, f86b8c23](证据包经 C-16 修订后无日期过滤 + 片段 glob 才命中——见 mechanism notes)。
+SC-001_note=夹具:tests/fixtures/sanitize/stale-todo/parked-todo.md 复刻真实案例,tests/integration/test_sanitize_us1.py::test_us1_collect_record_status_flow 断言发现携带 commit 级证据引用(green)。dogfood(T031):本仓真实运行 collect→record,`.specify/sanitize/findings.json` 落账 stale-residue 发现 1 条,evidenceRefs=[1a090c72, f86b8c23](证据包经 C-16 修订后无日期过滤 + 片段 glob 才命中——见 mechanism notes)。
 
 SC-002_status=pass
 SC-002_value=全量快照零变更
@@ -55,7 +55,7 @@ deferred_tasks=
 
 # -- Incident record (honest failure report) --
 
-# 2026-08-20:Phase 3 提交(a0197299)意外包含 .specify/memory/todo/
+# 2026-08-20:Phase 3 提交(a0197299)意外包含 .specify/todo/
 # 20260812-evidence-session-backlog.md 的删除——未经过用户确认,违背确认门控
 # 纪律;根因未能完全重建(疑为夹具制作期间的路径误操作,git add -A 将工作区
 # 删除静默入册)。处置:git checkout d5c8e8dd -- <file> 恢复,经后续提交落盘
@@ -74,7 +74,7 @@ regen_check=python3 scripts/python/regen-command-copies.py --check → zero stal
 gate_scanner=total 23(22+1 新破坏性清理门控,action_class=destructive,verdict=keep_gate);violations=[]
 classification=复杂命令 17→18(test_feedback_command_classification.py)
 probe_objects=+2(speckit-sanitize-wrapup / gate-sanitize-destructive-cleanup)
-tool_record=.specify/memory/tools/sanitize-utils.py.md(Verified)
+tool_record=.specify/tools/sanitize-utils.py.md(Verified)
 user_doc=docs/reference/commands/sanitize.md
 
 # -- Final regression --

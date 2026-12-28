@@ -3,7 +3,7 @@
 **Tool Name**: interview-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/interview-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/interview-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/interview-utils.py.md>  
 **Aliases**: interview-utils  
 **Status**: Draft  
 **Discovery Origin**: manual-entry  
@@ -26,8 +26,8 @@ Pattern authority: `shared/patterns/interview-pattern.md` (read-only for this en
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/interview-utils.py.md>`
-- Canonical Path: `.specify/memory/tools/interview-utils.py.md`
+- Canonical ID: `<TOOL:.specify/tools/interview-utils.py.md>`
+- Canonical Path: `.specify/tools/interview-utils.py.md`
 
 ## Invocation & I/O Contract
 

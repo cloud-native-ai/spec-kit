@@ -4,7 +4,7 @@
 **Created**: 2026-08-12  
 **Status**: Draft  
 **Input**: User description: "实现一个 /speckit.session 命令,包含 export 子命令:将当前 AI agent CLI 的会话(session)导出到一个目录中,目录使用用户指定的名称。不再尝试对 session 本身重命名(宿主 CLI 无官方会话命名机制),退一步改为「导出后在导出的文件/目录上重命名」。需要支持六家 AI agent CLI:Claude Code / Codex CLI / Qoder CLI / GitHub Copilot / opencode / Hermes Agent。session 导出的主要工作由 skills/export-session 技能完成;需要对该技能进行彻底改造:只支持上述六种工具,其他支持一律移除,并将技能改造为通用技能(不绑定单一宿主)。最后针对导出的 session 总结一个描述文档,描述文档中包含 session 的元信息和对该 session 的结构化总结。"
-**背景承接**: 前序暂存 todo「Agent 会话自定义命名适配」(已按「已合入即删除」纪律随本需求合并处置)。原诉求为对 Agent 当前 Session 自定义命名,替代系统自动生成的 Session 名;范围裁定为 AI agent CLI 会话——例如 /speckit.team run 派发外部 CLI 成员时给会话命名便于追溯;不包括 Spec Kit 记忆会话层(.specify/memory/session/)。研究结论:六家 CLI 均无官方会话命名/重命名机制(会话为自动生成 ID,仅按 ID resume/continue),故本需求采用「导出 + 导出侧重命名」的降级路线。
+**背景承接**: 前序暂存 todo「Agent 会话自定义命名适配」(已按「已合入即删除」纪律随本需求合并处置)。原诉求为对 Agent 当前 Session 自定义命名,替代系统自动生成的 Session 名;范围裁定为 AI agent CLI 会话——例如 /speckit.team run 派发外部 CLI 成员时给会话命名便于追溯;不包括 Spec Kit 记忆会话层(.specify/session/)。研究结论:六家 CLI 均无官方会话命名/重命名机制(会话为自动生成 ID,仅按 ID resume/continue),故本需求采用「导出 + 导出侧重命名」的降级路线。
 
 ## Related Feature *(mandatory)*
 
@@ -164,7 +164,7 @@ AI agent CLI 的会话只有系统自动生成的 ID,既不能命名,也难以�
 ## Out of Scope
 
 - 对 session 本身重命名/改名(宿主无机制,已被导出侧命名替代)。
-- Spec Kit 记忆会话层(`.specify/memory/session/`)——不同概念,不涉及。
+- Spec Kit 记忆会话层(`.specify/session/`)——不同概念,不涉及。
 - 六家之外任何产品的支持(含既有但被移除的六项)。
 - 导出目录的入库策略(是否 git 跟踪由用户自管)、压缩/上传/分享形态(首版只出目录)。
 - 会话内容的隐私脱敏(导出为原文复制;脱敏若未来需要属独立需求)。

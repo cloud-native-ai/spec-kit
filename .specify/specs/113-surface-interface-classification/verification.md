@@ -77,3 +77,5 @@ smoke_evidence_path=.specify/specs/113-surface-interface-classification/test-evi
 # -- Notes --
 
 notes=Review-stage derivation. The implement stage closed 49/49 task rows and recorded every criterion's measurement in test-evidence/verification-input.md; this file copies those readings (SC-002/SC-005/SC-006) and replaces SC-001/SC-003/SC-004 with the review stage's own re-measurements (SC-004 read 24 passed in the implement record before T039 added two tests; the re-run is 26 passed). Two smoke records existed in the input for the two final-path criteria; the schema admits one, so the SC-003 command is recorded here and SC-002's own commands stay in its status row.
+
+2026-12-28 note: the 94/61/18 surface counts above are the dated measurement at this feature's head; after Feature 138 removed three product surfaces, the current checker reads surfaces=93 / commands=33 / skills=60 / external=17. Historical readings retained.

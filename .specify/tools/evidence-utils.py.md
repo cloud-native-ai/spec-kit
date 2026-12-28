@@ -3,7 +3,7 @@
 **Tool Name**: evidence-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/evidence-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/evidence-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/evidence-utils.py.md>  
 **Aliases**: evidence-utils  
 **Status**: Verified  
 **Discovery Origin**: manual-entry  
@@ -22,8 +22,8 @@ The evidence-lane orchestrator: gathers normalized `findings.json` evidence for 
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/evidence-utils.py.md>`
-- Canonical Path: `.specify/memory/tools/evidence-utils.py.md`
+- Canonical ID: `<TOOL:.specify/tools/evidence-utils.py.md>`
+- Canonical Path: `.specify/tools/evidence-utils.py.md`
 
 ## Invocation & I/O Contract
 
@@ -84,7 +84,7 @@ The evidence-lane orchestrator: gathers normalized `findings.json` evidence for 
 **Output**
 
 ```json
-{ "runId": "ev-20260730-022019-create-tools", "path": ".specify/memory/evidence/ev-20260730-022019-create-tools", "lanes": { "session": "available", "runs": "partial" }, "evidenceCount": 7 }
+{ "runId": "ev-20260730-022019-create-tools", "path": ".specify/evidence/ev-20260730-022019-create-tools", "lanes": { "session": "available", "runs": "partial" }, "evidenceCount": 7 }
 ```
 
 ## Behavioral Rules
@@ -92,7 +92,7 @@ The evidence-lane orchestrator: gathers normalized `findings.json` evidence for 
 - MUST be run from the repository root directory, or with an explicit `--workspace-root`
 - MUST treat `Unobserved` evidence as "not observed", never as a confirmed defect to fix
 - MUST NOT derive improvement conclusions from counting signals alone
-- MUST NOT write to the observed target; the engine only writes under `.specify/memory/evidence/`
+- MUST NOT write to the observed target; the engine only writes under `.specify/evidence/`
 - SHOULD reuse a fresh prior run via `--action latest` before paying for a new `--action collect`
 - SHOULD use `--action compare` with a recorded baseline before claiming an intervention worked
 

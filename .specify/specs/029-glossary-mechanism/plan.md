@@ -6,7 +6,7 @@
 
 ## Summary
 
-Introduce a single project-wide glossary (词汇表) — a human-readable, user-editable Markdown artifact at `.specify/memory/glossary.md` — that anchors project vocabulary and corrects voice/dictated input errors (homophones, easily-confused words). The glossary is **initialized at instruction generation**, **referenced ambiently** by every `/speckit.*` command (via the Documentation Map in the generated `.specify/instructions.md`, exactly like the constitution), **progressively enriched** at workflow checkpoints, and **conflict-checked** with mandatory user confirmation before any conflicting write. Manual user edits are always authoritative.
+Introduce a single project-wide glossary (词汇表) — a human-readable, user-editable Markdown artifact at `.specify/glossary.md` — that anchors project vocabulary and corrects voice/dictated input errors (homophones, easily-confused words). The glossary is **initialized at instruction generation**, **referenced ambiently** by every `/speckit.*` command (via the Documentation Map in the generated `.specify/instructions.md`, exactly like the constitution), **progressively enriched** at workflow checkpoints, and **conflict-checked** with mandatory user confirmation before any conflicting write. Manual user edits are always authoritative.
 
 Consistent with Principle IX (Framework Scope Discipline), this is a **documentation/prompt-framework** capability, not a runtime service: the term-correction and conflict-*judgment* are prompt instructions interpreted by the AI agent; a small, dependency-free `glossary-utils.py` engine (mirroring `feedback-utils.py` / `history-utils.py` / `memory-utils.py`) provides deterministic file operations (init-from-template, list, append, structural validation) so programmatic and manual edits coexist safely.
 
@@ -14,7 +14,7 @@ Consistent with Principle IX (Framework Scope Discipline), this is a **documenta
 
 **Language/Version**: Python `>=3.8` (engine `glossary-utils.py`, matching project baseline); Markdown for the glossary artifact, templates, and shared-workflow protocol; Bash for the instruction-generation hook.  
 **Primary Dependencies**: Python standard library only — **no new runtime dependencies** (same discipline as the existing `*-utils.py` engines).  
-**Storage**: Files. One project-wide artifact `.specify/memory/glossary.md` (canonical), seeded from `templates/glossary-template.md` ↔ `.specify/templates/glossary-template.md`.  
+**Storage**: Files. One project-wide artifact `.specify/glossary.md` (canonical), seeded from `templates/glossary-template.md` ↔ `.specify/templates/glossary-template.md`.  
 **Testing**: `pytest` with existing `contract` / `unit` markers; contract test verifies template presence, glossary structure, Documentation-Map wiring, and non-destructive re-init (pattern: `tests/contract/test_agent_skill_enablement.py`); unit tests cover `glossary-utils.py` file ops.  
 **Target Platform**: Repo-local CLI tooling (cross-platform: Bash + Python), consumed by all supported AI agents.  
 **Project Type**: single — code generator / framework (templates/, scripts/, src/specify_cli/).  
@@ -26,7 +26,7 @@ Consistent with Principle IX (Framework Scope Discipline), this is a **documenta
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -39,7 +39,7 @@ Consistent with Principle IX (Framework Scope Discipline), this is a **documenta
 | VII | Specification-Plan-Task-Implementation Workflow | ✅ Pass | Following spec→plan→(tasks)→implement; Feature Index re-evaluated this phase; status advanced Draft→Planned (not Implemented). |
 | VIII | Code as the Single Source of Truth | ✅ Pass | `glossary-utils.py` is authoritative for file operations; `glossary.md` is a data artifact; no doc-vs-code drift introduced. |
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | Glossary = editable Markdown + prompt protocol + small file-mgmt helper. Correction & conflict-judgment are PROMPT INSTRUCTIONS, not a runtime NLP/homophone service. Directly upholds the No-DFX standard. |
-| X | Documentation Naming & Location Conventions | ✅ Pass | `glossary.md` (lowercase kebab) placed semantically: `.specify/memory/glossary.md` (project memory) and `shared/workflow/glossary.md` (the glossary protocol of the workflow); template `glossary-template.md`. |
+| X | Documentation Naming & Location Conventions | ✅ Pass | `glossary.md` (lowercase kebab) placed semantically: `.specify/glossary.md` (project memory) and `shared/workflow/glossary.md` (the glossary protocol of the workflow); template `glossary-template.md`. |
 
 **Gates Status**: ✅ All gates pass — Principle IV is a justified Partial (template-heavy feature per Principle VII), recorded in Complexity Tracking; no unjustified violations.
 
@@ -56,7 +56,7 @@ Consistent with Principle IX (Framework Scope Discipline), this is a **documenta
 ├── data-model.md        # Phase 1 output (this command)
 ├── quickstart.md        # Phase 1 output (this command)
 ├── contracts/           # Phase 1 output (this command)
-│   ├── glossary-file-format.md      # Structure/columns of .specify/memory/glossary.md
+│   ├── glossary-file-format.md      # Structure/columns of .specify/glossary.md
 │   ├── glossary-utils-cli.md        # glossary-utils.py action contract
 │   ├── instruction-init.md          # Init-at-instruction-generation contract
 │   └── glossary-protocol.md         # Ambient correction/enrichment/conflict protocol
@@ -75,15 +75,15 @@ templates/                          # + glossary-template.md (canonical glossary
 shared/workflow/                    # + glossary.md (ambient correction/enrichment/conflict protocol)
 .specify/shared/workflow/           # + glossary.md (mirror)
 scripts/python/                     # + glossary-utils.py (dependency-free file-mgmt engine)
-scripts/bash/                       # generate-instructions.sh — hook: seed .specify/memory/glossary.md if absent (non-destructive)
-templates/instructions-template.md  # + Documentation Map row → .specify/memory/glossary.md (makes glossary ambient)
+scripts/bash/                       # generate-instructions.sh — hook: seed .specify/glossary.md if absent (non-destructive)
+templates/instructions-template.md  # + Documentation Map row → .specify/glossary.md (makes glossary ambient)
 templates/commands/                 # + `## Glossary` reference step on requirements/plan/tasks/implement (cite shared protocol)
 tests/contract/                     # + test_glossary_mechanism.py (template/structure/wiring/non-destructive re-init)
 tests/unit/                         # + glossary-utils.py file-op unit tests
-.specify/memory/glossary.md         # RUNTIME ARTIFACT — created at instruction generation, not committed as source
+.specify/glossary.md         # RUNTIME ARTIFACT — created at instruction generation, not committed as source
 ```
 
-**Structure Decision**: This spec extends the existing **code-generator / framework** layout. It adds one new template (`glossary-template.md`, dual-written to `.specify/templates/`), one new shared-workflow protocol doc (`shared/workflow/glossary.md`, mirrored), one new Python engine (`scripts/python/glossary-utils.py`), and weaves references into `generate-instructions.sh`, `instructions-template.md` (Documentation Map), and the four workflow command templates (a `## Glossary` step, modeled on the existing `## Feedback` step). No new top-level directory is introduced. The glossary itself (`.specify/memory/glossary.md`) is a generated per-project runtime artifact that lives beside `constitution.md` and `features.md`.
+**Structure Decision**: This spec extends the existing **code-generator / framework** layout. It adds one new template (`glossary-template.md`, dual-written to `.specify/templates/`), one new shared-workflow protocol doc (`shared/workflow/glossary.md`, mirrored), one new Python engine (`scripts/python/glossary-utils.py`), and weaves references into `generate-instructions.sh`, `instructions-template.md` (Documentation Map), and the four workflow command templates (a `## Glossary` step, modeled on the existing `## Feedback` step). No new top-level directory is introduced. The glossary itself (`.specify/glossary.md`) is a generated per-project runtime artifact that lives beside `constitution.md` and `features.md`.
 
 ## Complexity Tracking
 
@@ -93,11 +93,11 @@ tests/unit/                         # + glossary-utils.py file-op unit tests
 
 ## Phase 0: Research Review (inlined)
 
-**Decision 1 — Artifact location & form.** Single Markdown file `.specify/memory/glossary.md`, beside `constitution.md`/`features.md`. Rationale: matches the canonical project-memory pattern (human-readable, git-diffable, directly editable → satisfies FR-010/FR-012); one-per-project satisfies FR-014 (clarified). Rejected: YAML/JSON (worse for manual editing, Principle X/IX) and per-feature glossaries (rejected in clarify).
+**Decision 1 — Artifact location & form.** Single Markdown file `.specify/glossary.md`, beside `constitution.md`/`features.md`. Rationale: matches the canonical project-memory pattern (human-readable, git-diffable, directly editable → satisfies FR-010/FR-012); one-per-project satisfies FR-014 (clarified). Rejected: YAML/JSON (worse for manual editing, Principle X/IX) and per-feature glossaries (rejected in clarify).
 
-**Decision 2 — Ambient availability.** Add a Documentation Map row to `instructions-template.md` pointing at `.specify/memory/glossary.md`. Because `generate-instructions.sh` renders `.specify/instructions.md` and symlinks it to CLAUDE.md/QWEN.md/QODER.md/AGENTS.md/copilot-instructions.md, every supported agent then loads the glossary as ambient context (same mechanism that makes the constitution ambient) → satisfies FR-015 without touching each command's runtime.
+**Decision 2 — Ambient availability.** Add a Documentation Map row to `instructions-template.md` pointing at `.specify/glossary.md`. Because `generate-instructions.sh` renders `.specify/instructions.md` and symlinks it to CLAUDE.md/QWEN.md/QODER.md/AGENTS.md/copilot-instructions.md, every supported agent then loads the glossary as ambient context (same mechanism that makes the constitution ambient) → satisfies FR-015 without touching each command's runtime.
 
-**Decision 3 — Initialization hook.** Extend `generate-instructions.sh` to create `.specify/memory/glossary.md` from `templates/glossary-template.md` **only if absent**, preserving any existing file (non-destructive, mirroring its existing `## Project Overview` preservation) → satisfies FR-001/FR-013. Seeding of observed domain terms is a prompt step in the instructions command (AI reads docs/constitution/feature names).
+**Decision 3 — Initialization hook.** Extend `generate-instructions.sh` to create `.specify/glossary.md` from `templates/glossary-template.md` **only if absent**, preserving any existing file (non-destructive, mirroring its existing `## Project Overview` preservation) → satisfies FR-001/FR-013. Seeding of observed domain terms is a prompt step in the instructions command (AI reads docs/constitution/feature names).
 
 **Decision 4 — Correction / enrichment / conflict protocol.** A shared doc `shared/workflow/glossary.md` (mirrored to `.specify/shared/workflow/`) defines: variant→canonical anchoring for voice input (FR-005), visible/traceable corrections (FR-006), defer-on-ambiguity (FR-007), checkpoint-based term proposals (FR-004), conflict detection + mandatory user confirmation (FR-008/FR-009), and user-precedence (FR-011). Workflow command templates gain a lightweight `## Glossary` reference (pattern: existing `## Feedback` step) citing this doc — no logic duplicated per command.
 

@@ -9,7 +9,7 @@
 | 字段 | 类型 | 约束 |
 |------|------|------|
 | runId | string | 格式 `ev-<YYYYMMDD>-<HHMMSS>-<target-slug>`;目录名即 runId |
-| 目录 | path | `.specify/memory/evidence/<run-id>/` |
+| 目录 | path | `.specify/evidence/<run-id>/` |
 | 内容 | files | `findings.json`(必)+ `manifest.json`(必)+ `lanes/<lane>.json`(每条实际执行的泳道一份) |
 
 生命周期:创建后只读(不可变);无删除动作(治理走 feedback package 排除 + 未来清理策略,本 spec 不建清理)。
@@ -52,7 +52,7 @@
 | project | Node:`core-change-watch/*.mjs`(project-profile、git-history-profile、evidence-pack;可选 dependency-governance) | 仓库结构与 git 历史 |
 | assets | Node:`coding-agent-practices/asset-baseline.mjs`(lint/inventory/integrity 三信封) | 已配置资产 |
 | runs | Python 原生 | `.specify/teams/<slug>/{runs/*.md, STATE.md, run-log.jsonl}` |
-| feedback | Python 原生 | `.specify/memory/feedback/{index.json, *.md}` |
+| feedback | Python 原生 | `.specify/feedback/{index.json, *.md}` |
 
 泳道状态(manifest 与 findings.lanes 共用):[[STR-008]] `available` / [[STR-009]] `partial` / [[STR-010]] `unavailable`。附加字段按泳道:runs → `teamsScanned`;feedback → `entries`。降级规则:单泳道失败标注后继续(FR-005),禁止整束失败。
 
@@ -73,11 +73,11 @@
 
 ## E7. 存储索引(index.json)
 
-`.specify/memory/evidence/index.json`,仿 feedback index:`{store:"evidence", updated, entries:[{runId, target, created, lanesSummary, file}]}`。由 collect 追加、list/latest 消费;reindex 语义暂不提供(目录即真相,索引损坏可重建——实现为 collect 时全量重扫兜底)。
+`.specify/evidence/index.json`,仿 feedback index:`{store:"evidence", updated, entries:[{runId, target, created, lanesSummary, file}]}`。由 collect 追加、list/latest 消费;reindex 语义暂不提供(目录即真相,索引损坏可重建——实现为 collect 时全量重扫兜底)。
 
 ## E8. 干预台账(intervention.json)
 
-improve 消费层产物,落 `.specify/memory/evidence/<baseline-run-id>/intervention.json`(附着于基线运行):
+improve 消费层产物,落 `.specify/evidence/<baseline-run-id>/intervention.json`(附着于基线运行):
 
 | 字段 | 类型 | 约束 |
 |------|------|------|

@@ -9,8 +9,8 @@
 
 | Dimension | Mapping |
 |-----------|---------|
-| Feature row | `.specify/memory/features.md` row `064` (Draft → Planned at this plan) |
-| Feature detail | `.specify/memory/features/064.md` (Latest Review / Key Changes / Implementation Notes already seeded by requirements+clarify; plan appends the design decision pointer) |
+| Feature row | `.specify/features.md` row `064` (Draft → Planned at this plan) |
+| Feature detail | `.specify/features/064-subagent-concurrency.md` (Latest Review / Key Changes / Implementation Notes already seeded by requirements+clarify; plan appends the design decision pointer) |
 | Related features | 058 (loop U0–U6, state spine, sentinels, watcher verdict/exit codes — referenced, not redefined); 061 (`CAPABILITY_MATRIX` — dispatch eligibility owner); 063 (in-flight; CLI-profile provisional scope adjudicated into 064, stream-json/nohup retained there as dependency) |
 
 ## 2. Delivered Surface (planned)

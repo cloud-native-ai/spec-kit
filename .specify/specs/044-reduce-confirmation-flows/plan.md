@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.9.x, 13 principles):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.9.x, 13 principles):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -39,7 +39,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | 纯 prompt/文档 + 一个确定性 stdlib 扫描脚本;无运行时调度、无新存储、无新依赖 |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 新文档落 shared/guidelines/(与 token-efficiency、task-complexity-rubric 同类),小写路径语义名,不触碰保留文件名 |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 本仓以框架作者帽编辑 templates/、skills/、shared/ 源侧(机制侧修复,传播到全部客户项目);本计划自身走本框架 SDD 流程(自举);Loop A 反馈链不变仅非阻塞化 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 门控扫描能力经查 `.specify/memory/tools/` 与 scripts/python/ 无既有 Tool(gate-check.py 为写入门禁判定,非门控盘点),新脚本为预期产出;镜像/副本传播复用 sync-mirrors.py / regen-command-copies.py |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 门控扫描能力经查 `.specify/tools/` 与 scripts/python/ 无既有 Tool(gate-check.py 为写入门禁判定,非门控盘点),新脚本为预期产出;镜像/副本传播复用 sync-mirrors.py / regen-command-copies.py |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 本需求即 harness 改进:削减 Agent Work Loop 中的无效停等(确认打断),feedforward 侧以判据文档约束未来流程 |
 
 **Gates Status**: ✅ All gates pass(无 Fail / Partial,无需 Complexity Tracking)

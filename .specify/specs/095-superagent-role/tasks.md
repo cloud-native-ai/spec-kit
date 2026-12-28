@@ -2,7 +2,7 @@
 
 **Requirement ID**: 095
 **Requirement Key**: 095-superagent-role
-**Related Feature**: Feature 095 Super Agent Role（相对逻辑角色：定义、协议与 harness 落点）— `.specify/features.md` row `Planned`（tasks 阶段只维护 `Planned`，不改状态）
+**Related Feature**: Feature 095 Super Agent Role（相对逻辑角色：定义、协议与 harness 落点）— `.specify/features.md` row `Ready for Review`（plan/tasks 阶段历史值 `Planned`；review 后两载体迁移）
 **Input**: Design documents from `.specify/specs/095-superagent-role/`
 **Prerequisites**: `plan.md`（required）、`requirements.md`（required，US1–US5）、`data-model.md`、`contracts/`（4 files）、`quickstart.md`、`feature-ref.md` — 全部在盘并已通过 plan 门禁（HEAD `2c8da54c0`）
 
@@ -24,7 +24,7 @@
 - DoD-8: 受影响的既有测试逐条处置为 `rewrite` / `keep` / `remove` 并记入 `verification.md`；`test_i13` 的 7→8 行数更新与其触发行同一次提交；无断言静默失效（FR-036）
 - DoD-9: 无 `[ ]` / `[>]` 行残留；`[~]` 行带理由并列入 `verification.md` 的 `deferred_tasks=`；本特性不 push
 
-**DoD Status**: done (all DoD rows verified in `verification.md`)
+**DoD Status**: green (all DoD rows verified in `verification.md`)
 
 ## Completion Gate
 

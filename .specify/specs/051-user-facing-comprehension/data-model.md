@@ -133,7 +133,7 @@ FR-006 列举的 4 条:① 存在用户视角途径时的引擎/脚本/函数内
 
 ## E7 宪章原则导出(Constitution Principle Export)
 
-**物化位置**: `templates/constitution-template.md`(2 条新原则)+ `templates/commands/constitution.md` 的 `MUST include` 清单(2 条新条目)+ `.specify/memory/constitution.md`(1 条新原则)  
+**物化位置**: `templates/constitution-template.md`(2 条新原则)+ `templates/commands/constitution.md` 的 `MUST include` 清单(2 条新条目)+ `.specify/constitution.md`(1 条新原则)  
 **基数**: 模板 11 → **13**;活动宪章 14 → **15**
 
 | 字段 | 形态 | 约束 |
@@ -177,7 +177,7 @@ FR-006 列举的 4 条:① 存在用户视角途径时的引擎/脚本/函数内
 
 ## E9 可理解性观察条目(Comprehension Observation Entry)
 
-**物化位置**: 既有 `.specify/memory/feedback/` 存储,经**未修改**的 `feedback-utils.py` 写入  
+**物化位置**: 既有 `.specify/feedback/` 存储,经**未修改**的 `feedback-utils.py` 写入  
 **基数**: 0…n(干净运行为 0)
 
 | 字段 | 形态 | 约束 |

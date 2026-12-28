@@ -3,8 +3,8 @@
 **Date**: 2026-09-17  
 **Requirement**: `.specify/specs/051-user-facing-comprehension/requirements.md`(`051-user-facing-comprehension`)  
 **Bound Feature**: **051 — 面向用户可理解性纪律(User-Facing Comprehension)**  
-**Feature Detail**: `.specify/memory/features/051.md`  
-**Index Row**: `.specify/memory/features.md`(Total Features 50 → **51**,手工编辑)
+**Feature Detail**: `.specify/features/051-user-facing-comprehension.md`  
+**Index Row**: `.specify/features.md`(Total Features 50 → **51**,手工编辑)
 
 ---
 
@@ -12,7 +12,7 @@
 
 `/speckit.clarify` Mode A 于 2026-09-17 裁定**新建 Feature 051**,不绑定既有 Feature。依据 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 的同胞吸收启发式,逐个核验 **8 个候选**后结论是无既有 Feature 拥有本能力。决定性先例是 **032 Task Complexity Rubric** 与 **040 Token Efficiency Discipline**——两者与本 Feature 形状完全相同(`shared/guidelines/` 纪律文档 + 指令模板常驻章节 + 契约测试守卫),都各自成为独立 Feature 而非绑到投递载体(008 Instructions Command),确立"以指令段形式嵌入是**投递事实、不是归属事实**"。
 
-完整的 8 候选核验表见规格 `## Related Feature`;8 个候选以**消费关系**(交叉引用)记入 `.specify/memory/features/051.md` § 交叉引用,不构成归属。反向交叉引用已写入 `.specify/memory/features/040.md`(最接近的结构先例)。
+完整的 8 候选核验表见规格 `## Related Feature`;8 个候选以**消费关系**(交叉引用)记入 `.specify/features/051-user-facing-comprehension.md` § 交叉引用,不构成归属。反向交叉引用已写入 `.specify/features/040-token-efficiency-discipline.md`(最接近的结构先例)。
 
 **状态**: `Draft → **Planned**`(本命令拥有该转移,依 `.specify/templates/feature-details-template.md` § Canonical Status State Machine)。`/speckit.plan` MUST NOT 落 `Implemented`——那由 `/speckit.implement` 拥有。
 
@@ -105,7 +105,7 @@
 | 圈 | 落地物 | 数量 |
 |---|---|---|
 | 规范圈 | `shared/guidelines/user-facing-comprehension.md`(新)+ 8 个规则真源文件各加 1 行指针 + 3 处内容搬家 | 1 新 / 8 改 / 3 搬家 |
-| 投递圈 | `templates/instructions-template.md` 新章节(17→18)、`templates/constitution-template.md` 两原则(11→13)、`templates/commands/{clarify,interview,constitution}.md`、`.specify/memory/constitution.md`(14→15,1.11.0→1.12.0) | 6 改 |
+| 投递圈 | `templates/instructions-template.md` 新章节(17→18)、`templates/constitution-template.md` 两原则(11→13)、`templates/commands/{clarify,interview,constitution}.md`、`.specify/constitution.md`(14→15,1.11.0→1.12.0) | 6 改 |
 | 守卫圈 | `contracts/` 5 份(条款编号区间以各文件头部声明为准;跨文件总数 MUST 派生而非手写,派生方式见 `plan.md` § Phase 1 摘要)、`tests/contract/` 4 新 + 1 扩展 | 5 + 5 |
 | 文档空间 | `docs/reference/` 3 处手写复述收敛(`docs/public/**` 由 Hugo 重建,不手改) | 3 改 |
 | **零改动** | `src/specify_cli/`、`scripts/`(含 `scan-confirmation-gates.py`、`generate-instructions.sh`)、`templates/plan-template.md`、4 棵按工具树(仅再生) | 0 |

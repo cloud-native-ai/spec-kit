@@ -9,7 +9,7 @@
 | # | 实体 | 层 | 承载制品 | 本特性变更 |
 |---|------|-----|----------|------------|
 | E1 | Humanize 命令模板 | Template | `templates/commands/humanize.md`（源）→ 4 个按工具副本目录（生成面） | 新增 |
-| E2 | Humanize 执行技能 | Skill | `skills/external/humanize-conclusion/SKILL.md`（源）→ `.specify/skills/humanize/`（镜像） | 新增 |
+| E2 | Humanize 执行技能 | Skill | `skills/external/humanize-conclusion/SKILL.md`（源）→ `.specify/skills/humanize-conclusion/`（镜像） | 新增 |
 | E3 | Humanize Request（改写请求） | 运行时概念 | 技能执行期的输入契约（不落盘） | 语义新增（FR-014..FR-021 字段面） |
 | E4 | Source Content（源内容） | 运行时概念 | 同上 | 语义新增（FR-019、FR-008 字段面） |
 | E5 | Humanized Result（改写结果） | 运行时概念 | 会话返回或显式输出路径 | 语义新增（FR-012、FR-021、FR-022 字段面） |
@@ -27,7 +27,7 @@
 | 命令身份 | `[[STR-001]]`（`/speckit.humanize`） | FR-001 |
 | `## User Input` | `$ARGUMENTS` 接线 + User Input Protocol 引用；声明输入形态与调用语法（内联内容 / 文件路径 / 可选语气·受众·输出路径；选项集 [[STR-004]]、`--` 终止选项解析、文件/内联输入判定按 FR-018） | FR-001、FR-018 |
 | `## Glossary` | 术语锚定引用（既有命令同型） | 命令模板惯例 |
-| Delegation 节 | 委派恰好一个技能（runtime path `.specify/skills/humanize/SKILL.md`）；真源引用不复述 | FR-024 |
+| Delegation 节 | 委派恰好一个技能（runtime path `.specify/skills/humanize-conclusion/SKILL.md`）；真源引用不复述 | FR-024 |
 | `## Handoffs` | Before/After 说明（humanize 无强制前置；After 建议按内容去向自定） | 命令模板惯例 |
 | 分类面 | **Simple**（027 分类规则 (a)(b)(c) 逐条不命中）→ 无 `## Wrap-up`、无 probe 单元；分类表须有本命令行 | FR-025、C-1/C-9 |
 
@@ -45,13 +45,13 @@
 |---------|-----------|----------|
 | frontmatter `name` | `humanize` | 技能命名惯例（目录名一致） |
 | frontmatter `classification` | `external` | clarify 2026-10-19 裁决（词汇表判据复核通过，维持） |
-| frontmatter `skill_id` | `<SKILL:.specify/skills/humanize/SKILL.md>`（external 平铺镜像形态） | 镜像模型：`skills/external` ↔ `.specify/skills` 平铺对 |
+| frontmatter `skill_id` | `<SKILL:.specify/skills/humanize-conclusion/SKILL.md>`（external 平铺镜像形态） | 镜像模型：`skills/external` ↔ `.specify/skills` 平铺对 |
 | `description` | 能力描述 + 触发词（host 侧可检索） | 技能惯例 |
 | 正文 | 四维度改写工作流、输入解析与拒收规则、文件安全默认、语气集合与缺省、保真底线与冲突出口、检测器诚实措辞、Wrap-up 编译面（unit-id `skill:humanize`） | FR-002..FR-023、FR-027 |
 
 **校验规则**:
 - V-E2-1: frontmatter `classification: external` 且 `skill_id` 指向平铺镜像路径；技能正文对 spec-kit 内部制品（specs/templates/引擎脚本）的**功能依赖**为零（引用 spec-kit 通用工作流文档不属于功能依赖——057 C-34 先例：自足可加载，离开本仓 ambient 指令的宿主仅读技能体即可执行改写）。
-- V-E2-2: 镜像对 `skills/external/humanize/` ↔ `.specify/skills/humanize/` 字节一致（sync-mirrors 对，零 NEW drift）。
+- V-E2-2: 镜像对 `skills/external/humanize-conclusion/` ↔ `.specify/skills/humanize-conclusion/` 字节一致（sync-mirrors 对，零 NEW drift）。
 - V-E2-3: 技能体含全部四维度的可执行指令与保真底线（FR-002..FR-007 在技能侧各有落点）；检测器相关措辞满足 SC-009（零通过保证/规避声明；每处提及带不承诺表述）。
 - V-E2-4: 拒收与报告面（FR-017、FR-018、FR-019、FR-021）在技能体有明确处置指令，不留「由 agent 自行判断」的空白。
 

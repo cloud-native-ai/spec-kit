@@ -2,7 +2,7 @@
 
 **Requirement ID**: 030
 **Requirement Key**: 030-summarize-project
-**Related Feature**: 013 Skills Command (from .specify/memory/features.md)
+**Related Feature**: 013 Skills Command (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/030-summarize-project/`
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/visual-reporting-skills.openapi.yaml, quickstart.md, feature-ref.md
 
@@ -16,9 +16,9 @@
 - DoD-2: Both skill packages structurally complete per contract: `skills/internal/summarize-project/` (SKILL.md five-step workflow + references/reporting-playbook.md, no scripts/ dir) and `skills/analysis-project/` (four injection points + references/uml-visualization-guide.md)
 - DoD-3: Mirrors byte-equivalent (`.specify/skills/internal/summarize-project/`, `.specify/skills/analysis-project/`), skills registry in `.specify/instructions.md` updated, skill count references refreshed
 - DoD-4: Dry-run verifications recorded in `verification.md` with a status row for every SC-001…SC-007; deferred tasks (if any) registered as `[~]` with reasons
-- DoD-5: Feature 013 detail (`.specify/memory/features/013.md`) and index updated; canonical `## Feedback` records written for touched skills
+- DoD-5: Feature 013 detail (`.specify/features/013-skills-command.md`) and index updated; canonical `## Feedback` records written for touched skills
 
-**DoD Status**: pending
+**DoD Status**: green-with-void (2026-12-28 reconciliation: delivery evidence recorded in `verification.md` — 37 `[X]`, one `[~]` T026A deferred with reason; DoD-4 satisfied. Void rows are DoD-1/DoD-2/DoD-3 naming `tests/contract/test_analysis_project_uml_assets.py` and `skills/analysis-project/`, which were renamed/retired after delivery by commit `1d98c853b` and later skill consolidation; current-tree measurements: those paths are absent, `tests/contract/test_summarize_project_prompt_assets.py` passes 53/53, and the `skills/internal/summarize-project` mirror is byte-equivalent excluding `__pycache__`).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -165,7 +165,7 @@
 - [X] T031 Run the full contract suite `python -m pytest tests/contract -q` → zero regressions beyond the two new files — 52F/440P vs stash-verified baseline 53F/403P = 0 new failures, 13 pre-existing errors unchanged
 - [X] T032 Run quickstart.md end-to-end validation: every step (Red-Green order, registry, mirror diffs, dry runs) matches the shipped artifacts — validated by executing the documented steps verbatim during Phases 3–6
 - [X] T033 Final mirror byte-equivalence sweep for both packages: `diff -r skills/internal/summarize-project .specify/skills/internal/summarize-project` and `diff -r skills/analysis-project .specify/skills/analysis-project` — both byte-equivalent
-- [X] T034 Complete `verification.md` with a status row per SC-001…SC-007 (including dry-run evidence T014A/T018A/T026A/T029A) and register any deferred tasks; update `.specify/memory/features/013.md` Key Changes and `.specify/memory/features.md` Last Updated per the Feature Integration Protocol — verification.md written (SC-001/003/004/007 pass, SC-002 partial, SC-005/006 deferred, deferred_tasks=T026A); features/013.md Key Changes #31 added
+- [X] T034 Complete `verification.md` with a status row per SC-001…SC-007 (including dry-run evidence T014A/T018A/T026A/T029A) and register any deferred tasks; update `.specify/features/013-skills-command.md` Key Changes and `.specify/features.md` Last Updated per the Feature Integration Protocol — verification.md written (SC-001/003/004/007 pass, SC-002 partial, SC-005/006 deferred, deferred_tasks=T026A); features/013.md Key Changes #31 added
 
 ---
 

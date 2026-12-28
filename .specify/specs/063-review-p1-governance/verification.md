@@ -427,7 +427,7 @@ batch (`compile-embeds --check` → 74 units zero drift, no write needed; `regen
   add-the-missing-row remedy 062's commit 92037f07 applied for `skill:humanize`;
   one consistent reading, local and reversible, disclosed here. No other
   `--reconcile` surface was touched.
-- Backlog flip (same commit as the recompile evidence): `.specify/memory/feedback/
+- Backlog flip (same commit as the recompile evidence): `.specify/feedback/
   backlog.md` line 89 (2026-10-15 introspection F-01, route direct-fix) flipped
   `open(...)` → `closed(063 C-20..C-25 落位: ... --check 零漂移 ok:true units:74
   structural:0 drift:0, --reconcile ok:true 116 objects/74 embeds; 证据 ... § US3/T028
@@ -603,8 +603,8 @@ Re-validated against the current tree 2026-10-20, after all 50 upstream tasks cl
 
 Pre-Status-Flip Gate (feature-integration.md): `[~]` rows = 0; SC status rows 14/14
 complete; `deferred_tasks=` empty; DoD Status line annotated with the one void row.
-Feature 063 flipped **Planned → Implemented** in `.specify/memory/features.md` (row
-71) + `.specify/memory/features/063.md` (Status line + dated entry), this same commit.
+Feature 063 flipped **Planned → Implemented** in `.specify/features.md` (row
+71) + `.specify/features/063-review-p1-governance.md` (Status line + dated entry), this same commit.
 
 # -- Free-form notes --
 

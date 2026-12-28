@@ -8,8 +8,8 @@
 |-------|-------|
 | Feature ID | **Feature 068** |
 | Name | 执行量化数据反馈回传与汇总（Exec-Quant Feedback Channel） |
-| Registry row | `.specify/memory/features.md`（068 行，本阶段 Draft → Planned） |
-| Detail file | `.specify/memory/features/068.md` |
+| Registry row | `.specify/features.md`（068 行，本阶段 Draft → Planned） |
+| Detail file | `.specify/features/068-exec-quant-feedback-channel.md` |
 | Spec path | `.specify/specs/068-exec-quant-feedback-channel/requirements.md`（unchanged） |
 | Related | **059** — 前序与被修订对象（FR-011 仅打包腿修订）；零改写 059 制品 |
 

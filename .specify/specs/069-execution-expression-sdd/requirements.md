@@ -34,7 +34,7 @@
 
 - **流程单元规模**：命令模板 `templates/commands/*.md` 共 27 个（`ls | wc -l`）；技能目录 `skills/external` 14 个 + `skills/internal` 37 个（同法实测）。台账全覆盖的对象即这两类单元；计数以运行时探测为准，不在本文件固定。
 - **概念所有者检索**：`shared/definitions/` 现有 10 份定义文档（agent / contract-clause / derivation / dogfooding / framework-map / goal / probe / self-improvement / subagent / tool），其中**没有**「执行/表达」与「同构」条目。按 `create-requirements` § 5.5，二者属**新概念**：本文件固定其必需语义与验收，真正的所有者须由实现阶段新建并声明（本文件不是所有者）。
-- **保留标识符检索**：字面 `expression` 与 `flow_class` 在全仓零占用；字面 `execution` 无枚举取值占用（仅作为 `.specify/agents/execution/` 目录名与 `execution-config.py` 文件名出现）。但 `execution` **语义上**与既有 **Agent Execution**（Agent 三层分类法第三层，见 `.specify/memory/glossary.md` 与 `shared/definitions/agent-definitions.md`）同词异义——按 glossary § 3 属同词异义冲突，MUST 在所有者条目与词汇表中显式消歧，机器侧以带命名空间的键承载——clarify 已定键名为 `flow_class`（FR-036）；消歧义务本就归本特性，不由 plan 决定。
+- **保留标识符检索**：字面 `expression` 与 `flow_class` 在全仓零占用；字面 `execution` 无枚举取值占用（仅作为 `.specify/agents/execution/` 目录名与 `execution-config.py` 文件名出现）。但 `execution` **语义上**与既有 **Agent Execution**（Agent 三层分类法第三层，见 `.specify/glossary.md` 与 `shared/definitions/agent-definitions.md`）同词异义——按 glossary § 3 属同词异义冲突，MUST 在所有者条目与词汇表中显式消歧，机器侧以带命名空间的键承载——clarify 已定键名为 `flow_class`（FR-036）；消歧义务本就归本特性，不由 plan 决定。
 - **门禁读取点差异**：`humanize` 无 wrap-up 面，说明表达类流程的类别读取不能只挂在 wrap-up 上；读取点必须在命令主干流程内也可达（据此提出 FR-015）。
 - **既有前序规格**：062（humanize，表达类首个实现）与 068（执行量化反馈通道）已在 `features.md` 注册；067（循环效率加固）的规格在 `.specify/specs/067-loop-efficiency-hardening/` 实存，但 `features.md` 无其登记行、`features/067.md` 也不存在——这是既有的登记缺口，不在本特性修复范围内（本特性不借机回填他特性的注册）。三者本文件只引用，不改写。
 - **文档型特性的实测样本（kangaroo-xuanji Feature 001，as-of 2026-10-24 评审报告）**：14 篇架构文档、5 张 PlantUML 图、75 个组件行、51 条交互边、3 条旅程、6 类存储、58 条数据流；review 结论 P0=0 / P1=10 / P2=5。评审时间线（该项目（kangaroo-xuanji）规格目录内的 `specs/001-arch-redesign/review.md` § 1）显示 requirements 15:41 → analyze 18:38（约 177 分钟墙钟）、P0–P6 实现 20:10 → 21:18（约 68 分钟，P7 在次日）。输入侧简报给出的 187 / 78 分钟与此有约 10 分钟的口径差（提交时间戳与阶段边界取法不同）；本文件**只采用评审时间线**，并只把「门禁链在有效计算中占比很高」作为定性动机（输入侧估计约 70%，本次未复测），不引用其绝对值作为基线。
@@ -199,7 +199,7 @@
 
 #### G. 分类落地与度量口径（US1 / US2 / US4；clarify 2026-10-24 裁定）
 
-- **FR-036**: 分类所有者 MUST 是 `shared/definitions/` 下按既有 `<域>-definitions.md` 命名惯例新建的一份定义文档（clarify 裁定：`flow-class-definitions.md`），并在开篇声明自己拥有判据、两个取值、边界例、逐流程台账、类中立清单、同构映射与不可同构边界。机器可读的类别键 MUST 取带命名空间的 `flow_class`（[[STR-003]]），MUST NOT 以裸 `execution` 充当键名；与 Agent Execution 的同词异义 MUST 在所有者条目与 `.specify/memory/glossary.md` 两处显式消歧。
+- **FR-036**: 分类所有者 MUST 是 `shared/definitions/` 下按既有 `<域>-definitions.md` 命名惯例新建的一份定义文档（clarify 裁定：`flow-class-definitions.md`），并在开篇声明自己拥有判据、两个取值、边界例、逐流程台账、类中立清单、同构映射与不可同构边界。机器可读的类别键 MUST 取带命名空间的 `flow_class`（[[STR-003]]），MUST NOT 以裸 `execution` 充当键名；与 Agent Execution 的同词异义 MUST 在所有者条目与 `.specify/glossary.md` 两处显式消歧。
 - **FR-037**: 台账 MUST 是所有者文档内的一份声明式行集（每流程单元一行：单元标识、类别、依据判据、生效版本），MUST NOT 采用逐单元分散载体（命令模板元数据、技能 frontmatter）承载类别——分散载体即第二份副本。对账检查 MUST 解析该行集并与流程单元清单（命令模板与技能目录）比对，且 MUST 同时具备**反空真下限**（解析出的行数低于下限即判失败）与**覆盖率断言**（「零缺口因为表完整」MUST 可区分于「零缺口因为一行都没解析出来」）。
 - **FR-038**: 同一流程的两种 oracle 都必需时，其类别 MUST 取 `execution`（[[STR-001]]）并**叠加**表达类门禁，MUST NOT 择优、MUST NOT 取 `expression`（[[STR-002]]）后省略执行侧门禁；该判定 MUST 只依据主交付物的消费方与失败可见性（失败是否只有人读才能发现），MUST NOT 依据交付物数量比例或文件类型占比。
 - **FR-039**: FR-010 的「命令与其委托技能同类」MUST 由确定性检查核验：从命令模板中声明的委派技能路径解析出委托关系，再比对该技能在台账中的类别；MUST NOT 依赖人工维护的委托清单。类中立清单 MUST 封闭，其成员判据 MUST 是「交付物被两类流程共同消费且无类特定验收」；类中立 MUST NOT 免除任何门禁。
@@ -310,7 +310,7 @@
 
 ### Session 2026-10-24
 
-- Q: 执行/表达轴的定义、台账与边界例应归哪个唯一所有者，机器可读的类别键如何与既有 Agent Execution 消歧？ → A: 新建 `shared/definitions/flow-class-definitions.md`，遵循同目录 `<域>-definitions.md` 命名惯例（该目录现有 10 份文档实测无此主题，属 `create-requirements` § 5.5 的新概念）；该文档同时拥有判据、两个取值、边界例、逐流程台账与类中立清单。类别键取带命名空间的 `flow_class`（[[STR-003]]；全仓零占用实测），不以裸 `execution` 作键；同词异义在所有者条目与 `.specify/memory/glossary.md` 两处显式消歧。落 FR-036 与 STR-003。
+- Q: 执行/表达轴的定义、台账与边界例应归哪个唯一所有者，机器可读的类别键如何与既有 Agent Execution 消歧？ → A: 新建 `shared/definitions/flow-class-definitions.md`，遵循同目录 `<域>-definitions.md` 命名惯例（该目录现有 10 份文档实测无此主题，属 `create-requirements` § 5.5 的新概念）；该文档同时拥有判据、两个取值、边界例、逐流程台账与类中立清单。类别键取带命名空间的 `flow_class`（[[STR-003]]；全仓零占用实测），不以裸 `execution` 作键；同词异义在所有者条目与 `.specify/glossary.md` 两处显式消歧。落 FR-036 与 STR-003。
 - Q: 逐流程台账是手写、生成还是二者结合，如何同时满足「唯一 owner + 无第二副本」与「未分类缺口机械可报」？ → A: 所有者文档内的**手写声明式行集**为唯一载体；对账检查解析它并与 `templates/commands/*.md` + `skills/{internal,external}/*/` 清单比对，类别 MUST NOT 分散进命令模板元数据或技能 frontmatter（那等于每个单元一份副本，与 FR-015 的读点约束相抵）。检查 MUST 带反空真下限与覆盖率断言——形态照既有先例：`027` 的 `contracts/command-classification.md` 契约表 + `tests/contract/test_feedback_command_classification.py` 的 `MIN_COMMANDS` 下限与「表完整」vs「没解析出行」区分。登记成本由该检查变红兜底，不靠人工巡检。落 FR-037、SC-011。
 - Q: 同一流程两种验收 oracle 都必需时归哪一类？ → A: 归 `execution`（[[STR-001]]）并**叠加**表达类门禁，不择优、不得取 `expression`（[[STR-002]]）后省略执行侧门禁；判定只看主交付物的消费方与失败可见性。这是唯一确定性取法，否则同一单元会因判定者不同落到两侧（违反 FR-006 的可复现）。同步修订 Edge Cases 首条。落 FR-038、SC-012。
 - Q: 「命令与其委托技能同类」如何机械核验，类中立清单的成员判据是什么？ → A: 从命令模板声明的委派技能路径（`.specify/skills/<layer>/<name>/SKILL.md`）解析委托关系再比对台账类别，MUST NOT 依赖人工委托清单；类中立清单封闭，成员判据 = 交付物被两类流程共同消费且无类特定验收，且类中立不免除任何门禁。落 FR-039。

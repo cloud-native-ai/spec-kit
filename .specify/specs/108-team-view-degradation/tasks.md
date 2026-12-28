@@ -23,7 +23,7 @@
 - DoD-7: 无形态变更、无迁移——报告命名 owner（`skills/internal/create-team/SKILL.md` § Report contract）与 `team.md` schema 相对基线逐字节未变，既有团队零迁移，紧凑命名报告仍是运行报告。
 - DoD-8: `.specify/specs/108-team-view-degradation/test-evidence/verification-input.md`（crew 可写的收口输入）逐条记录 SC-001…SC-008 的状态、命令、值与证据指针；`final` 路径判据 SC-001…SC-004 记 `pass`，且一条 smoke 记录齐备（`smoke_command=`、`smoke_exit_code=0`、存在且非空的 `smoke_evidence_path=`）；`verification.md` 由 spec 侧从该输入派生，crew MUST NOT 直接写（handoff/team 禁止面）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

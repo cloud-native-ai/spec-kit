@@ -122,7 +122,8 @@ live_surface_roots:
     - .specify/anchoring/   # anchor definitions (anchor.md), excluding summary/
     - .specify/goals/       # action-level Goal definitions (goal.md), excluding summary/
     - .specify/features/    # live feature detail pages — see the recorded exclusion below
-    - .specify/memory/      # knowledge/tools/templates; session+feedback excluded
+    - .specify/knowledge/   # knowledge store; session+feedback excluded
+    - .specify/tools/       # tool definition records; templates covered by .specify/templates/
     - .specify/workflow/    # git workflow declaration
     - .claude/commands/     # generated per-tool copies
     - .github/prompts/

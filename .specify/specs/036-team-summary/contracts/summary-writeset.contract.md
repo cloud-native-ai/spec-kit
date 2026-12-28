@@ -12,7 +12,7 @@ During the summary step, writes are permitted ONLY to:
 | # | Path | Contents |
 |---|------|----------|
 | W-1 | `<delivery_dir>/` — `.specify/anchoring/<goal-slug>/` ([[STR-001]]) | `summary.md`, `assets/`, `data/` |
-| W-2 | `.specify/memory/feedback/` | Feedback entries recorded by the invoked skill |
+| W-2 | `.specify/feedback/` | Feedback entries recorded by the invoked skill |
 
 Any write outside W-1 and W-2 during the summary step is a violation.
 

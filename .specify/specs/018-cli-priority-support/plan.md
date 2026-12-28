@@ -27,7 +27,7 @@ This spec establishes a tiered AI tool support model within Spec Kit: five CLI t
 
 <!--
   ACTION REQUIRED for /speckit.plan:
-  Do NOT hard-code principle names here. Instead, read `.specify/memory/constitution.md`,
+  Do NOT hard-code principle names here. Instead, read `.specify/constitution.md`,
   enumerate every heading matching `### <roman-or-arabic-numeral>. <name>` (e.g.
   `### I. Template-First Architecture`, `### IV. Test-First Development`), and render
   ONE row in the table below per principle in the exact order they appear in the
@@ -40,12 +40,12 @@ This spec establishes a tiered AI tool support model within Spec Kit: five CLI t
   - Evidence (one-line citation pointing at the design artefact that demonstrates compliance)
 -->
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | All 17 FRs trace to requirements.md; plan maps each FR to design artifacts in data-model.md and contracts/ |
-| II | Feature-Centric Development | ✅ Pass | Spec bound to Feature 022 (AI Tools Support) in feature-index.md; key changes to be recorded in features/022.md |
+| II | Feature-Centric Development | ✅ Pass | Spec bound to Feature 022 (AI Tools Support) in `.specify/features.md`; key changes to be recorded in `.specify/features/022-ai-tools-support.md` |
 | III | Intent-Driven Development | ✅ Pass | Requirements focus on what (tool coverage, tier classification) and why (maximize CLI tool capabilities), not how |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | Plan includes contract tests for assistant profiles, tier classification, capability matrix audit; TDD ordering in tasks (tests before impl) |
 | V | AI Agent Integration Standards | ⚠ Partial — see Complexity Tracking | Current constitution lists 5 official agents without Codex CLI; FR-016 amends Principle V to add Codex CLI and tier classification. Pre-amendment state is a temporary violation with explicit remediation. |
@@ -88,9 +88,9 @@ tests/contract/             # Contract tests: assistant profiles, support surfac
 tests/integration/          # Integration tests: init, command coverage, multi-tool coexistence
 tests/unit/                 # Unit tests: support matrix, tier helpers, profile resolution
 docs/                       # User-facing docs: README, quickstart, usage, installation
-.specify/memory/constitution.md  # Constitution (needs Principle V amendment)
-.specify/memory/features/022.md  # Feature detail for AI Tools Support (needs key changes update)
-.specify/memory/features.md      # Feature index (Spec Path → 018-cli-priority-support/requirements.md)
+.specify/constitution.md  # Constitution (needs Principle V amendment)
+.specify/features/022-ai-tools-support.md  # Feature detail for AI Tools Support (needs key changes update)
+.specify/features.md      # Feature index (Spec Path → 018-cli-priority-support/requirements.md)
 ```
 
 **Structure Decision**: Extends existing single-module CLI application (`src/specify_cli/__init__.py`) by adding `codex` to `AGENT_CONFIG`, `_OFFICIAL_ASSISTANT_KEYS`, `_ASSISTANT_COMMAND_DIRS`, `_ASSISTANT_EXTENSIONS`, `_ASSISTANT_ARG_FORMATS`, and introducing a `_ASSISTANT_TIERS` mapping. No new top-level directories; `.codex/commands/` is created dynamically per-project during `specify init`. Test files follow existing naming conventions (`test_codex_init_contract.py`, `test_codex_support_surfaces.py`, `test_tier_classification.py`, etc.).

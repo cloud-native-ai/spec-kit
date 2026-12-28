@@ -15,7 +15,7 @@
 | `.specify/features.md` | dated |
 | `.specify/features/<ID>.md` | 混合（按 C-304 章节谓词） |
 | `.specify/glossary.md`、`.specify/instructions.md` | live |
-| `.specify/memory/**`、`.specify/history/**` | dated |
+| `.specify/**`、`.specify/history/**` | dated |
 | `shared/**`（框架源）、`.specify/shared/**`（镜像） | live（源与镜像各记一行，同批改写） |
 | `tests/**` | live（按 C-311 的构造行谓词） |
 | `.specify/state/**` | 运行期载体（按 C-309 单独处理，不计入 `references.rows[]`） |
@@ -44,7 +44,7 @@ F1 与 F2 同时可匹配时 MUST 取最长匹配 F1；F1 与 F3 同时可匹配
 
 **C-304** — 日期化载体名册与混合载体的章节谓词。
 
-「dated」载体恰为：每个分片的全部文件（移动后仍为 dated，字节不变）；`.specify/memory/**`；`.specify/history/**`；`.specify/features.md`；`.specify/features/<ID>.md` 中 `## Related Specifications/Requirements` **以外**的全部章节（至少 `## Latest Review`、`## Key Changes`、`## Implementation Notes` 与时间线）；`<parent>/notes/**`、`<parent>/test-evidence/**`、`<parent>/checklists/**`。混合载体 `features/<ID>.md` 的判定顺序：先按 H2 章节切分，`## Related Specifications/Requirements` 归 live，其余归 dated；一个命中同时满足 live 与 dated、或两个都不满足，均判 `unclassified-reference`。
+「dated」载体恰为：每个分片的全部文件（移动后仍为 dated，字节不变）；`.specify/**`；`.specify/history/**`；`.specify/features.md`；`.specify/features/<ID>.md` 中 `## Related Specifications/Requirements` **以外**的全部章节（至少 `## Latest Review`、`## Key Changes`、`## Implementation Notes` 与时间线）；`<parent>/notes/**`、`<parent>/test-evidence/**`、`<parent>/checklists/**`。混合载体 `features/<ID>.md` 的判定顺序：先按 H2 章节切分，`## Related Specifications/Requirements` 归 live，其余归 dated；一个命中同时满足 live 与 dated、或两个都不满足，均判 `unclassified-reference`。
 
 (FR-014)
 

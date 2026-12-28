@@ -184,7 +184,7 @@
 
 - **FR-012**: 契约 MUST 落地到 `templates/instructions-template.md`，作为一条常驻顶级段落，形态为摘要 + 指针（与既有常驻段落一致）；本仓 `.specify/instructions.md` MUST 同构落地同一段落。
 
-- **FR-013**: 契约 MUST 落地到本仓 `.specify/memory/constitution.md`，作为新增的一条原则并按本仓编号顺延；该修订 MUST 产出 Sync Impact Report、按 `x.y.z` 递增版本号（新增原则 = MINOR）、更新「Last Amended」日期。
+- **FR-013**: 契约 MUST 落地到本仓 `.specify/constitution.md`，作为新增的一条原则并按本仓编号顺延；该修订 MUST 产出 Sync Impact Report、按 `x.y.z` 递增版本号（新增原则 = MINOR）、更新「Last Amended」日期。
 
 - **FR-014**: `skills/internal/manage-constitution/SKILL.md` 的 `MUST include` 清单 MUST 新增该原则条目，使下游项目用生成器修订宪法时该原则成为必须存在项。
 

@@ -29,7 +29,7 @@ territory:
     - .specify/skills/internal/manage-constitution/SKILL.md
     - .specify/skills/sdd-loop-driver/SKILL.md
     - .specify/skills/sdd-loop-driver/references/checkpoint-protocol.md
-    - .specify/memory/constitution.md
+    - .specify/constitution.md
     - .specify/instructions.md
     - tests/contract/test_reanchoring_contract.py
     - tests/contract/test_sdd_loop_driver_reanchor.py

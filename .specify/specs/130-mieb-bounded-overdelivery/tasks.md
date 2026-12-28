@@ -22,7 +22,7 @@
 - DoD-5: 源→镜像由 `sync-mirrors.py --write` 生成且 `--check` 无 NEW drift；范围闭合（变更集 ⊆ Expected Artifact Set ∪ 规格证据类）且 129 及更早 spec 目录零改动
 - DoD-6: `verification.md` 逐 SC 证据收口（final-path SC-001…SC-007 全部 pass）、smoke 记录与红跑五键块齐备，Completion Gate GATE-1…GATE-5 复验通过
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

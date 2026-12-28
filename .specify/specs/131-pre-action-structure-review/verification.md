@@ -112,10 +112,12 @@ Final re-validation on the candidate close-out tree (all 38 task rows `[X]`, bot
 - (E) `red_run_command` count 1 == non-empty count 1.
 - Names/count agreement: `red_run_failing_count=76` equals the 76 sorted de-duplicated names in `red_run_failing_names`; every red-first claim cites the same five guard module test set captured by the red-run evidence file → **PASS**.
 
-Note: `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` are left for the implement-integrate (driver U4) step and are intentionally not written here.
-
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed
 HARD_GATE_END_SHA=0086de25b79ec1320e3aa825f870cb1c93e7988d
 `base` 取本线 feature base `3ee961a17`（`requirements.md` 首次落盘提交 `ec82931d7` 的基线参照物）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
+
+## Post-130 addendum (2026-12-28 remediation)
+
+FR-004 and `test-evidence/us6-mieb-instructions.txt` record a dated snapshot (2026-12-18) taken before Feature 130 landed: MIEB zero references, `live_h2=44` / `template_h2=43`, `INSTRUCTIONS_BUDGET_BYTES=43008`. Feature 130 later added the MIEB section and raised the budget to 45056 (H2 45/44); `tests/contract/test_structure_review_owner.py` carries the declared post-merge allowance for the MIEB owner artifacts and the re-pinned ambient baseline. FR-004/evidence text is preserved as dated history.

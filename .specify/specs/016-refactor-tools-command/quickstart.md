@@ -19,11 +19,11 @@ Validate the definition-first workflow of `/speckit.tools`: tool definition crea
 3. System prompts for optional Behavioral Rules. User adds:
    - `MUST run from the repository root directory`
    - `MUST NOT modify source files`
-4. System creates `.specify/memory/tools/build-docs.md` with status `Draft`.
+4. System creates `.specify/tools/build-docs.md` with status `Draft`.
 5. System validates all mandatory fields are present → transitions status to `Verified`.
 6. System registers the tool in the Resource Registry of `.specify/instructions.md`.
 
-**Expected Result**: A complete tool definition record at `.specify/memory/tools/build-docs.md` with all user-provided fields and two behavioral rules. No fields auto-populated from LLM knowledge.
+**Expected Result**: A complete tool definition record at `.specify/tools/build-docs.md` with all user-provided fields and two behavioral rules. No fields auto-populated from LLM knowledge.
 
 ### Scenario 2: Modify an Existing Tool Definition (User Story 2 — P2)
 
@@ -38,7 +38,7 @@ Validate the definition-first workflow of `/speckit.tools`: tool definition crea
 ### Scenario 3: Discovery-Assisted Definition (User Story 1 + FR-013)
 
 1. User invokes `/speckit.tools` and states: "I want to define a tool called `jq`."
-2. System checks `.specify/memory/tools/jq.md` — no record exists.
+2. System checks `.specify/tools/jq.md` — no record exists.
 3. System offers: "No existing definition found. Would you like to scan the system to bootstrap a draft?"
 4. User accepts. Discovery runs and proposes a draft:
    - **Proposed Name**: `jq`
@@ -51,7 +51,7 @@ Validate the definition-first workflow of `/speckit.tools`: tool definition crea
    - `MUST NOT use --slurp on unbounded input streams`
 7. System persists the confirmed record with `discovery_origin: discovery-assisted`.
 
-**Expected Result**: A verified tool definition at `.specify/memory/tools/jq.md` with user-confirmed fields and user-authored behavioral rules. The description reflects the user's project-specific intent, not a generic LLM-derived description of `jq`.
+**Expected Result**: A verified tool definition at `.specify/tools/jq.md` with user-confirmed fields and user-authored behavioral rules. The description reflects the user's project-specific intent, not a generic LLM-derived description of `jq`.
 
 ### Scenario 4: Invocation Preview and Confirmation Gate (User Story 3 — P3)
 
@@ -74,7 +74,7 @@ Validate the definition-first workflow of `/speckit.tools`: tool definition crea
 ### Scenario 5: View All Registered Tools (User Story 4 — P4)
 
 1. User invokes `/speckit.tools` without specifying a tool name.
-2. System lists all registered tool definitions from `.specify/memory/tools/`:
+2. System lists all registered tool definitions from `.specify/tools/`:
    - `build-docs` | `project-script` | Builds project documentation from markdown sources
    - `jq` | `system-binary` | JSON processor for extracting fields from API responses
 3. User selects `jq` to view its full definition.

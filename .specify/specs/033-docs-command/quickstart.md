@@ -20,20 +20,20 @@
 
 ```bash
 # 状态总览（分组：drafts / expireds / archiveds / invalid）
-python3 .specify/scripts/python/docs-utils.py --action scan
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action scan
 
 # 标记超期（draft 且 expires < today → expired；绝不删除文件）
-python3 .specify/scripts/python/docs-utils.py --action expire
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action expire
 
 # 清理（默认 dry-run 只列候选；--yes 才真删，且仅限 notes 区）
-python3 .specify/scripts/python/docs-utils.py --action clean
-python3 .specify/scripts/python/docs-utils.py --action clean --yes
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action clean
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action clean --yes
 
 # 归档完整性（archived 笔记的 target 必须真实存在）
-python3 .specify/scripts/python/docs-utils.py --action archive-check
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action archive-check
 
 # 统计
-python3 .specify/scripts/python/docs-utils.py --action stats
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action stats
 ```
 
 三条退场路径演练：合入（改 status=archived + 填 target + 正文标注归宿）、续期（更新 expires、status 回 draft）、确认删除（clean --yes）。
@@ -42,7 +42,7 @@ python3 .specify/scripts/python/docs-utils.py --action stats
 
 ```bash
 # 确定性维度校验：大写保留名合规 / 一屏阈值 / 链接可达 / ADR 连续性 / frontmatter 完整性
-python3 .specify/scripts/python/docs-utils.py --action validate
+python3 .specify/skills/create-docs/scripts/docs-utils.py --action validate
 ```
 
 对含 `readme.md`（小写）或滥用大写名的样例项目，`validate` 输出违规清单；重命名建议进入干跑计划。

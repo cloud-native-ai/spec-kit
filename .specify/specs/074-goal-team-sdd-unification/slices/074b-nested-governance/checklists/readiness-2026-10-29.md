@@ -2,7 +2,7 @@
 
 **Purpose**: Judge whether the slice's requirement set (8 FR / 2 SC / 7 STR) is complete, unambiguous and decidable **before** implementation begins — i.e. whether every clause hands the implementer, the reviewer and the acceptance fixture a verdict they can reach without inventing intent.
 **Created**: 2026-10-29
-**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074b-nested-governance/`
+**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/`
 **Requirements (What)**: [requirements.md](../requirements.md)（8 FR / 2 SC / 7 STR；`## Parent Mapping`；`## Cross-Slice Design Attribution` D-1/D-2/D-3；append-only `## Clarifications`）
 **Specifications (How, context only)**: [plan.md](../plan.md)、[tasks.md](../tasks.md)、[data-model.md](../data-model.md)、[contracts/](../contracts/)、[quickstart.md](../quickstart.md)、[feature-ref.md](../feature-ref.md) — 读它们只为暴露需求的缺口/歧义，不评分、不当作需求
 
@@ -98,7 +98,7 @@ Where a prior stage's judgement exists, it is quoted and re-checked against the 
 
 Full capture — command lines, complete output, exit statuses: [`test-evidence/checklist-stage-checks.md`](../test-evidence/checklist-stage-checks.md).
 
-- `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074b-nested-governance/requirements.md` → `status: ok`; `id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` all `pass (0)`; **308 lines**, **10 definition rows** (8 FR + 2 SC), **7 shared strings**; `0 error(s), 0 warning(s)`; exit 0.
+- `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` → `status: ok`; `id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` all `pass (0)`; **308 lines**, **10 definition rows** (8 FR + 2 SC), **7 shared strings**; `0 error(s), 0 warning(s)`; exit 0.
 - `pre-analyze-check.py --spec-dir .specify/specs/074b-nested-governance --stage tasks --repo .` → `decision=pass errors=0 advisories=21 waived=0` (`fr: 8`, `sc: 2`, `tasks: 26`). All 21 advisories are `missing-path` for the three test files this slice has not created yet (`test_nested_run_report.py`, `test_sdd_diffusion.py`, `test_sdd_compat_containment.py`) — expected before implementation, none of them a requirement defect. Note the fact: the gate has **no** `checklist` stage value (`--stage {requirements,plan,tasks}`), so the latest stage's view is the closest available cross-artifact read.
 - `decomposition-check.py --mode tasks` → `{"decision": "proceed", "measured": {"fr_count": 8, "task_count": 26, "fr_ceiling": 30, "task_ceiling": 40}}`, exit 0.
 - Structural recounts (evidence §4): 8 `- **FR-` rows, 2 `- **SC-` rows, 7 shared-string table rows, 8 + 2 + 7 Parent Mapping rows, 6 `**Given**` scenarios, 5 edge-case rows, 5 assumption rows, 2 user stories, 0 `NEEDS CLARIFICATION`, citation census `STR-001…007` = 2/4/2/2/2/2/2.

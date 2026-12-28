@@ -2,7 +2,7 @@
 
 **Surface**: `templates/commands/session.md` + 4 份 per-tool 副本
 **Implements**: FR-001, FR-002, FR-003, FR-004, FR-005
-**Authority**: 导出机制事实源为 `skills/export-session`(技能契约见 `export-skill-rework.contract.md`);本契约只规范命令面交互与委托。
+**Authority**: 导出机制事实源为 `skills/internal/archive-session`(技能契约见 `export-skill-rework.contract.md`);本契约只规范命令面交互与委托。
 
 ## 1. CLI Grammar(命令参数面)
 
@@ -43,4 +43,4 @@
 
 - 命令模板含 export 子命令文法、`--name` 必填纪律、门禁披露四要素、冲突交互确认条款、无 `--force` 旁路断言。
 - 4 份 per-tool 副本含上述内容(自既有夹具派生副本集合,不硬编码幻影路径)。
-- 委托纪律:命令模板引用 `skills/export-session`,不内联导出实现。
+- 委托纪律:命令模板引用 `skills/internal/archive-session`,不内联导出实现。

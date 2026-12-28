@@ -29,7 +29,7 @@
   - `skills/internal/create-agent/templates/`(10 文件):7 个 `agent-capacity-<slug>-template.md` 是带 `{{AGENT_NAME}}`/`{{PROJECT_NAME}}` 占位符的完整单 agent 授权模板 + `agent-project-custom-template.md`(自定义脚手架,frontmatter 用 `project:` 标记,无 `supervisor`/`capacity-scope`)+ 2 个可组合片段(`agent-skill-enablement.md`、`agent-supervision-delegation.md`)。
   - `skills/internal/create-team/templates/agents/`(8 文件):团队域授权模板 —— 阶段角色(executor/evaluator/optimizer,`user-invocable: false`、无 `tools`/`maxTurns`/`color`)、`agent-team-supervisor-template.md`(用 `role-scope: team-supervisor` 而非 `capacity-scope`)、三个编排模板(parallel/serial/triad)、`agent-workflow-schema.md`。
 - **"templates" 一词当前三义**:Agent Template 层(`.specify/agents/templates/`)、单 agent 授权模板目录、团队授权模板目录 —— 这是本需求要消除的歧义。
-- **相邻在办项**: `.specify/memory/features.md:41` 的 Feature 033(Draft,Agent Project Context Parameterization)提议在 init/refresh 时按目标项目渲染 agent 正文的 `## Project Context` 段;它作用于**正文**,本需求作用于**元信息与分发**,两者需保持可叠加。
+- **相邻在办项**: `.specify/features.md:41` 的 Feature 033(Draft,Agent Project Context Parameterization)提议在 init/refresh 时按目标项目渲染 agent 正文的 `## Project Context` 段;它作用于**正文**,本需求作用于**元信息与分发**,两者需保持可叠加。
 
 ## User Scenarios & Testing *(mandatory)*
 

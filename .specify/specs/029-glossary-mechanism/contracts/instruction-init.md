@@ -4,7 +4,7 @@ Covers the hook that satisfies FR-001, FR-013, FR-015 during `/speckit.instructi
 
 ## C-1 Seed on generation
 
-- When instruction generation runs, `generate-instructions.sh` MUST ensure `.specify/memory/glossary.md` exists, creating it from `templates/glossary-template.md` when absent (delegating to `glossary-utils.py --action init`).
+- When instruction generation runs, `generate-instructions.sh` MUST ensure `.specify/glossary.md` exists, creating it from `templates/glossary-template.md` when absent (delegating to `glossary-utils.py --action init`).
 - Creation MUST be non-destructive: an existing glossary is preserved (C-3), never re-scaffolded.
 
 ## C-2 Domain-term seeding (prompt step)
@@ -22,7 +22,7 @@ Covers the hook that satisfies FR-001, FR-013, FR-015 during `/speckit.instructi
 - `templates/instructions-template.md` MUST include a **Documentation Map** row for the glossary:
 
   ```
-  | **Glossary** | `.specify/memory/glossary.md` | Project vocabulary anchor & domain dictionary | Canonical terms, homophone/confusable variants, meanings; voice-input correction source |
+  | **Glossary** | `.specify/glossary.md` | Project vocabulary anchor & domain dictionary | Canonical terms, homophone/confusable variants, meanings; voice-input correction source |
   ```
 
 - Because `generate-instructions.sh` renders `.specify/instructions.md` and symlinks it to `CLAUDE.md`, `QWEN.md`, `QODER.md`, `AGENTS.md`, and `.github/copilot-instructions.md`, this single row makes the glossary ambient context for every supported agent — the same mechanism that makes the constitution ambient. No per-command runtime change is required for reading.

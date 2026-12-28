@@ -125,7 +125,7 @@ pytest tests/contract/test_docs_command_template.py \
        tests/contract/test_feedback_command_classification.py -q
 
 # 文档空间自检
-python3 scripts/python/docs-utils.py --action validate --root .  # 零新增违规
+python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root .  # 零新增违规
 ```
 
 **实跑核验(2026-09-01 规划期)**: 上述四条引擎命令均已实跑。`regen-command-copies.py --check`、`scan-confirmation-gates.py --json`、`docs-utils.py --action validate` 三条 **exit 0**;`pytest` 五文件路径全部解析,收集到 75 个测试。

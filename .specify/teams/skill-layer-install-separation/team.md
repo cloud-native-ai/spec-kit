@@ -30,9 +30,9 @@ territory:
     - .qoder/commands/**
     - .opencode/command/**
     - .specify/teams/skill-layer-install-separation/**   # 团队自身 run 信息
-    - .specify/memory/feedback/**  # 反馈条目
-    - .specify/memory/glossary.md  # 条目级最小更新
-    - .specify/memory/register.md  # 编号登记追加（指针行）
+    - .specify/feedback/**  # 反馈条目
+    - .specify/glossary.md  # 条目级最小更新
+    - .specify/register.md  # 编号登记追加（指针行）
   read:
     - .specify/goals/skill-layer-install-separation/**
     - .specify/shared/**
@@ -50,7 +50,7 @@ territory:
     - .qoder/settings.local.json
     - .github/skills               # 符号链接
     - AGENTS.md, CLAUDE.md, QODER.md, .github/copilot-instructions.md   # 兼容符号链接，经 /speckit.instructions 再生
-    - .specify/memory/feedback/probe-map.md   # 派生物：由 feedback-utils.py --action map 重建，禁手编
+    - .specify/feedback/probe-map.md   # 派生物：由 feedback-utils.py --action map 重建，禁手编
   non_path:
     - { type: dispatch-modality, target: 并发是硬要求（用户 2026-10-09 指令「team 需要进行多 subagent 协作，并发处理」）：framework-engineer / structure-adjuster / skill-verifier 三席均已安装到宿主注册面（.qoder/agents/），MUST 以 **native** 派发；阶段内独立单元 MUST 在**同一响应块内并发派发**（多调用）；同一席位的多重 Execution 并发合法（各自独立 territory）。virtual 仅作宿主不可用时的降级并须披露。supervisor 由编排会话承担（virtual 角色、不发任务给自身） }
     - { type: write-authority, target: 消解条款（skills/create-team/references/conceptual-model.md §消解条款）在本团队的落法：业务路径（engines/CLI/tests/docs）由 Worker 在 territory 内**直写**；**定义类文件**（SKILL.md / team.md / agent 定义 / 命令模板）由 Worker 产出**工作区补丁**、MUST 由唯一 Meta supervisor 落 canonical。违反即越权 }

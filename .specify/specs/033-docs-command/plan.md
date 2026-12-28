@@ -28,7 +28,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.6.0):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.6.0):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

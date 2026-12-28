@@ -13,11 +13,11 @@ transition belongs to `/speckit.implement` over the whole feature)
 |------|-------|
 | Requirement key | `074b-nested-governance` |
 | Feature ID / name | 074 Goal/Team/Agent 与 SDD 开发流程统一 (slice `074b-nested-governance`) |
-| Feature index row | `.specify/memory/features.md` (row 074 — **unchanged**; the slice adds no row) |
-| Feature detail | `.specify/memory/features/074.md` (this stage appends its entry to § Latest Review) |
-| Specification | `.specify/specs/074b-nested-governance/requirements.md` |
+| Feature index row | `.specify/features.md` (row 074 — **unchanged**; the slice adds no row) |
+| Feature detail | `.specify/features/074-goal-team-sdd-unification.md` (this stage appends its entry to § Latest Review) |
+| Specification | `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` |
 | Parent design (authority) | `.specify/specs/074-goal-team-sdd-unification/` — read-only: `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `research.md`, `feature-ref.md` |
-| Sibling slice (implemented) | `.specify/specs/074a-authorized-routing/` — merged at `9360718a1`; its surfaces are cited, never redefined |
+| Sibling slice (implemented) | `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/` — merged at `9360718a1`; its surfaces are cited, never redefined |
 | Split record | `.specify/state/074-goal-team-sdd-unification.md` § 拆分记录（tasks U4，2026-10-28，`confirmed-user`） |
 | Related features | 058 (U0–U6, state spine, sentinels — preserved by reference), 060 (Agent layers + neutral key set — referenced), 064 (line/worktree/ownership — preserved), 069/052 (flow class, fast-fail — referenced), 070 (in-run work packages + stage-team preset — preserved) |
 

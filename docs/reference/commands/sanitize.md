@@ -3,7 +3,7 @@
 **Readers**: developers and agents invoking `/speckit.sanitize` — 框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane；以及核对命令行为的贡献者。
 **Reading scenario**: 当需要了解 `/speckit.sanitize` 的用途（框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane）、语法、执行流程、产物与退出行为时。
 
-Framework material hygiene: detects stale/residual and redundant materials (semantic claims vs repository evidence), runs deterministic correctness checks (dead references, index↔store consistency, compat symlink health, mirror drift), persists findings with a `pending` lifecycle state, and executes confirmation-gated cleanup (delete/archive destructive; reversible repairs automatic).
+Framework material hygiene: detects stale/residual and redundant materials (semantic claims vs repository evidence), runs deterministic correctness checks (dead references, index↔store consistency, compat symlink health, mirror drift, legacy configuration cleanup and repair), persists findings with a `pending` lifecycle state, and executes confirmation-gated cleanup (delete/archive destructive; reversible repairs automatic).
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/sanitize.md` 的 `classification` 标记。
 
@@ -13,7 +13,7 @@ Framework material hygiene: detects stale/residual and redundant materials (sema
 /speckit.sanitize [check] [--lane materials|retention|renumber|layout|all] [--roots <csv>] [--auto-reversible]
 ```
 
-**Materials lane (default)** — seven stages: Preflight → Collect → Judge → Present → Confirm → Apply → Wrap-up. Default runs the full flow; `check` stops after Present (no cleanup prompt); `--roots` restricts the scan to a subset of material roots (partial scans never auto-resolve findings). `--auto-reversible` (orthogonal to `check` / `cleanup`) executes the reversible `repair` / `dismiss` / `archive` items without confirmation — archives land under `.specify/archive/` with a recovery path — and leaves only true `delete` items in the single front-loaded batch.
+**Materials lane (default)** — seven stages: Preflight → Collect → Judge → Present → Confirm → Apply → Wrap-up. Its deterministic checks include **legacy-config cleanup and repair**: accumulated `.migration-backups/`, `.specify/skills/.migration-backups/`, `.specify/agents/.backups/` are `archive` findings; root `.gitignore`, `.specify/.gitignore`, `.codexignore` and active instruction carriers (`.specify/instructions.md`, `.qoder/rules/instructions.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`) carrying retired 退役 memory 容器 references or old ignore rules are deterministic `repair` findings — repair apply archives the original under `.specify/archive/legacy-config/` before rewriting. Default runs the full flow; `check` stops after Present (no cleanup prompt); `--roots` restricts the scan to a subset of material roots (partial scans never auto-resolve findings). `--auto-reversible` (orthogonal to `check` / `cleanup`) executes the reversible `repair` / `dismiss` / `archive` items without confirmation — archives land under `.specify/archive/` with a recovery path — and leaves only true `delete` items in the single front-loaded batch.
 
 **Retention lane (`--lane retention`)** — consume → receipt → retire for the per-run record stores. Five steps: Preflight → Scan → Distill/Promote → Plan/Present → Confirm/Apply. `--lane all` runs materials first, then retention, then renumber, then layout. `check` stops after Scan/Present.
 
@@ -85,7 +85,7 @@ Renumber artifacts under `.specify/renumber/` are durable evidence, one file per
 
 | Category | Detection | Default disposition |
 |----------|-----------|---------------------|
-| stale-residue | semantic (agent judges engine-gathered evidence pack: git log since claim date + path existence) | delete (destructive, gated) |
+| stale-residue | semantic (agent judges engine-gathered evidence pack: git log since claim date + path existence); programmatic legacy-config archive residue and deterministic repairs | delete (destructive, gated); legacy-config: archive / repair (reversible) |
 | redundant | semantic (content fully absorbed by a live carrier) | archive (destructive, gated) |
 | dead-reference | programmatic (links / repo paths / `speckit.*` commands / skill dirs; docs tree reuses docs-utils) | repair (automatic) |
 | index-inconsistency | programmatic (features / feedback / evidence index ↔ store, bidirectional) | repair (automatic) |

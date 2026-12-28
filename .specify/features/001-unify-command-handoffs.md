@@ -3,9 +3,9 @@
 **Feature ID**: 001  
 **Name**: Unify Command Handoffs  
 **Description**: Declare command prerequisites and next steps through template handoffs.
-**Status**: Completed
+**Status**: Blocked
 **Created**: 2026-02-10  
-**Last Updated**: 2026-11-22
+**Last Updated**: 2026-12-28
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 001（Unify Command Handoffs）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 001（Unify Command Handoffs）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -16,7 +16,7 @@ The command templates carry handoff metadata and, for most commands, a `## Hando
 
 ## Latest Review
 
-2026-11-22 implementation audit: coverage is partial, not uniform. Thirty of 32 command templates have a `## Handoffs` body (`measure.md` and `status.md` do not), 21 have frontmatter `handoffs`, and the quickstart relationship table covers 15 of 32 commands. The legacy `Completed` status is retained because a status regression requires an explicit user decision; the measured coverage gap is recorded here and in the index.
+2026-11-22 implementation audit: coverage is partial, not uniform. Thirty of 32 command templates have a `## Handoffs` body (`measure.md` and `status.md` do not), 21 have frontmatter `handoffs`, and the quickstart relationship table covers 15 of 32 commands. 2026-12-28 status decision: the legacy `Completed` status is reclassified to `Blocked` because final-path SC-001/SC-002/SC-003 remain partial at the measured tree. Remaining gap work stays visible as open task rows T004–T007; T008 is closed by this decision. The retired `docs/usage.md` horizon is superseded by the current docs paths `docs/tutorials/quickstart.md` (relationship table) and `docs/reference/commands/`.
 
 ## Key Changes
 
@@ -32,7 +32,7 @@ The command templates carry handoff metadata and, for most commands, a `## Hando
 ## Future Evolution Suggestions
 
 - Close the `measure` / `status` body gap and the remaining quickstart relationships.
-- Repair malformed handoff metadata and decide explicitly whether the legacy status should change.
+- Complete T004–T007 (body gap, frontmatter gap, quickstart coverage, malformed YAML/metadata) before revisiting Blocked.
 
 ## Related Files
 
@@ -49,4 +49,5 @@ The command templates carry handoff metadata and, for most commands, a `## Hando
 - **Blocked**: A final-path acceptance criterion fails.
 - **Ready for Review**: Review evidence complete with no blocking code-review entry.
 - **Sealed**: Canonical seal criteria met.
-- **Completed** (legacy — current): Historical delivered status retained while the 2026-11-22 partial-coverage audit awaits an explicit status decision.
+- **Blocked** (current — 2026-12-28): Legacy `Completed` reclassified because SC-001/SC-002/SC-003 remain partial; gap tasks T004–T007 remain open.
+- **Completed** (legacy — superseded 2026-12-28): Historical delivered status; replaced by the explicit Blocked decision.

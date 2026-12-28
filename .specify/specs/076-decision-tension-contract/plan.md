@@ -38,7 +38,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md`，共 18 项；同作者门见下方说明）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md`，共 18 项；同作者门见下方说明）:
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -53,7 +53,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | Pass | 两个校验器是单文件只读脚本，可删除且不留基础设施；四元组不重放 `attempt`（重放会引入执行运行时）；无新服务、无调度、无评分器（`contracts/mirrors-and-scope.md` C-1） |
 | X | Documentation Naming & Location Conventions | Pass | 新文件走既有命名面：`shared/guidelines/decision-tension.md`（小写连字符）、`scripts/python/validate-decision-tensions.py`、`tests/contract/test_decision_tension_*.py`；不改动任何保留文件名 |
 | XI | Dogfooding (Self-Application) | Pass | 改动落框架源侧，`.specify/` 副本经 `sync-mirrors.py` 产出；本特性自身走完整阶段链，并把 plan 本身作为首个 DTR 实例（机制先在自身生效，再谈分发） |
-| XII | Tool Reuse Over Ad-Hoc Generation | Pass | 复用 `sync-mirrors.py`、`regen-command-copies.py`、`clause_extract.py`、`validate-requirements.py` 的输出与退出码先例；`.specify/memory/tools/` 无「张力记录校验」同能力记录，因此编写新脚本正是预期结果 |
+| XII | Tool Reuse Over Ad-Hoc Generation | Pass | 复用 `sync-mirrors.py`、`regen-command-copies.py`、`clause_extract.py`、`validate-requirements.py` 的输出与退出码先例；`.specify/tools/` 无「张力记录校验」同能力记录，因此编写新脚本正是预期结果 |
 | XIII | Better-Harness Orientation (Improvement North Star) | Pass | 强化 Task Understanding（计划期先写反面与代价）与 Change Validation（证伪产物可判红）；证据区分「程序判决」与「复核者判断」，不把 configured 当 used |
 | XIV | One Source of Truth (Authority & Reference Discipline) | Pass | 新 owner 声明拥有面，四个消费者以路径引用；模板只放一条指针加字段清单；SI-3C 保留指针不复述；SKILL.md 与 owner 的通道枚举由契约测试钉住（唯一合法的「测试内冻结字面量」形态） |
 | XV | User-Facing Comprehension (No Jargon, With Context) | Pass | 对外一律工程词；`requirements.md` A3 的五个内部别名在三棵分发面零命中（plan 期实测，实现后复测，`contracts/mirrors-and-scope.md` C-2）；模板与 owner 的措辞面向未参与本次运行的维护者 |
@@ -226,9 +226,9 @@ N/A — Constitution Check 18 项全部 Pass，无 Violation 需要辩护，本�
 | 9 | `requirements.md`（SC-001、SC-001 Source、FR-017、Edge Cases）、`tasks.md`（T003、T008、T026、US1 Checkpoint、MVP 步骤）、`quickstart.md` S2、`feature-ref.md`（SC-001 行）、本文件（§ Testing、§ Phase 1 Quickstart 行） | 反向输入由五类改为六类：补 `tension_id` 跳号，并把「删任一字段」明确为六字段逐一各跑一次（共 12 次运行） | 原五类反向输入缺 Edge Cases 已声明的跳号形态，SC-001 的「不依赖人工阅读」因此有一个已声明缺陷没有被夹具覆盖 | A-09 |
 | 10 | `tasks.md` T013/T014 | 要求 owner 小节披露两处已披露限制（`raw:` 可伪造、红色结果不可证）及处置，并由契约测试断言其存在 | 两处限制此前只写在 Clarifications Q5，没有任何实现行承接 | A-10 |
 | 11 | `requirements.md` § Shared Strings 的 Citation convention | 约定收窄为「仅 requirements.md 内」；契约与任务文件逐字书写字面量 | 原文要求契约与任务也写 `[[STR-NNN]]`，而它们实际逐字书写且必须逐字（实现期要匹配），约定与用法不一致 | A-11 |
-| 12 | `requirements.md` A3 + FR-024 | 别名白名单三处对齐：A3、owner 术语注记、`.specify/memory/features/076.md` § 附（并说明该文件不在三棵分发面内）（**本轮已按 A-12 收缩为两处：A3 + Feature 详情 § 附，owner 侧术语注记项删除**） | A3 允许其映射存放在 Feature 详情附录，FR-024 的白名单却只列两处，两处自相矛盾 | A-12（第一轮口径已在第二轮收缩） |
+| 12 | `requirements.md` A3 + FR-024 | 别名白名单三处对齐：A3、owner 术语注记、`.specify/features/076-decision-tension-contract.md` § 附（并说明该文件不在三棵分发面内）（**本轮已按 A-12 收缩为两处：A3 + Feature 详情 § 附，owner 侧术语注记项删除**） | A3 允许其映射存放在 Feature 详情附录，FR-024 的白名单却只列两处，两处自相矛盾 | A-12（第一轮口径已在第二轮收缩） |
 | 13 | `feature-ref.md` § 绑定关系 | 删去不存在的 `plan.md § Feature Integration` 引用，改为指向本条绑定结论与 `tasks.md` T027 | 该章节不存在，引用不可解析 | A-13 |
-| 14 | `.specify/memory/features/076.md`、`.specify/memory/features.md` 076 行 | 追加 checklist 阶段记录（`cde66c0b`），状态保持 `Planned` | 阶段记录缺失，索引与详情的「最后更新」停在 tasks 阶段 | A-14 |
+| 14 | `.specify/features/076-decision-tension-contract.md`、`.specify/features.md` 076 行 | 追加 checklist 阶段记录（`cde66c0b`），状态保持 `Planned` | 阶段记录缺失，索引与详情的「最后更新」停在 tasks 阶段 | A-14 |
 | 15 | 本文件（Summary / Project Structure）、`tasks.md` T016 | 「改写并删复述」改为「核验 SI-3C 仍为指针形并留证」，交付面相应改为「1 份工作流步骤核验」 | 实测 SI-3C 已只保留步骤摘要与 owner 指针、无四元组字段清单可删；原文描述的是一次空操作，且会让交付面计数虚高 | A-15 |
 | 16 | `tasks.md` § Requirement Coverage Map | 增一行：T001 / T026 / T027 是流程行，不映射任何 FR / SC（**第三轮已按 A-23 修正：T001 / T027 为流程行，T026 为执行/取证行，计入 SC-002 / SC-003**） | 原表只列有 FR / SC 映射的行，读者无法判断三行是漏映射还是流程行 | A-16 |
 | 17 | 本文件 § Scale/Scope / § Mirror Obligations、`tasks.md` DoD-5 / § Mirror Obligations / T024 | 「七行 / 7 对」改为「以 `requirements.md` FR-025 的表为准（行数不在本处重复）」 | 同一个数字在四处各写一份，改表就会漂移（系统性建议，本轮采纳） | A-01…A-16 的系统性收口 |
@@ -272,4 +272,4 @@ T017（SC-003 三连跑，D-1 / D-2 / D-3 各一份；D-1 的裸 `N/A` 那次是
 - PLAN-EDIT: plan.md — sync the A-19 snapshot allocation with the coverage map (T026 credited for SC-002 / SC-003; D-1's bare `N/A` run declared an extra assertion outside SC-003) and record this round；分类=minor
 - PLAN-EDIT: quickstart.md — scope the co-occurrence defect rule to an empty or literal `none` `expected_sacrifice`, leaving the undecidable-wording `dtr-rejected-form` free to co-exist with `expected-sacrifice-unmapped`（A-26）；分类=minor
 
-非 plan 属主：`.specify/memory/features/076.md` 的正文别名改为工程词（§ 附 映射表保留，白名单不扩大）。
+非 plan 属主：`.specify/features/076-decision-tension-contract.md` 的正文别名改为工程词（§ 附 映射表保留，白名单不扩大）。

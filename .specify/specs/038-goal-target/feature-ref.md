@@ -1,6 +1,6 @@
 # Feature Reference: 038-goal-target
 
-**Bound Feature**: Feature 041 — Goal Registry(见 `.specify/memory/features.md` 行 041 与 `.specify/memory/features/041.md`)
+**Bound Feature**: Feature 041 — Goal Registry(见 `.specify/features.md` 行 041 与 `.specify/features/041-goal-registry.md`)
 **绑定裁决**: 038 clarify/requirements 阶段——Target 是 Goal 概念自身的组成机制(定义随 `goal.md` 归档、由 `/speckit.goal` 撰写、身份挂在 goal 命名空间下),不是团队属性;故与 037 同挂 Feature 041,而非 Feature 027(Team Management)。
 
 ## 本计划到 Feature 041 的映射

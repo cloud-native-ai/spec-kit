@@ -7,7 +7,7 @@
 
 ## 绑定结论
 
-需求 049（由合并前的 048 重编号）绑定既有 **Feature 037 Docs Command**,作为其**第四次 follow-up**,不新建 Feature。当前 Feature 总数以 `.specify/memory/features.md` 的自动派生头部为准。
+需求 049（由合并前的 048 重编号）绑定既有 **Feature 037 Docs Command**,作为其**第四次 follow-up**,不新建 Feature。当前 Feature 总数以 `.specify/features.md` 的自动派生头部为准。
 
 ## 绑定依据(证据)
 

@@ -15,7 +15,7 @@
 | `templates/instructions-template.md` 的 `## ` 章节数 | **17** | 18 |
 | `.specify/instructions.md` 的 `## ` 章节数 | **18** | 19 |
 | `templates/constitution-template.md` 原则数 | **11** | 13 |
-| `.specify/memory/constitution.md` 原则数 | **14** | 15 |
+| `.specify/constitution.md` 原则数 | **14** | 15 |
 | 8 个规则真源文件的指针数 | **0 / 8** | 8 / 8(各 1 行) |
 | `grep -c "One Source"` 于两个宪章模板文件 | **0 / 0** | 1 / 1 |
 | `sync-mirrors.py --check`(全树) | **EXIT=0** | EXIT=0 |
@@ -176,10 +176,10 @@ grep -c '读者用语纪律' skills/summarize-project/references/reporting-playb
 
 ```bash
 grep -cE '^### [IVXLC0-9]+\.' templates/constitution-template.md
-grep -cE '^### [IVXLC0-9]+\.' .specify/memory/constitution.md
+grep -cE '^### [IVXLC0-9]+\.' .specify/constitution.md
 grep -c 'One Source' templates/constitution-template.md templates/commands/constitution.md
 grep -c '\*\*MUST include\*\* a principle for' templates/commands/constitution.md
-grep -n '\*\*Version\*\*' .specify/memory/constitution.md
+grep -n '\*\*Version\*\*' .specify/constitution.md
 ```
 
 **改前实测输出**:
@@ -211,9 +211,9 @@ grep -nE '^### <roman-or-arabic-numeral>|roman-or-arabic-numeral' templates/plan
 
 1. 在仓库外建临时目录;**先按上面的环境前提从本树重装 CLI**(`python3 -m pip install -e .`,会改动全局 site-packages,需先征得同意),再执行 `specify init`(安装形态依 `docs/tutorials/installation.md`)。**未重装则本子场景验证的是已发布的 0.0.22 模板,对本特性无证明力。**
 2. 核验真源文档已随 init 抵达:`ls <tmp>/.specify/shared/guidelines/user-facing-comprehension.md`。
-3. 由 agent 执行 `/speckit.constitution`。核验:`grep -c 'User-Facing Comprehension' <tmp>/.specify/memory/constitution.md` → **≥1**;`grep -c 'One Source of Truth (Authority & Reference Discipline)' <tmp>/.specify/memory/constitution.md` → **≥1**;`grep -n '\*\*Version\*\*' <tmp>/.specify/memory/constitution.md` 的版本符合 `x.y.z.ddd` 且文件头部含 Sync Impact Report。
-4. 由 agent 执行 `/speckit.plan` 至 Constitution Check 一节。核验:该表行数 == `grep -cE '^### [IVXLC0-9]+\.' <tmp>/.specify/memory/constitution.md`,且表中含两条新原则各一行。
-5. 反向核验拒绝路径:若该项目判定某原则与其领域无关而依 `templates/commands/constitution.md:40-41` 拒绝,则该拒绝 MUST 出现在 Sync Impact Report 中(`grep -c 'Sync Impact Report' <tmp>/.specify/memory/constitution.md` → ≥1),MUST NOT 静默丢弃。
+3. 由 agent 执行 `/speckit.constitution`。核验:`grep -c 'User-Facing Comprehension' <tmp>/.specify/constitution.md` → **≥1**;`grep -c 'One Source of Truth (Authority & Reference Discipline)' <tmp>/.specify/constitution.md` → **≥1**;`grep -n '\*\*Version\*\*' <tmp>/.specify/constitution.md` 的版本符合 `x.y.z.ddd` 且文件头部含 Sync Impact Report。
+4. 由 agent 执行 `/speckit.plan` 至 Constitution Check 一节。核验:该表行数 == `grep -cE '^### [IVXLC0-9]+\.' <tmp>/.specify/constitution.md`,且表中含两条新原则各一行。
+5. 反向核验拒绝路径:若该项目判定某原则与其领域无关而依 `templates/commands/constitution.md:40-41` 拒绝,则该拒绝 MUST 出现在 Sync Impact Report 中(`grep -c 'Sync Impact Report' <tmp>/.specify/constitution.md` → ≥1),MUST NOT 静默丢弃。
 
 ---
 

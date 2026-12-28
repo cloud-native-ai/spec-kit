@@ -3,7 +3,7 @@
 **Tool Name**: sanitize-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/sanitize-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/sanitize-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/sanitize-utils.py.md>  
 **Aliases**: sanitize-utils  
 **Status**: Verified  
 **Discovery Origin**: manual-entry  
@@ -18,11 +18,11 @@
 
 ## Description
 
-The framework material hygiene engine (Feature 047): runs deterministic correctness checks (dead references over material prose with fence/placeholder exemptions — docs tree reuses `docs-utils.broken_links`; index↔store bidirectional consistency for the features/feedback/evidence families; compat-symlink three-state checks conditioned on tool-surface presence; mirror drift via the sibling `sync-mirrors.py --check` plus orphan-directory and `_OBSOLETE_*` registry cross-check), gathers bounded evidence packs (git log since the material's claim date over its referenced paths + path existence) for agent-side semantic staleness/redundancy judgment, persists findings into the cumulative ledger `.specify/memory/sanitize/findings.json` (stable ID `sha1(category|target)[:12]`, lifecycle pending/resolved/dismissed, auto-resolution on non-re-detection), and executes confirmation-gated cleanup (`apply` refuses unconfirmed plans and out-of-whitelist targets with exit 2; archive moves to `.specify/archive/` preserving relative layout; failures reported honestly without rollback).
+The framework material hygiene engine (Feature 047): runs deterministic correctness checks (dead references over material prose with fence/placeholder exemptions — docs tree reuses `docs-utils.broken_links`; index↔store bidirectional consistency for the features/feedback/evidence families; compat-symlink three-state checks conditioned on tool-surface presence; mirror drift via the sibling `sync-mirrors.py --check` plus orphan-directory and `_OBSOLETE_*` registry cross-check), gathers bounded evidence packs (git log since the material's claim date over its referenced paths + path existence) for agent-side semantic staleness/redundancy judgment, persists findings into the cumulative ledger `.specify/sanitize/findings.json` (stable ID `sha1(category|target)[:12]`, lifecycle pending/resolved/dismissed, auto-resolution on non-re-detection), and executes confirmation-gated cleanup (`apply` refuses unconfirmed plans and out-of-whitelist targets with exit 2; archive moves to `.specify/archive/` preserving relative layout; failures reported honestly without rollback).
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/sanitize-utils.py.md>`
+- Canonical ID: `<TOOL:.specify/tools/sanitize-utils.py.md>`
 
 ## Behavioral Rules
 

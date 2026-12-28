@@ -18,7 +18,7 @@
 - [[STR-005]] 的 ④ 项当前按宿主 CLI 配置面核验 model/context/effort，尚未校验「已解析配置」。
 - [[STR-011]] 当前未记载 `--reasoning-effort` / `--context-window` 等已验证旗标。
 - [[STR-006]] 当前字段表仅含 `agent / mode / cli / model / reasoning_effort / context_window / extra_flags / log_dir`，无分层、默认层、量化方法与快照语义。
-- Feature 059（exec-quant）与 Feature 060（decompose-subagent-dispatch）在 `.specify/memory/features.md` 均为 Implemented；本特性不改变其状态。
+- Feature 059（exec-quant）与 Feature 060（decompose-subagent-dispatch）在 `.specify/features.md` 均为 Implemented；本特性不改变其状态。
 
 ## Assumptions（对输入中开放点的缺省裁决，clarify 阶段可推翻）
 

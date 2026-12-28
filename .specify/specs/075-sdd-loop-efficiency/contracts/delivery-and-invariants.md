@@ -2,7 +2,7 @@
 
 **Feature**: 075 → Feature 058（演化）
 **FR 覆盖**: FR-036…FR-043
-**载体**: `SKILL.md`、`references/efficiency-model.md`、`docs/reference/skills/sdd-loop-driver.md`、`tests/contract/*`、`tests/integration/*`、`.specify/memory/features/058.md`
+**载体**: `SKILL.md`、`references/efficiency-model.md`、`docs/reference/skills/sdd-loop-driver.md`、`tests/contract/*`、`tests/integration/*`、`.specify/features/058-sdd-loop-driver.md`
 
 - **DI-01（确认门）**: 四项优化 MUST NOT 改变确认门：push 仍是破坏性动作、须显式授权；MUST NOT 新增自动批准或绕过路径（FR-036）。
 - **DI-02（独立校验）**: 执行者自报的完成仍只是候选；哨兵、产物核验与纪律抽查 MUST 同时成立，校验者 MUST NOT 是该阶段执行子代理（FR-037）。

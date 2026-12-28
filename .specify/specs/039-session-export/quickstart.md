@@ -5,12 +5,12 @@
 ## 前置
 
 - 一个已安装的目标 CLI(claude-code / codex-cli / qoder-cli / opencode 任一)且当前项目下有会话落盘。
-- `skills/export-session` 改造完成(六家矩阵、目录形态)。
+- `skills/internal/archive-session` 改造完成(六家矩阵、目录形态)。
 
 ## 1. 导出当前会话为用户命名目录(US1)
 
 ```bash
-python3 skills/export-session/scripts/export.py --name my-first-export --verify "用户最近一句内容"
+python3 skills/internal/archive-session/scripts/export.py --name my-first-export --verify "用户最近一句内容"
 ```
 
 验证点:
@@ -23,10 +23,10 @@ python3 skills/export-session/scripts/export.py --name my-first-export --verify 
 ## 2. 支持矩阵收敛(US2)
 
 ```bash
-grep -ciE 'qwen|qoderwork|oh-my-pi|kimi|codex-app' skills/export-session/SKILL.md skills/export-session/scripts/export.py
+grep -ciE 'qwen|qoderwork|oh-my-pi|kimi|codex-app' skills/internal/archive-session/SKILL.md skills/internal/archive-session/scripts/export.py
 # 期望:0(被移除产品零残留;注意 qoder-cli 保留,"qoder" 单独出现不计)
 
-python3 skills/export-session/scripts/export.py --tool copilot --name copilot-probe --verify x
+python3 skills/internal/archive-session/scripts/export.py --tool copilot --name copilot-probe --verify x
 # 期望:退出码 4,stderr 声明"该平台会话存储未探测到"(本环境探测结论)
 ```
 
@@ -46,7 +46,7 @@ python3 skills/export-session/scripts/export.py --tool copilot --name copilot-pr
 ## 4. 团队 run 追溯衔接(US4)
 
 ```bash
-python3 skills/export-session/scripts/export.py --name <team-slug>--<run-stamp>--<member-role> --verify "..."
+python3 skills/internal/archive-session/scripts/export.py --name <team-slug>--<run-stamp>--<member-role> --verify "..."
 ```
 
 - 以派发 label 命名导出派成员会话;run report 映射表(label → CLI → 成员)可引用该目录。

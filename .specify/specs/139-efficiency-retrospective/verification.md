@@ -13,7 +13,7 @@
 
 **Path**: final
 SC-001_status=pass
-SC-001_value=全量决策表覆盖 140 候选（活跃 121 + 归档 19）：IN 26（活跃 24 + 归档 2）/ OUT 114（活跃 97 + 归档 17），未分类 0；元数据行 `**Baseline counts**: candidates=140 active=121 archive=19 in=26 in_active=24 in_archive=2 out=114`；brief 35 候选 = 21 纳入 + 14 排除 + 5 判据补充纳入可追溯；closure-check `measured.in_scope_specs=26`、`decision=pass`、`findings=0`；guard scope 节点 2/2 pass；quickstart S-6 篡改计数命中 `scope-count-mismatch`、删记录命中 `spec-without-records`
+SC-001_value=全量决策表覆盖 140 候选（活跃 121 + 归档 19）：IN 26（活跃 24 + 归档 2）/ OUT 114（活跃 97 + 归档 17），未分类 0；元数据行 `**Baseline counts**: candidates=140 active=121 archive=19 in=26 in_active=24 in_archive=2 out=114`；brief 35 候选 = 21 纳入 + 14 排除；另有 5 条经判据补充纳入可追溯（总纳入 26）；closure-check `measured.in_scope_specs=26`、`decision=pass`、`findings=0`；guard scope 节点 2/2 pass；quickstart S-6 篡改计数命中 `scope-count-mismatch`、删记录命中 `spec-without-records`
 SC-001_note=final path: `retrospective/scope-decision-2026-12-24.md`; `test-evidence/scope-scan-2026-12-24.txt`; `test-evidence/closure-check.json`; `test-evidence/us1-guard-check.txt`; `notes/quickstart-run.md` § S-6
 
 ### SC-002 — 逐手段记录完整
@@ -69,7 +69,7 @@ SC-008_note=final path: `disposition/delivery-index.md`; `test-evidence/closure-
 
 **Path**: final
 SC-009_status=pass
-SC-009_value=`retrospective/concurrency-record.json` `split_key=dimension`、8 个只读复核单元 `unit-D1`…`unit-D8`（≥2；`unit_id` 唯一、`specs` 互斥、`write_surface=read-only-return`）、`merge.order_independent=true`、`duplicate_keys=0`、`unique_keys=74` 等于机制记录数、`conflicts=[]`；每单元与 `stage_reading` 记录 `requested=24 / effective=1 / effective_reason=write-conflict... / serial_reason=write-conflict`（封闭原因码，不另立并发度量）；closure-check V-20 通过；guard concurrency 节点 pass；quickstart S-8 首轮 pass，截短为 1 单元后命中 `concurrency-record-invalid`
+SC-009_value=`retrospective/concurrency-record.json` `split_key=dimension`、8 个只读复核单元 `unit-D1`…`unit-D8`（≥2；`unit_id` 唯一、按维度切片、spec 可跨维度重叠（38 memberships / 26 unique）、`write_surface=read-only-return`）、`merge.order_independent=true`、`duplicate_keys=0`、`unique_keys=74` 等于机制记录数、`conflicts=[]`；每单元与 `stage_reading` 记录 `requested=24 / effective=1 / effective_reason=write-conflict... / serial_reason=write-conflict`（封闭原因码，不另立并发度量）；closure-check V-20 通过；guard concurrency 节点 pass；quickstart S-8 首轮 pass，截短为 1 单元后命中 `concurrency-record-invalid`
 SC-009_note=final path: `retrospective/concurrency-record.json`; `test-evidence/concurrency-record-check.txt`; `test-evidence/concurrency-merge-check.txt`; `test-evidence/closure-check.json`; `test-evidence/us4-guard-check.txt`; `notes/quickstart-run.md` § S-8
 
 ### SC-010 — 生命周期载体与阶段边界可判定

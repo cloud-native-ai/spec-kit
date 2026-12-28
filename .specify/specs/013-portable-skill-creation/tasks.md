@@ -2,7 +2,7 @@
 
 **Requirement ID**: 013 (from branch name)
 **Requirement Key**: 013-portable-skill-creation
-**Related Feature**: 013 Skills Command (from .specify/memory/features.md)
+**Related Feature**: 013 Skills Command (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/013-portable-skill-creation/`
 **Prerequisites**: plan.md (required), requirements.md (required for user stories), data-model.md, contracts/
 
@@ -19,6 +19,8 @@
 - [x] `scripts/bash/create-new-skill.sh` no longer generates `tools/` directories
 - [x] Existing skills with `tools/` directories retain their content unchanged
 - [x] Changes validated against SC-001 through SC-005 from requirements.md
+
+**DoD Status**: green
 
 ## Format: `[ID] [P?] [Story] Description`
 

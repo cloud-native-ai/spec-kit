@@ -90,12 +90,12 @@ verdict=pass
 # deferred | unknown); no row narrows it.
 
 SC-001_status=pass
-SC-001_value=3/3 surfaces carry the title `Self-Explanatory Structure (不言自明)` under their own per-surface numeral — template `### XVIII.` at `templates/constitution-template.md:304`, live `### XIX.` at `.specify/memory/constitution.md:350`, generator mandate entry at `skills/internal/manage-constitution/SKILL.md:215` and its byte-identical mirror (same line); both principle blocks point at the client-resolvable runtime owner `.specify/shared/definitions/self-explanatory-definitions.md`, whose framework owner `shared/definitions/self-explanatory-definitions.md` exists (4508 B, 7 headings)
+SC-001_value=3/3 surfaces carry the title `Self-Explanatory Structure (不言自明)` under their own per-surface numeral — template `### XVIII.` at `templates/constitution-template.md:304`, live `### XIX.` at `.specify/constitution.md:350`, generator mandate entry at `skills/internal/manage-constitution/SKILL.md:215` and its byte-identical mirror (same line); both principle blocks point at the client-resolvable runtime owner `.specify/shared/definitions/self-explanatory-definitions.md`, whose framework owner `shared/definitions/self-explanatory-definitions.md` exists (4508 B, 7 headings)
 SC-001_note=command/exit-code/line evidence in `test-evidence/implement-part-3.md` (US1 subset 12 passed rc 0, carrier 19 passed rc 0); the per-surface numbering is C-3's declared normal, not a divergence
 
 SC-002_status=pass
-SC-002_value=live constitution version line reads `Version change: 1.15.0 → 1.16.0 (MINOR; new Principle XIX added, 2026-11-05)` (`.specify/memory/constitution.md:3`) against the recorded baseline `1.15.0`, and the Sync Impact Report records the added principle, its five content obligations, the six surfaces it touched and two follow-up TODOs
-SC-002_note=`git show HEAD:.specify/memory/constitution.md` baseline reading is in `test-evidence/implement-part-3.md` § T017; the 1.15.0 baseline row is frozen in `notes/pre-change-measurements.md`
+SC-002_value=live constitution version line reads `Version change: 1.15.0 → 1.16.0 (MINOR; new Principle XIX added, 2026-11-05)` (`.specify/constitution.md:3`) against the recorded baseline `1.15.0`, and the Sync Impact Report records the added principle, its five content obligations, the six surfaces it touched and two follow-up TODOs
+SC-002_note=`git show HEAD:.specify/constitution.md` baseline reading is in `test-evidence/implement-part-3.md` § T017; the 1.15.0 baseline row is frozen in `notes/pre-change-measurements.md`
 
 SC-003_status=pass
 SC-003_value=2/2 renderings carry the section — template `## Self-Explanatory Structure (不言自明)` at `templates/instructions-template.md:77`, live at `.specify/instructions.md:89`; both sections are summary + one pointer to the client-resolvable `.specify/shared/definitions/self-explanatory-definitions.md` (the source owner `shared/definitions/…` is NOT restated on either surface); incremental injection into a fixture that already has a live file succeeded (generator rc 0, `Section reconcile: live instructions already carry all template sections.`, pre-existing content preserved)
@@ -119,7 +119,7 @@ SC-006_why_reduced_insufficient=SC-006 names "真实树上同一组测试全绿"
 SC-006_unblock=re-pin `test_c11_gate_scan_total_unchanged` to the current gate total (27) in the change that owns Feature 050's frozen `baseline-gates.json` — outside this feature's scope (EP-003, `Decision: fallback`) — and capture an M-6 transcript outside the suite
 
 SC-007_status=pass
-SC-007_value=1 entry carries canonical `不言自明 (Self-explanatory)` with the retired name `望文生义` in the variants cell only, `origin=auto`, `status=proposed` (`.specify/memory/glossary.md:185`); the mechanism suite reports 12 passed and the integration carrier 14 passed (10 carried + 4 C-34 naming-consistency assertions), store byte-identical at `21482f64…` / 161 entries
+SC-007_value=1 entry carries canonical `不言自明 (Self-explanatory)` with the retired name `望文生义` in the variants cell only, `origin=auto`, `status=proposed` (`.specify/glossary.md:185`); the mechanism suite reports 12 passed and the integration carrier 14 passed (10 carried + 4 C-34 naming-consistency assertions), store byte-identical at `21482f64…` / 161 entries
 SC-007_note=`test-evidence/implement-part-8.md` (mechanism 12 passed; store digest) and `test-evidence/implement-part-9.md` (carrier 10 → `implement-part-10a.md` 14 passed)
 
 SC-008_status=pass

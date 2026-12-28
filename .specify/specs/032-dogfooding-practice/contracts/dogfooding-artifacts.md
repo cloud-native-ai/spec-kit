@@ -6,9 +6,9 @@
 
 ## C-1: Constitution Principle（FR-001, FR-002）
 
-- `.specify/memory/constitution.md` MUST 包含匹配 `### XI. Dogfooding` 的 H3 原则标题（编号顺延 I–X）。
+- `.specify/constitution.md` MUST 包含匹配 `### XI. Dogfooding` 的 H3 原则标题（编号顺延 I–X）。
 - 原则正文 MUST 包含：核心理念（开发者与使用者紧密联系、顺畅反馈循环）、Loop A 指认（下游项目经既有 Feedback 机制回流框架）、Loop B 指认（下游项目复用框架能力自建产品循环）。
-- 原则正文 MUST 包含框架自用条款与偏离留档条款（落点：`.specify/specs/<key>/` 或 `.specify/memory/`）。
+- 原则正文 MUST 包含框架自用条款与偏离留档条款（落点：`.specify/specs/<key>/` 或 `.specify/`）。
 - 原则正文 MUST 声明对下游为建议性，MUST NOT 引入门禁或新增机制要求。
 - 文件头 Sync Impact Report MUST 更新，版本 MUST 按 MINOR 增量升级。
 
@@ -30,7 +30,7 @@
 
 - `scripts/python/feedback-utils.py` 的 argparse `--action` choices 集合 MUST 保持为 `{record, status, list, mark-submitted, reindex, package, upstream}`（相对实现前不变）。
 - `templates/commands/*.md` MUST NOT 因本特性新增任何步骤（对照基线 diff 为零 Dogfooding 相关新增）。
-- `.specify/memory/` 目录布局 MUST NOT 因本特性新增子目录或索引文件。
+- `.specify/` 目录布局 MUST NOT 因本特性新增子目录或索引文件。
 
 ## C-5: Non-Destructive Delivery（FR-003）
 
@@ -42,4 +42,4 @@
 
 ## C-7: Deviation Log Location（FR-002）
 
-- 原则正文 MUST 指明偏离记录落点为 `.specify/specs/<key>/` 或 `.specify/memory/` 治理文档之一。
+- 原则正文 MUST 指明偏离记录落点为 `.specify/specs/<key>/` 或 `.specify/` 治理文档之一。

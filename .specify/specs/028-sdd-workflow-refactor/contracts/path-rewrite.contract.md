@@ -19,7 +19,7 @@
 ```python
 def rewrite_paths(content: str) -> str:
     import re
-    content = re.sub(r"(?<!\.specify/)memory/", r".specify/memory/", content)
+    content = re.sub(r"(?<!\.specify/)memory/", r".specify/", content)
     content = re.sub(r"(?<!\.specify/)scripts/", r".specify/scripts/", content)
     content = re.sub(r"(?<!\.specify/)templates/", r".specify/templates/", content)
     content = re.sub(r"(?<!\.specify/)shared/", r".specify/shared/", content)   # NEW

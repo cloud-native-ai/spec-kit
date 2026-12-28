@@ -22,7 +22,7 @@
 - DoD-6: 零新存储根、零 `.specify/.gitignore` 变更、零运行期存储布局变更、`.specify/instructions.md` § Decision Items 段逐字不变（1,276 B）、无第二所有者页或第二记录 schema、零网络访问、零反馈存储写入、零自动传输。
 - DoD-7: SC-001…SC-010 在 `test-evidence/verification-input.md` 逐条记录状态、命令与证据指针；`final` 路径判据（SC-001…SC-007、SC-010）记 `pass` 并带 smoke 记录（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在且非空）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

@@ -22,7 +22,7 @@
 - DoD-5: 五个新守卫模块（`tests/contract/test_pin_audit_engine.py`、`tests/contract/test_pin_audit_declarations.py`、`tests/contract/test_pin_audit_owner.py`、`tests/contract/test_pin_audit_wiring.py`、`tests/integration/test_pinning_audit_init.py`）先红后绿且每项检查带红 / 绿 fixture 与反例样本；既有守卫同趟扩展不削弱；失败名相对 implement 起点冻结基线 `comm -13` 为空
 - DoD-6: 范围闭合（变更集 ⊆ `requirements.md` SC-009 允许差异集：Expected Artifact Set 具名成员 ∪ `.specify/specs/132-pinning-audit/` 路径前缀下全部文件 ∪ `.specify/features/120-pinning-methodology.md`；零新机制 / 服务 / 第二注册表 / 评分器；零新增第三方依赖）；registry 两载体同步；`verification.md` 逐 SC 证据收口
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

@@ -1,8 +1,8 @@
 # Feature Reference: `036-team-summary`
 
 **Requirement → Feature**: `036-team-summary` → Feature 027 Team Management
-**Feature detail**: `.specify/memory/features/027.md`
-**Feature index row**: `.specify/memory/features.md` → `| 027 | Team Management | … |`
+**Feature detail**: `.specify/features/027-team-management.md`
+**Feature index row**: `.specify/features.md` → `| 027 | Team Management | … |`
 **Date**: 2026-08-04
 
 ## Binding

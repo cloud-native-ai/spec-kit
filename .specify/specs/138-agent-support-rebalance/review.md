@@ -320,3 +320,7 @@ ARC 附读（原样抄录，不重算）：迁移前 `review2-arc.json`：`verdi
 ## 8. Feedback
 
 Please share the contents of this document with the spec-kit framework developers.
+
+## Post-review closure-repair disclosure (2026-12-28 remediation)
+
+`REVIEW_HEAD` in this report is `050b7c23a` (round 2). After that head, closure-repair commits `de8684e56`, `bf3b737b9`, `5fb7285aa` and U6 commits `c46377d50` / `feae9889b` changed the instructions template, pinned tests, plan/EAS, tasks, verification and feature-ref. The report body's counts (plan 799 / EAS 403 / tasks 836 / verification 170 / feature-ref 240) remain the reviewed-head snapshot; the current tree is 804 / 408 / 846 / 178 / 248. These post-head changes were not re-reviewed; their closure and post-merge gate evidence is recorded in `verification.md` and the closure/post-merge attribution records. Status remains Ready for Review. On 2026-12-28 the three important follow-ups were implemented in `src/specify_cli/__init__.py` (render stale-prune manifest-key validation, archive-root workspace containment, relocate/write target containment); existing render/legacy/migrate contract tests pass.

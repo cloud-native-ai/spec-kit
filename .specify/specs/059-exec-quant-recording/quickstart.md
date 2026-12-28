@@ -24,7 +24,7 @@ python3 .specify/scripts/python/exec-quant.py --action list-records \
   --unit-id "/speckit.clarify" --format json | jq '.[0].kind'     # 期望:"speckit.exec-quant"
 ```
 
-> **免责(适用于步骤 0–2 全部命令)**:引擎与注册行未实现,命令不可执行。前提清单:① 动作封闭集 argparse `choices=["collect", "list-records", "score"]` 与 `--unit-id/--unit-type/--run-id/--format` 旗标形如 `contracts/exec-quant-cli.md`;② 记录 kind 字面量 = `speckit.exec-quant`([[STR-001]]);③ 存储路径 `.specify/memory/exec-quant/records.jsonl`;④ compile→regen→sync 顺序;⑤ wrap-up 行标签 "Exec Quant" 由 handler_id 机械派生。钉定:`tests/contract/test_exec_quant_engine.py`(动作集/存储路径/kind 字面量/退出码)+ `tests/contract/test_probe_engine_action_sets.py` 扩展。
+> **免责(适用于步骤 0–2 全部命令)**:引擎与注册行未实现,命令不可执行。前提清单:① 动作封闭集 argparse `choices=["collect", "list-records", "score"]` 与 `--unit-id/--unit-type/--run-id/--format` 旗标形如 `contracts/exec-quant-cli.md`;② 记录 kind 字面量 = `speckit.exec-quant`([[STR-001]]);③ 存储路径 `.specify/exec-quant/records.jsonl`;④ compile→regen→sync 顺序;⑤ wrap-up 行标签 "Exec Quant" 由 handler_id 机械派生。钉定:`tests/contract/test_exec_quant_engine.py`(动作集/存储路径/kind 字面量/退出码)+ `tests/contract/test_probe_engine_action_sets.py` 扩展。
 
 ## 场景 2:未采标记覆盖审计(SC-002)
 

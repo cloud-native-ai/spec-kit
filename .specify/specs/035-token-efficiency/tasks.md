@@ -2,7 +2,7 @@
 
 **Requirement ID**: 035
 **Requirement Key**: 035-token-efficiency
-**Related Feature**: 040 Token Efficiency Discipline (from .specify/memory/features.md)
+**Related Feature**: 040 Token Efficiency Discipline (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/035-token-efficiency/`
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/(discipline-doc, feedback-marker, audit-and-gates), quickstart.md
 
@@ -97,7 +97,7 @@
 
 ### Tests for User Story 2 (MANDATORY) ⚠️
 
-- [X] T017 [P] [US2] [blockedBy: T007] 编写 summary-first 整改钉扎测试(先 RED):`tests/contract/test_token_efficiency_remediation_summary_first.py` 按 audit.md 冻结的 summary-first 类 top-5 行写字符串对(预期候选:plan.md "all files in `.specify/memory/features/`" 整读、clarify.md "Load common context" 整读、implement.md 一次性全工件加载、requirements.md 最新规格整读取家规;实际以清单为准)
+- [X] T017 [P] [US2] [blockedBy: T007] 编写 summary-first 整改钉扎测试(先 RED):`tests/contract/test_token_efficiency_remediation_summary_first.py` 按 audit.md 冻结的 summary-first 类 top-5 行写字符串对(预期候选:plan.md "all files in `.specify/features/`" 整读、clarify.md "Load common context" 整读、implement.md 一次性全工件加载、requirements.md 最新规格整读取家规;实际以清单为准)
 
 ### Implementation for User Story 2
 

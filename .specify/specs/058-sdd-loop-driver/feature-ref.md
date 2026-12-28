@@ -2,7 +2,7 @@
 
 **Requirement → Feature**: `058-sdd-loop-driver` → Feature 058（Planned；plan 阶段 2026-10-15 推进）
 **Spec**: `.specify/specs/058-sdd-loop-driver/requirements.md`（25 FR / 9 SC / 6 US，clarify 残留 0）
-**Feature Registry**: `.specify/memory/features.md` 行 058 + `.specify/memory/features/058.md`
+**Feature Registry**: `.specify/features.md` 行 058 + `.specify/features/058-sdd-loop-driver.md`
 
 ## 绑定与归属
 

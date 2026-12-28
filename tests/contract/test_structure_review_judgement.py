@@ -518,14 +518,14 @@ def test_graph_edge_exists_iff_consumption(tmp_path):
     mutated["evidence"]["structure"]["units"][1]["depends_on"] = []
     proc = _json_run(_write_record(tmp_path, mutated))
     assert proc.returncode == 1
-    assert _finding_codes(proc) == ["graph-well-formedness"]
+    assert _finding_codes(proc) == ["graph-well-formedness", "digest-mismatch"]
 
     # declared dependency edge with no consumption
     mutated = _conforming_body()
     mutated["evidence"]["structure"]["units"][1]["inputs"] = []
     proc = _json_run(_write_record(tmp_path, mutated))
     assert proc.returncode == 1
-    assert _finding_codes(proc) == ["graph-well-formedness"]
+    assert _finding_codes(proc) == ["graph-well-formedness", "digest-mismatch"]
 
 
 # ---------------------------------------------------------------------------

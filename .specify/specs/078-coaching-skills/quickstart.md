@@ -135,16 +135,16 @@ User: coaching-skills memory-recall "Summarize what changed in the last three co
 
 Expected sequence, in this order:
 
-1. `.specify/memory/coaching/<run-id>/expectation.md` exists **before** the first subagent action, with
+1. `.specify/coaching/<run-id>/expectation.md` exists **before** the first subagent action, with
    `## Outcome Correctness` (first row names the primary deliverable) and `## Process Efficiency`
    (steps magnitude, tool-call profile, retry budget, critical path).
 2. One subagent runs `memory-recall` per its own `SKILL.md` and returns the summary; the real Trainee
    output exists.
-3. `.specify/memory/coaching/<run-id>/observation.md` has one `## Dispatch` block and a step table whose
+3. `.specify/coaching/<run-id>/observation.md` has one `## Dispatch` block and a step table whose
    rows each carry a source (`host-event`, `self-report`, or `observation-gap`).
-4. `.specify/memory/coaching/<run-id>/deviations.md` has at least one finding per dimension when the
+4. `.specify/coaching/<run-id>/deviations.md` has at least one finding per dimension when the
    fixture plants a defect and a slowdown, each citing a step id or artifact path.
-5. `.specify/memory/coaching/<run-id>/improvement-plan.md` names a Trainee file and section per entry and
+5. `.specify/coaching/<run-id>/improvement-plan.md` names a Trainee file and section per entry and
    ends with `## Run Status` carrying `run:` and `optimization:`.
 
 Verification: **not executed in the plan phase** — neither the skill body nor the fixture Trainee exists
@@ -202,15 +202,15 @@ the two closed values are read.
 ## Scenario 5 — Teardown
 
 ```bash
-rm -rf .specify/memory/coaching/20261030T101500Z-memory-recall
-rm -f .specify/memory/coaching/.optimization-claims/memory-recall
-test ! -e .specify/memory/coaching/20261030T101500Z-memory-recall
-test ! -e .specify/memory/coaching/.optimization-claims/memory-recall
+rm -rf .specify/coaching/20261030T101500Z-memory-recall
+rm -f .specify/coaching/.optimization-claims/memory-recall
+test ! -e .specify/coaching/20261030T101500Z-memory-recall
+test ! -e .specify/coaching/.optimization-claims/memory-recall
 ```
 
 Expected: both `test` commands exit 0 — neither the run directory nor that Trainee's claim survives.
 
-Verification: **not executed in the plan phase** — `.specify/memory/coaching/` does not exist yet.
+Verification: **not executed in the plan phase** — `.specify/coaching/` does not exist yet.
 Premises: (a) the run-id directory name and the Trainee slug are the ones the fixture run produced;
 (b) the claim lives in the shared claim store of `data-model.md` § Optimization claim, keyed by Trainee
 slug, so removing the run directory does **not** remove it — clearing it is a separate operator step,

@@ -100,7 +100,7 @@ Six-level counts in the record: `blocking` 2 · `important` 2 · `suggestion` 2 
 | Severity | Artifact path | Line | Why the line is absent | Finding |
 |----------|---------------|------|------------------------|---------|
 | P0 | `.specify/specs/084-harness-triple-structure/verification.md` | 55 | none | Smoke record is not machine-parseable, so the feature's `Implemented` claim does not survive its own checker (F8) |
-| P0 | `.specify/memory/features.md` | 90 | none | One row carries two statuses for one feature: `Implemented` in the column, `Blocked` at the end of its own narrative (F9) |
+| P0 | `.specify/features.md` | 90 | none | One row carries two statuses for one feature: `Implemented` in the column, `Blocked` at the end of its own narrative (F9) |
 | P1 | `.specify/specs/084-harness-triple-structure/verification.md` | 91 | none | `SC-004_status=pass` rests on a stale 12-row reading while the same file's SC-002 says 70 rows (F10) |
 | P1 | `.specify/specs/084-harness-triple-structure/verification.md` | 132 | none | `notes_feature_status=Blocked` contradicts the file's own header (`Implemented`) (F11) |
 | P1 | `.specify/specs/084-harness-triple-structure/verification.md` | 21 | none | The datum labelled "recorded at implement start" is a Part-3 commit, so the comparison anchors SC-005/SC-006 rest on cannot be trusted (F12) |
@@ -185,7 +185,7 @@ Six-level counts in the record: `blocking` 2 · `important` 2 · `suggestion` 2 
 
 - **Severity**: P1
 - **Category**: Workflow
-- **Location**: `verification.md` line 91, `.specify/memory/features/084.md` § Latest Review (implement entry), `.specify/memory/features.md` line 90, `tasks.md` line 203
+- **Location**: `verification.md` line 91, `.specify/features/084-harness-triple-structure.md` § Latest Review (implement entry), `.specify/features.md` line 90, `tasks.md` line 203
 - **Evidence** (verbatim quote):
 
   ```
@@ -303,11 +303,11 @@ Six-level counts in the record: `blocking` 2 · `important` 2 · `suggestion` 2 
 
 - **Severity**: P0 (validated: direct re-read, subagent unavailable)
 - **Category**: Workflow
-- **Location**: `/storage/project/cloud-native-ai/spec-kit/.specify/memory/features.md` line 90
+- **Location**: `/storage/project/cloud-native-ai/spec-kit/.specify/features.md` line 90
 - **Evidence** (verbatim quote, from the same physical line):
 
   ```
-  | 084 | Harness 三重结构（markdown + yaml + script） | … | Implemented | .specify/memory/features/084.md | …
+  | 084 | Harness 三重结构（markdown + yaml + script） | … | Implemented | .specify/features/084-harness-triple-structure.md | …
   ```
 
   ```

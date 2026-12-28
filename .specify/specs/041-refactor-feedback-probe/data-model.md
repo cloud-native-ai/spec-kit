@@ -24,7 +24,7 @@
 
 ### 2. Probe Object(插点实例)
 
-Class 在系统中的实例化,真源 `## Objects` 表(内部)或 `.specify/memory/feedback/probes/*.md`(外部)。
+Class 在系统中的实例化,真源 `## Objects` 表(内部)或 `.specify/feedback/probes/*.md`(外部)。
 
 | 字段 | 类型 | 必填 | 说明 |
 |------|------|------|------|
@@ -39,7 +39,7 @@ Class 在系统中的实例化,真源 `## Objects` 表(内部)或 `.specify/memo
 
 ### 3. External Probe(外部 probe)
 
-类别为 `external` 的 probe(实体 2 的子集,由 `kind` 派生,不单独建表)。载体:`.specify/memory/feedback/probes/<object_id>.md`,YAML frontmatter 字段与实体 2 相同(强制 `object_id` 以 `ext-` 开头、`class_id=external-custom` 或运行时新建外部类),正文为自由描述。由模式三写入,遵循同四项特征完备校验。
+类别为 `external` 的 probe(实体 2 的子集,由 `kind` 派生,不单独建表)。载体:`.specify/feedback/probes/<object_id>.md`,YAML frontmatter 字段与实体 2 相同(强制 `object_id` 以 `ext-` 开头、`class_id=external-custom` 或运行时新建外部类),正文为自由描述。由模式三写入,遵循同四项特征完备校验。
 
 ### 4. System Slice(系统切片)
 
@@ -47,7 +47,7 @@ Class 在系统中的实例化,真源 `## Objects` 表(内部)或 `.specify/memo
 
 ### 5. Feedback Entry(反馈条目)
 
-既有实体(`.specify/memory/feedback/<ts>-<unit-slug>.md`),frontmatter 扩展:
+既有实体(`.specify/feedback/<ts>-<unit-slug>.md`),frontmatter 扩展:
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
@@ -61,7 +61,7 @@ Class 在系统中的实例化,真源 `## Objects` 表(内部)或 `.specify/memo
 
 ### 6. Probe Map(Probe 结构图)
 
-派生物 `.specify/memory/feedback/probe-map.md`,由 `--action map` 从真源整体重建:Class→Object 树状总览(含内外类别标注)+ Mermaid 图源码块 + 明细表(每 Object 的插入位置/收集内容/处理流程)。非独立维护实体;真源未变时两次重建零差异(FR-013)。
+派生物 `.specify/feedback/probe-map.md`,由 `--action map` 从真源整体重建:Class→Object 树状总览(含内外类别标注)+ Mermaid 图源码块 + 明细表(每 Object 的插入位置/收集内容/处理流程)。非独立维护实体;真源未变时两次重建零差异(FR-013)。
 
 ## 关系图(Mermaid)
 
@@ -80,9 +80,9 @@ erDiagram
 | 载体 | 内容 | 写入者 |
 |------|------|--------|
 | `shared/definitions/probe-definitions.md`(镜像 `.specify/shared/definitions/`) | Classes 表 + 内部 Objects 表(49)+ Slices 枚举 + 外部登记契约 | 框架维护者(源)/sync-mirrors(镜像) |
-| `.specify/memory/feedback/probes/*.md` | 宿主项目外部 probe(一文件一 probe) | 模式三 / `--action probe-inject` |
-| `.specify/memory/feedback/<ts>-*.md` | 条目(扩展 frontmatter) | `--action record` |
-| `.specify/memory/feedback/index.json` | 条目镜像 + 计数(threshold/count_since_submission/submitted_at) | 引擎 |
-| `.specify/memory/feedback/probe-map.md` | 派生结构图 | `--action map` |
-| `.specify/memory/feedback/migration-log.md` | 旧条目收敛处置记录(逐条:删除/重登记 + 依据) | 迁移流程(一次性) |
-| `.specify/memory/feedback/packages/feedback-<ts>.zip` | 上送包(仅内部条目)+ MANIFEST | `--action package` |
+| `.specify/feedback/probes/*.md` | 宿主项目外部 probe(一文件一 probe) | 模式三 / `--action probe-inject` |
+| `.specify/feedback/<ts>-*.md` | 条目(扩展 frontmatter) | `--action record` |
+| `.specify/feedback/index.json` | 条目镜像 + 计数(threshold/count_since_submission/submitted_at) | 引擎 |
+| `.specify/feedback/probe-map.md` | 派生结构图 | `--action map` |
+| `.specify/feedback/migration-log.md` | 旧条目收敛处置记录(逐条:删除/重登记 + 依据) | 迁移流程(一次性) |
+| `.specify/feedback/packages/feedback-<ts>.zip` | 上送包(仅内部条目)+ MANIFEST | `--action package` |

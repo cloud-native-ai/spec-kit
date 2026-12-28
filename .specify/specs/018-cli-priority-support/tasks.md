@@ -28,7 +28,7 @@ description: "Task list for CLI Priority AI Tool Support"
 - DoD-7: Capability matrix audit passes for all 5 Tier 1 tools across 6 dimensions
 - DoD-8: Multi-tool coexistence verified (zero conflicts when initializing 3+ Tier 1 tools)
 
-**DoD Status**: implemented
+**DoD Status**: green-with-void
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -139,9 +139,9 @@ description: "Task list for CLI Priority AI Tool Support"
 - [X] T038 [US2] Implement `audit_capability_matrix(project_path)` function in `src/specify_cli/__init__.py` — returns `CapabilityMatrixResult` dict with per-tool × per-dimension entries and summary (tier1_pass_rate, tier2_pass_rate)
 - [X] T039 [US2] Implement `audit_tool_dimension(project_path, tool_key, dimension)` helper in `src/specify_cli/__init__.py` — checks one tool against one dimension, returns "pass"/"fail"/"missing"
 - [X] T040 [US2] Add capability matrix dimensions checkers in `src/specify_cli/__init__.py`: `_check_initialization()`, `_check_command_templates()`, `_check_instructions()`, `_check_ignore_config()`, `_check_skills_symlink()`, `_check_refresh_protection()`
-- [X] T041 [US2] Amend constitution Principle V in `.specify/memory/constitution.md` — add Codex CLI to official agent list: "Claude Code, Codex CLI, GitHub Copilot, Qwen Code, opencode, and Qoder"; add tier classification sub-bullet
+- [X] T041 [US2] Amend constitution Principle V in `.specify/constitution.md` — add Codex CLI to official agent list: "Claude Code, Codex CLI, GitHub Copilot, Qwen Code, opencode, and Qoder"; add tier classification sub-bullet
 - [~] T042 [US2] Update constitution template `templates/constitution-template.md` — reflect Principle V amendment for Codex CLI and tiers <!-- deferred: constitution template is a generic scaffold that doesn't have an AI Agent principle; project-level constitution already amended -->
-- [X] T043 [US2] Bump constitution version in `.specify/memory/constitution.md` — MINOR increment (new guidance: tier classification)
+- [X] T043 [US2] Bump constitution version in `.specify/constitution.md` — MINOR increment (new guidance: tier classification)
 
 **Checkpoint**: At this point, Tier 1 / Tier 2 classification is fully implemented. All 5 Tier 1 tools pass capability matrix audit.
 
@@ -197,7 +197,7 @@ description: "Task list for CLI Priority AI Tool Support"
 - [X] T069 [P] Update `docs/reference/commands/instructions.md` — add Codex CLI to instructions refresh documentation
 - [X] T070 [P] Update `docs/reference/commands/agents.md` — add Codex CLI to agents documentation if applicable
 - [X] T071 Code cleanup: remove any dead code paths in `src/specify_cli/__init__.py` related to the pre-codex-onboarding state
-- [X] T072 Verify constitution amendment version bump is consistent between `.specify/memory/constitution.md` and `templates/constitution-template.md`
+- [X] T072 Verify constitution amendment version bump is consistent between `.specify/constitution.md` and `templates/constitution-template.md`
 - [X] T073 Final capability matrix audit run: verify all Tier 1 tools pass all 6 dimensions, confirm SC-002 (100% coverage)
 
 ---

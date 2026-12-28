@@ -32,7 +32,7 @@
 
 ## 4. 传播与登记义务
 
-- C-15 实现批次必须完成:regen-command-copies.py 传播 4 副本;sync-mirrors.py `--check` exit 0(引擎 strict 镜像 + probe-definitions 镜像);docs/reference/commands/sanitize.md 用户文档(命名与既有 23 个命令文档一致);`.specify/memory/tools/sanitize-utils.py.md` Tool 记录(Tool Reuse 纪律);044 门控基线 baseline.json 的 total +1 同步(新保留门控)。
+- C-15 实现批次必须完成:regen-command-copies.py 传播 4 副本;sync-mirrors.py `--check` exit 0(引擎 strict 镜像 + probe-definitions 镜像);docs/reference/commands/sanitize.md 用户文档(命名与既有 23 个命令文档一致);`.specify/tools/sanitize-utils.py.md` Tool 记录(Tool Reuse 纪律);044 门控基线 baseline.json 的 total +1 同步(新保留门控)。
 - C-16 AGENTS.md Documentation Map 无需新增行(Command Reference 整目录单行已覆盖 docs/reference/commands/)。
 
 ## 5. 契约测试锚点

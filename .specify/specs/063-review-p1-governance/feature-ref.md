@@ -22,7 +22,7 @@
 | FR-013 | F3/E2 | C-15 | shared/workflow/feature-integration.md |
 | FR-014 | F4 | C-20, C-21, C-22 | scripts/python/probe-utils.py; probe-definitions.md |
 | FR-015 | F4 | C-23 | run-determination.py; feedback-utils.py |
-| FR-016 | F4 | C-25 | all compiled units; .specify/memory/feedback/backlog.md |
+| FR-016 | F4 | C-25 | all compiled units; .specify/feedback/backlog.md |
 | FR-017 | F4/E1 | C-24 | run-determination.py (unchanged idempotency, pinned) |
 | FR-018 | F5 | C-16, C-17 | create-tasks SKILL § item 2; templates/tasks-template.md |
 | FR-019 | F6 | C-26 | templates/verification-log-template.md |
@@ -89,7 +89,7 @@
 20. templates/verification-log-template.md (C-26)
 21. templates/commands/implement.md (C-30)
 22. tests/contract/* (per-mechanism pins: engine face, transition table, waiver format, recheck form, carrier list, evidence gate, baseline pre-flight)
-23. .specify/memory/feedback/backlog.md (C-25 status flip)
+23. .specify/feedback/backlog.md (C-25 status flip)
 
 ## Baseline records (frozen before any change, 2026-10-19)
 

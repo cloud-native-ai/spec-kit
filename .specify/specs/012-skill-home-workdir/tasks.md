@@ -17,16 +17,13 @@ description: "Task list for 012-skill-home-workdir — SKILL_HOME / SKILL_WORKDI
 
 ## Definition of Done (DoD)
 
-- [ ] `pytest -m contract tests/contract/test_skill_home_workdir_template.py` passes with zero failures.
-- [ ] `templates/commands/skills.md` contains the five required sections from `data-model.md` entity 4 (`Path Conventions`, `Computation Idioms`, `Paired Example`, `Migration Mapping`, `Non-shell Agents`).
-- [ ] `skills/external/create-skills/SKILL.md` and its `.specify/skills/create-skills/SKILL.md` mirror have zero residual `SKILL_ROOT` references (SC-006).
-- [ ] `skills/external/improve-skills/SKILL.md` and its mirror contain the legacy-idiom detection clause (FR-010).
-- [ ] `diff skills/<name>/SKILL.md .specify/skills/<name>/SKILL.md` exits 0 for both edited Skills (mirror byte-equivalence).
-- [ ] Migration mapping table contains ≥ 3 rows covering all three legacy idiom kinds (SC-005 / FR-011).
-- [ ] SC-003 manual verification passes: same Skill invoked via `.specify/skills/<name>/` and `.github/skills/<name>/` symlink resolves `${SKILL_HOME}` to the same real path.
-- [ ] SC-004 manual verification passes: each of the six pre-existing Skills (`create-skills`, `improve-skills`, `analysis-project`, `draw-d3js`, `draw-echarts`, `draw-plantuml`) executes successfully post-change.
-- [ ] Quickstart.md walkthrough (Steps 1–5) succeeds end-to-end.
-- [ ] `.specify/memory/features/013.md` records implementation completion as Key Change #17.
+- DoD-1: All 22 implementation tasks complete — T001–T022 recorded `[X]`; historical contract test `tests/contract/test_skill_home_workdir_template.py` passed at delivery (T007/T010/T015/T017).
+- DoD-2: `${SKILL_HOME}` / `${SKILL_WORKDIR}` path conventions landed — `templates/commands/skills.md` carried the five sections at delivery; surviving convention lives in `skills/external/create-skills/SKILL.md` and its references.
+- DoD-3: Legacy idiom cleanup and migration mapping delivered — create-skills and mirrors have zero `SKILL_ROOT` references; improve-skills carries the legacy-idiom gate; mirrors are byte-identical.
+- DoD-4: Manual SC evidence recorded — SC-003 (T018) and SC-004 (T019) passed; quickstart walkthrough (T020) passed.
+- DoD-5: Feature 013 detail records completion — Key Change #18.
+
+**DoD Status**: green-with-void (2026-12-28 reconciliation: legacy unchecked checklist converted to canonical DoD rows; delivery evidence in Feature 013 Key Change #18. Void rows are DoD-1's retired test file `tests/contract/test_skill_home_workdir_template.py`, removed by test pruning commit `cabc9f1e3`, and DoD-2's historical template-section location later consolidated into `skills/external/create-skills/SKILL.md` and its references; current-tree re-measurement: create-skills/improve-skills mirrors byte-identical, zero live `SKILL_ROOT` references in create-skills, improve-skills legacy-idiom gate present).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -150,7 +147,7 @@ Single-project layout (per plan.md). Edit targets:
 - [X] T019 SC-004 manual smoke test: run each pre-existing Skill once post-change — `create-skills`, `improve-skills`, `analysis-project`, `draw-d3js`, `draw-echarts`, `draw-plantuml` — and confirm each completes successfully with no behavioural regression vs. the pre-change baseline. Record exit status / produced artifact per Skill. — Structural pass: 4 unedited Skills (analysis-project, draw-d3js, draw-echarts, draw-plantuml) have zero git diff from HEAD — zero regression risk. 2 edited Skills (create-skills, improve-skills) have valid frontmatter, byte-equivalent mirrors, structurally sound. analysis-project's shell script: bash -n syntax OK. Real LLM-driven invocation of each Skill remains the operator's final SC-004 confirmation.
 - [X] T020 Run `quickstart.md` end-to-end (Steps 1–5) using a throwaway `skills/my-skill/` directory; confirm Steps 2, 3, 4, 5 all yield the expected output described in the quickstart. — PASSED. Steps 1-3 exercised by T018 canary script (SKILL_HOME resolved correctly via two layouts; SKILL_WORKDIR anchored to user dir). Step 4 (env override): `SKILL_HOME=/tmp/forced-home script.sh` printed `SKILL_HOME=/tmp/forced-home` — the `${VAR:-fallback}` precedence works. Step 5 (migration mapping): template's Migration Mapping section shows all 3 required idiom rows with valid before/after examples.
 - [X] T021 [P] Verify mirror byte-equivalence post-implementation: `diff skills/external/create-skills/SKILL.md .specify/skills/create-skills/SKILL.md` exits 0; `diff skills/external/improve-skills/SKILL.md .specify/skills/improve-skills/SKILL.md` exits 0. (Belt-and-braces check against T015's automated MirrorConsistency assertion.) — Both diffs returned exit 0; mirrors in sync.
-- [X] T022 Update `.specify/memory/features/013.md` by appending Key Change #17: "Completed `012-skill-home-workdir` implementation — added `${SKILL_HOME}` / `${SKILL_WORKDIR}` convention to `templates/commands/skills.md`, renamed `SKILL_ROOT` → `SKILL_HOME` in `skills/external/create-skills/SKILL.md` and its mirror, added legacy-idiom detection to `skills/external/improve-skills/SKILL.md` and its mirror, and added structural contract test `tests/contract/test_skill_home_workdir_template.py` covering FR-001 through FR-016 and SC-001 through SC-006."; bump `Last Updated` in `.specify/memory/features.md` Feature 013 row to today's date.
+- [X] T022 Update `.specify/features/013-skills-command.md` by appending Key Change #17: "Completed `012-skill-home-workdir` implementation — added `${SKILL_HOME}` / `${SKILL_WORKDIR}` convention to `templates/commands/skills.md`, renamed `SKILL_ROOT` → `SKILL_HOME` in `skills/external/create-skills/SKILL.md` and its mirror, added legacy-idiom detection to `skills/external/improve-skills/SKILL.md` and its mirror, and added structural contract test `tests/contract/test_skill_home_workdir_template.py` covering FR-001 through FR-016 and SC-001 through SC-006."; bump `Last Updated` in `.specify/features.md` Feature 013 row to today's date.
 
 ---
 

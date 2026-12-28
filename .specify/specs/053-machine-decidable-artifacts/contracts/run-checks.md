@@ -26,7 +26,7 @@
 
 **C-7** [行为类] `preview_target_check(repo_root, team_slug, reference)` 的 `reference` 是**必需位置参数**,故第①项检查在无 `--target` 时**不可达**;实现 MUST 新增一个薄封装,在无 target 时:②③④ 记 STR-004 `not-evaluated`(无判定主体),①⑤ **仍被评估**(只依赖团队与 goal 的绑定关系)。MUST NOT 为了少写封装而让①也记 `not-evaluated`。(FR-030、FR-032、D-11)
 
-**C-8** [制品类] `preview_target_check` 与 `resolve_effective_target` 二者**当前均无 CLI 入口**(实测 `grep -rn "preview_target_check\|resolve_effective_target" --include=*.py .` 只命中定义处 `:626`/`:679`、一处 docstring `:684` 与两个测试文件),故本 action 是它们的首个 CLI 暴露面;既有独立记录见 `.specify/memory/feedback/introspection/introspection-20260923T120035Z.md:162`。(FR-030)
+**C-8** [制品类] `preview_target_check` 与 `resolve_effective_target` 二者**当前均无 CLI 入口**(实测 `grep -rn "preview_target_check\|resolve_effective_target" --include=*.py .` 只命中定义处 `:626`/`:679`、一处 docstring `:684` 与两个测试文件),故本 action 是它们的首个 CLI 暴露面;既有独立记录见 `.specify/feedback/introspection/introspection-20260923T120035Z.md:162`。(FR-030)
 
 ## 输出字段
 
@@ -72,7 +72,7 @@
 
 ## 文档接线
 
-**C-26** [行为类] `templates/commands/team.md:114-119` 当前把五项检查描述为一个有序 1→5 序列并声明「the engine parse of `scripts/python/goal-utils.py`(`parse_goal` / `preview_target_check`)is the single source of truth for every judgment below」,但**全段无任何 CLI 调用行**——代理必须自行拼装调用(该缺口已记录于 `.specify/memory/feedback/backlog.md:36`)。US4 落地后该处 MUST 增一行 `run-checks` 的调用形式,MUST NOT 保留「靠代理自行拼装」的形态。(FR-029)
+**C-26** [行为类] `templates/commands/team.md:114-119` 当前把五项检查描述为一个有序 1→5 序列并声明「the engine parse of `scripts/python/goal-utils.py`(`parse_goal` / `preview_target_check`)is the single source of truth for every judgment below」,但**全段无任何 CLI 调用行**——代理必须自行拼装调用(该缺口已记录于 `.specify/feedback/backlog.md:36`)。US4 落地后该处 MUST 增一行 `run-checks` 的调用形式,MUST NOT 保留「靠代理自行拼装」的形态。(FR-029)
 
 **C-27** [制品类] 描述同五项检查的其余散文面 MUST 与新增的调用形式一致,不得留下第二套判据:`skills/internal/create-team/references/execution-guide.md:27,30`、`skills/internal/create-team/references/goal.md:45`、`docs/reference/commands/team.md:68,70`,以及 `team.md` 的 4 个逐工具副本(`.claude/commands/speckit.team.md:105`、`.github/prompts/speckit.team.prompt.md:105`、`.opencode/command/speckit.team.md:105`、`.qoder/commands/speckit.team.md:108`)。判据:逐工具副本经 `regen-command-copies.py` 再生后与源一致。(FR-029、D-17)
 

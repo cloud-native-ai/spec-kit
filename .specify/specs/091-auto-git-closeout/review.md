@@ -448,3 +448,7 @@ The claimed status is left **unchanged** (`Implemented` stays `Implemented`): a 
 Please share the contents of this document with the spec-kit framework developers.
 
 ---
+
+## Post-review closure note (2026-12-28)
+
+This review report records the pre-fix verdict (`blocked`, 3 blocking). The three P1 findings were subsequently repaired and the closure record is in `checkpoints/closure.md`; the feature detail records `Completed`. This historical review body is retained as the review-time snapshot.

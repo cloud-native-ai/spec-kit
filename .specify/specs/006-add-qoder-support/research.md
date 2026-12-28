@@ -2,7 +2,7 @@
 
 ## Context Summary
 
-本次需求需要把 Qoder 从“仓库中已有部分兼容痕迹”提升为“治理、初始化、刷新、文档与发布均正式承认的一等助手”。研究基于 `README.md`、`docs/**`、`.specify/memory/**`、`src/specify_cli/__init__.py`、`scripts/bash/generate-instructions.sh` 与 `tmp/patches/qoder-main/` 完成。
+本次需求需要把 Qoder 从“仓库中已有部分兼容痕迹”提升为“治理、初始化、刷新、文档与发布均正式承认的一等助手”。研究基于 `README.md`、`docs/**`、`.specify/**`、`src/specify_cli/__init__.py`、`scripts/bash/generate-instructions.sh` 与 `tmp/patches/qoder-main/` 完成。
 
 ## Key Findings
 
@@ -15,7 +15,7 @@
 
 ### 2. Governance and public docs are currently inconsistent with Qoder support
 
-- `.specify/memory/constitution.md` 的批准助手白名单仍只包含 GitHub Copilot、Qwen Code、opencode。
+- `.specify/constitution.md` 的批准助手白名单仍只包含 GitHub Copilot、Qwen Code、opencode。
 - `README.md` 与 `docs/installation.md` 的支持助手列表未包含 Qoder。
 - `templates/plan-template.md` 与 `templates/commands/agents.md` 也硬编码了旧白名单。
 - 因此若只改 CLI，会违反 FR-012/FR-013。

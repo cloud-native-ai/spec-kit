@@ -16,7 +16,7 @@
 
 - **D1 源码复制托管**:采集子集(session-analysis、core-change-watch、agent-customize、asset-baseline、可选 dependency-governance,约 1.0 MB、零 npm 依赖)复制到 `scripts/js/better-harness/`,附 UPSTREAM.md 溯源台账 + MIT LICENSE;与上游再同步为手动、按文件、diff 驱动。
 - **D2 多 CLI 扩展自有演进**:平台适配器(会话适配器 + 资产 provider)成为 Spec Kit 自有演进面,逐步覆盖八种受支持工具;现状以源码探测(doctor)为准,不依赖上游 roadmap 文档。
-- **D3 Spec Kit 执行工件入证据**:teams 运行工件(runs/、STATE.md、run-log.jsonl)与 `.specify/memory/feedback/` 条目升格为一等证据泳道(纯 Python 实现,无 Node 时保底可用)。
+- **D3 Spec Kit 执行工件入证据**:teams 运行工件(runs/、STATE.md、run-log.jsonl)与 `.specify/feedback/` 条目升格为一等证据泳道(纯 Python 实现,无 Node 时保底可用)。
 
 两层分离:公共证据层(collect-evidence 技能 + evidence-utils.py 编排器 → findings.json 合同,evidenceState 七态,剥离一切裁决字段)对消费者中立;消费层(improve-skills/agent/team)按 evidenceState 分拣候选(Unobserved 红线、候选冻结)后走各自既有优化流程;干预台账 + compare 提供纵向验证(Outcome-supported 判定,禁止无证据"已修复"结论)。
 
@@ -25,7 +25,7 @@
 ## Key Changes (planned)
 
 1. `scripts/js/better-harness/` 引擎子集落库(+ UPSTREAM.md、LICENSE、tests/js/ 子集测试)。
-2. `evidence-utils.py`(stdlib-only):doctor/collect/list/latest/compare;产物落 `.specify/memory/evidence/<run-id>/`。
+2. `evidence-utils.py`(stdlib-only):doctor/collect/list/latest/compare;产物落 `.specify/evidence/<run-id>/`。
 3. runs / feedback 两条 Spec Kit 自有泳道(纯 Python)。
 4. `collect-evidence` 技能(双镜像 + 注册表)+ `.specify/shared/workflow/evidence-step.md` 单一事实源。
 5. improve-skills / improve-agent / improve-team 接入证据步骤;improve-team 原始工件解析下沉为 runs 泳道消费。

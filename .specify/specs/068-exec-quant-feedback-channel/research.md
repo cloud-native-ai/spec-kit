@@ -79,7 +79,7 @@ excerpt reads) per create-plan § Phase 0 subagent-unavailable fallback; marked
 - **Serves**: FR-012（A2 裁决：`aggregated/` 平行子目录、按条落盘、可重建、禁可变聚合单文件）。
 - **Decision**:
   ```text
-  .specify/memory/exec-quant/aggregated/
+  .specify/exec-quant/aggregated/
   ├── <source-slug>/                # 源项目组；缺身份 = 字面 unknown-project
   │   └── records/
   │       └── <entry-filename>.json # 信封：attribution + verbatim record

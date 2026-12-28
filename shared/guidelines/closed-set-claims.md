@@ -47,6 +47,10 @@
 - 用 A/B 确定性证明包含性，或用包含性证明确定性；
 - 「允许全部脚本变化」而不同时给出结构不变量。
 
+## 标准允许类：stage-accounting（阶段记账）
+
+驱动与观察者在阶段边界写入的记账记录不属于任何特性的交付物，却会随特性分支一起落入实现区间。规格 MAY 在允许差异集中以类名 `stage-accounting` 声明允许该类，并在比较单元中按类处理；类成员 MUST 由运行时声明事实 `shared/declarations/facts/runtime-store-layout.yaml` 的 store 根集与 `.specify/state/` 机械导出（同一导出规则归 115 稳定性边界的阶段记账类），以及由阶段 owner 声明的 observer 实例路径按指针引用；规格 MUST NOT 手写成员路径清单，且 MUST NOT 因该类存在而放宽允许差异集之外的逐字节一致断言。未在允许差异集中声明该类的规格不得把该类当作隐含豁免。
+
 ## 与相邻 owner 的边界
 
 - **派生而非复制**：允许差异集是「源改动 → 产物」的派生量，归 `.specify/shared/guidelines/one-source-of-truth.md` 的 owner / 引用纪律；本文件只规定它 MUST 被派生或被守卫钉住。

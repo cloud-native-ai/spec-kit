@@ -24,7 +24,7 @@
 - DoD-5: 范围闭合：变更集 ⊆ Expected Artifact Set（77 成员）∪ 证据落点类（含 spec 根 `coverage-baseline.txt`）；生命周期两载体同步；确定性门绿
 - DoD-6: `verification.md` 收口：SC-001…SC-010 逐条读数（final 路径 SC-001…SC-007 = pass）、smoke 记录、red-run record、Completion Gate 读数齐全
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

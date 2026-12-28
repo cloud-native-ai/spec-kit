@@ -2,11 +2,11 @@
 
 **Requirement ID**: 063 (from branch `063-review-p1-governance`)
 **Requirement Key**: `063-review-p1-governance`
-**Related Feature**: Feature 063 Review P1 Governance（评审 P1 治理） (from `.specify/memory/features.md`，状态 Planned)
+**Related Feature**: Feature 063 Review P1 Governance（评审 P1 治理） (from `.specify/features.md`，状态 Planned)
 **Input**: Design documents from `.specify/specs/063-review-p1-governance/` — plan.md, requirements.md, research.md, data-model.md, contracts/ ×4（34 条款）, quickstart.md, feature-ref.md；权威评审报告 `.specify/specs/062-humanize-command/review.md`（证据，不编辑）
 **Prerequisites**: plan.md (required), requirements.md (required), research.md, data-model.md, contracts/, quickstart.md, feature-ref.md, notes/ 冻结基线
 
-**Tests Mode**: ON — Constitution Principle IV "Test-First & Contract-Driven Implementation" is test-mandating（`.specify/memory/constitution.md` 确定性 grep 检出 MUST 级测试要求）；本特性包含可执行代码（三个引擎脚本的 args-manifest/缺参行为、抽取器双宽度实现），template-only 门不适用；每个机制先写契约测试/变异演练（红）再实现（FR-027/C-32），另按 engine-action 封闭集与镜像守卫的既有契约测试同批更新。
+**Tests Mode**: ON — Constitution Principle IV "Test-First & Contract-Driven Implementation" is test-mandating（`.specify/constitution.md` 确定性 grep 检出 MUST 级测试要求）；本特性包含可执行代码（三个引擎脚本的 args-manifest/缺参行为、抽取器双宽度实现），template-only 门不适用；每个机制先写契约测试/变异演练（红）再实现（FR-027/C-32），另按 engine-action 封闭集与镜像守卫的既有契约测试同批更新。
 
 **Tests**: 契约测试 MANDATORY 且红先行（断言的路径/字面量尚未存在或行为未实现）。变异演练覆盖全部否定命题条款（"X MUST NOT 发生"）。名字级失败对比以冻结基线为准（零新增失败判据），既有失败不属本特性修复面。
 
@@ -23,14 +23,14 @@
 - DoD-7: `verification.md` lists SC-001..SC-014 with status and evidence paths; quickstart S1–S10 real runs recorded in `notes/quickstart-run.md`.
 - DoD-8: `git diff -- .specify/specs/062-humanize-command/` 为空（062 制品零变更）；新增外部服务、网络调用、模型 API、第三方依赖、后台常驻进程数均为 0。
 
-**DoD Status**: met with one void row (2026-10-20) — DoD-1/2/3/5/6/7/8 全部实测通过（证据 `verification.md` 各节与 § Polish/T050）；DoD-4 判 **void**：其「全绿」前提于 plan 冻结时即已为假（`notes/baseline-failed-tests.txt` 行 4–5 早于该行冻结两条基线失败，wrap-up 复验 `2 failed, 164 passed` 均为基线名），按 `feature-integration.md` Pre-Status-Flip Gate 第 6 条不阻塞翻转，详见该行内联注记。
+**DoD Status**: green-with-void (2026-10-20) — DoD-1/2/3/5/6/7/8 全部实测通过（证据 `verification.md` 各节与 § Polish/T050）；DoD-4 判 **void**：其「全绿」前提于 plan 冻结时即已为假（`notes/baseline-failed-tests.txt` 行 4–5 早于该行冻结两条基线失败，wrap-up 复验 `2 failed, 164 passed` 均为基线名），按 `feature-integration.md` Pre-Status-Flip Gate 第 6 条不阻塞翻转，详见该行内联注记。
 
 ## Completion Gate
 
 - GATE-1: Zero NEW test failures by name — check: `bash scripts/bash/run-tests.sh --names-out /tmp/s63-gate1.txt` 后 `comm -13 .specify/specs/063-review-p1-governance/notes/baseline-failed-tests.txt /tmp/s63-gate1.txt` 输出为空（比较形态 owner：`.specify/skills/internal/implement-feature/SKILL.md` § Test runs；本文件只具名 feature 冻结名单，不复述其程序）。
 - GATE-2: Per-tool copies clean — check: `python3 scripts/python/regen-command-copies.py --check` 相对 `notes/baseline-regen-check.txt` 零 NEW drift，且 analyze/review/implement 的四个 per-tool 副本含本次编辑。
 - GATE-3: Touched mirrors byte-identical — check: `python3 scripts/python/sync-mirrors.py --check` 相对 `notes/baseline-mirror-check.txt` 零 NEW DIFF 行，且本特性触碰对（plan.md § Mirror Obligations 表所列源文件）逐一 `diff -q` exit 0。
-- GATE-4: Compile face — check: `python3 .specify/scripts/python/probe-utils.py --action compile-embeds --check` 零漂移（相对 `notes/baseline-compile-check.txt` 零 NEW attribution）；`grep -n "2026-10-15" .specify/memory/feedback/backlog.md` 第 89 行行内状态段读作 `closed`。
+- GATE-4: Compile face — check: `python3 .specify/scripts/python/probe-utils.py --action compile-embeds --check` 零漂移（相对 `notes/baseline-compile-check.txt` 零 NEW attribution）；`grep -n "2026-10-15" .specify/feedback/backlog.md` 第 89 行行内状态段读作 `closed`。
 - GATE-5: Contract tests green — check: `python3 -m pytest tests/contract/test_clause_forms.py tests/contract/test_clause_coverage.py tests/contract/test_review_p1_checklist_governance.py tests/contract/test_review_p1_recheck_waiver.py tests/contract/test_review_p1_review_loop.py tests/contract/test_probe_engine_action_sets.py tests/contract/test_engine_face_contract.py tests/contract/test_evidence_binding_contract.py tests/contract/test_baseline_preflight_contract.py tests/contract/test_premise_carrier_contract.py -q` exit 0。<!-- void 2026-10-20: 本 gate 的 "exit 0" 前提于 plan 冻结时即已为假——该 10 文件集合含两条冻结基线失败（`test_clause_forms.py::test_the_four_md_forms_never_co_occur_in_one_file`、`test_clause_coverage.py::test_c5_gate_budget_is_unchanged_by_the_owner_document`，`notes/baseline-failed-tests.txt` 行 4–5，2026-10-19 冻结早于本 gate 行）。wrap-up 复验实测 `2 failed, 164 passed`，两条失败均为基线名、063 新增/认领测试全绿；判 void 不阻塞翻转（`feature-integration.md` Pre-Status-Flip Gate 第 6 条），测量与对照见 `verification.md` § Completion Gate 复验 -->
 - GATE-6: No open/claimed rows — check: `grep -cE '^- \[[ >]\]' .specify/specs/063-review-p1-governance/tasks.md` 返回 0（`[~]` 行如有，列于 `verification.md` deferred_tasks）。
 - GATE-7: Structural validity — check: `python3 .specify/scripts/python/validate-tasks.py .specify/specs/063-review-p1-governance/tasks.md` exit 0（34 绿点、无 collision）；`python3 .specify/scripts/python/validate-requirements.py .specify/specs/063-review-p1-governance/requirements.md` exit 0。
@@ -72,7 +72,7 @@
 
 **Purpose**: Freeze the pre-change side of every diff/drift premise and record the environment verdict before any artifact is written.
 
-- [X] T001 捕获改前侧证据：逐项实跑并写入 `.specify/specs/063-review-p1-governance/notes/pre-change-measurements.md`（命令、日期、真实输出）——`python3 scripts/python/regen-command-copies.py --check`（落盘 `notes/baseline-regen-check.txt`）、`python3 scripts/python/sync-mirrors.py --check`（落盘 `notes/baseline-mirror-check.txt`）、`python3 .specify/scripts/python/probe-utils.py --action compile-embeds --check`（落盘 `notes/baseline-compile-check.txt`）、062 覆盖通道 dark 实测与 `find .specify/specs -name coverage-baseline.txt` 清点、`.specify/memory/register.md` 的 `REC-` 行数清点、`.specify/memory/feedback/backlog.md` 第 89 行状态快照；`notes/baseline-failed-tests.txt`（63 名）与 `coverage-baseline.txt` 已于本 tasks 生成阶段重冻/首冻（2026-10-19，见 § measured premises），本行只引用不重跑；环境判据一律指向本文件 § Environment Prerequisites，不在此复述。
+- [X] T001 捕获改前侧证据：逐项实跑并写入 `.specify/specs/063-review-p1-governance/notes/pre-change-measurements.md`（命令、日期、真实输出）——`python3 scripts/python/regen-command-copies.py --check`（落盘 `notes/baseline-regen-check.txt`）、`python3 scripts/python/sync-mirrors.py --check`（落盘 `notes/baseline-mirror-check.txt`）、`python3 .specify/scripts/python/probe-utils.py --action compile-embeds --check`（落盘 `notes/baseline-compile-check.txt`）、062 覆盖通道 dark 实测与 `find .specify/specs -name coverage-baseline.txt` 清点、`.specify/register.md` 的 `REC-` 行数清点、`.specify/feedback/backlog.md` 第 89 行状态快照；`notes/baseline-failed-tests.txt`（63 名）与 `coverage-baseline.txt` 已于本 tasks 生成阶段重冻/首冻（2026-10-19，见 § measured premises），本行只引用不重跑；环境判据一律指向本文件 § Environment Prerequisites，不在此复述。
 
 **Checkpoint**: pre-change measurements exist; every later "diff against pre-change" premise has a dated baseline.
 
@@ -125,7 +125,7 @@
 
 ### Implementation for User Story 2
 
-- [X] T017 [P] [US2] [blockedBy: T016] 实现 C-11：`templates/commands/review.md` § Handoffs "After" 以具名义务替换无所有者的 "Apply improvements to spec-kit templates/commands/scripts"——报告中每条 `REC-`（[[STR-003]]）在同一提交以既有指针行形态（per `.specify/memory/register.md`，编号 → 一行含义 → 报告锚点 → 状态）登记；行形态 owner 为 register，命令只拥有登记义务。
+- [X] T017 [P] [US2] [blockedBy: T016] 实现 C-11：`templates/commands/review.md` § Handoffs "After" 以具名义务替换无所有者的 "Apply improvements to spec-kit templates/commands/scripts"——报告中每条 `REC-`（[[STR-003]]）在同一提交以既有指针行形态（per `.specify/register.md`，编号 → 一行含义 → 报告锚点 → 状态）登记；行形态 owner 为 register，命令只拥有登记义务。
 - [X] T018 [P] [US2] [blockedBy: T016] 实现 C-12（机制经 2026-10-20 用户裁定改指内容刷新 owner）：`templates/instructions-template.md` § ID Register 枚举句加入 `REC-`（bd108d5a 落位）；活动 `.specify/instructions.md` 经 `/speckit.instructions`（manage-instructions Action 5）内容刷新获得该行（a8c3c1f0 落位，MUST NOT 手改运行时副本，MUST NOT 扩展 additive-only 的 `generate-instructions.sh`）；以 `grep -n "REC-" .specify/instructions.md` 验证落位（line 176）、`git diff` 于符号链接集为空。
 - [X] T019 [P] [US2] [blockedBy: T016] 实现 C-13：`shared/workflow/feedback-step.md` § Scope guard 保持 wrap-up 条目 `scope: local` 规则，并点名全局 review 建议的既有合法入口——`/speckit.feedback` manage-feedback Path A digest § A3 自省(Introspection)（评审报告 "Mode 5 自省" 为历史名）；不新建 intake 存储、跟踪引擎或评分系统。
 - [X] T020 [P] [US2] [blockedBy: T016] 实现 C-14：`templates/review-template.md` § 5 与 Replacement Rule 3 把 repo-relative 路径改为 REC 目标主形态（任意 checkout 可解析），绝对路径仅作括号补充；无 repo-relative 形态的外部目标标记 `external` 并给出理由；不回退到 061 的机器本地 absolute-only 形态。
@@ -240,20 +240,20 @@
 
 **Purpose**: 收口 F4 的全单元重编译与 backlog 翻转、两顶帽子同步分发、全局回归对比、quickstart 端到端、跨切面证据与 Feature 状态推进。
 
-- [X] T044 [blockedBy: T027,T032] 实现 C-25：渲染器与注册表变更全部落位后（见 § Dependencies），运行 `python3 .specify/scripts/python/probe-utils.py --action compile-embeds` 重编译全部编译单元；`--action compile-embeds --check` 零漂移；适用处以 `--reconcile` 收口（固定次序 compile → regen → sync）；同一提交把 `.specify/memory/feedback/backlog.md` 第 89 行（2026-10-15 direct-fix 行）状态翻转为 `closed` 并附 `--check` 输出为证据；结果记入 `verification.md`；认领 C-25。 [green: contracts/engine-face-contract.md#C-25]
+- [X] T044 [blockedBy: T027,T032] 实现 C-25：渲染器与注册表变更全部落位后（见 § Dependencies），运行 `python3 .specify/scripts/python/probe-utils.py --action compile-embeds` 重编译全部编译单元；`--action compile-embeds --check` 零漂移；适用处以 `--reconcile` 收口（固定次序 compile → regen → sync）；同一提交把 `.specify/feedback/backlog.md` 第 89 行（2026-10-15 direct-fix 行）状态翻转为 `closed` 并附 `--check` 输出为证据；结果记入 `verification.md`；认领 C-25。 [green: contracts/engine-face-contract.md#C-25]
 - [X] T045 [blockedBy: T044] 实现 C-31（两顶帽子同步）：按固定次序运行 `python3 scripts/python/regen-command-copies.py`（analyze/review/implement 四副本刷新）、`bash scripts/bash/generate-instructions.sh`（终态确认）、`python3 scripts/python/sync-mirrors.py --write --only templates --only skills/internal --only shared --only scripts`（源→镜像落位，本特性触碰的既有漂移对随写清除）；随后以 `--check` 对照 T001 落盘基线（per `notes/baseline-mirror-check.txt` 与 `notes/baseline-regen-check.txt`，2026-10-19，见 § Environment Prerequisites）确认零 NEW 漂移且触碰对字节一致；结果记入 `verification.md`；认领 C-31。 [green: contracts/cross-cutting-constraints.md#C-31]
 - [X] T046 [blockedBy: T045] 实现 C-32：`bash scripts/bash/run-tests.sh --names-out /tmp/s63-after.txt` 后 `comm -13 .specify/specs/063-review-p1-governance/notes/baseline-failed-tests.txt /tmp/s63-after.txt` 输出为空（零新增失败；既有失败不属本特性修复面，基线不放宽不改写）；盘点逐机制变异演练清单（每条否定命题条款都有证明守卫在对象被破坏时转红的演练）并记入 `verification.md`；清理 `/tmp/s63-after.txt`；认领 C-32。 [green: contracts/cross-cutting-constraints.md#C-32]
 - [X] T047 [blockedBy: T045] 按 `quickstart.md` 实跑 S1–S10 端到端（各场景含 teardown；S6 在隔离工作区逐字执行编译 face 引擎调用），把命令、真实输出与退出码记入 `.specify/specs/063-review-p1-governance/notes/quickstart-run.md`。
 - [X] T048 [blockedBy: T045] 实现 C-33：对照 `pyproject.toml` 依赖清单与改动面 diff、对源码变更做网络调用/外部服务/后台常驻检索，确认新增外部服务、网络调用、模型 API、第三方依赖、后台常驻进程数均为 0；结果记入 `verification.md`；认领 C-33。 [green: contracts/cross-cutting-constraints.md#C-33]
 - [X] T049 [blockedBy: T045] 实现 C-34：`git diff --stat -- .specify/specs/062-humanize-command/` 输出为空（062 四治理制品与 notes 实例零变更，FR-029）；结果记入 `verification.md`；认领 C-34。 [green: contracts/cross-cutting-constraints.md#C-34]
 - [X] T050 [blockedBy: T046,T047,T048,T049] SC 收口：在 `verification.md` 列出 SC-001..SC-014 状态与证据路径（度量来源 per requirements § Measurement Sources & Collection Methods）；运行 `python3 .specify/scripts/python/validate-requirements.py .specify/specs/063-review-p1-governance/requirements.md` 与 `python3 .specify/scripts/python/validate-tasks.py .specify/specs/063-review-p1-governance/tasks.md` 确认 exit 0、34 绿点无 collision。
-- [X] T051 [blockedBy: T050] 按 `.specify/shared/workflow/feature-integration.md` 将 Feature 063 从 `Planned` 推进到 `Implemented`：同步 `.specify/memory/features.md` 注册行与 `.specify/memory/features/063.md` 详情，记录本次实现证据路径（Pre-Status-Flip Gate 全过后才翻转）。
+- [X] T051 [blockedBy: T050] 按 `.specify/shared/workflow/feature-integration.md` 将 Feature 063 从 `Planned` 推进到 `Implemented`：同步 `.specify/features.md` 注册行与 `.specify/features/063-review-p1-governance.md` 详情，记录本次实现证据路径（Pre-Status-Flip Gate 全过后才翻转）。
 
 ---
 
 ## Feature Integration Review
 
-- 2026-10-19, tasks phase: `.specify/memory/features.md` registers Feature 063（status `Planned`，clarify 2026-10-19 绑定 + plan 2026-10-19 推进），`.specify/memory/features/063.md` 详情存在。本任务分解不暴露新 Feature、不使既有 Feature 失效（51 项任务全部落在 FR-001..FR-030 / C-1..C-34 范围内；无跨 Feature 归属争议——机制编辑全部位于本特性声明的 owner 文件）。T051 仅在全部 gate 通过后将状态推进 `Planned → Implemented`；本阶段状态保持 `Planned`。
+- 2026-10-19, tasks phase: `.specify/features.md` registers Feature 063（status `Planned`，clarify 2026-10-19 绑定 + plan 2026-10-19 推进），`.specify/features/063-review-p1-governance.md` 详情存在。本任务分解不暴露新 Feature、不使既有 Feature 失效（51 项任务全部落在 FR-001..FR-030 / C-1..C-34 范围内；无跨 Feature 归属争议——机制编辑全部位于本特性声明的 owner 文件）。T051 仅在全部 gate 通过后将状态推进 `Planned → Implemented`；本阶段状态保持 `Planned`。
 
 ## Dependencies & Execution Order
 
@@ -384,8 +384,8 @@ Total: 34 clauses, each claimed exactly once. 分区随行序使每份契约的�
 - 镜像漂移: `python3 scripts/python/sync-mirrors.py --check` → **202 条既有 DIFF**（`grep -c '^DIFF'` 计数；含本特性触碰对 `shared/workflow/feature-integration.md`、`feedback-step.md`）；判据 = 零 NEW，触碰对经 T045 sync 清除。
 - regen copies: `python3 scripts/python/regen-command-copies.py --check` → `OK: all per-tool command copies match the source templates.`
 - compile face: `python3 .specify/scripts/python/probe-utils.py --action compile-embeds --check` → `74 units, zero drift`（改前干净态；C-25 重编译后回到零漂移）。
-- register: `grep -c "REC-" .specify/memory/register.md` → `0`（前向机制的起点事实）。
-- backlog: `.specify/memory/feedback/backlog.md` 第 89 行实测为 `2026-10-15 | introspection-20261015T081832Z#F-01… | direct-fix | … | open(修复须同步全部编译单元重编译 + --reconcile 收口…) | —`，与 C-25 的翻转前提一致。
+- register: `grep -c "REC-" .specify/register.md` → `0`（前向机制的起点事实）。
+- backlog: `.specify/feedback/backlog.md` 第 89 行实测为 `2026-10-15 | introspection-20261015T081832Z#F-01… | direct-fix | … | open(修复须同步全部编译单元重编译 + --reconcile 收口…) | —`，与 C-25 的翻转前提一致。
 - 覆盖通道: `python3 .specify/scripts/python/account-clause-coverage.py --spec .specify/specs/063-review-p1-governance` → `FR universe: 30 / FR claimed: 30 / FR uncovered: 0`，`status: baseline-missing`（首冻前）；`find .specify/specs -name coverage-baseline.txt` → 冻结前仅 `053-machine-decidable-artifacts`。
 - 覆盖基线首冻: `python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/063-review-p1-governance --freeze > .specify/specs/063-review-p1-governance/coverage-baseline.txt` → exit 0，497 行，`base-sha bf88f2c63857`（语料排除 063 自身契约；陷阱：该文件比较须 `LC_ALL=C comm -13`——文件头自述 glibc collation 下 locale 差异会使 comm 误报全量 delta）。
 - gate 注册形锚点: `shared/definitions/probe-definitions.md` L117 `| gate-implement-checklist-waiver | command-gate | /speckit.implement | … |`；`h-gate-evidence` 绑定行形 `| h-gate-evidence | @point:confirm-gate | <gate-id> | … |`（T032 按此同形落 [[STR-001]]）。

@@ -5,7 +5,7 @@
 
 - **C-1** 载荷采集（read-only sweep）
 
-打包流程 MUST 扫描 `<workspace>/.specify/memory/exec-quant/`：
+打包流程 MUST 扫描 `<workspace>/.specify/exec-quant/`：
 
 - `records/*.json` 逐条文件 + 遗留 `records.jsonl` 逐行条目，两类并存时**全部**纳入
   （全量包含，FR-001）。

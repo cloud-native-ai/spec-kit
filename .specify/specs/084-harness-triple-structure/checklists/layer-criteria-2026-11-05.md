@@ -2,7 +2,7 @@
 
 **Purpose**: 检验 Feature 084「Harness 三重结构（markdown + yaml + script）」需求的**写作质量**——范围判据 D1 ∧ D2 是否可判定、候选屏幕 S 是否可重算、三批迁移是否各自独立可验收、`complete`／`pending` 与封闭原因集是否闭合、双写者与 081 冻结面是否可测量、Two Hats 的镜像与分发路径是否写全、非目标 N1–N7 是否可判。每一条都是对需求文本（或它点名的 owner）的提问，**不是**对实现行为的检验：凡只有跑一遍产品才能回答的条目，本身就是本清单的缺陷。
 **Created**: 2026-11-05
-**Feature (Requirement Scope)**: `.specify/memory/features/084.md`（Feature 084 Harness 三重结构）
+**Feature (Requirement Scope)**: `.specify/features/084-harness-triple-structure.md`（Feature 084 Harness 三重结构）
 **Requirements (What)**: [../requirements.md](../requirements.md) — 19 FR / 6 SC / 14 STR / 4 user stories / A1–A10 / N1–N7
 **Specifications (How, context only)**: [../plan.md](../plan.md)、[../data-model.md](../data-model.md)、[../contracts/](../contracts/)、[../quickstart.md](../quickstart.md)、[../tasks.md](../tasks.md) —— 只用于暴露需求的缺口、歧义与冲突，**从不**为它们自身打分。
 

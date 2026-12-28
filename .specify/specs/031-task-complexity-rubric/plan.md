@@ -26,12 +26,12 @@ Technical approach: this is a **documentation/prompt-framework** change (Constit
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, v1.5.0.1):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, v1.5.0.1):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every design element traces to `requirements.md` FR-001…FR-012; the template section is generated from the spec, not vice versa |
-| II | Feature-Centric Development | ✅ Pass | Bound to Feature 032; `.specify/memory/features.md` row + `.specify/memory/features/032.md` created (clarify) and advanced to `Planned` (this plan) |
+| II | Feature-Centric Development | ✅ Pass | Bound to Feature 032; `.specify/features.md` row + `.specify/features/032-task-complexity-rubric.md` created (clarify) and advanced to `Planned` (this plan) |
 | III | Intent-Driven Development | ✅ Pass | Plan states the "what/why" of effort calibration before the "how"; rubric content is intent guidance, refined multi-step (requirements → clarify → plan) |
 | IV | Test-First & Contract-Driven Implementation | ⚠ Partial — see Complexity Tracking | Template-only feature: no executable runtime code. Per Principle VII, "tests" verify template content/structure/mirror-parity instead of runtime behavior; the test module is written before the template edit |
 | V | AI Agent Integration Standards | ✅ Pass | Rubric is provider-neutral guidance for the approved agents; introduces no new provider and no provider-specific keyword dependency |

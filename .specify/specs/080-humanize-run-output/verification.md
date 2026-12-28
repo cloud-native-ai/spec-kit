@@ -283,7 +283,7 @@ $ LC_ALL=C comm -3 <regenerated> <test-evidence/wiring-inventory-baseline.txt>
 | 腿 | 判据 | 实测 |
 |----|------|------|
 | ① 分类完备 | 未分类 = 0 | `0`；总数 164 = 7+4+1+114+38 |
-| ② 活源类义务（L/L，L 实测重算） | 7 项各有归属 | `templates/commands/humanize.md`（WC-01…04）、`skills/external/humanize/**`（IP/EX/RP 组）、`docs/reference/commands/humanize.md`（WC-08/09）、两份契约测试（WC-12/13/14）、`.specify/memory/features.md` + `features/062.md`（WC-10/11） |
+| ② 活源类义务（L/L，L 实测重算） | 7 项各有归属 | `templates/commands/humanize.md`（WC-01…04）、`skills/external/humanize/**`（IP/EX/RP 组）、`docs/reference/commands/humanize.md`（WC-08/09）、两份契约测试（WC-12/13/14）、`.specify/features.md` + `features/062.md`（WC-10/11） |
 | ③ 派生副本与镜像 | 两个引擎 exit 0 | `regen-command-copies.py --check` → `OK: all per-tool command copies match the source templates.` rc=0；`sync-mirrors.py --check` → 六对全 `ok`（含 `skills/external/ == .specify/skills/ (408 files)`）rc=0 |
 | ④ 冻结验证类补集 | 每个文件与基线逐字节一致（F/F，实测分母 38） | `git diff --quiet 35ff11bc -- <path>` 逐项：`identical=38`、`differing=0` |
 | ⑤ 结构不变量 | 命令名册不变、门禁新增行 0 命中、Feature 062 状态不变 | 27 条模板；`blocking_hits=0`；062 `**Status**: Implemented`（见 T034） |

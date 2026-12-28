@@ -23,7 +23,7 @@ Reframe the `agent-setup` skill around a **unified environment-variable** config
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -128,7 +128,7 @@ N/A — no Constitution gate violations.
 
 <!--
   ACTION REQUIRED for /speckit.plan:
-  Do NOT hard-code principle names here. Instead, read `.specify/memory/constitution.md`,
+  Do NOT hard-code principle names here. Instead, read `.specify/constitution.md`,
   enumerate every heading matching `### <roman-or-arabic-numeral>. <name>` (e.g.
   `### I. Template-First Architecture`, `### IV. Test-First Development`), and render
   ONE row in the table below per principle in the exact order they appear in the
@@ -141,7 +141,7 @@ N/A — no Constitution gate violations.
   - Evidence (one-line citation pointing at the design artefact that demonstrates compliance)
 -->
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

@@ -24,7 +24,7 @@
 - DoD-5: 框架源改动经 `sync-mirrors.py` 投影到 `.specify/` 镜像（byte-identical、无新增漂移）并经 `specify init` 分发；相邻四点 owner 段落零改动；每条新规则定义点计数 = 1；零新机制与确认门控扫描基线 30/0 不变
 - DoD-6: 范围闭合（变更集 ⊆ Expected Artifact Set ∪ 证据落点类，基线 `3152eaa21`；含 `coverage-baseline.txt` 冻结基线）；`.specify/features/128-requirements-sc-acceptance.md` / `.specify/features.md` 两载体同步；`verification.md` 逐 SC 证据 + smoke 记录 + Completion Gate 读数收口
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

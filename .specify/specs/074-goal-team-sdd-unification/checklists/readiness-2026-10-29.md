@@ -1,10 +1,10 @@
-<!-- merged from 074a-authorized-routing (source: .specify/specs/074a-authorized-routing/checklists/readiness-2026-10-29.md) -->
+<!-- merged from 074a-authorized-routing (source: .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/checklists/readiness-2026-10-29.md) -->
 
 # Implementation-Readiness Checklist: 授权席位的有界嵌套 SDD 调用与确定性分流（Feature 074 / Slice 074a）
 
 **Purpose**: Judge whether the slice's requirement set (20 FR / 6 SC / 10 STR) is complete, unambiguous and decidable **before** implementation begins — i.e. whether every clause hands the implementer, the reviewer and the acceptance fixture a verdict they can reach without inventing intent.
 **Created**: 2026-10-29
-**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074a-authorized-routing/`
+**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/`
 **Requirements (What)**: [requirements.md](../requirements.md)（20 FR / 6 SC / 10 STR；append-only `## Clarifications`；D-1/D-2/D-3）
 **Specifications (How, context only)**: [plan.md](../plan.md)、[tasks.md](../tasks.md)、[data-model.md](../data-model.md)、[contracts/](../contracts/) — 读它们只为暴露需求的缺口/歧义，不评分、不当作需求
 
@@ -84,7 +84,7 @@
 
 - **Verdict counts**: 32 items — **18 pass**, **14 fail**; every item carries a traceability anchor (`Req §…` / `Gap` / `Ambiguity` / `Assumption`), i.e. 32/32 = 100% ≥ the methodology's 80% floor, and no item asks about implementation behaviour (`Verify`/`Test`/`Confirm`/`Check` forms are absent by construction).
 - **Gap-finding method and same-author disclosure** (three facts, stated so a later reader can re-derive the evidentiary strength of every row): (1) the artifacts judged here were authored by the requirements / clarify / plan / tasks dispatches (commits `78e26f0ca`, `907d21fbe`, `a98155404`), not by this dispatch — a fresh, isolated execution — so per `.specify/shared/workflow/objective-analysis-gate.md` § When the gate fires the same-author condition does not fire for this session; (2) the dispatch brief fixed `decomposition=single-package` with no subagent dispatch, so no fresh-context detector was staffed even had the gate fired; (3) therefore every row above is `(direct read)`, and the program-derivable premises were executed rather than assumed — see the validator run below.
-- **Program evidence** (the authority for the counts, not hand-typed): `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074a-authorized-routing/requirements.md` → `status: ok`; `id-contiguous`, `doc-order`, `ref-resolvable`, `marker-count`, `dup-id` all `pass (0)`; `scanned: 492 lines, 26 definition rows, 10 shared strings`; `0 error(s), 0 warning(s)`; exit 0. Structural recounts at this stage: 3 user stories / 11 `Given` scenarios, 13 edge cases, 11 assumptions (`A1`–`A7`, `A9`–`A12`), Parent Mapping rows 20 FR + 6 SC + 10 STR.
+- **Program evidence** (the authority for the counts, not hand-typed): `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md` → `status: ok`; `id-contiguous`, `doc-order`, `ref-resolvable`, `marker-count`, `dup-id` all `pass (0)`; `scanned: 492 lines, 26 definition rows, 10 shared strings`; `0 error(s), 0 warning(s)`; exit 0. Structural recounts at this stage: 3 user stories / 11 `Given` scenarios, 13 edge cases, 11 assumptions (`A1`–`A7`, `A9`–`A12`), Parent Mapping rows 20 FR + 6 SC + 10 STR.
 - **Fail list (14)** — each is a requirement-set defect handed back, not repaired here (the repair path is the driver's `plan`/`tasks` loop, per this command's Handoffs):
   | Item | Gap | Design face that would inherit it |
   |------|-----|-----------------------------------|
@@ -106,13 +106,13 @@
 - **Boundary of this run**: `requirements.md`, `plan.md`, `tasks.md`, `data-model.md`, `contracts/`, `checklists/requirements.md` and the parent spec were **not** edited; this file is the only new artifact (plus its stage evidence record). Answering an item here means judging the requirement text, not fixing it.
 - **Reader baseline**: a framework maintainer who did not take part in this run — every framework term used above (`[[STR-…]]`, D-1/D-2/D-3, the depth-2 chain, the routing verdict) is defined in `requirements.md` or reached by owner path.
 
-<!-- merged from 074b-nested-governance (source: .specify/specs/074b-nested-governance/checklists/readiness-2026-10-29.md) -->
+<!-- merged from 074b-nested-governance (source: .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/checklists/readiness-2026-10-29.md) -->
 
 # Implementation-Readiness Checklist: 外层消费、概念扩散与兼容安全（Feature 074 / Slice 074b）
 
 **Purpose**: Judge whether the slice's requirement set (8 FR / 2 SC / 7 STR) is complete, unambiguous and decidable **before** implementation begins — i.e. whether every clause hands the implementer, the reviewer and the acceptance fixture a verdict they can reach without inventing intent.
 **Created**: 2026-10-29
-**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074b-nested-governance/`
+**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/`
 **Requirements (What)**: [requirements.md](../requirements.md)（8 FR / 2 SC / 7 STR；`## Parent Mapping`；`## Cross-Slice Design Attribution` D-1/D-2/D-3；append-only `## Clarifications`）
 **Specifications (How, context only)**: [plan.md](../plan.md)、[tasks.md](../tasks.md)、[data-model.md](../data-model.md)、[contracts/](../contracts/)、[quickstart.md](../quickstart.md)、[feature-ref.md](../feature-ref.md) — 读它们只为暴露需求的缺口/歧义，不评分、不当作需求
 
@@ -208,7 +208,7 @@ Where a prior stage's judgement exists, it is quoted and re-checked against the 
 
 Full capture — command lines, complete output, exit statuses: [`test-evidence/checklist-stage-checks.md`](../test-evidence/checklist-stage-checks.md).
 
-- `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074b-nested-governance/requirements.md` → `status: ok`; `id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` all `pass (0)`; **308 lines**, **10 definition rows** (8 FR + 2 SC), **7 shared strings**; `0 error(s), 0 warning(s)`; exit 0.
+- `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` → `status: ok`; `id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` all `pass (0)`; **308 lines**, **10 definition rows** (8 FR + 2 SC), **7 shared strings**; `0 error(s), 0 warning(s)`; exit 0.
 - `pre-analyze-check.py --spec-dir .specify/specs/074b-nested-governance --stage tasks --repo .` → `decision=pass errors=0 advisories=21 waived=0` (`fr: 8`, `sc: 2`, `tasks: 26`). All 21 advisories are `missing-path` for the three test files this slice has not created yet (`test_nested_run_report.py`, `test_sdd_diffusion.py`, `test_sdd_compat_containment.py`) — expected before implementation, none of them a requirement defect. Note the fact: the gate has **no** `checklist` stage value (`--stage {requirements,plan,tasks}`), so the latest stage's view is the closest available cross-artifact read.
 - `decomposition-check.py --mode tasks` → `{"decision": "proceed", "measured": {"fr_count": 8, "task_count": 26, "fr_ceiling": 30, "task_ceiling": 40}}`, exit 0.
 - Structural recounts (evidence §4): 8 `- **FR-` rows, 2 `- **SC-` rows, 7 shared-string table rows, 8 + 2 + 7 Parent Mapping rows, 6 `**Given**` scenarios, 5 edge-case rows, 5 assumption rows, 2 user stories, 0 `NEEDS CLARIFICATION`, citation census `STR-001…007` = 2/4/2/2/2/2/2.

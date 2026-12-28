@@ -104,7 +104,7 @@ SC-006_note=test-evidence/green-sc006-adr-traceability.txt — scenario E is the
 
 SC-007_status=pass
 SC-007_value=five aliases × three trees = 0 hits (same as the pre-change baseline: all five were 0); A3 alias list still present with all five terms; owner `shared/guidelines/decision-tension.md` is inside the scanned surface and carries 0 (it is not whitelisted)
-SC-007_note=test-evidence/terminology-counts-after.txt; whitelist is exactly two places, both outside the trees (§ Assumptions A3 and .specify/memory/features/076.md § 附)
+SC-007_note=test-evidence/terminology-counts-after.txt; whitelist is exactly two places, both outside the trees (§ Assumptions A3 and .specify/features/076-decision-tension-contract.md § 附)
 
 SC-008_status=pass
 SC-008_value=deleted or rewritten lines outside the declared allowed delta set = 0 (detection-and-severity.md: 1 removed = the count heading, 37 added = count heading + new channel section; critique-and-self-critique.md: 0 removed, 18 added = the quartet subsection); item counts: rejection forms 4→4, boundary declarations 6→6, consumer-list rows 4→4, pass sections A–G→A–G+I, DO-NOT-FLAG 6→6, severity domain 4→4

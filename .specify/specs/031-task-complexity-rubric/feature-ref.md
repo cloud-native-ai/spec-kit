@@ -3,8 +3,8 @@
 **Requirement Key**: `031-task-complexity-rubric`  
 **Feature**: 032 — Task Complexity Rubric  
 **Status**: Planned (advanced from Draft by `/speckit.plan` on 2026-07-20)  
-**Feature Detail**: `.specify/memory/features/032.md`  
-**Feature Index Row**: `.specify/memory/features.md`
+**Feature Detail**: `.specify/features/032-task-complexity-rubric.md`  
+**Feature Index Row**: `.specify/features.md`
 
 ## Binding
 

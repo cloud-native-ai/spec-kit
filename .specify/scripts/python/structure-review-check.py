@@ -663,7 +663,7 @@ def judge(record_label, repo):
 
     recomputed_digest = canonical_digest(units, unit_fields)
     digest_match = recorded_digest == recomputed_digest
-    if not digest_match and not graph_problems:
+    if not digest_match:
         note(FINDING_DIGEST_MISMATCH,
              "recorded graph_digest %s does not match the canonical recomputation %s"
              % (recorded_digest, recomputed_digest))

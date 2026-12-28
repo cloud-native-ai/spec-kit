@@ -8,8 +8,8 @@
 | Feature name | SDD Goal / Team（spec 作用域）与多 Agent 并发 |
 | Requirement branch | `085-sdd-temporary-goal-team` |
 | Requirements | [`requirements.md`](requirements.md) |
-| Feature detail | `.specify/memory/features/085.md` |
-| Feature index row | `.specify/memory/features.md` (Draft) |
+| Feature detail | `.specify/features/085-sdd-temporary-goal-team.md` |
+| Feature index row | `.specify/features.md` (Draft) |
 | Flow class | execution |
 | FR / SC | 50 / 10 |
 
@@ -36,7 +36,7 @@
 | 17 | `skills/internal/create-agent/templates/` + `skills/internal/create-team/templates/agents/` | Role bases and budgets |
 | 18 | `tests/contract/`, `tests/unit/`, `tests/integration/` | Scope/spec-scope goal/spec-scope team/checkpoint/worktree/budget guards |
 | 19 | `docs/reference/` | Command, skill, agent documentation |
-| 20 | `.specify/memory/features.md`, `.specify/memory/features/085.md` | Registry binding and status |
+| 20 | `.specify/features.md`, `.specify/features/085-sdd-temporary-goal-team.md` | Registry binding and status |
 
 ## 3. FR → Contract / Slice Map
 

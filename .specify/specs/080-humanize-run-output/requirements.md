@@ -214,11 +214,11 @@
 
 | # | 类 | 路径族判据 | 类义务 |
 |---|----|-----------|--------|
-| 1 | 活源 | `templates/commands/humanize.md`；`skills/external/humanize/**`；`docs/reference/commands/humanize.md`；`tests/contract/test_humanize_command_surface.py`；`tests/contract/test_stage_class_wiring.py`；`.specify/memory/features.md`；`.specify/memory/features/062.md` | 本特性手改：命令模板/技能/docs 含新定位，命令模板与 docs 另含可复制的迁移示例；两份契约测试断言新契约；Feature 登记追加扩展记录且状态不变 |
+| 1 | 活源 | `templates/commands/humanize.md`；`skills/external/humanize/**`；`docs/reference/commands/humanize.md`；`tests/contract/test_humanize_command_surface.py`；`tests/contract/test_stage_class_wiring.py`；`.specify/features.md`；`.specify/features/062-humanize-command.md` | 本特性手改：命令模板/技能/docs 含新定位，命令模板与 docs 另含可复制的迁移示例；两份契约测试断言新契约；Feature 登记追加扩展记录且状态不变 |
 | 2 | 派生副本 | `.claude/commands/`、`.github/prompts/`、`.opencode/command/`、`.qoder/commands/` 下文件名含 `humanize` 的副本 | 只由 `regen-command-copies.py` 生成；`--check` exit 0；与源逐字节相等 |
 | 3 | 镜像 | `.specify/skills/humanize/**` | 只由 `sync-mirrors.py` 生成；`--check` exit 0；与 `skills/external/humanize/**` 零差异 |
-| 4 | dated record | `.specify/specs/**`、`.specify/state/**`、`.specify/history/**`、`.specify/memory/session/**`、`.specify/memory/feedback/**` | 历史/记录面，不属于消费者：MUST NOT 被要求携带新定位；只允许新增 dated 文件，或由所属阶段在原文件内更新 |
-| 5 | 冻结验证 | 其余全部命中（其余 `tests/**`、`shared/`、`.specify/shared/`、`.specify/memory/` 中非活源项、其他 `skills/` 与 `docs/` 页） | MUST 与基线逐字节一致（`git diff --quiet`）；其既有断言/检查 MUST 仍绿 |
+| 4 | dated record | `.specify/specs/**`、`.specify/state/**`、`.specify/history/**`、`.specify/session/**`、`.specify/feedback/**` | 历史/记录面，不属于消费者：MUST NOT 被要求携带新定位；只允许新增 dated 文件，或由所属阶段在原文件内更新 |
+| 5 | 冻结验证 | 其余全部命中（其余 `tests/**`、`shared/`、`.specify/shared/`、`.specify/` 中非活源项、其他 `skills/` 与 `docs/` 页） | MUST 与基线逐字节一致（`git diff --quiet`）；其既有断言/检查 MUST 仍绿 |
 
 - **无「其他」桶**：任一命中必须命中第 1–5 类；无法分类即判不合格（守卫断言未分类 = 0）。
 - **闭环守卫**：① 分类完备（未分类 = 0）；② 活源分母 = 第 1 类的实测条数（重算，不写死），逐项满足类义务；③ 派生副本与镜像由各自 `--check` 的 exit 0 证明；④ 补集断言——第 5 类每个文件与基线 `git diff --quiet` 为 0；⑤ 结构不变量——命令名册不变、门禁新增行 0 命中、Feature 062 状态不变。

@@ -1,5 +1,5 @@
 ---
-description: 框架资料卫生治理——对框架自有资料(parked ideas/草稿/索引/镜像/兼容链接/docs 树)做过期残留与冗余检测及正确性检查(死引用/索引一致/链接/镜像漂移),发现持久化携带 pending 状态;确认后按两级判据清理(删除/归档前置确认、可逆修复自动执行),处置完成更新状态并出具执行报告。另含记录回收 lane(retention):对 exec-quant/feedback/session 原始记录执行消费→回执→回收,无回执不删、30 天宽限、git 历史兜底;以及序号重排 lane(renumber):修复并发/并行线路造成的编号重复占号(特性目录号/登记册 ID/REC-OI 前缀跟随/文件内 T-CHK),只消解重复不压实空号,单批次前置确认,执行后重扫校验;以及布局收敛 lane(layout):把旧世代锚点布局(退役容器内的五个锚点、其 `features/` 子路径下的 `<NNN>.md` 详情)收敛到当前锚点布局(.specify/ 根锚点、<NNN>-<slug>.md 详情),确定性引擎只做重命名、拒绝覆盖既存目标、从不删除。不触及用户代码、脚本与测试用例。
+description: 框架资料卫生治理——对框架自有资料(parked ideas/草稿/索引/镜像/兼容链接/docs 树)做过期残留与冗余检测及正确性检查(死引用/索引一致/链接/镜像漂移/历史配置),发现持久化携带 pending 状态;确认后按两级判据清理(删除/归档前置确认、可逆修复自动执行),处置完成更新状态并出具执行报告。另含记录回收 lane(retention):对 exec-quant/feedback/session 原始记录执行消费→回执→回收,无回执不删、30 天宽限、git 历史兜底;以及序号重排 lane(renumber):修复并发/并行线路造成的编号重复占号(特性目录号/登记册 ID/REC-OI 前缀跟随/文件内 T-CHK),只消解重复不压实空号,单批次前置确认,执行后重扫校验;以及布局收敛 lane(layout):把旧世代锚点布局(退役容器内的五个锚点、其 `features/` 子路径下的 `<NNN>.md` 详情)收敛到当前锚点布局(.specify/ 根锚点、<NNN>-<slug>.md 详情),确定性引擎只做重命名、拒绝覆盖既存目标、从不删除。含历史配置清理与修复(退役 memory 容器命名空间引用、旧 ignore 规则与备份堆积)。不触及用户代码、脚本与测试用例。
 short-description: 框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane
 classification: external
 ---
@@ -24,6 +24,8 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 
 - **Skill**: `sanitize-materials` — runtime path `.specify/skills/internal/sanitize-materials/SKILL.md`(materials 引擎:`.specify/scripts/python/sanitize-utils.py`;retention 引擎:`.specify/scripts/python/record-retention.py`;renumber 引擎:`.specify/scripts/python/renumber-utils.py`;layout 引擎:`.specify/scripts/python/anchor-layout-migrate.py`;发现 schema/合并语义/门控判据以引擎输出与 `--help` 为准)。
 - **Inputs**: `$ARGUMENTS` 解析出的参数(见上;`--lane` 选择 lane;`--roots` 部分扫描不自动收敛;`--auto-reversible` 自动执行可逆处置;`check` 止于 Present 不进入 Confirm，带 `--auto-reversible` 时只自动执行可逆处置);glossary 锚定先行。
+**历史配置清理与修复（legacy-config 闭集）。** materials lane 的确定性检查包含 `check_legacy_config_residue`：退役的 `.migration-backups/`、`.specify/skills/.migration-backups/`、`.specify/agents/.backups/` 以 `archive` 发现归档；根 `.gitignore`、`.specify/.gitignore`、`.codexignore` 与活动指令载体（`.specify/instructions.md`、`.qoder/rules/instructions.md`、`AGENTS.md`、`QODER.md`、`HERMES.md`）中的旧世代 退役 memory 容器引用与旧 ignore 规则以 `repair` 发现确定性修复（apply 先把原件归档到 `.specify/archive/legacy-config/` 再写回）。检测与修复规则由 `sanitize-utils.py` 单一拥有，与 `specify migrate` 的 `migration-residue` 维度共用同一闭集。
+
 - **Outputs**: materials 的发现台账与清理计划(`.specify/sanitize/`);retention 的摘要、回执、计划与回收审计(`.specify/retention/`);renumber 的重排计划、裁定登记与重排审计(`.specify/renumber/`);layout 的迁移计划(引擎输出,无独立台账)与调用方需更新的引用路径清单;可逆处置自动执行;不可逆破坏性计划经用户确认后为已执行清理/回收/重排/迁移 + 三要素执行报告(执行内容 / 变更工件 / 修改途径)。
 
 ## Residual probe (goal/team residuals — read-only)

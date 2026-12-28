@@ -22,7 +22,7 @@
 - DoD-6: 零回归——机器契约差异仅含本特性声明的 additive 交付（33 个命令模板 frontmatter 各新增一个 `classification` 键）与两条已记录替代（§1.5 来源判据迁移；humanize 空参行为按 FR-010 替换），无其他 flag/退出码/schema 变化；镜像与每工具副本相对批前基线零新增漂移；目标回归集的失败名集与实现基线一致。
 - DoD-7: SC-001…SC-006 在 `test-evidence/verification-input.md` 逐条记录状态、命令与证据指针；`final` 路径判据（SC-002、SC-003）记 `pass` 并带 smoke 记录（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在且非空）。
 
-**DoD Status**: done — 49/49 rows `[X]`; SC-001…SC-006 recorded in `test-evidence/verification-input.md` (2026-11-28)
+**DoD Status**: green — 49/49 rows `[X]`; SC-001…SC-006 recorded in `test-evidence/verification-input.md` (2026-11-28)
 
 ## Completion Gate
 

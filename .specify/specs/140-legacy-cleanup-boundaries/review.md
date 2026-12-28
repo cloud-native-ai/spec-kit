@@ -340,3 +340,7 @@ Please share the contents of this document with the spec-kit framework developer
 - **E3 证据**：`test-evidence/review.jsonl` 恰 1 条 `row_type=stage-status`、`stage=review` 行（`status=ran`、`rc=1`、`passed=296`、`failed=6`、`new_failures=[]`、`selected_paths` 22 项）。
 - **PLAN-EDIT: none**；requirements/plan/contracts/tasks 任务行/代码/测试/镜像/glossary 零修改；未暂存 `journal.md`；无 push；主仓脏文件仅 `.specify/trigger/index.json` 既有漂移（未触）；状态脊只读引用未写。
 - **披露**：review 产物（review.md、code-review.md、`test-evidence/review-*`、`review.jsonl`、Wrap-up records 与 close-out receipt）均位于 `base..head` 之外，属本次评审产物；`review-arc-postmigration.json`、`review-arc-postmigration-output.txt`、`review-report-*.txt`、`review-capture-output.txt` 在回执之后写出，已在 §2.1 披露；不据此对 delta 下结论。
+
+## Post-review remediation disclosure (2026-12-28)
+
+`REVIEW_HEAD` in this report is `ae99fc9da`. After that head, closure-repair commit `4336af271` adjusted the store-layout test allowlist; on 2026-12-28 the `verification.md` Baseline / Evidence-records / Declared-branch sections were added and `tasks.md` `**DoD Status**` was flipped to `green`. The four-segment review verdict and statistics remain the reviewed-head snapshot. On 2026-12-28 the two P2 containment findings were implemented in `src/specify_cli/__init__.py` (re-check ancestors before prune; preserve manifest entries under dir-symlink prefixes).

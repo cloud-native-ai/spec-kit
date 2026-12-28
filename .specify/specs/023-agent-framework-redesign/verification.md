@@ -133,4 +133,4 @@ deferred_reason_summary=
 
 # -- Free-form notes --
 
-notes=Referenced sdd-workflow protocol docs (feature-integration.md, ignore-patterns.md, user-input-protocol.md) are absent from this repo; implement used the command's inlined rules plus the present verification-log/commit templates. UX Analyst role deferred per Decision D1 (design matrix aspirational; not implemented this iteration).
+notes=Referenced sdd-workflow protocol docs (feature-integration.md, ignore-patterns.md, user-input-protocol.md) were absent at implement time; current tree has feature-integration.md and user-input-protocol.md under `.specify/shared/workflow/` (ignore-patterns.md still absent). Historical note retained with 2026-12-28 update. UX Analyst role deferred per Decision D1 (design matrix aspirational; not implemented this iteration).

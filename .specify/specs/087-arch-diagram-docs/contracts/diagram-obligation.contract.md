@@ -141,7 +141,7 @@ MUST NOT 打开任何文件用于写入。允许的副作用集合是**空集**�
    （字段集固定 ⇒ 两次运行字节可比）。
 2. **幂等**：不改动空间时零写（C-002）⇒ 第二次运行必然同 verdict。
 3. **无隐藏输入**：只读 `--root` 下的文件与被 `--record` 点名的文件；MUST NOT 读 `git`、MUST NOT 读网络、
-   MUST NOT 读 `.specify/memory/`（FR-015 的「记录只是输入，不是发现机制」）。
+   MUST NOT 读 `.specify/`（FR-015 的「记录只是输入，不是发现机制」）。
 
 ## C-007 — `satisfied` 的合取条件
 

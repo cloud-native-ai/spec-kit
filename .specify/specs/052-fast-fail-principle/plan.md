@@ -53,7 +53,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | 零新机制:FR-007 的范围限制子句点名拒绝异常检测引擎、分流评分器、成熟度报告、台账/注册表;不新增 probe 类或对象、不新增界面类、不改任何引擎源码 |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 真源文档落 `shared/guidelines/fast-fail.md`(kebab-case,与既有 12 份同形);制品落 `.specify/specs/052-fast-fail-principle/`;无新增顶级目录 |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 本特性自身受本纪律约束:clarify 轮的 4 路委托检测按本规格正在规定的形态注入了子句并要求显式异常回传行,三路回传 `ANOMALY:`、一路回传"no anomaly";两处自身缺陷(3 条未被引用的 STR、一个凭记忆写成 20 实为 19 的计数)由机械复核而非阅读发现并订正 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 零新脚本代码;复用 6 个既有引擎且不修改;`.specify/memory/tools/` 下无值得提升为 Tool 的新重复能力 |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 零新脚本代码;复用 6 个既有引擎且不修改;`.specify/tools/` 下无值得提升为 Tool 的新重复能力 |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 本纪律直接服务前馈侧:把"错误被就地修平、用户看不见、下游当已验证前提引用"这一失效模式变成可判定、可守卫、可观测的规则;清单双向生长规则(FR-044)+ 过度触发度量(SC-015)构成其反馈侧 |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 分流判据、两份清单、注入子句字面量、处置集、爆炸半径定义均单点拥有于真源文档;五处相邻纪律一律以指针接入(FR-028);子句副本属"守卫钉死的合法重复"且以成对定界符使字节相等可机械断言(D-9);计数一律派生不手写 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | 上送件归界面类 **⑪ 失败如实报告**(D-4 显式登记并上调 051 的 C-14 钉子 8→9);真源文档携 canonical 指针行(FR-074);四要素 + 封闭处置集(FR-068)使读者不打开其他工件即可选择;SC-008 的通过条件已从"标题齐备"改为"能选出一项并说明理由" |

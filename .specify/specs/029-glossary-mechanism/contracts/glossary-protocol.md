@@ -22,7 +22,7 @@ Defines the prompt-side protocol documented in `shared/workflow/glossary.md` (mi
 
 ## C-4 User precedence (FR-010, FR-011)
 
-- Users MAY edit `.specify/memory/glossary.md` directly at any time.
+- Users MAY edit `.specify/glossary.md` directly at any time.
 - `origin=user` entries are authoritative: automatic proposals MUST NOT overwrite them without explicit user confirmation. Manual edits survive regeneration (FR-013).
 
 ## C-5 Scope

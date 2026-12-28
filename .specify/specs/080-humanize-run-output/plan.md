@@ -35,9 +35,9 @@ FR-030 的并发场景可判；报告默认只在会话里，显式 `--output` �
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, 18 principles in file order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, 18 principles in file order):
 
-<!-- 092 handoff: F3 — 读数「18 principles」是 2026-10-30 的 plan-time 快照，保留不改。名册的唯一值 owner 是 `.specify/memory/constitution.md`（当日现值 22 条，版本 1.19.0，Last Amended 2026-11-09）；本表行数与编号 MUST NOT 被当作当前名册。参见 092 F3，2026-11-09。 -->
+<!-- 092 handoff: F3 — 读数「18 principles」是 2026-10-30 的 plan-time 快照，保留不改。名册的唯一值 owner 是 `.specify/constitution.md`（当日现值 22 条，版本 1.19.0，Last Amended 2026-11-09）；本表行数与编号 MUST NOT 被当作当前名册。参见 092 F3，2026-11-09。 -->
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -138,8 +138,8 @@ docs/reference/commands/humanize.md       # rewrite: run-then-report positioning
 tests/contract/test_humanize_command_surface.py  # primary contract suite for this feature
 tests/contract/test_stage_class_wiring.py        # pinned SHA of the template must be re-measured (WC-13)
 tests/fixtures/humanize/run/              # NEW run-mode fixtures (success/failure/non-action/confirm/nested/degraded/concurrent)
-.specify/memory/features/062.md           # extension record (Latest Review / Key Changes)
-.specify/memory/features.md               # 062 row Last Updated (status stays Implemented)
+.specify/features/062-humanize-command.md           # extension record (Latest Review / Key Changes)
+.specify/features.md               # 062 row Last Updated (status stays Implemented)
 ```
 
 **Structure Decision**: 本特性落在既有的「命令模板 → 单一技能」形态上，不新增顶层目录、不新增脚本：

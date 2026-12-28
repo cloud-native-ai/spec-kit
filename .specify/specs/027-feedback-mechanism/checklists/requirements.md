@@ -33,4 +33,4 @@
 
 - All checklist items pass. Specification is ready for `/speckit.plan`.
 - **Resolved via `/speckit.clarify` (Session 2026-07-13)**: the 3 former `[NEEDS CLARIFICATION]` markers (FR-006 command-complexity criteria, FR-011 feedback destination/audience, FR-012 feedback source) and the Feature binding are all resolved.
-- **Related Feature** bound to Feature 028 "Feedback Mechanism" (created in `.specify/memory/features.md` and `.specify/memory/features/028.md`).
+- **Related Feature** bound to Feature 028 "Feedback Mechanism" (created in `.specify/features.md` and `.specify/features/028-feedback-mechanism.md`).

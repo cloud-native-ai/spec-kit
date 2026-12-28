@@ -18,11 +18,11 @@ SC-010 以冻结提交上录制的三类卡死处置元组（[[STR-007]]）为�
 
 **Language/Version**: Markdown 技能面；Bash（runner/watcher，兼容 bash 3.2+ 的常见用法）；Python ≥3.8 仅标准库（准入/派生/台账审计/plan 改动判定）；测试为 pytest（仓库既有 contract/unit/integration 分层）
 **Primary Dependencies**: 既有 `git`、`bash`、`python3`；既有 `scripts/bash/run-tests.sh`（名称级基线）；既有 `scripts/python/sync-mirrors.py`（镜像）；既有 `skills/external/sdd-loop-driver/scripts/watch-target.sh`。**不新增任何依赖**，不引入 `jq`/网络/模型 API
-**Dispatch Eligibility**: supported CLI = Feature 061 的 `CAPABILITY_MATRIX` eligible 集合（owner: `scripts/python/execution-config.py`；Feature 详情 `.specify/memory/features/061.md`；064 `contracts/cli-profiles.md` CLP-15 同口径）。CLI 能力档案存在不等于可派发；063 只决定 stream-json 输出模式默认与 nohup 形态，不定义派发资格。
+**Dispatch Eligibility**: supported CLI = Feature 061 的 `CAPABILITY_MATRIX` eligible 集合（owner: `scripts/python/execution-config.py`；Feature 详情 `.specify/features/061-subagent-cli-config.md`；064 `contracts/cli-profiles.md` CLP-15 同口径）。CLI 能力档案存在不等于可派发；063 只决定 stream-json 输出模式默认与 nohup 形态，不定义派发资格。
 **Storage**: 文件即存储——状态脊 Markdown（准入记录、JSONL 台账围栏、plan 约束）、`<spec-dir>/test-evidence/<stage>.jsonl`、`baseline-failed.txt`/`final-failed.txt`、`notes/stall-behavior-baseline.json`（SC-010 行为基线）、阶段产物 raw/live/pid/status/heartbeat/runner-log。无数据库、无新服务。CLI 观测段与派发记录中的 CLI 查档字段由 064 的 `data-model.md` E10 扩展，本特性不定义。
 **Testing**: Tests Mode **ON**。契约测试钉文档面与条款（5 份契约 / 50 条款）；单元测试钉四个 Python 脚本与驱动侧卡死夹具；集成测试钉 runner 脱离/降级与名称级回归；`watch-target.sh --self-test` 扩流式用例。既有契约测试 23/23 绿（plan 期为 21/23，镜像漂移已由合并 064 关闭），本特性保持绿色
 **Target Platform**: Linux 与 macOS 驱动/执行宿主；远端拓扑 = `ssh + su + nohup` + Linux 执行侧；macOS 无 `/proc` 的 watcher 分支按平台跳过或退化
-**Project Type**: 框架源（两顶帽子：改动落 `skills/external/`、`docs/`、`tests/`，镜像经 sync-mirrors 同步；`.specify/memory` 仅记录 Feature 扩展）
+**Project Type**: 框架源（两顶帽子：改动落 `skills/external/`、`docs/`、`tests/`，镜像经 sync-mirrors 同步；`.specify` 仅记录 Feature 扩展）
 **Performance Goals**: 每线全量套件恰 2 槽位（需求方报告的一次运行 6 次为 dated baseline，本 plan 未复测、不据此宣称提速百分比）；事件→派生行延迟 ≤120s（无事件区间不适用；伪造进度行数为 0）；驱动零独立 `sleep` 回合；checklist 在中型夹具中派发 0 次
 **Constraints**: 哨兵/判定状态机/退出码/确认门/独立校验/卡死处置不变；快车道默认关且仅显式启用；预算不得静默超支；plan 约束不改框架内部；CLI 能力档案不属本特性（064 owner），本特性不复制其档案、契约或测试；无新服务/依赖/API；063 自身完整链
 **Scale/Scope**: 1 个技能；references = 3 份既有更新 + `efficiency-model.md`；6 个 scripts（5 新 + 1 扩）；1 个 docs 页；5 个契约文件 / 50 条款；2 个契约测试文件（1 新 + 1 有意更新）；4 个单元测试；2 个集成测试；1 个夹具目录（含驱动侧卡死夹具）；Feature 058 两个登记面。CLI 档案/契约/测试/Probe Object = 064 拥有，不计入本特性交付。
@@ -31,7 +31,7 @@ SC-010 以冻结提交上录制的三类卡死处置元组（[[STR-007]]）为�
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md`，共 16 项；初步自评，同作者门委派复核见 Re-check）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md`，共 16 项；初步自评，同作者门委派复核见 Re-check）:
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -46,7 +46,7 @@ SC-010 以冻结提交上录制的三类卡死处置元组（[[STR-007]]）为�
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | runner 是单阶段 shell 进程，不是调度器/平台；无常驻服务、无新依赖；四个脚本各自单一职责，可被删除而不留基础设施 |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 新文件走既有命名面：`references/efficiency-model.md`、`scripts/*.sh|*.py`（小写）、`docs/reference/skills/sdd-loop-driver.md`；`SKILL.md` 保留工具强制名 |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 机制修复落框架源侧 `skills/external/`，镜像经 sync-mirrors 同步；063 自身完整链；基线缺陷（watcher 自测、镜像漂移）披露并按机制侧修复 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 `sync-mirrors.py`（有 Tool 记录）、`run-tests.sh`、`watch-target.sh`；查 `.specify/memory/tools/` 无 stream 派生/准入/台账同能力记录，按预期编写新脚本 |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 `sync-mirrors.py`（有 Tool 记录）、`run-tests.sh`、`watch-target.sh`；查 `.specify/tools/` 无 stream 派生/准入/台账同能力记录，按预期编写新脚本 |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Controlled Execution（脱离/可见）、Change Validation（两槽位/定向证据）、Learning Capture（台账/收尾）；证据区分自动测试与录制 trace，不把 configured 当 used |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 四项机制由 `references/efficiency-model.md` 单一 owner；CLI 行为知识由 064 的 `references/cli/` 单一 owner（本特性只读引用，不复制）；SKILL/docs 只摘要+指针；字段面由 `data-model.md` 拥有；阈值/退出码由脚本与契约测试钉住，不在多处复述 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | docs 页与 quickstart 面向未参与运行的维护者/操作者；每个术语首次出现给上下文；quickstart 每条示例带前提与钉住者；CLI 档案的 known/unknown 与证据指针由 064 文档承载 |
@@ -157,8 +157,8 @@ tests/contract/                                  # 新增效率条款契约 + �
 tests/unit/                                      # 4 个脚本单测 + 驱动侧卡死夹具 `--self-test`
 tests/integration/                               # runner 脱离/降级 + 名称级回归集成
 tests/fixtures/sdd_loop_efficiency/              # 中型/大型 spec、stream 事件、stub CLI、临时 repo、driver-stall-fixture
-.specify/memory/features/                        # 058 扩展规划记录
-.specify/memory/features.md                      # 索引 Last Updated 注记
+.specify/features/                        # 058 扩展规划记录
+.specify/features.md                      # 索引 Last Updated 注记
 ```
 
 **Structure Decision**: 本特性落在既有框架源布局内，无新顶层目录：四项优化进入 `skills/external/sdd-loop-driver/` 的 references 与 scripts 面；docs 页在同目录惯例路径更新；测试进入既有 `tests/{contract,unit,integration,fixtures}` 分层。`references/cli/` 与 Probe Object `skill-sdd-loop-driver-cli-profile` 由 064 拥有，本特性不新增、不修改、不注册。不新增技能目录、不新增 command/template、不触碰 `templates/commands/`。
@@ -173,7 +173,7 @@ tests/fixtures/sdd_loop_efficiency/              # 中型/大型 spec、stream �
 | `skills/external/sdd-loop-driver/SKILL.md` 的编译 `## Wrap-up` 面 | 同文件镜像 | 不编辑该面；`probe-utils.py --action compile-embeds --check` 零漂移 |
 | `docs/reference/skills/sdd-loop-driver.md` | 无镜像 | docs 漂移检查/文档结构测试；不复制 064 的 CLI 档案内容 |
 | `tests/contract/*`、`tests/unit/*`、`tests/integration/*`、`tests/fixtures/*` | 无镜像（tests 不在 MIRROR_PAIRS） | pytest 直跑 |
-| `.specify/memory/features/058.md`、`.specify/memory/features.md` | 无镜像（运行时记忆） | 索引一致性检查；状态不回退 |
+| `.specify/features/058-sdd-loop-driver.md`、`.specify/features.md` | 无镜像（运行时记忆） | 索引一致性检查；状态不回退 |
 
 ## Complexity Tracking
 

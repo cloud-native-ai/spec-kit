@@ -10,7 +10,7 @@ field with no such owner is not in this model.
 
 **Storage boundary**: nothing here creates a table, a database, a registry, a ledger or a second state spine
 (`FR-018`). The only write a reporter performs goes to its own stream artifact, which is one of the three files the
-External Dispatch Visibility Contract already declares. The exec-quant store (`.specify/memory/exec-quant/`) is
+External Dispatch Visibility Contract already declares. The exec-quant store (`.specify/exec-quant/`) is
 **read-only** for this feature: E8 and E9 read it and neither creates, migrates, rewrites or deletes anything in it
 (`FR-024`).
 
@@ -261,7 +261,7 @@ and an input error are three distinguishable outcomes of one closed status set).
 | INV-12 | No scheduler, timer service, daemon, third-party dependency, new persistent store, console channel, registry, state spine or ledger is introduced | `contracts/ownership-map.contract.md` OM-04 (C-50); guard RO-13 |
 | INV-13 | The efficiency element appears on exactly two surfaces (status line, digest), never grows the step set, and never becomes an extra line or a second cadence | `contracts/efficiency-element.contract.md` EF-01 (C-63); `tests/contract/test_efficiency_element.py` |
 | INV-14 | A step with no record at all carries the not-evaluated marker; it is never dropped, and a missing quantity is never rendered as `0` | EF-02/EF-05 (C-64, C-67); `tests/contract/test_efficiency_element.py` |
-| INV-15 | Reading the store for the element and for the report leaves every file under `.specify/memory/exec-quant/` byte-identical and creates no new path there | EF-07 (C-69), ME-10 (C-62); the before/after per-file digest in `test-evidence/` (SC-012 Source) |
+| INV-15 | Reading the store for the element and for the report leaves every file under `.specify/exec-quant/` byte-identical and creates no new path there | EF-07 (C-69), ME-10 (C-62); the before/after per-file digest in `test-evidence/` (SC-012 Source) |
 | INV-16 | The measure report presents measurements and issues no verdict: no score, no threshold judgement, no baseline recommendation, no persisted trend | `contracts/measure-report.contract.md` ME-04 (C-56); `tests/contract/test_measure.py` vocabulary check |
 | INV-17 | "A report was produced", "nothing to analyse" and "input error" are three distinguishable outcomes of one closed four-value status set; each renders its own explicit statement | ME-07 (C-59); `tests/contract/test_measure.py` |
 

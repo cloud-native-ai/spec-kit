@@ -406,7 +406,7 @@ user ruling fixes the choice, and the runner's own contract (086
   `templates/`, `agents/`, `shared/`, `docs/reference/`, `.specify/instructions.md`) for raw invocations and
   proves itself red-first on a mutated copy, green on the tree [T159].
 - **Allowlist** — exactly four entries: the runner itself (`scripts/bash/run-tests.sh`), `tests/fixtures/**`,
-  dated records (`.specify/memory/{session,feedback,history,evidence}/**`, `test-evidence/**`), and feature spec
+  dated records (`.specify/{session,feedback,history,evidence}/**`, `test-evidence/**`), and feature spec
   trees (`.specify/specs/**`). The allowlist is owned by the guard test; no other surface restates it.
 
 ### Complete-correction manifest (analyze round 2, V2; user ruling recorded 2026-11-09)

@@ -218,7 +218,7 @@ The fifth file is included deliberately: it holds the pin this feature changes, 
 
 **Decision**: Feature 071 advances `Draft → Planned`; no new Feature row is created; the specification path is unchanged; the feature detail gains the plan-stage record.
 
-**Measured reason**: `tests/contract/test_migration_distribution.py` freezes the command and skill rosters, and `shared/workflow/feature-integration.md` § Feature Binding Rules forbids duplicate Feature IDs. The binding already exists (row 071 in `.specify/memory/features.md`, detail `.specify/memory/features/071.md`), so this stage only advances status and records the plan's key changes.
+**Measured reason**: `tests/contract/test_migration_distribution.py` freezes the command and skill rosters, and `shared/workflow/feature-integration.md` § Feature Binding Rules forbids duplicate Feature IDs. The binding already exists (row 071 in `.specify/features.md`, detail `.specify/features/071-review-code-integration.md`), so this stage only advances status and records the plan's key changes.
 
 **Deviation recorded**: the plan setup script (`scripts/bash/create-new-plan.sh`) derives the spec directory by numeric prefix when the branch carries no numeric prefix, so it resolved `071-review-code-integration` and copied the template without switching branches. No branch was created or switched, consistent with the unattended-stage rule already recorded in the requirements' Assumptions (A1).
 

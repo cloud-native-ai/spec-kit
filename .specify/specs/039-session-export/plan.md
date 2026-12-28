@@ -6,7 +6,7 @@
 
 ## Summary
 
-宿主 AI agent CLI 的会话不可命名、难以归档追溯。本计划落地规格 039 的降级路线:新增 `/speckit.session` 命令(首版 `export` 子命令),把当前(或指定)会话导出为**用户命名的目录**,附带**会话描述文档**(元信息 + 结构化总结)。执行面是对既有 `skills/export-session`(v1.3.0,单脚本 2093 行,10 产品)的彻底改造:支持面收敛为恰好六家 AI agent CLI(保留并适配 claude-code / codex-cli / qoder-cli / opencode 四家既有适配器,新增 copilot / hermes 两家,移除 qwen-code / qoder-IDE / qoderwork / oh-my-pi / kimi-code / codex-app 六家),通用化(去 aone-open 平台依赖),产物形态 zip → 目录,定位机制与五值退出码保持。
+宿主 AI agent CLI 的会话不可命名、难以归档追溯。本计划落地规格 039 的降级路线:新增 `/speckit.session` 命令(首版 `export` 子命令),把当前(或指定)会话导出为**用户命名的目录**,附带**会话描述文档**(元信息 + 结构化总结)。执行面是对既有 `skills/internal/archive-session`(v1.3.0,单脚本 2093 行,10 产品)的彻底改造:支持面收敛为恰好六家 AI agent CLI(保留并适配 claude-code / codex-cli / qoder-cli / opencode 四家既有适配器,新增 copilot / hermes 两家,移除 qwen-code / qoder-IDE / qoderwork / oh-my-pi / kimi-code / codex-app 六家),通用化(去 aone-open 平台依赖),产物形态 zip → 目录,定位机制与五值退出码保持。
 
 核心不变量:导出对宿主会话存储**只读**;命名完全由用户掌握(`--name` 必填);覆盖无旁路标志(交互式确认);描述文档的元信息全部程序确定性提取,结构化总结忠实于记录、超预算程序判定降级。
 
@@ -26,7 +26,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, 13 principles in order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, 13 principles in order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -71,13 +71,13 @@
 ### Source Code (repository root)
 
 ```text
-skills/export-session/          # 彻底改造:SKILL.md 重写(六家矩阵/目录形态/描述文档流程/去平台依赖);
+skills/internal/archive-session/          # 彻底改造:SKILL.md 重写(六家矩阵/目录形态/描述文档流程/去平台依赖);
                                 # scripts/export.py 删六家适配器、zip→目录、新增 --name、copilot/hermes 探测适配器、meta 输出
 templates/commands/             # session.md 新增(export 子命令、preview 门禁、委托技能、覆盖交互确认)
 docs/reference/commands/        # session.md 新增(用户文档)
 tests/contract/                 # 新增契约族:命令面/技能改造/描述文档
 tests/integration/              # 新增:夹具驱动 export.py 真跑(目录产物/meta/冲突/只读)
-.specify/memory/features/043.md # Feature 详情(Draft → Planned)
+.specify/features/043-session-export.md # Feature 详情(Draft → Planned)
 ```
 
 **Structure Decision**: 改造一个既有技能 + 新增一份命令模板与一份用户文档——零新顶层目录、零新脚本文件(描述文档的确定性半体由 export.py 内建输出,agent 补写总结半体)。导出根沿用既有 `.session-export/`,形态由 zip 改目录。
@@ -86,10 +86,10 @@ tests/integration/              # 新增:夹具驱动 export.py 真跑(目录产
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
-| `skills/internal/archive-session/SKILL.md`、`skills/internal/archive-session/scripts/export.py` | `.specify/skills/export-session/SKILL.md`、`skills/internal/archive-session/scripts/export.py` | `sync-mirrors.py --check` exit 0 |
+| `skills/internal/archive-session/SKILL.md`、`skills/internal/archive-session/scripts/export.py` | `.specify/skills/internal/archive-session/SKILL.md`、`skills/internal/archive-session/scripts/export.py` | `sync-mirrors.py --check` exit 0 |
 | `templates/commands/session.md` | `templates/commands/session.md`;`.claude/commands/speckit.session.md`;`.github/prompts/speckit.session.prompt.md`;`.qoder/commands/speckit.session.md`;`.opencode/command/speckit.session.md` | 同上(扇出经 `regen-command-copies.py`) |
 | `docs/reference/commands/session.md` | 无镜像(docs/ 不镜像) | — |
-| `.specify/memory/features/043.md`、`.specify/memory/features.md` | 无镜像(memory/ 不在 MIRROR_PAIRS) | — |
+| `.specify/features/043-session-export.md`、`.specify/features.md` | 无镜像(memory/ 不在 MIRROR_PAIRS) | — |
 
 ## Phase 0: Research Review
 

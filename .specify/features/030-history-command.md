@@ -38,7 +38,7 @@ It is deliberately **tool-aware** (session history lives in different places per
 ## Future Evolution Suggestions
 
 - Add `STORE_RESOLVERS` adapters for Codex CLI and opencode when their local session formats are deliberately supported.
-- Optionally emit structured knowledge entries into `.specify/memory/knowledge/` in addition to the human-readable documents.
+- Optionally emit structured knowledge entries into `.specify/knowledge/` in addition to the human-readable documents.
 
 ## Related Files
 

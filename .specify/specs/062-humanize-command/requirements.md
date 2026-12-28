@@ -15,7 +15,7 @@
 - 命令体系采用「薄命令模板 + 技能承载执行流」：命令模板源在 `templates/commands/*.md`；执行逻辑由 `skills/external/` 或 `skills/internal/` 下的技能承载（057 的既有做法）。
 - 按工具命令副本由 `scripts/python/regen-command-copies.py` 从模板生成；生成物头部自带警告，不得手改。`specify init` 分发的是这套生成面。
 - 逐命令参考文档落点为 `docs/reference/commands/<command>.md`；当前目录有 25 个命令文档。
-- 特性注册表为 `.specify/memory/features.md`，逐特性详情为 `.specify/memory/features/<ID>.md`。
+- 特性注册表为 `.specify/features.md`，逐特性详情为 `.specify/features/<ID>.md`。
 - 测试目录包含 `tests/contract/`、`tests/integration/`、`tests/scenarios/`、`tests/unit/`；本项目以 pytest 为测试框架。
 - 全仓检索（2026-10-19）未发现命令名 `humanize` 的既有占用；命令名、语气集合与文件扩展名三组待定义字符串均无冲突。
 - 当前最大规格编号为 `061`；本规格为 `062`。
@@ -23,7 +23,7 @@
 ## Assumptions（对输入中开放点的缺省裁决，clarify 阶段可推翻）
 
 - **Related Feature 已绑定**（clarify 2026-10-19 裁决）：新建 Feature 062「Humanize Command（人性化改写命令）」，注册行与详情文件同批落册；绑定依据见 `## Clarifications` 会话记录。
-- **执行技能分类**：按 `.specify/memory/glossary.md` 的技能分类标注，`humanize` 是无 spec-kit 内部依赖的通用内容能力，缺省归为 `external`；plan 若发现分类判据冲突可修订。
+- **执行技能分类**：按 `.specify/glossary.md` 的技能分类标注，`humanize` 是无 spec-kit 内部依赖的通用内容能力，缺省归为 `external`；plan 若发现分类判据冲突可修订。
 - **默认语气**：未指定语气时使用 `professional`（专业、自然、面向一般读者），不注入强烈个性或情绪。
 - **默认落盘行为**：默认只把改写结果返回会话，不创建、不修改任何文件；仅在调用者显式给出输出路径时才写文件。
 - **不做原地覆盖**：首版不支持原地覆盖输入文件；更新文档时写入新路径，由调用者自行替换。该选择优先安全默认，后续可另立特性扩展。
@@ -250,8 +250,8 @@
 
 ### Session 2026-10-19
 
-- Q: Related Feature 绑定——绑定既有 Feature 还是新建？（候选盘点：60 个既有 Feature 中无一覆盖内容人性化改写； topical 最近的是 057「命令技能化分解补全」Implemented，但其范围是既有命令的技能化重构，不是新增命令） → A: **新建 Feature 062「Humanize Command（人性化改写命令）」**。依据：无既有 Feature 覆盖该能力；绑定先例——每个新命令各占一个 Feature（042 Interview Mode、049 Derivation Command 等）；分支名与规格目录均为 `062-humanize-command`，当前最大规格编号 061。落册义务同批 discharge：`.specify/memory/features.md` 注册行（Status: Draft）+ `Total Features` 60→61 + 详情文件 `.specify/memory/features/062.md`。
-- Q: 执行技能分类（internal / external）是否维持 Assumptions 缺省值 `external`？（该缺省条目把 plan 提名为潜在修订者，按 deferred-by-assumption 判据需澄清） → A: **维持 `external`**。词汇表「技能分类标注」判据唯一指向：internal = 只服务 spec-kit 框架自身逻辑，external = 与 spec-kit 无依赖、任何项目皆可直接使用——humanize 是对任意用户内容的通用改写能力，不依赖 spec-kit 内部制品，故判 external；plan 保留缺省条目中已记录的「判据冲突可修订」复核权，判据真源为 `.specify/memory/glossary.md`。
+- Q: Related Feature 绑定——绑定既有 Feature 还是新建？（候选盘点：60 个既有 Feature 中无一覆盖内容人性化改写； topical 最近的是 057「命令技能化分解补全」Implemented，但其范围是既有命令的技能化重构，不是新增命令） → A: **新建 Feature 062「Humanize Command（人性化改写命令）」**。依据：无既有 Feature 覆盖该能力；绑定先例——每个新命令各占一个 Feature（042 Interview Mode、049 Derivation Command 等）；分支名与规格目录均为 `062-humanize-command`，当前最大规格编号 061。落册义务同批 discharge：`.specify/features.md` 注册行（Status: Draft）+ `Total Features` 60→61 + 详情文件 `.specify/features/062-humanize-command.md`。
+- Q: 执行技能分类（internal / external）是否维持 Assumptions 缺省值 `external`？（该缺省条目把 plan 提名为潜在修订者，按 deferred-by-assumption 判据需澄清） → A: **维持 `external`**。词汇表「技能分类标注」判据唯一指向：internal = 只服务 spec-kit 框架自身逻辑，external = 与 spec-kit 无依赖、任何项目皆可直接使用——humanize 是对任意用户内容的通用改写能力，不依赖 spec-kit 内部制品，故判 external；plan 保留缺省条目中已记录的「判据冲突可修订」复核权，判据真源为 `.specify/glossary.md`。
 
 ### Session 2026-10-19 (repair round 1)
 

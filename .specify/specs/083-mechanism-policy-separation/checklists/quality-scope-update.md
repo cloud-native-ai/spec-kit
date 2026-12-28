@@ -3,7 +3,7 @@
 **Purpose**: 判本特性**需求文本本身**的质量——两层归档边界是否可判定、五消费方接线是否各有唯一 owner 引用、归一化三值输出与失败语义是否闭合、quickstart 14 场景与 SC-001…SC-009 的分母是否可复算。**不判实现是否通过**；每一项的答案是一句关于需求/契约文本的判断，任何需要「跑一下产品才知道」的项都不属本清单。
 **Created**: 2026-11-05（`/speckit.checklist`，checklist 阶段；scope update 后）
 **Depth**: Standard（维度全覆盖、按风险优先级）· **Audience**: Reviewer（规格评审者 / 实现者 / 后续 clarify 裁决者）
-**Feature (Requirement Scope)**: `.specify/memory/features.md` Feature 083（`Draft`）· [`.specify/specs/083-mechanism-policy-separation/requirements.md`](../requirements.md)
+**Feature (Requirement Scope)**: `.specify/features.md` Feature 083（`Draft`）· [`.specify/specs/083-mechanism-policy-separation/requirements.md`](../requirements.md)
 **Requirements (What)**: [requirements.md](../requirements.md)——条款 id 面：FR-001…FR-030 / SC-001…SC-009 / STR-001…STR-005
 **Specifications (How, context only)**: [plan.md](../plan.md)、[tasks.md](../tasks.md)、[data-model.md](../data-model.md)、[contracts/](../contracts/)、[quickstart.md](../quickstart.md) — **只用于发现缺项、歧义、冲突与追溯断点**，不判它们自身写得对不对
 **Readers**: 规格评审者（判断 083 的需求是否可据以实现，以及哪些缺口必须在实现前由谁裁决）、实现者（把这份清单当作实现前的自检面）；两者都具备本仓 SDD 语汇

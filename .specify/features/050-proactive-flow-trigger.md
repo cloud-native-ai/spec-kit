@@ -50,7 +50,7 @@
 
 **一项类级发现,已报告未修**:同一条 `tools.md` 虚假陈述散布于 **7 个表面**(`templates/instructions-template.md:132`、`templates/tools.md:14`、`templates/commands/tools.md:103`、`shared/definitions/tool-definitions.md:36`、`skills/internal/create-tools/SKILL.md:65`、`skills/improve-tools/SKILL.md:53`、生成的 `.specify/instructions.md:147`),其中第一条是 ambient 故每个 agent 都会继承——这是 Principle XIV 的 rule of thumb 响亮失败(改一个事实需编辑 6 个框架文件),修复应由 owner 起、以指针形态扫其余五处,且**乘独立变更**而非本特性的提交。
 
-**本特性直接催生了一次治理变更**(独立提交 `61813fbf`,不混入 050):引擎的 workspace-root 解析因本仓**同时含有框架源与 `.specify/` 运行时**而自匹配,把每次调用都解析到框架仓,导致测试把工作区状态写进真仓(生成 `.specify/memory/trigger/` 并追加 `.gitignore`)。该缺陷暴露的根因不是代码而是**可达性**:两顶帽子规则归属正确(宪法 XI + `dogfooding-definitions.md` §2.1)却从 ambient 表面不可达,故执行者径直撞上它所禁止的坑。修复按房式三层表面落地,并新增 `shared/guidelines/ask-record-repeat.md`(问一次 / 记下来 / 说三遍的知识生命周期理念,含与 XIV 的裁定:**指针形态可重复、内容形态仍禁止**)。
+**本特性直接催生了一次治理变更**(独立提交 `61813fbf`,不混入 050):引擎的 workspace-root 解析因本仓**同时含有框架源与 `.specify/` 运行时**而自匹配,把每次调用都解析到框架仓,导致测试把工作区状态写进真仓(生成 `.specify/trigger/` 并追加 `.gitignore`)。该缺陷暴露的根因不是代码而是**可达性**:两顶帽子规则归属正确(宪法 XI + `dogfooding-definitions.md` §2.1)却从 ambient 表面不可达,故执行者径直撞上它所禁止的坑。修复按房式三层表面落地,并新增 `shared/guidelines/ask-record-repeat.md`(问一次 / 记下来 / 说三遍的知识生命周期理念,含与 XIV 的裁定:**指针形态可重复、内容形态仍禁止**)。
 
 ## Key Changes (planned)
 

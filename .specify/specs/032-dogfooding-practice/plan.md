@@ -18,7 +18,7 @@ Dogfooding 显名化、零新机器：(1) 在 Spec Kit 自身 constitution 新�
 
 **Language/Version**: Markdown（constitution / 模板）；Python >=3.8 仅用于测试（pytest 契约测试）  
 **Primary Dependencies**: 无新增；无运行时代码改动  
-**Storage**: 无变化 —— 既有 `.specify/memory/feedback/` 等布局原样（SC-004 断言不变性）  
+**Storage**: 无变化 —— 既有 `.specify/feedback/` 等布局原样（SC-004 断言不变性）  
 **Testing**: pytest `tests/contract/`（内容契约：constitution 原则、模板节、镜像一致、无新机器断言）  
 **Target Platform**: 跨平台 CLI 工作区（同 spec-kit 既有）  
 **Project Type**: single（文档/提示词框架）  
@@ -30,7 +30,7 @@ Dogfooding 显名化、零新机器：(1) 在 Spec Kit 自身 constitution 新�
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -84,7 +84,7 @@ No standalone research.md — findings inlined above.
 ### Source Code (repository root)
 
 ```text
-.specify/memory/constitution.md      # 新增 Principle XI "Dogfooding"（MINOR 升版 + Sync Impact Report）
+.specify/constitution.md      # 新增 Principle XI "Dogfooding"（MINOR 升版 + Sync Impact Report）
 templates/instructions-template.md   # 新增 `## Dogfooding Practice` 节（Loop A 路径 + Loop B 映射 + 反误区）
 .specify/templates/instructions-template.md  # 字节一致镜像
 tests/contract/test_dogfooding_practice.py   # 内容契约测试（新建；含 SC-004 无新机器断言）

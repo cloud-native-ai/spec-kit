@@ -85,6 +85,13 @@ The `store-layout` dimension moves every declared runtime store from the retired
 
 A rerun after a completed relocation is `clean` with zero moves and the retired container stays absent. An interrupted apply resumes from the receipt's own records: already-moved entries are verified against their recorded digests and never moved twice; a digest mismatch (a concurrent writer changed the object) fails the run with `status=aborted`, every moved entry still recorded for resume.
 
+## Legacy configuration cleanup and repair
+
+The `migration-residue` dimension also covers the historical configuration class, detected and repaired by the sanitize engine's `check_legacy_config_residue` / `legacy_config_repair_text` pair (one closed class shared with `/speckit.sanitize`).
+
+- **Archive** findings: accumulated backup directories `.migration-backups/`, `.specify/skills/.migration-backups/`, and `.specify/agents/.backups/` are archived archive-first.
+- **Repair** findings: root `.gitignore` rules targeting the retired `退役 memory 容器` namespace are removed; `.specify/.gitignore` old-generation lines (`tools/`, `memory/sanitize/`, `memory/trigger/telemetry.jsonl`, old comments) are rewritten to the current rules; `.codexignore`'s `!退役 memory 容器` line is replaced by the released current store roots; active instruction carriers (`.specify/instructions.md`, `.qoder/rules/instructions.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`, regular files only — symlinks are skipped) have `退役 memory 容器<store>/` and anchor/feature-detail references rewritten to the current `.specify/` layout. The original file is archived before the repaired content is written; a rerun produces no item.
+
 ## Legacy cleanup boundaries
 
 The `migration-residue` dimension includes removed-product legacy cleanup candidates for the three removed product roots (`.claude`, `.github`, `.opencode`). Candidate kinds are a closed set of seven: `removed-command`, `removed-compat-symlink`, `removed-ignore-file`, `removed-rendered-agent`, `removed-legacy-agent-symlink`, `removed-unregistered-agent-render`, `removed-compat-alias-file`.

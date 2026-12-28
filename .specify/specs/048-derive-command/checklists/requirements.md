@@ -64,7 +64,7 @@
 
 - [x] 裁定 1「重点是学思维方式、构建推导链路、逐步形成完整架构」→ FR-009/FR-010(算子非结论)、FR-017..FR-028(链与架构)、FR-029/FR-030(A14 语义背书)
 - [x] 裁定 2「必须联网核实来源」→ FR-001..FR-003、FR-006/FR-007、FR-033;SC-001/SC-005
-- [x] 裁定 3「走完整 SDD 特性流程」→ 过程性裁定,由本 spec 目录的产物集与 `.specify/memory/features/049.md` 的 Status Tracking 承载,无需 FR
+- [x] 裁定 3「走完整 SDD 特性流程」→ 过程性裁定,由本 spec 目录的产物集与 `.specify/features/049-derivation-command.md` 的 Status Tracking 承载,无需 FR
 - [x] 裁定 4「产物落项目级推导档案」→ [[STR-006]]、Key Entities「Derivation Archive」、FR-038(新存储根登记进布局真源)
 - [x] 裁定 5「算子跨运行累积为项目级库」→ FR-012..FR-016、[[STR-006]]、SC-003
 - [x] 裁定 6(设计裁定)「真实语料不随框架分发」→ FR-037(分发文件客户中性、示例槽位化合成)

@@ -5,7 +5,7 @@
 **Description**: 为文档空间确立两条可判定纪律：R1 文档只写抽象设计模式、具体信息（枚举/计数/阈值/字面量/版本/清单/schema）由代码或机器工件自记录、文档只按路径/锚点指针引用（owner 文档、带日期记录、测试钉值三类豁免，主体集 = `docs/` 文档空间与 docs 命令/两技能产出）；R2 文档开头声明 Readers/Purpose、每份文档可被根入口或所属区域 `index.md` 到达（无孤儿）、链接路径可解析且断链在 `/speckit.docs` reconcile 中检出、单一机器可读索引裁决为 docs 根索引层并由 reconcile 维护。规范正文唯一落位 `docs/concepts/documentation-model.md`，命令/技能按指针引用；至少一个既有 pytest 守卫覆盖 R2 可机械面；不新增 linter 服务/常驻进程，不收敛既有语料（冻结基线）。
 **Status**: Ready for Review
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11（implement 实现读数：守卫 7 函数五面全绿 / PA7 日期化修订 / 两顶帽子零新增漂移 / 范围读数 EAS 27 + stage 9 + sink 55 + stage-accounting 20（violations 0）；详见 Status Tracking implement 行与 `verification.md`）
+**Last Updated**: 2026-12-11（implement 实现读数：守卫 7 函数五面全绿 / PA7 日期化修订 / 两顶帽子零新增漂移 / 范围读数 EAS 27 + stage 9 + sink 55 + stage-accounting 20（violations 0）；详见 Status Tracking implement 行与 `verification.md`）；2026-12-11 review round 2 PASS（P0 0 / P1 1 / P2 3；两载体 Implemented → Ready for Review）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 124（Documentation Pattern Discipline（文档模式化与索引纪律））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 124（Documentation Pattern Discipline（文档模式化与索引纪律））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -17,6 +17,10 @@ Standalone Feature registered at the requirements stage of line `124-docs-patter
 This feature establishes the two rules as decidable requirements with mechanical guard directions: the normative text lands exactly once in `docs/concepts/documentation-model.md` (or its declared child owner); `/speckit.docs` and create-docs / improve-docs reference it by pointer and gain the index-maintenance / verification duties; at least one existing-style pytest contract test under `tests/contract/` guards R2's mechanical parts (link resolvability / index coverage / Readers+Purpose declaration), with R1's mechanical carrier adjudicated at plan.
 
 ## Latest Review
+
+- **2026-12-11 — review round 2 PASS**: four-segment re-review + ARC after the repair round (P0 closed; P1 1 open = Fact Impact Sweep blind spot; P2 3 open); ARC `accept`/`agree`, `final_path` 3/3; both carriers `Implemented → Ready for Review`. Historical detail retained below.
+
+2026-12-28 remediation note: the per-tool docs copies `.claude/commands/speckit.docs.md`, `.github/prompts/speckit.docs.prompt.md`, and `.opencode/command/speckit.docs.md` were removed by Feature 138 (agent support rebalance); the generated copy surface is now `.qoder` only. The Feature 124 plan/verification text that lists the old per-tool copies is retained as dated history.
 
 Requirements 阶段（2026-12-11，无人值守自裁决）：
 

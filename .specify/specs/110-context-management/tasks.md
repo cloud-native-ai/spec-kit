@@ -24,7 +24,7 @@
 - DoD-8: Protected surfaces unchanged against the implement entry — the super↔sub protocol's declared item set, the memory-recall output on the populated stores, and the rendered-agent fixture output all equal their pre-change captures; the full suite reports zero NEW failures.
 - DoD-9: Containment of the surface — no new `/speckit.*` command, skill wrapper, gate, red line, store, cache or network path; the runtime-store roster is unchanged; the only durable additions are the declared set of DoD-2.
 
-**DoD Status**: green (39/39 rows [X]; GATE-4 pending `verification.md` derivation — crew-side input at `test-evidence/verification-input.md`; registry registration is the line close-out's hand-off)
+**DoD Status**: green (39/39 rows [X]; verification.md derived and registry row landed; stale GATE-4 hand-off note removed 2026-12-28)
 
 ## Completion Gate
 

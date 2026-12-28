@@ -314,3 +314,5 @@ The bound feature 086's claimed status stays `Ready for Review` (this run confir
 **Client capture**: not run — framework hat. This repository is the spec-kit framework source itself (`dogfooding-definitions.md` § 2.1), so the capture trigger's first condition (a client-project hat) does not hold; zero entries were posted, and the conclusion names the hat verdict as its basis.
 
 **Next action**: none required by this gate. The driver may close the review stage and proceed on its own plan; the open framework RECs ride the normal feedback/improvement flow, not another review round.
+
+2026-12-28 note: the `checkpoints/01-requirements.md` / `02-clarify.md` files referenced by F2 are not present in the current checkpoint set (only 04-tasks.md through 08-review.md remain); the finding is retained as dated history.

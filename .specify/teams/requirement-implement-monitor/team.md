@@ -17,8 +17,8 @@ territory:
     - .specify/specs/**
     - .specify/features.md
     - .specify/features/**
-    - .specify/memory/features.md
-    - .specify/memory/feedback/**
+    - .specify/features.md
+    - .specify/feedback/**
   forbidden:
     - .specify/specs/**
 pattern: continuous
@@ -84,8 +84,8 @@ binding:
 3. 版本控制：git log/status 增量——按故事/阶段的 commit 卫生、规格工件入库状态；
 4. 项目义务：plan.md 声明的 Mirror Obligations（`diff -rq` 抽查）、约束/红线（范围边界、
    明确不修复项不被误扩）；
-5. 关联登记：`.specify/memory/features.md` 与 features/<ID>.md 状态推进；
-6. 执行反思信号：`.specify/memory/feedback/` 中与 target 相关的条目（勘察修正、风险预置）。
+5. 关联登记：`.specify/features.md` 与 features/<ID>.md 状态推进；
+6. 执行反思信号：`.specify/feedback/` 中与 target 相关的条目（勘察修正、风险预置）。
 
 **每 cycle 成功标准（可验证）**：
 

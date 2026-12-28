@@ -23,7 +23,7 @@
 - DoD-7: `.specify/specs/122-super-sub-channel/verification.md` 列出 SC-001…SC-013 逐条 status 与证据路径；quickstart 四个场景的真实运行记录在 `notes/quickstart-run.md`。
 - DoD-8: 零改动对象分两类比较单位——① 文件级对象（`scripts/python/role-edge-check.py`、`tests/contract/test_role_edge_engine.py`、`scripts/python/execution-config.py`、`templates/instructions-template.md`、`.specify/instructions.md`）在 `BASELINE..HEAD` 区间的 `git diff` 为空；② owner 页 `shared/definitions/superagent-definitions.md` 的 § Carrier Evidence 与 § Termination 两段按**成员级**规范化正文比对，差异为空（MUST NOT 以整文件 diff 代替——该文件因新增通道节而整文件 diff 非空）；`BASELINE` 的取法按 `requirements.md` § Success Criteria 的度量口径；确认门扫描在五个被触及声明文件上的命中数相对 T001 基线不增。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

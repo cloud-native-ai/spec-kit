@@ -254,7 +254,7 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
 
 **退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
 
-## T033 — US4 全绿跑、引擎零新增读数与 SC-008 not-applicable 记录
+## T033 — US4 全绿跑、引擎零新增读数与 SC-008 pass（前件不成立，空真）记录
 
 - **Green-run（T029–T032 之后）**：
   - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_carrier_and_settlement.py --names-out .specify/specs/122-super-sub-channel/test-evidence/t033-green.names.txt`
@@ -267,9 +267,9 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
   - 结算值域 **7** 值（`completed` / `failed` / `anomaly` / `cancelled` / `running` / `silent-end` / `unknown`）；载体清单 **4** 项（`c1-fork` / `c2-subprocess` / `c3-team-seat` / `c4-native`）—— 零新增。
   - 引擎 `sha256 = 7a65358e4061bb39666402512681bd095e69a9e9fcbd7d1c3bb9e352791e0aa7`，与 T001 冻结值逐字相等（C-048 的文件级判据）。
 - **stdio 通道单侧结算读数（SC-005）**：同一夹具（C2 载体、`channel = stdio`、completed）一次结算得到 `verdict = completed`、`class = terminal`、所需正证据类型 `start` + `terminal`×2 + `claim`（`claim_mechanism = return-record`）、`consistent = true`、`violations = []`；与不带通道附加字段的改前双胞胎**逐值一致**（T031 的 `per-value identical … True`）。定义源唯一性：变更集内上行五要素与四类消息的第二份定义性正文文件计数 = **0**（T031 的 9 个扫描文件、`offenders=[]`）。跨通道比对与协议侧条件义务「未执行 + 理由」已如实记录于 `notes/two-channel-settlement.md`。
-- **SC-008 记录（not-applicable + 副本计数）**：SC-008 的前件是「引入新回传载体」——本线**不引入**任何新回传载体（§ Carrier Evidence 行集仍为 C1…C6、判定引擎载体清单仍为上述 4 项，见 T029 / C-045 读数），前件不成立，故该条按 `not-applicable` 记录。按 repo scan 计数的读数（判别器 = 已提交契约测试模块的 `_carrier_copy_text` / `_settlement_copy_text`，例外集 (i)–(iv) 生效）：承载载体表或结算值表的定义性正文**除 owner 页外 = 0**（扫描 3518 个文件；`second carrier table files: []`、`second settlement copy files: []`；期望 0）。
+- **SC-008 记录（pass 空真 + 副本计数）**：SC-008 的前件是「引入新回传载体」——本线**不引入**任何新回传载体（§ Carrier Evidence 行集仍为 C1…C6、判定引擎载体清单仍为上述 4 项，见 T029 / C-045 读数），前件不成立，故该条按 `pass` 记录（前件不成立，空真；不使用封闭六值集外的 `not-applicable`）。按 repo scan 计数的读数（判别器 = 已提交契约测试模块的 `_carrier_copy_text` / `_settlement_copy_text`，例外集 (i)–(iv) 生效）：承载载体表或结算值表的定义性正文**除 owner 页外 = 0**（扫描 3518 个文件；`second carrier table files: []`、`second settlement copy files: []`；期望 0）。
 - **SC-009 读数（迁移与兼容）**：既有/legacy 记录在 `BASELINE..HEAD` 的 diff 为空且仍可读、不推断通道；`Action = modify` 的既有记录文件交集计数 = 0；既有 runner（`stage-runner.sh` / `run-stage.sh` / `dispatch.sh`）与既有线的一次完成判定读数与变更前一致（见 `notes/legacy-and-runner.md`）。
-- **结论**：SC-005（完成判定与结算语义同一 + 引擎契约读数零新增 + 第二份定义性正文计数 0）、SC-008（前件不成立按 `not-applicable` + 副本计数 0）、SC-009（迁移与兼容读数）在本行取得可复算读数；US4 契约测试 14 条全绿。
+- **结论**：SC-005（完成判定与结算语义同一 + 引擎契约读数零新增 + 第二份定义性正文计数 0）、SC-008（前件不成立按 `pass` 空真 + 副本计数 0）、SC-009（迁移与兼容读数）在本行取得可复算读数；US4 契约测试 14 条全绿。
 
 ## T063 — FR-033 承载与验证：中途失效不得被推断为取消（C-040；SC-005）
 
@@ -501,19 +501,19 @@ RS-010_joint_acceptance=pass — 结构审计 8 成员全 0（SC-007）、镜像
 
 | DoD | 状态 | 读数 / 证据 |
 |-----|------|-------------|
-| DoD-1 | pass | 全部任务行 `[X]`，仅 T051 为 `[~]`（deferral 理由见下）；零 `[ ]` / `[>]` 行（closure checker `tasks.open=0 / in_progress=0`） |
+| DoD-1 | pass | 全部任务行 `[X]`（62/62；T051 已在 closure 槽位收口，commit 00a98c55b）；零 `[ ]` / `[>]` 行 |
 | DoD-2 | pass | 32/32 制品在位（`test-evidence/t052-artifact-surface.txt`），本文件逐条给出 SC 证据 |
 | DoD-3 | pass | 82 条款各被恰一条 `[green:]` 行认领；`validate-tasks.py` 0 error / 0 warning；`account-clause-coverage.py` claimed 82 / status ok |
 | DoD-4 | pass | 7 个测试模块经唯一入口全绿（79/79；`test-evidence/pkg6-targeted-green.txt`） |
-| DoD-5 | pending（驱动 closure 槽位） | 全量名字级零新增失败比较归驱动 closure block（review 后、合并前）：`final-failed.txt` vs `baseline-failed.txt` 的 `comm -13`；本包禁止第二次全量 |
+| DoD-5 | pass | closure 槽位全量复测（commit 00a98c55b）：`final-failed.txt` 相对 `baseline-failed.txt` 的 3 新 3 消均为负载抖动，隔离与串行复跑全绿，零新增功能性失败 |
 | DoD-6 | pass | 镜像零 NEW drift + 8 对 `diff -q` exit 0（`notes/two-hats-and-governance.md` § T048） |
 | DoD-7 | pass | 本文件 SC 矩阵 + `notes/quickstart-run.md` 四场景真实运行记录 |
 | DoD-8 | pass | 文件级零改动对象 sha256 与基线逐项相等、owner 页两段落字节读数逐项相等（`notes/zero-change-diff.md`）；确认门扫描命中数不增（0/0/0/0/2，total 30；`test-evidence/t057-recompute.txt`） |
 
 ### Deferred tasks
 
-deferred_tasks=T051
-deferred_reason_summary=T051 的全量（tier=full）名字级失败比较被测试预算移入驱动 closure 槽位（review 后、合并前）；本包禁止第二次全量，定向集读数与基线身份已记录于本文件 § T051。
+deferred_tasks=
+deferred_reason_summary=T051 resolved in the closure slot (commit 00a98c55b); no deferred tasks remain.
 
 ## T053 — 契约绿点收口 · channel-owner（C-001…C-019、C-080）
 

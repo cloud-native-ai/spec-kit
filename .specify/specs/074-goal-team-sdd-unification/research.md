@@ -807,10 +807,10 @@ program-derivable checks were executed instead (`clause_extract.py`, `account-cl
   were authored in the same pass; this environment exposes no subagent tool and the stage brief fixes
   `decomposition=single-package`, so delegation is impossible and a self-scored row presented as
   independent evidence would be worse than a disclosed one.
-- `.specify/memory/features.md` row 074 reads `Planned`, and
+- `.specify/features.md` row 074 reads `Planned`, and
   `slices/074a-authorized-routing/feature-ref.md:104-105` records the same reading for the first slice ("no
   new Feature row — the slice reuses Feature 074, status stays Planned"). This stage therefore
-  appends its entry to `.specify/memory/features/074.md` § Latest Review and updates `Last Updated`;
+  appends its entry to `.specify/features/074-goal-team-sdd-unification.md` § Latest Review and updates `Last Updated`;
   it flips nothing.
 
 **Rejected**: (a) claiming delegated scoring (false); (b) skipping the Constitution Check (it is a

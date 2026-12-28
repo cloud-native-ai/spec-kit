@@ -34,7 +34,7 @@ Execution remains primary. Optimization starts only after the real work finishes
 2. 语义从「静态推演」升级为「预期 → 真实执行 → 观测 → 提升计划」的教练闭环，保留原推演流程作为预期阶段的产出机制。
 3. 新增双上下文契约：教练与 Trainee 各自独立理解同一份 `<work>`，派发载荷只带 work 原文，禁止教练预消化（FR-029）。
 4. 新增可观测记录契约：逐步骤记录动作/工具/产物/耗时/状态与来源（`host-event` / `self-report`），不可见步骤标 `observation-gap`，缺口计数只数步骤行。
-5. 运行产物独立落盘：`.specify/memory/coaching/<run-id>/` 下 `expectation.md` / `observation.md` / `deviations.md` / `improvement-plan.md`；同一 Trainee 的优化禁止并发应用。
+5. 运行产物独立落盘：`.specify/coaching/<run-id>/` 下 `expectation.md` / `observation.md` / `deviations.md` / `improvement-plan.md`；同一 Trainee 的优化禁止并发应用。
 
 ## Implementation Notes
 

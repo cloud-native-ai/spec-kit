@@ -57,13 +57,13 @@ request (FR-007).
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/memory/constitution.md` (v1.19.0) in file
+Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/constitution.md` (v1.19.0) in file
 order; the `(NON-NEGOTIABLE)` annotation is carried verbatim where the principle block holds it (principle VII alone).
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | The pre-landed tree is now specified by `requirements.md` (10 FR / 4 SC) and planned here; every design row below cites FR/SC. |
-| II | Feature-Centric Development | ✅ Pass | Feature 090 registered in `.specify/memory/features.md` (:98) and `.specify/memory/features/090.md`; this plan advances `Draft → Planned` and adds no new feature row. |
+| II | Feature-Centric Development | ✅ Pass | Feature 090 registered in `.specify/features.md` (:98) and `.specify/features/090-re-anchoring.md`; this plan advances `Draft → Planned` and adds no new feature row. |
 | III | Intent-Driven Development | ✅ Pass | The user's correction ("review the RULES, not the goal") is the load-bearing decision and is recorded verbatim in `requirements.md` § Input and as `T-001` below. |
 | IV | Test-First & Contract-Driven Implementation | ⚠ Partial — see Complexity Tracking | Four contract guards already exist and pass on the landed faces; **SC-002's rule-first *ordering* assertion is missing** (clarify C-4). The red-first obligation for that one gap is carried as task work, not discharged here. |
 | V | AI Agent Integration Standards | ✅ Pass | No host-specific field is hand-written; `agent-definitions.md` is the neutral template the renderer consumes, and this feature adds one Markdown section to it. |
@@ -152,7 +152,7 @@ templates/instructions-template.md                    # EDIT: ambient `## Re-Anc
 skills/internal/manage-constitution/SKILL.md          # EDIT: one more `- **MUST include**` entry (13 -> 14)
 skills/external/sdd-loop-driver/references/checkpoint-protocol.md  # EDIT: part 5 rewritten rule-first; minimal shape carries it
 skills/external/sdd-loop-driver/SKILL.md              # EDIT: Hard Requirement 14 (direction audit) names the owner
-.specify/memory/constitution.md                       # EDIT: `### XXII. Re-Anchoring ...` + Sync Impact Report (v1.19.0)
+.specify/constitution.md                       # EDIT: `### XXII. Re-Anchoring ...` + Sync Impact Report (v1.19.0)
 .specify/instructions.md                              # EDIT: same ambient section (regenerated, never hand-edited)
 tests/contract/test_reanchoring_contract.py           # NEW guard: the five faces + pointers
 tests/contract/test_sdd_loop_driver_reanchor.py       # NEW guard: checkpoint part 5, tiers, verdict, min-shape
@@ -183,7 +183,7 @@ never a bare exit code — unrelated drift elsewhere in the tree must not be att
 | `templates/instructions-template.md` | `.specify/templates/instructions-template.md` via `sync-mirrors.py` | same |
 | `skills/internal/manage-constitution/SKILL.md` | `.specify/skills/internal/manage-constitution/SKILL.md` via `sync-mirrors.py` | same |
 | `skills/external/sdd-loop-driver/**` (`SKILL.md`, `references/checkpoint-protocol.md`) | `.specify/skills/sdd-loop-driver/**` (flat, host-discoverable) via `sync-mirrors.py` | same |
-| `.specify/memory/constitution.md` | none — live governance file, single copy | n/a (not a mirror) |
+| `.specify/constitution.md` | none — live governance file, single copy | n/a (not a mirror) |
 | `.specify/instructions.md` | none — produced by `scripts/bash/generate-instructions.sh` from the template | regenerated content carries the section; the script's `INSTRUCTIONS_BUDGET_BYTES` is the only allowed edit |
 
 ## Execution Premises
@@ -206,7 +206,7 @@ Dependency set: none — this feature consumes no dependency artifact.
 **Dependency artifacts (declared, never implied)** — none. The rule surfaces this feature touches are framework files
 inside this repository, not another feature's deliverables; the incident this feature answers is cited in
 `shared/definitions/re-anchoring-definitions.md` § 1.1 rather than inherited from an earlier slice. Feature 089
-(`.specify/memory/features/089.md`, `.specify/specs/089-script-interface-contract/verification.md`) is the trunk this
+(`.specify/features/089-script-interface-contract.md`, `.specify/specs/089-script-interface-contract/verification.md`) is the trunk this
 feature was rebased onto, but it carries no unresolved `blocked` / `deferred` / `partial` row that this plan would
 need to dispose of, so it is not part of the dependency set.
 
@@ -227,7 +227,7 @@ design" but "what does the pre-landed tree actually contain, and does it match t
 
 1. **The tree is measured, never re-derived.** Every face was read on 2026-11-09 with a path plus a line anchor:
    owner page (63 lines), template principle `XXI` (`templates/constitution-template.md:389`), live principle `XXII`
-   (`.specify/memory/constitution.md:490`), both ambient sections, `agent-definitions.md:104` (`## Re-Anchoring
+   (`.specify/constitution.md:490`), both ambient sections, `agent-definitions.md:104` (`## Re-Anchoring
    Obligation`), `manage-constitution/SKILL.md` mandate entry, and checkpoint protocol § 5 (lines 36–58).
 2. **The numeral difference is legitimate, not drift** (clarify A2 / R1). Template holds 21 principles, the live
    constitution 22; the live roster carries 13 project-specific principles the template does not, so the same rule is
@@ -393,7 +393,7 @@ move to a single continuous numbering with a recorded migration map.
 - **092 is not deleted, and not stubbed.** Its directory stays intact and remains the place a reader finds the slice's
   requirements, research, quickstart, tasks and evidence. Deleting it, or leaving a redirect file behind, is a later
   decision recorded in `.specify/archive/specs/092-non-disposable/notes/refactor-anchoring-merge.md` — not this section's.
-- **The 092→090 registry merge is out of scope here.** `.specify/memory/features.md` and `features/092.md` are
+- **The 092→090 registry merge is out of scope here.** `.specify/features.md` and `features/092.md` are
   single-owner registries; this section states what the merged feature *contains*, and does not edit a registry.
 - **No code lands here.** The engine, the owner page, the declaration and the guards are the slice's own implement
   deliverables; this stage merges artifacts only.

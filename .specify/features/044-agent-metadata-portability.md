@@ -65,7 +65,7 @@ Historical review — registered as Draft from the clarify session of requiremen
 
 ## Status Tracking
 
-- **Draft**: Feature row first added to `.specify/memory/features.md`.
+- **Draft**: Feature row first added to `.specify/features.md`.
 - **Planned**: `plan.md` (and any design artifacts) exist for the bound spec; Constitution Check has no unjustified Fail rows.
 - **Implemented**: `tasks.md` has zero `[ ]` rows AND `verification.md` records a pass/deferred status for every Success Criterion. *(current state)*
 - **Ready for Review**: All deferred tasks resolved/waived and review evidence produced.

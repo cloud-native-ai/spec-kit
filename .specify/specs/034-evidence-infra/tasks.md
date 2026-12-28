@@ -2,7 +2,7 @@
 
 **Requirement ID**: 034
 **Requirement Key**: 034-evidence-infra
-**Related Feature**: 038 Evidence Infrastructure (from .specify/memory/features.md)
+**Related Feature**: 038 Evidence Infrastructure (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/034-evidence-infra/`
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/ ×3, quickstart.md
 
@@ -48,7 +48,7 @@
 **Purpose**: 目录权限、存储骨架、测试基线
 
 - [X] T001 重建 `scripts/js/` 为当前用户属主(`sudo rm -rf scripts/js && mkdir -p scripts/js` 或等效;若无 sudo 则记录并改用 `.specify/scripts/js/` 为主写入侧再反向镜像),并创建 `.specify/scripts/js/` 目录
-- [X] T002 [P] 创建证据存储骨架 `.specify/memory/evidence/.gitkeep`,并确认 `.specify/memory/feedback/` 的 package 逻辑不扫描 evidence 目录(阅读 feedback-utils.py L519-594 确认收集范围仅 feedback 目录,记录结论备 C-F13 测试引用)
+- [X] T002 [P] 创建证据存储骨架 `.specify/evidence/.gitkeep`,并确认 `.specify/feedback/` 的 package 逻辑不扫描 evidence 目录(阅读 feedback-utils.py L519-594 确认收集范围仅 feedback 目录,记录结论备 C-F13 测试引用)
 - [X] T003 [P] 运行 `pytest -q 2>&1 | tail -5` 记录全套测试基线(通过/失败计数)到 `.specify/specs/034-evidence-infra/baseline.txt`(基线纪律:区分存量失败与本 spec 回归)
 
 ---
@@ -102,7 +102,7 @@
 
 ### Implementation for User Story 2
 
-- [X] T013 [US2] 实现 `.specify/scripts/python/evidence-utils.py` 骨架与公共层:argparse(--action 五枚举)、resolve_workspace_root(仿 feedback-utils.py L112-134)、JSON 输出约定、存储路径常量(`.specify/memory/evidence/`)、runId 生成、index 读写与损坏重扫(C-F12)、脱敏过滤器(密钥模式 + 绝对路径掩码 + 字段白名单,C-F7)、findingsDigest 计算(C-F8)
+- [X] T013 [US2] 实现 `.specify/scripts/python/evidence-utils.py` 骨架与公共层:argparse(--action 五枚举)、resolve_workspace_root(仿 feedback-utils.py L112-134)、JSON 输出约定、存储路径常量(`.specify/evidence/`)、runId 生成、index 读写与损坏重扫(C-F12)、脱敏过滤器(密钥模式 + 绝对路径掩码 + 字段白名单,C-F7)、findingsDigest 计算(C-F8)
 - [X] T014 [US2] 实现 doctor(C-E3):Node 探测(版本 + satisfies 按 engines 判定但不阻断)、引擎子集在位性(含读 UPSTREAM.md 的 upstreamCommit)、八工具会话落盘探测(qoder `~/.qoder/projects/`、codex/claude/cursor 按上游 paths 约定,其余四工具按各自默认目录探测、探不到即 not-detected)、五泳道可用性汇总
 - [X] T015 [US2] 实现 collect 的三条 Node 泳道(C-E4/C-E8):argv-array subprocess(120s 超时)、envelope → 证据条目映射(session-core-facts/asset-baseline/core-change-watch JSON → E3 结构,evidenceState 赋值规则记入实现注释引用 discipline 文档)、单泳道失败标注后继续、lanes/*.json 落盘、manifest/findings 合成
 - [X] T016 [US2] 实现 list + latest(C-E5/C-E6,含 --max-age-days 默认 7 与 stale 警告)
@@ -128,7 +128,7 @@
 - [X] T020 [US3] 实现 runs 泳道(C-E9):扫描 `.specify/teams/*/`,解析 runs/*-report.md 计数、STATE.md `## Post-Run Critique` 追加行、run-log.jsonl 七字段;缺文件按 partial,无 teams 目录 unavailable;Python 侧脱敏后成条目(signals:cycles/escalations/falsePositives 等)
 - [X] T021 [US3] 实现 feedback 泳道(C-E10):读 index.json + 条目 `## Optimization Points`,跨条目重复主题聚合为 `signals.recurrence`,evidenceRefs 用条目相对路径;index 缺失回退全量扫描(partial)
 - [X] T022 [US3] 实现 compare 基础(C-E7 前半):baseline/current 解析(默认次新/最新)、signalDeltas 计算、newEvidence/resolvedEvidence 对账;intervention verdict 部分留 US6(输出结构预留 intervention 键)
-- [X] T023 [US3] 运行 T019 全绿 + 真实数据演练:`--action collect --target project --lanes all` 断言 feedback 泳道 entries 与 `.specify/memory/feedback/index.json` 动态一致、runs 泳道 teamsScanned=2(bh-port-monitor 完整 + draw-plantuml-optimizer partial);quickstart §6 无 Node 命令实测;更新镜像 `scripts/python/evidence-utils.py` 并 `diff -q`
+- [X] T023 [US3] 运行 T019 全绿 + 真实数据演练:`--action collect --target project --lanes all` 断言 feedback 泳道 entries 与 `.specify/feedback/index.json` 动态一致、runs 泳道 teamsScanned=2(bh-port-monitor 完整 + draw-plantuml-optimizer partial);quickstart §6 无 Node 命令实测;更新镜像 `scripts/python/evidence-utils.py` 并 `diff -q`
 
 **Checkpoint**: 五泳道齐备,纯 Python 环境保底可用
 

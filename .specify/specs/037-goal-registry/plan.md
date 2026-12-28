@@ -24,7 +24,7 @@ Four deliverables:
 **Language/Version**: Python `>=3.8` (repo floor, `pyproject.toml`). The extended engine `build-summary-input.py` targets the same floor.
 **Primary Dependencies**: **none new**. The engine already uses `pyyaml`; `typer` / `rich` / `httpx` are untouched. Adding a command requires **no `src/specify_cli/` change** — `templates/commands/` is packaged wholesale and `regen-command-copies.py` fans out from it (E-7); `tests/integration/test_ai_tools_command_coverage.py` globs the directory dynamically, so it picks the new command up without edits.
 **Storage**: files only. Authored `.specify/goal/<goal-slug>/goal.md` (Markdown + YAML frontmatter, matching the repo's existing artifact idiom); derived `.specify/goal/<goal-slug>/summary/**` (the relocated 036 output: `data/project-input.yaml` plus whatever `summarize-project` emits). No database is introduced by this requirement.
-**Testing**: `pytest` with the repo's `contract` / `integration` markers. **Baseline frozen before any change: 40 failed / 1308 passed / 1 skipped**, names in `baseline-failed.txt`. Two baseline notes: (a) the single new failure vs 036's baseline is branch-state-dependent and self-resolves at `/speckit.tasks` (research D-12); (b) `tests/fixtures/teams/goal-share-{a,b}/` already share one `goal_slug` and are the intended overlap test bed (D-11).
+**Testing**: `pytest` with the repo's `contract` / `integration` markers. **Baseline frozen before any change: 39 failed / 1308 passed / 1 skipped**, names in `baseline-failed.txt`. Two baseline notes: (a) the single new failure vs 036's baseline is branch-state-dependent and self-resolves at `/speckit.tasks` (research D-12); (b) `tests/fixtures/teams/goal-share-{a,b}/` already share one `goal_slug` and are the intended overlap test bed (D-11).
 **Target Platform**: Linux / macOS developer shells. Generated command copies target the 5 tool directories that exist in this repo (`.claude`, `.github/prompts`, `.qoder`, `.opencode`, `.qwen`); `.hermes` / `.iflow` / `.codex` are skipped because `regen-command-copies.py` only regenerates directories that already exist (E-7).
 **Project Type**: single — a template/prompt framework repository (`templates/` + `skills/` + `scripts/` + `shared/` + `src/specify_cli/`), with `.specify/` as the installed runtime mirror.
 **Performance Goals**: no latency target is meaningful at this scale, but overlap detection MUST NOT make a refresh perceptibly slower. Detection is O(T²) in the number of teams sharing one goal, pairwise over normalized path sets; T is 4 today and is expected to stay single-digit. Refresh is already serialized by a directory lock with a 900s stale threshold, so detection inherits that mutual exclusion for free.
@@ -35,7 +35,7 @@ Four deliverables:
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, v1.9.0 — 13 principles, in document order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, v1.9.0 — 13 principles, in document order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -107,7 +107,7 @@ tests/fixtures/teams/                # goal-share-{a,b} gain `territory` (the ov
 | `skills/internal/improve-team/references/goal-editing.md` | `.specify/skills/internal/improve-team/references/goal-editing.md` | `diff -q` |
 | `skills/internal/create-team/scripts/build-summary-input.py` | `.specify/skills/internal/create-team/scripts/build-summary-input.py` | `diff -q` (verified byte-identical today) |
 | `scripts/python/goal-utils.py` **(new)** | `.specify/scripts/python/goal-utils.py` | `diff -q`; `sync-mirrors.py --check` reports `scripts/ == .specify/scripts/` |
-| `.specify/memory/tools/build-summary-input.py.md` | *(no mirror — single canonical location)* | Tool record's source contract matches the edited script |
+| `.specify/tools/build-summary-input.py.md` | *(no mirror — single canonical location)* | Tool record's source contract matches the edited script |
 
 All fan-out is performed by one command — `python3 scripts/python/sync-mirrors.py --write` — and verified with `--check` (exit 2 = drift). Per-tool copies are **never** hand-edited.
 

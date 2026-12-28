@@ -23,7 +23,7 @@
 
 **Language/Version**: 制品语言为 Markdown;**唯一可执行代码是契约测试**,Python(repo floor `>=3.8` per `pyproject.toml`;本机实测 3.11.12)。**无运行时逻辑改动**——`src/specify_cli/` 与 `scripts/` 零修改。
 **Primary Dependencies**: 仅 `pytest`(`contract` marker,见 `pyproject.toml` → `[tool.pytest.ini_options]`)。**零新增依赖**。复用既有引擎且**不修改**:`sync-mirrors.py`、`regen-command-copies.py`、`generate-instructions.sh`、`scan-confirmation-gates.py`、`feedback-utils.py`。
-**Storage**: N/A。制品为版本控制下的 Markdown。观察条目(FR-036)落进既有 `.specify/memory/feedback/` 存储,经未修改的 `feedback-utils.py` 写入。
+**Storage**: N/A。制品为版本控制下的 Markdown。观察条目(FR-036)落进既有 `.specify/feedback/` 存储,经未修改的 `feedback-utils.py` 写入。
 **Testing**: `pytest -m contract`。新增 4 个测试文件 + 扩展 1 个既有文件;5 份结构契约文档提供 C-N 条款编号(命名与组织依 `research.md` D-10/D-11 的既有分裂先例)。
 **Target Platform**: 平台无关。纪律文本经既有 symlink 模型抵达 8 个受支持 agent 的必读文件;`.specify/shared/guidelines/` 镜像经 `specify init` 的附加式 copytree 抵达每个下游项目。
 **Project Type**: 代码生成器 / 框架 —— `templates/`、`shared/`、`scripts/`、`src/specify_cli/`,并**同时**是它自己的一个客户项目(`.specify/`)。两顶帽子:本计划的全部规范性改动落在**框架源**侧,`.specify/` 侧一律为再生镜像。
@@ -41,7 +41,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

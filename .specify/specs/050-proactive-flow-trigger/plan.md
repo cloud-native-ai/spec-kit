@@ -14,7 +14,7 @@
 
 **Language/Version**: Python ≥ 3.8(`pyproject.toml` 既有下限),**stdlib only**(argparse / json / pathlib / re / os / sys / datetime);Bash(`generate-instructions.sh` 既有脚本内增量);Markdown(指令章节 + 纪律文档);JSON(种子规则集 + 运行状态)
 **Primary Dependencies**: **无新增依赖**。复用既有脚本:`generate-instructions.sh`(additive reconcile + symlink)、`sync-mirrors.py`(镜像扇出)、`run-tests.sh --names-out`(名字级基线比对);`regen-command-copies.py` **不触碰**(本特性不改任何命令模板)
-**Storage**: 文件态,两处分离——`.specify/memory/trigger/index.json`(git 跟踪:配置 + 规则集 + 晋升聚合态 + 调优提议)与 `.specify/memory/trigger/telemetry.jsonl`(**git 忽略**:每回合遥测,有保留窗口、可轮转)。种子随包分发于 `templates/proactive-trigger-seed.json`(跟踪 + 镜像)。按**变动频率**切分跟踪边界:规则/配置每会话变数次,遥测每回合变一次
+**Storage**: 文件态,两处分离——`.specify/trigger/index.json`(git 跟踪:配置 + 规则集 + 晋升聚合态 + 调优提议)与 `.specify/trigger/telemetry.jsonl`(**git 忽略**:每回合遥测,有保留窗口、可轮转)。种子随包分发于 `templates/proactive-trigger-seed.json`(跟踪 + 镜像)。按**变动频率**切分跟踪边界:规则/配置每会话变数次,遥测每回合变一次
 **Testing**: pytest;三层测试面 —— **4 个契约测试文件**(一契约一文件,`tests/contract/`,结构断言)+ **1 个单元测试文件**(`tests/unit/`,引擎纯函数)+ **3 个集成测试文件**(`tests/integration/`,按故事分文件以保 `[P]` 资格)。名字级基线比对(`scripts/bash/run-tests.sh --names-out` + `comm -13 baseline-failed.txt current` 为空);当前最近基线为 `.specify/specs/049-docs-reconcile/baseline-failed.txt`(47 条),本特性开工前须重新冻结自己的 `baseline-failed.txt`。**混合型判定**:Principle VII 的 template-only 门(constitution.md:95)只覆盖本文档/模板制品面(指令章节、纪律文档、种子 JSON → 结构契约测试);`trigger-utils.py` 是**可执行运行时代码**,故 Principle IV 的"Pure functions MUST have unit tests"与"Acceptance scenarios become automated tests"对其完整适用 → 单元测试与集成测试为强制,不得以 template-only 为由豁免
 **Target Platform**: 本地 CLI,macOS / Linux(依赖 POSIX symlink);无网络、无运行时服务
 **Project Type**: 代码生成器 / 框架(`templates/`、`scripts/`、`src/specify_cli/`)
@@ -26,7 +26,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.11.0 — 14 principles, dynamically enumerated in source order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.11.0 — 14 principles, dynamically enumerated in source order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -41,7 +41,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | **本计划的核心取向即此原则**:零新命令、零新技能、零新门控、零新依赖;唯一新制品是一个 stdlib 引擎,其必要性由 Program-First 强制(计数/阈值/身份解析/漂移检出都是固定规则判定,不得交给 LLM)。不引入 agent 运行时、调度器或 hook 适配层(首轮 Q1=A 已裁定) |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 未占用任何保留文件名(README/ARCHITECTURE/CONTRIBUTING/CHANGELOG);新文件全小写且路径语义化(`shared/guidelines/proactive-trigger.md` = 该主题的纪律、`templates/proactive-trigger-seed.json` = 出厂种子) |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 机制落地后即在本仓自身会话中运行;SC-001…SC-015 的度量源明确以本仓 dogfooding 为主;摩擦经既有 Loop A(`feedback-utils.py`)记录,不新增回路 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | **已执行复用门**:查 `.specify/memory/tools/`(9 条记录),最接近的 `feedback-utils.py` 经其 Tool 记录核实**作用域为 feedback 存储 + probe 注册表**,其阈值报告专用于 feedback 提交阈值;把触发计数写入该存储会污染 `--action package` 上行域,故不覆盖本能力 → 新建引擎是预期结果。复用其**范式**(阈值优先级语义)并**新建 Tool 记录** `trigger-utils.py.md`(经 `refresh-tools.sh` 进入 `tools.md` 清单);引擎骨架复用 `derive-utils.py`(最新、含 camelCase 信封 + 原子写 + 分级退出码) |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | **已执行复用门**:查 `.specify/tools/`(9 条记录),最接近的 `feedback-utils.py` 经其 Tool 记录核实**作用域为 feedback 存储 + probe 注册表**,其阈值报告专用于 feedback 提交阈值;把触发计数写入该存储会污染 `--action package` 上行域,故不覆盖本能力 → 新建引擎是预期结果。复用其**范式**(阈值优先级语义)并**新建 Tool 记录** `trigger-utils.py.md`(经 `refresh-tools.sh` 进入 `tools.md` 清单);引擎骨架复用 `derive-utils.py`(最新、含 camelCase 信封 + 原子写 + 分级退出码) |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 本特性**本身就是** harness 改进机制:主动建议是 feedforward,采纳/拒绝记录 + 遥测 + 规则调优是 feedback loop,直接作用于 Agent Work Loop 的"该做什么"维度 |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ⚠ **Partial — see Complexity Tracking** | **成立的部分**:指令章节为**摘要 + 指针**(全文归 `shared/guidelines/proactive-trigger.md`);破坏性判据**引用** `confirmation-gates.md` 不复述;纪律文档 C-4 禁止复述种子规则表与信封键集;术语与既有 Feedback Probe / Feedback Introspection 显式区隔;路径计数等易漂移事实已收敛到单一权威条款(`trigger-section.md` C-10)。**不成立的部分(analyze 2026-09-08 订正)**:原记为 Pass 的依据是"种子规则集属 `one-source-of-truth.md` 明列的合法副本类别『a literal pinned in a test to detect drift』"——经逐字核对该指南 §Legitimate duplicates,guard copy 的定义是**"pinned inside a test"**且**"serves the build, never the reader"**,而 `templates/proactive-trigger-seed.json` 是随包分发、被引擎每回合消费、直接面向读者的**运行时制品**,守卫它的是**另一个**文件(`tests/contract/test_trigger_seed_derivation.py`)。它同样不属另两类:非 generator 从 owner 再生(本契约明确禁止散文解析,且规定种子为手写逐字复制),也非 dated record(它在新项目第一天就被当作当前现实消费)。按其 rule of thumb「改一个事实需编辑多个文件即纪律已破」,改写一条 Handoffs 需同时改种子文件及其镜像 → **该副本属 drifting copy,本原则记 Partial**,论证见 Complexity Tracking |
 
@@ -103,15 +103,15 @@ tests/
     ├── test_trigger_telemetry.py                # 【新】遥测有界与轮转零丢失(SC-015)/升级率计算(SC-011)
     └── test_trigger_tuning.py                   # 【新】US4 端到端:提议附证据/小样本守卫/批准前零变更/漏报证据
 
-.specify/memory/tools/
+.specify/tools/
 └── trigger-utils.py.md               # 【新】Tool 记录(Principle XII 义务;经 refresh-tools.sh 进入 tools.md 清单)
 
-.specify/memory/trigger/              # 【运行时新建,非本仓提交面】
+.specify/trigger/              # 【运行时新建,非本仓提交面】
 ├── index.json                        # git 跟踪:配置 + 规则集 + 晋升聚合态 + 调优提议
 └── telemetry.jsonl                   # git 忽略:每回合遥测(有保留窗口、可轮转)
 ```
 
-**Structure Decision**: 落在既有的**"代码生成器 / 框架"**形态内,不新增任何顶层目录。四处改动分别是:① 既有模板文件内新增一个章节(`templates/instructions-template.md`);② 三个新文件分别落进既有分发面(`templates/`、`shared/guidelines/`、`scripts/python/`),全部随 init 的既有整体拷贝逻辑自动分发,**无需改 `src/specify_cli/__init__.py` 的拷贝清单**(已核实:`templates/` 走 `iterdir()` 整体拷贝仅排除 `commands`,`shared/` 与 `scripts/` 走 `copytree(dirs_exist_ok=True)`);③ 既有生成脚本内增两条 symlink(`generate-instructions.sh`);④ **8 个新测试文件**落进既有测试树(4 个契约测试 → `tests/contract/`,一契约一文件;1 个单元测试 → `tests/unit/`;3 个集成测试 → `tests/integration/`,按故事分文件以保 `[P]` 资格)。运行时状态目录 `.specify/memory/trigger/` 与既有 `.specify/memory/feedback/` 同层同构,由引擎按需创建。
+**Structure Decision**: 落在既有的**"代码生成器 / 框架"**形态内,不新增任何顶层目录。四处改动分别是:① 既有模板文件内新增一个章节(`templates/instructions-template.md`);② 三个新文件分别落进既有分发面(`templates/`、`shared/guidelines/`、`scripts/python/`),全部随 init 的既有整体拷贝逻辑自动分发,**无需改 `src/specify_cli/__init__.py` 的拷贝清单**(已核实:`templates/` 走 `iterdir()` 整体拷贝仅排除 `commands`,`shared/` 与 `scripts/` 走 `copytree(dirs_exist_ok=True)`);③ 既有生成脚本内增两条 symlink(`generate-instructions.sh`);④ **8 个新测试文件**落进既有测试树(4 个契约测试 → `tests/contract/`,一契约一文件;1 个单元测试 → `tests/unit/`;3 个集成测试 → `tests/integration/`,按故事分文件以保 `[P]` 资格)。运行时状态目录 `.specify/trigger/` 与既有 `.specify/feedback/` 同层同构,由引擎按需创建。
 
 ### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*
 
@@ -123,7 +123,7 @@ tests/
 | `scripts/bash/generate-instructions.sh` | `.specify/scripts/bash/generate-instructions.sh`(**STRICT 对**) | `sync-mirrors.py --check` exit 0 |
 | `templates/proactive-trigger-seed.json` | `.specify/templates/proactive-trigger-seed.json`(templates 对) | `diff -q` + 新 `test_trigger_seed_derivation.py` C-1 |
 | *(不改任何命令模板)* | **无 per-tool 命令副本变动**:`.claude/commands/`、`.qoder/commands/`、`.github/prompts/`、`.opencode/command/` 全部不动;`templates/commands/` 已退役(templates 对排除 commands/) | `regen-command-copies.py --check` 保持 exit 0(不变即通过) |
-| `.specify/memory/tools/trigger-utils.py.md` | `.specify/memory/tools.md`(发现清单,由 `refresh-tools.sh` 再生,**禁手改**);`.specify/tools/{system,shell,project}.json`(同脚本再生) | `refresh-tools.sh --json` 后清单含新 Tool;`generate-instructions.sh` L34–45 的 tools refresh 阶段顺带再生 |
+| `.specify/tools/trigger-utils.py.md` | `.specify/tools.md`(发现清单,由 `refresh-tools.sh` 再生,**禁手改**);`.specify/tools/{system,shell,project}.json`(同脚本再生) | `refresh-tools.sh --json` 后清单含新 Tool;`generate-instructions.sh` L34–45 的 tools refresh 阶段顺带再生 |
 
 ## Phase 0: Research Review
 
@@ -143,7 +143,7 @@ tests/
 
 `test_task_complexity_rubric.py`(139 行,已全文读)确立的形态是:**单一真源文档在 `shared/guidelines/`,指令模板只承载摘要形状 + 指针**,契约把全文钉在文档侧、把摘要形状钉在模板侧。C-1 双表面断言(SRC + MIRROR 都含标题与指针链接)、C-9 **项目中性禁用 token**(`spec-kit`、`specify-cli`、`specify_cli`、`Feature 032`、`cloud-native-ai`)、C-10 字节相同镜像。本计划照此结构:全文 → `shared/guidelines/proactive-trigger.md`,模板章节 → 摘要 + 指针,新契约 `trigger-section.md` 复刻 C-1/C-9/C-10 三类断言。
 
-另一先例 `test_git_workflow_instructions_block.py:33–40` 断言**受管块标记不得出现在指令模板中**、且指针须点名状态文件——本计划同理:触发段只放指针,运行状态与受管内容留 `.specify/memory/trigger/`,满足 FR-002(引用不复制)与 FR-009(状态与指令文件分离)。
+另一先例 `test_git_workflow_instructions_block.py:33–40` 断言**受管块标记不得出现在指令模板中**、且指针须点名状态文件——本计划同理:触发段只放指针,运行状态与受管内容留 `.specify/trigger/`,满足 FR-002(引用不复制)与 FR-009(状态与指令文件分离)。
 
 ### D-4 确认门控预算:整数余量为 0,且新文件全在扫描范围内(最紧约束)
 
@@ -158,7 +158,7 @@ tests/
 25/25 命令模板含 `## Handoffs`,其中**条件式**(可派生出 situation→flow 规则)的代表形态(逐字,含出处):
 
 1. `templates/commands/requirements.md:114` — "**After**: If spec has `[NEEDS CLARIFICATION]` or `Related Feature: Need clarification` → `/speckit.clarify`. Otherwise → `/speckit.plan`."
-2. `templates/commands/requirements.md:112` — "Optional `/speckit.feature` … **recommended whenever `.specify/memory/features.md` is absent or still a placeholder**"
+2. `templates/commands/requirements.md:112` — "Optional `/speckit.feature` … **recommended whenever `.specify/features.md` is absent or still a placeholder**"
 3. `templates/commands/plan.md:191` — "If `requirements.md` contains any `[NEEDS CLARIFICATION]`, run `/speckit.clarify` first."
 4. `templates/commands/analyze.md:245` — "If CRITICAL/HIGH issues found, fix via `/speckit.requirements`, `/speckit.plan`, or `/speckit.tasks` and re-run. Otherwise proceed to `/speckit.implement`."
 5. `templates/commands/checklist.md:103` — "If items fail → iterate `/speckit.plan` or `/speckit.tasks`. Once satisfied → `/speckit.implement`."
@@ -192,7 +192,7 @@ FR-005a 要求每回合评估、FR-005 要求默认近零证据预算、FR-009�
 
 ### D-8 状态存储与跟踪边界:按变动频率切分
 
-`.specify/memory/trigger/` 与既有 `.specify/memory/feedback/`(index.json + 条目)同层同构。跟踪边界按**变动频率**切:`index.json`(配置 + 规则集 + 晋升聚合态 + 调优提议)每会话变数次 → **git 跟踪**,使用户调优跨 clone 存活(与 `docs/git-workflow.md`、`.specify/docs/target-structure.md` 同为持久项目契约);`telemetry.jsonl` 每回合变一次 → **git 忽略**(承 `implement-loop.local.md` 先例),避免每回合 churn 污染提交。FR-009a 的轮转只作用于后者,晋升计数作为 `index.json` 里规则上的**聚合态**不受轮转影响(SC-015 据此可测)。
+`.specify/trigger/` 与既有 `.specify/feedback/`(index.json + 条目)同层同构。跟踪边界按**变动频率**切:`index.json`(配置 + 规则集 + 晋升聚合态 + 调优提议)每会话变数次 → **git 跟踪**,使用户调优跨 clone 存活(与 `docs/git-workflow.md`、`.specify/docs/target-structure.md` 同为持久项目契约);`telemetry.jsonl` 每回合变一次 → **git 忽略**(承 `implement-loop.local.md` 先例),避免每回合 churn 污染提交。FR-009a 的轮转只作用于后者,晋升计数作为 `index.json` 里规则上的**聚合态**不受轮转影响(SC-015 据此可测)。
 
 ### D-9 接线义务盘点:哪些计数变、哪些不变
 
@@ -204,7 +204,7 @@ FR-005a 要求每回合评估、FR-005 要求默认近零证据预算、FR-009�
 | per-tool 命令副本(4 树 × 25) | **不变** | 不改任何命令模板;`regen-command-copies.py --check` 保持 exit 0 |
 | 确认门控 total(23)/ violations(0) | **必须不变** | 见 D-4;新文案零 BLOCKING 命中 |
 | sync-mirrors 五对 | **+4 文件**(2 STRICT) | 见 Mirror Obligations;当前 `--check` exit 0 全绿,**Feature 049 记录的 git-fleet 6 MISS 基线已失效**,故全树 exit-0 门禁可直接用 |
-| Tool 记录(9) | **9 → 10** | Principle XII 义务:新引擎须建 `.specify/memory/tools/trigger-utils.py.md`,`refresh-tools.sh` 再生 `tools.md` 与 `.specify/tools/*.json` |
+| Tool 记录(9) | **9 → 10** | Principle XII 义务:新引擎须建 `.specify/tools/trigger-utils.py.md`,`refresh-tools.sh` 再生 `tools.md` 与 `.specify/tools/*.json` |
 | glossary 词条 | **+8(已落地)** | 本特性两轮已写入 主动触发点/情境评估/建议规则/阈值晋升/触发学习状态/情境身份/回合遥测/种子规则,`validate` 通过 |
 | `_INSTRUCTIONS_FILE_MAP` | **不改**(生成侧补齐) | 声明已正确,缺的是 `generate-instructions.sh` 的生成;补齐后 `_check_instructions` 对 hermes/opencode 由 fail 转 pass |
 | 基线失败数(47,来自 049) | **须重新冻结** | 本特性开工前跑 `run-tests.sh --names-out baseline-failed.txt` 冻结自己的基线 |

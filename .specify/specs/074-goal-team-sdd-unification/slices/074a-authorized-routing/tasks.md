@@ -4,18 +4,18 @@
 **Requirement Key**: `074a-authorized-routing`
 **Branch**: `074-goal-team-sdd-unification`
 **Related Feature**: 074 Goal/Team/Agent 与 SDD 开发流程统一（切片复用同一注册行；本阶段状态天花板 `Planned`）
-**Input**: Design documents from `.specify/specs/074a-authorized-routing/`
+**Input**: Design documents from `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/`
 **Prerequisites**: plan.md（技术路线、Mirror Obligations、Structure Decision）、requirements.md（20 FR / 6 SC / 10 STR；Clarifications D-1/D-2/D-3）、research.md（RA1–RA9）、data-model.md（E1–E9 / V-1…V-29 / 3 状态机）、contracts/ ×4（47 条款：`hierarchy-and-authorization.md` 16 / `routing-decision.md` 14 / `nested-invocation.md` 13 / `bootstrap-and-maintenance.md` 4）、quickstart.md（S1–S7）、feature-ref.md（交付面 15 行、FR/SC 映射、7 条裁示）
 
 **Tests Mode**: ON（Constitution Principle IV "Test-First & Contract-Driven Implementation" 为测试强制原则——纯函数/工具 MUST 有单测、关键流程 MUST 有自动化回归覆盖；本切片交付可执行的只读引擎、框架源码编辑与四份契约，非 template-only，故不适用结构性契约测试替代运行时测试的豁免。5 个新测试文件（1 个夹具模块旁挂）一律红先：先跑出失败并把命令、真实输出、退出码写入 `notes/red-first-evidence.md`，再进入对应实现行。）
 
-**Tests**: 红先证据的唯一落点是 `.specify/specs/074a-authorized-routing/notes/red-first-evidence.md`（每支测试一条：命令、真实输出、退出码）。失败 nodeid 名集的捕获与比较形式归 owner `.specify/skills/internal/implement-feature/SKILL.md` § Test runs，本文件只给路径与命令，不复述比较形式。
+**Tests**: 红先证据的唯一落点是 `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/red-first-evidence.md`（每支测试一条：命令、真实输出、退出码）。失败 nodeid 名集的捕获与比较形式归 owner `.specify/skills/internal/implement-feature/SKILL.md` § Test runs，本文件只给路径与命令，不复述比较形式。
 
 **Organization**: 按用户故事组织——US1（授权席位启动一次有界嵌套 SDD 运行并拿回 handoff）、US2（确定性三值分流把 SDD 与直接修改分开）、US3（嵌套被治理而非被逃脱）。US1 与 US2 同为 **Priority P1**（沿用 requirements 标签，不重排），两者共同构成 MVP——只有「分流裁决」而无「授权席位启动嵌套运行」时，本切片不可独立演示，反之亦然。两者在行序上按**交付依赖**排列而非按故事号：US1 的入口校验消费「一条已记录的裁决」（data-model E4 字段面，夹具自带），因此不依赖 US2 的引擎，先落 US1 使两个 P1 故事各自独立可测。Foundational 只承载词汇 owner 文档的地基三节，三条用户故事的全部其他面都按路径引用它。Polish 收口镜像、单一 owner 审计、结构面、回归、SC 证据与登记。
 
 ## Definition of Done (DoD)
 
-- DoD-1: 全部 32 行任务为 `[X]`；若出现 `[~]`，其理由逐条记录在 `.specify/specs/074a-authorized-routing/verification.md` 的 `deferred_tasks=`。
+- DoD-1: 全部 32 行任务为 `[X]`；若出现 `[~]`，其理由逐条记录在 `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/verification.md` 的 `deferred_tasks=`。
 - DoD-2: 交付面按 `feature-ref.md` § 2 的 **15 行 = 9 新 + 6 改**落地——9 新 = 3 个新框架文件（`shared/definitions/sdd-routing-definitions.md`、`scripts/python/sdd-route.py`、`skills/external/sdd-loop-driver/references/nested-invocation.md`）+ 5 个新测试文件 + 1 个新夹具；6 改 = 5 个被编辑的框架源文件（`shared/definitions/subagent-definitions.md`、`src/specify_cli/__init__.py`、`skills/internal/run-agent/SKILL.md`、`skills/internal/create-team/references/create-mode.md`、`skills/external/sdd-loop-driver/SKILL.md`）+ 1 个既有测试文件（`tests/contract/test_neutral_metadata_schema.py`，声明的 pin 变更）；零新增 `/speckit.*` 命令、零新增技能。
 - DoD-3: 4 份契约共 47 条款（16 + 14 + 13 + 4）每条恰被一个任务行 `[green:]` 认领一次；`account-clause-coverage.py` 报告 `claimed clauses = 47`、`FR 20 / 20`、`uncovered beyond baseline = 0`；每个契约内认领顺序单调递增。
 - DoD-4: 5 支新测试全绿；相对 T002 重采的名字级基线零**新增**失败 nodeid（既有红不修、不掩盖；名单与计数以 `test-evidence/targeted-set-v1-baseline.txt` 为唯一所有者，本文件不复述数字）。
@@ -28,15 +28,15 @@
 
 ## Completion Gate
 
-- GATE-1: 任务文件结构合法 — check: `python3 .specify/scripts/python/validate-tasks.py .specify/specs/074a-authorized-routing/tasks.md` exit 0（0 error / 0 warning）。
+- GATE-1: 任务文件结构合法 — check: `python3 .specify/scripts/python/validate-tasks.py .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md` exit 0（0 error / 0 warning）。
 - GATE-2: 跨产物一致 — check: `python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/074a-authorized-routing --stage tasks --repo .` 输出 `decision=pass` 且 errors=0（advisory 逐条裁定并记录）。
-- GATE-3: 分解规模合法 — check: `python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/074a-authorized-routing/requirements.md --tasks .specify/specs/074a-authorized-routing/tasks.md` 结论为 `proceed`（task rows ≤ 40）。
+- GATE-3: 分解规模合法 — check: `python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md --tasks .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md` 结论为 `proceed`（task rows ≤ 40）。
 - GATE-4: 条款覆盖完整 — check: `python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/074a-authorized-routing` 输出 `claimed clauses = 47`、`FR uncovered: 0`、beyond-baseline = 0。
 - GATE-5: 测试零新增失败 — check: `test-evidence/targeted-set-v1-baseline.txt` 记录的 13 文件定向套件重跑后，失败 nodeid 排序与 T002 重采名单做 `comm -13` 为空（名字级，非计数级）。
 - GATE-6: 镜像与副本零漂移 — check: `python3 scripts/python/sync-mirrors.py --check` 与 `python3 scripts/python/regen-command-copies.py --check` 均 exit 0，且与 `notes/pre-change-measurements.md` 的改前基线比较零新增差异。
-- GATE-7: 零新增存储面 — check: `.specify/state/`、既有 line registry 目录与 `.specify/memory/` 的文件名集合，相对 `notes/pre-change-measurements.md` 的改前基线做 `comm -13` 为空。
-- GATE-8: 无未完成任务 — check: `grep -cE '^- \[[ >]\]' .specify/specs/074a-authorized-routing/tasks.md` 返回 0。
-- GATE-9: SC 证据齐备 — check: `grep -cE '^- \*\*SC-00[1-6]\*\*' .specify/specs/074a-authorized-routing/verification.md` 返回 6。
+- GATE-7: 零新增存储面 — check: `.specify/state/`、既有 line registry 目录与 `.specify/` 的文件名集合，相对 `notes/pre-change-measurements.md` 的改前基线做 `comm -13` 为空。
+- GATE-8: 无未完成任务 — check: `grep -cE '^- \[[ >]\]' .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md` 返回 0。
+- GATE-9: SC 证据齐备 — check: `grep -cE '^- \*\*SC-00[1-6]\*\*' .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/verification.md` 返回 6。
 
 ## Environment Prerequisites
 
@@ -62,8 +62,8 @@
 
 - **框架源（编辑面）**: `shared/definitions/`、`src/specify_cli/__init__.py`、`scripts/python/`、`skills/internal/`、`skills/external/sdd-loop-driver/`、`tests/contract/`、`tests/fixtures/`。
 - **生成面（MUST NOT 手改）**: `.specify/shared/`、`.specify/skills/`、`.specify/scripts/`（`sync-mirrors.py` 投影）；每工具命令副本（`regen-command-copies.py` 生成）。
-- **证据落点（本切片）**: `.specify/specs/074a-authorized-routing/` 下的 `notes/pre-change-measurements.md`、`notes/red-first-evidence.md`、`notes/quickstart-run.md`、`coverage-baseline.txt`、`test-evidence/targeted-set-v1-baseline.txt`、`verification.md`。
-- **禁改面**: `.specify/specs/074-goal-team-sdd-unification/**`（父 spec 与父设计，含其 `tasks.md`，只读）；`.specify/specs/074b-nested-governance`（兄弟切片，尚未开始）；`templates/commands/**`（本切片零改动）；`.specify/memory/constitution.md`（本切片不改宪法）。
+- **证据落点（本切片）**: `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/` 下的 `notes/pre-change-measurements.md`、`notes/red-first-evidence.md`、`notes/quickstart-run.md`、`coverage-baseline.txt`、`test-evidence/targeted-set-v1-baseline.txt`、`verification.md`。
+- **禁改面**: `.specify/specs/074-goal-team-sdd-unification/**`（父 spec 与父设计，含其 `tasks.md`，只读）；`.specify/specs/074b-nested-governance`（兄弟切片，尚未开始）；`templates/commands/**`（本切片零改动）；`.specify/constitution.md`（本切片不改宪法）。
 - **plan-owned 面（仅小修）**: `plan.md`、`data-model.md`、`contracts/**`、`quickstart.md`、`research.md`、`feature-ref.md`。
 - **074b 承接、本切片 MUST NOT 实现**: 父 `US4`/`US5`、父 `FR 020`–`FR 024`、父 `FR 026`–`FR 028`、team report 的 `## Nested SDD Runs` 段标题与段语义、父 `STR 010` 字面量。
 
@@ -72,7 +72,7 @@
 | Premise | Re-derivation command | Real output |
 |---------|-----------------------|-------------|
 | 需求条目计数（FR / SC / STR） | `grep -cE '^\- \*\*FR-[0-9]+\*\*:' …/requirements.md`；同法 `SC-`；`grep -cE '^\| \`STR-[0-9]+\`' …/requirements.md` | 20 / 6 / 10 |
-| 契约条款数（逐文件 + 合计） | `grep -cE '^\*\*C-[0-9]+\*\*' .specify/specs/074a-authorized-routing/contracts/*.md`；合计 `grep -ohE '^\*\*C-[0-9]+\*\*' …/contracts/*.md \| wc -l` | 16（hierarchy）/ 14（routing）/ 13（nested）/ 4（bootstrap）；合计 **47** |
+| 契约条款数（逐文件 + 合计） | `grep -cE '^\*\*C-[0-9]+\*\*' .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/contracts/*.md`；合计 `grep -ohE '^\*\*C-[0-9]+\*\*' …/contracts/*.md \| wc -l` | 16（hierarchy）/ 14（routing）/ 13（nested）/ 4（bootstrap）；合计 **47** |
 | 9 个新文件当前状态 | 逐个 `test -e`（3 个框架文件 + 5 个测试文件 + 1 个夹具） | 9/9 ABSENT（红先的前提） |
 | `sdd-invocation` 在代码 owner 的已落盘处数 | `grep -c 'sdd-invocation' src/specify_cli/__init__.py` | `0`。**陷阱形**：`grep -rn 'sdd-invocation' .` 会命中本切片设计文档的说明文字（requirements / plan / data-model / contracts），那是引用不是定义；计量单位是代码 owner 文件，不是全仓 |
 | 中性键 owner 位置 | `grep -n 'NEUTRAL_AGENT_METADATA_KEYS\s*=\|NEUTRAL_AGENT_FRAMEWORK_KEYS\s*=' src/specify_cli/__init__.py` | `119`（metadata 映射）/ `149`（framework frozenset）；pin 面在 `tests/contract/test_neutral_metadata_schema.py:130`（frozenset 等值）与 `:137`（成员交叉核对） |
@@ -115,9 +115,9 @@
 
 **Purpose**: 冻结四类对照物（改前测量、名字级测试基线、条款覆盖基线），使后续「零新增」判据全部有对照物。
 
-- [X] T001 捕获改前基线：创建 `.specify/specs/074a-authorized-routing/notes/pre-change-measurements.md`，逐项贴真实输出与捕获日期——`python3 scripts/python/sync-mirrors.py --check`（六对逐对）、`python3 scripts/python/regen-command-copies.py --check`、`grep -c 'sdd-invocation' src/specify_cli/__init__.py`、`grep -n 'loop depth' shared/definitions/subagent-definitions.md`、`git rev-parse HEAD`、`git status --short`，外加 `.specify/state/` 与 `.specify/memory/` 的当前文件名清单（GATE-7 的对照物）；本行不写任何源文件。
-- [X] T002 [P] 在实现起点按 never-cache 规则重采名字级测试基线：重跑 `.specify/specs/074a-authorized-routing/test-evidence/targeted-set-v1-baseline.txt` 内记录的 13 个契约文件命令，把该文件的 HEAD / 日期 / 命令 / 结果四行更新为本次真实值（该文件是这条 targeted-set-v1 基线的唯一所有者）；失败 nodeid 名单的捕获与比较形式归 owner `.specify/skills/internal/implement-feature/SKILL.md` § Test runs，本行不复述比较形式，也不改选择理由行。
-- [X] T003 [P] 在实现起点按 never-cache 规则重采条款覆盖基线：`python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/074a-authorized-routing --freeze > .specify/specs/074a-authorized-routing/coverage-baseline.txt`（脚本只打印、不写文件），核对头部含 `frozen-from:` 与 `excluding 074a-authorized-routing`，并确认基线正文**不含**本切片 47 条 `C-N` 名——`--freeze` 排除被核算 spec 本身，本切片条款只能被任务行认领、不能被自己的基线豁免。
+- [X] T001 捕获改前基线：创建 `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/pre-change-measurements.md`，逐项贴真实输出与捕获日期——`python3 scripts/python/sync-mirrors.py --check`（六对逐对）、`python3 scripts/python/regen-command-copies.py --check`、`grep -c 'sdd-invocation' src/specify_cli/__init__.py`、`grep -n 'loop depth' shared/definitions/subagent-definitions.md`、`git rev-parse HEAD`、`git status --short`，外加 `.specify/state/` 与 `.specify/` 的当前文件名清单（GATE-7 的对照物）；本行不写任何源文件。
+- [X] T002 [P] 在实现起点按 never-cache 规则重采名字级测试基线：重跑 `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/test-evidence/targeted-set-v1-baseline.txt` 内记录的 13 个契约文件命令，把该文件的 HEAD / 日期 / 命令 / 结果四行更新为本次真实值（该文件是这条 targeted-set-v1 基线的唯一所有者）；失败 nodeid 名单的捕获与比较形式归 owner `.specify/skills/internal/implement-feature/SKILL.md` § Test runs，本行不复述比较形式，也不改选择理由行。
+- [X] T003 [P] 在实现起点按 never-cache 规则重采条款覆盖基线：`python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/074a-authorized-routing --freeze > .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/coverage-baseline.txt`（脚本只打印、不写文件），核对头部含 `frozen-from:` 与 `excluding 074a-authorized-routing`，并确认基线正文**不含**本切片 47 条 `C-N` 名——`--freeze` 排除被核算 spec 本身，本切片条款只能被任务行认领、不能被自己的基线豁免。
 
 **Checkpoint**: 四类分母落盘（镜像/副本、新增存储面、名字级失败名单、条款覆盖）；后续「零新增」判据均有冻结对照物。
 
@@ -130,7 +130,7 @@
 **⚠️ CRITICAL**: 本阶段完成前，任何用户故事行不得开始。
 
 - [X] T004 落 `shared/definitions/sdd-routing-definitions.md` 的地基三节：开篇声明它是路由规则的唯一 owner 并列出它拥有的四项事实（五项输入的封闭取值域、三值裁决表、固定优先级、理由码词表），`## Hierarchy`（Goal 最高 / Team 编排 Agent 成员 / Agent 执行职责 / SDD 运行是从属执行路径；SDD 运行 MUST NOT 创建、重绑、改范围或终止 Goal、Target、Team、roster），`## Direct modification`（无 SDD 工件链但仍受全部适用质量门与确认门；门禁集合按路径引用 `.specify/shared/guidelines/confirmation-gates.md` 与宪法质量原则，不复述），`## Invocation kinds`（驱动 = SDD 开发流程 / setup 技能 = 框架引导 / house-keeping 技能 = 周期性维护 / 直接修改；无 `.specify/` 结构的目标项目走 setup 路径且 MUST NOT 把 SDD 分流降级为直接修改；setup 与 house-keeping 派发子代理时适用同一有效授权谓词；只有 `sdd-loop-driver` 构成 SDD 调用）。 [green: contracts/hierarchy-and-authorization.md#C-1] [green: contracts/hierarchy-and-authorization.md#C-2] [green: contracts/routing-decision.md#C-17] [green: contracts/bootstrap-and-maintenance.md#C-44] [green: contracts/bootstrap-and-maintenance.md#C-45] [green: contracts/bootstrap-and-maintenance.md#C-46]
-- [X] T005 [blockedBy: T004] 红先编写契约测试到 `tests/contract/test_sdd_routing_definitions.py`：owner 文档开篇声明它拥有四项事实；四项事实在仓库内只有一处落盘（对其余新增面按落盘短语反向计数，命中即 finding）；五项输入各自封闭取值域在场且禁用输入（实现介质 / 扩展名 / 语言 / 工件数 / 作者身份）被写成规则；`## Invocation kinds` 恰四类且 setup / house-keeping 与开发流程区分；每个 `[[STR-NNN]]` 引用解析到 `requirements.md` § Shared Strings 的一行；运行红跑（红形态 = 章节缺失），把命令、真实输出、退出码写入 `.specify/specs/074a-authorized-routing/notes/red-first-evidence.md`。
+- [X] T005 [blockedBy: T004] 红先编写契约测试到 `tests/contract/test_sdd_routing_definitions.py`：owner 文档开篇声明它拥有四项事实；四项事实在仓库内只有一处落盘（对其余新增面按落盘短语反向计数，命中即 finding）；五项输入各自封闭取值域在场且禁用输入（实现介质 / 扩展名 / 语言 / 工件数 / 作者身份）被写成规则；`## Invocation kinds` 恰四类且 setup / house-keeping 与开发流程区分；每个 `[[STR-NNN]]` 引用解析到 `requirements.md` § Shared Strings 的一行；运行红跑（红形态 = 章节缺失），把命令、真实输出、退出码写入 `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/red-first-evidence.md`。
 
 **Checkpoint**: 词汇 owner 在位，后续三条故事的全部新增面只能按路径抵达它。
 
@@ -195,11 +195,11 @@
 
 - [X] T026 镜像同步与逐对核验：`python3 scripts/python/sync-mirrors.py --write --only shared --only skills --only scripts` 后 `python3 scripts/python/sync-mirrors.py --check`（相对 T001 基线零新增差异），并用 `cmp` 逐对核对 7 个源文件与各自 `.specify/` 投影同字节——`shared/definitions/sdd-routing-definitions.md`、`shared/definitions/subagent-definitions.md`、`skills/internal/run-agent/SKILL.md`、`skills/internal/create-team/references/create-mode.md`、`skills/external/sdd-loop-driver/SKILL.md`、`skills/external/sdd-loop-driver/references/nested-invocation.md`、`scripts/python/sdd-route.py`；`python3 scripts/python/regen-command-copies.py --check` 仍 `OK`（证明命令模板零改动）；禁止手改镜像。
 - [X] T027 单一 owner 审计：按落盘短语反向计数，确认五项输入取值域、三值裁决表、固定优先级与理由码词表在 `shared/definitions/sdd-routing-definitions.md` 之外零副本（探针、驱动入口、执行证据记录形状一律按路径抵达）；把命令与真实输出写入 `notes/quickstart-run.md` 的 single-owner 小节。 [green: contracts/routing-decision.md#C-30]
-- [X] T028 结构面复核（与 T027 共用同一证据落点，故按行序串行）：(a) 零新增 `/speckit.*` 命令与零新增技能——`ls templates/commands/*.md | wc -l` 与 `ls -d skills/external/*/ | wc -l`、`ls -d skills/internal/*/ | wc -l` 相对 T001 基线不变；(b) 零新增 registry / ledger / 状态脊 / ownership 模型 / 集成队列——`.specify/state/`、既有 line registry 目录与 `.specify/memory/` 的文件名集合相对 T001 基线 `comm -13` 为空，嵌套运行的记录解析到既有 line 条目与既有状态脊；把命令与输出贴入 `notes/quickstart-run.md` 的 structure 小节。 [green: contracts/nested-invocation.md#C-43] [green: contracts/bootstrap-and-maintenance.md#C-47]
+- [X] T028 结构面复核（与 T027 共用同一证据落点，故按行序串行）：(a) 零新增 `/speckit.*` 命令与零新增技能——`ls templates/commands/*.md | wc -l` 与 `ls -d skills/external/*/ | wc -l`、`ls -d skills/internal/*/ | wc -l` 相对 T001 基线不变；(b) 零新增 registry / ledger / 状态脊 / ownership 模型 / 集成队列——`.specify/state/`、既有 line registry 目录与 `.specify/` 的文件名集合相对 T001 基线 `comm -13` 为空，嵌套运行的记录解析到既有 line 条目与既有状态脊；把命令与输出贴入 `notes/quickstart-run.md` 的 structure 小节。 [green: contracts/nested-invocation.md#C-43] [green: contracts/bootstrap-and-maintenance.md#C-47]
 - [X] T029 [blockedBy: T026] 定向回归与分类诚实性审计面：重跑 `test-evidence/targeted-set-v1-baseline.txt` 的 13 个既有契约文件 + 5 个新测试文件（`python3 -m pytest -q …`），把既有 13 文件的失败 nodeid 排序后与 T002 重采名单做 `comm -13`（MUST 为空，判据是名字级不是条数级），5 个新文件 MUST 全绿；同趟落审计职责——`/speckit.review` 是本切片的分类诚实性审计面（复核每条已声明输入的分类、记录不一致；嵌套运行另加驱动 U4 独立校验），引擎的确定性只覆盖声明输入，故审计结论记入 review 证据而不回写裁决；结果与命令追加 `notes/pre-change-measurements.md` 的回归小节。
 - [X] T030 [blockedBy: T029] 快速走查取证：按 `quickstart.md` 的 S1–S7 逐条执行（S1 route feature-scale / S2 bounded maintenance / S3 missing input / S4 effective authorization / S5 nested run + handoff / S6 acceptance evidence / S7 三项基线在实现起点重测），把每条命令、真实输出、退出码写入 `notes/quickstart-run.md`；无法执行的场景记 `not-evaluated` + reason，不记达成。
-- [X] T031 [blockedBy: T030] SC 证据与登记收口：把 SC-001…SC-006 的状态（只从 `.specify/templates/verification-log-template.md` 的封闭词表取值）、命令、输出摘要与证据指针逐条写入 `.specify/specs/074a-authorized-routing/verification.md`，并逐条声明本趟的 `PLAN-EDIT:`（若有）；同步 `.specify/memory/features/074.md` 的切片行与 `.specify/memory/features.md` 的 074 行 Last Updated（状态列保持 `Planned`；`Implemented` 转移按 `.specify/shared/workflow/feature-integration.md` 判定，不在本行擅自推进）。
-- [X] T032 [blockedBy: T031] 终局门禁复跑：依次跑 `python3 .specify/scripts/python/validate-tasks.py .specify/specs/074a-authorized-routing/tasks.md`（0 error / 0 warning）、`python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/074a-authorized-routing --stage tasks --repo .`（errors=0，advisory 逐条裁定）、`python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/074a-authorized-routing/requirements.md --tasks .specify/specs/074a-authorized-routing/tasks.md`（`proceed`）、`python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/074a-authorized-routing`（claimed = 47 / FR 20 / uncovered beyond baseline = 0），把四段真实输出贴入 `verification.md` 的 gates 小节；若发现与冻结清单的结构漂移，按 rerun 契约追加新行而不重编号。
+- [X] T031 [blockedBy: T030] SC 证据与登记收口：把 SC-001…SC-006 的状态（只从 `.specify/templates/verification-log-template.md` 的封闭词表取值）、命令、输出摘要与证据指针逐条写入 `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/verification.md`，并逐条声明本趟的 `PLAN-EDIT:`（若有）；同步 `.specify/features/074-goal-team-sdd-unification.md` 的切片行与 `.specify/features.md` 的 074 行 Last Updated（状态列保持 `Planned`；`Implemented` 转移按 `.specify/shared/workflow/feature-integration.md` 判定，不在本行擅自推进）。
+- [X] T032 [blockedBy: T031] 终局门禁复跑：依次跑 `python3 .specify/scripts/python/validate-tasks.py .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md`（0 error / 0 warning）、`python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/074a-authorized-routing --stage tasks --repo .`（errors=0，advisory 逐条裁定）、`python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md --tasks .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md`（`proceed`）、`python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/074a-authorized-routing`（claimed = 47 / FR 20 / uncovered beyond baseline = 0），把四段真实输出贴入 `verification.md` 的 gates 小节；若发现与冻结清单的结构漂移，按 rerun 契约追加新行而不重编号。
 
 ---
 

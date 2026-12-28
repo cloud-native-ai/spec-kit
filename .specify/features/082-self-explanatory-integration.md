@@ -79,7 +79,7 @@ belongs to `/speckit.implement`):
 
 ## Implementation Notes
 
-- **Two Hats**：`templates/`、`skills/`、`shared/` 是框架源；`.specify/memory/constitution.md` 与 `.specify/instructions.md` 是本仓运行时输出；`.specify/shared/` 是镜像。MUST NOT 用手改镜像代替源修复。
+- **Two Hats**：`templates/`、`skills/`、`shared/` 是框架源；`.specify/constitution.md` 与 `.specify/instructions.md` 是本仓运行时输出；`.specify/shared/` 是镜像。MUST NOT 用手改镜像代替源修复。
 - **One Source of Truth**：概念 owner 是 `shared/definitions/self-explanatory-definitions.md`；宪章与 instructions 只持有摘要 + 指针，不复制完整定义。
 - **测试变异腿**：删除**模板侧**小节后必须直接断言模板/生成器输入缺失；只看 live 文件会让变异空转，因为 live 可能保留旧小节。
 - **链接检查**：复用既有 pytest/镜像/链接检查面，不新建独立链接检查引擎。
@@ -93,7 +93,7 @@ belongs to `/speckit.implement`):
 - Concept owner: `shared/definitions/self-explanatory-definitions.md`
 - Practice owner: `shared/guidelines/self-explanatory.md`
 - Workflow owner: `shared/workflow/best-practice-optimization.md`
-- Follow-up: `OI-082-01` in `.specify/memory/register.md`
+- Follow-up: `OI-082-01` in `.specify/register.md`
 
 ## Status Tracking
 

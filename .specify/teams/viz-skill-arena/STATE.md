@@ -26,7 +26,7 @@
 ## 结论账本索引（需求类型 → 技能）
 - Kubernetes 系统架构图（含组件/部署/序列图）→ **draw-plantuml**（cycle 1-2）
 - 部署拓扑图/架构复刻图（多区域等高分区 + 组件散点布局 + hub-spoke 连线 + 单色精确复现）→ **draw-d3js**（cycle 3；替代：echarts=交互式HTML，excalidraw=可编辑白板）
-- 全量结论见 `.specify/memory/knowledge/visualization-skill-selection.md`
+- 全量结论见 `.specify/knowledge/visualization-skill-selection.md`
 
 ## 技能采纳记录
 - draw-d3js: 已采纳（2026-08-07T16:30:00Z cycle 2，无回退门通过且有变更）

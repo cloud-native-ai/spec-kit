@@ -34,7 +34,7 @@ One governance convergence rides along because the composition forces it: the `I
 
 **Same-author condition (disclosed, per `shared/workflow/objective-analysis-gate.md` rule 7)**: these design artifacts were authored in this session, and this execution environment exposes no subagent dispatch capability, so the detection pass could not be delegated. Every row below therefore carries `(direct read, subagent unavailable)`; the program-derivable checks were actually executed instead — `pre-analyze-check.py --stage plan`, `clause_extract.py`, `sync-mirrors.py --check` on three pairs, `regen-command-copies.py --check`, and the neighbouring contract suites (evidence in `test-evidence/`).
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.13.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.13.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

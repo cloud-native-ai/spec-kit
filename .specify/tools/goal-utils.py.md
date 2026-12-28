@@ -3,7 +3,7 @@
 **Tool Name**: goal-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/goal-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/goal-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/goal-utils.py.md>  
 **Aliases**: goal-utils  
 **Status**: Draft  
 **Discovery Origin**: manual-entry  
@@ -22,8 +22,8 @@ The goal definition engine behind `/speckit.goal` (Feature 041). It owns the det
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/goal-utils.py.md>`
-- Canonical Path: `.specify/memory/tools/goal-utils.py.md`
+- Canonical ID: `<TOOL:.specify/tools/goal-utils.py.md>`
+- Canonical Path: `.specify/tools/goal-utils.py.md`
 
 ## Invocation & I/O Contract
 
@@ -37,7 +37,7 @@ The goal definition engine behind `/speckit.goal` (Feature 041). It owns the det
 | Name | Required | Description |
 |------|----------|-------------|
 | subcommand | yes | One of the ten actions `create`, `validate`, `check-statement`, `list`, `status`, `objective`, `criteria`, `migrate`, `targets`, `run-checks` (the closed roster; `--help` lists each with a `read:`/`write:` label) |
-| `create <slug> --objective T [--criterion C ...]` | — | Archive a new definition at `.specify/goal/<slug>/goal.md` |
+| `create <slug> --objective T [--criterion C ...]` | — | Archive a new definition at `.specify/goals/<slug>/goal.md` |
 | `validate <slug\|path>` | — | Validate one definition against the contract |
 | `list` | — | Enumerate the archive (slug, status, criteria count) |
 | `status <slug> --set STATE` | — | Change lifecycle state (`active`/`achieved`/`abandoned`) |
@@ -60,7 +60,7 @@ The goal definition engine behind `/speckit.goal` (Feature 041). It owns the det
 - **RULE-6**: Empty criteria are legal and recorded as the literal `None provided.` — consumers declare the absence rather than inventing criteria.
 - **RULE-7**: A criteria change appends the prior value to `## History`; it never silently replaces.
 - **RULE-8**: `migrate` keeps the team's inline goal unless `--drop-inline`; it refuses to migrate onto an already-archived identity.
-- **RULE-9**: This engine is the **only** writer of `.specify/goal/<slug>/goal.md`. The summary refresh (`build-summary-input.py`) writes only the `summary/` subtree and never the definition.
+- **RULE-9**: This engine is the **only** writer of `.specify/goals/<slug>/goal.md`. The summary refresh (`build-summary-input.py`) writes only the `summary/` subtree and never the definition.
 - **RULE-10**: `run-checks` is **read-only** and reuses the engine's own parse — it defines no second grammar. Its top-level `verdict` is `preview_target_check`'s, verbatim, whenever a Target reference is in play, so the gate run mode already trusts is the gate this action reports. A check whose precondition does not hold reports `not-evaluated`, **never** `ok`: a check that did not run must not report green. `blocked` is the field that means "this run must stop"; `verdict` only states the binding's condition, so a team with no goal definition and no `--target` reports `no-goal-definition` with `blocked=false` (that is the recorded rule — a missing binding stops a run only when a Target was named), while a terminal goal sets `blocked=true` either way. Exit tiers are mutually distinguishable: blocked `5`, bad argument `2`, definition unusable `4`, team missing `3`.
 
 ## Exit Codes

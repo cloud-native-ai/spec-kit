@@ -207,7 +207,7 @@ scripts → .specify/scripts（strict extras）; shared → .specify/shared
 
 ## R-21 访谈裁定 D-074-R1/R2/R3 的台账位置
 
-台账 `.specify/memory/session/interview-blocked-stalled-lines-2026-11-10.md` 位于主仓运行时会话目录，
+台账 `.specify/session/interview-blocked-stalled-lines-2026-11-10.md` 位于主仓运行时会话目录，
 **不在本分支的受版本控制文件集内**（本工作树 `git ls-files` 计数为 0）。三条裁定的可携带形式是
 `requirements.md` § Clarifications 与状态脊 U0/拆分记录；本页按原意转述，不把台账路径当作可解析引用：
 

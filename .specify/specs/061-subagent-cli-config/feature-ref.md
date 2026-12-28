@@ -92,8 +92,8 @@ tests/contract/test_probe_engine_action_sets.py                  # 有意扩展�
 .specify/shared/definitions/subagent-definitions.md
 
 # 生命周期与注册面（本 plan 提交）
-.specify/memory/features.md                                     # 061 Draft → Planned（Total Features 保持 60 行口径）
-.specify/memory/features/061.md                                 # 详情同步
+.specify/features.md                                     # 061 Draft → Planned（Total Features 保持 60 行口径）
+.specify/features/061-subagent-cli-config.md                                 # 详情同步
 ```
 
 **不触碰**：create-team / run-team 接线；新增 CLI 适配；codex/opencode stream-json 验证；跨 run 聚合/报表；自动打分/上送；native 派发的模型覆盖；059/060 的已实现行为与生命周期状态。

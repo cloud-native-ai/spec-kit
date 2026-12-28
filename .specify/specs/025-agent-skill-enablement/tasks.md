@@ -6,7 +6,7 @@ description: "Task list for Agent Skill Enablement"
 
 **Requirement ID**: 025
 **Requirement Key**: 025-agent-skill-enablement
-**Related Feature**: 026 Agent Skill Enablement (from .specify/memory/features.md)
+**Related Feature**: 026 Agent Skill Enablement (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/025-agent-skill-enablement/`
 **Prerequisites**: plan.md (required), requirements.md (required), data-model.md, contracts/agent-skill-enablement-contract.md, quickstart.md
 
@@ -150,7 +150,7 @@ description: "Task list for Agent Skill Enablement"
 
 - [X] T026 [P] Run the full contract suite: `pytest -m contract tests/contract/test_shipped_agent_presets.py tests/contract/test_agent_skill_enablement.py -q` — confirm no regression to existing frontmatter fields (SC-004) and the new test is green.
 - [X] T027 Run full quickstart.md validation (Scenarios 1–5), including Scenario 3 graceful-fallback and Scenario 5 no-regression checks.
-- [X] T028 Update `.specify/memory/features/026.md` implementation notes with the final Agent–Skill mapping and test coverage summary (status remains `Planned` until `/speckit.implement` completes).
+- [X] T028 Update `.specify/features/026-agent-skill-enablement.md` implementation notes with the final Agent–Skill mapping and test coverage summary (status remains `Planned` until `/speckit.implement` completes).
 
 ---
 

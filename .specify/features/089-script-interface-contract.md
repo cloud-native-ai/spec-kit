@@ -5,7 +5,7 @@
 **Description**: Require help, version, no-side-effect, and unknown-option rejection for functional non-read-only `*.sh` / `*.py` scripts; pytest modules are exempt and read-only scripts are optional.
 **Status**: Implemented
 **Created**: 2026-11-06 (renumbered 086 → 089 on 2026-11-09 to avoid the remote 086 collision; content unchanged)
-**Last Updated**: 2026-11-22（tasks + checklist 阶段完成：`tasks.md` 87 行依赖任务、`validate-tasks.py` PASS（0 error / 62 warning）、`decomposition-check.py --mode tasks` = `proceed`（31 FR / 87 行，ceiling 120/160）、`account-clause-coverage.py --freeze` 落 `coverage-baseline.txt`（claimed clauses 38 / FR universe 31 / 573 冻结名，0 超基线）；两份 checklist：`checklists/requirements.md`（需求质量；checker 380 行 / 43 定义行 / 0 error）与 `checklists/contract-integrity-2026-11-06.md`（契约决策逻辑审计，C-1…C-38）；关键裁定：判据按运行语义（T-001）、镜像声明式投射替代逐字节相等（T-002）、宪法以 MINOR 增量随本特性落地（T-003）；`scripts/python/` 实测更正为 37 文件；状态保持 Planned。此前的 plan 阶段记录：`plan.md` + `research.md` R1–R13 + `data-model.md`（8 实体 / 22 规则）+ `contracts/` ×4（38 条款）+ `quickstart.md` S-0…S-8 + `feature-ref.md`；宪法动态检查 19/19 Pass；`pre-analyze-check.py --stage plan` `decision=pass`；`decomposition-check.py --mode plan` `proceed`；`validate-decision-tensions.py` 0 error / 3 记录）
+**Last Updated**: 2026-11-22（tasks + checklist 阶段完成：`tasks.md` 94 行依赖任务（历史记录为 87 行；后补至 94 行）、`validate-tasks.py` PASS（0 error / 62 warning）、`decomposition-check.py --mode tasks` = `proceed`（31 FR / 87 行，ceiling 120/160）、`account-clause-coverage.py --freeze` 落 `coverage-baseline.txt`（claimed clauses 38 / FR universe 31 / 573 冻结名，0 超基线）；两份 checklist：`checklists/requirements.md`（需求质量；checker 380 行 / 43 定义行 / 0 error）与 `checklists/contract-integrity-2026-11-06.md`（契约决策逻辑审计，C-1…C-38）；关键裁定：判据按运行语义（T-001）、镜像声明式投射替代逐字节相等（T-002）、宪法以 MINOR 增量随本特性落地（T-003）；`scripts/python/` 实测更正为 37 文件；状态保持 Planned（历史值；当前两载体为 Implemented、tasks 94/94 关闭）。此前的 plan 阶段记录：`plan.md` + `research.md` R1–R13 + `data-model.md`（8 实体 / 22 规则）+ `contracts/` ×4（38 条款）+ `quickstart.md` S-0…S-8 + `feature-ref.md`；宪法动态检查 19/19 Pass；`pre-analyze-check.py --stage plan` `decision=pass`；`decomposition-check.py --mode plan` `proceed`；`validate-decision-tensions.py` 0 error / 3 记录）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 089（脚本接口契约（Script Interface Contract））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 089（脚本接口契约（Script Interface Contract））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -40,7 +40,7 @@ Historical review — 尚未进入 review。clarify 阶段（2026-11-06，模式
 
 1. **规则 owner 文档**：`shared/definitions/script-interface-definitions.md` 持有契约的判据、必备内容、豁免判据、第三方判据与 `## Declared Exceptions` 登记章节；宪法与指令侧只放摘要 + 指针。
 2. **框架模板双落地**：`templates/constitution-template.md` 新增一条原则；`templates/instructions-template.md` 新增一条常驻段落（摘要 + 指针），下游项目经 `specify init` 获得。
-3. **本仓宪法同步**：`.specify/memory/constitution.md` 按本仓编号顺延新增原则，产出版本 MINOR 增量、Sync Impact Report 与 Last Amended 更新。
+3. **本仓宪法同步**：`.specify/constitution.md` 按本仓编号顺延新增原则，产出版本 MINOR 增量、Sync Impact Report 与 Last Amended 更新。
 4. **生成器清单**：`skills/internal/manage-constitution/SKILL.md` 的 `MUST include` 清单新增条目，使 `/speckit.constitution` 在下游项目把该原则视为必须存在项。
 5. **契约检查**：`scripts/python/script-interface-check.py` 做机械候选屏 + 逐脚本四项结论（适用性 / help / version / 未知选项拒绝）+ 违规计数；由 `tests/contract/test_script_interface_contract.py` 消费，接入既有 pytest 契约面，不新增独立门禁。
 6. **现存脚本补齐**：`scripts/bash/*.sh`、`scripts/python/*.py`、`skills/**/scripts/` 下的适用脚本补齐 `-h`/`--help`、`--version`、未知选项拒绝与零副作用，既有选项语义、JSON 输出与退出码逐字不变。

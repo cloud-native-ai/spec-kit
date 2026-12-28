@@ -48,11 +48,11 @@ MUST 含 `runId`、`target`、`created`(ISO 8601 UTC)、`lanes`(每泳道 status
 
 ## C-F12 index.json
 
-`.specify/memory/evidence/index.json` MUST 含 `store`(= "evidence")、`updated`、`entries[]`(每项 `runId/target/created/lanesSummary/file`);collect 成功后 MUST 追加对应条目;索引缺失/损坏时 collect MUST 全量重扫目录重建(不报错终止)。
+`.specify/evidence/index.json` MUST 含 `store`(= "evidence")、`updated`、`entries[]`(每项 `runId/target/created/lanesSummary/file`);collect 成功后 MUST 追加对应条目;索引缺失/损坏时 collect MUST 全量重扫目录重建(不报错终止)。
 
 ## C-F13 feedback 打包排除
 
-`.specify/memory/evidence/` MUST 不进入 feedback `--action package` 的 zip(实现侧:package 只收集 feedback 目录内 md,天然排除;合同测试断言 package 产物 zip 中无 evidence 路径)。
+`.specify/evidence/` MUST 不进入 feedback `--action package` 的 zip(实现侧:package 只收集 feedback 目录内 md,天然排除;合同测试断言 package 产物 zip 中无 evidence 路径)。
 
 ## C-F14 intervention.json
 

@@ -14,7 +14,7 @@
 
 **Language/Version**: Python >= 3.8(引擎 stdlib-only,与现行 `feedback-utils.py` 一致);命令/定义为 Markdown 模板
 **Primary Dependencies**: 无新增第三方依赖 — 扩展现有 `scripts/python/feedback-utils.py`(763 行,argparse 单文件引擎);镜像经 `sync-mirrors.py` + `regen-command-copies.py`
-**Storage**: files-based(维持)—— probe 真源 `shared/definitions/probe-definitions.md`(框架内部 Class/Object,机器可解析 Markdown 表);项目外部 probe `.specify/memory/feedback/probes/*.md`(YAML frontmatter,一个 probe 一文件,与 memory-as-files / `*.agent.md` 同构);条目与 index 沿用 `.specify/memory/feedback/`
+**Storage**: files-based(维持)—— probe 真源 `shared/definitions/probe-definitions.md`(框架内部 Class/Object,机器可解析 Markdown 表);项目外部 probe `.specify/feedback/probes/*.md`(YAML frontmatter,一个 probe 一文件,与 memory-as-files / `*.agent.md` 同构);条目与 index 沿用 `.specify/feedback/`
 **Testing**: pytest(`tests/contract/`,沿 `test_feedback_*.py` 6 文件先例新增 probe 契约测试;全量基线对比零新增失败)
 **Target Platform**: 跨平台 CLI(Python / 6 家 agent CLI 的命令副本);Linux 为验证平台
 **Project Type**: framework / code-generator(templates + scripts + src 三层)
@@ -26,7 +26,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -41,7 +41,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ⚠ Partial — see Complexity Tracking | 新增命令面 + 引擎动作扩展;以复用既有引擎/真源模式收敛,无新运行时设施 |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 定义入 `shared/definitions/`、命令文档入 `docs/reference/commands/feedback.md`、机制文档更新 `docs/reference/skills/feedback.md` |
 | XI | Dogfooding (Self-Application) | ✅ Pass | Loop A(内部 probe→框架上送)与 Loop B(外部 probe→宿主项目自优化)在同一机制内闭合 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 扩展 `<TOOL:.specify/memory/tools/feedback-utils.py.md>` 而非新脚本;镜像走 `sync-mirrors.py` 单命令 |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 扩展 `<TOOL:.specify/tools/feedback-utils.py.md>` 而非新脚本;镜像走 `sync-mirrors.py` 单命令 |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Learning Capture 维度:切片定向使反馈可定向消费,外部 probe 把学习环扩展到宿主项目 |
 
 **Gates Status**: ⚠ 唯一 Partial 为原则 IX,有正当理由(见 Complexity Tracking),无阻断失败。
@@ -78,12 +78,12 @@ shared/workflow/feedback-step.md               # canonical 步骤改版:record �
 scripts/python/feedback-utils.py               # 引擎扩展:probes/probe-inject/map/cleanup/delete 动作 + probe/kind/slice 字段与过滤 + package 排除外部
 docs/reference/commands/feedback.md            # 新命令用户文档
 docs/reference/skills/feedback.md              # 机制文档更新(probe 模型、三模式、内外分级红线)
-.specify/memory/feedback/probes/               # (下游项目运行时)宿主项目外部 probe 登记,模式三写入
+.specify/feedback/probes/               # (下游项目运行时)宿主项目外部 probe 登记,模式三写入
 src/specify_cli/__init__.py                    # 无改动(命令为模板分发,不进 CLI 包)
 tests/contract/test_feedback_probe_*.py        # 新增契约测试(注册表/引擎/命令/排除)
 ```
 
-**Structure Decision**: 扩展现有 framework/code-generator 形态 —— 新增 1 个定义文件(`shared/definitions/probe-definitions.md`,沿 agent/goal/subagent/tool-definitions 先例)+ 1 个命令模板(`templates/commands/feedback.md`,分发 6 家工具副本)+ 既有引擎与 canonical 步骤的就地扩展。不新增顶层目录;`.specify/memory/feedback/probes/` 为下游项目运行时目录(由引擎按需创建,非本仓库源码)。
+**Structure Decision**: 扩展现有 framework/code-generator 形态 —— 新增 1 个定义文件(`shared/definitions/probe-definitions.md`,沿 agent/goal/subagent/tool-definitions 先例)+ 1 个命令模板(`templates/commands/feedback.md`,分发 6 家工具副本)+ 既有引擎与 canonical 步骤的就地扩展。不新增顶层目录;`.specify/feedback/probes/` 为下游项目运行时目录(由引擎按需创建,非本仓库源码)。
 
 ### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*
 
@@ -112,7 +112,7 @@ Phase 0 由本仓库源码与文档内联考察完成(<50 行,无外部源),要�
 - **嵌入面实测**:31 个 `skills/*/SKILL.md` + 18 个 `templates/commands/*.md` 嵌 `## Feedback`(49 个隐式点);`docs/reference/skills/feedback.md` 分类表(13 复杂/4 简单)已滞后,实施时同步修订。
 - **关键设计——免模板风暴的 probe 解析**:49 个嵌入单元与 probe Object 一一对应,故 canonical 步骤的 `record --unit-id` 可由引擎按 unit_id 自动解析出 Object→Class(切片/类别),模板正文只需随 `feedback-step.md` 一次改版,不必逐个改写 49 份模板的参数行(归档 SC-001 的对账脚本另负责漂移检测)。
 - **Class 划分**(覆盖全部既有插入形态):`command-wrapup`(内部,slice=commands,18)/`skill-wrapup`(内部,slice=skills,31)/`external-custom`(外部,宿主自定义单元,0 个初始 Object,模式三注入)。两内部类处理流程相同(record→threshold→package→手动投递→mark-submitted),外部类处理流程为 record→本地消费(排除 package)。
-- **真源载体先例**:`shared/definitions/{agent,goal,subagent,tool}-definitions.md` 均为「概念权威」定义文件模式;probe 沿用该模式,外部 probe 走项目侧 `.specify/memory/feedback/probes/*.md`(frontmatter 一文件一 probe,与 `*.agent.md` 同构)。
+- **真源载体先例**:`shared/definitions/{agent,goal,subagent,tool}-definitions.md` 均为「概念权威」定义文件模式;probe 沿用该模式,外部 probe 走项目侧 `.specify/feedback/probes/*.md`(frontmatter 一文件一 probe,与 `*.agent.md` 同构)。
 - **测试面**:`tests/contract/` 已有 6 个 `test_feedback_*.py`(76 用例基线);`test_feedback_command_classification.py` 的分类计数断言需随 +1 命令更新。
 - **Feature 记账**:Feature 028 状态 Implemented 不回退(036 先例);requirements 041 的 Planned 条目追加进 `features/028.md`,features.md 行更新 Last Updated 与 Notes。
 

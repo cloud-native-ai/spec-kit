@@ -3,7 +3,7 @@
 **Feature ID**: 084 | **Name**: Harness 三重结构（markdown + yaml + script）
 **Requirement key**: `084-harness-triple-structure` → **Feature 084** (bound at `/speckit.clarify`, 2026-11-05)
 **Spec**: `.specify/specs/084-harness-triple-structure/requirements.md`
-**Feature detail**: `.specify/memory/features/084.md` | **Index row**: `.specify/memory/features.md`
+**Feature detail**: `.specify/features/084-harness-triple-structure.md` | **Index row**: `.specify/features.md`
 
 ## How this plan maps onto the Feature
 
@@ -18,7 +18,7 @@
 
 ## Status movement this plan is responsible for
 
-`Draft → Planned` in `.specify/memory/features.md` and `.specify/memory/features/084.md`. The ceiling is `Planned`:
+`Draft → Planned` in `.specify/features.md` and `.specify/features/084-harness-triple-structure.md`. The ceiling is `Planned`:
 `Implemented` belongs to `/speckit.implement`, and this plan does not touch any other Feature's status. Feature 081
 stays `Completed`; the only reference to it here is the A8(a) hard constraint (its acceptance tests move by zero).
 

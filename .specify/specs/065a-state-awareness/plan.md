@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（从 `.specify/memory/constitution.md` 的 `### <numeral>. <name>` 标题动态渲染，按出现顺序）：
+**Core Principles Compliance**（从 `.specify/constitution.md` 的 `### <numeral>. <name>` 标题动态渲染，按出现顺序）：
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

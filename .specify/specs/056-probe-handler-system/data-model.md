@@ -84,7 +84,7 @@
 
 ### 7. ExternalProbe（既有，零迁移）
 
-- 存储 `.specify/memory/feedback/probes/`（`EXTERNAL_PROBES_DIRNAME`，feedback-utils.py L1172）仍归 feedback 域；[[STR-002]] 仅读写，零迁移（FR-009）。
+- 存储 `.specify/feedback/probes/`（`EXTERNAL_PROBES_DIRNAME`，feedback-utils.py L1172）仍归 feedback 域；[[STR-002]] 仅读写，零迁移（FR-009）。
 
 ## 注册表文件布局（真源章节）
 

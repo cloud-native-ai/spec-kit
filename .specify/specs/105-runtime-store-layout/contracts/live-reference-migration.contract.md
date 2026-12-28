@@ -51,7 +51,7 @@ No mapping exists for `draft/` (retired) or `git-workflow.md` (non-store; owner 
 
 **Ignore surfaces** — `templates/gitignore-specify-template`, `templates/claudeignore-template`, `templates/codexignore-template`, installed `.specify/.gitignore`: C-4, byte-identical pairs.
 
-**Tests** — the 89 files carrying the literal are classified by the rule in `research.md` R-2.5: live-target → rewrite; legacy-fixture → keep and confine to `tests/fixtures/migrate-097/`, `tests/fixtures/store-layout-105/`, anchor-layout/sanitize-legacy/upgrade-end-state tests; stale → repair. New guard: a contract test asserts no test file outside the declared legacy-test set carries the literal.
+**Tests** — the 89 files carrying the literal are classified by the rule in `research.md` R-2.5: live-target → rewrite; legacy-fixture → keep and confine to `tests/fixtures/migrate-097/`, `tests/fixtures/store-layout-105/`, anchor-layout/sanitize-legacy/upgrade-end-state tests; stale → repair. New guard: a contract test asserts no test file outside the declared legacy-test set carries the literal (the legacy-config repair tests `tests/unit/test_migrate_legacy_config.py` and `tests/unit/test_sanitize_legacy_config.py` are declared members of that set).
 
 ## L-4 Dated records (never rewritten)
 
@@ -68,7 +68,7 @@ The retired-root literal `.specify/memory/` (and the bare container literal `.sp
 | `shared/definitions/framework-map.md` | exactly the tombstone row | tombstone |
 | `shared/declarations/facts/runtime-store-layout.yaml` | the `retired_container` statement key | migration machinery (the retired-root fact's machine owner) |
 | `scripts/python/anchor-layout-migrate.py` | lines describing/implementing the legacy anchor layout | migration engine |
-| `scripts/python/sanitize-utils.py` | legacy-residue constants and checks (`MATERIAL_ROOTS` legacy rows, `legacy-*` findings, `SELF_EXEMPT_PREFIX` old-form rows if retained) | legacy residue scanner |
+| `scripts/python/sanitize-utils.py` | legacy-residue constants and checks (`MATERIAL_ROOTS` legacy rows, `legacy-*` findings, `SELF_EXEMPT_PREFIX` old-form rows if retained) and legacy-config constants, checks and deterministic repair (`check_legacy_config_residue` / `legacy_config_repair_text`) | legacy residue and legacy-config scanner |
 
 The `specify migrate` implementation derives the old root from the declaration's `retired_container` value; it does not spell the literal, so it is not an allowlisted file. This keeps the declared set exact: the four rows above MUST each contain at least one occurrence after the change, and no other file in the framework-source, runtime-guide, or current-docs classes may carry the literal. The guard test (`tests/contract/test_store_layout_live_refs.py`) MUST:
 

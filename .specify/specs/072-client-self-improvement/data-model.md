@@ -6,7 +6,7 @@
 
 ## E1 客户条目（client finding entry）
 
-复用既有反馈条目形态与一文一件布局（`.specify/memory/feedback/<entry-id>.md`），不新建存储、不新增字段族。
+复用既有反馈条目形态与一文一件布局（`.specify/feedback/<entry-id>.md`），不新建存储、不新增字段族。
 
 | 字段 | 来源 | 规则 |
 |------|------|------|
@@ -39,7 +39,7 @@
 
 ## E3 外部探针对象（external probe object）
 
-载体：`.specify/memory/feedback/probes/` 下的探针文件，由 `probe-utils.py --action probe-inject` 产出；本特性只引用其存在性，不另造登记面，不改注册表。
+载体：`.specify/feedback/probes/` 下的探针文件，由 `probe-utils.py --action probe-inject` 产出；本特性只引用其存在性，不另造登记面，不改注册表。
 
 | 字段 | 规则 |
 |------|------|
@@ -94,7 +94,7 @@ Feature 071 所有。本特性消费其三个事实：文件路径（指针指�
 
 ## E8 路由台账行（routing backlog row）——引用实体
 
-`.specify/memory/feedback/backlog.md`，既有载体。本特性消费的行语义：`carried-by-spec-*` = 被承接 ≠ 已完成；`open-unverified` = 先复测再行动；`open` = 未指派。闭环判定（V28）：行形态为承接类 **且** 指名 owner 文件存在 **且** 其 mtime 晚于条目 `created`。
+`.specify/feedback/backlog.md`，既有载体。本特性消费的行语义：`carried-by-spec-*` = 被承接 ≠ 已完成；`open-unverified` = 先复测再行动；`open` = 未指派。闭环判定（V28）：行形态为承接类 **且** 指名 owner 文件存在 **且** 其 mtime 晚于条目 `created`。
 
 ## E9 循环度量视图（metrics view）
 

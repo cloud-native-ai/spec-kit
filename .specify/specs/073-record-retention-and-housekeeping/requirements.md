@@ -12,8 +12,8 @@
 ## Overview
 
 Three per-run record stores accumulate without a consumption lifecycle:
-`.specify/memory/exec-quant/records/`, `.specify/memory/feedback/`, and
-`.specify/memory/session/`. Existing engines stop at marking or packaging. This feature adds
+`.specify/exec-quant/records/`, `.specify/feedback/`, and
+`.specify/session/`. Existing engines stop at marking or packaging. This feature adds
 a consume → receipt → retire lifecycle surfaced through `/speckit.sanitize --lane retention`,
 and an external periodic-maintenance skill `sdd-house-keeping` that extracts the repeatable
 maintenance steps from `sdd-project-setup` and invokes the target project's sanitize
@@ -58,7 +58,7 @@ strengthens, verifies, and reports on a target project, including record-retenti
 - **FR-001**: Add `scripts/python/record-retention.py` with actions `scan`, `distill`,
   `plan`, `apply`, `status`, `args-manifest`.
 - **FR-002**: Receipts, monthly summaries, plans, and ledgers live under
-  `.specify/memory/retention/`; receipts are per-entry, summaries/ledgers are per-run.
+  `.specify/retention/`; receipts are per-entry, summaries/ledgers are per-run.
 - **FR-003**: Feedback entries require `disposition ∈ {processed, ignored}` plus a durable
   carrier (`disposition_reason`, `introspection_ref`, or a consume-log row).
 - **FR-004**: Run-determination records require `settled_at`; exec-quant records must be

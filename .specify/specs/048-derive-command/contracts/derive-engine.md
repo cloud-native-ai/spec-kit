@@ -3,7 +3,7 @@
 **Requirement → Feature**: `048-derive-command` → Feature 049 Derivation Command
 **交付物**: `scripts/python/derive-utils.py`(stdlib-only,Python ≥ 3.8),strict 镜像至 `.specify/scripts/python/derive-utils.py`
 **概念真源**: `shared/definitions/derivation-definitions.md`;规则的执行面见 `contracts/derivation-model.md`;算子库物理契约见 `contracts/move-library.md`。本契约只拥有 **CLI 形态、信封、退出码与写入权**。
-**消费方**: `templates/commands/derive.md`(内联调用)、`tests/contract/test_derive_engine_contract.py`、`tests/unit/test_derive_validate.py`、Tool 记录 `.specify/memory/tools/derive-utils.py.md`
+**消费方**: `templates/commands/derive.md`(内联调用)、`tests/contract/test_derive_engine_contract.py`、`tests/unit/test_derive_validate.py`、Tool 记录 `.specify/tools/derive-utils.py.md`
 
 ## 1. 模块形态
 
@@ -100,4 +100,4 @@
 - C-35 `scripts` 镜像对在 `sync-mirrors.py` 的 `MIRROR_PAIRS` 中已是 strict 全树对(`("scripts", ".specify/scripts", True, set())`),故新引擎 MUST 自动获得字节一致镜像,MUST NOT 另加按文件登记;`sync-mirrors.py --check` 退出码非 0 即为交付缺陷。
 - C-36 `tests/contract/test_derive_engine_contract.py` MUST 断言:`--action` 的 choices 恰为 [[STR-003]] 六值且无多余;退出码常量与 [[STR-004]] 逐值相等;信封顶层键集恰为 C-14 所列;`semanticChecksPending` 恒为 `["A11","A14"]`(validate)/ `[]`(其余);stdlib-only(源码导入扫描);`.specify` 镜像守卫存在;`moves.md` 独写者(除 `moves-add`/`init`-create 外无写模式打开);预算解析为两级且 `DEFAULT_MAX_STEPS == 12`(C-9);`moves-add` 的 `intent` 取值集恰为 C-28 四值、`--status` 取值集恰为库的持久二值(C-11);`--anchor` 与库内 `anchor` 同时接受裸式与限定式(C-27);写入库的任何一行的 `status` 列 MUST NOT 出现 `new` / `reused` / `reinforced` 三个运行相对值(它们只出现在 payload 输出里,C-21)。
 - C-37 引擎 `--help` 输出 MUST 与本契约的 flag 表一致(逐 flag 名),使 quickstart 中的可执行示例被契约测试钉死、flags 不漂移。
-- C-38 引擎 MUST 有 Tool 记录 `.specify/memory/tools/derive-utils.py.md`(Tool Reuse 纪律,宪法 XII),记录六动作、退出码与「探测缝是唯一 I/O 出口」这一行为规则;记录 MUST 引用本契约而非复述。
+- C-38 引擎 MUST 有 Tool 记录 `.specify/tools/derive-utils.py.md`(Tool Reuse 纪律,宪法 XII),记录六动作、退出码与「探测缝是唯一 I/O 出口」这一行为规则;记录 MUST 引用本契约而非复述。

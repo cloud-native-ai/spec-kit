@@ -6,13 +6,13 @@
 
 ### ToolDefinitionRecord
 
-- **Description**: The core artifact of the definition-first model. A structured markdown file at `.specify/memory/tools/<tool-name>.md` containing a tool's complete definition including behavioral rules. This replaces the discovery-centric ToolRecord from spec 004 by adding behavioral rules and strengthening the role of user-authored fields over LLM-inferred defaults.
+- **Description**: The core artifact of the definition-first model. A structured markdown file at `.specify/tools/<tool-name>.md` containing a tool's complete definition including behavioral rules. This replaces the discovery-centric ToolRecord from spec 004 by adding behavioral rules and strengthening the role of user-authored fields over LLM-inferred defaults.
 - **Grounding**: FR-001, FR-002, FR-003, FR-004, FR-006, FR-010; User Story 1
 - **Fields**:
   - name: string (required) — user-provided tool name; MUST NOT be auto-populated from LLM knowledge (FR-002)
   - tool_type: string (required) — one of `project-script`, `system-binary`, `shell-function`, `webhook` (FR-007)
   - source_identifier: string (required) — script path, binary path, or function name (FR-002)
-  - tool_id: string (required) — deterministic identifier derived from canonical file path `.specify/memory/tools/<tool-name>.md` (FR-004)
+  - tool_id: string (required) — deterministic identifier derived from canonical file path `.specify/tools/<tool-name>.md` (FR-004)
   - description: string (required) — user-provided purpose statement; MUST NOT be auto-populated from LLM knowledge (FR-002)
   - behavioral_rules: array<BehavioralRule> (optional but recommended) — user-authored constraints (FR-003)
   - parameters: array<ToolParameter> (optional) — input parameters and their constraints
@@ -99,7 +99,7 @@
 - Each BehavioralRule `keyword` MUST be one of `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`.
 - Tool aliases MUST be unique across all records — no two records may share the same alias (FR-011).
 - When `user_confirmed` is `false` in a ToolInvocationSession, `result_status` MUST be `cancelled` (FR-008).
-- A DiscoveryDraft MUST NOT be persisted to `.specify/memory/tools/` without user confirmation (FR-014).
+- A DiscoveryDraft MUST NOT be persisted to `.specify/tools/` without user confirmation (FR-014).
 - Mandatory fields in a ToolDefinitionRecord MUST NOT be auto-populated from LLM built-in knowledge (FR-002).
 
 ## Changes from Spec 004 Data Model

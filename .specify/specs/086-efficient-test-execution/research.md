@@ -146,7 +146,7 @@ correction, not a scope change (the same test, the same disposition).
 
 ### R-10 — Tool-reuse gate result: no new tool record
 
-**Lookup**: scanned `.specify/memory/tools/` (10 records: `build-summary-input.py`, `derive-utils.py`,
+**Lookup**: scanned `.specify/tools/` (10 records: `build-summary-input.py`, `derive-utils.py`,
 `evidence-utils.py`, `feedback-utils.py`, `goal-utils.py`, `interview-utils.py`, `refresh-tools.sh`,
 `sanitize-utils.py`, `sync-mirrors.py`, `trigger-utils.py`).
 

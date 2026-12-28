@@ -3,7 +3,7 @@
 **Requirement ID**: 133
 **Requirement Key**: `133-loop-state-recovery`
 **Branch**: `133-loop-state-recovery`
-**Related Feature**: Feature 065 SDD 循环中断感知与状态恢复（Loop Interruption Awareness & Recovery）— Status `Planned`；绑定裁定（2026-12-18 clarify）：本规格作为 Feature 065 剩余切片 065b/065c 演化规格，不新建 Feature 133 行/详情
+**Related Feature**: Feature 065 SDD 循环中断感知与状态恢复（Loop Interruption Awareness & Recovery）— Status `Ready for Review`（plan 阶段为 `Planned`，review 后两载体已迁移）；绑定裁定（2026-12-18 clarify）：本规格作为 Feature 065 剩余切片 065b/065c 演化规格，不新建 Feature 133 行/详情
 **Input**: Design documents from `.specify/specs/133-loop-state-recovery/`
 **Prerequisites**: plan.md (required), requirements.md (required), research.md, data-model.md, contracts/ (4 files, 70 clauses C-01…C-70), quickstart.md, feature-ref.md, checklists/requirements.md
 **Basis**: plan commit `2aecb274f`（Expected Artifact Set standard 27 成员；Mirror Obligations 4 source rows + 1 no-mirror row；Fact Impact Sweep affected 1 个测试函数 / 5 行）

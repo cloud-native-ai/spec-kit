@@ -3,7 +3,7 @@
 **Tool Name**: derive-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/derive-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/derive-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/derive-utils.py.md>  
 **Aliases**: derive-utils  
 **Status**: Draft  
 **Discovery Origin**: manual-entry  
@@ -32,8 +32,8 @@ The derivation engine behind `/speckit.derive` (Feature 049 / requirement 048). 
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/derive-utils.py.md>`
-- Canonical Path: `.specify/memory/tools/derive-utils.py.md`
+- Canonical ID: `<TOOL:.specify/tools/derive-utils.py.md>`
+- Canonical Path: `.specify/tools/derive-utils.py.md`
 
 ## Invocation & I/O Contract
 
@@ -93,7 +93,7 @@ Keys are **camelCase**. There is no `topic` key — the engine reads `moves` onl
 
 - **RULE-1 — the anchor owns the model.** Schemas, the grade set, C1–C7, A1–A16, the banned-justification literals and the degradation rule come from `shared/definitions/derivation-definitions.md`. The engine holds *pinned copies* of the literals (`BANNED_JUSTIFICATIONS`) and of the small-file threshold (RULE-19); a drift test asserts each pinned copy equals its owner. Never treat this record, or the engine's constants, as the definition.
 - **RULE-2 — paths are constants.** `ARCHIVE_DIRNAME = ".specify/derive"`, `MOVES_FILENAME = "moves.md"`, `ARCHIVE_FILENAME = "derive.md"`. Nothing relocates the store: no environment variable, config file, or artifact field is consulted.
-- **RULE-3 — `.specify/derive/` is deliberately NOT a `sync-mirrors.py` mirror pair.** It is project runtime state (same class as `.specify/goal/` and `.specify/specs/`), never shipped framework material. Registering it in `MIRROR_PAIRS` would make `specify init`'s additive copytree push one project's move library into every downstream project. `sync-mirrors.py --check` must stay green with the root present. Rationale and clause: `contracts/move-library.md` §7.
+- **RULE-3 — `.specify/derive/` is deliberately NOT a `sync-mirrors.py` mirror pair.** It is project runtime state (same class as `.specify/goals/` and `.specify/specs/`), never shipped framework material. Registering it in `MIRROR_PAIRS` would make `specify init`'s additive copytree push one project's move library into every downstream project. `sync-mirrors.py --check` must stay green with the root present. Rationale and clause: `contracts/move-library.md` §7.
 - **RULE-4 — `moves.md` has exactly one writer, and it writes atomically.** `moves-add` is the only code path that opens the library for writing. `init` may *create* it once when missing (prose header + engine marker + column header + separator, zero data rows) and never rewrites an existing one — not even under `--force`. `validate` / `moves-list` / `probe-links` / `stats` are zero-write, and `validate` is zero-write on the archive too (RULE-11). Every library write goes to `<moves.md>.part` first, then `os.replace` — a crash leaves the previous library intact, never a half-written one; an `OSError` on write is reported as exit 2, `code: library-write-failed`.
 - **RULE-5 — the library's physical form is pinned and hand edits are detected, never repaired.** Title line `# Reasoning Move Library`, the engine-written marker comment, the header `| move_id | name | inference_form | prevents | applies_when | anchor | status |` and the separator `|---------|------|----------------|----------|--------------|--------|--------|` are literals the engine compares against; `anchor` cells are `, `-separated and qualified-only (RULE-9). `validate` and `stats` re-check these invariants independently of write-time discipline and report `moves-library-hand-edited` with a sub-cause. The engine never auto-fixes, re-sorts or renumbers — repair is a human edit followed by `validate`, or a legitimate `moves-add`. Literal forms: `contracts/move-library.md` §1.
 - **RULE-6 — dedup is two-level, and refusing is the success path.** Level 1 is the exact normalized `inference_form`; level 2 is the *slot-isomorphic* form — backticked tokens and standalone single uppercase letters both collapse to `<SLOT>`, because a slot name carries no semantics and the same shape written with different slot letters is one move. Normalization itself is `normalize_text` (NFKC → casefold → drop Unicode `P*`/`S*` and ZWSP/BOM → collapse whitespace → empty becomes `None`); there are no similarity thresholds and no edit distance. On a hit the engine writes **no new row**, returns the existing id in `duplicates[].existingMoveId`, increments `deduped`, and records the disposition as `reinforced` when the request brought a fresh anchor or `reused` when it did not. **Exit code 0** — refusal is success, not an error. Never dedup on `name`. Clause: `contracts/move-library.md` §3.

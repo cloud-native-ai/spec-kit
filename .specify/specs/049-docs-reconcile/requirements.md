@@ -187,5 +187,5 @@ Format: - Q: <question> → A: <answer>
 - 静态基线的 owner 仍是 create-docs 技能;目标结构声明是"基线之上的项目层",不是替代。
 - 全量调协的内容维度默认证据触发(不做无证据全文重读),兼顾反 churn 与 token 效率纪律。
 - 输入模态:命令参数为文本(含语音转写场景);词汇表校验按既有 glossary 协议先行(用户输入中的"调协"已按 glossary 语境校正为 reconcile/调谐语义)。
-- 相关 Feature 绑定已裁定为 **037 Docs Command 的第四次 follow-up**(clarify 2026-09-01);本需求不新增 Feature。当前 Feature 总数由 `.specify/memory/features.md` 的自动派生头部权威给出,不在本规格复制。
+- 相关 Feature 绑定已裁定为 **037 Docs Command 的第四次 follow-up**(clarify 2026-09-01);本需求不新增 Feature。当前 Feature 总数由 `.specify/features.md` 的自动派生头部权威给出,不在本规格复制。
 - 命令模板改动后,各工具镜像经既有 regen-command-copies.py 再生;`docs/reference/commands/docs.md` 随实现同步更新。

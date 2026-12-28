@@ -19,7 +19,7 @@ territory:
     - .qoder/commands/**
     - .opencode/command/**
     - .specify/teams/command-logic-as-classified-skills/**   # 团队自身 run 信息
-    - .specify/memory/feedback/**          # 反馈条目
+    - .specify/feedback/**          # 反馈条目
     - src/specify_cli/**                   # run-2 扩面（2026-10-09 用户裁定）：安装/升级的层映射与迁移
     - src/hatch_build.py                   # run-2 扩面：打包暂存适配
     - scripts/python/sync-mirrors.py       # run-2 扩面：镜像层映射（仅此一脚本）
@@ -31,12 +31,12 @@ territory:
     - templates/instructions-template.md   # B2a 引用面：Git Workflow 指针句
     - shared/workflow/artifact-commit-step.md   # B2a 引用面
     - shared/definitions/framework-map.md       # B2a 引用面
-    - .specify/memory/glossary.md          # B2 系列：条目级最小更新
+    - .specify/glossary.md          # B2 系列：条目级最小更新
     - shared/definitions/probe-definitions.md   # B2d 连带走线：探针注册随技能合并改点
   read:
     - .specify/goals/command-logic-as-classified-skills/**
     - .specify/shared/**
-    - .specify/memory/glossary.md
+    - .specify/glossary.md
     - .specify/skills/**
     - templates/**
     - skills/**
@@ -54,7 +54,7 @@ territory:
     - scripts/**                           # 引擎：本目标不改引擎（只读 + 执行，不写）——例外：scripts/python/sync-mirrors.py（run-2 扩面，仅层映射）与 scripts/python/docs-utils.py 的迁出（B2b，git mv 至 skills/create-docs/scripts/，无内容重写）；其余含 scripts/python/ 全量仍禁
     - .specify/scripts/**
     - .specify/instructions.md             # 经 /speckit.instructions 再生；唯一例外：B2a 引用迁移期经 generate-instructions.sh 的指针同步（2026-10-09 用户 D1 范围；附备份 + git diff 复核）；结构性再生仍走命令
-    - .specify/memory/feedback/probe-map.md   # 派生物：由 feedback-utils.py --action map 重建，禁手编
+    - .specify/feedback/probe-map.md   # 派生物：由 feedback-utils.py --action map 重建，禁手编
     - .qoder/agents/**                     # 宿主 agent 注册面，非本团队职责
     - .qoder/skills/**
     - .qoder/settings.local.json
@@ -66,7 +66,7 @@ territory:
   non_path:
     - { type: framework-convention, target: 命令=编排、技能=实现的职责边界；瘦身后的命令模板 MUST NOT 嵌入本仓专属内容（模板中立性，真源 docs/reference/history/00-cross-cutting-lessons.md:124） }
     - { type: ceiling, target: 确认门控预算——`python3 .specify/scripts/python/scan-confirmation-gates.py` 的 total MUST 保持 ≤ 23（as-of 2026-10-07 实测 23 = destructive 13 + governance_kept 10，余量 0）。本团队 12 个 write 条目中只有 5 个落在 SCAN_DIRS（templates/commands 与 skills/**），其余 7 个是 .specify/ 或按工具分的副本树、被扫描器 SKIP_DIR_PARTS 跳过；钉住该 total 的契约测试有多处，数目以 `grep -rl '== 23' tests/` 重跑为准，MUST NOT 写字面量 }
-    - { type: classification, target: internal / external 的**含义**真源是 .specify/anchoring/command-logic-as-classified-skills/anchor.md；**术语与消歧**（含与需求 039「通用技能=宿主中立」的区分）真源是 .specify/memory/glossary.md 的 技能分类标注 条。「两个取值只是标识、不对外呈现」与「不标注会干扰既有技能分发与处理体系」两条来自用户 2026-10-05 口述，goal.md 未承载其因果——引用时 MUST 标为用户口述而非制品事实 }
+    - { type: classification, target: internal / external 的**含义**真源是 .specify/anchoring/command-logic-as-classified-skills/anchor.md；**术语与消歧**（含与需求 039「通用技能=宿主中立」的区分）真源是 .specify/glossary.md 的 技能分类标注 条。「两个取值只是标识、不对外呈现」与「不标注会干扰既有技能分发与处理体系」两条来自用户 2026-10-05 口述，goal.md 未承载其因果——引用时 MUST 标为用户口述而非制品事实 }
     - { type: progression, target: T-001 → T-002 → T-003 的递进序由本团队计划承载；goal 层的 Target 集无序、无依赖边，顺序在那里没有落点 }
     - { type: boundary-ruling, target: 已裁定 2026-10-07（用户明示）——goal.md 的 Boundaries 所排除的「依据 internal / external 标注进行的任何差异化处理」指**分发/处理体系按标注分流**（用户原话「根据不同的标注进行不同的处理」），技能自身的结构契合属 T-002、不在排除之列。故 Boundaries 与 T-002 **不冲突**，S2b 正常派发修补，不停报告态。**该裁定无法写回 goal.md**——goal-utils.py 无 boundary 动作、且定义文件禁手写，故只在此记账；凡引用 goal.md 的 Boundaries 者 MUST 连本条一起读，否则会把它读成比裁定更宽 }
     - { type: cross-goal-forward-conflict, target: 对方团队 session-driven-self-improvement 的 S4 已记录——其技能侧落点名一经定下，MUST 先经 /speckit.team modify 把该**具名**目录追加进本团队 forbidden，才可派发其第二次累积；因其 write 含 skills/*/SKILL.md 与 skills/*/references|templates|scripts/**，与本团队 write 构成已知前向冲突。具名目录今日尚不存在，故本条目是**待触发的义务**而非已落地的排除；触发时 MUST NOT 静默双写。机械事实（引用、不复述）：shipped 校验器只比 write×write、从不减 forbidden，故 write∩forbidden 的排除式解法在同 anchor_slug 下仍会报 overlap——该缺口由对方团队 non_path 的 cross-goal-write 条目持有并已记入 feedback；本团队今日无同 anchor_slug 的兄弟团队，故不触发 }
@@ -192,7 +192,7 @@ Role × Stage × Type 矩阵。Type 依「操作对象」判定，不由 Stage �
       "stage_id": "S0-command-census",
       "agent_kind": "skill-author",
       "target_ref": "T-001",
-      "task": "命令普查与技能化裁定（纯 attribution，不含建技能）：对 templates/commands/ 下每个命令模板逐个裁定三件事——① 其核心逻辑是否应下沉为技能（判否的须给理由，如该命令本就是纯编排）；② 下沉到哪个技能（新建 / 并入既有，须点名既有技能目录）；③ 该技能属 internal 还是 external（含义真源读 goal.md，术语与消歧读 .specify/memory/glossary.md 技能分类标注条）。**排除项：templates/commands/improve.md 归 session-driven-self-improvement 团队 S4，本团队 MUST 跳过——不裁定、不建对应技能、不计入分母**（裁定由 territory.forbidden 持有）。产出裁定表，每行一个命令。**本 stage 由 N 次派发累积：N = 计入命令数 ÷ 5 向上取整，计入命令数 = `find templates/commands -name '*.md' | wc -l` 减 1（排除 improve.md）。as-of 2026-10-07：该文件尚不存在，实扫 25 ⇒ 计入 25 ⇒ 5 批；对方团队创建后实扫 26 ⇒ 计入仍 25 ⇒ 仍 5 批。每批 5 个命令、按文件名字母序切分，每批判完立即写盘。** 累积是设计，MUST NOT 用 retry 预算承载。",
+      "task": "命令普查与技能化裁定（纯 attribution，不含建技能）：对 templates/commands/ 下每个命令模板逐个裁定三件事——① 其核心逻辑是否应下沉为技能（判否的须给理由，如该命令本就是纯编排）；② 下沉到哪个技能（新建 / 并入既有，须点名既有技能目录）；③ 该技能属 internal 还是 external（含义真源读 goal.md，术语与消歧读 .specify/glossary.md 技能分类标注条）。**排除项：templates/commands/improve.md 归 session-driven-self-improvement 团队 S4，本团队 MUST 跳过——不裁定、不建对应技能、不计入分母**（裁定由 territory.forbidden 持有）。产出裁定表，每行一个命令。**本 stage 由 N 次派发累积：N = 计入命令数 ÷ 5 向上取整，计入命令数 = `find templates/commands -name '*.md' | wc -l` 减 1（排除 improve.md）。as-of 2026-10-07：该文件尚不存在，实扫 25 ⇒ 计入 25 ⇒ 5 批；对方团队创建后实扫 26 ⇒ 计入仍 25 ⇒ 仍 5 批。每批 5 个命令、按文件名字母序切分，每批判完立即写盘。** 累积是设计，MUST NOT 用 retry 预算承载。",
       "inputs_from": [],
       "outputs": [".specify/teams/.work/command-logic-as-classified-skills/S0-census/ruling.md"],
       "blockedBy": [],

@@ -89,7 +89,7 @@ Each agent reference document MUST contain the following sections:
 
 Each execution feedback document MUST conform to the following structure:
 
-**Path pattern**: `.specify/memory/feedback/<source>-<agent-slug>-<timestamp>.md`
+**Path pattern**: `.specify/feedback/<source>-<agent-slug>-<timestamp>.md`
 
 Where:
 - `<source>` is the command or skill name (e.g., `browser-utils`, `agents`)
@@ -136,10 +136,10 @@ The Agent-Specific Configuration section MUST be additive:
 
 ## C-008: Feedback Directory Existence
 
-The `.specify/memory/feedback/` directory MUST exist after implementation.
+The `.specify/feedback/` directory MUST exist after implementation.
 
 **Validation**:
-- Directory MUST be present at `.specify/memory/feedback/`
+- Directory MUST be present at `.specify/feedback/`
 - Directory MAY be empty (feedback documents are generated at runtime, not at build time)
 - A `.gitkeep` file SHOULD be present to ensure the empty directory is tracked by git
 

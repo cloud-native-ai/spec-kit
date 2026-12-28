@@ -82,7 +82,7 @@
   `29c3aa08`）；`092` 留给 Non-Disposable 的 archive pointer。裸 `092` 在本仓有三个谱系，禁止裸 token 扫描。
 - **残余**：L-03 —— 已由 analyze 第 4 轮修复波次处理（2026-11-09）：`team/094-goal-team-parallel/team.md` 的
   世代名改为 `SDD Temporary Team 094`，`territory.write` 的 `.specify/goal/**` 改为 `.specify/anchoring/**`、
-  `.specify/memory/features/092.md` 改为 `.specify/.specify/features/094-goal-team-parallel.md`；C-107 的扫描面不含
+  `.specify/features/092-non-disposable.md` 改为 `.specify/.specify/features/094-goal-team-parallel.md`；C-107 的扫描面不含
   `.specify/specs/**` 这一事实不变。
 
 ## Successor Note — 2026-11-12 (Feature 101)

@@ -1,7 +1,7 @@
 # Feature Reference: 074-goal-team-sdd-unification
 
 **Requirement → Feature**: `074-goal-team-sdd-unification` → Feature 074 Goal/Team/Agent 与 SDD 开发流程统一（Unified Goal/Team/Agent Control Hierarchy with SDD Invocation）
-**Bound at**: `/speckit.clarify` 2026-10-28 (the requirement key is the spec directory; the Feature ID is 074, already registered in `.specify/memory/features.md`)
+**Bound at**: `/speckit.clarify` 2026-10-28 (the requirement key is the spec directory; the Feature ID is 074, already registered in `.specify/features.md`)
 **Status ceiling of this stage**: `Planned` (the `Implemented` transition belongs to `/speckit.implement`)
 
 ## 1. Binding
@@ -10,8 +10,8 @@
 |------|-------|
 | Requirement key | `074-goal-team-sdd-unification` |
 | Feature ID / name | 074 Goal/Team/Agent 与 SDD 开发流程统一 |
-| Feature index row | `.specify/memory/features.md` (row 074) |
-| Feature detail | `.specify/memory/features/074.md` |
+| Feature index row | `.specify/features.md` (row 074) |
+| Feature detail | `.specify/features/074-goal-team-sdd-unification.md` |
 | Specification | `.specify/specs/074-goal-team-sdd-unification/requirements.md` |
 | Related features | 058 (driver U0–U6, state spine, sentinels — referenced, preserved), 060 (Agent Template/Instance/Execution + neutral key set — extended), 064 (line registry / worktree / ownership — reused as the only concurrency primitive), 069/052 (flow class, fast-fail — referenced), 070 (in-run work packages + stage-team preset — preserved) |
 

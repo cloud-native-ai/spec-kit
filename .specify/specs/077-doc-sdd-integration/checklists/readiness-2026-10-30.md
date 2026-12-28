@@ -197,7 +197,7 @@
   - 证据: FR-022「MUST NOT 引入运行时调度器、评分器或常驻服务，MUST NOT 新增第三方依赖；新增的确定性检查 MUST 只用标准库并落在既有 `scripts/python/` 下」；T021 对比依赖清单与进程清单，差异必须为空集。
 
 - [x] **CHK038** — **pass** — 069 的契约与状态是否可证明未被回写？ `[Consistency · Req §FR-025 · Contract C-009 (invariants-and-distribution)]`
-  - 证据: `git diff --stat c1cd4600..HEAD -- .specify/specs/069-execution-expression-sdd .specify/memory/features/069.md .specify/memory/features/069a.md .specify/memory/features/069b.md` 输出为空；`features.md` 的 069 行状态为 `Implemented`；FR-025「MUST NOT 回退 069 的 `Implemented` 状态、MUST NOT 改写其正文或其切片规格」。
+  - 证据: `git diff --stat c1cd4600..HEAD -- .specify/specs/069-execution-expression-sdd .specify/features/069-execution-expression-sdd.md .specify/features/069a.md .specify/features/069b.md` 输出为空；`features.md` 的 069 行状态为 `Implemented`；FR-025「MUST NOT 回退 069 的 `Implemented` 状态、MUST NOT 改写其正文或其切片规格」。
 
 - [ ] **CHK039** — **fail** — 确认门预算 27 在改动后由哪条 FR / 契约 / 任务**重新测量**？ `[Coverage · Plan §Constraints · Plan §research R-12]`
   - 证据: R-12「实测 `scan-confirmation-gates.py --summary` = blocking gates **27**…该预算是整数、零余量」（今日复跑仍为 `blocking confirmation gates: 27`）；但 077 的 25 条 FR / 8 条 SC / 6 份契约都没有提到它，27 个任务里也没有一行跑扫描器。既有守卫只对四个具名面断言零命中（`GOAL_SURFACES` / `RUN_DETERMINATION_SURFACES`），总量断言是 `cap = baseline["total"] * 0.25`，+1 不会转红。
@@ -206,9 +206,9 @@
   - 将继承缺口的实现面: **T010**（子节措辞）、**T021/T027**（无门禁计数任务）。
 
 - [ ] **CHK040** — **fail** — Feature 登记里的派生计数是否由某个任务重新校准？ `[Consistency · Gap · Plan §Feature Integration · T024]`
-  - 证据: `features.md` 的 077 行写「25 FR / 8 SC / 4 user stories / **2 shared strings**」，`features/077.md` 写「25 FR / 8 SC / 4 用户故事 / **2 Shared Strings**」；今日 `validate-requirements.py` 报「scanned: 256 lines, 33 definition rows, **6 shared strings**」。T024 只要求「复核 `.specify/memory/features.md` 的 077 行状态由实现阶段推进、tasks 阶段不改」，没有计数校准步。
+  - 证据: `features.md` 的 077 行写「25 FR / 8 SC / 4 user stories / **2 shared strings**」，`features/077.md` 写「25 FR / 8 SC / 4 用户故事 / **2 Shared Strings**」；今日 `validate-requirements.py` 报「scanned: 256 lines, 33 definition rows, **6 shared strings**」。T024 只要求「复核 `.specify/features.md` 的 077 行状态由实现阶段推进、tasks 阶段不改」，没有计数校准步。
   - 风险形态: 派生计数在登记面与规格面分叉（2 vs 6），任何以登记面为输入的阶段都会读到旧计数；这是 One Source Of Truth 意义上的 stale copy。
-  - 将继承缺口的实现面: **T024** + `.specify/memory/features.md` 077 行 / `.specify/memory/features/077.md`。
+  - 将继承缺口的实现面: **T024** + `.specify/features.md` 077 行 / `.specify/features/077-doc-sdd-integration.md`。
 
 ---
 
@@ -261,11 +261,11 @@
 | CHK031（rc 无单一进程） | FR-020、C-006（drv）、E8、T019 | `rc` = 逐命令**非零优先**的聚合退出码；逐命令原始 rc 落证据文件；不新增聚合脚本 |
 | CHK033（降级不可表示） | FR-009/FR-018/FR-019(c)、C-001/C-004（drv）、E9、T017/T020 | 载荷增 `error=<label|->` 第四位；U4 在 `error` 非 `-` 时走 `owner-unavailable` 分支 |
 | CHK039（确认门预算） | FR-022、SC-006 与 Source、T021 + 本条更正行 | 写成可判定条款（两次扫描读数相等），T021 实跑扫描器 |
-| CHK040（派生计数 stale） | `.specify/memory/features.md` 077 行、`.specify/memory/features/077.md`、`checklists/requirements.md` | 计数一律**指针化**到 `validate-requirements.py` 输出，不再复述数字 |
+| CHK040（派生计数 stale） | `.specify/features.md` 077 行、`.specify/features/077-doc-sdd-integration.md`、`checklists/requirements.md` | 计数一律**指针化**到 `validate-requirements.py` 输出，不再复述数字 |
 | **20** R-01（HIGH · NA 计量单位） | requirements FR-019(a)/FR-020/SC-003 与 SC-003 Source、data-model E7/E8、C-007（drv）、T016/T019、quickstart S6、research R-5 | 站点构建并入 `G-implement-structure` 的 `face=build` **子行**（`face_scope=sub`，不另立 `operator_id`）；**删除**槽位「算子总数 − (passed+failed) = NA 条数」跨级等式；SC-003 的 NA 断言改为**面级**（`structure` 面 = pass、`build` 子行 = NA，不参与算子级计数）。**复关**第 12/14/15 行（CHK026/CHK028/CHK029） |
 | **21** R-02（MEDIUM · `error` 值域双义） | FR-018/FR-019(c)、C-001/C-004（drv）、C-012（res）、E9、research R-6、T017 | 取「收窄值域」支：载荷 `error ∈ {owner-unavailable, -}`；`declaration-absent` 只出现在 advisory 发现里、**不进载荷**。**复关**第 17 行（CHK033） |
 | **22** R-03（MEDIUM · Clarifications 陈旧副本） | requirements § Clarifications Session 2026-10-30 第 6 条 | 把「`passed` 记 `pass` 与 `not-applicable`」改为「算子级 `pass` + `build` 子行 NA 单列」，并在同条加**带日期更正注记**（保留原答其余判定） |
-| **23** R-04（MEDIUM · 登记面第三种「四面」） | `.specify/memory/features.md` 077 行 | 「读者/证据/事实/结构四面」→「reader / evidence / duplicate / count 四面 + `structure` 子步」 |
+| **23** R-04（MEDIUM · 登记面第三种「四面」） | `.specify/features.md` 077 行 | 「读者/证据/事实/结构四面」→「reader / evidence / duplicate / count 四面 + `structure` 子步」 |
 | **24** R-05（MEDIUM · 路径错） | FR-022、T021 | `skills/external/…/scan-confirmation-gates.py` → `scripts/python/scan-confirmation-gates.py`（实跑 `blocking confirmation gates: 27`） |
 | **25** R-06（MEDIUM · T028 绿而不证） | tasks.md T028 | 增**自有断言**：读取 `templates/plan-template.md`，断 `## Document Structure` 四子节字面量与「表达类 MUST 产出」句在场——不再只引用 T009/T013（二者都不读该模板） |
 | **26** R-07.1（MEDIUM · 阶段记录缺失） | `features/077.md`、`features.md` 077 行 | 追加 tasks 阶段记录（`ab288aab` 落 tasks + 77 条款分区并冻结基线、`45b6b732` 收尾记账）、更新 `Last Updated`；状态保持 `Planned` |

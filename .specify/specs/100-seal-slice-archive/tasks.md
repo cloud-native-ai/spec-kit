@@ -70,7 +70,7 @@
 - DoD-9: **镜像与副本生成** — `sync-mirrors.py --check` 与 `regen-command-copies.py --check` 相对 T001 基线零新增漂移（plan § Mirror Obligations）。Check: GATE-2。
 - DoD-10: **final 判据全 pass 且有 smoke 记录** — `verification.md` 每条 SC 一行状态，`**Path**: final` 判据均为 `pass`，smoke 三键齐备（GATE-4）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

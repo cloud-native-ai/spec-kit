@@ -247,7 +247,7 @@
 | `git --version` | `git version 2.43.5` |
 | `python -m pytest --version` | `pytest 8.4.2` |
 | `pyproject.toml:5` | `requires-python = ">=3.8"` |
-| 记录文件在 git 内的跟踪状态 | `git ls-files .specify/memory/exec-quant/records` → 242 个 tracked；`git ls-files .specify/memory/feedback` → 376 个 tracked |
+| 记录文件在 git 内的跟踪状态 | `git ls-files .specify/exec-quant/records` → 242 个 tracked；`git ls-files .specify/feedback` → 376 个 tracked |
 
 - **C-1（`feature-ref.md` 是否存在）** → A: **不存在；本阶段创建**（唯一的 clarify 新产物）。`overlap-check.py` 的当前特性交付面只来自 `feature-ref.md`（回退 `tasks.md`/`plan.md`），后者在本阶段均不存在，故没有 `feature-ref.md` 时该门无论本特性真实交付面有多大都会返回 `clear (note: current feature has no declaration artifact)`——一次**空洞的绿**。另：`overlap_adjudication` 的处置第 1–2 步（「裁决结果 MUST 同时写入…相关 spec 的 Clarifications/**feature-ref 注记**」）本身就以 `feature-ref.md` 为回执面；兄弟特性 088 即用它承载该注记。**落点**：新建 `feature-ref.md`（含交付路径总表）。
 - **C-2（workflow 未声明时，PR-自建仓库里 `origin` 是唯一远端而它又是只读上游）** → A: **这是 FR-016（非 git 仓库）之外的第二条降级轴，必须显式补入。** 实测本仓 `Workflow model` 已填写（临时分支），但该值为占位行 `None yet.` 的**新 Bootstrap 项目**必然出现；此时 `Closeout remotes` 要么为空（Edge Case 已覆盖，退化为本地提交+合并），要么只能解析到只读上游 `origin`。后者行为未定义，而 Edge Case「只读上游是唯一列出的远端」只覆盖了「已声明模型」一种语境。裁定：**未声明模型时不得猜测模型，也不得把任何远端当作可推送**；报告「workflow 未声明」并按「无可推送远端」降级。**落点**：Edge Cases 新增两条（见文末「Clarify 补记的 Edge Cases」）、A13。

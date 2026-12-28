@@ -9,7 +9,7 @@ During the summary/SUMMARIZE step the writable surface is exactly:
 
 ```text
 .specify/goal/<goal-slug>/summary/**        # the derived subtree
-.specify/memory/feedback/**                 # feedback store (unchanged from 036)
+.specify/feedback/**                 # feedback store (unchanged from 036)
 ```
 
 Everything else MUST remain byte-identical for the duration of the step, specifically these six groups:

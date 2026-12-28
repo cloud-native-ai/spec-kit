@@ -5,7 +5,7 @@
 ## C-1 真源文件与层级
 
 - 框架内部真源:`shared/definitions/probe-definitions.md`(canonical),镜像 `.specify/shared/definitions/probe-definitions.md` 逐字节一致(经 `sync-mirrors.py`)。
-- 项目外部真源:`.specify/memory/feedback/probes/<object_id>.md`,一文件一 probe,YAML frontmatter。
+- 项目外部真源:`.specify/feedback/probes/<object_id>.md`,一文件一 probe,YAML frontmatter。
 - 引擎枚举顺序:框架真源(Classes + 内部 Objects)在前,项目外部 probe 在后;两者合并视图即「当前项目全部已置入 probe」。
 
 ## C-2 Classes 表 schema

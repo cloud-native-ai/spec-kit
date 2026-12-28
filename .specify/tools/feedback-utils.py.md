@@ -3,7 +3,7 @@
 **Tool Name**: feedback-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/feedback-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/feedback-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/feedback-utils.py.md>  
 **Aliases**: feedback-utils  
 **Status**: Verified  
 **Discovery Origin**: manual-entry  
@@ -18,12 +18,12 @@
 
 ## Description
 
-The feedback-as-files engine: persists local, unit-scoped feedback entries produced at the wrap-up of a qualifying flow (every skill; complex commands only) into `.specify/memory/feedback/` as Markdown plus per-scalar `state/` files (req 055 — no shared mutable index; the entry list is scan-derived), and reports when the consolidated submission threshold is reached. Since requirement 041 it is also the probe engine: loads the Feedback Probe truth source (`.specify/shared/definitions/probe-definitions.md` + project `probes/`), auto-resolves every entry's probe/kind/slice, filters by slice/kind/disposition, rebuilds the derived probe map, executes approved legacy migrations, injects external probes for host-project custom units, and excludes external entries from upstream packages.
+The feedback-as-files engine: persists local, unit-scoped feedback entries produced at the wrap-up of a qualifying flow (every skill; complex commands only) into `.specify/feedback/` as Markdown plus per-scalar `state/` files (req 055 — no shared mutable index; the entry list is scan-derived), and reports when the consolidated submission threshold is reached. Since requirement 041 it is also the probe engine: loads the Feedback Probe truth source (`.specify/shared/definitions/probe-definitions.md` + project `probes/`), auto-resolves every entry's probe/kind/slice, filters by slice/kind/disposition, rebuilds the derived probe map, executes approved legacy migrations, injects external probes for host-project custom units, and excludes external entries from upstream packages.
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/feedback-utils.py.md>`
-- Canonical Path: `.specify/memory/tools/feedback-utils.py.md`
+- Canonical ID: `<TOOL:.specify/tools/feedback-utils.py.md>`
+- Canonical Path: `.specify/tools/feedback-utils.py.md`
 
 ## Invocation & I/O Contract
 
@@ -74,7 +74,7 @@ The feedback-as-files engine: persists local, unit-scoped feedback entries produ
 | Version Differences | Requires Python >= 3.8 per the project's `pyproject.toml`; no version-specific flags observed |
 | Platform | linux (verified); pure-Python and path-based, so no OS-specific invocation known |
 | Architecture | x86_64 (verified); no architecture-specific behavior known |
-| Fallback | None — this is the only writer of the feedback store; do not hand-edit `.specify/memory/feedback/` |
+| Fallback | None — this is the only writer of the feedback store; do not hand-edit `.specify/feedback/` |
 | Preflight Check | `python3 scripts/python/feedback-utils.py --help` (exit 0) |
 
 ## Usage Notes

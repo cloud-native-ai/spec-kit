@@ -18,13 +18,13 @@
 
 - **A1（类别判定 = execution，basis = mixed-oracle）— 裁决：ratified**。主交付物是治理文本、模板、生成器与镜像/测试的组合：治理文本由读者判，模板生成、镜像一致性与契约测试由机器判。按 `shared/definitions/flow-class-definitions.md` § 判据，两面都必须签字 → `mixed-oracle` → 类别取 `execution`，`Flow Type` 写 `-`。缺陷最先在机器面暴露（模板缺失原则、镜像漂移、测试不红），故本规格至少一条 `final` 路径 SC 是合理的。
 - **A2（输入与概念 owner）— 裁决：ratified**。本特性的输入是访谈收敛的三份制品：`shared/definitions/self-explanatory-definitions.md`（概念 owner）、`shared/guidelines/self-explanatory.md`（实践 owner）、`shared/workflow/best-practice-optimization.md`（优化工作流 owner）。本特性只做框架集成，不重定义概念；任何输出面 MUST 以指针或摘要引用 owner，MUST NOT 复制 owner 的完整定义。
-- **A3（Two Hats）— 裁决：ratified**。框架源是 `templates/`、`skills/`、`shared/`；`.specify/` 同名文件是生成镜像或本仓运行时。宪章模板与指令模板属于框架源；`.specify/memory/constitution.md` 与 `.specify/instructions.md` 是本仓运行时输出，由命令/生成器刷新，MUST NOT 用手改镜像代替源修复。机制与拓扑归 `shared/definitions/dogfooding-definitions.md` § 2.1，此处不复述。
+- **A3（Two Hats）— 裁决：ratified**。框架源是 `templates/`、`skills/`、`shared/`；`.specify/` 同名文件是生成镜像或本仓运行时。宪章模板与指令模板属于框架源；`.specify/constitution.md` 与 `.specify/instructions.md` 是本仓运行时输出，由命令/生成器刷新，MUST NOT 用手改镜像代替源修复。机制与拓扑归 `shared/definitions/dogfooding-definitions.md` § 2.1，此处不复述。
 - **A4（编号差异）— 裁决：ratified**。宪章模板当前有 17 条原则，本仓 live 宪章当前有 18 条；新原则在各自表面取“下一个可用编号”，MUST NOT 把模板编号硬编码到 live 或测试。`tests/contract/test_constitution_double_landing.py` 的计数常量 MUST 各自 +1，并保持“数值不参与标题匹配”的既有形态。
-  <!-- 092 handoff: F3 — 「17 / 18 条」是要求成文时的读数，保留不改。live 名册的唯一值 owner 是 `.specify/memory/constitution.md`（2026-11-09 现值 22 条，版本 1.19.0）；模板名册以模板文件自身计数为准。参见 092 F3。 -->
-- **A5（`/speckit.improve` 接线不在本特性）— 裁决：ratified**。访谈 D23 要求每次 `/speckit.improve` 参考优化工作流；本特性只把 `shared/workflow/best-practice-optimization.md` 纳入镜像与分发，MUST NOT 声称已完成 `/speckit.improve` 的接线。该接线已登记为 `OI-082-01`（见 `.specify/memory/register.md`），作为后续 `/speckit.improve` 改进项处理。
+  <!-- 092 handoff: F3 — 「17 / 18 条」是要求成文时的读数，保留不改。live 名册的唯一值 owner 是 `.specify/constitution.md`（2026-11-09 现值 22 条，版本 1.19.0）；模板名册以模板文件自身计数为准。参见 092 F3。 -->
+- **A5（`/speckit.improve` 接线不在本特性）— 裁决：ratified**。访谈 D23 要求每次 `/speckit.improve` 参考优化工作流；本特性只把 `shared/workflow/best-practice-optimization.md` 纳入镜像与分发，MUST NOT 声称已完成 `/speckit.improve` 的接线。该接线已登记为 `OI-082-01`（见 `.specify/register.md`），作为后续 `/speckit.improve` 改进项处理。
 - **A6（术语登记）— 裁决：ratified**。概念的中文规范名是“不言自明”，英文规范名是“Self-explanatory”；旧名“望文生义”仅作为退役变体保留。glossary 条目按 `origin=auto`、`status=proposed` 登记，用户确认后再提升为 `confirmed`；MUST NOT 让旧名成为第二个 canonical 条目。
 - **A7（文档页）— 裁决：ratified**。访谈收尾已创建 `docs/concepts/self-explanatory.md` 指针页；本特性只保证该页引用的 owner 路径在源与镜像中存在，MUST NOT 把 owner 正文复制进文档页。
-- **A8（零 clarification marker）— 裁决：ratified**。本规格不含 `[NEEDS CLARIFICATION]` 标记；所有取舍均可在访谈台账（`.specify/memory/session/interview-wangwenshengyi.md`）与三份 owner 制品中复核。
+- **A8（零 clarification marker）— 裁决：ratified**。本规格不含 `[NEEDS CLARIFICATION]` 标记；所有取舍均可在访谈台账（`.specify/session/interview-wangwenshengyi.md`）与三份 owner 制品中复核。
 - **A9（containment 声明）— 裁决：ratified**。FR-005 与 FR-009 的“既有内容不被覆盖 / 符号链接不变”是 containment claim：baseline = 生成前 live instructions 的文件内容与符号链接目标；allowed delta = 新注入的 [[STR-001]] 小节与生成器备份文件；测试按 baseline 快照 + allowed-delta 断言，超出即失败。
 - **A10（instructions 预算裁决）— 裁决：ratified（clarify 2026-11-04）**。live `.specify/instructions.md` 当前 32,739 B，预算常量 32,768 B，余量仅 29 B；新增小节必然超预算。裁决：在新增小节的同一变更中把 `INSTRUCTIONS_BUDGET_BYTES` 提高**最小必要幅度**并记录理由；MUST NOT 通过删除既有小节腾空间，也 MUST NOT 静默接受超预算。预算数字的 owner 仍是 `scripts/bash/generate-instructions.sh`。
 - **A11（客户面向指针路径）— 裁决：ratified（clarify 2026-11-04）**。宪章/instructions 模板会被原样复制到客户项目；客户端只有 `.specify/shared/...`，没有框架源的 `shared/...`。故客户端面向输出 MUST 使用运行时路径 [[STR-004]]；`shared/...`（[[STR-002]]）只作为框架源 owner 路径。
@@ -42,7 +42,7 @@
 **Acceptance Scenarios**:
 
 1. **Given** 一个没有宪章的项目夹具，**When** `manage-constitution` 从 `templates/constitution-template.md` 引导生成宪章，**Then** 输出包含 [[STR-001]] 条目，并指向 [[STR-002]]。
-2. **Given** 本仓现有的 `.specify/memory/constitution.md`，**When** 本特性落地后读取它，**Then** 它包含 [[STR-001]]，且版本号高于落地前的版本。
+2. **Given** 本仓现有的 `.specify/constitution.md`，**When** 本特性落地后读取它，**Then** 它包含 [[STR-001]]，且版本号高于落地前的版本。
 
 ---
 
@@ -93,7 +93,7 @@
 ### Edge Cases
 
 - **模板与 live 的编号不同**：模板 17 条、live 18 条；新原则各自取下一个编号。测试必须按标题集合匹配，不得按固定罗马数字断言。
-  <!-- 092 handoff: F3 — 「模板 17 条、live 18 条」是成文时读数，保留不改；live 名册唯一值 owner 是 `.specify/memory/constitution.md`（2026-11-09 现值 22 条）。本行结论（按标题集合匹配、不钉固定编号）不依赖该数字。参见 092 F3。 -->
+  <!-- 092 handoff: F3 — 「模板 17 条、live 18 条」是成文时读数，保留不改；live 名册唯一值 owner 是 `.specify/constitution.md`（2026-11-09 现值 22 条）。本行结论（按标题集合匹配、不钉固定编号）不依赖该数字。参见 092 F3。 -->
 - **已有客户项目**：live 宪章/instructions 可能已有自定义内容；生成器必须增量注入，MUST NOT 覆盖或删除既有小节。
 - **instructions 体积预算**：新增小节可能推高 live 文件体积；生成器必须报告体积，owner 是 `scripts/bash/generate-instructions.sh` 的预算常量；本特性不得为通过预算而删减既有小节。
 - **镜像漂移**：缺少镜像或镜像与源不一致时 `--check` 必须退出 2；镜像独有文件不得被静默当作有效源。
@@ -107,7 +107,7 @@
 
 - **FR-001**: `templates/constitution-template.md` MUST 在下一个可用编号处新增标题为 [[STR-001]] 的原则；正文 MUST 以规范语句覆盖：① 用户视角/以人为本；② 上限是直接看到、下限是一个简单命令，且下限满足即可支持一次改造；③ 不是预防性优化，必须有具体用户信息需求；④ 每个优化任务最多增加一个维度，调协是实现该维度的手段；⑤ 被编码属性保留原真源，名称/路径是投影并最终一致。正文 MUST 指向客户端运行时可解析的 [[STR-004]] 获取完整定义；框架源 owner 仍是 [[STR-002]]。正文 MUST NOT 复制 owner 的完整正文。
 - **FR-002**: `skills/internal/manage-constitution/SKILL.md` 的必含原则清单 MUST 加入 [[STR-001]]，使生成器把该原则视为 mandatory；命令模板 MUST 继续保持委派形态，MUST NOT 形成第二份原则清单。
-- **FR-003**: `.specify/memory/constitution.md` MUST 通过 `/speckit.constitution`（`manage-constitution` 技能）增加 [[STR-001]] 原则并推进版本号；版本推进的 Sync Impact Report MUST 记录该新增。live 原则的编号 MUST 取该表面的下一个可用编号，MUST NOT 从模板复制编号。
+- **FR-003**: `.specify/constitution.md` MUST 通过 `/speckit.constitution`（`manage-constitution` 技能）增加 [[STR-001]] 原则并推进版本号；版本推进的 Sync Impact Report MUST 记录该新增。live 原则的编号 MUST 取该表面的下一个可用编号，MUST NOT 从模板复制编号。
 - **FR-004**: `templates/instructions-template.md` MUST 新增一个以 [[STR-001]] 命名的常驻小节；小节 MUST 只承载摘要 + 指向客户端运行时可解析的 [[STR-004]] 的指针（其源 owner 是 [[STR-002]]），MUST NOT 复制 owner 的完整定义或实践步骤。小节 MUST 遵守 instructions 体积预算；鉴于当前余量仅 29 B，本特性 MUST 在同一变更中把 `INSTRUCTIONS_BUDGET_BYTES` 提高**最小必要幅度**并记录理由，MUST NOT 通过删除既有小节腾空间，也 MUST NOT 静默接受超预算。预算数字的 owner 仍是 `scripts/bash/generate-instructions.sh`。
 - **FR-005**: `.specify/instructions.md` MUST 通过 `scripts/bash/generate-instructions.sh`（`/speckit.instructions` 的生成步骤）刷新，使 live 文件包含 [[STR-001]]；该生成器的既有行为是向已有 live 文件增量注入缺失模板小节，MUST NOT 覆盖或删除既有内容；兼容符号链接 MUST 继续指向 live 文件，MUST NOT 被改写为独立副本。
 - **FR-006**: 三份 shared 源文档 MUST 通过 `scripts/python/sync-mirrors.py --write` 镜像到 `.specify/shared/definitions/self-explanatory-definitions.md`、`.specify/shared/guidelines/self-explanatory.md` 与 `.specify/shared/workflow/best-practice-optimization.md`；`sync-mirrors.py --check` MUST 退出 0，且三对文件逐字节一致。[[STR-002]] 是其中概念 owner 的源路径。
@@ -115,7 +115,7 @@
 - **FR-008**: `tests/contract/test_constitution_double_landing.py` MUST 把 [[STR-001]] 加入 `DOUBLE_LANDING_WATCHLIST`，并把 `TEMPLATE_COUNT`、`LIVE_COUNT`、`COMMAND_COUNT` 各加一；测试 MUST 在模板、live 宪章或生成器必含清单任一缺失该原则时失败，MUST 在真实树上通过。
 - **FR-009**: instructions 契约测试 MUST 断言 live `.specify/instructions.md` 包含 [[STR-001]] 小节，且该小节包含 [[STR-004]] 指针（在客户端解析到 [[STR-002]] 的镜像副本）；测试 MUST 使用临时夹具验证“已有 live 文件时增量注入、既有内容不被覆盖”，并 MUST 在移除**模板侧**小节时直接断言模板/生成器输入缺失而失败；不得只依赖 live 文件断言，因为 live 可能保留旧小节而让变异空转。
 - **FR-010**: 镜像契约测试 MUST 覆盖三份新文档：断言源与镜像逐字节一致、`sync-mirrors.py --check` 退出 0，并 MUST 在镜像缺失或漂移时失败。既有 `tests/contract/test_mirror_parity_suite.py` 已按 `MIRROR_PAIRS` 动态覆盖新文件；本特性 MUST 复用该套件，MUST NOT 复制一份新的对表。[[STR-002]] 是概念 owner 的源路径。
-- **FR-011**: `.specify/memory/glossary.md` MUST 登记 [[STR-003]]，`origin=auto`、`status=proposed`；旧名“望文生义”MUST 只作为该条目的退役变体出现，MUST NOT 成为第二个 canonical 条目。`tests/contract/test_glossary_mechanism.py` MUST 通过。
+- **FR-011**: `.specify/glossary.md` MUST 登记 [[STR-003]]，`origin=auto`、`status=proposed`；旧名“望文生义”MUST 只作为该条目的退役变体出现，MUST NOT 成为第二个 canonical 条目。`tests/contract/test_glossary_mechanism.py` MUST 通过。
 - **FR-012**: `docs/concepts/self-explanatory.md` MUST 保持为指针页，MUST 指向 [[STR-002]] 与优化工作流 owner；本特性 MUST 提供一个链接检查或契约断言，确保该页引用的路径在源与镜像中存在；该检查 MUST 复用既有 pytest/镜像/链接检查面，MUST NOT 新建独立链接检查引擎。信息内容 MUST NOT 从 owner 复制成一页新定义。
 
 ### Key Entities
@@ -145,7 +145,7 @@
 ### Measurable Outcomes
 
 - **SC-001**: 宪章模板与 live 宪章都包含 [[STR-001]]，且两者都指向客户端运行时可解析的 [[STR-004]]（其源 owner 是 [[STR-002]]）；生成器必含清单也包含该标题。**Path**: final
-- **SC-002**: live 宪章的版本号高于 baseline（`git show HEAD:.specify/memory/constitution.md` 的版本行，当前 1.15.0），且 Sync Impact Report 记录了新增原则；baseline 与结果都记录在证据中。[[STR-001]] **Path**: supporting
+- **SC-002**: live 宪章的版本号高于 baseline（`git show HEAD:.specify/constitution.md` 的版本行，当前 1.15.0），且 Sync Impact Report 记录了新增原则；baseline 与结果都记录在证据中。[[STR-001]] **Path**: supporting
 - **SC-003**: instructions 模板与 live 文件都包含 [[STR-001]] 小节，且该小节包含客户端运行时可解析的 [[STR-004]] 指针（其源 owner 是 [[STR-002]]）；在已有 live 文件的夹具上增量注入成功。**Path**: final
 - **SC-004**: `sync-mirrors.py --check` 退出 0，三对源/镜像逐字节一致，镜像一致性测试覆盖三份新文档。[[STR-002]] **Path**: final
 - **SC-005**: 临时空项目执行 `specify init` 后，三份文档出现在 `.specify/shared/` 对应位置。[[STR-002]] **Path**: final
@@ -157,12 +157,12 @@
 ### Measurement Sources & Collection Methods
 
 - **SC-001 Source**: `pytest tests/contract/test_constitution_double_landing.py`，以及 `grep -F` 检查模板/live/生成器清单；每次运行记录命令、退出码与命中行。
-- **SC-002 Source**: `git show HEAD:.specify/memory/constitution.md` 取 baseline 版本行，与落地后的 `.specify/memory/constitution.md` 版本行及 Sync Impact Report 比较；记录两条命令与输出。
+- **SC-002 Source**: `git show HEAD:.specify/constitution.md` 取 baseline 版本行，与落地后的 `.specify/constitution.md` 版本行及 Sync Impact Report 比较；记录两条命令与输出。
 - **SC-003 Source**: 在临时夹具上运行 `bash scripts/bash/generate-instructions.sh`；随后 `grep -F` live 文件；再运行 `pytest tests/contract/test_instructions_section_propagation.py`。
 - **SC-004 Source**: `python3 scripts/python/sync-mirrors.py --check` 的退出码；`pytest tests/contract/test_mirror_parity_suite.py` 的三组新参数。
 - **SC-005 Source**: 在临时目录运行 `specify init`，列出 `.specify/shared/` 下的三份文件；记录初始化命令、退出码与文件清单。
 - **SC-006 Source**: 在临时副本上做三组变异（删原则、删小节、改镜像），分别运行对应 pytest 并记录非零退出；真实树同组测试记录零退出。
-- **SC-007 Source**: `grep -F` `.specify/memory/glossary.md` 的 canonical/变体/status 字段；`pytest tests/contract/test_glossary_mechanism.py`。
+- **SC-007 Source**: `grep -F` `.specify/glossary.md` 的 canonical/变体/status 字段；`pytest tests/contract/test_glossary_mechanism.py`。
 - **SC-008 Source**: 对 `docs/concepts/self-explanatory.md` 的链接目标做 `test -e` 或等价链接检查。
 - **SC-009 Source**: 运行 `bash scripts/bash/generate-instructions.sh`，读取体积报告与新常量值；记录命令、退出码、报告行与调高理由。
 

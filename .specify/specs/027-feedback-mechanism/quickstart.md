@@ -6,7 +6,7 @@ This quickstart shows how the local feedback layer behaves once implemented, and
 
 ## What it does (in one line)
 
-At the wrap-up of a qualifying flow (every skill; complex commands only), the executing agent self-reflects and records a local, unit-scoped Feedback Entry to `.specify/memory/feedback/`; once enough accumulate, it prompts you once to submit them to the Spec Kit developers.
+At the wrap-up of a qualifying flow (every skill; complex commands only), the executing agent self-reflects and records a local, unit-scoped Feedback Entry to `.specify/feedback/`; once enough accumulate, it prompts you once to submit them to the Spec Kit developers.
 
 ## 1. A skill produces feedback (User Story 1 — P1)
 
@@ -24,7 +24,7 @@ Verify the entry exists and is local-scoped:
 
 ```bash
 python3 .specify/scripts/python/feedback-utils.py --action list --limit 1
-cat .specify/memory/feedback/*-skill-analysis-project.md   # scope: local, ## Review + ## Optimization Points
+cat .specify/feedback/*-skill-analysis-project.md   # scope: local, ## Review + ## Optimization Points
 ```
 
 ✅ Pass when the entry references the skill's purpose and lists ≥1 optimization point (or the explicit no-op line).

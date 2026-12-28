@@ -46,7 +46,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.13.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.13.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -61,7 +61,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | No daemon/scheduler/runtime; one one-shot CLI; orchestration remains prompt instructions; rejected a Registry extension and a watcher fork |
 | X | Documentation Naming & Location Conventions | ✅ Pass | New reference uses lowercase path semantics `references/state-awareness.md`; existing docs page updated; no reserved name or nested README |
 | XI | Dogfooding (Self-Application) | ✅ Pass | The feature is developed through SDD; two hats named; source edit + generated mirror + docs, not a `.specify`-only patch |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | Reuses the `sync-mirrors.py` Tool record; `.specify/memory/tools/` has no state-awareness/watcher Tool, so writing the engine is the expected outcome; watcher and Registry are reused, not reimplemented |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | Reuses the `sync-mirrors.py` Tool record; `.specify/tools/` has no state-awareness/watcher Tool, so writing the engine is the expected outcome; watcher and Registry are reused, not reimplemented |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | Strengthens Controlled Execution (recovery actions), Change Validation (check-spine/snapshot evidence), Reliable Delivery (handoff/no kill), Learning Capture (watchbeat + recovery record); no new scoring system |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | watch-model owns verdicts; stage-prompts owns stall defaults/spine write points; efficiency-model owns plan artifacts; state-awareness owns only new rules; code constants and doc rule ids are pinned by tests |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | Handoff carries the four elements in plain language; docs entry explains the actions; JSON evidence provides paths without requiring log-body reading |
@@ -114,8 +114,8 @@ tests/unit/test_loop_state.py                 # NEW unit suite
 tests/contract/test_sdd_loop_driver_state_awareness.py  # NEW contract suite
 tests/contract/test_sdd_loop_driver_skill.py  # Update pinned H2 + mirror file lists only
 tests/integration/test_loop_state_interruption_matrix.py # NEW interruption/reentry matrix
-.specify/memory/features.md                   # Feature 065 row Draft → Planned
-.specify/memory/features/065.md               # Detail status + plan note
+.specify/features.md                   # Feature 065 row Draft → Planned
+.specify/features/065-loop-interruption-recovery.md               # Detail status + plan note
 ```
 
 **Structure Decision**: This spec extends the existing self-contained external skill. Two new files live inside `skills/external/sdd-loop-driver/` (one reference, one script); two existing references receive pointer-only edits; the docs entry is updated in place; the runtime mirror is regenerated. No new top-level directory, no engine (`src/`, `templates/`, root `scripts/`) change, and no new package dependency.

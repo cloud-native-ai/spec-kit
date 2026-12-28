@@ -8,13 +8,13 @@
 
 ## Summary
 
-Introduce a distributed, **local-scope** feedback layer across the framework. At the wrap-up moment of a *qualifying* flow — the same lifecycle point where flows already prompt for a Git commit — the executing agent reflects on the just-completed run against the unit's declared purpose and records concrete, unit-scoped optimization points. The technical approach **reuses the proven memory-as-files pattern** (`memory-utils.py`): a new stdlib-only engine `feedback-utils.py` writes Markdown feedback entries plus a local `index.json` into `.specify/memory/feedback/`, tracks an accumulation count, and signals a single consolidated submission prompt at a defined threshold. The feedback step is embedded **by convention**: every skill carries a `## Feedback` section by default, and only *complex* commands (script-invoking / producer-consumer flows per FR-006) carry it. Trivial flows never trigger it, preserving execution efficiency. Local feedback stays strictly distinct from the global `/speckit.review` report.
+Introduce a distributed, **local-scope** feedback layer across the framework. At the wrap-up moment of a *qualifying* flow — the same lifecycle point where flows already prompt for a Git commit — the executing agent reflects on the just-completed run against the unit's declared purpose and records concrete, unit-scoped optimization points. The technical approach **reuses the proven memory-as-files pattern** (`memory-utils.py`): a new stdlib-only engine `feedback-utils.py` writes Markdown feedback entries plus a local `index.json` into `.specify/feedback/`, tracks an accumulation count, and signals a single consolidated submission prompt at a defined threshold. The feedback step is embedded **by convention**: every skill carries a `## Feedback` section by default, and only *complex* commands (script-invoking / producer-consumer flows per FR-006) carry it. Trivial flows never trigger it, preserving execution efficiency. Local feedback stays strictly distinct from the global `/speckit.review` report.
 
 ## Technical Context
 
 **Language/Version**: Python `>=3.8` (engine script, standard-library only — mirrors `memory-utils.py`); Markdown for templates/skills/commands
 **Primary Dependencies**: None beyond the Python standard library for the engine; framework authoring surfaces are Markdown (skills `SKILL.md`, command templates under `templates/commands/`, `templates/skills-template.md`)
-**Storage**: Files under `.specify/memory/feedback/` — one Markdown entry per qualifying run plus a per-store `index.json` (accumulation count + submission state). No database, no vector store.
+**Storage**: Files under `.specify/feedback/` — one Markdown entry per qualifying run plus a per-store `index.json` (accumulation count + submission state). No database, no vector store.
 **Testing**: `pytest` with existing markers `contract` and `integration` (`tests/contract/`, `tests/integration/`, `tests/unit/`)
 **Target Platform**: Cross-platform CLI (Linux/macOS/Windows) distributed as `specify-cli`; scripts mirrored to `.specify/scripts/python/`
 **Project Type**: single — code generator / framework (`templates/`, `scripts/`, `skills/`, `src/specify_cli/`)
@@ -26,7 +26,7 @@ Introduce a distributed, **local-scope** feedback layer across the framework. At
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -69,18 +69,18 @@ templates/commands/<complex>.md      # ADD feedback step at the wrap-up / Git-co
 skills/<all>/SKILL.md                # ADD `## Feedback` section to every installed skill (21 skills)
 skills/create-skills/SKILL.md        # ADD validation: a new skill without a `## Feedback` section is non-conformant
 skills/improve-skills/SKILL.md       # ADD conformance note: verify/repair the feedback section
-.specify/memory/feedback/            # Runtime feedback store (entries + index.json); .gitkeep already present
+.specify/feedback/            # Runtime feedback store (entries + index.json); .gitkeep already present
 tests/contract/ , tests/integration/ # NEW tests for engine CLI, entry schema, convention, classification
 ```
 
-**Structure Decision**: This spec extends the existing **code-generator / framework** shape. It adds exactly one new engine script (`feedback-utils.py`, patterned on the existing `memory-utils.py`) and weaves a feedback-step *convention* into two authoring surfaces already owned by the framework: the skill template (so all skills inherit it) and the 13 complex command templates (at their existing Git-commit wrap-up point). The only new runtime output directory, `.specify/memory/feedback/`, already exists with a `.gitkeep`. No new top-level directory is introduced.
+**Structure Decision**: This spec extends the existing **code-generator / framework** shape. It adds exactly one new engine script (`feedback-utils.py`, patterned on the existing `memory-utils.py`) and weaves a feedback-step *convention* into two authoring surfaces already owned by the framework: the skill template (so all skills inherit it) and the 13 complex command templates (at their existing Git-commit wrap-up point). The only new runtime output directory, `.specify/feedback/`, already exists with a `.gitkeep`. No new top-level directory is introduced.
 
 ## Phase 0: Research Review
 
 All unknowns from Technical Context are resolvable internally; no external evaluation required.
 
-- **Decision — Reuse the memory-as-files engine pattern.** `feedback-utils.py` mirrors `memory-utils.py`: stdlib-only, Markdown entries with YAML-ish frontmatter, a per-store `index.json`, and a strict `--source` boundary (`/speckit.<command>` | `skill:<name>`). *Rationale*: proven, dependency-free, observable; satisfies Principle VI (YAGNI) and keeps feedback in the same `.specify/memory/` neighborhood users already know.
-- **Decision — Store format & threshold.** Entries live at `.specify/memory/feedback/<run-ts>-<unit-slug>.md`; `index.json` holds the entry list plus `count_since_submission`, `threshold` (default **10**), and `submitted_at`. The `status` action returns `should_prompt = count_since_submission >= threshold`. *Rationale*: FR-011 requires accumulation + a single consolidated threshold prompt; a count in the index makes the boundary deterministic (SC-007).
+- **Decision — Reuse the memory-as-files engine pattern.** `feedback-utils.py` mirrors `memory-utils.py`: stdlib-only, Markdown entries with YAML-ish frontmatter, a per-store `index.json`, and a strict `--source` boundary (`/speckit.<command>` | `skill:<name>`). *Rationale*: proven, dependency-free, observable; satisfies Principle VI (YAGNI) and keeps feedback in the same `.specify/` neighborhood users already know.
+- **Decision — Store format & threshold.** Entries live at `.specify/feedback/<run-ts>-<unit-slug>.md`; `index.json` holds the entry list plus `count_since_submission`, `threshold` (default **10**), and `submitted_at`. The `status` action returns `should_prompt = count_since_submission >= threshold`. *Rationale*: FR-011 requires accumulation + a single consolidated threshold prompt; a count in the index makes the boundary deterministic (SC-007).
 - **Decision — Idempotency / no duplication.** `record` is keyed by `(unit_id, run_id)`; a second call for the same pair is a no-op. *Rationale*: FR-008 / SC-005 (nested command→skill invocations must not double-count).
 - **Decision — Command classification (FR-006).** A command is **complex** iff it (a) invokes scripts/CLI tools OR (b) produces an artifact consumed by another flow OR (c) consumes another flow's artifact. Applying this yields **13 complex** commands (the SDD-chain / script-invoking set) and **4 simple** (`agents`, `constitution`, `feature`, `team`). See `contracts/command-classification.md`. *Rationale*: matches the observed script-invocation set exactly and keeps feedback off self-contained authoring/registry commands, honoring FR-007.
 - **Decision — Scope delineation vs `/speckit.review`.** `/speckit.review` remains the sole global, whole-project process report; local feedback entries carry `scope: local` and are bound to a single unit + run. *Rationale*: FR-005 / SC-006, Edge case "Overlap with global review".

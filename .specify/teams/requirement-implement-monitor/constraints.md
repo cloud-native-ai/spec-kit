@@ -10,7 +10,7 @@
 **除上述位置外零写入**。特别地，绝不修改：
 
 - 监控对象的任何文件——目标需求的规格工件（`.specify/specs/<target>/`）、其实现触碰的一切
-  源码/技能/模板/脚本/记忆文件（`scripts/`、`skills/`、`templates/`、`.specify/memory/`、
+  源码/技能/模板/脚本/记忆文件（`scripts/`、`skills/`、`templates/`、`.specify/`、
   `draft/`、`tests/` 等）——实现由开发 session 负责，双写会产生冲突；
 - `.env*`、`auth/`、`payments/`、`secrets/`、`credentials/` 等敏感路径（标准黑名单）；
 - 目标需求引用的任何外部基线仓库（只读基准）。

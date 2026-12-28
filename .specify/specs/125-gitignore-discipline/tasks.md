@@ -22,7 +22,7 @@
 - DoD-5: 框架源经 `sync-mirrors.py` / `generate-instructions.sh` / `specify init` 分发，镜像 byte-identical，fresh init fixture 收到规则与 `.specify/.gitignore`
 - DoD-6: 范围闭合（变更集 ⊆ Expected Artifact Set ∪ 证据落点类；零新机制 / 服务 / 第二分类数据文件），registry 两载体同步，`verification.md` 逐 SC 证据收口
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

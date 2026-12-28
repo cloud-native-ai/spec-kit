@@ -12,7 +12,7 @@
 
 ## Overview
 
-`/speckit.todo` provides List, Collection, Insertion, and Park modes. The scanner recognizes Markdown fences and source-comment markers, emits context and malformed-block diagnostics as JSON, converts blocks into bounded execution plans, removes completed blocks in the execution step, and stores parked ideas under `.specify/memory/todo/`.
+`/speckit.todo` provides List, Collection, Insertion, and Park modes. The scanner recognizes Markdown fences and source-comment markers, emits context and malformed-block diagnostics as JSON, converts blocks into bounded execution plans, removes completed blocks in the execution step, and stores parked ideas under `.specify/todo/`.
 
 ## Latest Review
 

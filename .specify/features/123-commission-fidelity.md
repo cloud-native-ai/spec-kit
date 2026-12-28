@@ -3,9 +3,9 @@
 **Feature ID**: 123
 **Name**: Commission Fidelity（委托保真）
 **Description**: 把「原文即准」从零散习惯推广为一条待落位原则（Principle XXV 草案入规格、不直接改宪法）加一份完整纪律 owner 文档（规范载体、保真台账字段封闭集、要件四类与删除判别程序、回译程序、适用面映射），并以定向契约测试锁住 owner 文档形态与指针一致性；映射只声明不接线，不新增 linter / 评分器 / 登记系统 / 流程步骤，宪法落位由线后干净上下文子代理执行 `/speckit.constitution`。
-**Status**: Implemented
+**Status**: Ready for Review
 **Created**: 2026-12-10
-**Last Updated**: 2026-12-10（implement 完成：`closure-acceptance-check` accept，`Planned → Implemented`）
+**Last Updated**: 2026-12-10（implement 完成：`closure-acceptance-check` accept，`Planned → Implemented`）；2026-12-28（remediation: review PASS，REC_W4 文本修复，状态 `Implemented → Ready for Review`）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 123（Commission Fidelity（委托保真））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 123（Commission Fidelity（委托保真））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -17,6 +17,8 @@ Standalone Feature registered at the requirements stage of line `123-commission-
 This feature delivers the principle as a **pending-landing draft** (into the spec, never into the constitution within this line), the full discipline as a new owner document under `shared/definitions/`, a declared (not wired) applicability mapping over the repo's existing restatement surfaces, and a targeted structural contract test. The constitution landing (final numbering, version adjudication, template sync) is performed afterwards by a clean-context subagent running `/speckit.constitution` with this line's artifacts as input.
 
 ## Latest Review
+
+Review（2026-12-10）四段 + ARC 全部通过（P0 0 / P1 2 / P2 5；code gate allow；ARC agree final_path 5/5）；2026-12-28 remediation 修复 REC_W4 两处文本并执行两载体 `Implemented → Ready for Review`。
 
 Clarify 复核（2026-12-10，无人值守自裁决，5 问 5 答）：
 1. **映射边界**：「欠台账」标注是映射时刻的现状读数，不构成待办 / 改动指令 / 义务施加；判定 = SC-007 变更集交集为空 + SC-005 映射行可解析（A-03 复核；缺口存续到后续接线特性）。
@@ -78,3 +80,4 @@ Plan 已完成（2026-12-10）。交付集与镜像义务见 `.specify/specs/123
 | 2026-12-10 | tasks | Planned | `tasks.md` 32 任务 / 8 相位；Tests Mode ON（宪法 IV + VII 模板类条款；守卫 = 18 函数结构契约模块，Foundational 先红后绿）；28/28 条款绿点各认领一次（coverage claimed 28 / FR 28/28 / uncovered-beyond-baseline 0）；`coverage-baseline.txt` 冻结；validate-tasks PASS 0/0、decomposition proceed（28/32）、pre-analyze `pass`（0 error / 66 预期 advisory）；PLAN-EDIT minor（C-02 traceability 函数名）；E3 `not-run-docs-only`；证据 `test-evidence/tasks-gates.txt` / `tasks.jsonl` / `coverage-accounting.txt` |
 | 2026-12-10 | implement（收口包 pkg3 / T026 登记复核） | Planned | 实现读数登记：owner 文档 12944 B 五节 + 镜像 139 files 逐字节一致（零新增漂移）；守卫 18/18 经唯一入口全绿、失败名相对冻结基线零新增、红跑 15/18 为结构缺失先行；边界审计（C-23 四类）成文；范围读数 ⊆ ①–⑥、宪法与六个接触点文件零改动；SC-006 / FR-019 计数 = 1；范围与交接披露见 `verification.md`。状态保持 `Planned`——`Implemented` 迁移归 implement 收尾提交 |
 | 2026-12-10 | implement（收口包 pkg3 收尾提交） | Implemented | `closure-acceptance-check.py` 对候选收尾树复跑 `verdict=accept`（`final_path` 5/5 pass、四项完成条件全真、`waived` 空集）；payload `test-evidence/closure-verdict.json` + 读数身份行 `test-evidence/stage-evidence-index.md`（`CLOSURE_READING_COMMIT=04dbd495b39e85f78fe9cdc33ec40cd138deca2a`）与本翻转同批落账；32 任务行收口（全 `[X]`，无 `[~]`）；18/18 守卫绿；镜像零新增漂移；SC-007 记 `partial`（框架阶段记账口径偏差，已披露 ladder，不阻断 supporting 路径的闭合）；quickstart S-1 复跑记录在 `notes/quickstart-run.md` |
+| 2026-12-28 | review / remediation | Ready for Review | REC_W4 文本修复（requirements SC-007 ⑤ 引用、plan V-01…V-17）；两载体 `Implemented → Ready for Review` |

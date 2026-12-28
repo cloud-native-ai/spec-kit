@@ -16,7 +16,7 @@
 
 - **D1 源码复制托管**:采集子集的源码复制到 `scripts/js/better-harness/` 由 Spec Kit 自行进行代码管理(含溯源台账与许可证),不采用 submodule 或包依赖;
 - **D2 多 CLI 扩展自有演进**:复制托管后,平台适配器成为 Spec Kit 的自有演进面,逐步覆盖全部八种受支持 AI 工具;
-- **D3 Spec Kit 执行工件入证据**:teams 运行工件(`runs/`、`STATE.md`、`run-log.jsonl`)与 `.specify/memory/feedback/` 条目升格为一等证据泳道。
+- **D3 Spec Kit 执行工件入证据**:teams 运行工件(`runs/`、`STATE.md`、`run-log.jsonl`)与 `.specify/feedback/` 条目升格为一等证据泳道。
 
 架构分两层:**公共证据层**(采集编排技能 + 确定性泳道编排引擎,产出统一 `findings.json` 证据合同,对消费者中立、不含优化观点)与**消费层**(improve-* 等技能按证据状态分拣缺陷候选后再走各自既有优化流程)。方法论内核为四条证据纪律:配置存在 ≠ 观察到使用;未观察保持 Unobserved 不推断;计数只路由检查不产生发现;隐私上语义面片不出原文。
 
@@ -41,7 +41,7 @@
 
 ### User Story 2 - 统一证据合同与泳道编排引擎 (Priority: P1)
 
-作为技能/命令作者,我通过一个确定性的 Python 编排引擎(`evidence-utils.py`,stdlib-only)采集证据:它探测本机能力(doctor)、按泳道调度采集(collect)、管理历史证据运行(list/latest)并支持前后对比(compare);所有泳道的产出规范化为统一的 `findings.json` 证据合同,带 evidenceState 七态标签,落盘到 `.specify/memory/evidence/<run-id>/`。
+作为技能/命令作者,我通过一个确定性的 Python 编排引擎(`evidence-utils.py`,stdlib-only)采集证据:它探测本机能力(doctor)、按泳道调度采集(collect)、管理历史证据运行(list/latest)并支持前后对比(compare);所有泳道的产出规范化为统一的 `findings.json` 证据合同,带 evidenceState 七态标签,落盘到 `.specify/evidence/<run-id>/`。
 
 **Why this priority**: 证据合同是公共层与消费层的边界;与 US1 合并即构成最小可用的证据基础设施(session/project/assets 三条 Node 泳道)。
 
@@ -53,13 +53,13 @@
 2. **Given** 某条泳道不可用(如无 Node、无会话落盘), **When** 执行 collect, **Then** 该泳道在 manifest 标 [[STR-010]],相应证据保持 [[STR-006]],其余泳道照常采集——显式降级,不静默不编造。
 3. **Given** 证据合同, **When** 校验字段, **Then** 合同只含证据事实,上游的严重度评分、修复建议、支持轨道等裁决字段一律不出现;evidenceState 使用全量七态词汇([[STR-001]]~[[STR-007]]),消费方不得裁剪或重定义语义。
 4. **Given** 历史上存在同一目标的证据运行, **When** 执行 latest, **Then** 返回最近一次 findings.json 路径,超过时效阈值(默认 7 天)给出超龄警告。
-5. **Given** 引擎落盘证据, **When** 检查内容, **Then** 不含原始 prompt、原始命令、私有绝对路径或密钥(引擎侧脱敏漏斗 + Python 侧落盘前二次过滤),`.specify/memory/evidence/` 被排除出 feedback 打包范围。
+5. **Given** 引擎落盘证据, **When** 检查内容, **Then** 不含原始 prompt、原始命令、私有绝对路径或密钥(引擎侧脱敏漏斗 + Python 侧落盘前二次过滤),`.specify/evidence/` 被排除出 feedback 打包范围。
 
 ---
 
 ### User Story 3 - Spec Kit 自有泳道:runs 与 feedback(D3) (Priority: P2)
 
-作为 Spec Kit 维护者,我把项目已有的最真实执行证据源接入证据层:runs 泳道(纯 Python)读取 `.specify/teams/<slug>/runs/`、STATE.md 的 Post-Run Critique 与 run-log.jsonl;feedback 泳道(纯 Python)读取 `.specify/memory/feedback/` 的索引与条目,重复出现的优化点以 recurrence 信号呈现——补上反馈"只写不读"的缺口。
+作为 Spec Kit 维护者,我把项目已有的最真实执行证据源接入证据层:runs 泳道(纯 Python)读取 `.specify/teams/<slug>/runs/`、STATE.md 的 Post-Run Critique 与 run-log.jsonl;feedback 泳道(纯 Python)读取 `.specify/feedback/` 的索引与条目,重复出现的优化点以 recurrence 信号呈现——补上反馈"只写不读"的缺口。
 
 **Why this priority**: 这是 D3 决策的落地,也是纯 Python 环境下证据层的最低可用性保障(无 Node 时仍有两条泳道可用);依赖 US2 的合同先就绪。
 
@@ -156,10 +156,10 @@
 - **FR-001**: 框架 MUST 将 Better Harness 采集子集以源码复制方式托管于 `scripts/js/better-harness/`,保持上游相对路径结构(使交叉导入原样成立);子集范围 MUST 限于证据事实采集能力(会话分析、项目画像/历史信号、资产清单 provider、资产基线三信封 lint/inventory/integrity、可选依赖治理),MUST NOT 包含上游裁决/呈现层(lead 分析器、evidence-bundle 门面、渲染链、checkup 变更器、根门面、打包、hooks、建议目录);子集 MUST 零 npm 外部依赖(仅 Node 内置模块)。
 - **FR-002**: 托管目录 MUST 含 UPSTREAM.md(源仓库、基线 commit `b2e621d`、复制日期、子集清单、本地修改日志——每次本地修改追加一行:文件、动机、是否可回馈上游)与上游 LICENSE(MIT)副本;与上游的再同步 MUST 为手动、按文件、diff 驱动。
 - **FR-003**: 框架 MUST 提供确定性证据编排引擎(`.specify/scripts/python/evidence-utils.py`,Python stdlib-only,风格与 feedback-utils.py 一致),命令面至少含:doctor(能力表:Node 版本、按支持矩阵探测的可用平台、五泳道可用性)、collect(按泳道/目标/时间窗/深度/平台采集)、list(历史证据运行)、latest(最近一次 findings 路径,时效阈值默认 7 天、超龄警告)、compare(同目标前后两次 findings 差异摘要);对 Node 子进程的调用 MUST 使用参数数组且不经 shell。
-- **FR-004**: 证据产出 MUST 规范化为统一合同并落盘 `.specify/memory/evidence/<run-id>/`:findings.json(schemaVersion、kind [[STR-011]]、目标单元、runId、时间窗、实际采集平台、五泳道状态、证据条目数组、findingsDigest 校验和)+ lanes/*.json + manifest.json,并维护存储索引;每条证据 MUST 含泳道、evidenceState、摘要、不可逆引用(哈希或相对路径)、信号计数;合同 MUST NOT 含上游裁决字段(五维评分、严重度、修复建议、支持轨道)。
+- **FR-004**: 证据产出 MUST 规范化为统一合同并落盘 `.specify/evidence/<run-id>/`:findings.json(schemaVersion、kind [[STR-011]]、目标单元、runId、时间窗、实际采集平台、五泳道状态、证据条目数组、findingsDigest 校验和)+ lanes/*.json + manifest.json,并维护存储索引;每条证据 MUST 含泳道、evidenceState、摘要、不可逆引用(哈希或相对路径)、信号计数;合同 MUST NOT 含上游裁决字段(五维评分、严重度、修复建议、支持轨道)。
 - **FR-005**: evidenceState MUST 全量采用七态词汇 [[STR-001]]~[[STR-007]](语义随证据纪律文档移植上游定义),任何消费方 MUST NOT 裁剪或重定义状态语义;泳道状态 MUST 采用 [[STR-008]]/[[STR-009]]/[[STR-010]] 三值,某泳道失败时 MUST 显式标注后继续(放宽上游"一泳道失败即整束失败"),MUST NOT 静默降级或编造。
-- **FR-006**: 五泳道 MUST 为:session(会话执行行为)、project(仓库结构/历史信号)、assets(已配置资产清单与 lint)三条经 Node 引擎采集;runs(teams 运行工件:runs/ 报告、STATE.md Post-Run Critique、run-log.jsonl)与 feedback(`.specify/memory/feedback/` 条目,重复优化点带 recurrence 信号)两条为纯 Python 原生实现——无 Node 环境时后两条 MUST 保持可用。
-- **FR-007**: 全部证据落盘 MUST 满足隐私纪律:不含原始 prompt/命令原文/私有绝对路径/密钥;Node 泳道走上游三层脱敏漏斗,runs/feedback 泳道经 Python 侧脱敏(密钥模式、绝对路径掩码),落盘前 MUST 施加字段白名单二次过滤;`.specify/memory/evidence/` MUST 排除出 feedback 打包范围。
+- **FR-006**: 五泳道 MUST 为:session(会话执行行为)、project(仓库结构/历史信号)、assets(已配置资产清单与 lint)三条经 Node 引擎采集;runs(teams 运行工件:runs/ 报告、STATE.md Post-Run Critique、run-log.jsonl)与 feedback(`.specify/feedback/` 条目,重复优化点带 recurrence 信号)两条为纯 Python 原生实现——无 Node 环境时后两条 MUST 保持可用。
+- **FR-007**: 全部证据落盘 MUST 满足隐私纪律:不含原始 prompt/命令原文/私有绝对路径/密钥;Node 泳道走上游三层脱敏漏斗,runs/feedback 泳道经 Python 侧脱敏(密钥模式、绝对路径掩码),落盘前 MUST 施加字段白名单二次过滤;`.specify/evidence/` MUST 排除出 feedback 打包范围。
 - **FR-008**: 框架 MUST 提供 `collect-evidence` 公共技能(符合技能格式规范、双镜像、注册表登记),编排范围解析 → doctor → collect → 边界申明(明示 Unobserved 项与不可用泳道)并以标准 feedback-step 收尾;技能 MUST NOT 解读证据或输出优化建议/严重度(证据层中立红线);MUST 提供证据合同人读版与证据纪律参考文档(四纪律 + 七态词汇表)。
 - **FR-009**: 框架 MUST 在 `.specify/shared/workflow/evidence-step.md` 以单一事实源定义标准证据步骤(采集或复用时效内证据 → 按 evidenceState 分拣候选 → 候选冻结),各消费技能 MUST 仅引用不复制;分拣规则 MUST 为:Exercised/Outcome-supported 负向证据 → 缺陷候选;Missing → 机制缺失候选;Present/Wired 未 Exercised → 配而未用候选(先查路由再考虑裁撤);Unobserved → 只记录,MUST NOT 当缺陷修;候选清单冻结后 MUST NOT 增删;计数信号 MUST NOT 直接生成优化点。
 - **FR-010**: improve-skills / improve-agent / improve-team MUST 接入标准证据步骤(各自 30~60 行级改动,遵守 500 行上限与双镜像校验),既有自有流程(失败模式分类法、六节结构分析法、Refinement Map、最小变更、结构保持编辑等)MUST 保留;improve-team 的运行工件读取 MUST 下沉为消费 runs 泳道证据,MUST NOT 再直接解析原始工件;严重度/建议体系 MUST 由消费层自有定义,上游五维评分体系 MUST NOT 移植。
@@ -171,7 +171,7 @@
 ### Key Entities
 
 - **采集引擎子集(Engine Subset)**: 从上游复制托管的 Node 采集能力集合,受 UPSTREAM.md 溯源台账与子集边界约束;只产证据事实,不产观点。
-- **证据运行(Evidence Run)**: 一次采集的产物单元,目录 `.specify/memory/evidence/<run-id>/`,含 findings.json、lanes/*.json、manifest.json;由存储索引统一管理。
+- **证据运行(Evidence Run)**: 一次采集的产物单元,目录 `.specify/evidence/<run-id>/`,含 findings.json、lanes/*.json、manifest.json;由存储索引统一管理。
 - **证据合同(findings.json)**: 公共层与消费层的边界契约:目标单元、时间窗、平台、五泳道状态、证据条目(泳道、evidenceState、摘要、不可逆引用、信号)、findingsDigest;剥离一切裁决字段。
 - **evidenceState 七态**: 证据观察状态词汇([[STR-001]]~[[STR-007]]),全量移植、语义不可重定义;消费方只可自定义响应方式。
 - **泳道(Lane)**: 证据来源通道,共五条(session/project/assets/runs/feedback),各自带 [[STR-008]]/[[STR-009]]/[[STR-010]] 状态;runs/feedback 为 Spec Kit 自有一等泳道。
@@ -197,7 +197,7 @@
 - **SC-001 Source**: `tests/js/` 运行输出 + 两次手动 CLI 演练记录 + UPSTREAM.md 清单与实际目录 diff 核对。
 - **SC-002 Source**: pytest 合同测试(`pytest -m contract`)输出 + findings.json 字段抽查记录(verification 记录)。
 - **SC-003 Source**: 隔离环境(无 Node)演练记录:doctor 输出、collect 产物与 manifest 泳道状态核对。
-- **SC-004 Source**: 采集产物与 `.specify/memory/feedback/` 索引条数比对 + 脱敏抽查记录 + recurrence 信号与人工盘点对照表。
+- **SC-004 Source**: 采集产物与 `.specify/feedback/` 索引条数比对 + 脱敏抽查记录 + recurrence 信号与人工盘点对照表。
 - **SC-005 Source**: 技能演练记录 + `diff -rq skills/internal/collect-evidence .specify/skills/internal/collect-evidence` 输出 + 技能格式核查单。
 - **SC-006 Source**: improve-skills 闭环演练记录 + 三技能 SKILL.md 静态扫描(引用存在性 + 红线文本)+ 改造前后 SKILL.md diff 复核。
 - **SC-007 Source**: 两轮 improve 运行的干预台账与 compare 输出存档(verification 记录)。

@@ -30,7 +30,7 @@
 - DoD-12: Quickstart、verification 与门：`quickstart.md` S-2…S-7 / S-9 实测与 teardown S-10 落 `.specify/specs/138-agent-support-rebalance/notes/quickstart-run.md`；`verification.md` 含 SC-001…SC-011 块（final-path SC-001…SC-007 为 `pass`；supporting SC-008…SC-011 带证据）、三键 smoke 记录、GATE-5 红跑记录块（T017 两个带 label 块：`new guards (T006–T009)` 与 `re-pinned tests (T010–T015)`）、GATE-1…GATE-6 读数与记录式硬门；`test-evidence/docs-sync-eval.txt` 评估落盘
 - DoD-13: 复用优先与零第二套：支持集 owner 仍为 `AGENT_CONFIG` 及派生表；无第二支持表/注册表/数据库/服务/调度器/缓存/持久索引/第三方依赖；不新增 `/speckit.*` 命令或常驻 instructions 顶层节；`templates/vscode-settings.json` 与 `templates/codexignore-template` / `.codexignore` 保留、`templates/claudeignore-template` 删除；无 `.bak`/`.backup`/`.orig` 副本
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

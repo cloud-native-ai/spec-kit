@@ -58,11 +58,11 @@ specify init . --ai qoder --force
 ls -d .claude .codex .qoder
 
 # Verify core .specify/ was not overwritten
-cat .specify/memory/constitution.md | head -1
+cat .specify/constitution.md | head -1
 # Should still show the original constitution header
 ```
 
-**Expected behavior**: Each tool gets its own configuration directory. The `.specify/` core content is preserved (reused, not overwritten). The init summary reports "Preserved: .specify/memory, .specify/templates, ..."
+**Expected behavior**: Each tool gets its own configuration directory. The `.specify/` core content is preserved (reused, not overwritten). The init summary reports "Preserved: .specify, .specify/templates, ..."
 
 ## Scenario 4: Deep Capability Adaptation — Command Template Variants (P3)
 
@@ -110,7 +110,7 @@ print(f'Tier 1 pass rate: {result[\"summary\"][\"tier1_pass_rate\"]}%')
 
 ```bash
 # After implementation, verify the constitution includes Codex CLI and tier classification
-grep -A 5 "Principle V" .specify/memory/constitution.md
+grep -A 5 "Principle V" .specify/constitution.md
 
 # Should show:
 # "Only support officially approved AI agents: Claude Code, Codex CLI,

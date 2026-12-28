@@ -2,7 +2,7 @@
 
 **Feature**: 031 Glossary Mechanism | **Spec**: [requirements.md](./requirements.md) | **Plan**: [plan.md](./plan.md)
 
-The glossary is a **document artifact**, so the "data model" is the logical schema of `.specify/memory/glossary.md` (a Markdown file) plus the transient in-prompt concepts used during correction and conflict handling. No database, no runtime objects.
+The glossary is a **document artifact**, so the "data model" is the logical schema of `.specify/glossary.md` (a Markdown file) plus the transient in-prompt concepts used during correction and conflict handling. No database, no runtime objects.
 
 ## Entity: Glossary (词汇表)
 
@@ -10,7 +10,7 @@ The single project-wide collection of domain/project terms. Exactly one per proj
 
 | Attribute | Type | Rule |
 |-----------|------|------|
-| location | path | Always `.specify/memory/glossary.md` (canonical, one per project). |
+| location | path | Always `.specify/glossary.md` (canonical, one per project). |
 | entries | list of Glossary Entry | Zero or more; empty-but-valid on a brand-new project (edge case). |
 | header/preamble | Markdown | Carries authoring rules (common words excluded; user-authoritative; conflict protocol) seeded from `glossary-template.md`. |
 

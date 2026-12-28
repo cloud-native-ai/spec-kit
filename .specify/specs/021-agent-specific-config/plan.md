@@ -5,13 +5,13 @@
 
 ## Summary
 
-Add an "Agent-Specific Configuration" section to 7 high-impact files (3 command templates, 4 skills) that implements a three-step agent adaptation workflow: (1) identify the executing AI agent via environmental signals, (2) load agent-specific guidance from inline sections (commands) or `references/` subdocuments (skills), and (3) capture execution feedback to `.specify/memory/feedback/` for continuous optimization. This is a template/document-only change — no Python CLI code changes are required; all modifications are to markdown prompt templates and reference files.
+Add an "Agent-Specific Configuration" section to 7 high-impact files (3 command templates, 4 skills) that implements a three-step agent adaptation workflow: (1) identify the executing AI agent via environmental signals, (2) load agent-specific guidance from inline sections (commands) or `references/` subdocuments (skills), and (3) capture execution feedback to `.specify/feedback/` for continuous optimization. This is a template/document-only change — no Python CLI code changes are required; all modifications are to markdown prompt templates and reference files.
 
 ## Technical Context
 
 **Language/Version**: Python >=3.8 (project runtime); Markdown (primary artifact format — all changes are template/document edits)  
 **Primary Dependencies**: None new — this spec modifies markdown templates only; existing `typer`, `rich` runtime is unaffected  
-**Storage**: File-based — `.specify/memory/feedback/` directory for feedback documents; `${SKILL_HOME}/references/` for skill-level agent guides  
+**Storage**: File-based — `.specify/feedback/` directory for feedback documents; `${SKILL_HOME}/references/` for skill-level agent guides  
 **Testing**: pytest with `contract` and `integration` markers; contract tests validate template structure, integration tests validate end-to-end skill execution  
 **Target Platform**: Cross-platform (macOS, Linux) — all artifacts are markdown files  
 **Project Type**: Code generator / framework — extends `templates/` and `skills/` directories  
@@ -23,7 +23,7 @@ Add an "Agent-Specific Configuration" section to 7 high-impact files (3 command 
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -69,11 +69,11 @@ skills/improve-agent/SKILL.md      # Add Agent-Specific Configuration section wi
 skills/improve-agent/references/   # Create dir; add claude-code-guide.md, copilot-guide.md
 skills/improve-skills/SKILL.md     # Add Agent-Specific Configuration section with references/ pointer
 skills/improve-skills/references/  # Add claude-code-guide.md, copilot-guide.md (dir exists)
-.specify/memory/feedback/          # Create centralized feedback directory
+.specify/feedback/          # Create centralized feedback directory
 tests/contract/                    # Contract tests for template structure validation
 ```
 
-**Structure Decision**: Extends the existing code-generator/framework layout by adding content to existing template and skill files, creating `references/` subdirectories where missing (create-agent, improve-agent), adding agent-specific reference documents, and creating the `.specify/memory/feedback/` directory for centralized feedback storage. No new top-level directories.
+**Structure Decision**: Extends the existing code-generator/framework layout by adding content to existing template and skill files, creating `references/` subdirectories where missing (create-agent, improve-agent), adding agent-specific reference documents, and creating the `.specify/feedback/` directory for centralized feedback storage. No new top-level directories.
 
 ## Phase 0: Research Review
 
@@ -144,7 +144,7 @@ instructions files, directory markers]
 ### Step 3: Capture Execution Feedback
 
 [Instructions to generate a feedback document at
-.specify/memory/feedback/<name>-<agent>-<timestamp>.md when
+.specify/feedback/<name>-<agent>-<timestamp>.md when
 agent-specific obstacles are encountered]
 ```
 
@@ -170,7 +170,7 @@ Each `<agent-slug>-guide.md` follows a consistent structure:
 
 **D3: Feedback Document Structure**
 
-Each feedback document at `.specify/memory/feedback/` follows:
+Each feedback document at `.specify/feedback/` follows:
 
 ```markdown
 # Agent Execution Feedback

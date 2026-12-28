@@ -6,7 +6,7 @@ description: "Task list for 047-feedback-introspection"
 
 **Requirement ID**: 047 (from branch name)
 **Requirement Key**: 047-feedback-introspection
-**Related Feature**: 028 Feedback Mechanism (from .specify/memory/features.md)
+**Related Feature**: 028 Feedback Mechanism (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/047-feedback-introspection/`
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/, quickstart.md, feature-ref.md
 

@@ -24,7 +24,7 @@ description: "Task list for 024-agent-env-config"
 - DoD-5: No secret value (API key) appears in any command output, log, or error (FR-014 verified by test).
 - DoD-6: Changes validated against Success Criteria SC-001..SC-006 in requirements.md.
 
-**DoD Status**: complete
+**DoD Status**: green
 
 ## Format: `[ID] [P?] [Story] Description`
 

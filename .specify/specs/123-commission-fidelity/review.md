@@ -315,3 +315,7 @@ ARC 附读（原样抄录，不重算）：`completion_conditions` 四项全真�
 ## 8. Feedback
 
 Please share the contents of this document with the spec-kit framework developers.
+
+## Post-review remediation note (2026-12-28)
+
+REC_W4 was applied (requirements SC-007 ⑧→⑤; plan V-01…V-16→V-01…V-17) and both status carriers were migrated `Implemented → Ready for Review`. The review-time "stays Implemented" paragraph above is retained as dated history.

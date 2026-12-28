@@ -39,7 +39,7 @@
 - **064 additive**：child line 字段全部可选；root line、ownership 与 integration queue 的既有语义逐字不变。
 - **并发不是保证**：requested=24 是目标；effective 由宿主能力、stage max_parallel、ready packages、verifier reserve 与资源容量共同决定，降级必须记录原因。
 - **磁盘与 worktree**：每个 child worktree 独立；实施前做磁盘预检，ENOSPC 是命名异常，不得删除其他 worktree 或静默重试。
-- **历史记录不可改写**：`.specify/state/`、`.specify/memory/evidence/`、dated review/feedback 是输入，不是编辑对象。
+- **历史记录不可改写**：`.specify/state/`、`.specify/evidence/`、dated review/feedback 是输入，不是编辑对象。
 
 ## Future Evolution Suggestions
 

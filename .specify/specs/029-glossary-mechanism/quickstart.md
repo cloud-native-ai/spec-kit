@@ -14,7 +14,7 @@ scripts/bash/generate-instructions.sh
 ```
 
 Expected:
-- `.specify/memory/glossary.md` now exists (created from `templates/glossary-template.md` if it was absent).
+- `.specify/glossary.md` now exists (created from `templates/glossary-template.md` if it was absent).
 - It contains the title, authoring-rule preamble, and a `| Canonical | Variants | Meaning | Origin | Status |` table.
 - Observed project-specific terms (e.g. `Spec Kit`, `constitution`, feature names) appear as `auto` / `proposed`; common words do not.
 - The generated `.specify/instructions.md` (and its symlinks `CLAUDE.md`, `QWEN.md`, …) list a **Glossary** row in the Documentation Map → the glossary is now ambient for every agent.
@@ -51,7 +51,7 @@ python3 scripts/python/glossary-utils.py --action detect-conflict --canonical "G
 
 ## 4. Manual edit with user precedence (User Story 4)
 
-Open `.specify/memory/glossary.md` and edit a row directly (set `Origin=user`), then re-run instruction generation.
+Open `.specify/glossary.md` and edit a row directly (set `Origin=user`), then re-run instruction generation.
 
 Expected:
 - Your edited row is preserved byte-for-byte (non-destructive re-init).

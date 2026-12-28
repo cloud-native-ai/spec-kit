@@ -48,7 +48,7 @@ The seven Worker capability templates now contain `{{PROJECT_NAME}}`, `{{TECH_ST
 
 ## Status Tracking
 
-- **Draft**: Feature row first added to `.specify/memory/features.md`. *(current state)*
+- **Draft**: Feature row first added to `.specify/features.md`. *(current state)*
 - **Planned**: `plan.md` (and any design artifacts) exist for the bound spec; Constitution Check has no unjustified Fail rows.
 - **Implemented**: `tasks.md` has zero `[ ]` rows AND `verification.md` records a pass/deferred status for every Success Criterion.
 - **Ready for Review**: All deferred tasks resolved/waived and review evidence produced.

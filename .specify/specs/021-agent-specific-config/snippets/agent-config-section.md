@@ -33,7 +33,7 @@ If you can confidently identify your agent from these signals, proceed to Step 2
 If you encounter an agent-specific obstacle during execution (e.g., a tool call is unavailable, output format doesn't match expectations, a workaround was needed for an agent limitation), generate a feedback document at:
 
 ```
-.specify/memory/feedback/<command-or-skill-name>-<agent-slug>-<YYYY-MM-DDTHH-MM-SS>.md
+.specify/feedback/<command-or-skill-name>-<agent-slug>-<YYYY-MM-DDTHH-MM-SS>.md
 ```
 
 The feedback document MUST contain:

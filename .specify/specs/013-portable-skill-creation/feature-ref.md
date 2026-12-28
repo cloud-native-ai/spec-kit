@@ -38,5 +38,5 @@ Remove the tool-discovery step from the skill creation pipeline entirely. Tool a
 - Contract: [contracts/portable-skill-creation.openapi.yaml](./contracts/portable-skill-creation.openapi.yaml)
 - Quickstart: [quickstart.md](./quickstart.md)
 - Quality Checklist: [checklists/requirements.md](./checklists/requirements.md)
-- Feature Detail: `.specify/memory/features/013.md`
-- Feature Index: `.specify/memory/features.md`
+- Feature Detail: `.specify/features/013-skills-command.md`
+- Feature Index: `.specify/features.md`

@@ -100,12 +100,7 @@ Agent 框架用**一个统一的概念模型**消除 Agent 定义上的几类混
 1. **临时 Agent（temporary）**：仅在当前上下文中记录，随会话结束而消失。
 2. **持久化 Agent（persistent）**：保存到项目的分层 Agent 目录 `.specify/agents/templates/`（角色模板）或 `.specify/agents/instances/`（实例），可跨会话复用。
 
-持久化 Agent 以 `.specify/agents/templates/` 与 `.specify/agents/instances/` 为**唯一真源**（按层），并通过 `specify init`（或安装流程）为各工具建立**逐文件软链接**。
-以 qoder 工具为例，`.qoder/agents/` 是一个**真实目录**，其中每个 `.specify/agents/{templates,instances}/<slug>.agent.md`
-都对应一条软链接 `.qoder/agents/<slug>.agent.md -> ../../.specify/agents/templates/<slug>.agent.md`；
-`.github/agents`、`.qoder/agents`、`.opencode/agents`、`.hermes/agents` 同理。
-逐文件（而非整目录）软链接的好处是：工具目录中可以让框架 Agent 与该工具自建的 Agent（例如
-qoder 覆盖内置专家用的同名 `.md`）**并存**。目录与发现细节见 [templates-and-agents.md](./templates-and-agents.md)。
+持久化 Agent 以 `.specify/agents/templates/` 与 `.specify/agents/instances/` 为**唯一真源**（按层）；`specify init`（或渲染流程）按 `_AGENT_METADATA_MAPPING` 只向有项目级 agent 约定的工具输出**真实渲染文件**：当前支持集中 `qodercli` 与 `qoder-ide` 共享 `.qoder/agents/`（由 `.specify/agents/.render-manifest.json` 追踪），`codex` / `deepseek-harness` / `hermes` / `qoder`（Desktop）为 annotated 或无项目级文件约定，不渲染项目级目录。目录与发现细节见 [templates-and-agents.md](./templates-and-agents.md)。
 
 ## 五、多 Agent 使用场景（编排与组合）
 

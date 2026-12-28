@@ -20,7 +20,7 @@
 
 ## Assumptions（对输入中开放点的缺省裁决；clarify 阶段可推翻，推翻时 MUST 记录）
 
-- **Related Feature 绑定为新建 Feature 063**（clarify 会话 2026-10-19 裁定，收口本阶段早先的「暂不绑定」缺省）：候选 012 / 028 / 053 / 056 / 062 经绑定先例启发式核验均不覆盖 F1–F8 的跨命令治理束，brief 亦定性为「新框架治理特性」。登记见 `.specify/memory/features/063.md` 与 `.specify/memory/features.md` 索引行。
+- **Related Feature 绑定为新建 Feature 063**（clarify 会话 2026-10-19 裁定，收口本阶段早先的「暂不绑定」缺省）：候选 012 / 028 / 053 / 056 / 062 经绑定先例启发式核验均不覆盖 F1–F8 的跨命令治理束，brief 亦定性为「新框架治理特性」。登记见 `.specify/features/063-review-p1-governance.md` 与 `.specify/features.md` 索引行。
 - **治理范围是 F1–F8 的机制修复**，不是重做 062，也不是逐条复述评审建议。F5/F8 虽为 P2，仍在 brief 的 F1–F8 范围内。
 - **机制修复优先于实例修复**（宪法 XI）：每条 finding 的验收落在“产生该缺陷的模板/技能/命令/脚本/契约”上；`.specify/` 运行时副本经既有 sync/init 流程落位，MUST NOT 以手改运行时副本作为主要交付。
 - **062 的制品是证据，不是编辑对象**：本特性 MUST NOT 修改 `.specify/specs/062-humanize-command/` 下的 `requirements.md`、`plan.md`、`tasks.md` 或 `review.md` 来“消除” finding。`notes/red-first-evidence.md` 的 GATE 编号实例修复不在本特性范围内（F8 只要求机制侧不再产生裸 id 引用）。
@@ -64,7 +64,7 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** 一份新评审报告，**When** 评审阶段收尾，**Then** 报告中每条 `REC-` 都在 `.specify/memory/register.md` 有一行指针登记（编号 → 一行含义 → 报告锚点 → 状态），且提交包含该登记。
+1. **Given** 一份新评审报告，**When** 评审阶段收尾，**Then** 报告中每条 `REC-` 都在 `.specify/register.md` 有一行指针登记（编号 → 一行含义 → 报告锚点 → 状态），且提交包含该登记。
 2. **Given** 一份把目标写成机器本地绝对路径的 review，**When** 按新模板起草，**Then** 每条 REC 首先给出 repo-relative 路径，绝对路径只作括号补充；没有 repo-relative 形态的外部目标必须标记为 external 并给出理由。
 3. **Given** 一条全局 review 建议，**When** 走 feedback 入口，**Then** `feedback-step.md` § Scope guard 明确指向既有的合法 framework-scope 入口（Mode 5 自省豁免），而不是把它挡在 `scope: local` 之外且无路可走。
 4. **Given** 一个 feature 已满足自身状态判据且 review 证据已提交，**When** `/speckit.review` 收尾，**Then** 转换表明确由 review 拥有 `Implemented → Ready for Review`，registry 落位；`/speckit.checklist` 的同一转换仅在其于 implement 之后运行时适用。
@@ -181,7 +181,7 @@
 
 #### F3 — 评审建议的持久化与所有权
 
-- **FR-009**: `templates/commands/review.md` § Handoffs “After” MUST 具名所有者与可机械检查的义务：报告中每条 `REC-` 编号（[[STR-003]]）MUST 在同一个提交中登记到 `.specify/memory/register.md`，采用既有指针行形态（编号 → 一行含义 → 报告锚点 → 状态）。MUST NOT 保留“Apply improvements to spec-kit templates/commands/scripts”这类无所有者指令。
+- **FR-009**: `templates/commands/review.md` § Handoffs “After” MUST 具名所有者与可机械检查的义务：报告中每条 `REC-` 编号（[[STR-003]]）MUST 在同一个提交中登记到 `.specify/register.md`，采用既有指针行形态（编号 → 一行含义 → 报告锚点 → 状态）。MUST NOT 保留“Apply improvements to spec-kit templates/commands/scripts”这类无所有者指令。
 - **FR-010**: `templates/instructions-template.md` § ID Register MUST 把 `REC-`（[[STR-003]]）加入持久编号枚举，使该义务可从常驻指令层发现；活动 `.specify/instructions.md` MUST 经既有 refresh/sync 流程获得该行，MUST NOT 以手改运行时副本作为主要落点。
 - **FR-011**: `shared/workflow/feedback-step.md` § Scope guard MUST 保留 wrap-up 条目的 `scope: local` 规则，同时点名全局 review 建议的合法入口（既有的 Mode 5 自省豁免路径）。*名称订正（B-03）：「Mode 5 自省」是评审报告中的历史名；代码库中的现行入口为 `/speckit.feedback` 的 manage-feedback Path A digest § A3 自省(Introspection)，实现与测试以该现行为准（C-13）。*MUST NOT 新建独立 intake 存储、跟踪引擎或评分系统（宪法 IX/XIII）；“那是 `/speckit.review` 的职责”MUST NOT 再等同于“没有任何机制跟踪它”。
 - **FR-012**: `templates/review-template.md` § 5 与 Replacement Rule 3 MUST 把 repo-relative 路径作为 REC 目标的主形态，绝对路径只作括号补充；该方向与 061 报告的做法相反，因为相对路径在任意 checkout 可解析。确实没有 repo-relative 形态的外部目标 MUST 标记 external 并给出理由。

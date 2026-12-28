@@ -7,7 +7,7 @@ description: "Task list for Feature 028 — Framework Feedback Mechanism"
 
 **Requirement ID**: 027
 **Requirement Key**: 027-feedback-mechanism
-**Related Feature**: 028 Feedback Mechanism (from .specify/memory/features.md)
+**Related Feature**: 028 Feedback Mechanism (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/027-feedback-mechanism/`
 **Prerequisites**: plan.md (required), requirements.md (required), data-model.md, contracts/, quickstart.md
 
@@ -24,7 +24,7 @@ description: "Task list for Feature 028 — Framework Feedback Mechanism"
 - DoD-3: Every `skills/*/SKILL.md` (and its `.specify/skills/` mirror) plus `templates/skills-template.md` carry a `## Feedback` section (`grep -L "## Feedback" skills/*/SKILL.md` returns nothing).
 - DoD-4: All 13 complex command templates carry the feedback step at their wrap-up stage; all 4 simple command templates (`agents`, `constitution`, `feature`, `team`) do NOT.
 - DoD-5: Selective triggering, per-run dedup, partial-run labeling, and the single consolidated threshold prompt are demonstrated by passing integration tests.
-- DoD-6: Changes validated against Success Criteria SC-001…SC-007 in requirements.md; `.specify/memory/features/028.md` and `features.md` updated.
+- DoD-6: Changes validated against Success Criteria SC-001…SC-007 in requirements.md; `.specify/features/028-feedback-mechanism.md` and `features.md` updated.
 
 **DoD Status**: green   <!-- flip to `green` only when every DoD-N row above is satisfied -->
 
@@ -50,8 +50,8 @@ Single project / code-generator shape (per plan.md). Engine source lives at `scr
 
 **Purpose**: Test scaffolding and store readiness
 
-- [X] T001 [P] Add an isolated-feedback-store pytest fixture (temp workspace containing `.specify/memory/feedback/`) in tests/conftest.py for engine and integration tests
-- [X] T002 [P] Confirm the runtime feedback store scaffolding `.specify/memory/feedback/.gitkeep` exists (create if missing) so the store dir is version-tracked
+- [X] T001 [P] Add an isolated-feedback-store pytest fixture (temp workspace containing `.specify/feedback/`) in tests/conftest.py for engine and integration tests
+- [X] T002 [P] Confirm the runtime feedback store scaffolding `.specify/feedback/.gitkeep` exists (create if missing) so the store dir is version-tracked
 
 ---
 
@@ -148,7 +148,7 @@ Single project / code-generator shape (per plan.md). Engine source lives at `scr
 
 **Purpose**: Feature bookkeeping, docs, and full-suite validation
 
-- [X] T028 [P] Update .specify/memory/features/028.md with implementation notes/status and refresh the Feature 028 row (last-updated) in .specify/memory/features.md (Feature Integration)
+- [X] T028 [P] Update .specify/features/028-feedback-mechanism.md with implementation notes/status and refresh the Feature 028 row (last-updated) in .specify/features.md (Feature Integration)
 - [X] T029 [P] Add the Feedback System to the Documentation Map (docs pointer to docs/reference/skills/feedback.md) alongside the existing Memory System entry
 - [X] T030 Run the full test suite (`pytest`, plus `pytest -m contract` and `pytest -m integration`) and confirm unit + contract + integration are green
 - [X] T031 Run the quickstart.md conformance checks: `grep -L "## Feedback" skills/*/SKILL.md` (empty), `grep -c "## Feedback" templates/skills-template.md` (≥1), and confirm simple-command exclusion via the classification test

@@ -36,7 +36,7 @@
 - Canonical command templates: `templates/commands/*.md`
 - Generated assistant assets under test: `.claude/commands/`, `CLAUDE.md`, `.claudeignore`, and `.specify/instructions.md`
 - Tests: `tests/contract/`, `tests/integration/`, and `tests/unit/`
-- Documentation and governance: `.specify/memory/constitution.md`, `README.md`, `docs/tutorials/installation.md`, `docs/tutorials/quickstart.md`, `docs/tutorials/quickstart.md`, and `.specify/memory/features/021.md`
+- Documentation and governance: `.specify/constitution.md`, `README.md`, `docs/tutorials/installation.md`, `docs/tutorials/quickstart.md`, `docs/tutorials/quickstart.md`, and `.specify/features/021-claude-code-support.md`
 
 ## Phase 1: Setup (Shared Infrastructure)
 
@@ -64,13 +64,13 @@
 
 ### Foundational Implementation
 
-- [x] T009 Update approved assistant governance to include Claude Code in .specify/memory/constitution.md
+- [x] T009 Update approved assistant governance to include Claude Code in .specify/constitution.md
 - [x] T010 Update assistant support matrix metadata for Claude Code in src/specify_cli/__init__.py
 - [x] T011 [P] Update public supported-agent list for Claude Code in README.md
 - [x] T012 [P] Update installation prerequisites and `--ai claude` examples in docs/tutorials/installation.md
 - [x] T013 [P] Update quickstart assistant setup guidance for Claude Code in docs/tutorials/quickstart.md
 - [x] T014 [P] Update usage guide with Claude Code maintenance and refresh workflow in docs/tutorials/quickstart.md
-- [x] T015 Record foundational governance and task-splitting notes in .specify/memory/features/021.md
+- [x] T015 Record foundational governance and task-splitting notes in .specify/features/021-claude-code-support.md
 
 **Checkpoint**: Governance, support matrix, and documentation baseline are ready; user-story implementation can proceed.
 
@@ -104,7 +104,7 @@
 - [x] T025 [US1] Add Claude Code guidance/compatibility file generation for `CLAUDE.md` from canonical `.specify/instructions.md` in src/specify_cli/__init__.py
 - [x] T026 [US1] Add `.claudeignore` generation during project initialization in src/specify_cli/__init__.py
 - [x] T027 [US1] Add default `.claudeignore` template content that excludes dependency, cache, build, temporary, local environment, and secret-like paths in templates/claudeignore-template
-- [x] T028 [US1] Ensure `.claudeignore` template keeps `.specify/instructions.md`, `.specify/specs/`, `.specify/memory/`, and `.claude/commands/` accessible in templates/claudeignore-template
+- [x] T028 [US1] Ensure `.claudeignore` template keeps `.specify/instructions.md`, `.specify/specs/`, `.specify/`, and `.claude/commands/` accessible in templates/claudeignore-template
 - [x] T029 [US1] Add Claude Code skills compatibility link creation for `.claude/skills` to `.specify/skills` in src/specify_cli/__init__.py
 - [x] T030 [US1] Include Claude Code assets in packaged template resources via pyproject.toml
 - [x] T031 [US1] Update setup success output to show Claude Code next steps and custom command location in src/specify_cli/__init__.py
@@ -192,8 +192,8 @@
 - [~] T062 Run full regression test suite with pytest from repository root <!-- deferred: full pytest suite not run in this bounded evidence-completion batch (dispatcher rule forbids full-suite runs) and no dated 009 full-suite record found; targeted evidence captured in test-evidence/2026-12-15-targeted-tests.txt; maintainer handoff: run via scripts/bash/run-tests.sh with name-level baseline comparison -->
 - [X] T063 Validate quickstart scenarios and record any environment-dependent notes in .specify/specs/009-claude-code-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` + quickstart.md § Validation Notes (2026-12-15)
 - [x] T064 [P] Refresh generated instructions and compatibility links using scripts/bash/generate-instructions.sh
-- [x] T065 Update Feature 021 implementation notes and related files in .specify/memory/features/021.md
-- [x] T066 Update Feature 021 timestamp and status consistency in .specify/memory/features.md
+- [x] T065 Update Feature 021 implementation notes and related files in .specify/features/021-claude-code-support.md
+- [x] T066 Update Feature 021 timestamp and status consistency in .specify/features.md
 
 ---
 

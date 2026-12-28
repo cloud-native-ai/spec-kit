@@ -1,7 +1,7 @@
 # Feature Reference — Surface Interface Classification（表面接口分类）
 
 **Requirement → Feature**: `113-surface-interface-classification` → **Feature 113** Surface Interface Classification（表面接口分类）
-**Status**: Planned (advanced by this plan from Draft; ceiling `Planned`)
+**Status**: Ready for Review (plan-stage status: Planned)
 **Spec**: `.specify/specs/113-surface-interface-classification/requirements.md` (18 FR / 6 SC; A-01…A-08; three clarify rulings)
 **Plan**: `.specify/specs/113-surface-interface-classification/plan.md`
 **Owner**: `shared/definitions/surface-interface-definitions.md` (new) — one owner page; no second data file

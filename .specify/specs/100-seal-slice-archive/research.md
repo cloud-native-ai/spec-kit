@@ -23,7 +23,7 @@
 
 | 事实 | 位置 | 读数 |
 |---|---|---|
-| sanitize 的破坏性确认门把 delete/archive 合并为一次清理计划 | `skills/internal/sanitize-materials/SKILL.md:211-217`（Stage 5） | 计划文件 `.specify/memory/sanitize/cleanup-plan.json`（`confirmed: false`） |
+| sanitize 的破坏性确认门把 delete/archive 合并为一次清理计划 | `skills/internal/sanitize-materials/SKILL.md:211-217`（Stage 5） | 计划文件 `.specify/sanitize/cleanup-plan.json`（`confirmed: false`） |
 | 退休一个 spec 目录前 MUST 查询唯一准入 owner | 同文件 `:219-234`（§ Archive admission gate） | 命令 `python3 .specify/scripts/python/seal-utils.py --action archive-gate --spec-dir <target> --json`；exit 0 放行 / 1 拒绝 / 2 错误；"not queried never means allowed" |
 | 归档执行写入 `.specify/archive/` 保序布局 | 同文件 `:238-244`（Stage 6） | `--action apply` 执行 delete/archive 与状态更新 |
 | sanitize 引擎的处置集是五值 `delete/archive/repair/delegate/dismiss` | `scripts/python/sanitize-utils.py:35` | 与 non-disposable 四值是两套封闭集（桥在 owner 页） |

@@ -28,7 +28,7 @@ The design is carried by seven contracts and one data model. Exact schemas, chec
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.13.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.13.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

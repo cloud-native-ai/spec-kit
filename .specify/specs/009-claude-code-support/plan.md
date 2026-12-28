@@ -96,7 +96,7 @@ tests/
 └── unit/
 ```
 
-**Structure Decision**: Use the existing single Python CLI structure. Assistant support belongs in `src/specify_cli/__init__.py`, generated workflow command templates under `templates/commands/`, instruction refresh in `scripts/bash/generate-instructions.sh`, docs in `README.md` and `docs/`, governance in `.specify/memory/constitution.md`, and tests in the existing contract/integration/unit hierarchy.
+**Structure Decision**: Use the existing single Python CLI structure. Assistant support belongs in `src/specify_cli/__init__.py`, generated workflow command templates under `templates/commands/`, instruction refresh in `scripts/bash/generate-instructions.sh`, docs in `README.md` and `docs/`, governance in `.specify/constitution.md`, and tests in the existing contract/integration/unit hierarchy.
 
 ## Complexity Tracking
 
@@ -105,7 +105,7 @@ N/A
 ## Phase 0: Research Review & Context
 
 - Reviewed `README.md`, `docs/tutorials/installation.md`, `docs/tutorials/quickstart.md`, `docs/tutorials/quickstart.md`, `docs/concepts/spec-driven.md`, and `docs/concepts/upstream.md` for assistant support, SDD workflow, initialization, and command expectations.
-- Reviewed `.specify/memory/constitution.md`, `.specify/memory/features.md`, Feature 020 (Qoder Support), Feature 019 (Agents Command), Feature 017 (Template Engine), Feature 015 (CLI Interface), and Feature 008 (Instructions Command) for integration boundaries.
+- Reviewed `.specify/constitution.md`, `.specify/features.md`, Feature 020 (Qoder Support), Feature 019 (Agents Command), Feature 017 (Template Engine), Feature 015 (CLI Interface), and Feature 008 (Instructions Command) for integration boundaries.
 - Inspected `pyproject.toml`, `src/specify_cli/__init__.py`, `scripts/bash/generate-instructions.sh`, `templates/commands/`, and existing Qoder tests/artifacts to identify reusable assistant-support patterns.
 - No separate `research.md` existed at plan start; Phase 0 decisions are captured in the generated `research.md` artifact.
 
@@ -153,7 +153,7 @@ N/A
 
 ## Phase 2: Implementation Planning
 
-1. Update governance and support surfaces so Claude Code is officially approved across `.specify/memory/constitution.md`, README, docs, templates, and CLI help.
+1. Update governance and support surfaces so Claude Code is officially approved across `.specify/constitution.md`, README, docs, templates, and CLI help.
 2. Extend assistant metadata and CLI validation in `src/specify_cli/__init__.py` for Claude Code selection, missing-tool guidance, and `--ignore-agent-tools` behavior.
 3. Generate Claude Code command assets from `templates/commands/*.md` into the chosen Claude Code command location with `$ARGUMENTS` handoff semantics.
 4. Add `.claudeignore` and Claude Code-specific compatibility files while preserving `.specify/instructions.md` as the canonical source.

@@ -12,7 +12,7 @@
 
 **Language/Version**: Python `>=3.8`（仓库既有下限）；新引擎 stdlib-only（`argparse / json / hashlib / pathlib / shlex / os / sys / datetime / re / fcntl`）；技能与文档为 Markdown/YAML
 **Primary Dependencies**: 既有 `memory-utils.py`（工作区解析）、`exec-quant.py`（宿主探测复用）、`create-team/scripts/dispatch.sh`（external 可见性派发器）、`sync-mirrors.py` / `regen-command-copies.py` / `probe-utils.py`（生成面）
-**Storage**: 文件即存储——`.specify/agents/execution/configs/`（tracked 配置）、`.specify/agents/execution/logs/`（gitignored 运行证据 + `config-snapshots/<config_id>.json`）、`.specify/memory/exec-quant/{records,scores}.jsonl`（append-only）
+**Storage**: 文件即存储——`.specify/agents/execution/configs/`（tracked 配置）、`.specify/agents/execution/logs/`（gitignored 运行证据 + `config-snapshots/<config_id>.json`）、`.specify/exec-quant/{records,scores}.jsonl`（append-only）
 **Testing**: `pytest`（`contract` / `integration` 标记）；新增 `tests/contract/test_execution_config_engine.py`、`tests/contract/test_exec_quant_dispatch.py`、`tests/integration/test_init_execution_config.py`；有意扩展 `test_exec_quant_engine.py`、`test_probe_engine_action_sets.py`；实现开工前冻结失败基线
 **Target Platform**: macOS arm64（本机实测）/ Linux；宿主 CLI = qodercli 1.1.73（旗标已验证）；`/proc` 宿主探测仅 Linux，macOS 走显式 `--host-cli` 覆盖
 **Project Type**: 框架源仓库 + 自托管客户端（两顶帽子）——实现改动全部落 `scripts/`、`skills/`、`shared/`、`templates/`、`src/specify_cli/`、`docs/`、`tests/`，plus the seeded runtime defaults layer `.specify/agents/execution/configs/_defaults.yaml`（T033 client-runtime 播种）
@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md` v1.13.0，共 16 项）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md` v1.13.0，共 16 项）:
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -121,7 +121,7 @@ N/A — Constitution Check 无 Fail / Partial。
 - **060 钉定面**：`test_agent_dispatch_mechanism.py` C-15/C-16/C-17 钉 run-agent（拓扑/内联/配置/冲突字段/快速失败）与 preflight 字面量（`ConnectTimeout`、`model/effort/context`、`待补`、`handoff`、`sdd-project-setup`、`停线`/`上送`）；`test_fast_fail_discipline.py` 钉 `subagent-definitions.md` 的可见性/治理小节顺序与 5 条编号义务。本 plan 的编辑保留这些标题/顺序/字面量。
 - **派发器事实**：`dispatch.sh` 用法 `<label> <workdir> <prompt-file> [-- <extra cli args>]`；`shift 3` 后剥离可选 `--`，剩余 `"$@"` 插在 prompt 前；产物三元组 `<label>.{jsonl,live.log,status}`；退出码经 `PIPESTATUS[0]`，`.status` 写 `<label> exit=<rc>`；无独立 execution_id，label 即运行身份。run-agent 只需接线，不新建派发器。
 - **init 播种点**：`ensure_agent_layer_dirs` 在 `src/specify_cli/__init__.py:1897-1925` 创建 `templates/instances/execution/{configs,scripts,logs}`，当前**不复制任何模板文件**；`copy_local_templates` 在 2421 行调用它。`pyproject.toml` 的 wheel force-include 使 `templates/` 自动入包，因此新模板随安装分发。
-- **生成面基线**：三连实测全绿（见 Mirror Obligations 开头）；当前工作树既有脏文件为 `.specify/memory/exec-quant/records.jsonl`、`.specify/memory/glossary.md` 及运行侧 session/feedback 产物——**不属于本特性提交面**，不提交、不还原。
+- **生成面基线**：三连实测全绿（见 Mirror Obligations 开头）；当前工作树既有脏文件为 `.specify/exec-quant/records.jsonl`、`.specify/glossary.md` 及运行侧 session/feedback 产物——**不属于本特性提交面**，不提交、不还原。
 - **qodercli 实测**：`qodercli 1.1.73`；`--help` 含 `-m, --model <model>`、`--reasoning-effort <level>`、`--context-window <size>`；`~/.qoder/settings.json` 的 `model.name = dfmodel`。宿主进程探测复用 `exec-quant.collect_agent()`（依赖 `/proc`，macOS 返回 `unresolved`），因此 native/virtual 的 `qoder-settings` 自动解析需要 `--host-cli` / `SPECKIT_HOST_CLI` 显式覆盖；external 规则不依赖宿主探测。
 - **设计裁定（plan 期，须在 implement 前复核）**：
   1. **不引入「显式 cli 单独触发 external」**：`mode` 缺省仍按 060 native 优先（FR-003）。external 由显式/默认层 `mode: external`、或代理/内联非清除覆盖触发；**覆盖触发的 external 优先于默认层 `mode: native|virtual`——默认层 `mode` 被覆盖，`requires_external=true`**；显式 `cli` 与生效 native/virtual 同时出现属身份矛盾 → 拒收。默认层可提供 `mode` 作为默认值（层参与且无覆盖时生效、层跳过时一并跳过）。SC-001「只有默认层且选择 qodercli」由默认层声明 `mode: external` + `cli: qodercli` 满足：source_chain 全部指向默认层，`cli_args` 恰为 STR-013。

@@ -1,7 +1,7 @@
 # Feature Reference: 032-dogfooding-practice → Feature 036 (Revised)
 
 **Requirement Key**: `032-dogfooding-practice`  
-**Bound Feature**: Feature 036 — Dogfooding Practice（`.specify/memory/features/036.md`）  
+**Bound Feature**: Feature 036 — Dogfooding Practice（`.specify/features/036-dogfooding-practice.md`）  
 **Binding Decision**: clarify Session 2026-07-25 Q1 — 新建 Feature 036；Feature 028 为**被指认的既有载体**（修订后明确：非扩展对象，零改动）。
 
 ## Plan → Feature Mapping

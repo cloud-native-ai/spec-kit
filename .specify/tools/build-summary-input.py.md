@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | **Tool Name** | build-summary-input.py |
-| **Tool ID** | `<TOOL:.specify/memory/tools/build-summary-input.py.md>` |
+| **Tool ID** | `<TOOL:.specify/tools/build-summary-input.py.md>` |
 | **Tool Type** | project-script |
 | **Source Identifier** | skills/create-team/scripts/build-summary-input.py |
 | **Aliases** | build-summary-input |

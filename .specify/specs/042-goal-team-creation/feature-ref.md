@@ -1,6 +1,6 @@
 # Feature Reference: 042-goal-team-creation
 
-**Bound Feature**: Feature 027 Team Management(`.specify/memory/features/027.md`)  
+**Bound Feature**: Feature 027 Team Management(`.specify/features/027-team-management.md`)  
 **Binding rationale**(2026-08-17 `/speckit.clarify` 裁定):主体改动面在团队域——`/speckit.team` create 路径、`team.md` 新增 `focus_target` 字段、创建期 territory 提议;goal 侧零新增操作面(分解批准复用既有 `targets --add`,不动 `goal.md` 结构与 goal 引擎的既有动作),与 036(team summary)扩展 Feature 027 的先例一致。
 
 ## 映射(本需求 → Feature 027 的能力面)

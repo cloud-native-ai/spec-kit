@@ -2,12 +2,12 @@
 
 **Feature**: 028 Feedback Mechanism | **Type**: File-format contract
 
-Defines the on-disk representation of the feedback store under `.specify/memory/feedback/`. Format mirrors the memory-as-files store (`memory-utils.py`): Markdown files with frontmatter plus one `index.json`.
+Defines the on-disk representation of the feedback store under `.specify/feedback/`. Format mirrors the memory-as-files store (`memory-utils.py`): Markdown files with frontmatter plus one `index.json`.
 
 ## Layout
 
 ```
-.specify/memory/feedback/
+.specify/feedback/
   <created-ts>-<unit-slug>.md    # one file per recorded run
   index.json                     # store metadata + entry mirror
   .gitkeep                       # already present

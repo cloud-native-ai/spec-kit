@@ -2,7 +2,7 @@
 
 **Requirement ID**: 032
 **Requirement Key**: 032-dogfooding-practice
-**Related Feature**: 036 Dogfooding Practice (from .specify/memory/features.md)
+**Related Feature**: 036 Dogfooding Practice (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/032-dogfooding-practice/`（修订版：零新机器）
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/dogfooding-artifacts.md (C-1…C-7), quickstart.md
 
@@ -32,7 +32,7 @@
 
 ## Path Conventions
 
-Single project：仓库根下 `templates/`、`tests/`、`docs/`；镜像 `.specify/templates/`；治理文本 `.specify/memory/constitution.md`。
+Single project：仓库根下 `templates/`、`tests/`、`docs/`；镜像 `.specify/templates/`；治理文本 `.specify/constitution.md`。
 
 ---
 
@@ -41,7 +41,7 @@ Single project：仓库根下 `templates/`、`tests/`、`docs/`；镜像 `.speci
 **Purpose**: 基线与不变性快照（供 SC-004 比对）
 
 - [X] T001 运行全量 `pytest`，通过/失败计数与失败清单记入 .specify/specs/032-dogfooding-practice/verification.md 的 `baseline=` 行
-- [X] T002 [P] 记录"无新机器"基线快照到 verification.md：`feedback-utils.py` 的 `--action` choices 集合、`templates/commands/` 文件清单与哈希、`.specify/memory/` 目录布局（C-4 比对基准）
+- [X] T002 [P] 记录"无新机器"基线快照到 verification.md：`feedback-utils.py` 的 `--action` choices 集合、`templates/commands/` 文件清单与哈希、`.specify/` 目录布局（C-4 比对基准）
 
 ---
 
@@ -67,7 +67,7 @@ Single project：仓库根下 `templates/`、`tests/`、`docs/`；镜像 `.speci
 
 ### Implementation for User Story 1
 
-- [X] T004 [US1] 在 .specify/memory/constitution.md 新增 `### XI. Dogfooding (Self-Application)`：核心理念（开发者与使用者紧密联系 → 顺畅"使用→反馈→迭代"循环）、Loop A/Loop B 指认（既有 Feedback 机制、任务记录等）、框架自用 MUST、偏离 MUST 留档（`.specify/specs/<key>/` 或 `.specify/memory/`）、对下游建议性且 MUST NOT 新增门禁/机制；更新 Sync Impact Report 并 MINOR 升版（1.5.0.1 → 1.6.0）
+- [X] T004 [US1] 在 .specify/constitution.md 新增 `### XI. Dogfooding (Self-Application)`：核心理念（开发者与使用者紧密联系 → 顺畅"使用→反馈→迭代"循环）、Loop A/Loop B 指认（既有 Feedback 机制、任务记录等）、框架自用 MUST、偏离 MUST 留档（`.specify/specs/<key>/` 或 `.specify/`）、对下游建议性且 MUST NOT 新增门禁/机制；更新 Sync Impact Report 并 MINOR 升版（1.5.0.1 → 1.6.0）
 - [X] T005 [US1] Dogfood 自身：按 quickstart 场景 1 步骤 1 用既有 `feedback-utils.py --action record` 记录本特性开发中的一条真实摩擦点（feature 键 032-dogfooding-practice）
 
 ### Manual Verification for User Story 1
@@ -109,7 +109,7 @@ Single project：仓库根下 `templates/`、`tests/`、`docs/`；镜像 `.speci
 
 ### Tests for User Story 3 (MANDATORY) ⚠️
 
-- [X] T011 [US3] 在 tests/contract/test_dogfooding_practice.py 追加 C-2 Loop B 断言（五项能力映射齐全、四项反误区齐全、分阶段与场景裁剪存在、项目无关）与 C-4（无新机器：feedback-utils choices 集合不变、templates/commands/ 相对 T002 快照零 Dogfooding 新增、.specify/memory/ 布局不变）断言，先失败
+- [X] T011 [US3] 在 tests/contract/test_dogfooding_practice.py 追加 C-2 Loop B 断言（五项能力映射齐全、四项反误区齐全、分阶段与场景裁剪存在、项目无关）与 C-4（无新机器：feedback-utils choices 集合不变、templates/commands/ 相对 T002 快照零 Dogfooding 新增、.specify/ 布局不变）断言，先失败
 
 ### Implementation for User Story 3
 

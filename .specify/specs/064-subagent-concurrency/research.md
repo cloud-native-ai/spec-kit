@@ -105,7 +105,7 @@
 
 ## 7. R7 — 运行时记录与镜像只集成一次
 
-**Decision**: 每条线把运行时记录写在自身 worktree 内（既有引擎路径），但**提交纪律**只允许阶段产物路径；集成者用 `archive-runtime` 动作把 `.specify/memory/{feedback,session,knowledge}/` 与 exec-quant/run-determination 记录复制到集成侧归档目录（冲突时保留双方并以 `<name>.<line_id>.<n>` 命名、`conflict=true` 标记），再一次性提交；`sync-mirrors.py` 与 `regen-command-copies.py` 只在集成过程执行一次。
+**Decision**: 每条线把运行时记录写在自身 worktree 内（既有引擎路径），但**提交纪律**只允许阶段产物路径；集成者用 `archive-runtime` 动作把 `.specify/{feedback,session,knowledge}/` 与 exec-quant/run-determination 记录复制到集成侧归档目录（冲突时保留双方并以 `<name>.<line_id>.<n>` 命名、`conflict=true` 标记），再一次性提交；`sync-mirrors.py` 与 `regen-command-copies.py` 只在集成过程执行一次。
 
 **Rationale**: 与现有引擎的写路径零冲突；归档动作输出 JSON 清单，可被测试与收尾汇总消费。冲突保留双方满足 Edge Case「不得静默覆盖任一方」。
 

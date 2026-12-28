@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md`，16 项；初步自评，同作者门委派复核结果见下文 Re-check 记录）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md`，16 项；初步自评，同作者门委派复核结果见下文 Re-check 记录）:
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -38,7 +38,7 @@
 | VIII | Code as the Single Source of Truth | ✅ Pass | Phase 0 事实全部实测自源码/引擎（副本目录、镜像对、probe 行形态、--unit 行为），dated record 落 notes/ 与 quickstart |
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | 零新增运行时/服务/依赖/常驻进程（C-8）；改写由执行命令的 agent 完成；最简制品形态（薄模板 + 单技能） |
 | X | Documentation Naming & Location Conventions | ✅ Pass | `docs/reference/commands/humanize.md` 小写落惯例路径；`SKILL.md` 工具强制名保留；无保留名占用 |
-| XI | Dogfooding (Self-Application) | ✅ Pass | 两顶帽子已命名：框架制品编辑全落源侧（`templates/`、`skills/`、`shared/`、`tests/`、`docs/`），镜像随 sync 落位；`.specify/memory/features*.md` 属项目运行态记录（非框架镜像，直接编辑是注册义务而非镜像手改）；本特性即用 SDD 流程开发自身能力（Dogfooding 本体） |
+| XI | Dogfooding (Self-Application) | ✅ Pass | 两顶帽子已命名：框架制品编辑全落源侧（`templates/`、`skills/`、`shared/`、`tests/`、`docs/`），镜像随 sync 落位；`.specify/features*.md` 属项目运行态记录（非框架镜像，直接编辑是注册义务而非镜像手改）；本特性即用 SDD 流程开发自身能力（Dogfooding 本体） |
 | XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 regen/sync/probe-utils/run-tests/clause_extract 既有引擎；无新工具、无新脚本引擎（E8 差异脚本是测试资产非运行时） |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Reliable Delivery 维度（agent 产出对人类读者可读可交付）；引用 better-harness 锚定，不另立目标模型 |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 字面量单一落点：[[STR-001..004]] 在契约/数据模型中以引用出现（2026-10-19 复核删除了 C-25/C-29 与 data-model E4 的枚举复制）；命令引用技能零工作流复述（C-2）；计数取程序输出不复写（quickstart S5；C-7/S7 的 48/73 口径取程序派生） |
@@ -83,14 +83,14 @@
 
 ```text
 templates/commands/                   # 新增 humanize.md（薄命令模板源，Simple 分类）
-skills/external/humanize/             # 新增 SKILL.md（external 执行技能，唯一执行流承载者）
+skills/external/humanize-conclusion/             # 新增 SKILL.md（external 执行技能，唯一执行流承载者）
 shared/definitions/                   # 增强 probe-definitions.md（skill 侧一单元行 + 一绑定行；命令侧零单元）
 docs/reference/commands/              # 新增 humanize.md（逐命令参考文档）
 .specify/specs/027-feedback-mechanism/contracts/  # 增强 command-classification.md（humanize=Simple 行 + Result 计数）
 tests/contract/                       # 新增 test_humanize_command_surface.py；更新两个下游钉扎测试（分类、技能可见性）
 tests/fixtures/humanize/              # 新增：评估语料 + rubric.md + 确定性差异脚本（E8，随实现落盘）
 .claude/commands/ 等 4 个副本目录      # 生成面：regen-command-copies.py 产出（禁手改）
-.specify/skills/humanize/             # 镜像：skills/external 平铺对
+.specify/skills/humanize-conclusion/             # 镜像：skills/external 平铺对
 .specify/shared/definitions/          # 镜像：shared 对（probe-definitions）
 ```
 
@@ -98,12 +98,12 @@ tests/fixtures/humanize/              # 新增：评估语料 + rubric.md + 确�
 
 ### Mirror Obligations *(mandatory)*
 
-同步引擎：`scripts/python/sync-mirrors.py`（MIRROR_PAIRS 实测：skills/external 平铺、skills/internal 嵌套、agents、scripts、shared、templates-排除 commands 六对形态）。**基线漂移（2026-10-19 实测）**：`sync-mirrors --check` 报 209 条既有 DIFF；其中 `shared/definitions/probe-definitions.md`（第 181 行）是本特性**触碰对**——对已漂移的触碰对，「零 NEW drift」没有判别力，判据取特性限定同步后**绝对字节一致**；其余不触碰对取零 NEW drift（相对）。全量留痕 `notes/baseline-mirror-check.txt`。`docs/`、`tests/`、`.specify/memory/`、`.specify/specs/` 不在 MIRROR_PAIRS，无镜像义务（直接落位）。
+同步引擎：`scripts/python/sync-mirrors.py`（MIRROR_PAIRS 实测：skills/external 平铺、skills/internal 嵌套、agents、scripts、shared、templates-排除 commands 六对形态）。**基线漂移（2026-10-19 实测）**：`sync-mirrors --check` 报 209 条既有 DIFF；其中 `shared/definitions/probe-definitions.md`（第 181 行）是本特性**触碰对**——对已漂移的触碰对，「零 NEW drift」没有判别力，判据取特性限定同步后**绝对字节一致**；其余不触碰对取零 NEW drift（相对）。全量留痕 `notes/baseline-mirror-check.txt`。`docs/`、`tests/`、`.specify/`、`.specify/specs/` 不在 MIRROR_PAIRS，无镜像义务（直接落位）。
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
 | `templates/commands/humanize.md`（新增） | `.claude/commands/speckit.humanize.md`；`.github/prompts/speckit.humanize.prompt.md`；`.opencode/command/speckit.humanize.md`；`.qoder/commands/speckit.humanize.md` — per-tool copies via regen-command-copies.py；NO `templates/commands/` mirror（retired） | 相对 `notes/baseline-regen-check.txt`：新副本落位且与模板一致，其余副本零变化（「no NEW drift」判据；复跑 `--check` 实测，不预写退出码） |
-| `skills/external/humanize-conclusion/SKILL.md`（新增） | `.specify/skills/humanize/SKILL.md`（平铺对，新增） | 特性限定同步后**绝对字节一致**（新对无既有漂移可作相对基线） |
+| `skills/external/humanize-conclusion/SKILL.md`（新增） | `.specify/skills/humanize-conclusion/SKILL.md`（平铺对，新增） | 特性限定同步后**绝对字节一致**（新对无既有漂移可作相对基线） |
 | `shared/definitions/probe-definitions.md`（增强） | `.specify/shared/definitions/probe-definitions.md`（shared 对；基线**已漂移**，见第 181 行） | 特性限定同步（`--only shared/definitions/probe-definitions.md`）后**绝对字节一致**；同步不拖入其他对 |
 | `tests/contract/test_humanize_command_surface.py`（新增）及两个下游钉扎测试（更新） | 无镜像（tests/ 不在 MIRROR_PAIRS） | pytest 直跑；分类测试与可见性测试必须绿（C-9） |
 | 技能体的编译 `## Wrap-up` 面 | 由 probe-utils compile-embeds 维护（`skill:humanize` 一个单元注册后编译）；命令侧 Simple，无编译面 | C-7 固定次序；相对 quickstart S3 判据（73/73 既有旧指纹漂移先于本规格；新单元落位带当前指纹；`--unit` 不限定范围已实测） |
@@ -120,7 +120,7 @@ tests/fixtures/humanize/              # 新增：评估语料 + rubric.md + 确�
 无独立 research.md——发现内联（全内部证据，2026-10-19 勘探实测；代码面勘察由 Explore 子代理执行、回报无异常，引擎行为由本 plan 直接实跑复测）：
 
 - **命令模板先例形态**：sanitize.md（frontmatter 仅 `description`+`short-description`，`## Delegation` 节承载技能/输入/产出三行）与 derive.md（frontmatter 另含 `handoffs:`）两型并存；humanize 取 sanitize 型（无脚手架前置脚本需求，无 `scripts:` 块）。裁决记录 D-1。
-- **技能面与镜像**：`skills/external/` 13 目录平铺镜像到 `.specify/skills/<name>/`（host 发现面）；internal 37 目录嵌套（路径引用面）。humanize 为通用内容能力 → external（clarify 裁决，词汇表判据复核维持）。frontmatter `skill_id: <SKILL:.specify/skills/humanize/SKILL.md>`。裁决记录 D-2。
+- **技能面与镜像**：`skills/external/` 13 目录平铺镜像到 `.specify/skills/<name>/`（host 发现面）；internal 37 目录嵌套（路径引用面）。humanize 为通用内容能力 → external（clarify 裁决，词汇表判据复核维持）。frontmatter `skill_id: <SKILL:.specify/skills/humanize-conclusion/SKILL.md>`。裁决记录 D-2。
 - **命令分类（纠正级发现）**：`.specify/specs/027-feedback-mechanism/contracts/command-classification.md` 的规则是机械判据——Complex 当且仅当 (a) 调用脚本/CLI、(b) 产出被下游流程消费的制品、(c) 消费上游流程制品；humanize 三条都不命中 → **Simple**。Simple 命令 MUST NOT 携带反馈步/`## Wrap-up`（实测：agents/constitution/feature 三个 Simple 模板无 Wrap-up、无 probe 命令单元）。因此本特性只在技能侧注册一个单元；两处下游钉扎测试须随之更新并转绿（见下条）。
 - **副本生成引擎**：`regen-command-copies.py` 委派 `generate_commands`（`src/specify_cli/__init__.py`），仅对既有副本目录生成（实测 4 个：`.claude/commands`、`.github/prompts`、`.opencode/command`、`.qoder/commands`）；命名 `speckit.<name>.md`（copilot `.prompt.md`）；`--check` 模式存在且当前零漂移。裁决记录 D-3（副本目录集以实测为准，不预设不存在的工具目录）。
 - **probe 注册面**：技能单元行 `skill-<name>-wrapup | skill-wrapup | skill:<name> | wrap-up` + `h-docs-sync-eval @point:wrap-up` 绑定行（技能 wrap-up 注册行程序实测 48 条——两项既有技能有编译面无注册行，属既有状态；humanize 按同型注册 `skill-humanize-wrapup`）。命令侧因 Simple 分类不注册单元（编译单元 73 = 23 命令 + 50 技能，实测）。编译次序 注册 → compile → regen → sync。`compile-embeds --check` 当前 73/73 旧指纹可再生漂移（先于本规格），`--unit` 实测不限定范围——Verify 取相对判据（纠正级处置，quickstart S3 披露）。
@@ -156,4 +156,4 @@ Phase 0 预期 vs 实际（round 1 记录，dated record——repair round 1 传
 **Repair round 1 addendum（2026-10-19）**：本轮按 analyze 门（HIGH=2）修复简报向 plan 与 Phase 1 产物传播裁定（新增 C-35；H-01/H-02/B-01/U-01..07/F-01..04/L-01..03 落位）。同作者条件声明（mixed set）：本轮新增/修改内容为本执行者所写，既有产物主体先于本会话（五个前序派发作者）——按 gate 的 mixed-set 规则，委派一名 fresh-context 只读评分者对 16 行宪法检查与本轮传播一致性独立复核；briefed premises 全部先经程序派生（`clause_extract` 合计 35 = 10+14+11、`clause_blocks` FR 覆盖 29/29 missing NONE、`validate-requirements.py` exit 0、技能 wrap-up 注册行 48、编译单元 73 = 23 命令 + 50 技能）。
 
 - **复核结果**：16/16 行 confirm（IV 维持 Partial 依 VII 门正当化），0 项翻盘；FR-029/FR-018/FR-013/FR-021/FR-008 五条传播链（C-35/E4/E7/E8/S8/feature-ref、C-1+C-28、C-22、C-30/C-31、C-17+C-33）一致性确认；计数与基线前提复验全部成立。
-- **4 项发现的处置**：① plan「Phase 0 预期 vs 实际」行的 round-1 计数（28/28）未标轮次——按 One-Source-Of-Truth 的 dated-record 类补「round 1 记录」标记并指向现行计数（纠正级，就地完成）；② C-22 复述 FR-023 的分段语言规则但引用组缺 FR-023——引用组与溯源行补 FR-023，feature-ref FR-023 行同步列 C-22（纠正级，就地完成）；③ `.specify/memory/features.md` 062 行仍记 round-1 计数（34 条款/FR 28/SC 10/27 规则）——注册表编辑按修复简报 G-01 属 tasks 修复轮范围，本轮不越范围，作为上送披露由下一轮处理；④ `account-clause-coverage.py` 仅匹配 ASCII 括号引用组（本契约集用全角括号，13/29 不命中）——既有工具/书写惯例分歧，未产生虚假声明（门的覆盖核径为 `clause_blocks` 正文扫描），非本轮修复面，留作观察披露。降级率：4 项中 2 项纠正级就地关闭、2 项披露上送，0 项裁定级阻断、0 项驳回。
+- **4 项发现的处置**：① plan「Phase 0 预期 vs 实际」行的 round-1 计数（28/28）未标轮次——按 One-Source-Of-Truth 的 dated-record 类补「round 1 记录」标记并指向现行计数（纠正级，就地完成）；② C-22 复述 FR-023 的分段语言规则但引用组缺 FR-023——引用组与溯源行补 FR-023，feature-ref FR-023 行同步列 C-22（纠正级，就地完成）；③ `.specify/features.md` 062 行仍记 round-1 计数（34 条款/FR 28/SC 10/27 规则）——注册表编辑按修复简报 G-01 属 tasks 修复轮范围，本轮不越范围，作为上送披露由下一轮处理；④ `account-clause-coverage.py` 仅匹配 ASCII 括号引用组（本契约集用全角括号，13/29 不命中）——既有工具/书写惯例分歧，未产生虚假声明（门的覆盖核径为 `clause_blocks` 正文扫描），非本轮修复面，留作观察披露。降级率：4 项中 2 项纠正级就地关闭、2 项披露上送，0 项裁定级阻断、0 项驳回。

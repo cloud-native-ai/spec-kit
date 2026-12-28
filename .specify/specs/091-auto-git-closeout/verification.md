@@ -215,7 +215,7 @@ Comparison command (GATE-1's own form):
   reference. It does not touch any `final`-path criterion (SC-001's four models are all proven under
   `commit+merge+push`), and it is recorded here so the next reader does not discover it by running the probe.
 - **R-16 (parent ownership of the receipt home) — measured this slice.** `scripts/python/record-retention.py:32`
-  reads `RETENTION_REL = ".specify/memory/retention"`, so the parent is owned by the retention engine and the
+  reads `RETENTION_REL = ".specify/retention"`, so the parent is owned by the retention engine and the
   receipt directory `closeout/` is a sibling of its existing `receipts/` and `plans/`, creating no new top-level
   store (A-G1 unchanged). Evidence: `tasks.md` § Premises row "Receipt holding root".
 - **R-17 (two `green-cross-phase`) — asserted, not zero.** See DoD-2; both are disclosed with their reasons in

@@ -11,7 +11,7 @@ Refactor the `/speckit.tools` command from a discovery-first model (where the sy
 
 **Language/Version**: Python >=3.8 (per `pyproject.toml`), Bash scripts for automation  
 **Primary Dependencies**: Typer (CLI), Rich (rendering), existing Bash/Python script infrastructure  
-**Storage**: `.specify/memory/tools/<tool-name>.md` — structured markdown files (existing pattern)  
+**Storage**: `.specify/tools/<tool-name>.md` — structured markdown files (existing pattern)  
 **Testing**: pytest with markers `contract`, `integration`, `unit` (existing infrastructure)  
 **Target Platform**: Linux/macOS/Windows CLI environments, AI chat instruction context  
 **Project Type**: Single — CLI toolkit with templates, scripts, and prompt templates  
@@ -23,7 +23,7 @@ Refactor the `/speckit.tools` command from a discovery-first model (where the sy
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -69,10 +69,10 @@ scripts/bash/
 ├── create-new-tools.sh               # Refactor: definition-first flow
 └── refresh-tools.sh                  # Refactor: discovery as draft assistant
 
-.specify/memory/tools/                # Tool definition records (existing directory)
+.specify/tools/                # Tool definition records (existing directory)
 ```
 
-**Structure Decision**: Extends the existing CLI toolkit structure. No new top-level directories. Changes are concentrated in `templates/` (command template + 3 tool record templates) and `scripts/bash/` (2 scripts). The `.specify/memory/tools/` storage location is unchanged.
+**Structure Decision**: Extends the existing CLI toolkit structure. No new top-level directories. Changes are concentrated in `templates/` (command template + 3 tool record templates) and `scripts/bash/` (2 scripts). The `.specify/tools/` storage location is unchanged.
 
 ## Complexity Tracking
 

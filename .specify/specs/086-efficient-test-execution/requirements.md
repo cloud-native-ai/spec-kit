@@ -35,7 +35,7 @@
 | 并行相对串行的唯一新增失败名 | `tests/contract/test_sdd_loop_driver_skill.py::test_c22_watch_target_hook_selftest` | `comm -13` 差集；该自测在并行负载下超过 60 s 超时，串行约 28 s |
 | 并行相对串行的修复项 | 无 | `comm -23` 差集为空 |
 | 上游 `run-tests.sh` / `pyproject.toml` | 无 xdist，无 dev 依赖组 | 文件内容 |
-| 已登记但未采用的提速建议 | xdist / `-n auto` / slow marker / 会话缓存 / 去 sleep / 进程内直调 | `.specify/memory/todo/20261030-suite-speed-optimizations.md`（parked） |
+| 已登记但未采用的提速建议 | xdist / `-n auto` / slow marker / 会话缓存 / 去 sleep / 进程内直调 | `.specify/todo/20261030-suite-speed-optimizations.md`（parked） |
 | 067 RC-03 | 串行是默认且始终可跑路径；xdist 准入但未采用 | `.specify/specs/067-loop-efficiency-hardening/contracts/runner-contract.md` |
 | 运行时 Python 下限 | `>=3.8`（`pyproject.toml`） | 下游项目可能只有 3.8 解释器 |
 
@@ -254,7 +254,7 @@
 | MUST-include 候选清单 | `skills/internal/manage-constitution/SKILL.md` | 增加一条 |
 | 临时 Goal/Team、阶段 agent、并发、checkpoint | `.specify/specs/085-sdd-temporary-goal-team/{requirements.md,plan.md,contracts/}` | 只使用与保留；不修改、不删除、不重写 |
 | 测试并行安全的具体修法 | 各测试文件自身 | 本特性只在差集证明有需要时修改，且不改变其断言所证明的命题 |
-| 历史记录 | `.specify/state/`、`.specify/memory/evidence/`、已日期化的 review/feedback 条目、085 全部记录 | 只读；不改写 |
+| 历史记录 | `.specify/state/`、`.specify/evidence/`、已日期化的 review/feedback 条目、085 全部记录 | 只读；不改写 |
 
 ## Runtime Stack & Dependency Ownership
 
@@ -281,7 +281,7 @@
 - **A9（基线时点）**：U0 记录的串行/并行对照是方向性与差距证据；收口槽位的比较基线取实现起点那一刻的 SDD 基线槽位失败名，而不是 U0 的名单（两次之间可能已有变化）。
 - **A10（085 保留的读法）**：保留义务是"不改 085 面"，不是"不用 085 面"。本特性运行必须**使用**这些机制（否则 085 SC-010 无证据），但不得修改其定义、契约、checkpoint 记录或历史。
 - **A11（自应用例外）**：本仓开发自身的运行按完整链执行（含 checklist / analyze / review），不因并行默认而跳过质量阶段。
-- **A12（不改写历史）**：`.specify/state/`、`.specify/memory/evidence/`、已日期化的 review/feedback 条目与 085 全部记录都是只读输入；只更新存活引用与存活定义。
+- **A12（不改写历史）**：`.specify/state/`、`.specify/evidence/`、已日期化的 review/feedback 条目与 085 全部记录都是只读输入；只更新存活引用与存活定义。
 - **A13（默认并发的工作进程与调度策略）**：初始策略为 `-n auto`（逻辑 CPU 数）配合 `--dist load`；优先级与嵌套规则见 FR-003–FR-005。不预先引入进程数上限，也不预先改用 `loadfile`：只有同口径实测显示 `auto`/`load` 产生新的失败名或显著资源争用时，才允许在证据中具名调整（cap 或调度模式），并按 FR-010 处置新增失败；调整不得以"更稳"为名静默缩小并行。plan 与 implement 的实测记录 MUST 写明解释器、xdist 版本、逻辑 CPU 数与所选调度模式。
 - **A14（watch-target 串行例外的优先形态）**：优先为该测试声明**具名、可枚举**的串行标记，并由运行器在并行运行中排除、在串行段补跑，最终仍只写出一份完整的 `--names-out` 失败名清单与单一退出码；标记集合 MUST 可按名称枚举并记录大小。仅当该形态无法保真清单或退出码时，才允许退到**测试级**超时上调，且 MUST 附带串行/并行耗时实测与"不削弱其他测试超时"的说明。禁止 skip/xfail、禁止静默全局串行、禁止靠重跑碰运气（FR-010–FR-012）。
 - **A15（并行引擎的解释器边界）**：`pytest-xdist` 仅作为开发侧依赖，其版本标记按解释器划定（xdist 3.x 需要 Python >= 3.9）；当前实测组合为 Python 3.14.6 + pytest 9.2.0 + xdist 3.8.0（`.venv`），执行时把 `pytest --version` / `pip show pytest-xdist` 原文记入 `test-evidence/`。Python 3.8 下游拿不到 xdist 属正常路径，由 FR-006 承接；CLI 运行时依赖集合不变。

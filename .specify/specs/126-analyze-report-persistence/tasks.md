@@ -22,7 +22,7 @@
 - DoD-5: 框架源经 `sync-mirrors.py` / `regen-command-copies.py` / `specify init` 分发，镜像 byte-identical、per-tool 副本同步，fresh init 收到 owner 页/检查器/技能/模板
 - DoD-6: 范围闭合（比较单元 = `git diff --name-only 3152eaa21..HEAD` ∪ 未忽略工作树变更；变更集 ⊆ 允许差异集 = `plan.md` § Expected Artifact Set 具名成员（守卫字面钉）∪ `.specify/specs/126-analyze-report-persistence/` 路径族 ∪ Wrap-up 记账记录族（`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/`、`.specify/session/`）∪ 本线 observer 实例路径（`.qoder/agents/sdd-observer-126-*`、`.specify/agents/instances/sdd-observer-126-*`）（C-33，含 `tasks.md`/`checklists/**`/`checkpoints/**` 与证据落点）；`efficiency-model.md` 预算规则与既有 spec 目录零改动；不采纳 segmented-run 每阶段边界全量基线回归），registry 两载体同步，`verification.md` 逐 SC 证据收口
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

@@ -32,7 +32,7 @@ Dogfooding（吃自己的狗粮）的核心在于**工具开发者与使用者�
 **Acceptance Scenarios**:
 
 1. **Given** 治理原则已含 Dogfooding 条款, **When** 维护者启动新框架功能, **Then** 该功能经框架自身工作流推进，产物留存于规格目录。
-2. **Given** 维护者真实使用框架遇到摩擦点, **When** 经既有 Feedback 机制记录, **Then** 条目落盘 `.specify/memory/feedback/` 且计入既有阈值提示循环。
+2. **Given** 维护者真实使用框架遇到摩擦点, **When** 经既有 Feedback 机制记录, **Then** 条目落盘 `.specify/feedback/` 且计入既有阈值提示循环。
 3. **Given** 某功能确需绕过自用工作流, **When** 例外发生, **Then** 偏离原因被留档（spec 目录或 memory 治理文档）。
 
 ---
@@ -105,7 +105,7 @@ Dogfooding（吃自己的狗粮）的核心在于**工具开发者与使用者�
 - **SC-001 Source**: 框架仓库规格目录审计 + memory 偏离记录；按发布周期核对。
 - **SC-002 Source**: 初始化/刷新产物抽检 + 刷新前后差异比对；每次框架发布回归时执行。
 - **SC-003 Source**: quickstart.md 演练脚本步骤的手工执行记录（verification.md）。
-- **SC-004 Source**: 实现前后 `feedback-utils.py --help` 动作清单、命令模板 diff、`.specify/memory/` 目录布局比对（verification.md 记录）。
+- **SC-004 Source**: 实现前后 `feedback-utils.py --help` 动作清单、命令模板 diff、`.specify/` 目录布局比对（verification.md 记录）。
 
 ## Assumptions
 

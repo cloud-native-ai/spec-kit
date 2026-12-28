@@ -16,7 +16,7 @@
 - DoD-2: Contract rules in `contracts/search-todo-cli.md` are covered by automated tests and passing.
 - DoD-3: Tests were written before implementation tasks within each user story phase.
 - DoD-4: User Story 1, User Story 2, and User Story 3 can each be verified independently using their independent test criteria.
-- DoD-5: Feature tracking updated in `.specify/memory/features.md` and `.specify/memory/features/025.md` with task-breakdown notes.
+- DoD-5: Feature tracking updated in `.specify/features.md` and `.specify/features/025-todo-command.md` with task-breakdown notes.
 - DoD-6: Documentation and quickstart references reflect final command behavior.
 
 **DoD Status**: green
@@ -141,8 +141,8 @@
 - [X] T049 Update command documentation to include `/speckit.todo` behavior in `docs/tutorials/quickstart.md`
 - [X] T050 [P] Add command-focused documentation page in `docs/reference/commands/todo.md`
 - [X] T051 [P] Add/refresh quickstart verification notes for todo workflow in `docs/tutorials/quickstart.md`
-- [X] T052 Update feature detail notes after task breakdown in `.specify/memory/features/025.md`
-- [X] T053 Update feature index status/date for feature 025 in `.specify/memory/features.md`
+- [X] T052 Update feature detail notes after task breakdown in `.specify/features/025-todo-command.md`
+- [X] T053 Update feature index status/date for feature 025 in `.specify/features.md`
 - [X] T054 Run targeted test commands for todo contract/integration suites and record results in `.specify/specs/020-speckit-todo-command/verification.md`
 - [X] T055 Re-run consistency review and record deferred items (if any) in `.specify/specs/020-speckit-todo-command/verification.md`
 

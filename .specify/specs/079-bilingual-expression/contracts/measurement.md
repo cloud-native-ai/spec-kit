@@ -29,4 +29,4 @@
 
 ## 登记面
 
-- **C-008** 本特性产出的 durable identifier（T-013…T-016 决策张力记录、四份契约的 C- 条款号：owner-document C-001…C-009 / checker C-001…C-012 / distribution C-001…C-006 / measurement C-001…C-008）MUST 在 plan 阶段首次 coin 时登记 `.specify/memory/register.md`（指针形态：编号 → 一行含义 → 权威路径 → 状态）。(FR-017, FR-018)
+- **C-008** 本特性产出的 durable identifier（T-013…T-016 决策张力记录、四份契约的 C- 条款号：owner-document C-001…C-009 / checker C-001…C-012 / distribution C-001…C-006 / measurement C-001…C-008）MUST 在 plan 阶段首次 coin 时登记 `.specify/register.md`（指针形态：编号 → 一行含义 → 权威路径 → 状态）。(FR-017, FR-018)

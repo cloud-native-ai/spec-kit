@@ -1,8 +1,8 @@
 # Feature Reference: 044-reduce-confirmation-flows
 
 **Bound Feature**: 046 — Confirmation Gate Governance
-**Feature Detail**: `.specify/memory/features/046.md`
-**Feature Index Row**: `.specify/memory/features.md`(Status 由本计划推进 Draft → Planned)
+**Feature Detail**: `.specify/features/046-confirmation-gate-governance.md`
+**Feature Index Row**: `.specify/features.md`(Status 由本计划推进 Draft → Planned)
 
 ## 绑定裁定
 

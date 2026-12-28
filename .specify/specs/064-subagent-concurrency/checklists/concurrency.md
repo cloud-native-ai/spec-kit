@@ -85,8 +85,8 @@
   - **Gate**: 纠正类——把 "holder closed" 限定为"显式放弃后的 closed"，或删除该触发条件。
 
 - [ ] CHK013 — line 本地运行时记录集合是否闭合且无歧义，并与集成归档的单一枚举一致（FR-022 的"等"是否已收敛）？ [Clarity/Completeness, Req §FR-022, FR-023]
-  - **Verdict**: FAIL — FR-022 用"feedback/session/exec-quant 等"开放列举；E8 把运行时记录集合封闭为四条路径并声明"唯一枚举"，但仓库还存在 `.specify/memory/evidence/`、`.specify/history/`、`.specify/memory/trigger/` 等运行时存储；两者至少有一处需要收口。
-  - **Evidence**: `requirements.md:214`（FR-022）；`data-model.md:250-257`（Runtime-record path set），`:264`（V-AR-4）；`contracts/workspace-isolation.md:24`（WI-09）；本工作树 `.specify/memory/evidence/`、`.specify/history/`、`.specify/memory/trigger/` 均存在。
+  - **Verdict**: FAIL — FR-022 用"feedback/session/exec-quant 等"开放列举；E8 把运行时记录集合封闭为四条路径并声明"唯一枚举"，但仓库还存在 `.specify/evidence/`、`.specify/history/`、`.specify/trigger/` 等运行时存储；两者至少有一处需要收口。
+  - **Evidence**: `requirements.md:214`（FR-022）；`data-model.md:250-257`（Runtime-record path set），`:264`（V-AR-4）；`contracts/workspace-isolation.md:24`（WI-09）；本工作树 `.specify/evidence/`、`.specify/history/`、`.specify/trigger/` 均存在。
   - **Gate**: 裁定类——在 requirements 层闭合集合，或明确排除其他存储并给出理由。
 
 - [ ] CHK014 — FR-024（镜像/命令副本每批一次）与 FR-026（逐线"更新 Registry/镜像"）的矛盾是否已在 requirement 文本中消除，而不只是由 WI-14 单点改写？ [Consistency/Conflict, Req §FR-024, FR-026]

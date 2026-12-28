@@ -33,17 +33,17 @@
 
 - C-5.1 `--action cleanup --package <zip路径|latest>`:将该包实际收录的条目从活跃库删除(条目文件 + index 镜像行),`--dry-run` 仅列清单。
 - C-5.2 删除前 MUST 校验目标 zip 存在且 MANIFEST 可读;条目不在包内则不删。
-- C-5.3 MUST 追加清理记录到 `.specify/memory/feedback/cleanup-log.md`(时间、包路径、逐条目 id)。
+- C-5.3 MUST 追加清理记录到 `.specify/feedback/cleanup-log.md`(时间、包路径、逐条目 id)。
 - C-5.4 清理后 `status` 计数按现存活跃条目重算,不重复触发提示。
 
 ## C-6 `probe-inject`(新动作,模式三后端)
 
-- C-6.1 `--action probe-inject --unit custom:<owner>/<name> [--lifecycle-point wrap-up] --notes-file <描述>`:生成 `.specify/memory/feedback/probes/ext-<slug>.md`,frontmatter 满足 registry C-4;`object_id` 由引擎从 unit 派生(slug 化 + `ext-` 前缀),冲突 → 退出码 2。
+- C-6.1 `--action probe-inject --unit custom:<owner>/<name> [--lifecycle-point wrap-up] --notes-file <描述>`:生成 `.specify/feedback/probes/ext-<slug>.md`,frontmatter 满足 registry C-4;`object_id` 由引擎从 unit 派生(slug 化 + `ext-` 前缀),冲突 → 退出码 2。
 - C-6.2 注入后立即可被 `record`(经 custom unit)与 `list --kind external` 消费。
 
 ## C-7 `map`(新动作,结构图重建)
 
-- C-7.1 `--action map`:整体重建 `.specify/memory/feedback/probe-map.md`(Class→Object 树 + Mermaid 源码块 + 明细表,标注内外类别);不读旧文件、无合并语义。
+- C-7.1 `--action map`:整体重建 `.specify/feedback/probe-map.md`(Class→Object 树 + Mermaid 源码块 + 明细表,标注内外类别);不读旧文件、无合并语义。
 - C-7.2 幂等:同真源两次执行产出逐字节一致(SC-003)。
 
 ## C-8 `migrate-legacy`(一次性迁移)

@@ -305,3 +305,7 @@ ARC 附读（原样抄录，不重算）：`completion_conditions` 四项全真�
 ## 8. Feedback
 
 Please share the contents of this document with the spec-kit framework developers.
+
+## Post-review remediation note (2026-12-28)
+
+The status-migration paragraph above is the review-time record. Commit `aecc54e07` subsequently executed the `Implemented → Ready for Review` transition on both carriers (`.specify/features.md` 065 row and `.specify/features/065-loop-interruption-recovery.md`). `tasks.md` now names the Related Feature status as `Ready for Review` (plan-stage historical value `Planned`).

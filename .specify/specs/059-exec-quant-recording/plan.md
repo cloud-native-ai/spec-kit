@@ -6,13 +6,13 @@
 
 ## Summary
 
-为 Feature 059 新增 scripts 层确定性采集引擎 `exec-quant.py`(actions:`collect` / `list-records` / `score`),经伞形 probe 注册表以 engine handler(`h-exec-quant`,non-blocking,order 15 —— 在 `h-run-determination` 的 10 之后、`h-feedback-record` 的 20 之前)挂既有 wrap-up 点,scope=all,不新增每命令模板面、不新增确认门。每次受测单元执行(与运行判定同单元语义)落一条量化记录到**新设专属 durable 存储** `.specify/memory/exec-quant/`(`records.jsonl` + `scores.jsonl`,append-only、机器可读、引擎自有):agent 程序字段(宿主 CLI 身份/版本/启动参数/cwd)、LLM 详细字段(模型名/context window/effort 自宿主配置面,端点只录白名单候选与可判定连接证据)、质量字段(时长与 token 自同 run 运行判定记录**携带**不重测、错误次数自己枚举声明来源、打分双通道按来源标注)。每个字段或为带 provenance 的值、或为显式 `not_evaluated`([[STR-002]]),零空缺、零臆造;记录体封顶截断;凭据零入库;结构性排除于反馈打包与一切上送(feedback `package` 只读 feedback store,已实测)。本期 Recording Only——分析/报表/聚合口径/打分模型/保留策略全部 Out of Scope。
+为 Feature 059 新增 scripts 层确定性采集引擎 `exec-quant.py`(actions:`collect` / `list-records` / `score`),经伞形 probe 注册表以 engine handler(`h-exec-quant`,non-blocking,order 15 —— 在 `h-run-determination` 的 10 之后、`h-feedback-record` 的 20 之前)挂既有 wrap-up 点,scope=all,不新增每命令模板面、不新增确认门。每次受测单元执行(与运行判定同单元语义)落一条量化记录到**新设专属 durable 存储** `.specify/exec-quant/`(`records.jsonl` + `scores.jsonl`,append-only、机器可读、引擎自有):agent 程序字段(宿主 CLI 身份/版本/启动参数/cwd)、LLM 详细字段(模型名/context window/effort 自宿主配置面,端点只录白名单候选与可判定连接证据)、质量字段(时长与 token 自同 run 运行判定记录**携带**不重测、错误次数自己枚举声明来源、打分双通道按来源标注)。每个字段或为带 provenance 的值、或为显式 `not_evaluated`([[STR-002]]),零空缺、零臆造;记录体封顶截断;凭据零入库;结构性排除于反馈打包与一切上送(feedback `package` 只读 feedback store,已实测)。本期 Recording Only——分析/报表/聚合口径/打分模型/保留策略全部 Out of Scope。
 
 ## Technical Context
 
 **Language/Version**: Python ≥ 3.8(仓库基线;引擎仅用标准库,与相邻引擎 `run-determination.py` / `feedback-utils.py` 同形态)
 **Primary Dependencies**: 无新增。采集依赖宿主工具 `ps` / `/proc` / `ss`(Linux 实测可用)与子进程版本探测;全部缺省降级为显式 `not_evaluated`。
-**Storage**: 新设 `.specify/memory/exec-quant/`(项目 memory 层):`records.jsonl`(append-only,一行一记录)+ `scores.jsonl`(append-only 用户打分,list 时 join)。不入 feedback store、不入 session/knowledge、无上送路径。
+**Storage**: 新设 `.specify/exec-quant/`(项目 memory 层):`records.jsonl`(append-only,一行一记录)+ `scores.jsonl`(append-only 用户打分,list 时 join)。不入 feedback store、不入 session/knowledge、无上送路径。
 **Testing**: pytest,markers `contract` / `integration`;新契约测试 `tests/contract/test_exec_quant_engine.py` + 既有 `test_probe_engine_action_sets.py` 有意扩展(exec-quant 分区)。
 **Target Platform**: Linux 同机实测面(ps -ef、/proc、ss 全可用);非 Linux 宿主按字段降级 not_evaluated(适配缺口不阻塞落库,requirements Edge Cases)。
 **Project Type**: 框架 scripts 层扩展(引擎脚本 + 注册表行 + 编译面再生),非运行时平台。
@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**(rendered from `.specify/memory/constitution.md` v1.13.0,16 principles):
+**Core Principles Compliance**(rendered from `.specify/constitution.md` v1.13.0,16 principles):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -39,7 +39,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | 一只脚本 + 注册表行,复用既有 probe/handler/mirror 先例;零新模板面、零新门;本期明确不做分析/报表/聚合 |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 无新保留名;产物落既有 spec 目录布局(contracts/、data-model.md 等);存储目录 `exec-quant` 小写语义路径 |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 两顶帽子已名:引擎落框架源 `scripts/python/` 经 sync-mirrors 投影;`.specify/` 副本为机器再生副本;本特性自身即为框架吃自狗粮的观测面 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用门已执行:`.specify/memory/tools/` 10 条记录逐一核对(2026-10-16),无一条覆盖「进程/环境遥测采集」能力 → 按 XII 写代码是预期结果;引擎稳定后可评估晋升 Tool(记录于 feature-ref.md) |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用门已执行:`.specify/tools/` 10 条记录逐一核对(2026-10-16),无一条覆盖「进程/环境遥测采集」能力 → 按 XII 写代码是预期结果;引擎稳定后可评估晋升 Tool(记录于 feature-ref.md) |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 服务 Learning Capture 维度;不产判分模型(D5/D9;打分模型 Out of Scope);不援引本原则论证机制存在 |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 行为真源在引擎代码,注册表只载接线(probe-definitions L178 约束);STR-001/STR-002 单锚点引用;携带值标注 dated artifact 不作现行事实(A6) |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | wrap-up 步骤行标签经机械派生(`h-exec-quant` → "Exec Quant",同 "Run Determination" 规则);词形门 `test_wrap_up_wording_gate_safe` 基线绿 |
@@ -79,7 +79,7 @@ skills/{external,internal}/*/SKILL.md   # compile-embeds 再生(49 面,同上)
 docs/reference/skills/probe.md          # 文档核对义务:登记类目变更是否需指针更新(实现期 docs-step 裁定,不盲改)
 ```
 
-**Structure Decision**: 扩展既有 container-image-factory 式框架布局中的 **scripts 切片**:引擎与四个相邻引擎同层(`scripts/python/`),经 scripts 镜像对自动投影;注册行入伞形 probe 注册表(scripts 切片 Class,unit=引擎脚本路径,行为真源在代码);编译面再生全部经既有 compile → regen → sync 固定顺序(test_compile_propagation_order.py 钉住),无新顶层目录(存储目录 `.specify/memory/exec-quant/` 为数据目录而非代码目录)。
+**Structure Decision**: 扩展既有 container-image-factory 式框架布局中的 **scripts 切片**:引擎与四个相邻引擎同层(`scripts/python/`),经 scripts 镜像对自动投影;注册行入伞形 probe 注册表(scripts 切片 Class,unit=引擎脚本路径,行为真源在代码);编译面再生全部经既有 compile → regen → sync 固定顺序(test_compile_propagation_order.py 钉住),无新顶层目录(存储目录 `.specify/exec-quant/` 为数据目录而非代码目录)。
 
 ### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*
 
@@ -105,7 +105,7 @@ No standalone research.md — findings inlined below(全部仓库内部实测,�
 
 **引擎现实核验(与 spec A1–A6 假设逐条对账)**:
 
-1. **run-determination.py**(A1/A6 依赖):actions = `determine/settle/history`(ACTIONS L92);记录 kind 字面量 `speckit.run-determination`、schema_version=1(L88–89);四轴 keys `token_consumption/elapsed/artifact_correctness/satisfaction`(L96);`not_evaluated` 字面确认(L98–100,verdict 封闭集)——STR-002 词形复用成立。`--run-id` **必填**(L1390 InputError),键 = `(unit_id, run_id)`,去重同键 no-op(L1411);unit-id 封闭形 `/speckit.<cmd>` | `skill:<name>` | `custom:<owner>/<name>`(L156–160),unit_type ∈ `command|skill|custom-unit`——A1 单元语义确认。落库经 memory-utils session 适配器 → `.specify/memory/session/`(L150–151, tag=`run-determination`)。
+1. **run-determination.py**(A1/A6 依赖):actions = `determine/settle/history`(ACTIONS L92);记录 kind 字面量 `speckit.run-determination`、schema_version=1(L88–89);四轴 keys `token_consumption/elapsed/artifact_correctness/satisfaction`(L96);`not_evaluated` 字面确认(L98–100,verdict 封闭集)——STR-002 词形复用成立。`--run-id` **必填**(L1390 InputError),键 = `(unit_id, run_id)`,去重同键 no-op(L1411);unit-id 封闭形 `/speckit.<cmd>` | `skill:<name>` | `custom:<owner>/<name>`(L156–160),unit_type ∈ `command|skill|custom-unit`——A1 单元语义确认。落库经 memory-utils session 适配器 → `.specify/session/`(L150–151, tag=`run-determination`)。
 2. **probe-utils.py**(A3 依赖):actions = `probes/map/probe-inject/handlers/compile-embeds`(L1237);注册表路径 `.specify/shared/definitions/probe-definitions.md`(L130);`compile-embeds` 渲染 AUTO-GENERATED `## Wrap-up` 于 `templates/commands/*.md` + `skills/{external,internal}/*/SKILL.md`(L337–355),`scripts/`/`shared/` owner 重写为 `.specify/` 运行时面(L852–859);调用行由 `_render_call_line` 渲染(L874–886):engine kind → `python3 {owner} --action {action} --unit-id "{unit_id}" --unit-type {unit_type}`,标签机械派生 `h-<id>` → Title Case(L860–864)→ `h-exec-quant` 得 "Exec Quant",**渲染器零改动**;fingerprint = handler+binding 的 sha256 前 12 hex(L868–871)。**`_ENGINE_SIBLINGS` 为显式元组**(L620–621:feedback/run-determination/probe/trigger 四引擎)→ 新引擎 union 对账需把它追加进元组(设计 D-12,唯一 probe-utils 代码改动);action 闭包自引擎源码实读(code-first,L632–633):`ACTIONS = (...)` 元组分支仅 name-gated 于 run-determination/trigger-utils 两引擎,其余 sibling 经 argparse `choices=[...]` 正则——新引擎 exec-quant.py 走 choices 路径(D11/契约按此校准)。
 3. **probe-definitions.md**(FR-004 契约):Class 7 列、Object 4 列(unit=引擎脚本路径,L24/L56–59)、Handler 6 列封闭集、HandlerBinding `(handler_id, selector, scope)` 身份三元组,selector 封闭集 `@point:wrap-up` 等,scope 含 `all`;先例行 `h-run-determination | engine | determine | non-blocking | 10 | scripts/python/run-determination.py`(L184)+ `@point:wrap-up | all`(L226)。order 冲突规则:同 lifecycle point 内不得同序(L179–180)→ order 15 可用(10 与 20 之间)。派生视图重建不手抄(L13–14);`--action probes --validate` 校验。
 4. **feedback-utils.py**(A2/FR-011 结构性排除):`package` 动作(L1151–1262)只读 feedback store 状态 → 独立存储对打包**结构性不可见**,零代码即达成 FR-011;红线在 `shared/workflow/feedback-step.md` § Positioning & Red Lines。
@@ -113,7 +113,7 @@ No standalone research.md — findings inlined below(全部仓库内部实测,�
 6. **调用模型确认**:engine handler 编译为**字面命令行**(prompt 执行,非回调);72 面携带 AUTO-GENERATED banner(23 命令 + 49 技能)。
 7. **非回归面**(SC-003):tests/contract 下 probe/handler/feedback/run-determination 族 20 个测试文件 + tests/integration 下 feedback 族 5 个(逐名列于 data-model.md § 非回归基面);基线冻结义务由 tasks 期 T1 承担(049/050/051 先例)。
 8. **实测基线(2026-10-16,本 run 实跑输出)**:wrap-up 面 72 个 / 非空行 431 / 预算 853(余量 422;每面 +1 行 → 约 503,预算内,无需 re-adjudicate);`sync-mirrors --check` exit 0;`regen-command-copies --check` exit 0;`pytest test_wrap_up_line_budget.py test_probe_engine_action_sets.py` 5 passed。
-9. **工具复用门**(Constitution XII):`.specify/memory/tools/` 10 条记录(build-summary-input/derive-utils/evidence-utils/feedback-utils/goal-utils/interview-utils/refresh-tools.sh/sanitize-utils/sync-mirrors/trigger-utils)——无一条覆盖「宿主进程/环境/配置遥测采集」;evidence-utils.py 是证据 lane 归一化引擎,能力不同。**结论:无 Tool 可复用,写代码是预期结果。**
+9. **工具复用门**(Constitution XII):`.specify/tools/` 10 条记录(build-summary-input/derive-utils/evidence-utils/feedback-utils/goal-utils/interview-utils/refresh-tools.sh/sanitize-utils/sync-mirrors/trigger-utils)——无一条覆盖「宿主进程/环境/配置遥测采集」;evidence-utils.py 是证据 lane 归一化引擎,能力不同。**结论:无 Tool 可复用,写代码是预期结果。**
 10. **命名冲突**(A5 复核):全仓无 `exec-quant.py` 文件;`speckit.exec-quant` 字面量仅现于本特性 requirements.md——零冲突,定名锁定维持。
 
 **简报 §3 可行性锚点**(dated record,2026-10-16 同机实测,仅作设计输入非运行时保证):agent 程序信息可全采(ps -ef/版本/启动参数/cwd);LLM 分级可采——env 端点变量均为候选非生效(活跃连接指向 qoder.sh 系网关)、模型名/contextWindow/effort 自 `~/.qoder/settings.json` 可读、未设 effort 生效值不回显(不可直接测得)。设计响应:D6(端点只录候选 origin + 可判定连接证据,不判「生效」)、D7(qoder 配置面适配器,未设 effort → not_evaluated 不推断 CLI 默认)。

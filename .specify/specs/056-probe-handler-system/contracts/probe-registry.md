@@ -13,7 +13,7 @@ stdlib-only 共享引擎（依赖面与 feedback-utils.py 同分布）。承载�
 |--------|------|----------|
 | `probes` | 自 feedback-utils.py 迁入，行为不变 | 注册表查询/校验/对账；`--validate` 与 `--reconcile` 为本 action 的 **flag**（非独立 action，L1986–1992 现状语义保持）；MUST 覆盖新 Class（050 / 运行判定 / 证据 lane）的查询；`--action probes --validate` 计数排除「非实体 probe 目录」节（FR-004） |
 | `map` | 自 feedback-utils.py 迁入，行为不变 | 探测面地图合成（现 compose_probe_map L1416 语义）；纯只读 |
-| `probe-inject` | 自 feedback-utils.py 迁入，行为不变 | 外部 probe 注入（现 L1695–1755 语义）；写面仅 `.specify/memory/feedback/probes/`（零迁移，FR-009） |
+| `probe-inject` | 自 feedback-utils.py 迁入，行为不变 | 外部 probe 注入（现 L1695–1755 语义）；写面仅 `.specify/feedback/probes/`（零迁移，FR-009） |
 | `handlers` | NEW | Handler/Binding 注册表查询：列表 + 按 `--point` / `--scope` / `--kind` / `--mode` 过滤 + `--validate`（FR-012）；纯只读 |
 | `compile-embeds` | NEW | 编译收尾段，契约见 contracts/compile-embeds.md |
 

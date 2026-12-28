@@ -1,4 +1,4 @@
-<!-- merged from 074a-authorized-routing (source: .specify/specs/074a-authorized-routing/checklists/recheck-2026-10-29-implement-start.md) -->
+<!-- merged from 074a-authorized-routing (source: .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/checklists/recheck-2026-10-29-implement-start.md) -->
 
 # Recheck: implementation-readiness checklist items answered by later stages
 

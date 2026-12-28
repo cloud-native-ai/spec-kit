@@ -9,8 +9,8 @@
 | Iteration (Requirements ID) | `012-skill-home-workdir` |
 | Feature ID | `013` |
 | Feature Name | `Skills Command` |
-| Feature Index Row | `.specify/memory/features.md` (Feature 013 row) |
-| Feature Detail | `.specify/memory/features/013.md` |
+| Feature Index Row | `.specify/features.md` (Feature 013 row) |
+| Feature Detail | `.specify/features/013-skills-command.md` |
 | Authoritative Spec | `.specify/specs/012-skill-home-workdir/requirements.md` |
 | Plan | `.specify/specs/012-skill-home-workdir/plan.md` |
 | Research | `.specify/specs/012-skill-home-workdir/research.md` |
@@ -32,11 +32,11 @@ This iteration (`012-skill-home-workdir`) is the next refinement: defining the *
 
 ## Deltas to record in `features/013.md`
 
-The Key Change list in `.specify/memory/features/013.md` already includes entry #15 capturing the start of this iteration. After this plan, that entry should be augmented (or extended via #16) to note:
+The Key Change list in `.specify/features/013-skills-command.md` already includes entry #15 capturing the start of this iteration. After this plan, that entry should be augmented (or extended via #16) to note:
 
 > 16. Generated planning-phase artifacts for `012-skill-home-workdir` (`plan.md`, `research.md`, `data-model.md`, `contracts/skill-home-workdir-template.openapi.yaml`, `quickstart.md`, `feature-ref.md`) — locked in the portable `cd … && pwd -P` script idiom (no GNU coreutils dependency), confirmed `SKILL_HOME` supersedes `SKILL_ROOT` everywhere in scope, and defined a structural CI contract for the convention.
 
-The `Last Updated` field on the Feature 013 row in `.specify/memory/features.md` should reflect `2026-05-30`.
+The `Last Updated` field on the Feature 013 row in `.specify/features.md` should reflect `2026-05-30`.
 
 ## Out of scope for this iteration
 

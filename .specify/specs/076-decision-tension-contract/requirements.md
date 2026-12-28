@@ -39,7 +39,7 @@
 
 - **A1（脚手架偏差 / scaffold deviation）**：规格目录与初始文件由项目脚手架 `create-new-requirements.sh` 产出，编号 `076` 与键 `076-decision-tension-contract` 均由脚本派生（未手写）。按阶段约束，本线 MUST NOT 切换或新建分支，故脚本的「创建并切换分支」动作被抑制：在仓库外目录调用该脚本，使其判定无 git 上下文而跳过分支动作（stderr 留痕 `skipped branch creation for 076-decision-tension-contract`）。编号与目录创建能力照用；工作分支保持 `076-decision-tension-contract` 不变。
 - **A2（编号由 075 实改为 076 的原因）**：调研报告提出的候选编号是 075，但 `.specify/specs/075-sdd-loop-efficiency/` 已被 Feature 058 的演化 spec 占用（其 Related Feature 绑定 058）。按「编号 = 目录号、不复用」的既有规则顺延为 076。
-- **A3（术语裁决）**：对外一律工程词——DTR、反题（antithesis）、反指标（落在 `expected_sacrifice`）、判别性证据（`discriminating_evidence`）、重开条件（`revision_trigger`）。以下五个词仅作**内部理解用别名**，允许出现的白名单只有两处——本节、以及下句点名的 Feature 详情附录——其余位置 MUST NOT 出现，尤其 MUST NOT 进入任何用户可见正文或分发面：矛盾论、主要矛盾、矛盾的主要方面、对抗性矛盾、矛盾转化条件。别名与 DTR 字段的映射不复述，见 `.specify/memory/features/076.md` § 附「内部别名映射（仅供理解，不进用户界面）」；该文件是 Feature 详情，不在 `shared/`、`templates/`、`skills/` 三棵分发面内，因此不参与 SC-007 的零命中计数。
+- **A3（术语裁决）**：对外一律工程词——DTR、反题（antithesis）、反指标（落在 `expected_sacrifice`）、判别性证据（`discriminating_evidence`）、重开条件（`revision_trigger`）。以下五个词仅作**内部理解用别名**，允许出现的白名单只有两处——本节、以及下句点名的 Feature 详情附录——其余位置 MUST NOT 出现，尤其 MUST NOT 进入任何用户可见正文或分发面：矛盾论、主要矛盾、矛盾的主要方面、对抗性矛盾、矛盾转化条件。别名与 DTR 字段的映射不复述，见 `.specify/features/076-decision-tension-contract.md` § 附「内部别名映射（仅供理解，不进用户界面）」；该文件是 Feature 详情，不在 `shared/`、`templates/`、`skills/` 三棵分发面内，因此不参与 SC-007 的零命中计数。
 - **A4（特性绑定时点偏离）**：默认协议把 Feature 绑定推迟到 `/speckit.clarify`；本轮按调用方要求在本阶段给出绑定结论，已在 § Related Feature 完成。
 - **A5（范围边界）**：本特性只建立规范 owner、模板落点、检测通道、引用关系与确定性校验；不建立回放评测集、效果统计、评分或成熟度报告——效果证据若日后需要，由既有证据层另行采集，本规格不新增载体。
 - **A6（载体不变）**：DTR 搭在 plan 工件上；证伪四元组搭在提案已有载体（SI-4 派发载荷、SI-7 intervention 记录）上。两者都不新增存储。
@@ -188,7 +188,7 @@
 
 #### C-1 术语与分发
 
-- **FR-024**: 用户可见正文 MUST 只用工程词（DTR、反题、反指标、判别性证据、重开条件）；§ Assumptions A3 列为内部别名的术语 MUST NOT 出现在任何分发面的用户可见文本中（`shared/`、`templates/`、`skills/`）。白名单与 A3 逐处对齐（同一份清单，见 A3）：本规格的 Assumptions A3 与 A3 点名的 `.specify/memory/features/076.md` § 附「内部别名映射」，共两处——owner 位于 `shared/` 内，不在白名单内，其正文 MUST NOT 写术语注记；两处都不在三棵分发面内，因此不参与 SC-007 的零命中计数，也未在三棵树上开例外。
+- **FR-024**: 用户可见正文 MUST 只用工程词（DTR、反题、反指标、判别性证据、重开条件）；§ Assumptions A3 列为内部别名的术语 MUST NOT 出现在任何分发面的用户可见文本中（`shared/`、`templates/`、`skills/`）。白名单与 A3 逐处对齐（同一份清单，见 A3）：本规格的 Assumptions A3 与 A3 点名的 `.specify/features/076-decision-tension-contract.md` § 附「内部别名映射」，共两处——owner 位于 `shared/` 内，不在白名单内，其正文 MUST NOT 写术语注记；两处都不在三棵分发面内，因此不参与 SC-007 的零命中计数，也未在三棵树上开例外。
 - **FR-025**: 两顶帽子：唯一编辑面 MUST 是框架源（`shared/`、`templates/`、`skills/internal/analyze-artifacts/`、`scripts/python/`、`docs/decisions/`）；`.specify/` 运行时副本与各工具命令副本 MUST 经既有同步或再生成机制产出，MUST NOT 手改；计划 MUST 列出本次触及的镜像对，并以「相对改动前测量无新增漂移」为判定方式。
 
 **镜像对清单（clarify 阶段钉死；plan 阶段 MUST 原样引用，实现中若发现新增受影响面 MUST 先在本表补行，MUST NOT 静默扩面）**
@@ -236,7 +236,7 @@
 - **SC-004**: 合规提案（四字段齐备、`observation` 带 `raw:`、`would_go_red_if` 两半具名）被接收；封闭六拒收原因码各有一例（`missing-field` / `empty-field` / `exit-code-not-integer` / `observation-not-raw` / `tautology` / `input-unreadable`）全部被拒收，拒收率 6/6，每条拒收都具名给出缺失字段、失败的那半条件或原因码；四字段各缺一的四例只作 `missing-field` 的**附加**样本（同一原因码，不参与 6/6 计数）。共十一次运行，退出码 0/1/2 三值均被覆盖。
 - **SC-005**: 零新增机制：`/speckit.*` 命令清单与基线提交 `ac63fe8c` 处的清单逐字相同（允许差异集为空）；新增常驻进程、服务、调度器、评分器数量为 0；新增第三方依赖为 0；新增校验程序只用标准库。判定以命令清单、依赖清单与进程清单的前后差异完成，差异必须落在空集内。
 - **SC-006**: ADR 可追溯：`docs/decisions/template.md` 的 `## Alternatives` 段含 `tension_id` 引用位；夹具计划中每条记录的预期代价都解析到一条已声明的测量来源，解析失败数为 0；指向不存在记录的引用被判为断链错误（判定在契约测试的调用面执行，不在 analyze 通道内扫描 `docs/decisions/`）。
-- **SC-007**: 术语合规：在 `shared/`、`templates/`、`skills/` 三棵分发面的用户可见文本中，§ Assumptions A3 列出的内部别名出现次数为 0；白名单只有两处（§ Assumptions A3 与 `.specify/memory/features/076.md` § 附），两者都在三棵分发面之外，故零命中与白名单不矛盾；改动前后各测一次，计数相同。
+- **SC-007**: 术语合规：在 `shared/`、`templates/`、`skills/` 三棵分发面的用户可见文本中，§ Assumptions A3 列出的内部别名出现次数为 0；白名单只有两处（§ Assumptions A3 与 `.specify/features/076-decision-tension-contract.md` § 附），两者都在三棵分发面之外，故零命中与白名单不矛盾；改动前后各测一次，计数相同。
 - **SC-008**: 既有闭合面不回退：以基线提交 `ac63fe8c` 为参照物，`detection-and-severity.md` 与 `critique-and-self-critique.md` 的实际差异行全部落在声明的允许差异集内（新增段落与新增通道引起的计数行），集合外的删除或改写行数为 0，集合内结构不变量通过；拒绝形态、边界声明、消费者清单的条目数不小于基线。判定由差异行枚举与契约测试计数给出，不靠阅读文件判断。
 
 ### Measurement Sources & Collection Methods

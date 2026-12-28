@@ -25,7 +25,7 @@
 - DoD-7: **范围克制** — 变更文件集 ⊆ `feature-ref.md` 交付面；既有未跟踪 `.specify/scripts/line-registry.py` 与 `.specify/scripts/stage-runner.sh` 未提交未还原；无 push。
 - DoD-8: **本阶段裁决全部披露** — `[green:]` 标签的省略、Foundational 阶段的省略、环境前提小节保留、红先与注入复查的满足方式写在 § Notes，不折进绿里。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

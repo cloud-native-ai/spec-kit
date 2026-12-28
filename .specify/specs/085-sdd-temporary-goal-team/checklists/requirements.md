@@ -2,7 +2,7 @@
 
 **Purpose**: Validate the quality, clarity and completeness of the 085 requirements before implementation.
 **Created**: 2026-11-06
-**Feature (Requirement Scope)**: `.specify/memory/features/085.md`
+**Feature (Requirement Scope)**: `.specify/features/085-sdd-temporary-goal-team.md`
 **Requirements (What)**: [`../requirements.md`](../requirements.md)
 **Specifications (How, context only)**: [`../plan.md`](../plan.md), [`../tasks.md`](../tasks.md)
 

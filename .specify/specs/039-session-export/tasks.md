@@ -35,7 +35,7 @@
 
 ### Tests for User Story 1
 
-- [X] T005 [P] [US1] 编写命令面结构性契约测试(测试先行):新建 `tests/contract/test_session_command_surface.py` pin `contracts/session-command.contract.md`——`templates/commands/session.md` 含 export 子命令文法行(`--name`/`--session`/`--tool`/`--verify`)、`--name` 必填纪律句、preview 门禁披露四要素(工具/会话/目标/规模)、同名冲突交互确认条款、无 `--force` 旁路断言、委托 `skills/export-session` 纪律句;per-tool 副本集合从既有 goal/team 命令面测试夹具风格派生(pin hygiene:不新增硬编码幻影路径) [blockedBy: T003]
+- [X] T005 [P] [US1] 编写命令面结构性契约测试(测试先行):新建 `tests/contract/test_session_command_surface.py` pin `contracts/session-command.contract.md`——`templates/commands/session.md` 含 export 子命令文法行(`--name`/`--session`/`--tool`/`--verify`)、`--name` 必填纪律句、preview 门禁披露四要素(工具/会话/目标/规模)、同名冲突交互确认条款、无 `--force` 旁路断言、委托 `skills/internal/archive-session` 纪律句;per-tool 副本集合从既有 goal/team 命令面测试夹具风格派生(pin hygiene:不新增硬编码幻影路径) [blockedBy: T003]
 
 ### Implementation for User Story 1
 
@@ -57,7 +57,7 @@
 ### Implementation for User Story 2
 
 - [X] T010 [US2] 重写技能文档(author-section,满足 T009):重写 `skills/internal/archive-session/SKILL.md`——frontmatter(description 六家表述、argument-hint 加 `--name`、去 `x-source`/`disable-model-invocation` 语义保持);移除 §1 aone-open 使用上报段;调用段(bash/PowerShell 两组,解释器探测纪律保持)探测目录收敛六家;输出节改目录形态(D4 布局 + SESSION.md/session-meta.json);`--tool` 取值表六家;支持矩阵表含 copilot/hermes「会话存储未探测到」声明行;退出码表五值保持;描述文档流程节(脚本元信息 + agent 总结补写 + 预算降级纪律) [blockedBy: T003,T009]
-- [X] T011 [US2] 镜像扇出 + 逐行核验(mirror-parity,覆盖 Mirror Obligations 第 1 行):运行 `python3 scripts/python/sync-mirrors.py --write`;核验 `diff -q skills/export-session/SKILL.md .specify/skills/export-session/SKILL.md` 与 `diff -q skills/internal/archive-session/scripts/export.py skills/internal/archive-session/scripts/export.py` [blockedBy: T010]
+- [X] T011 [US2] 镜像扇出 + 逐行核验(mirror-parity,覆盖 Mirror Obligations 第 1 行):运行 `python3 scripts/python/sync-mirrors.py --write`;核验 `diff -q skills/internal/archive-session/SKILL.md .specify/skills/internal/archive-session/SKILL.md` 与 `diff -q skills/internal/archive-session/scripts/export.py skills/internal/archive-session/scripts/export.py` [blockedBy: T010]
 - [X] T012 [US2] 收敛验收(render-verify):按 quickstart §2 执行——零残留 grep 双文件计数 0、`--tool copilot`/`--tool hermes` 探测退出码 4 + 声明文本、保留四家逐家真跑(本环境可用者 claude-code/qoder-cli 真跑;未安装者按未安装路径)与改造前产物内容面对照(夹具级);结果回写 quickstart §2 [blockedBy: T011]
 
 **Checkpoint**: US1+US2 = 完整 MVP(导出可用 + 支持面收敛通用)
@@ -151,3 +151,5 @@ Task: "T017 用户文档" 可与 US2/US3 收尾并行
 - DoD-4: quickstart §1–§5 全走查通过并回写结果
 - DoD-5: docs/reference/commands/session.md 已创建;被移除六产品全文零残留(双文件扫描计数 0);无平台专属依赖残留
 - DoD-6: 导出对宿主会话存储只读(hash 断言);同名冲突无静默覆盖、无 --force 旁路;描述文档元信息程序提取 100% 一致、降级显式声明
+
+**DoD Status**: green

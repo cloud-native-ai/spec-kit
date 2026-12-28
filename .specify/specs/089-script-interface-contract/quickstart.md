@@ -125,8 +125,8 @@ requirement, six is the design).
 SPECKIT_PYTHON=/usr/bin/python3
 /usr/bin/python3 -m pytest -m contract tests/contract/test_constitution_double_landing.py -q
 /usr/bin/python3 -m pytest tests/contract/test_fast_fail_discipline.py -q -k test_a7
-grep -n '^### ' .specify/memory/constitution.md | tail -2
-head -3 .specify/memory/constitution.md
+grep -n '^### ' .specify/constitution.md | tail -2
+head -3 .specify/constitution.md
 ```
 
 **Expected**: both tests green with the counts moved from the measured baseline (18/19/11, watchlist 6) to

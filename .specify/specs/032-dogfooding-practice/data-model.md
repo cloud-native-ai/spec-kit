@@ -15,10 +15,10 @@
 | loop_a | normative | 指认框架级循环：下游项目经既有 Feedback 机制回流帮助框架提升 |
 | loop_b | normative | 指认项目级循环：下游项目复用框架能力为自己的产品建循环 |
 | self_application_rule | normative | 框架功能演进 MUST 走自有 SDD 工作流 |
-| deviation_rule | normative | 偏离 MUST 留档（`.specify/specs/<key>/` 或 `.specify/memory/`） |
+| deviation_rule | normative | 偏离 MUST 留档（`.specify/specs/<key>/` 或 `.specify/`） |
 | advisory_scope | normative | 对下游为建议性指引，MUST NOT 设门禁或新增机制 |
 
-**Location**: `.specify/memory/constitution.md`；MINOR 升版。
+**Location**: `.specify/constitution.md`；MINOR 升版。
 
 ### 2. Practice Guidance（下游实践指引节）
 

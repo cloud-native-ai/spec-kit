@@ -160,7 +160,7 @@ Fresh-init probe (2026-11-27, scratch root `.specify/.tmp/plan-init-probe/`, sin
 commit `fed513bc`, i.e. a build that predates this feature) exit 0; the fresh tree carries
 `.specify/constitution.md`, `.specify/features.md`, `.specify/features/`, `.specify/workflow/git.md`,
 `.specify/tools.md`, `.specify/shared/` (incl. `definitions/framework-map.md`), `.specify/agents/`,
-`.specify/scripts/`, `.specify/templates/`, `.specify/memory/`, `source.json`; it does **not** carry
+`.specify/scripts/`, `.specify/templates/`, `.specify/`, `source.json`; it does **not** carry
 `.specify/instructions.md`, `.specify/glossary.md`, `.specify/register.md`, `.specify/skills.md`,
 `.specify/tools/`, `.specify/session/`, `.specify/knowledge/`, `.specify/state/` or `docs/` — and, being
 the 0.0.22 build, not the new owner document, facts or engine either. Those genuine absences are what the

@@ -110,7 +110,7 @@ Round 1's P0 count (3) is zero this round: the three acceptance-honesty states i
 | Segment verdict | `blocked` | the record carries 1 `blocking` entry |
 | Gate verdict | `blocking-unresolved` | `report --summary --file …` exits 1 with `blocking_entries=1`, `gate=deny` |
 | Reason, when one applies | none | a `blocked` verdict needs no basis line |
-| Uncommitted scope | disclosed, never concluded over: this run's own surface is `review.md` (rewritten), `review-r1.md` (round-1 report archived), `code-review.md` (rewritten after rotation), `code-review-20261105T160943Z.md` (round-1 code record archived), `test-evidence/review-round2-smoke-2026-11-06.txt`, the `stage-status.md` round-2 row, the `## Latest Review` entry in `.specify/memory/features/084.md` and the three `REC-084-09…11` rows in `.specify/memory/register.md`; a pre-existing modified run record `session/20261102T231648Z-…-081a.md` and pre-existing untracked `memory/` records are outside the slice and were left untouched | the same sentence in [`code-review.md`](/storage/project/cloud-native-ai/spec-kit/.specify/specs/084-harness-triple-structure/code-review.md) |
+| Uncommitted scope | disclosed, never concluded over: this run's own surface is `review.md` (rewritten), `review-r1.md` (round-1 report archived), `code-review.md` (rewritten after rotation), `code-review-20261105T160943Z.md` (round-1 code record archived), `test-evidence/review-round2-smoke-2026-11-06.txt`, the `stage-status.md` round-2 row, the `## Latest Review` entry in `.specify/features/084-harness-triple-structure.md` and the three `REC-084-09…11` rows in `.specify/register.md`; a pre-existing modified run record `session/20261102T231648Z-…-081a.md` and pre-existing untracked `memory/` records are outside the slice and were left untouched | the same sentence in [`code-review.md`](/storage/project/cloud-native-ai/spec-kit/.specify/specs/084-harness-triple-structure/code-review.md) |
 | Record | `/storage/project/cloud-native-ai/spec-kit/.specify/specs/084-harness-triple-structure/code-review.md` | written (triage `run`) |
 | Archive | `/storage/project/cloud-native-ai/spec-kit/.specify/specs/084-harness-triple-structure/code-review-20261105T160943Z.md` | round 1's record, rotated by `start` |
 
@@ -209,7 +209,7 @@ The transition judged here is `Implemented → Ready for Review`, whose four con
 
 - **Severity**: P1 (validated: direct re-read, subagent unavailable)
 - **Category**: Workflow
-- **Location**: `/storage/project/cloud-native-ai/spec-kit/.specify/memory/features/084.md` `## Latest Review` (the section that should hold the review-record entry)
+- **Location**: `/storage/project/cloud-native-ai/spec-kit/.specify/features/084-harness-triple-structure.md` `## Latest Review` (the section that should hold the review-record entry)
 - **Evidence** (verbatim quote — the section's entries, in order):
 
   ```
@@ -221,7 +221,7 @@ The transition judged here is `Implemented → Ready for Review`, whose four con
   - **2026-11-05 implement（`/speckit.implement` 最后一段 T020–T031，用户测试豁免）：** …
   ```
 
-  `grep -n 'speckit.review' .specify/memory/features/084.md` → no hit.
+  `grep -n 'speckit.review' .specify/features/084-harness-triple-structure.md` → no hit.
 - **Why it's a problem**: `templates/commands/review.md` § Output and placement names two verifiable carriers for the two segment conclusions — the report's code subsection *and* the bound feature detail's `## Latest Review` review-record entry. Round 1 wrote one. The feature side therefore shows a chain that ends at `implement`, and a reader who starts from the feature (the entry point the index points at) sees no review at all — including no refusal. A carrier obligation with no check is how a run can be complete and invisible at once.
 - **Proposed fix**: the review's closing steps assert both carriers exist and carry the run's identity (a deterministic check: the feature detail has a `## Latest Review` entry whose date/run id matches this run); a missing entry is a red step, not silence. This is REC-084-11.
 
@@ -338,7 +338,7 @@ The transition judged here is `Implemented → Ready for Review`, whose four con
 
 ## 5. spec-kit / SDD Improvement Recommendations
 
-**New this round.** Each is registered in `.specify/memory/register.md` in the same commit as this report.
+**New this round.** Each is registered in `.specify/register.md` in the same commit as this report.
 
 - **REC-084-09** — Target: `templates/verification-log-template.md` (absolute: `/storage/project/cloud-native-ai/spec-kit/templates/verification-log-template.md`). Change: a slot line MUST name the program that reads it; a slot with no reader is either deleted or wired into the checker that awards the record. Source: N3. Expected impact: "the slot exists" stops being mistaken for "the claim is checked", which is the feature's own false-green red line applied to its own template.
 - **REC-084-10** — Target: `.specify/skills/internal/review-sdd-process/SKILL.md` § 5 + `templates/commit-template.md` (absolute paths under the same root). Change: a fix round that answers review findings carries a per-site closure table (finding → its enumerated sites → the commit that touched each → the reading), and the next round reads that table instead of the commit subject. Source: N1. Expected impact: "resolve the review findings" becomes a falsifiable claim; the round-1 shape (two of three sites, message says resolved) cannot recur silently.

@@ -2,7 +2,7 @@
 
 **Requirement ID**: 119
 **Requirement Key**: `119-driver-gate-batch`
-**Related Feature**: 119 — Driver Gate Batch（驱动门批）(`.specify/features.md` row 119, status `Implemented`)
+**Related Feature**: 119 — Driver Gate Batch（驱动门批）(`.specify/features.md` row 119, status `Ready for Review`; plan-stage historical value `Implemented`)
 **Input**: Design documents from `.specify/specs/119-driver-gate-batch/` — plan.md, requirements.md, data-model.md, contracts/ ×6, quickstart.md, feature-ref.md
 **Prerequisites**: plan.md (required), requirements.md (required), contracts/ (required), data-model.md, quickstart.md, feature-ref.md
 

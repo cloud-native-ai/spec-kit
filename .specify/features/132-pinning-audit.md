@@ -98,6 +98,8 @@ Requirements 阶段（2026-12-18，无人值守自裁决）：
 - Sensor boundary Feature: .specify/features/109-prompt-adherence.md
 - Owner carriers: shared/definitions/pinning-definitions.md / shared/guidelines/pinning-guidelines.md / shared/patterns/pinning-pattern.md
 
+2026-12-28 remediation note: the 8 per-tool copies delivered at review time were reduced by Feature 138 (agent support rebalance) to the 2 `.qoder` copies (`.qoder/commands/speckit.plan.md`, `.qoder/commands/speckit.implement.md`); the 132 verification/review text retains the original 8-copy snapshot as dated history. Data-model FACES count and SC-008/SC-009 wording were corrected in-place on 2026-12-28; the pin-audit fence grammar and locator-containment defects were fixed in `scripts/python/pin-audit.py` (+ mirror) on 2026-12-28 (pin-audit engine tests 93 passed).
+
 ## Status Tracking
 
 | Date | Stage | Status | Note |

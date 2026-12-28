@@ -15,11 +15,11 @@
 - DoD-1: 引擎 `scripts/python/sanitize-utils.py` 按 contracts/sanitize-engine.md 实现:恰 4 个 action(collect/record/status/apply)、退出码 0/1/2、写入仅限台账/计划/处置目标、范围红线(越界 target 拒绝)全部生效
 - DoD-2: 全部自动化测试通过(unit/integration/contract),全套件相对 recorded baseline 零新增失败
 - DoD-3: plan.md Mirror Obligations 三行全部核验:引擎镜像 diff -q 一致、probe-definitions 镜像 diff -q 一致、4 份工具副本经 regen 传播且 `regen --check` 零 stale;`sync-mirrors --check` exit 0
-- DoD-4: 登记面同步:复杂命令分类 17→18、044 门控 baseline total +1、`.specify/memory/tools/sanitize-utils.py.md` Tool 记录、`docs/reference/commands/sanitize.md` 用户文档
+- DoD-4: 登记面同步:复杂命令分类 17→18、044 门控 baseline total +1、`.specify/tools/sanitize-utils.py.md` Tool 记录、`docs/reference/commands/sanitize.md` 用户文档
 - DoD-5: 本仓 dogfood 检查运行已执行并如实报告发现(含真实过期 parked todo 的提交级证据)
 - DoD-6: requirements.md 的 SC-001..SC-005 逐条在 verification.md 有状态与证据记录
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 
@@ -136,7 +136,7 @@
 - [X] T025 [US3] 登记面同步:`shared/definitions/probe-definitions.md` Objects 表 +2 行(speckit-sanitize-wrapup / gate-sanitize-destructive-cleanup);`tests/contract/test_feedback_command_classification.py` 复杂命令计数 17→18;`.specify/specs/044-reduce-confirmation-flows/baseline.json` total +1;运行 `scan-confirmation-gates.py` 验证新门控归类 keep_gate 且 violations 为空[blockedBy: T024]
 - [X] T026 [US3] 传播命令副本:运行 `python3 scripts/python/regen-command-copies.py`;核验 `.claude/commands/speckit.sanitize.md`、`.github/prompts/speckit.sanitize.prompt.md`、`.opencode/command/speckit.sanitize.md`、`.qoder/commands/speckit.sanitize.md` 四副本含同一编辑且 `--check` 零 stale[blockedBy: T024]
 - [X] T027 [US3] 集成测试 `tests/integration/test_sanitize_us3.py`:未确认 apply 拒绝且零删除零移动 → confirmed 后 delete/archive 执行 → 状态 pending→resolved → 执行报告三要素 + 失败如实报告路径(SC-003)[blockedBy: T023, T013]
-- [X] T028 [US3] 用户文档与 Tool 记录:`docs/reference/commands/sanitize.md`(既有命令文档格式:标题/模式/bash 示例/Exit Codes/See Also;CLI 示例与契约测试钉死的语法一致)+ `.specify/memory/tools/sanitize-utils.py.md`(Tool Reuse 纪律:行为规则+环境适用性)[blockedBy: T024, T023]
+- [X] T028 [US3] 用户文档与 Tool 记录:`docs/reference/commands/sanitize.md`(既有命令文档格式:标题/模式/bash 示例/Exit Codes/See Also;CLI 示例与契约测试钉死的语法一致)+ `.specify/tools/sanitize-utils.py.md`(Tool Reuse 纪律:行为规则+环境适用性)[blockedBy: T024, T023]
 
 **Checkpoint**: 三个故事全部独立成立——完整命令可用,门控治理零回流
 
@@ -148,7 +148,7 @@
 
 - [X] T029 镜像义务终验:运行 `python3 scripts/python/sync-mirrors.py --write`;`diff -q` 核验引擎与 probe-definitions 两对镜像逐字节一致;`--check` exit 0[blockedBy: T023, T025]
 - [X] T030 全量回归与 pin 卫生:全套件 vs baseline-failed.txt 名字级零新增失败;复核硬编码计数仅限"计数即契约"处(复杂命令 18、门控 total 23),其余以 len()/glob 派生[blockedBy: T011, T020, T027, T029]
-- [X] T031 dogfood 检查运行(本仓真实工作区):执行 collect + 对 `.specify/memory/todo/20260812-evidence-session-backlog.md` 作语义判定并入台账,断言发现携带 1a090c72 证据引用;清理执行留给用户确认(非阻塞),如实报告发现清单[blockedBy: T029]
+- [X] T031 dogfood 检查运行(本仓真实工作区):执行 collect + 对 `.specify/todo/20260812-evidence-session-backlog.md` 作语义判定并入台账,断言发现携带 1a090c72 证据引用;清理执行留给用户确认(非阻塞),如实报告发现清单[blockedBy: T029]
 - [X] T032 撰写 `verification.md`:SC-001..005 逐条状态与证据(SC-001 夹具+dogfood 双源;SC-002 快照;SC-003 集成;SC-004 集成;SC-005 夹具+抽检记录),含 deferred_tasks 记录区[blockedBy: T030, T031]
 
 ---

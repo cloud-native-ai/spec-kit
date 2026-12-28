@@ -186,7 +186,7 @@ verdict and the pointers.
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Blocked` | the bound feature detail's claim (`.specify/memory/features/081.md:6` `**Status**: Blocked`; the registry row in `.specify/memory/features.md` agrees) |
+| Claimed status (read, never written) | `Blocked` | the bound feature detail's claim (`.specify/features/081-acceptance-hardening.md:6` `**Status**: Blocked`; the registry row in `.specify/features.md` agrees) |
 | `final_path` record, copied verbatim (7/7) | pass 0 · blocked 1 · deferred 0 · partial 1 · fail 0 · unknown 0 · total 2 | `scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/081-acceptance-hardening --json-out .specify/.tmp/review-081c-verdict.json`, never recomputed here |
 | Comparison verdict | `agree` | the claim survives the copied record |
 | Failed condition, on refusal | `none` — no refusal applies. Disclosed: the checker's own verdict is `block` with the named reason `zero-final-path-pass`, and per the composition a `block` verdict is a non-pass that refuses the `Implemented → Ready for Review` transition on its own. That transition is not the one this feature is in: a `Blocked` feature has no such transition to refuse, and FR-003 makes `Blocked → Ready for Review` illegal by construction. The claim `Blocked` and the verdict `block` therefore agree — the two are the same fact stated by the two surfaces | named, not merely "the transition was refused" (no refusal is claimed here) |
@@ -553,8 +553,8 @@ here.
 - **Evidence** (verbatim, the diff `a5b82dd8` applies):
 
   ```
-  -- `071`: `.specify/memory/features/071.md`, `.specify/specs/071-review-code-integration/verification.md`
-  +- `NNN`: `.specify/memory/features/NNN.md`, `.specify/specs/NNN-<slug>/verification.md`
+  -- `071`: `.specify/features/071-review-code-integration.md`, `.specify/specs/071-review-code-integration/verification.md`
+  +- `NNN`: `.specify/features/NNN.md`, `.specify/specs/NNN-<slug>/verification.md`
   ```
 
 - **Why it's a problem**: the change is correct — it clears the pre-existing C-57 neutrality failure

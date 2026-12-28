@@ -2,7 +2,7 @@
 
 **Requirement ID**: 033
 **Requirement Key**: 033-docs-command
-**Related Feature**: 037 Docs Command (from .specify/memory/features.md)
+**Related Feature**: 037 Docs Command (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/033-docs-command/`
 **Prerequisites**: plan.md, requirements.md, data-model.md, contracts/ (×3), quickstart.md, feature-ref.md
 

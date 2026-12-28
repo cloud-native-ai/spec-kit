@@ -5,7 +5,7 @@
 ## Feature 绑定
 
 - **Feature ID**: 059(本特性自身;binding 经 clarify Q1 同胞启发式核验裁定,候选 028/055/056 均无同类同胞)
-- **Feature Index 行**: `.specify/memory/features.md` 行 67;**Feature 详情**: `.specify/memory/features/059.md`
+- **Feature Index 行**: `.specify/features.md` 行 67;**Feature 详情**: `.specify/features/059-exec-quant-recording.md`
 - **状态推进**: 本 plan 阶段 Draft → Planned(`/speckit.implement` 拥有 Implemented 转换)
 - **规格路径**: `.specify/specs/059-exec-quant-recording/requirements.md`(不变)
 
@@ -41,6 +41,6 @@
 ## Cross-cutting 记录
 
 - **Shared Strings 消费**: `[[STR-001]]` speckit.exec-quant → 引擎 kind 常量 + 契约/测试;`[[STR-002]]` not_evaluated → 引擎未采标记 + V2 断言(复用运行判定词形,不新造词表)。
-- **Tool 晋升评估(Constitution XII 后半)**: 引擎稳定后「执行量化采集/列出/打分」是否值得晋升 `.specify/memory/tools/` Tool 记录,留待 implement 期 wrap-up 以使用证据评估——本期不预建。
+- **Tool 晋升评估(Constitution XII 后半)**: 引擎稳定后「执行量化采集/列出/打分」是否值得晋升 `.specify/tools/` Tool 记录,留待 implement 期 wrap-up 以使用证据评估——本期不预建。
 - **Out of Scope 守护**: 分析/报表/聚合/打分模型/保留策略/自动上送/会话文本采集——本设计未含任何对应实体;后续特性扩此数据集时须新开规格。
 - **Feature 复审**: 本 plan 不新增 Feature、不废弃/合并既有 Feature;功能/非功能分类不变(059 为功能性观测能力)。

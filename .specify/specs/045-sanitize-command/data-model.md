@@ -4,7 +4,7 @@
 
 ## 实体总览
 
-5 个实体:Sanitize Finding(治理发现)、Sanitize Store(发现台账)、Cleanup Plan(清理计划)、Material Root(资料根)、Execution Report(执行报告)。前两者持久化于 `.specify/memory/sanitize/`,后三者为运行期对象(plan 文件落盘、root/report 为引擎内存态与输出信封)。
+5 个实体:Sanitize Finding(治理发现)、Sanitize Store(发现台账)、Cleanup Plan(清理计划)、Material Root(资料根)、Execution Report(执行报告)。前两者持久化于 `.specify/sanitize/`,后三者为运行期对象(plan 文件落盘、root/report 为引擎内存态与输出信封)。
 
 ## 1. Sanitize Finding(治理发现)
 
@@ -43,7 +43,7 @@ dismissed ──(再次检出)──▶ dismissed(仅刷新 lastSeenRun)
 
 ## 2. Sanitize Store(发现台账)
 
-物理形态:`.specify/memory/sanitize/findings.json`,单一累积台账(对比 feedback 的 index+条目、evidence 的每运行一目录——两者均不满足"跨运行状态合并"语义)。
+物理形态:`.specify/sanitize/findings.json`,单一累积台账(对比 feedback 的 index+条目、evidence 的每运行一目录——两者均不满足"跨运行状态合并"语义)。
 
 ```json
 {
@@ -70,7 +70,7 @@ dismissed ──(再次检出)──▶ dismissed(仅刷新 lastSeenRun)
 
 ## 3. Cleanup Plan(清理计划)
 
-物理形态:`.specify/memory/sanitize/cleanup-plan.json`(每次检查运行整体重写;破坏性动作前置确认的确认对象)。
+物理形态:`.specify/sanitize/cleanup-plan.json`(每次检查运行整体重写;破坏性动作前置确认的确认对象)。
 
 ```json
 {
@@ -88,8 +88,8 @@ dismissed ──(再次检出)──▶ dismissed(仅刷新 lastSeenRun)
 
 | kind | 候选路径 | 用途 |
 |------|----------|------|
-| memory-todo | `.specify/memory/todo/` | 时间性声明材料(语义判定输入) |
-| memory-draft | `.specify/memory/draft/` | 同上 |
+| memory-todo | `.specify/todo/` | 时间性声明材料(语义判定输入) |
+| memory-draft | `.specify/draft/` | 同上 |
 | memory-indexes | `features.md`+`features/`、`glossary.md`、`tools.md`+`tools/`、`feedback/`、`evidence/` | 索引↔存储一致性 |
 | specs | `.specify/specs/`(排除 `.archive`)+ `.specify/archive/spec/` | 材料/归档引用 |
 | history | `.specify/history/` | 材料引用 |
@@ -97,7 +97,7 @@ dismissed ──(再次检出)──▶ dismissed(仅刷新 lastSeenRun)
 | compat-symlinks | `CLAUDE.md`、`QODER.md`、`AGENTS.md`、`.github/copilot-instructions.md`、`.github/skills` | 链接有效性 |
 | docs | `docs/` 树 + 根注册文件 | 死引用(复用 docs-utils) |
 
-自检豁免:`.specify/memory/sanitize/`(自身台账)。用户代码/脚本/测试目录永不入根(FR-006);引用解析只判定目标存在性,不构成评估。
+自检豁免:`.specify/sanitize/`(自身台账)。用户代码/脚本/测试目录永不入根(FR-006);引用解析只判定目标存在性,不构成评估。
 
 ## 5. Execution Report(执行报告)
 

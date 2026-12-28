@@ -31,7 +31,7 @@ Goal 与团队 run 之间缺少一个粒度层:run 需要的是小时级、可�
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, 13 principles in order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, 13 principles in order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -86,7 +86,7 @@ tests/unit/                         # test_goal_utils.py 扩展(targets 动作�
 tests/contract/                     # 新增目标契约族 3 文件 + goal/team 命令面既有测试扩展
 tests/integration/                  # 总结折叠族扩展(target_ref 归属、切片轴、待批准项、里程碑吸收)
 docs/reference/commands/            # goal.md、team.md 用户文档
-.specify/memory/                    # glossary.md 新增「Goal Target」消歧条目(不镜像)
+.specify/                    # glossary.md 新增「Goal Target」消歧条目(不镜像)
 ```
 
 **Structure Decision**: 扩展既有框架的三个既有点——单引擎 `goal-utils.py` 加一个动作组、命令模板 goal/team 各加既有模式的行与步骤、`build-summary-input.py` 折叠加一个可选字段与输出块。**零新顶层目录、零新脚本文件、零新命令**;`skills/internal/summarize-project/` 保持代码不变(里程碑吸收走既有 `source` 字段)。概念层只读引用 [[STR-004]]。
@@ -103,7 +103,7 @@ docs/reference/commands/            # goal.md、team.md 用户文档
 | `skills/internal/create-team/references/goal.md` | `.specify/skills/internal/create-team/references/goal.md` | 同上 |
 | `skills/internal/create-team/references/execution-guide.md` | `.specify/skills/internal/create-team/references/execution-guide.md` | 同上 |
 | `docs/reference/commands/goal.md`、`docs/reference/commands/team.md` | 无镜像(docs/ 不镜像) | — |
-| `.specify/memory/glossary.md` | 无镜像(memory/ 不在 MIRROR_PAIRS) | — |
+| `.specify/glossary.md` | 无镜像(memory/ 不在 MIRROR_PAIRS) | — |
 
 ## Phase 0: Research Review
 

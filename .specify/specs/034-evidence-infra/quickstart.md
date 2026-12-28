@@ -17,7 +17,7 @@ python3 .specify/scripts/python/evidence-utils.py --action collect \
   --target skill:improve-skills --lanes all --platform qoder
 ```
 
-预期:产出 `.specify/memory/evidence/ev-<date>-<time>-improve-skills/{findings.json,manifest.json,lanes/}`;stdout 报 runId、各泳道状态、evidenceCount、findingsDigest。验证要点:findings 无裁决字段(C-F6)、evidenceState 全落七态(C-F4)、feedback 泳道 entries 数与 `.specify/memory/feedback/index.json` 动态一致。
+预期:产出 `.specify/evidence/ev-<date>-<time>-improve-skills/{findings.json,manifest.json,lanes/}`;stdout 报 runId、各泳道状态、evidenceCount、findingsDigest。验证要点:findings 无裁决字段(C-F6)、evidenceState 全落七态(C-F4)、feedback 泳道 entries 数与 `.specify/feedback/index.json` 动态一致。
 
 ## 3. 复用与对比(latest / compare)
 

@@ -22,7 +22,7 @@
 - DoD-5: 双身份闭环：`compile-embeds --check` / `regen-command-copies.py --check` / `sync-mirrors.py --check` 相对编辑前基线零新增漂移，触碰镜像逐字节一致；fresh `specify init` fixture 收到更新后的模板/方法指引/校验器
 - DoD-6: 范围闭合（变更集 ⊆ Expected Artifact Set ∪ 证据落点类）与 registry 两载体同步，`verification.md` 逐 SC 证据与 smoke 记录收口
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

@@ -8,7 +8,8 @@
 ## Backfilled vs remaining
 
 - **Backfilled**: `plan.md` (replaced the unfilled template skeleton from `120f5e2d1`), `tasks.md`, `verification.md`.
-- **Remaining**: open task rows T004–T008 (body gap, frontmatter gap, quickstart coverage, malformed YAML/metadata, explicit legacy-status decision); registry row 001 still reads legacy `Completed` awaiting that decision (`.specify/features.md:13`); no smoke record was recorded; the requirements' `docs/usage.md` path is absent in the current tree (deleted in `5152b8b66`).
+- **Remaining (updated 2026-12-28)**: open task rows T004–T007 (body gap, frontmatter gap, quickstart coverage, malformed YAML/metadata); T008 is closed by the explicit status decision below.
+- **Status decision (2026-12-28)**: legacy `Completed` reclassified to `Blocked` because final-path SC-001/SC-002/SC-003 remain partial; registry row 001 and the feature detail record `Blocked`; the `docs/usage.md` path gap is resolved as superseded by `docs/tutorials/quickstart.md` + `docs/reference/commands/`. (`.specify/features.md:13`); no smoke record was recorded; the requirements' `docs/usage.md` path is absent in the current tree (deleted in `5152b8b66`).
 - **Dated re-measurement (2026-12-15, method and output in `w3-fu-chains.md`)**: 33 templates under `templates/commands/`; 30 carry `## Handoffs` (missing `decide.md`, `measure.md`, `status.md`); 21 carry a raw `handoffs:` frontmatter key; `docs/tutorials/quickstart.md` relationship table has 15 command rows; zero `## Follow Up` headings; YAML parse failure on `constitution.md` and `research.md` frontmatter; `plan.md` handoffs both carry `send: true`.
 - **No smoke record**: legacy feature with partial audit coverage; omitted rather than fabricated.
 

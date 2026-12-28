@@ -287,7 +287,7 @@ DRIFT detected — run: python3 scripts/python/sync-mirrors.py --write      （e
 同一份输出里六对镜**全 `ok`**，末尾的 `DRIFT detected` 只反映内嵌 `regen` 子进程非零退出。
 ⇒ 处置是**换解释器重跑**，MUST NOT 看到提示就去 `--write`——那会把一次环境缺口变成一次真实写入。
 
-**不落镜像的显式登记**：`skills/external/draw-diagram/**`、`.specify/specs/087-arch-diagram-docs/**`、`.specify/memory/**` 都不在 `MIRROR_PAIRS` 内，因此本特性对它们的「零改动 / 仅新增 spec 工件」不需要镜像动作。**禁止手改**：`.specify/skills/**`、`.specify/templates/**`、四家 per-tool 副本都是生成物，实施期 MUST 先改源再跑 `sync-mirrors.py --write`（或 `regen-command-copies.py`），MUST NOT 直接编辑副本。
+**不落镜像的显式登记**：`skills/external/draw-diagram/**`、`.specify/specs/087-arch-diagram-docs/**`、`.specify/**` 都不在 `MIRROR_PAIRS` 内，因此本特性对它们的「零改动 / 仅新增 spec 工件」不需要镜像动作。**禁止手改**：`.specify/skills/**`、`.specify/templates/**`、四家 per-tool 副本都是生成物，实施期 MUST 先改源再跑 `sync-mirrors.py --write`（或 `regen-command-copies.py`），MUST NOT 直接编辑副本。
 
 ## Execution Premises
 

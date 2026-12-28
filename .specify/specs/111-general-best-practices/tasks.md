@@ -22,7 +22,7 @@
 - DoD-6: 分发与镜像——`sync-mirrors.py --check` 相对入口基线零 NEW 漂移（`shared/` 对报告 122 文件字节一致，见 § Measured Premises 的陷阱形）、既有参数化镜像套件零新增红、init 分发三项证据（代码路径引用 + 既有 init 集成测试 + `.specify/.tmp/` 内只读演练恰五文档）记录在 `test-evidence/init-distribution-proof.txt`，且 `git diff --numstat 0419adae5..HEAD -- src/` 零行。
 - DoD-7: 验收证据——`.specify/specs/111-general-best-practices/test-evidence/verification-input.md` 逐条记录 SC-001…SC-007 的状态、命令、值与证据指针；`final` 路径判据 SC-001…SC-006 记 `pass`，且一条 smoke 记录齐备（`smoke_command=`、`smoke_exit_code=0`、存在且非空的 `smoke_evidence_path=`）；`verification.md` 由 spec 侧从该输入派生（crew MUST NOT 直接写）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

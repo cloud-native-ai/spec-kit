@@ -17,7 +17,7 @@ python3 --version && git --version && python3 -m pytest --version
 python3 scripts/python/sync-mirrors.py --check; echo "mirror exit=$?"
 wc -c .specify/instructions.md
 grep -n '^INSTRUCTIONS_BUDGET_BYTES=' scripts/bash/generate-instructions.sh
-grep -cE '^### [IVXLC0-9]+\. ' templates/constitution-template.md .specify/memory/constitution.md
+grep -cE '^### [IVXLC0-9]+\. ' templates/constitution-template.md .specify/constitution.md
 python3 scripts/python/scan-confirmation-gates.py --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["total"])'
 ```
 
@@ -38,7 +38,7 @@ mirror exit=0
 32739 .specify/instructions.md
 38:INSTRUCTIONS_BUDGET_BYTES=32768
 templates/constitution-template.md:17
-.specify/memory/constitution.md:18
+.specify/constitution.md:18
 27
 ```
 

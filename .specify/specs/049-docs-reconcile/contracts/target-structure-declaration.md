@@ -12,7 +12,7 @@
 
 ## T-2 不随按次产物轮转
 
-声明 MUST NOT 被任何轮转/清理逻辑覆盖。现状核验(实现时须复核仍然成立):`sanitize-utils.py` 的 `MATERIAL_ROOTS` 不含 `docs`;`docs-utils.py` 不枚举该目录;仓内唯一保留期逻辑 `memory-utils.py --action prune` 只作用于 `.specify/memory/`。
+声明 MUST NOT 被任何轮转/清理逻辑覆盖。现状核验(实现时须复核仍然成立):`sanitize-utils.py` 的 `MATERIAL_ROOTS` 不含 `docs`;`docs-utils.py` 不枚举该目录;仓内唯一保留期逻辑 `memory-utils.py --action prune` 只作用于 `.specify/`。
 
 若未来引入针对 `docs/` 的清理能力,该能力 MUST 显式排除本文件。
 

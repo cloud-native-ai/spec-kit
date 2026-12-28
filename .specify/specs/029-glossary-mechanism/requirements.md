@@ -10,7 +10,7 @@
 **Feature ID**: 031  
 **Feature Name**: Glossary Mechanism
 
-<!-- New feature — not yet in .specify/memory/features.md; register via /speckit.feature before /speckit.plan wrap-up. -->
+<!-- New feature — not yet in .specify/features.md; register via /speckit.feature before /speckit.plan wrap-up. -->
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -147,6 +147,6 @@ A user directly edits the glossary — adding, changing, or removing an entry, o
 
 ### Session 2026-07-16
 
-- Q: How should this glossary spec bind to a feature (no existing feature covers vocabulary/glossary)? → A: Create a new feature "Glossary Mechanism" (Feature ID 031); register it in `.specify/memory/features.md` via `/speckit.feature`.
+- Q: How should this glossary spec bind to a feature (no existing feature covers vocabulary/glossary)? → A: Create a new feature "Glossary Mechanism" (Feature ID 031); register it in `.specify/features.md` via `/speckit.feature`.
 - Q: Which parts of the workflow should actively use the glossary (input correction + progressive enrichment)? → A: Ambient context for all commands — the glossary is loaded as ambient context (like the constitution) so every `/speckit.*` command anchors/corrects input; new terms are proposed at natural checkpoints (requirements/plan/tasks/implement) plus manual edits.
 - Q: What is the scope/granularity of the glossary? → A: One project-wide glossary (a single shared vocabulary for the whole project; no per-feature glossaries).

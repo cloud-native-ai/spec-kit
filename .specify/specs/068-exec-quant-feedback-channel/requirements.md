@@ -3,7 +3,7 @@
 **Requirement Branch**: `068-exec-quant-feedback-channel`  
 **Created**: 2026-10-22  
 **Status**: Draft  
-**Input**: User description: "需要开发一个 068-* 新需求，这个需求是 .specify/specs/059-exec-quant-recording 的后续，需求内容是借助 feedback 通道机制，将各个客户项目中的 .specify/memory/exec-quant 数据收集回来进行分析和汇总。以 cws-lib-python 项目的 /storage/project/cloud-native-tools/cws-lib-python/.specify/memory/exec-quant 为例，在执行 /speckit.feedback package 命令的流程时需要将 exec-quant 数据一并收回，然后在 speckit 项目中进行分析和汇总。经过这个需求之后 /speckit.feedback 命令就会作为 speckit 框架的一个更通用的反馈机制。"
+**Input**: User description: "需要开发一个 068-* 新需求，这个需求是 .specify/specs/059-exec-quant-recording 的后续，需求内容是借助 feedback 通道机制，将各个客户项目中的 .specify/exec-quant 数据收集回来进行分析和汇总。以 cws-lib-python 项目的 /storage/project/cloud-native-tools/cws-lib-python/.specify/exec-quant 为例，在执行 /speckit.feedback package 命令的流程时需要将 exec-quant 数据一并收回，然后在 speckit 项目中进行分析和汇总。经过这个需求之后 /speckit.feedback 命令就会作为 speckit 框架的一个更通用的反馈机制。"
 
 ## Related Feature *(mandatory)*
 
@@ -16,7 +16,7 @@
 
 ## Overview
 
-为 spec-kit 增加「**执行量化数据回传与汇总**」能力,使 `/speckit.feedback` 从「只回传框架摩擦条目」升级为「**更通用的框架反馈通道**」:客户项目在执行 `/speckit.feedback package` 打包流程时,把本项目的 `.specify/memory/exec-quant` 执行量化数据(059 特性的记录产物)作为**一等载荷**一并收回;包经人工送达 spec-kit 上游后,spec-kit 侧把载荷中的记录**解出、归因、汇总**,在本地形成跨项目聚合分析层。全程零自动传输——打包是用户手动触发,送达是用户手动投递,汇总产物留在 spec-kit 本地。
+为 spec-kit 增加「**执行量化数据回传与汇总**」能力,使 `/speckit.feedback` 从「只回传框架摩擦条目」升级为「**更通用的框架反馈通道**」:客户项目在执行 `/speckit.feedback package` 打包流程时,把本项目的 `.specify/exec-quant` 执行量化数据(059 特性的记录产物)作为**一等载荷**一并收回;包经人工送达 spec-kit 上游后,spec-kit 侧把载荷中的记录**解出、归因、汇总**,在本地形成跨项目聚合分析层。全程零自动传输——打包是用户手动触发,送达是用户手动投递,汇总产物留在 spec-kit 本地。
 
 本特性是 059(执行量化记录,Recording Only)的直接后续:059 显式排除的「量化分析、报表、跨 run 聚合口径」在本特性进入范围;059 的 FR-011(量化存储结构性排除于反馈打包)被本特性**显式修订**——修订只针对「打包」这一条腿,且包仅经人工投递路径流动,零自动传输红线(feedback-step.md § Positioning & Red Lines 第 3 条)**原样保留不放宽**。安全底线继承 059:凭据零出现、采集侧白名单与封顶不变、记录只读不重写、打包/接收/汇总全部非阻塞。
 
@@ -24,7 +24,7 @@
 
 - **打包写侧**: `.specify/scripts/python/feedback-utils.py` 的 `write_package` / `action_package`(约 1098–1234 行)当前把 feedback 条目 `.md` 打入 zip 根部,可选携带 `introspection/` 自省报告与 `SUBMISSION-NOTES.md`,并写入 `MANIFEST.md`;`kind: external` 条目按既有契约排除。包内今天**没有任何 exec-quant 内容**。
 - **真实入站包基线**: `feedback/feedback-20261022T062525Z.zip` 含 20 条 feedback 条目 + MANIFEST,零 exec-quant 内容(068 前基线,只读参考)。
-- **存储布局存在两类**: spec-kit 本仓 `.specify/memory/exec-quant/` 同时有 `records/` 逐条 JSON(15 个,schema_version=2)与遗留 `records.jsonl`(59 行,schema_version=1)与 `scores.jsonl`;样例客户项目 cws-lib-python 的 exec-quant 只有 `records/`(7 条,schema_version=2)+ 空 `scores/` 目录,无 jsonl。
+- **存储布局存在两类**: spec-kit 本仓 `.specify/exec-quant/` 同时有 `records/` 逐条 JSON(15 个,schema_version=2)与遗留 `records.jsonl`(59 行,schema_version=1)与 `scores.jsonl`;样例客户项目 cws-lib-python 的 exec-quant 只有 `records/`(7 条,schema_version=2)+ 空 `scores/` 目录,无 jsonl。
 - **字段形态混合**(同一条记录内部): 已测字段为 `{value, provenance}` 对象,未测字段为裸 `"not_evaluated"` 字符串;schema v1 记录缺 `config` 组与 `quality.exit_code`(引擎已有输出侧形态升级先例 `normalize_record_view`)。记录含 `llm.endpoint_candidates`(端点 URL,属环境细节、非凭据)。
 - 上述差异意味着聚合侧 MUST 容忍版本/布局/字段形态差异(见 FR-007),运行时一切以动态探测为准,锚点不写死任何计数。
 
@@ -46,7 +46,7 @@
 > 2026-10-22 `/speckit.clarify` 对 A1–A5 逐条裁决:**全部成立**,其中 A1（退出开关边界）、A2（子目录定名 `aggregated/`）、A3（字段形态）、A4（未知字段保留/跳过计数）有细化——权威表述以 `## Clarifications` Session 2026-10-22 与相应 FR 行为准,本节保留为裁决前的推理记录。
 
 - **A1 载荷包含策略 = 有记录即包含,不新增开关与确认门。** 依据:入口明确要求 package 流程「将 exec-quant 数据一并收回」,语义是默认随包;打包本身已是用户手动动作,再叠一道确认门与确认门治理(可逆动作自动执行 + 执行报告)相悖。载荷是否提供退出开关属 plan 层细节,不影响本裁决。存储为空时按 FR-005 显式降级,不报错。（2026-10-22 clarify 更正:原文误引 FR-006,打包侧空存储降级的规范条目是 FR-005。）
-- **A2 聚合层落点 = exec-quant 存储内、记录路径之外的引擎自有派生子目录(本仓即 `.specify/memory/exec-quant/` 下与 `records/`、`scores/` 平行的新子目录)。** 依据:一个域一个所有者(量化引擎已自有该存储);子目录隔离使入站/派生数据不与本地记录路径混淆;按并发开发安全纪律,派生产物按条落盘、可重建,绝不做成多流程并发重写的可变聚合单文件。
+- **A2 聚合层落点 = exec-quant 存储内、记录路径之外的引擎自有派生子目录(本仓即 `.specify/exec-quant/` 下与 `records/`、`scores/` 平行的新子目录)。** 依据:一个域一个所有者(量化引擎已自有该存储);子目录隔离使入站/派生数据不与本地记录路径混淆;按并发开发安全纪律,派生产物按条落盘、可重建,绝不做成多流程并发重写的可变聚合单文件。
 - **A3 跨项目身份 = 包级显式携带,记录级 `agent.cwd` 仅作佐证。** 依据:现包格式不含源项目标识,而记录的 `agent.cwd` 只在部分字段组存在且属采集面数据;归因是被依赖的一等事实,不得靠推断链。包级身份字段缺失时按显式 unknown 分组,不猜(见 Edge Cases)。
 - **A4 兼容策略 = 聚合侧容忍,不改写源。** 布局(`records/` vs 遗留 jsonl)、schema(v1/v2)、字段形态(`{value, provenance}` vs 裸 `not_evaluated`)差异全部在**读取与派生视图**侧归一;遗留流保持只读可解析,永不重写(并发开发安全:遗留单体存储只读回退)。不可解析项跳过并计数,零臆造值。
 - **A5 汇总产物只本地。** 聚合层与汇总报告留在 spec-kit 项目内,无任何自动外发路径;对外共享(如发布到 docs)只能由用户显式发起,且属后续特性/人工流程,不在本特性范围。
@@ -183,7 +183,7 @@ spec-kit 维护者可对本仓聚合层执行汇总:得到跨项目、跨单元�
 #### 汇总腿——本地聚合分析（US3）
 
 - **FR-011**: spec-kit MUST 能对聚合层执行跨项目汇总,产出按源项目与单元维度的聚合视图(记录计数、质量量分布、未测覆盖率——以 [[STR-002]] 标记计数),提供机器可读输出形态,每个聚合数字可对账到具体记录;**汇总为显式动作**(可重复、可审计),由 `/speckit.feedback` 或量化引擎动作触发,MUST NOT 随接收自动执行(clarify 裁决)
-- **FR-012**: 聚合层与汇总产物 MUST 落 exec-quant 存储内、本地记录路径之外的引擎自有派生子目录 **`aggregated/`**(即本仓 `.specify/memory/exec-quant/aggregated/`,与 `records/`、`scores/` 平行;接收记录与汇总产物均落其下,内部细分留 plan)(A2),按条落盘、可重建,形成多流程可并写形态;MUST NOT 造出多流程并发重写的可变聚合单文件(并发开发安全纪律)
+- **FR-012**: 聚合层与汇总产物 MUST 落 exec-quant 存储内、本地记录路径之外的引擎自有派生子目录 **`aggregated/`**(即本仓 `.specify/exec-quant/aggregated/`,与 `records/`、`scores/` 平行;接收记录与汇总产物均落其下,内部细分留 plan)(A2),按条落盘、可重建,形成多流程可并写形态;MUST NOT 造出多流程并发重写的可变聚合单文件(并发开发安全纪律)
 - **FR-013**: 汇总 MUST 零臆造:未测/缺失字段以 [[STR-002]] 显式标记计数呈现,禁止任何填补、外推或基线杜撰(「测量而非印象」延伸)
 - **FR-014**: 聚合层与汇总产物 MUST 仅存 spec-kit 本地,零自动传输、零网络操作;对外共享只能由用户显式发起且不属于本特性范围
 
@@ -262,12 +262,12 @@ Format: - Q: <question> → A: <answer>
 
 > 本阶段为无人值守运行,未向用户发起访谈;以下裁决按入口指令、059 既有边界与仓库现状自行作出并标注推荐依据,已同步落入相应 FR/SC/Edge Cases。裁决对象 = requirements 阶段留下的 Assumptions A1–A5 与派发方明确列出的追加裁定项。
 
-- Q: Related Feature 绑定既有 Feature 还是新建? → A: **新建 Feature 068(本规格自身)**,不绑定 059;059 是前序与被修订对象,不是吸收者。依据:本特性引入新能力面(回传+聚合,横跨 feedback 与 exec-quant 两个既有引擎),而 059 的采集语义与边界原文零改写。注册义务已履行:`.specify/memory/features.md` 新增 068 行(Draft)+ `features/068.md` 详情;按 feature-integration § Binding Rules 本应向邻接 Feature 写逆向交叉引用,但派发约束明确「不要改写 059 制品」,故承接关系只记录于 068.md 的 Related Specifications(偏离已披露)。
+- Q: Related Feature 绑定既有 Feature 还是新建? → A: **新建 Feature 068(本规格自身)**,不绑定 059;059 是前序与被修订对象,不是吸收者。依据:本特性引入新能力面(回传+聚合,横跨 feedback 与 exec-quant 两个既有引擎),而 059 的采集语义与边界原文零改写。注册义务已履行:`.specify/features.md` 新增 068 行(Draft)+ `features/068.md` 详情;按 feature-integration § Binding Rules 本应向邻接 Feature 写逆向交叉引用,但派发约束明确「不要改写 059 制品」,故承接关系只记录于 068.md 的 Related Specifications(偏离已披露)。
 - Q: A1 载荷包含策略——默认包含还是显式开关/确认门? → A: **默认「有记录即随包包含」,不新增阻断式确认门**;如实现层提供退出开关,只能是非阻断的可选参数,且不构成确认门(可逆动作自动执行+执行报告,与确认门治理边界一致)。依据:打包本身已是用户手动动作,入口语义是「一并收回」;FR-004 的知情报告承担可观测性。已固化进 FR-001。
 - Q: feedback 条目为空而 exec-quant 记录存在时,打包行为? → A: **仍产出包,只含 exec-quant 载荷**(MANIFEST 显式声明 feedback 条目计数 0);两者都空才不产出。依据:现状引擎在 feedback 为空时提前返回「No feedback entries」,该行为会使量化数据在纯量化场景下无法收回,与「载荷是一等组成」矛盾。已固化为新 FR-019 + US1 验收场景 4 + Edge Case 条目。
 - Q: 每次打包携带全部可读记录,还是只携带自上次打包以来的新记录(水位)? → A: **全量包含,不引入水位**。依据:接收侧幂等去重(FR-008,按源记录身份)使重复载荷无害;水位是新增可变状态,须定义存储、更新时机与并发安全形态(违反并发开发安全纪律的成本高于重复传输),而全量包含零新增状态、零丢数风险(漏标水位即丢数据)。代价 = 相邻多次打包重复携带同一批记录,由接收幂等吸收;体量由 FR-005 封顶约束。已固化进 FR-001 + US2 验收场景 4。
 - Q: A3 包级源项目身份字段的形态? → A: **项目名/稳定标识(必选)+ 框架 source commit(可选佐证)**;MUST NOT 以绝对路径作身份载体(跨机不稳定、属环境细节),MUST NOT 新增凭据面;缺失时落显式 unknown-project 分组,不猜。已固化进 FR-003。
-- Q: A2 聚合层落点的具体子目录名? → A: **`aggregated/`**(本仓即 `.specify/memory/exec-quant/aggregated/`,与 `records/`、`scores/` 平行),接收记录与汇总产物均落其下,按条落盘、可重建、幂等去重;内部细分布局留 plan。依据:一个域一个所有者(量化引擎自有该存储);子目录隔离派生数据与本地记录路径。已固化进 FR-012 + Key Entities。
+- Q: A2 聚合层落点的具体子目录名? → A: **`aggregated/`**(本仓即 `.specify/exec-quant/aggregated/`,与 `records/`、`scores/` 平行),接收记录与汇总产物均落其下,按条落盘、可重建、幂等去重;内部细分布局留 plan。依据:一个域一个所有者(量化引擎自有该存储);子目录隔离派生数据与本地记录路径。已固化进 FR-012 + Key Entities。
 - Q: 接收走新命令还是既有路径? → A: **既有 `/speckit.feedback` 入站包处理路径(Path A intake)承接,不新增命令**;feedback 条目处理语义不变;识别/解出/归因/聚合的行为归属接收流程(引擎动作名留 plan,行为边界以 FR-006~FR-010 为准)。已固化进 FR-006。
 - Q: 汇总是接收后自动执行还是显式动作? → A: **显式动作**(可重复、可审计),由 `/speckit.feedback` 或量化引擎动作触发;接收只负责解出归因,MUST NOT 自动汇总。依据:自动触发会把派生写混入接收路径(两流程并发写同一面,违反并发隔离);显式动作让每次汇总产出独立可对账条目。产物机器可读、按条落盘于 `aggregated/`、仅本地零外发。已固化进 FR-011/FR-012/FR-014。
 - Q: A4 兼容策略的读取侧归一细则? → A: schema v1/v2、`records/` 目录 vs 遗留 jsonl、`{value, provenance}` vs 裸 [[STR-002]] 三类差异全部在**读取与派生视图**侧归一;**源记录中的未知字段原样保留进聚合层(零丢弃)**;不可解析项跳过并计数,零臆造值;源数据零改写(遗留单体流只读回退)。已固化进 FR-007(FR-005/FR-010 承接计数)。

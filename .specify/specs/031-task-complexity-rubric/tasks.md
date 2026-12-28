@@ -6,7 +6,7 @@ description: "Task list for Task Complexity Rubric in Generated Instructions"
 
 **Requirement ID**: 031
 **Requirement Key**: 031-task-complexity-rubric
-**Related Feature**: 032 Task Complexity Rubric (from .specify/memory/features.md)
+**Related Feature**: 032 Task Complexity Rubric (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/031-task-complexity-rubric/`
 **Prerequisites**: plan.md (required), requirements.md (required for user stories), data-model.md, contracts/rubric-section.md
 
@@ -21,7 +21,7 @@ description: "Task list for Task Complexity Rubric in Generated Instructions"
 - DoD-3: Fresh generation includes the rubric (SC-001); existing-doc refresh is verified additive and user-preserving (SC-002, FR-010, FR-011).
 - DoD-4: Full `pytest` suite shows no new failures versus the Phase 1 baseline (Constitution Principle VI).
 - DoD-5: Rubric content is project-neutral — no spec-kit-specific identifiers or paths (FR-008, contract C-9).
-- DoD-6: Feature 032 status and notes are consistent across `.specify/memory/features.md` and `.specify/memory/features/032.md`.
+- DoD-6: Feature 032 status and notes are consistent across `.specify/features.md` and `.specify/features/032-task-complexity-rubric.md`.
 
 **DoD Status**: green
 

@@ -35,8 +35,8 @@
 ### 现状锚点(以源码实测为准)
 
 - **触发与嵌入**:全部 skills(`skills/*/SKILL.md` 实测 31 处)与 18/22 个命令模板(`templates/commands/*.md` 实测;简单命令 agents/constitution/feature/team 不嵌)在 wrap-up 阶段嵌入 canonical `## Feedback` 步骤,真源为 `.specify/shared/workflow/feedback-step.md`。
-- **引擎**:`feedback-utils.py`(工具记录 `<TOOL:.specify/memory/tools/feedback-utils.py.md>`,Verified)提供 record / status / list / mark-submitted / reindex / package / upstream 七个动作。
-- **存储**:`.specify/memory/feedback/`,Markdown 条目 + `index.json`;条目以 `(unit_id, run_id)` 去重,`scope: local`,正文为自由文本 `## Review` + `## Optimization Points`。
+- **引擎**:`feedback-utils.py`(工具记录 `<TOOL:.specify/tools/feedback-utils.py.md>`,Verified)提供 record / status / list / mark-submitted / reindex / package / upstream 七个动作。
+- **存储**:`.specify/feedback/`,Markdown 条目 + `index.json`;条目以 `(unit_id, run_id)` 去重,`scope: local`,正文为自由文本 `## Review` + `## Optimization Points`。
 - **流转**:阈值默认 10 条触发合并提交提示 → package 打 zip → 用户**手动**投递 → mark-submitted 本地归档复位;intake 侧为框架仓库根 `feedback/` 目录。
 - **痛点确认**:(1) 条目内容是对该单元整次运行的全局自评,无系统部位归属,消费侧无法按切片定向处理;(2) 无用户管理接口,处置只能翻文件或手工调引擎脚本;(3) 反馈点本身没有显式定义,「系统里有哪些反馈点、各收集什么」只能人工通读模板归纳。
 

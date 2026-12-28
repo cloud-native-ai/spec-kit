@@ -89,7 +89,7 @@ directory — the directory path is a `tasks` decision against the sanctioned re
 per run) is the binding constraint, not the literal name.
 
 **The directory is decidable by its parent, not by a new store.** The receipt lands one level under
-`.specify/memory/retention/`, which `record-retention.py` already owns as its holding root; the sibling directories
+`.specify/retention/`, which `record-retention.py` already owns as its holding root; the sibling directories
 under it are the retention engine's own. This feature therefore adds **no new top-level store** — the test a reader
 applies is "does the parent already exist and already hold this kind of file?", and the receipt passes it because the
 retention family is exactly "one file per entry under a holding root". M-07 flagged that the parent currently holds only

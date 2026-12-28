@@ -2,7 +2,7 @@
 
 | FR | Clause(s) | Deliverable |
 |----|-----------|-------------|
-| FR-001 | C-101, C-206 | stage-prompts/post-merge step; integration record field |
+| FR-001 | C-101 | stage-prompts/post-merge step; integration record field |
 | FR-002 | C-102 | U6 block path + report |
 | FR-003 | C-103 | U1 fail-closed rule |
 | FR-004 | C-104 | implement U4 status gate |

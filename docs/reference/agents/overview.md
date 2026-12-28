@@ -33,7 +33,7 @@ Agent 为准——这里描述的是当前**已实现**的机制，而非提案�
    (author)     (refine)   (run: one          (define|run:     (refine team: stages/
         │        │         execution per       parallel|serial|  thresholds/maturity)
         ▼        ▼         run)                iteration|continuous)
-   skills/internal/create-agent/templates/*        .specify/agents/{templates,instances}/*.agent.md  ──(per-file symlink)──▶ .qoder/agents/, .github/agents/, …
+   skills/internal/create-agent/templates/*        .specify/agents/{templates,instances}/*.agent.md  ──(render: real files)──▶ .qoder/agents/
    (Role × Stage × Type source)           (persisted Team members)
 ```
 

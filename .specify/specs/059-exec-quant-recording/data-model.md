@@ -84,7 +84,7 @@
 ### 1.3 执行量化存储(Execution Quant Store)
 
 ```text
-.specify/memory/exec-quant/
+.specify/exec-quant/
 ├── records.jsonl   # 执行量化记录,append-only,永不改写
 └── scores.jsonl    # 用户打分行,append-only,按时间后者胜
 ```

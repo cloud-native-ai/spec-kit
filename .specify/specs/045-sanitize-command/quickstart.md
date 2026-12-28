@@ -4,7 +4,7 @@
 
 ## 走查 1:检查模式——真实过期残留检出(US1,SC-001)
 
-前提:本仓 `.specify/memory/todo/20260812-evidence-session-backlog.md` 存在(声明五项未落地,实际已由 1a090c72 合入)。
+前提:本仓 `.specify/todo/20260812-evidence-session-backlog.md` 存在(声明五项未落地,实际已由 1a090c72 合入)。
 
 ```bash
 # 1) 确定性检查 + 语义候选采集(写入仅落台账)
@@ -31,13 +31,13 @@ python3 scripts/python/sanitize-utils.py --action status --workspace-root . --fo
 #    /speckit.sanitize 呈现计划 → 用户确认 → confirmed 置 true
 
 # 2) 未确认直接 apply 被拒
-python3 scripts/python/sanitize-utils.py --action apply --plan .specify/memory/sanitize/cleanup-plan.json --workspace-root . --format json
+python3 scripts/python/sanitize-utils.py --action apply --plan .specify/sanitize/cleanup-plan.json --workspace-root . --format json
 # → 退出码 2 {"error": "plan not confirmed"};零删除零移动
 
 # 3) 确认后执行
-python3 scripts/python/sanitize-utils.py --action apply --plan .specify/memory/sanitize/cleanup-plan.json --workspace-root . --format json
+python3 scripts/python/sanitize-utils.py --action apply --plan .specify/sanitize/cleanup-plan.json --workspace-root . --format json
 # → executed: [{findingId, disposition: "delete", outcome: "ok"}]
-#   artifacts: [{change: "deleted", path: ".specify/memory/todo/20260812-...md"}]
+#   artifacts: [{change: "deleted", path: ".specify/todo/20260812-...md"}]
 #   状态 pending → resolved;执行报告三要素呈现
 ```
 

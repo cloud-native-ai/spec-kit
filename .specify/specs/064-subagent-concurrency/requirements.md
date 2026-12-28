@@ -11,7 +11,7 @@
 
 **Feature Name**: Subagent 并发归属、CLI 能力档案与生命周期解耦（Subagent Concurrency, CLI Profiles, and Lifecycle Decoupling）
 
-**Binding decision (2026-10-20, `/speckit.clarify`)**: 新建 Feature 064，不绑定既有 Feature。候选核验：058 拥有 U0–U6、状态脊、阶段哨兵与 watcher 判定；061 拥有 `CAPABILITY_MATRIX` 与派发配置；063（在途分支 `bcf27c77`，本分支未登记）拥有 SDD 循环吞吐优化。三者均不拥有「环境级线路登记 + 同仓工作区隔离 + 主/子会话生命周期解耦」的完整范围，且 064 是对它们的增量层而非替代，故新建。已登记于 `.specify/memory/features.md`（Draft）与 `.specify/memory/features/064.md`。
+**Binding decision (2026-10-20, `/speckit.clarify`)**: 新建 Feature 064，不绑定既有 Feature。候选核验：058 拥有 U0–U6、状态脊、阶段哨兵与 watcher 判定；061 拥有 `CAPABILITY_MATRIX` 与派发配置；063（在途分支 `bcf27c77`，本分支未登记）拥有 SDD 循环吞吐优化。三者均不拥有「环境级线路登记 + 同仓工作区隔离 + 主/子会话生命周期解耦」的完整范围，且 064 是对它们的增量层而非替代，故新建。已登记于 `.specify/features.md`（Draft）与 `.specify/features/064-subagent-concurrency.md`。
 
 **Related features**:
 

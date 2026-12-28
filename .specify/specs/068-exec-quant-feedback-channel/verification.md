@@ -194,16 +194,16 @@ verdict=pass
 ### 范围审计（`git status --short`，收口时点逐字）
 
 ```
-?? .specify/memory/exec-quant/records/20261022T064104611801Z-555a87c7.json
-?? .specify/memory/exec-quant/records/20261022T064746217592Z-1811bb0f.json
-?? .specify/memory/feedback/20261022T064104Z-speckit-requirements.md
-?? .specify/memory/feedback/20261022T064746Z-speckit-clarify.md
+?? .specify/exec-quant/records/20261022T064104611801Z-555a87c7.json
+?? .specify/exec-quant/records/20261022T064746217592Z-1811bb0f.json
+?? .specify/feedback/20261022T064104Z-speckit-requirements.md
+?? .specify/feedback/20261022T064746Z-speckit-clarify.md
 ?? .specify/specs/068-exec-quant-feedback-channel/notes/quickstart-run.md
 ?? feedback/feedback-20261022T062525Z.zip
 ```
 
-- 禁改面零命中：全部禁改路径（真实入站包 zip、`.specify/memory/exec-quant/records/`
-  与 `.specify/memory/feedback/` 运行时记录、`.specify/specs/059-*` 制品、镜像
+- 禁改面零命中：全部禁改路径（真实入站包 zip、`.specify/exec-quant/records/`
+  与 `.specify/feedback/` 运行时记录、`.specify/specs/059-*` 制品、镜像
   与逐工具副本）**零修改、零删除、零暂存**——上表仅含 `??` 未跟踪行，且全部
   属「允许原样保留」类（入站包本体 + 前序阶段遗留的运行时记录；本段零新增
   运行时写面，快速启动实跑的写面全部在仓库外夹具，见 `notes/quickstart-run.md`
@@ -245,10 +245,10 @@ Pre-Status-Flip Gate（owner `.specify/shared/workflow/feature-integration.md`�
 
 → 四项全过，2026-10-22 执行状态推进：
 
-- `.specify/memory/features.md` 068 行：Status `Planned → Implemented`，
+- `.specify/features.md` 068 行：Status `Planned → Implemented`，
   Last Updated 格新（日期化证据指针：verification.md §T029/§T030、547/0 名字级、
   提交链）；
-- `.specify/memory/features/068.md`：Status/Last Updated 同步、§ Latest Review
+- `.specify/features/068-exec-quant-feedback-channel.md`：Status/Last Updated 同步、§ Latest Review
   新增 implement 条目（日期化证据指针）、§ Status Tracking Implemented 标记
   (current) 并注明 Ready for Review 的下一步（review 阶段执行 E2 全量 closure 槽）。
 

@@ -61,12 +61,12 @@ post_change_flow_class_units=79
 # -- Evidence records (bind every `pass` claim to an archived file) --
 
 sample_id=SC-001
-evidence_path=.specify/specs/074b-nested-governance/notes/pre-change-measurements.md
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/notes/pre-change-measurements.md
 evidence_sha256=319f81a9b09ddfd08b349ed8e0a804216b649bdceba9c8eb84b1f9c526dcfb9e
 verdict=pass
 
 sample_id=SC-002
-evidence_path=.specify/specs/074b-nested-governance/notes/quickstart-run.md
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/notes/quickstart-run.md
 evidence_sha256=2854caff96ee4aab6d7d431f5e96231af8a58355e34d9585cb9d99bcf7694092
 verdict=pass
 
@@ -166,8 +166,8 @@ commands ran while T026's own row was still open — GATE-8 is measured after cl
 ### GATE-1 — task-file structure
 
 ```console
-$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/074b-nested-governance/tasks.md
-PASS: .specify/specs/074b-nested-governance/tasks.md — 0 error(s), 0 warning(s)
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md
+PASS: .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md — 0 error(s), 0 warning(s)
 rc=0
 ```
 
@@ -192,8 +192,8 @@ the slice landing, not a waived finding.
 
 ```console
 $ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks \
-    --requirements .specify/specs/074b-nested-governance/requirements.md \
-    --tasks .specify/specs/074b-nested-governance/tasks.md
+    --requirements .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md \
+    --tasks .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md
 {"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 8, "task_count": 26,
  "fr_ceiling": 30, "task_ceiling": 40}, "reasons": [], "checked_at": "2026-10-29T06:38:53Z"}
 rc=0
@@ -204,7 +204,7 @@ rc=0
 ```console
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/074b-nested-governance
 claimed clauses (this feature): 30
-baseline: .specify/specs/074b-nested-governance/coverage-baseline.txt (495 names)
+baseline: .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/coverage-baseline.txt (495 names)
 baseline-internal existing uncovered: 495
 uncovered beyond baseline: 0
 
@@ -242,7 +242,7 @@ a second run would only produce a second copy of the same comparison:
   114 / 59), `regen-command-copies.py --check` `OK`, five `cmp`-identical pairs, second generator run
   byte-identical (sha256 `23aaf2684c7fab9f31846e930d0cdf0c7a9ada19a74547dcbdf349862cbbeebb`).
 - **GATE-7** (zero new storage surface) → T024, `notes/quickstart-run.md` § structure:
-  `.specify/state/` (3 names) and `.specify/memory/` (681 names) both `comm -13` and `comm -23`
+  `.specify/state/` (3 names) and `.specify/` (681 names) both `comm -13` and `comm -23`
   empty.
 
 ### GATE-8 / GATE-9 — no open rows, SC rows complete
@@ -251,16 +251,16 @@ Measured **after** closing T026's own row, which is the only moment GATE-8 can b
 
 ```console
 # before closing T026 — read from the commit that still carried the open row
-$ git show 820f65062:.specify/specs/074b-nested-governance/tasks.md | grep -cE '^- \[[ >]\]'
+$ git show 820f65062:.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md | grep -cE '^- \[[ >]\]'
 1
 # after closing T026 — the working tree
-$ grep -cE '^- \[[ >]\]' .specify/specs/074b-nested-governance/tasks.md
+$ grep -cE '^- \[[ >]\]' .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md
 0
-$ grep -cE '^- \[[xX]\] T[0-9]+' .specify/specs/074b-nested-governance/tasks.md
+$ grep -cE '^- \[[xX]\] T[0-9]+' .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md
 26
-$ grep -cE '^- \[~\]' .specify/specs/074b-nested-governance/tasks.md
+$ grep -cE '^- \[~\]' .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/tasks.md
 0
-$ grep -cE '^- \*\*SC-00[12]\*\*' .specify/specs/074b-nested-governance/verification.md
+$ grep -cE '^- \*\*SC-00[12]\*\*' .specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/verification.md
 2
 ```
 

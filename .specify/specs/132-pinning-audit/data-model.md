@@ -112,7 +112,7 @@
 
 | Guard | Pinned fact | Same-trip change |
 |-------|-------------|------------------|
-| `tests/contract/test_pinning_owner_page.py` | `FACES` 元组 11 面 + `assert len(FACES) == 11`（line 233） | 加第 12 面名、断言改 `12`；既有 11 面文本与三张闭集/计量断言不改 |
+| `tests/contract/test_pinning_owner_page.py` | `FACES` 元组 12 面 + `assert len(FACES) == 12`（line 234） | 加第 12 面名、断言改 `12`；既有 11 面文本与三张闭集/计量断言不改 |
 | `tests/contract/test_declaration_facts.py` | `set(contract) - PRE_EXISTING_CONTRACT_KEYS == {...}`（line 463-466） | 新增 `POST_132_FACT_KEYS` 并入允许并集；不删除既有键、不放宽断言 |
 
 ## Invariants

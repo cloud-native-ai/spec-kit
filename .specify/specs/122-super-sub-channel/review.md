@@ -397,3 +397,7 @@ ARC 附读：`completion_conditions` 四项全真（`no_open_rows` / `status_row
 ## 8. Feedback
 
 Please share the contents of this document with the spec-kit framework developers.
+
+## Post-review remediation note (2026-12-28)
+
+T051 was closed in the closure slot (commit `00a98c55b`); `verification.md` DoD-1/DoD-5 and `deferred_tasks=` were reconciled, and both status carriers were migrated `Implemented → Ready for Review`. The review-time ARC/tasks snapshot (61 closed / 1 deferred) above is retained as dated history.

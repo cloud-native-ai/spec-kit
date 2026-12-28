@@ -8,13 +8,13 @@
 
 把外部技能 `think-skills` 重命名并重构为 `coaching-skills`：技能接收「Trainee 目标 + 真实工作」两个位置参数，先在自身上下文里产出双维度执行预期（结果正确性 / 过程效率），再派发**恰好一个**子代理按 Trainee 自身 `SKILL.md` 完成真实工作，教练侧逐步观测并落盘，最后按「预期 vs 实际」产出偏差报告与提升计划，并通过 `improve-skills` 的既有入口应用。
 
-技术路线是**零新增运行时**：技能是一份提示词契约（`skills/external/coaching-skills/`），运行产物是一文一件的 markdown 文件（`.specify/memory/coaching/<run-id>/`），Trainee 解析复用 `run-skills`，子代理派发复用宿主原生能力（降级 `run-agent`），优化复用 `improve-skills`；改名靠既有注册表（flow-class 台账、probe 注册表、`_OBSOLETE_SKILLS`）与既有再生成入口（`sync-mirrors.py`、`regen-command-copies.py`、`probe-utils.py`、`specify render-agents`）落地。
+技术路线是**零新增运行时**：技能是一份提示词契约（`skills/external/coaching-skills/`），运行产物是一文一件的 markdown 文件（`.specify/coaching/<run-id>/`），Trainee 解析复用 `run-skills`，子代理派发复用宿主原生能力（降级 `run-agent`），优化复用 `improve-skills`；改名靠既有注册表（flow-class 台账、probe 注册表、`_OBSOLETE_SKILLS`）与既有再生成入口（`sync-mirrors.py`、`regen-command-copies.py`、`probe-utils.py`、`specify render-agents`）落地。
 
 ## Technical Context
 
 **Language/Version**: Markdown（技能契约）+ Python 3.8+（既有确定性引擎；本特性不新增脚本）
 **Primary Dependencies**: 宿主原生子代理派发（主）/ `run-agent`（降级）/ `run-skills`（Trainee 解析语义）/ `improve-skills`（优化入口）/ `probe-utils.py`、`flow-class-check.py`、`sync-mirrors.py`、`regen-command-copies.py`、`specify render-agents`
-**Storage**: 文件即存储——运行产物落 `.specify/memory/coaching/<run-id>/`；注册表真源为 `shared/definitions/flow-class-definitions.md`、`shared/definitions/probe-definitions.md`、`.specify/features.md`
+**Storage**: 文件即存储——运行产物落 `.specify/coaching/<run-id>/`；注册表真源为 `shared/definitions/flow-class-definitions.md`、`shared/definitions/probe-definitions.md`、`.specify/features.md`
 **Testing**: `pytest`（contract 为主）；四个冻结基线测试显式更新；新增教练产物契约测试（夹具 Trainee）；确定性检查 `pre-analyze-check.py`、`flow-class-check.py --action check`、`probe-utils.py --action compile-embeds --check`、`sync-mirrors.py --check`、`regen-command-copies.py --check`、`scan-confirmation-gates.py`
 **Target Platform**: 任何支持 Spec Kit 的 agent 宿主；技能是提示词层，不依赖特定运行时
 **Project Type**: single（框架源码 + 自举运行时双帽）
@@ -46,7 +46,7 @@
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 17 个 STR 字面量 owner 为 `requirements.md`；封闭活接线面与允许差异集 owner 为 A10（契约 C-2/C-6 只引用，不重列）；运行状态语义 owner 为 `data-model.md` § RunStatus（契约 C-10 与技能正文引用）；FR→条款映射 owner 为本文件 § Phase 1；台账/probe 行各有 owner；计数取实测 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | 澄清句与运行报告按 owner 写作；内部引擎调用形式不出现在用户面 |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | 派发载荷注入快速失败条款并要求子代理显式回传异常行；不可见步骤标 `observation-gap` 不编造 |
-| XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 新目录 `.specify/memory/coaching/` 在同一变更内登记进 `shared/definitions/framework-map.md` 的 memory 区（镜像再生成） |
+| XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 新目录 `.specify/coaching/` 在同一变更内登记进 `shared/definitions/framework-map.md` 的 memory 区（镜像再生成） |
 | XVIII | Grounded Naming | ✅ Pass | 用户裁定的 `coaching-skills` 逐处贯穿：目录、frontmatter、skill_id、unit id、台账行、probe 行、路由行、触发词 |
 
 **Gates Status**: ✅ 全部通过，无未证成 Fail/Partial 行。
@@ -112,7 +112,7 @@ agents/structure-adjuster.agent.md        # skills: list (Agent Template source)
 templates/commands/skills.md              # /speckit.skills routing row + call form
 shared/definitions/flow-class-definitions.md   # ledger row + 台账版本 + change record
 shared/definitions/probe-definitions.md        # probe Object row (id + handler unit)
-shared/definitions/framework-map.md            # register `.specify/memory/coaching/` in the memory area row
+shared/definitions/framework-map.md            # register `.specify/coaching/` in the memory area row
 src/specify_cli/__init__.py               # _OBSOLETE_SKILLS entry + historical comment restatement
 docs/reference/agents/command-and-skills.md    # live example list
 docs/tutorials/quickstart.md              # skill list entry
@@ -123,7 +123,7 @@ tests/contract/test_run_skills_wiring.py           # frozen baseline (roster + r
 tests/contract/                           # NEW coaching contract tests (artifacts, dispatch payload, wiring residues)
 ```
 
-**Structure Decision**: 本特性在既有「外部技能包 + 共享注册表 + 契约测试」形态内落地，新增唯一顶层目录是三处：`skills/external/coaching-skills/`（技能包，替换同名旧包）、`.specify/memory/coaching/`（运行产物区，须登记进 `framework-map.md` 的 memory 行）、以及 `.specify/specs/078-coaching-skills/contracts/`（本规格的设计产物）。不新增 Python 脚本、不改 `AGENT_CONFIG`、不改 `improve-skills` 契约。
+**Structure Decision**: 本特性在既有「外部技能包 + 共享注册表 + 契约测试」形态内落地，新增唯一顶层目录是三处：`skills/external/coaching-skills/`（技能包，替换同名旧包）、`.specify/coaching/`（运行产物区，须登记进 `framework-map.md` 的 memory 行）、以及 `.specify/specs/078-coaching-skills/contracts/`（本规格的设计产物）。不新增 Python 脚本、不改 `AGENT_CONFIG`、不改 `improve-skills` 契约。
 
 ### Mirror Obligations
 
@@ -136,7 +136,7 @@ tests/contract/                           # NEW coaching contract tests (artifac
 | `agents/skill-verifier.agent.md`, `agents/structure-adjuster.agent.md` | `.specify/agents/templates/*.agent.md`（镜像）；`.qoder/agents/*.agent.md`（`specify render-agents --ai qoder`）；`.claude/`/`.github/`/`.opencode/` 的 agents 副本由同一渲染入口按各自字段映射产出 | `sync-mirrors.py --check` 无 DIFF；`.venv/bin/specify render-agents --ai qoder` 后 `grep -rn think-skills .qoder/agents` 为空 |
 | `templates/commands/skills.md` | `.claude/commands/speckit.skills.md`；`.github/prompts/speckit.skills.prompt.md`；`.opencode/command/speckit.skills.md`；`.qoder/commands/speckit.skills.md`（`regen-command-copies.py` 单一扇出；`templates/commands/` 已退役，不产副本） | `regen-command-copies.py --write` 后 `--check` 退出 0 |
 | `shared/definitions/flow-class-definitions.md`, `probe-definitions.md`, `framework-map.md` | `.specify/shared/definitions/*.md`（`shared` → `.specify/shared` 对） | `sync-mirrors.py --check` 无 DIFF；`flow-class-check.py --action check` 报 `matched=79 inventory_units=79` |
-| `shared/definitions/probe-definitions.md`（probe 行改名） | 技能正文编译块 `## Wrap-up`（`probe-utils.py --action compile-embeds`）；`.specify/memory/feedback/probe-map.md`（`--action map`） | `probe-utils.py --action compile-embeds --check` 退出 0 且仍为 `75 units`（改名删一增一、净变化 0；2026-10-30 实测构成：23 个带 `## Wrap-up` 的命令模板 + 52 个技能）；`--action probes --validate` 退出 0 |
+| `shared/definitions/probe-definitions.md`（probe 行改名） | 技能正文编译块 `## Wrap-up`（`probe-utils.py --action compile-embeds`）；`.specify/feedback/probe-map.md`（`--action map`） | `probe-utils.py --action compile-embeds --check` 退出 0 且仍为 `75 units`（改名删一增一、净变化 0；2026-10-30 实测构成：23 个带 `## Wrap-up` 的命令模板 + 52 个技能）；`--action probes --validate` 退出 0 |
 | `src/specify_cli/__init__.py` | 无仓库内镜像；生效路径是 `uv tool install` / `pipx` 后的安装包（本仓库 `.venv/` 是旧版，不做手改） | `python3 -c "import ast,sys; ast.parse(open('src/specify_cli/__init__.py').read())"` 通过；升级清理由 SC-007 夹具 `specify init` 验证 |
 
 ## Complexity Tracking

@@ -24,7 +24,7 @@
 - DoD-7: The closure full-suite slot reports zero NEW name-level failures against `baseline-failed.txt`, and the mirror check reports zero NEW drift against the T001 clean 28-file baseline.
 - DoD-8: No plan-owned artifact is rewritten by implement without a front-loaded `PLAN-EDIT:` declaration; no push, force merge, or confirmation-gate bypass occurs.
 
-**DoD Status**: pending — T001–T039 are `[x]`. DoD-7's full-suite closure slot is deferred to the driver after review by the impl-s7 test-budget instruction, and SC-001/SC-002 are `not_evaluated` with no recorded user waiver. Feature closure remains blocked; see `verification.md` § Closure verification (T039).
+**DoD Status**: green-with-void — T001–T039 are `[x]`; DoD-7 full-suite closure slot completed with 0 new name-level failures; SC-001/SC-002 user-waived (`notes/waiver-070.md`, 2026-10-25); SC-006 not_evaluated. Outdated "closure remains blocked" note corrected 2026-12-28.
 
 ## Completion Gate
 
@@ -171,7 +171,7 @@ Every plan-named test file or fixture has a creating task, an implementation dep
 
 ## Feature Registry Review
 
-The task breakdown introduces no new Feature, merge, or split: the 39 task rows stay inside Feature 070 and below the 40-row ceiling. `.specify/memory/features.md` row 070 remains **Planned**, and `.specify/memory/features/070.md` is unchanged at the tasks stage; the move to Implemented belongs to `/speckit.implement`.
+The task breakdown introduces no new Feature, merge, or split: the 39 task rows stay inside Feature 070 and below the 40-row ceiling. `.specify/features.md` row 070 remains **Planned**, and `.specify/features/070-subagent-task-teams.md` is unchanged at the tasks stage; the move to Implemented belongs to `/speckit.implement`.
 
 ---
 

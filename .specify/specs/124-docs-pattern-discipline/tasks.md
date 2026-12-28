@@ -22,7 +22,7 @@
 - DoD-5: 两顶帽子零新增漂移（`regen-command-copies.py --check` 与 `sync-mirrors.py --check` 对基线比较）；PA7 兼容条目日期化修订且断言不变
 - DoD-6: registry 同步（`.specify/features.md` 124 行 + 详情文件）与 `verification.md` 的 SC 证据读数齐备
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

@@ -61,4 +61,4 @@ implement 收口判据：本特性触碰的 shared / templates / scripts 三对�
 `python3 scripts/python/bilingual-expression-check.py --action census`
 期望：退出码 0（不一致处数 0）；总体 = 词汇表全部双语 Canonical 词条，100% census（R-11）。
 **Pinned by** `tests/contract/test_bilingual_expression.py::test_census_action` + review 阶段实跑留档。
-*premises：`.specify/memory/glossary.md` 为词条唯一来源；中文侧逐字比对（C-011）。*
+*premises：`.specify/glossary.md` 为词条唯一来源；中文侧逐字比对（C-011）。*

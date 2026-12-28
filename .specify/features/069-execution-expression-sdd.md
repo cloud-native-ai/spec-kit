@@ -39,7 +39,7 @@
 ## Implementation Notes
 
 - **分类与同构同文档**（clarify 裁定）：`flow-class-definitions.md` 一份文件承载判据/取值/边界例/台账/类中立清单/同构映射/不可同构边界。理由是「边界例」就是映射为何到此为止的理由，拆到两份文件会各自漂移；命名遵循同目录 `<域>-definitions.md` 惯例（现有 10 份：agent / contract-clause / derivation / dogfooding / framework-map / goal / probe / self-improvement / subagent / tool）。
-- **词义消歧**（同词异义，非冲突）：`execution` 与既有 **Agent Execution**（Agent 三层分类法第三层）同名不同义。消歧义务落在两处——所有者条目的 § 命名空间 小节与 `.specify/memory/glossary.md`；机器侧以带命名空间的 `flow_class` 承载，不以裸 `execution` 作键。`expression` 与 `flow_class` 在本仓作标识符零占用（2026-10-24 实测；`expression` 仅作为普通英文词出现在散文里）。
+- **词义消歧**（同词异义，非冲突）：`execution` 与既有 **Agent Execution**（Agent 三层分类法第三层）同名不同义。消歧义务落在两处——所有者条目的 § 命名空间 小节与 `.specify/glossary.md`；机器侧以带命名空间的 `flow_class` 承载，不以裸 `execution` 作键。`expression` 与 `flow_class` 在本仓作标识符零占用（2026-10-24 实测；`expression` 仅作为普通英文词出现在散文里）。
 - **台账的形态先例**：复杂度轴已有一份同样是「手写声明式表 + 由契约测试派生」的实例——`.specify/specs/027-feedback-mechanism/contracts/command-classification.md` 与 `tests/contract/test_feedback_command_classification.py`（含 `MIN_COMMANDS` 下限与「表完整」vs「没解析出行」的区分）。本特性的对账检查照该形态做，不引入第二套机制。
 - **委托关系是机械事实**：命令模板里以 `.specify/skills/<layer>/<name>/SKILL.md` 形式声明「Load and follow 哪个技能」，检查器据此解析命令↔技能配对，再与台账比对同类，不依赖人工维护的委托清单（FR-039）。
 - **六面门禁的既有 owner**：读者面 = `shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议（A5 不新建第二套读者定义）；结构/链接/构建面 = `create-docs` 的 `skills/external/create-docs/scripts/docs-utils.py`（`--action validate` 管保留名与结构、`--action fix-links` 管链接、站点脚手架存在时由 `improve-docs` § Verify 跑 Hugo 构建）；需求清晰度面 = `validate-requirements.py` + 质量清单；事实一致性判据 = `shared/guidelines/one-source-of-truth.md`（本特性只加检查器）；评审面 = 既有评审流程。
@@ -102,7 +102,7 @@ This is the authoritative transition table cited by `/speckit.feature`, `/specki
 
 | From | To | Owner Command | Trigger / Definition of Done |
 |------|------|----------------|------------------------------|
-| (n/a) | Draft | `/speckit.feature` | Feature row first added to `.specify/memory/features.md`. |
+| (n/a) | Draft | `/speckit.feature` | Feature row first added to `.specify/features.md`. |
 | Draft | Planned | `/speckit.plan` | `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md` exist for the requirement bound to this feature; Constitution Check has no unjustified Fail rows. |
 | Planned | Implemented | `/speckit.implement` | `tasks.md` has zero `[ ]` rows (all tasks are `[X]` closed or `[~]` deferred) AND `verification.md` records a `SC-NNN_status=` row for every Success Criterion in `requirements.md`, drawn from the status vocabulary owned by `.specify/templates/verification-log-template.md` (MUST NOT be narrowed to a subset of it — an honest `partial` is a legal status, not a DoD failure). |
 | Implemented | Ready for Review | `/speckit.review` (or human) | All deferred (`[~]`) tasks are resolved or explicitly waived, and review evidence has been produced. |

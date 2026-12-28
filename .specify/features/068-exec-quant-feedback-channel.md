@@ -2,7 +2,7 @@
 
 **Feature ID**: 068  
 **Name**: 执行量化数据反馈回传与汇总(Exec-Quant Feedback Channel)  
-**Description**: 借助 feedback 手动包通道把各客户项目 `.specify/memory/exec-quant` 执行量化数据(059 的记录产物)作为一等载荷收回 spec-kit 并在本地解出、归因、聚合汇总,使 `/speckit.feedback` 升级为通用框架反馈通道;零自动传输红线保留  
+**Description**: 借助 feedback 手动包通道把各客户项目 `.specify/exec-quant` 执行量化数据(059 的记录产物)作为一等载荷收回 spec-kit 并在本地解出、归因、聚合汇总,使 `/speckit.feedback` 升级为通用框架反馈通道;零自动传输红线保留  
 **Status**: Ready for Review  
 **Created**: 2026-10-22  
 **Last Updated**: 2026-10-22 (review: Implemented → Ready for Review)
@@ -31,7 +31,7 @@
 
 ## Implementation Notes
 
-- plan 阶段定名（2026-10-22，兑现"引擎动作名留 plan"）：接收腿 = feedback-utils.py 新动作 `ingest-exec-quant --package <zip>`（Path A A2 调用点，零新增命令）；汇总腿 = exec-quant.py 新动作 `aggregate`（进 ACTIONS/ARG_MANIFEST，用户可达入口 = 引擎动作，接收不自动汇总）。聚合层落 `.specify/memory/exec-quant/aggregated/<source-slug>/records/`（信封按条）+ `aggregated/summaries/`（按次视图）；identity key = source_project+unit_id+unit_type+run_id+collected_at **五元组**（canonical 内容哈希为独立字段,仅用于同 identity_key 的内容比较,**不入 identity key**——analyze F-01 修正口径,以 FR-008 / contracts C-13 / 单测 `test_identity_key_excludes_content_f01` 为准;本行 2026-10-22 review 阶段就地更正,原行误含「+canonical 内容哈希」,correction-class 已披露于 review.md F5）；载荷封顶 1000 条 / 16 MiB；包内布局 `exec-quant/payload-manifest.json` + `exec-quant/records/`。判据真源 = 规格 contracts/ 4 件（C-PL/C-IN/AG/CS）。
+- plan 阶段定名（2026-10-22，兑现"引擎动作名留 plan"）：接收腿 = feedback-utils.py 新动作 `ingest-exec-quant --package <zip>`（Path A A2 调用点，零新增命令）；汇总腿 = exec-quant.py 新动作 `aggregate`（进 ACTIONS/ARG_MANIFEST，用户可达入口 = 引擎动作，接收不自动汇总）。聚合层落 `.specify/exec-quant/aggregated/<source-slug>/records/`（信封按条）+ `aggregated/summaries/`（按次视图）；identity key = source_project+unit_id+unit_type+run_id+collected_at **五元组**（canonical 内容哈希为独立字段,仅用于同 identity_key 的内容比较,**不入 identity key**——analyze F-01 修正口径,以 FR-008 / contracts C-13 / 单测 `test_identity_key_excludes_content_f01` 为准;本行 2026-10-22 review 阶段就地更正,原行误含「+canonical 内容哈希」,correction-class 已披露于 review.md F5）；载荷封顶 1000 条 / 16 MiB；包内布局 `exec-quant/payload-manifest.json` + `exec-quant/records/`。判据真源 = 规格 contracts/ 4 件（C-PL/C-IN/AG/CS）。
 
 - clarify 裁决(2026-10-22,权威落点 requirements.md `## Clarifications` Session 2026-10-22):A1 有记录即随包(退出开关只能是非阻断可选参数,不构成确认门);A2 聚合子目录定名 `aggregated/`;A3 包级身份 = 项目名/稳定标识(必选)+ 框架 source commit(可选),禁绝对路径、零凭据面;A4 读取侧归一(v1/v2、目录 vs 遗留 jsonl、对象 vs 裸未测),未知字段保留、不可解析跳过计数、源数据零改写;A5 汇总仅本地零自动传输;水位方案被否(新增可变状态,重复代价由接收幂等吸收);汇总显式触发不随接收自动执行。
 - 修订关系对 059 逐条显式(requirements.md 对照表):FR-011 仅打包腿修订;FR-009 存储分界保留;FR-010/FR-012 安全与非阻塞保留;「量化分析、报表、跨 run 聚合」排除项由 US3 兑现;SC-004 由 068 验收期语义替代(059 自身验收不被追溯重写)。
@@ -69,7 +69,7 @@ This is the authoritative transition table cited by `/speckit.feature`, `/specki
 
 | From | To | Owner Command | Trigger / Definition of Done |
 |------|------|----------------|------------------------------|
-| (n/a) | Draft | `/speckit.feature` | Feature row first added to `.specify/memory/features.md`. |
+| (n/a) | Draft | `/speckit.feature` | Feature row first added to `.specify/features.md`. |
 | Draft | Planned | `/speckit.plan` | `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md` exist for the requirement bound to this feature; Constitution Check has no unjustified Fail rows. |
 | Planned | Implemented | `/speckit.implement` | `tasks.md` has zero `[ ]` rows (all tasks are `[X]` closed or `[~]` deferred) AND `verification.md` records a `SC-NNN_status=` row for every Success Criterion in `requirements.md`, drawn from the status vocabulary owned by `.specify/templates/verification-log-template.md` (MUST NOT be narrowed to a subset of it — an honest `partial` is a legal status, not a DoD failure). |
 | Implemented | Ready for Review | `/speckit.review` (or human) | All deferred (`[~]`) tasks are resolved or explicitly waived, and review evidence has been produced. |

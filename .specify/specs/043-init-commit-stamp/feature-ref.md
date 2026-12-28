@@ -1,6 +1,6 @@
 # Feature Reference: 043-init-commit-stamp
 
-**Bound Feature**: Feature 045 Framework Source Provenance(`.specify/memory/features/045.md`)  
+**Bound Feature**: Feature 045 Framework Source Provenance(`.specify/features/045-framework-source-provenance.md`)  
 **Binding rationale**(2026-08-17 `/speckit.clarify` 裁定):**新建** Feature 045——来源溯源(commit 轴)与 024 的 workspace schema 版本轴(迁移注册表/upgrade)正交;024 保持 Draft 不动,双方已互相交叉引用并注明文件名保留(`.specify/version` 归 024 设想,本需求用 `.specify/source.json`)。
 
 ## 映射(本需求 → Feature 045 的能力面)

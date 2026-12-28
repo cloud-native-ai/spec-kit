@@ -52,7 +52,7 @@
 
 ## C-E10 feedback 泳道(纯 Python)
 
-读 `.specify/memory/feedback/index.json` 与条目 frontmatter/正文要点;条目数动态计数;对 `## Optimization Points` 做跨条目重复主题聚合,重复出现的优化点 MUST 以 `signals.recurrence`(次数)呈现,evidenceRefs 指向条目相对路径。index 缺失时回退全量扫描 md 文件(泳道 partial)。
+读 `.specify/feedback/index.json` 与条目 frontmatter/正文要点;条目数动态计数;对 `## Optimization Points` 做跨条目重复主题聚合,重复出现的优化点 MUST 以 `signals.recurrence`(次数)呈现,evidenceRefs 指向条目相对路径。index 缺失时回退全量扫描 md 文件(泳道 partial)。
 
 ## C-E11 退出码总表
 

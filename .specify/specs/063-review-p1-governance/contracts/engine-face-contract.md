@@ -39,4 +39,4 @@
 | C-22 | F4 | FR-014/FR-030 | SC-007 | run-determination.py + feedback-utils.py + exec-quant.py + probe-utils.py |
 | C-23 | F4 | FR-015 | SC-008 | run-determination.py + feedback-utils.py |
 | C-24 | F4/E1 | FR-017 | SC-008 | run-determination.py + feedback-utils.py |
-| C-25 | F4 | FR-016 | SC-007 | all compiled units + .specify/memory/feedback/backlog.md |
+| C-25 | F4 | FR-016 | SC-007 | all compiled units + .specify/feedback/backlog.md |

@@ -8,7 +8,7 @@
 
 ## 绑定结论
 
-需求 050 **新建 Feature 050**,不绑定任何既有 Feature。当前 Feature 总数以 `.specify/memory/features.md` 的头部计数为权威(本 plan 不复制该数值)。
+需求 050 **新建 Feature 050**,不绑定任何既有 Feature。当前 Feature 总数以 `.specify/features.md` 的头部计数为权威(本 plan 不复制该数值)。
 
 ## 绑定依据(证据)
 
@@ -75,13 +75,13 @@ Feature 050 当前 **Draft**(2026-09-07 注册)。本 plan 落 **`Draft → Plan
 
 | 义务 | 状态 |
 |------|------|
-| `.specify/memory/features/050.md` 详情文件(0 残留占位符) | ✅ 已于 clarify 阶段完成 |
+| `.specify/features/050-proactive-flow-trigger.md` 详情文件(0 残留占位符) | ✅ 已于 clarify 阶段完成 |
 | `features.md` 索引行 + 表头计数 49→50(**手工编辑**;`update-feature-index.sh` 为破坏性脚本) | ✅ 已于 clarify 阶段完成 |
 | 相邻 Feature 032 反向交叉引用 | ✅ 已于 clarify 阶段完成 |
 | `features/050.md` § Status Tracking 的 Planned 行更新为达成 + 设计要点 | ✅ 已于 plan 收尾完成 |
 | `features/050.md` § Latest Review 追加本轮设计要点 | ✅ 已于 plan 收尾完成(四项决定性裁定 + 两处被推翻的既有记录 + 门控预算处置) |
 | `features.md` 050 行 Status `Draft → Planned` + Last Updated 追加 **plan 阶段注记** | ✅ 已于 plan 收尾完成(手工编辑) |
-| 新增 Tool 记录 `.specify/memory/tools/trigger-utils.py.md`(Principle XII 义务) | ⬜ 实现期执行(引擎落地后) |
+| 新增 Tool 记录 `.specify/tools/trigger-utils.py.md`(Principle XII 义务) | ⬜ 实现期执行(引擎落地后) |
 | glossary 词条(8 条:主动触发点/情境评估/建议规则/阈值晋升/触发学习状态/情境身份/回合遥测/种子规则) | ✅ 已落地,`validate` 通过 |
 
 ## 交叉引用(消费关系,非归属)

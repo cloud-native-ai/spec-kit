@@ -14,7 +14,7 @@
 **Feature Name**: Goal/Team/Agent 与 SDD 开发流程统一（父特性；Unified Goal/Team/Agent Control Hierarchy with SDD Invocation）
 **Slice**: `074a-authorized-routing`（Feature 074 的切片；不新建 Feature ID，不新增注册行）
 
-绑定说明：Feature 074 已于 `2026-10-28` 由 `/speckit.clarify` Mode A 注册（`.specify/memory/features.md` 索引行与 `.specify/memory/features/074.md` 详情文件）。本切片只复用该绑定：不新建 Feature ID、不新增注册行；Draft→Planned 的状态推进由 plan 阶段按 `.specify/shared/workflow/feature-integration.md` § Status State Machine 拥有。
+绑定说明：Feature 074 已于 `2026-10-28` 由 `/speckit.clarify` Mode A 注册（`.specify/features.md` 索引行与 `.specify/features/074-goal-team-sdd-unification.md` 详情文件）。本切片只复用该绑定：不新建 Feature ID、不新增注册行；Draft→Planned 的状态推进由 plan 阶段按 `.specify/shared/workflow/feature-integration.md` § Status State Machine 拥有。
 
 ## Slice Scope（分解边界）
 
@@ -281,7 +281,7 @@ dispatched.
   that adds or alters a capability or contract, `maintenance` declares one that preserves every
   existing capability and contract, and membership of the `definition-class` value MUST be
   derivable from the target path without judgement: a change whose target path falls under
-  `.specify/memory/constitution.md`, `.specify/instructions.md`
+  `.specify/constitution.md`, `.specify/instructions.md`
   (including its per-tool compatibility symlinks), `.specify/agents/{templates,instances}/`,
   `agents/`, `.specify/skills/`, `skills/`, `.specify/teams/`, or `templates/` is a
   `definition-class` change; a change whose target paths all fall outside these roots is not

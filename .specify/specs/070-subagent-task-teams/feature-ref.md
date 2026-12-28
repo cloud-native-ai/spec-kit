@@ -10,8 +10,8 @@
 
 | Dimension | Mapping |
 |-----------|---------|
-| Feature row | `.specify/memory/features.md` row `070` (Draft → Planned at this plan) |
-| Feature detail | `.specify/memory/features/070.md` (Latest Review / Key Changes / Implementation Notes updated by the plan) |
+| Feature row | `.specify/features.md` row `070` (Draft → Planned at this plan) |
+| Feature detail | `.specify/features/070-subagent-task-teams.md` (Latest Review / Key Changes / Implementation Notes updated by the plan) |
 | Related features | 058 (loop U0–U6, spine, sentinels, U4 — preserved), 060 (`run-agent` dispatch — reused), 061 (`CAPABILITY_MATRIX` — read-only), 063 (fast lane, test budget, plan constraint, detach — preserved), 064 (line registry, Ownership Manifest, worktree, integration queue — reused read-only), 067 (part brief, dispatch log, test economics — extended), 068 (exec-quant channel — preserved) |
 | Team substrate | `create-team` / `run-team` vocabulary is consumed through a schema-compatible preset; neither skill is modified |
 

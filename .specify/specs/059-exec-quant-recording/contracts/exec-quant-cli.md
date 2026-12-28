@@ -58,5 +58,5 @@ python3 .specify/scripts/python/exec-quant.py --action score \
 
 - **action 封闭集对账**:动作经 argparse `choices=["collect", "list-records", "score"]` 声明——`_engine_action_union()` 对 choices 分支实读(与 feedback/probe 引擎同路径;`ACTIONS` 元组分支仅 name-gated 于 run-determination/trigger-utils,见 `contracts/probe-registration.md` §2);`_ENGINE_SIBLINGS` 追加后,Handler 行 `action=collect` 命中 union。
 - **跨引擎动作名零交集**:与既有四引擎动作名零同名(各引擎动作清单以各自源码为真源,不在此复述);由测试扩展钉死——跨引擎动作名交集断言 = ∅ + choices exact-pin。
-- **存储边界**:引擎只写 `.specify/memory/exec-quant/`;不触 feedback store、session store、任何上送路径(FR-009/FR-011)。
+- **存储边界**:引擎只写 `.specify/exec-quant/`;不触 feedback store、session store、任何上送路径(FR-009/FR-011)。
 - **新引擎 exact-pin**:`test_exec_quant_action_set_exact`(新增于 test_probe_engine_action_sets.py 扩展)断言 `--action` choices 恰为这三项。

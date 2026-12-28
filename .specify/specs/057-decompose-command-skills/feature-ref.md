@@ -1,7 +1,7 @@
 # Feature Reference: 057-decompose-command-skills
 
 **Bound Feature**: Feature 057 命令技能化分解补全
-**Registry**: `.specify/memory/features.md` 行 057 · Detail: `.specify/memory/features/057.md`
+**Registry**: `.specify/features.md` 行 057 · Detail: `.specify/features/057-decompose-command-skills.md`
 **Spec**: `.specify/specs/057-decompose-command-skills/requirements.md`(Feature ID 057 于 clarify 2026-10-14 裁定新建)
 
 ## 本计划到 Feature 的映射

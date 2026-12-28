@@ -37,8 +37,8 @@ Historical tasks record — 尚未进入 review。本阶段（tasks，2026-11-09
 - `account-clause-coverage.py`：条款车道 `pass`——1,962 条语料条款中 598 条未覆盖而**全部在冻结基线内**，本特性
   声明的 54 条全部被认领；FR 车道 `fail`——57/65 被契约引用组引注，**8 条未引**（FR-030、FR-046、FR-050、FR-051、
   FR-057、FR-063、FR-064、FR-065）已在 `test-evidence/tasks-gates.txt` § 5 具名。
-- 登记写入（本阶段唯一允许的三处）：`.specify/memory/features.md` 的 092 行（`Planned`，`Total Features` 同趟
-  85 → 86）、本详情文件、`.specify/memory/register.md` 的 `D-1`…`D-8` 八行。
+- 登记写入（本阶段唯一允许的三处）：`.specify/features.md` 的 092 行（`Planned`，`Total Features` 同趟
+  85 → 86）、本详情文件、`.specify/register.md` 的 `D-1`…`D-8` 八行。
 - 证据：引用，as-of 2026-12-15，source: `.specify/archive/specs/092-non-disposable/test-evidence/tasks-gates.txt`（六段读数，含命令与退出码）。
 
 **clarify 的八条裁定（一句话各，全文见 `requirements.md` § Clarifications）**：D-1 两套处置词汇不合并、建两张封闭
@@ -87,7 +87,7 @@ Historical tasks record — 尚未进入 review。本阶段（tasks，2026-11-09
 
 ## Status Tracking
 
-- **Draft**: 特性行首次加入 `.specify/memory/features.md`（`/speckit.feature`）。
+- **Draft**: 特性行首次加入 `.specify/features.md`（`/speckit.feature`）。
 - **Planned** (historical): `plan.md`、`data-model.md`、`contracts/`、`quickstart.md` 齐备且宪法检查无未经论证的 Fail 行；这是合并前的生命周期记录。
 - **Relocated** (current): 当前实现归属 Feature 090，本详情保留归档指针与历史证据。
 - **Implemented**: `tasks.md` 零开放行 + 每条 SC 有状态行 + 每条 `final` 路径 SC 为 `pass` + smoke 记录 `pass`，四者同时成立（`/speckit.implement`）。

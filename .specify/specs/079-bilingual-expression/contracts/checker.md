@@ -33,6 +33,6 @@
 
 - **C-010** `scan --scope changed` MUST 只判定改动路径（调用方以 `git diff --name-only <base>..HEAD` 与 `git status --porcelain` 的并集传入）上的信号行；`--scope full` 判定覆盖面清单全量并产出 E6 存量差异清单（dated record，append-only）。SC-002 的合规率分母只取 `--scope changed` 的信号行（FR-006/FR-016：存量不入分母）。(FR-016, SC-002)
 
-- **C-011** `census` 动作 MUST 读取 `.specify/memory/glossary.md` 全部双语 Canonical 词条（复用 `glossary-utils.py` 的表解析模式），对覆盖面清单全量扫描这些词条的定义行，比对中文侧用词与 Canonical 中文侧逐字一致；不一致逐条输出 `file:line [code] message`。抽样比例 = 100% census（R-11）；执行主体是程序，LLM MUST NOT 参与匹配与计数。(FR-005, FR-009, FR-010, SC-005)
+- **C-011** `census` 动作 MUST 读取 `.specify/glossary.md` 全部双语 Canonical 词条（复用 `glossary-utils.py` 的表解析模式），对覆盖面清单全量扫描这些词条的定义行，比对中文侧用词与 Canonical 中文侧逐字一致；不一致逐条输出 `file:line [code] message`。抽样比例 = 100% census（R-11）；执行主体是程序，LLM MUST NOT 参与匹配与计数。(FR-005, FR-009, FR-010, SC-005)
 
 - **C-012** 检查器 MUST NOT 做语义判断（「括号内的英文是否译得准」「这行是否定义处」的信号外部分）；判定只读字符形态与脚本类。LLM MUST NOT 参与匹配、计数或 finding 归因。(FR-009, A7)

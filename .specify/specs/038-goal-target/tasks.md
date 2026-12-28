@@ -101,7 +101,7 @@
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [X] T028 [P] 词汇表消歧条目(FR-017):编辑 `.specify/memory/glossary.md`——新增行 `Goal Target | 目标切片, target 切片 | …(链接概念锚)`(origin/status 按词汇表协议);同表追加 "target" 消歧行,指明 `optimization_target`/`co_targets`、territory `target` 字段、evidence/interview-utils `--target` 与本概念无关,均不改名 [blockedBy: T006]
+- [X] T028 [P] 词汇表消歧条目(FR-017):编辑 `.specify/glossary.md`——新增行 `Goal Target | 目标切片, target 切片 | …(链接概念锚)`(origin/status 按词汇表协议);同表追加 "target" 消歧行,指明 `optimization_target`/`co_targets`、territory `target` 字段、evidence/interview-utils `--target` 与本概念无关,均不改名 [blockedBy: T006]
 - [X] T029 [P] 用户文档(FR-018):编辑 `docs/reference/commands/goal.md`——targets 动作组小节(链接概念锚,不复述);编辑 `docs/reference/commands/team.md`——run 模式 `--target` 参数与复核二分小节 [blockedBy: T014]
 - [X] T030 全仓镜像一致性终检:`python3 scripts/python/sync-mirrors.py --check`(exit 0)+ `find` 抽查无手工双写残留 [blockedBy: T009,T015,T023,T027,T028,T029]
 - [X] T031 全套件终验:对比 T001 基线——零新增失败;既有测试若因合法表面扩展需同任务更新计数,遵循 pin hygiene(计数即契约者在同一任务更新,否则 `len(...)` 派生) [blockedBy: T030]
@@ -172,3 +172,5 @@ Task: "T028 词汇表条目"  |  Task: "T029 用户文档"
 - DoD-4: quickstart.md §1–§5 全走查通过并回写结果
 - DoD-5: 词汇表含「Goal Target」消歧条目;docs/reference/commands/{goal,team}.md 已更新;全文档对概念表述链接 [[STR-004]] 不复述
 - DoD-6: 终态复核二分无执行旁路;派生流程零写入 `goal.md`;切片轴与判据轴无互推
+
+**DoD Status**: green

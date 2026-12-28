@@ -18,7 +18,7 @@ Registered as Draft during `/speckit.clarify` for requirement 045 (2026-08-20), 
 
 ## Planning Note(2026-08-20,/speckit.plan)
 
-plan.md + data-model.md(5 实体:Finding/Store/Cleanup Plan/Material Root/Execution Report)+ 4 contracts(sanitize-engine / sanitize-findings / sanitize-command-template / sanitize-detection-rules)+ quickstart.md(3 走查)+ feature-ref.md。Constitution 13 项 12 Pass / 1 Partial(IX,Complexity Tracking 豁免:新命令面+引擎+台账均为 FR 必需;复用面 docs-utils 断链、sync-mirrors --check、.specify/archive/ 归档根全复用)。核心设计:stdlib-only 引擎 `sanitize-utils.py`(collect/record/status/apply 四动作,退出码 0/1/2)+ 累积台账 `.specify/memory/sanitize/findings.json`(稳定 ID=sha1(category|target) 合并、pending→resolved/dismissed 状态机、未检出自动收敛)+ 破坏性清理前置确认(引擎拒绝无 confirmed 标记的 apply,挂 gate-sanitize-destructive-cleanup 必要性 probe)。实现批次义务:复杂命令分类 17→18、044 门控 baseline total +1、Tool 记录 sanitize-utils.py.md、docs/reference/commands/sanitize.md、4 份工具副本经 regen 传播。
+plan.md + data-model.md(5 实体:Finding/Store/Cleanup Plan/Material Root/Execution Report)+ 4 contracts(sanitize-engine / sanitize-findings / sanitize-command-template / sanitize-detection-rules)+ quickstart.md(3 走查)+ feature-ref.md。Constitution 13 项 12 Pass / 1 Partial(IX,Complexity Tracking 豁免:新命令面+引擎+台账均为 FR 必需;复用面 docs-utils 断链、sync-mirrors --check、.specify/archive/ 归档根全复用)。核心设计:stdlib-only 引擎 `sanitize-utils.py`(collect/record/status/apply 四动作,退出码 0/1/2)+ 累积台账 `.specify/sanitize/findings.json`(稳定 ID=sha1(category|target) 合并、pending→resolved/dismissed 状态机、未检出自动收敛)+ 破坏性清理前置确认(引擎拒绝无 confirmed 标记的 apply,挂 gate-sanitize-destructive-cleanup 必要性 probe)。实现批次义务:复杂命令分类 17→18、044 门控 baseline total +1、Tool 记录 sanitize-utils.py.md、docs/reference/commands/sanitize.md、4 份工具副本经 regen 传播。
 
 ## Latest Review
 

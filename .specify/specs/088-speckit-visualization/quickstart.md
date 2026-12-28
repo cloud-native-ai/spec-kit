@@ -370,7 +370,7 @@ PY
 Actual output on 2026-11-06 (this checkout, through the engine's reader):
 
 ```text
-storage_dir: .specify/memory/exec-quant
+storage_dir: .specify/exec-quant
 legacy stream records: 59 per-record files: 186
 elapsed coverage: {'not_evaluated': 209, 'carried': 36}
 schema_version dist: {2: 226, 1: 19}
@@ -509,7 +509,7 @@ property `SC-012` asks for, measured on the current reader.
 ### M.1 — The executed reading
 
 ```bash
-find .specify/memory/exec-quant -type f | sort | xargs md5sum > /tmp/eq_before.txt
+find .specify/exec-quant -type f | sort | xargs md5sum > /tmp/eq_before.txt
 python3 - <<'PY'
 import importlib.util, pathlib
 spec = importlib.util.spec_from_file_location("eq", "scripts/python/exec-quant.py")
@@ -517,7 +517,7 @@ eq = importlib.util.module_from_spec(spec); spec.loader.exec_module(eq)
 root = pathlib.Path(".")
 print("records:", len(eq.load_store(root)[0]))
 PY
-find .specify/memory/exec-quant -type f | sort | xargs md5sum > /tmp/eq_after.txt
+find .specify/exec-quant -type f | sort | xargs md5sum > /tmp/eq_after.txt
 diff /tmp/eq_before.txt /tmp/eq_after.txt && echo "IDENTICAL"
 ```
 

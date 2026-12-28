@@ -133,7 +133,7 @@ pair, one for the self-improvement pair, five for the improve pair — so `no-ma
 remaining **two facts contribute no row**: `review-segment-sequence` and `history-categories` sit on a unit group that keeps
 an in-scope fact (`ARC verdict mapping` in `C-044`; `history-manifest-schema` in `C-045`), so those units stay in scope and
 a `no-machine-fact` row for them would be the one state R-4 forbids. Their removal is recorded **here** and in
-`.specify/memory/features/084.md` § Latest Review — an absent migration, not a silent deletion.
+`.specify/features/084-harness-triple-structure.md` § Latest Review — an absent migration, not a silent deletion.
 
 **The counts are readings, not commitments.** 8 facts / 8 units is a 2026-11-05 measurement on the tree at `d23490c3`. The
 implement stage re-runs screen S and the anchor greps before writing the file and records the count it measured; a unit that

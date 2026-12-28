@@ -12,7 +12,7 @@
 
 **Language/Version**: Python ≥ 3.8(引擎改动,stdlib-only)+ Markdown(纪律文档、模板、检查单)  
 **Primary Dependencies**: 零新增依赖;复用 `feedback-utils.py`、`sync-mirrors.py`、`regen-command-copies.py`  
-**Storage**: `.specify/memory/feedback/`(条目 + index.json,现状不变);纪律文档落 `shared/guidelines/`;违规清单落本 spec 目录 `audit.md`  
+**Storage**: `.specify/feedback/`(条目 + index.json,现状不变);纪律文档落 `shared/guidelines/`;违规清单落本 spec 目录 `audit.md`  
 **Testing**: pytest(`-m contract` 为主;引擎过滤行为附单元/合同测试);既有基线纪律——动手前记录全套基线  
 **Target Platform**: 跨平台(框架仓库自身;下游经安装继承 `.specify/` 侧)
 **Project Type**: single(框架仓库:templates/ + scripts/ + skills/ + shared/ 多面扇出)  
@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

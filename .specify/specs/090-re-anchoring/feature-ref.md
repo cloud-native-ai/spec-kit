@@ -9,8 +9,8 @@
 | Requirement branch | `090-re-anchoring` |
 | Requirements | [`requirements.md`](requirements.md) |
 | Plan | [`plan.md`](plan.md) |
-| Feature detail | `.specify/memory/features/090.md` |
-| Feature index row | `.specify/memory/features.md` (Draft → Planned at this stage) |
+| Feature detail | `.specify/features/090-re-anchoring.md` |
+| Feature index row | `.specify/features.md` (Draft → Planned at this stage) |
 | Flow class | execution |
 | FR / SC | 10 / 4 |
 | Structure | single page under `shared/definitions/` + edits to five existing rule surfaces + four contract guards |
@@ -25,7 +25,7 @@ hand-edited; the two live governance files are single copies.
 | 1 | `shared/definitions/re-anchoring-definitions.md` | NEW — owner page: two concepts, T0/T1/T2, agent obligation, boundaries | `.specify/shared/` pair, byte-equal |
 | 2 | `shared/definitions/agent-definitions.md` | EDIT — `## Re-Anchoring Obligation` section | `.specify/shared/` pair |
 | 3 | `templates/constitution-template.md` | EDIT — `### XXI. Re-Anchoring (不忘初心 · 温故而知新)` | `.specify/templates/` pair |
-| 4 | `.specify/memory/constitution.md` | EDIT — `### XXII. …`, Sync Impact Report, v1.19.0, `Last Amended` | none (live governance file) |
+| 4 | `.specify/constitution.md` | EDIT — `### XXII. …`, Sync Impact Report, v1.19.0, `Last Amended` | none (live governance file) |
 | 5 | `templates/instructions-template.md` | EDIT — ambient `## Re-Anchoring …` section | `.specify/templates/` pair |
 | 6 | `.specify/instructions.md` | Regenerated from #5 by `scripts/bash/generate-instructions.sh` | none (generated live copy) |
 | 7 | `scripts/bash/generate-instructions.sh` | EDIT — `INSTRUCTIONS_BUDGET_BYTES` raised so the section fits | `.specify/scripts/bash/` pair |
@@ -65,8 +65,8 @@ hand-edited; the two live governance files are single copies.
 
 | Check | Result |
 |-------|--------|
-| Row exists in `.specify/memory/features.md` | yes — 090, status `Draft` before this stage |
-| Detail file `.specify/memory/features/090.md` | yes — Overview / Key Changes / Implementation Notes / Related Files |
+| Row exists in `.specify/features.md` | yes — 090, status `Draft` before this stage |
+| Detail file `.specify/features/090-re-anchoring.md` | yes — Overview / Key Changes / Implementation Notes / Related Files |
 | Status transition this stage | `Draft → Planned` (per the state machine owned by `.specify/templates/feature-details-template.md`) |
 | New feature created or merged | no — 090 is an existing row renumbered from 087 |
 | Classification unchanged | yes — framework-level, functional |

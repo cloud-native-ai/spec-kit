@@ -1,7 +1,7 @@
 # Feature Reference: 033-docs-command → Feature 037
 
 **Requirement key**: `033-docs-command`  
-**Bound Feature**: Feature 037 — Docs Command（`.specify/memory/features.md` 行 037；detail `.specify/memory/features/037.md`）  
+**Bound Feature**: Feature 037 — Docs Command（`.specify/features.md` 行 037；detail `.specify/features/037-docs-command.md`）  
 **Binding decided**: 2026-07-28（/speckit.clarify Q1：新建 Feature，非挂靠）
 
 ## 映射

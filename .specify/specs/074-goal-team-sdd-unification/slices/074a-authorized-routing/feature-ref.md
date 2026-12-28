@@ -10,9 +10,9 @@
 |------|-------|
 | Requirement key | `074a-authorized-routing` |
 | Feature ID / name | 074 Goal/Team/Agent 与 SDD 开发流程统一 (slice `074a-authorized-routing`) |
-| Feature index row | `.specify/memory/features.md` (row 074 — **unchanged**; the slice adds no row) |
-| Feature detail | `.specify/memory/features/074.md` |
-| Specification | `.specify/specs/074a-authorized-routing/requirements.md` |
+| Feature index row | `.specify/features.md` (row 074 — **unchanged**; the slice adds no row) |
+| Feature detail | `.specify/features/074-goal-team-sdd-unification.md` |
+| Specification | `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md` |
 | Parent design (authority) | `.specify/specs/074-goal-team-sdd-unification/` — `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `research.md`, `feature-ref.md` @ `6297c14f6` |
 | Split record | `.specify/state/074-goal-team-sdd-unification.md` § 拆分记录（tasks U4，2026-10-28，`confirmed-user`） |
 | Sibling slice | `074b-nested-governance` (parent FR 020–024 and FR 026–028; not started) |

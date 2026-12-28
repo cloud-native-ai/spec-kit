@@ -129,7 +129,7 @@ Task State Sigil:`[ ]` 待做 / `[X]` 完成 / `[~]` 延迟(须在 Notes 说明)
 - [X] T033 [P] [US5] [blockedBy: T029] 机械联动(shared/skills 面):改写 `shared/workflow/agent-configuration.md`(软链接核验 → 渲染产物核验)、`shared/workflow/interview-walkthrough.md`、`skills/external/create-skills/SKILL.md`、`skills/internal/create-team/references/patterns.md`、`skills/internal/create-team/templates/agents/agent-workflow-schema.md` 中的旧枚举与软链接表述
 - [X] T034 [US5] [blockedBy: T030, T031, T032, T033] 镜像扇出:运行 `python3 scripts/python/sync-mirrors.py --write` 再 `--check`(覆盖 plan.md Mirror Obligations 全部行:`.specify/agents/templates`、`.specify/skills/...`、`.specify/shared/...`、`.specify/templates/...`),exit 0
 - [X] T035 [US5] [blockedBy: T034] 运行 `/speckit.instructions` 刷新 `AGENTS.md`(Agents 注册表与分发叙述;顺带修复缺 ux-analyst 的既有漂移),验证 GATE-6 软链接完好
-- [~] T036 [US5] [blockedBy: T034] 术语表提案 <!-- deferred: 5 条候选条目已列于 feature-ref.md,写入需用户显式确认(术语表协议),本次 implement 收尾时用户未回复 -->:向用户提交 feature-ref.md 的 5 条候选(Meta Agent/Worker Agent/渲染产物/渲染清单/"原 Agent"更正);获确认后写入 `.specify/memory/glossary.md`,未确认则 `[~]` 延迟并注明
+- [~] T036 [US5] [blockedBy: T034] 术语表提案 <!-- deferred: 5 条候选条目已列于 feature-ref.md,写入需用户显式确认(术语表协议),本次 implement 收尾时用户未回复 -->:向用户提交 feature-ref.md 的 5 条候选(Meta Agent/Worker Agent/渲染产物/渲染清单/"原 Agent"更正);获确认后写入 `.specify/glossary.md`,未确认则 `[~]` 延迟并注明
 - [X] T037 [US5] [blockedBy: T030] SC-007 演练:三目录各抽样 ≥3 文件,按 T-1 表一步判类,记录正确率 100%
 
 ## Phase 8: Polish & Cross-Cutting Concerns
@@ -139,7 +139,7 @@ Task State Sigil:`[ ]` 待做 / `[X]` 完成 / `[~]` 延迟(须在 Notes 说明)
 - [X] T040 [blockedBy: T019] SC-003 交付门:运行 `pytest tests/contract/test_tool_mapping.py` 确认"待核实"行数 0(GATE-5)
 - [X] T041 SC-004 演练:在映射中临时加入假想工具行,验证 agent 定义文件零改动,随后还原(记录改动文件清单入 verification.md)
 - [X] T042 [blockedBy: T038] 填写 `.specify/specs/040-agent-metadata-portability/verification.md`:SC-001~008 逐条 pass/partial/deferred + 证据
-- [X] T043 [blockedBy: T042] 收尾:更新 `.specify/memory/features/044.md` 实施备注;执行 Feedback 与 Documentation 收尾步骤
+- [X] T043 [blockedBy: T042] 收尾:更新 `.specify/features/044-agent-metadata-portability.md` 实施备注;执行 Feedback 与 Documentation 收尾步骤
 
 ---
 

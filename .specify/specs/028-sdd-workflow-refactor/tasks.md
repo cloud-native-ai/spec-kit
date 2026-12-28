@@ -25,7 +25,7 @@ description: "Task list: Reclassify sdd-workflow as a Shared Reference Directory
 - DoD-6: Docs describe the shared reference directory, not a skill; `.specify/` mirror regenerated (FR-009).
 - DoD-7: Full `pytest` run shows no new failures vs. the pre-refactor baseline (SC-006).
 
-**DoD Status**: met
+**DoD Status**: green
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -158,7 +158,7 @@ Code-generator/framework layout: source assets at repo root (`shared/`, `skills/
 - [X] T023 Regenerate the `.specify/` mirror from source so it reflects the move (copy `shared/` → `.specify/shared/`, re-sync `.specify/skills/` without `sdd-workflow`, re-sync `.specify/templates/`, regenerate `.specify/instructions.md`); confirm no `sdd-workflow` remnant survives regeneration.
 - [X] T024 Run the zero-reference acceptance gate: `grep -rn "sdd-workflow" .` excluding `.git`, `.venv`, `docs/history`, `docs/archive/03-sdd-workflow-refactor-proposal.md`, and `.specify/specs/028-sdd-workflow-refactor/` → expect empty (SC-001).
 - [X] T025 Run `pytest -q` and compare against the T001 baseline; confirm 0 new failures (SC-006). Record the SC-001…SC-006 status rows and any `[~]` deferrals in `.specify/specs/028-sdd-workflow-refactor/verification.md`.
-- [X] T026 Run `quickstart.md` steps 1-7 as a final manual verification sweep and update Feature 029 detail (`.specify/memory/features/029.md`) with the implementation outcome.
+- [X] T026 Run `quickstart.md` steps 1-7 as a final manual verification sweep and update Feature 029 detail (`.specify/features/029-shared-reference-directory.md`) with the implementation outcome.
 
 ---
 

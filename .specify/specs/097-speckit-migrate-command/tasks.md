@@ -41,7 +41,7 @@
 - DoD-9: **quickstart 真实执行** — 场景 1–5 以仓库源码调用形态真实执行并粘贴输出与退出码到 `notes/quickstart-run.md`。Check: T045 记录非空且逐场景含退出码。
 - DoD-10: **零未完成行** — 无 `[ ]` / `[>]` 行残留。Check: GATE-5。
 
-**DoD Status**: pass（DoD-1…DoD-10 全部 pass，读数见 `verification.md` § Definition of Done readings；2026-11-10 review-repair r1 复核）
+**DoD Status**: green（DoD-1…DoD-10 全部 pass，读数见 `verification.md` § Definition of Done readings；2026-11-10 review-repair r1 复核）
 
 ## Completion Gate
 

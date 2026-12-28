@@ -24,7 +24,7 @@
 - DoD-6: SC-001…SC-007 在 `test-evidence/verification-input.md` 逐条记录状态、命令与证据指针；`final` 路径判据（SC-001…SC-004）记 `pass` 并带 smoke 记录；本特性 red-first 声称由 `verification.md` 的完整 red-run 块支撑（GATE-5）。
 - DoD-7: docs-sync 评估已记录（本特性不改 `docs/`；`docs/` 内容建设属 Out of Scope，仅做评估）。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

@@ -3,7 +3,7 @@
 **Tool Name**: sync-mirrors.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/sync-mirrors.py  
-**Tool ID**: <TOOL:.specify/memory/tools/sync-mirrors.py.md>  
+**Tool ID**: <TOOL:.specify/tools/sync-mirrors.py.md>  
 **Aliases**: sync-mirrors  
 **Status**: Verified  
 **Discovery Origin**: manual-entry  
@@ -22,8 +22,8 @@ Single-source mirror sync engine (adopted from ai-website-cloner-template's sync
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/sync-mirrors.py.md>`
-- Canonical Path: `.specify/memory/tools/sync-mirrors.py.md`
+- Canonical ID: `<TOOL:.specify/tools/sync-mirrors.py.md>`
+- Canonical Path: `.specify/tools/sync-mirrors.py.md`
 
 ## Invocation & I/O Contract
 

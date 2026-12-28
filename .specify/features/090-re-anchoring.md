@@ -45,7 +45,7 @@
 ## Related Files
 
 - `shared/definitions/re-anchoring-definitions.md`
-- `.specify/memory/constitution.md`、`templates/constitution-template.md`
+- `.specify/constitution.md`、`templates/constitution-template.md`
 - `templates/instructions-template.md`、`.specify/instructions.md`
 - `shared/definitions/agent-definitions.md`
 - `skills/external/sdd-loop-driver/references/checkpoint-protocol.md`

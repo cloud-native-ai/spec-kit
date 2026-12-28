@@ -22,7 +22,7 @@
 - DoD-5: 四个框架源经 `sync-mirrors.py --write` 投影到 `.specify/` 镜像；源↔镜像 byte-identical，双形态执行同一 fixture 结果一致
 - DoD-6: 范围闭合（变更集 ⊆ Expected Artifact Set ∪ 规格子树证据类；零新机制/服务/第二分类数据文件），registry 两载体同步，`verification.md` 逐 SC 证据收口
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

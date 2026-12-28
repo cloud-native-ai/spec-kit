@@ -37,7 +37,7 @@ DRIFT detected — run: python3 scripts/python/sync-mirrors.py --write
 解读（两档判据，不得混用）：
 - **不触碰对**：209 条既有漂移先于本规格存在，绝对全绿判据不可写；判据取相对形式——零 NEW drift。
 - **触碰对**：
-  - `skills/external/humanize/` ↔ `.specify/skills/humanize/` 为**新增对**，落位时须字节一致；
+  - `skills/external/humanize-conclusion/` ↔ `.specify/skills/humanize-conclusion/` 为**新增对**，落位时须字节一致；
   - `shared/definitions/probe-definitions.md` ↔ `.specify/shared/definitions/probe-definitions.md` **基线已漂移**（第 181 行），对已被触碰的对「零 NEW drift」无判别力——实现期判据为特性限定同步（`--only` 该前缀）后**绝对字节一致**，且同步不拖入其他对的变更。
 
 ## S3 — Wrap-up 编译面基线（已实跑，相对判据）
@@ -146,7 +146,7 @@ scanned: 264 lines, 40 definition rows, 4 shared strings
 # 1) 编辑框架源（两顶帽子——全部改源侧，镜像由步骤 4 承载）：
 #    shared/definitions/probe-definitions.md  加入 skill-humanize-wrapup 单元行 + h-docs-sync-eval 绑定行（命令侧零单元）
 #    templates/commands/humanize.md           新命令模板（薄入口，Simple：无 Wrap-up、无 probe 单元）
-#    skills/external/humanize/SKILL.md        执行技能（含待编译的 Wrap-up 骨架或由步骤 2 创建）
+#    skills/external/humanize-conclusion/SKILL.md        执行技能（含待编译的 Wrap-up 骨架或由步骤 2 创建）
 # 2) 编译 Wrap-up 面（全局写入；溢出面按 S3 判据处置）
 python3 .specify/scripts/python/probe-utils.py --action compile-embeds
 # 3) 生成按工具副本

@@ -28,8 +28,8 @@
 
 ## 单一真源
 
-- **C-007** 类别取值 MUST 只存在于声明行。`.specify/memory/features.md` MUST NOT 新增类别列，
-  `.specify/memory/features/<ID>.md` MUST NOT 保存该取值；两处至多留一条指向声明行的指针。
+- **C-007** 类别取值 MUST 只存在于声明行。`.specify/features.md` MUST NOT 新增类别列，
+  `.specify/features/<ID>.md` MUST NOT 保存该取值；两处至多留一条指向声明行的指针。
   同一特性线出现第二处声明 MUST 判缺陷并由确定性检查报出，MUST NOT 依赖人工阅读发现。(FR-002)
 
 ## 缺省与阻断

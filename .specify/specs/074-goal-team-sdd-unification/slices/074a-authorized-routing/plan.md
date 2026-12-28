@@ -2,7 +2,7 @@
 
 **Branch**: `074-goal-team-sdd-unification` | **Date**: 2026-10-29 | **Spec**: [requirements.md](requirements.md)
 **Requirement → Feature**: `074a-authorized-routing` → Feature 074 Goal/Team/Agent 与 SDD 开发流程统一（Unified Goal/Team/Agent Control Hierarchy with SDD Invocation）
-**Input**: Specification from `.specify/specs/074a-authorized-routing/requirements.md` (20 FR / 6 SC / 10 shared strings; requirements + clarify ratified 2026-10-29), projected from the parent design at `.specify/specs/074-goal-team-sdd-unification/` (committed at `6297c14f6`)
+**Input**: Specification from `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md` (20 FR / 6 SC / 10 shared strings; requirements + clarify ratified 2026-10-29), projected from the parent design at `.specify/specs/074-goal-team-sdd-unification/` (committed at `6297c14f6`)
 
 ## Summary
 
@@ -79,12 +79,12 @@ uncovered 0), `pre-analyze-check.py --stage plan`, `sync-mirrors.py --check` and
 `regen-command-copies.py --check` (baseline clean), `flow-class-check.py` (no new flow unit), and the
 191-case targeted suite — with real output in `test-evidence/plan-stage-checks.md`.
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.15.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.15.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every slice clause cites the requirement it serves, and each inherited clause names its parent source (`父 C-nn`); the owner document is created because FR-014 requires exactly one owner (direct read, subagent unavailable) |
-| II | Feature-Centric Development | ✅ Pass | The slice binds to Feature 074 without adding a Feature row; the parent's `Planned` status is unchanged and the slice's key changes are recorded in `.specify/memory/features/074.md`; no feature is created, merged, or split (direct read, subagent unavailable) |
+| II | Feature-Centric Development | ✅ Pass | The slice binds to Feature 074 without adding a Feature row; the parent's `Planned` status is unchanged and the slice's key changes are recorded in `.specify/features/074-goal-team-sdd-unification.md`; no feature is created, merged, or split (direct read, subagent unavailable) |
 | III | Intent-Driven Development | ✅ Pass | The three user stories fix the what/why; `research.md` RA1–RA9 records the rejected alternative behind every projection choice (mirroring the parent files, renumbering the rules, adding cases to the existing suite) (direct read, subagent unavailable) |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | Five new behaviour groups with named pinning tests, red-first by plan; § 3 of `feature-ref.md` maps every FR to a clause and every clause to a surface; the declared pin change is one member, guarded from both sides (`test_neutral_metadata_schema.py:130`/`:137`) (direct read, subagent unavailable) |
 | V | AI Agent Integration Standards | ✅ Pass | No agent roster, provider, or config-key change. The new metadata key is tool-neutral by construction (`renders_to_tools = False`), so no host's field mapping changes; `test_tool_mapping.py` keeps every rendering key mapped (direct read, subagent unavailable) |
@@ -117,7 +117,7 @@ and named pinning tests), and `feature-ref.md` (15-row delivery surface, 20-row 
 ### Documentation (this spec)
 
 ```text
-.specify/specs/074a-authorized-routing/
+.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/
 ├── plan.md                 # This file (/speckit.plan output)
 ├── requirements.md         # Input (20 FR / 6 SC / 10 shared strings; parent mapping; D-1/D-2/D-3)
 ├── research.md             # Phase 0 output: rulings RA1–RA9 with measured anchors
@@ -220,7 +220,7 @@ N/A — the Constitution Check has no ❌ Fail and no ⚠ Partial row.
 ## Parent Design Mapping
 
 **Reading**: the slice's requirement entries come from
-`.specify/specs/074a-authorized-routing/requirements.md` § Parent Mapping (parent FR-001–FR-019 plus
+`.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md` § Parent Mapping (parent FR-001–FR-019 plus
 parent FR 025, parent SC-001–SC-004 / SC 006 / SC 007, parent STR-001–STR-009 / STR 011). The parent
 design at `.specify/specs/074-goal-team-sdd-unification/` is the design authority: every slice clause is
 a projection of the parent clause named in its `父 C-nn` tag, and the parent contract file is recorded

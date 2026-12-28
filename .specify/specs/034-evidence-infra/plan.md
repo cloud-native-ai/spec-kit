@@ -21,19 +21,19 @@
 
 **Language/Version**: Python ≥3.8(evidence-utils.py,stdlib-only)+ Node.js ≥22.20.0(采集引擎,ESM,零 npm 外部依赖)  
 **Primary Dependencies**: 无新增第三方依赖——引擎仅用 `node:` 内置模块;Python 侧仅 stdlib(argparse/json/subprocess/hashlib/pathlib);上游的 tree-sitter/esbuild WASM 依赖随不复制的 canvas 子树整体剥离  
-**Storage**: 文件系统——`.specify/memory/evidence/<run-id>/{findings.json,manifest.json,lanes/*.json}` + `index.json`(仿 feedback 存储);引擎源码托管 `scripts/js/better-harness/` ↔ `.specify/scripts/js/better-harness/`(全量镜像,FR-014)  
+**Storage**: 文件系统——`.specify/evidence/<run-id>/{findings.json,manifest.json,lanes/*.json}` + `index.json`(仿 feedback 存储);引擎源码托管 `scripts/js/better-harness/` ↔ `.specify/scripts/js/better-harness/`(全量镜像,FR-014)  
 **Testing**: pytest(主栈,新增 contract 测试校验 findings.json 合同与 CLI 表面)+ `node --test`(从上游摘取的引擎子集测试,落 `tests/js/`,`tests/js/run.sh` 包装)  
 **Target Platform**: Linux / macOS(与 spec-kit 现行脚本一致);Windows 兼容性随上游代码继承,不额外验证  
 **Project Type**: single(CLI 工具包 + 模板/技能资产库,延续既有布局)  
 **Performance Goals**: collect 全泳道单次运行 ≤ 60s(本仓库规模);doctor ≤ 5s;无并发要求(确定性单进程编排)  
-**Constraints**: 引擎子进程调用 argv-array、shell=False;证据落盘经脱敏双闸(引擎侧漏斗 + Python 白名单过滤);`.specify/memory/evidence/` 排除出 feedback package;技能 ≤500 行;improve-* 改动各 30~60 行级  
+**Constraints**: 引擎子进程调用 argv-array、shell=False;证据落盘经脱敏双闸(引擎侧漏斗 + Python 白名单过滤);`.specify/evidence/` 排除出 feedback package;技能 ≤500 行;improve-* 改动各 30~60 行级  
 **Scale/Scope**: 引擎子集约 1.0 MB / ~60 个 .mjs 文件 ×2(镜像);1 个新 Python 引擎(预估 ~600 行);1 个新技能 + 1 个共享约定文档 + 3 个技能改造;测试 ~10 个上游 .test.mjs + ~3 个新 pytest 文件
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -90,7 +90,7 @@ scripts/js/better-harness/                 # 引擎子集(D1 源码托管;上游
 .specify/scripts/js/better-harness/        # ↑ 全量镜像(FR-014,diff -rq 校验)
 .specify/scripts/python/evidence-utils.py  # 泳道编排引擎(stdlib-only;doctor/collect/list/latest/compare)
 scripts/python/evidence-utils.py           # ↑ 镜像(现行 scripts/python ↔ .specify/scripts/python 规则)
-.specify/memory/evidence/                  # 证据存储:<run-id>/{findings,manifest,lanes/} + index.json
+.specify/evidence/                  # 证据存储:<run-id>/{findings,manifest,lanes/} + index.json
 skills/internal/collect-evidence/                   # 公共采集技能:SKILL.md + references/{evidence-contract,evidence-discipline}.md
 .specify/skills/internal/collect-evidence/          # ↑ 镜像
 skills/external/improve-skills/SKILL.md             # 消费改造:Step 2 升级为证据步骤(30~60 行级)
@@ -106,7 +106,7 @@ tests/contract/test_evidence_step_conformance.py # 三 improve 技能证据步�
 .specify/instructions.md                   # Skills 注册表 + 技能计数更新(经 /speckit.instructions 或对应编辑)
 ```
 
-**Structure Decision**: 延续既有"scripts/ + skills/ + shared/ 三面镜像"的单仓布局,新增唯一顶层新目录族 `scripts/js/`(及其 `.specify/scripts/js/` 镜像)承载 Node 引擎子集;证据存储挂在既有 `.specify/memory/` 下与 feedback 平级;不新增 /speckit.* 命令,消费面全部通过技能与共享约定文档落地。
+**Structure Decision**: 延续既有"scripts/ + skills/ + shared/ 三面镜像"的单仓布局,新增唯一顶层新目录族 `scripts/js/`(及其 `.specify/scripts/js/` 镜像)承载 Node 引擎子集;证据存储挂在既有 `.specify/` 下与 feedback 平级;不新增 /speckit.* 命令,消费面全部通过技能与共享约定文档落地。
 
 ### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*
 

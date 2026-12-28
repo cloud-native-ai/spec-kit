@@ -70,7 +70,7 @@
 
 **前置实测**（澄清的事实基座，均为本次实跑）：`/usr/bin/python3 --version` → `Python 3.11.0rc1`；`/usr/bin/python3 -m pytest --version` → `pytest 9.0.3`（与 RS-002 记录一致）；`pyproject.toml:5` → `requires-python = ">=3.8"`；`test_reanchoring_contract.py` + `test_sdd_loop_driver_reanchor.py` + `test_constitution_double_landing.py` 合计 **27 passed in 0.15s**；`shared/` 与 `.specify/shared/` 两份 definitions、以及 checkpoint-protocol 的两份镜像 `diff` 全部 IDENTICAL。
 
-- Q: 五处面（owner 文档、两侧宪法、两侧指令面、agent 条款）是否真的同时存在，且以指针互引？ → A: **是，全部实测存在且互引。** owner `shared/definitions/re-anchoring-definitions.md`（63 行，头部声明它拥有「概念定义 / 重载分层 / agent 侧义务」并把执行步骤指给 `checkpoint-protocol.md § Direction audit`）；宪法两侧 `templates/constitution-template.md:389` 与 `.specify/memory/constitution.md:490` 标题逐字相同；指令两侧 `templates/instructions-template.md:106` 与 `.specify/instructions.md:118` 的 `## Re-Anchoring (不忘初心 · 温故而知新)` 段均含 owner 指针；`shared/definitions/agent-definitions.md:107` 起有 `## Re-Anchoring Obligation` 段。**Why**：SC-001 是存在性 + 指针命题，必须逐面取证而非凭提交信息。**落点**：SC-001、FR-001…FR-003、FR-008。
+- Q: 五处面（owner 文档、两侧宪法、两侧指令面、agent 条款）是否真的同时存在，且以指针互引？ → A: **是，全部实测存在且互引。** owner `shared/definitions/re-anchoring-definitions.md`（63 行，头部声明它拥有「概念定义 / 重载分层 / agent 侧义务」并把执行步骤指给 `checkpoint-protocol.md § Direction audit`）；宪法两侧 `templates/constitution-template.md:389` 与 `.specify/constitution.md:490` 标题逐字相同；指令两侧 `templates/instructions-template.md:106` 与 `.specify/instructions.md:118` 的 `## Re-Anchoring (不忘初心 · 温故而知新)` 段均含 owner 指针；`shared/definitions/agent-definitions.md:107` 起有 `## Re-Anchoring Obligation` 段。**Why**：SC-001 是存在性 + 指针命题，必须逐面取证而非凭提交信息。**落点**：SC-001、FR-001…FR-003、FR-008。
 
 - Q: 宪法两侧的**条号**不同（模板 `XXI.` vs 本仓 `XXII.`），而计数 pin 也不同（`TEMPLATE_COUNT = 21` vs `LIVE_COUNT = 22`）——这是漂移还是正当差异？ → A: **裁定：正当差异，不是缺陷，MUST NOT 被「修齐」。** 实测两侧 rostor 逐条比对：本仓宪法含 13 条项目自身原则（SDD as Foundation、Intent-Driven、Code as SSOT、Dogfooding、Tool Reuse 等）在模板中不存在，故同一条 Re-Anchoring 在模板是第 21 条、在本仓是第 22 条。FR-002 只要求**标题一致**与指针引用，未要求条号相同；把条号强行对齐会反过来破坏两份文档各自的自洽。**落点**：FR-002 的解释口径、A2。
 
@@ -173,7 +173,7 @@ A–H 映射表与 Measurement Sources 两节按 092 原文一并搬运，未做
 - **ND-FR-032**: **确认粒度封闭为三值**：`group`（按检测类别分组确认，一次确认覆盖该组全部条目）/ `item`（逐条确认）/ `none-of`（全部提出但只确认被点名者）；未提供时 MUST 取 `group`。MUST NOT 存在第四种粒度，MUST NOT 存在「一次确认 = 全部执行」——全量执行只能由用户逐组或逐条确认构成。
 - **ND-FR-033**: **部分确认后的未确认项 MUST 在报告中以 `unconfirmed` 状态可见**（既不是「尚未给方案」，也不是任何处置值），MUST NOT 被静默丢弃、MUST NOT 在下一轮被自动重试、MUST NOT 计入「本轮已闭合」。
 - **ND-FR-034**: **执行段 MUST 逐组可逆或明示不可逆**：(i) `correct` 与 `supersede` 的标记类改动 MUST 可经一次 `git checkout -- <path>` 回退（只改被确认的既有文件内容）；(ii) `archive` 终为**移动**（`git mv` 语义），其可逆性 MUST 以「源路径 → 归档路径」的显式映射记录在处置记录中；(iii) 执行段 MUST 按**分组边界**落盘并在每组结束时记录一次证据，使中断停在组边界而非条目中间；(iv) 删除 MUST NOT 出现在任何处置中（`archive-not-delete`，与「修复 lane MUST 保持历史证据不被删除」同一义务）。
-- **ND-FR-035**: **执行段证据的落点 MUST 是单一通道**：`.specify/specs/<spec-dir>/test-evidence/`（本特性即 `.specify/archive/specs/092-non-disposable/test-evidence/`）下**一次运行一个文件**；证据 MUST 含四段：前后两次检出读数、被改动路径清单、语料条目编号、处置类别。MUST NOT 把处置结论写进 `.specify/memory/sanitize/findings.json` 或 `.specify/history/`，MUST NOT 新建第二个证据存储。
+- **ND-FR-035**: **执行段证据的落点 MUST 是单一通道**：`.specify/specs/<spec-dir>/test-evidence/`（本特性即 `.specify/archive/specs/092-non-disposable/test-evidence/`）下**一次运行一个文件**；证据 MUST 含四段：前后两次检出读数、被改动路径清单、语料条目编号、处置类别。MUST NOT 把处置结论写进 `.specify/sanitize/findings.json` 或 `.specify/history/`，MUST NOT 新建第二个证据存储。
 - **ND-FR-036**: 回顾 MUST NOT 扩大或缩小到该十目录之外；范围 MUST 由一份声明式的根集合定义（与既有事实声明层同构），MUST NOT 由散落在提示文本里的目录名清单决定。
 - **ND-FR-037**: 该声明 MUST 是 `shared/declarations/facts/` 下的一个**事实声明文件**（本仓投影 `.specify/shared/declarations/facts/`），其 `kind` MUST 取自 `shared/declarations/contract.yaml` 的封闭 `fact_kinds`（不新增 kind），MUST 携带该契约要求的全部 `required_fact_keys`，且 MUST 经**唯一读入口**（`scripts/python/declaration_reader.py`）读取。MUST NOT 在检出引擎里内联一份目录字面量清单，MUST NOT 在命令模板或技能里再写一份。
 - **ND-FR-038**: 根集合的**计数** MUST 与该声明同处声明一次（当前为 10）；任何把该数字写成字面量的位置 MUST 按指针引用该声明。增删目录 MUST 只改该声明一处。
@@ -221,11 +221,11 @@ A–H 映射表与 Measurement Sources 两节按 092 原文一并搬运，未做
 - **ND-FR-063**: Non-Disposable 的落点 MUST 是**下列七面同批落地**，且 owner 唯一（ND-FR-001 的 `shared/definitions/non-disposable-definitions.md`，本仓投影 `.specify/shared/definitions/`）——**本特性 MUST NOT 新增宪法原则，MUST NOT 改动宪法模板与本仓宪法的原则名单**：
   1. **owner 文档**（新）：理念定义、封闭处置集与豁免形态、检测类别封闭集、三类状态的可观察定义与判定主体、回顾面定义、取代协议、重编号判据面、报告 schema、与历史存储 / sanitize 的边界（含「处置映射」一节的两张映射表与裁决规则）。
   2. **声明层**（新）：`shared/declarations/facts/` 下的回顾面根集合声明（`kind: closed-set`），经 `declaration_reader.py` 读取；若另需机器事实同样落该目录，MUST NOT 新造第四个声明目录。
-  3. **术语表**（本仓 `.specify/memory/glossary.md`）：四条术语条目——`Non-Disposable` / `Disposition（处置）` / `Review Surface（回顾面）` / `Exemption（豁免）`；每条指向 owner 文档，MUST NOT 复写其判据。
-  4. **特性注册表**（`.specify/memory/features.md` + `.specify/memory/features/092.md`）：本特性行与详情文件同步登记，含「与宪法 XI『机制修复』子条的边界」一行。
+  3. **术语表**（本仓 `.specify/glossary.md`）：四条术语条目——`Non-Disposable` / `Disposition（处置）` / `Review Surface（回顾面）` / `Exemption（豁免）`；每条指向 owner 文档，MUST NOT 复写其判据。
+  4. **特性注册表**（`.specify/features.md` + `.specify/features/092-non-disposable.md`）：本特性行与详情文件同步登记，含「与宪法 XI『机制修复』子条的边界」一行。
   5. **既有守卫**（零新增门禁步骤）：本特性的契约测试断言「owner 文档存在且非空、声明文件可被唯一读入口读出、术语表四条存在、三份历史面指针存在、`sanitize-utils.py` 的四个封闭集逐字未变」；两条宪法计数 pin（`test_constitution_double_landing.py` 的 template / live / mandate 三计数与 watchlist、`test_fast_fail_discipline.py` 的同批 pin）MUST **保持原值**。
   6. **三份历史面指针**（只在既有章节追加一行指针，不改其正文）：`templates/instructions-template.md` 与 `.specify/instructions.md` 各一行指向 owner 文档的常驻指针、`AGENTS.md`（经 `/speckit.instructions` 生成，随之流动）、`skills/internal/manage-history/SKILL.md` 的回顾段指针。MUST NOT 新增常驻顶级 `##` 章节——否则两条指令面计数 pin（模板 35 / 现网 36）抖动。
-  7. **决定台账**：`.specify/memory/register.md` 一条指向 owner 文档的条目；决定的记录形态归本次 clarify 会话条目，MUST NOT 在 requirements 之外再写第二份决定正文。
+  7. **决定台账**：`.specify/register.md` 一条指向 owner 文档的条目；决定的记录形态归本次 clarify 会话条目，MUST NOT 在 requirements 之外再写第二份决定正文。
 - **ND-FR-064**: ND-FR-063 的**连带义务**（由 clarify 显式认领，MUST NOT 留作隐含）：(i) 新增文件 MUST 在目录治理的既有登记处可见（`shared/definitions/framework-map.md` 或声明层的既有登记）；(ii) 落地点 5 的契约测试 MUST 在**被守物损坏时变红**，即至少一条变异腿；(iii) `AGENTS.md` 的指针 MUST 只经 `/speckit.instructions` 生成，MUST NOT 手改；(iv) owner 文档 MUST 留一节「与宪法的关系」，写明本次**未**新增原则及其理由，否则下一位读者会把「理念没有原则」读成遗漏。
 - **ND-FR-065**: 若用户日后裁定**补一条宪法原则**（OI-4），届时 MUST 按宪法既有五处落点 + 三计数 pin + Sync Impact Report 的完整流程作为一次独立的 MINOR 修订执行；本特性的 FR/SC MUST NOT 预写其条号或 pin 数值。
 

@@ -8,8 +8,8 @@
 
 | Item | Value |
 |------|-------|
-| Feature index row | `.specify/memory/features.md` (ID 087) |
-| Feature detail | `.specify/memory/features/088.md` |
+| Feature index row | `.specify/features.md` (ID 087) |
+| Feature detail | `.specify/features/088-speckit-visualization.md` |
 | Spec | `.specify/specs/088-speckit-visualization/requirements.md` |
 | Plan | `.specify/specs/088-speckit-visualization/plan.md` |
 | Flow class | `execution` (`**Flow Class**` line in `requirements.md`; read by `flow-class-check.py --action lookup --unit-id "spec:088-speckit-visualization"` → `flow_class: execution`, `source: declaration`) |
@@ -113,7 +113,7 @@ persistent store, a console channel, a registry, a state spine or a ledger. Path
 single-file, stdlib-only readers; path 1 is a document; paths 3, 12 and 29 are prompt surfaces.
 
 **Second-slice audit answer, stated separately because it is the one a reader is most likely to doubt**: the
-efficiency element and `/speckit.measure` **write nothing at all**. No path above opens `.specify/memory/exec-quant/`
+efficiency element and `/speckit.measure` **write nothing at all**. No path above opens `.specify/exec-quant/`
 for writing, creates a directory under it, persists a report, adds a cache, an index or a lock, or extends the record
 schema — the store's writer (paths not in this list: `scripts/python/exec-quant.py`) is imported for its **reader**
 only, and the schema declaration is read, never amended (`contracts/ownership-map.contract.md` C-47 rows 10–12,

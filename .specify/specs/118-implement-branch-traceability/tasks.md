@@ -2,7 +2,7 @@
 
 **Requirement ID**: 118
 **Requirement Key**: `118-implement-branch-traceability`
-**Related Feature**: 118 Implement Declared-Branch Traceability（实现声明分支追溯）— `.specify/features/118-implement-branch-traceability.md`（status: Planned）
+**Related Feature**: 118 Implement Declared-Branch Traceability（实现声明分支追溯）— `.specify/features/118-implement-branch-traceability.md`（status: Ready for Review；plan-stage historical value Planned）
 **Branch**: `118-implement-branch-traceability` | **Date**: 2026-11-30 | **Spec**: `.specify/specs/118-implement-branch-traceability/requirements.md` | **Plan**: `plan.md`
 
 **Tests Mode**: ON (Constitution Principle IV "Test-First & Contract-Driven Implementation" — 新行为先写测试（Red-Green-Refactor），关键流有契约测试；本特性的检查器行为测试与守卫测试在实现行之前先行编写并确认失败)

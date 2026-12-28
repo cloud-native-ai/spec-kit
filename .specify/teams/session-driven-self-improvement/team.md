@@ -27,11 +27,11 @@ territory:
     - skills/self-improvement/**            # S4 累积 2 落点;用户 2026-10-08 run 入参授权(S4-2 在序列中);具名目录,非 skills/** 通配
     - .specify/teams/session-driven-self-improvement/**
   read:
-    - .specify/memory/session/**                   # 证据来源 1：session 历史记录（10 文件）
-    - .specify/memory/evidence/**                  # 证据来源 3：大语言模型调查结论（106 文件）—— MUST 消费摘要/字段投影，禁止原文转储（Summary-First）
-    - .specify/memory/feedback/**                  # 被接线的 feedback 存储（26 文件）
-    - .specify/memory/session/2026-10-05-goal-session-driven-self-improvement-interview.md
-    - .specify/memory/session/2026-10-05-goal-session-driven-self-improvement-interview.dag.json
+    - .specify/session/**                   # 证据来源 1：session 历史记录（10 文件）
+    - .specify/evidence/**                  # 证据来源 3：大语言模型调查结论（106 文件）—— MUST 消费摘要/字段投影，禁止原文转储（Summary-First）
+    - .specify/feedback/**                  # 被接线的 feedback 存储（26 文件）
+    - .specify/session/2026-10-05-goal-session-driven-self-improvement-interview.md
+    - .specify/session/2026-10-05-goal-session-driven-self-improvement-interview.dag.json
     - .specify/goals/session-driven-self-improvement/**
     - .specify/goals/command-logic-as-classified-skills/**   # 交互目标：T-003 要求命令只做入口+委派
     - shared/**                                    # 框架源码（definitions / guidelines / patterns / workflow）
@@ -43,7 +43,7 @@ territory:
     - .specify/templates/**                        # 镜像：同上
     - .specify/scripts/**                          # 镜像：同上
     - .specify/instructions.md                     # 由 /speckit.instructions 生成，不手改
-    - .specify/memory/feedback/probe-map.md        # 派生物：由 feedback-utils.py --action map 重建，禁手编
+    - .specify/feedback/probe-map.md        # 派生物：由 feedback-utils.py --action map 重建，禁手编
     - shared/guidelines/proactive-trigger.md       # 情境/信号词表的扩展 MUST 走用户批准通道，本团队不得自行扩表
     - shared/definitions/goal-definitions.md       # Goal 概念 owner；D3 已裁定属性 2 不改
     - .specify/teams/draw-two-layer-structure/**   # 他团队目录
@@ -90,7 +90,7 @@ members:
     lifecycle: temporary
     responsibility: >
       S2 运行判定实现——按 S1 契约把固定规则判断实现为 scripts/python/ 下的确定性程序（Program-First：
-      可表达为固定规则的判断交程序，LLM 只收裁决或摘要）。对 .specify/memory/evidence/ 的 106 个文件
+      可表达为固定规则的判断交程序，LLM 只收裁决或摘要）。对 .specify/evidence/ 的 106 个文件
       MUST 走摘要/字段投影，禁止原文转储（Summary-First）。产出引擎补丁 + 单测补丁到工作区。
     blockedBy: [judgment-contract-designer]
   - agent: agent-stage-executor-template
@@ -183,9 +183,9 @@ binding:
 
 ### 本团队承接的四项细节（D9）
 
-这四项在 `/speckit.anchor` 收窄终态时被刻意从 `## Objective` 移出（决策 D9，账本：`.specify/memory/session/2026-10-05-goal-session-driven-self-improvement-interview.md`），由本团队承接。D1 全文仍逐字保存在 goal.md 的 `## History`，但那是 dated record，不作为当前现实被引用 —— 故在此落为团队的可执行输入。
+这四项在 `/speckit.anchor` 收窄终态时被刻意从 `## Objective` 移出（决策 D9，账本：`.specify/session/2026-10-05-goal-session-driven-self-improvement-interview.md`），由本团队承接。D1 全文仍逐字保存在 goal.md 的 `## History`，但那是 dated record，不作为当前现实被引用 —— 故在此落为团队的可执行输入。
 
-1. **证据来源（三个）** — Session 历史记录（`.specify/memory/session/`）、用户输入、大语言模型调查结论（`.specify/memory/evidence/`，106 文件，MUST 走摘要/字段投影）。三者是运行判定的读取面，由 S1 契约规定各自口径。
+1. **证据来源（三个）** — Session 历史记录（`.specify/session/`）、用户输入、大语言模型调查结论（`.specify/evidence/`，106 文件，MUST 走摘要/字段投影）。三者是运行判定的读取面，由 S1 契约规定各自口径。
 2. **主动流程的内部形状 why → what → how** — why：当前的问题是什么（如 token 消耗过多、耗时过长、问题没有解决、用户不满意），即为什么要触发自我提升，由 session 历史获取；what：需要进行哪些提升，分析哪些方面需要提升；how：该如何进行提升 —— 分析问题、探索思路、实施改造。**这三段是主动 improve 流程自身的内部结构，不是本团队的 stage 计划，也不是 Goal 的 Target**（D3 裁定：阶段不进 Goal，`goal-definitions.md` 属性 2 不改）。本团队的 stage 是「建立这套流程」的工序，与流程内部的三段不同轴。
 3. **被动模式的约束** — 被动触发不得面面俱到，以免干扰当前流程；超出当轮处置范围的发现，经新建 spec 或 todo 记录，留待主动触发处置。落点由 S3 承接。
 4. **开放范围集合** — 提升对象包括但不限于命令、skills、memory。这是一个开放集合，登记在 frontmatter 的 `territory.non_path`（`type: scope-set`）而非 `write` 路径里 —— 因为它不是文件形状，且命令与 memory 今天在 SI-4 路由表里无归口，归口方式由 S1 契约决定。
@@ -194,11 +194,11 @@ binding:
 
 本节是 S1 契约的**已定输入**，不是待议项。S1 MUST 据此撰写，MUST NOT 重新发明。
 
-**B1 — 名称已定**：机制名为 **运行判定 (Run Determination)**，经用户批准通道定名。详见 `territory.non_path` 的 `type: naming` 与 `.specify/memory/glossary.md` 的 `运行判定` 词条（`origin=user`、`status=confirmed`）。S1..S5 的产物标识符、引擎文件名、字段名一律用此名。
+**B1 — 名称已定**：机制名为 **运行判定 (Run Determination)**，经用户批准通道定名。详见 `territory.non_path` 的 `type: naming` 与 `.specify/glossary.md` 的 `运行判定` 词条（`origin=user`、`status=confirmed`）。S1..S5 的产物标识符、引擎文件名、字段名一律用此名。
 
 **B2 —「正确性」拆两半，只做第一半**：
 
-- **制品正确性（程序可判定，本轮实现）** — 口径 = 本 run 声明的检查里，**名字级失败集差集为空**，且每条返回绿的检查都留有**红先行取证或变异演练**。三件机械均已存在，不新造：`scripts/bash/run-tests.sh --names-out <file>`（第 22、29 行）产出排序后的 FAILED nodeid 列表，配合 `comm -13 baseline current` 求差；`red-first-evidence.md` 已在 051 / 052 / 053 三个特性目录实际存在；引擎退出码表全仓一致（0 / 2 / 3 / 4）。真源：`.specify/memory/glossary.md` 的 `名字级基线`、`Red-First 取证`、`变异演练` 三条。
+- **制品正确性（程序可判定，本轮实现）** — 口径 = 本 run 声明的检查里，**名字级失败集差集为空**，且每条返回绿的检查都留有**红先行取证或变异演练**。三件机械均已存在，不新造：`scripts/bash/run-tests.sh --names-out <file>`（第 22、29 行）产出排序后的 FAILED nodeid 列表，配合 `comm -13 baseline current` 求差；`red-first-evidence.md` 已在 051 / 052 / 053 三个特性目录实际存在；引擎退出码表全仓一致（0 / 2 / 3 / 4）。真源：`.specify/glossary.md` 的 `名字级基线`、`Red-First 取证`、`变异演练` 三条。
 - **语义正确性（不可程序判定，本轮不做）** — 「有没有答对用户的问题」这一类。要么交 LLM 评审、要么交指名人工评审；两者都合法（人工评审是同等形式的判据），但**破坏 Program-First**。若将来要做，MUST 作为**独立一轴**显式声明，MUST NOT 与制品正确性混进同一个数 —— 混了就无法打分。
 - **边界（诚实声明）** — 只覆盖**声明了检查**的 run。未声明检查的 run 在这一轴 MUST 报 `not-evaluated`，**MUST NOT 报 `ok`**（与 053 已确立的 `NOT_EVALUATED` 口径、`run-checks` 对 check 2/3/4 的处理一致：未被评估的检查报绿与通过不可区分）。
 
@@ -206,7 +206,7 @@ binding:
 
 1. **删掉「大部分情况」** —— 那是个对冲词，程序需要的是决策规则而不是概率表述。改为无条件规则，或给出可判定的例外条件（本裁定选后者，见下）。
 2. **保留默认接受，加一条窄例外** —— 换话题 / 结束 session 仍默认视为接受（这是压低噪声底、让被动触发可用的要点，不可整个换成 `not-evaluated`，否则满意度轴长期无输入、机制等于不触发）；但若该换话题或结束**紧邻一个未解决的红**（某引擎非零退出，或某个已上报而用户始终未回应的异常），则记 `not-evaluated` 而非接受。
-   - **不需要新存储**：`proactive-trigger` 每回合已写一行遥测到 `.specify/memory/trigger/telemetry.jsonl`（默认窗口 200 回合、追加即截断），「本回合是否存在未解决的红」是可导出的，MUST NOT 为此新建平行状态。
+   - **不需要新存储**：`proactive-trigger` 每回合已写一行遥测到 `.specify/trigger/telemetry.jsonl`（默认窗口 200 回合、追加即截断），「本回合是否存在未解决的红」是可导出的，MUST NOT 为此新建平行状态。
    - **已知代价（用户知情采纳）**：这条例外使满意度依赖正确性轴，四个量不再互相独立。若将来要解耦，把触发条件收窄到「仅引擎非零退出」—— 耦合更弱，但堵不住「上报了异常、用户没回应就换话题」那一类。
 
 **B4 — `templates/commands/improve.md` 写权归本团队**：详见 `territory.non_path` 的 `type: cross-goal-write`。对方团队的排除条目已落盘，故 S4 照常交付薄壳本身，不再降级为「只交技能 + 薄壳规格」。

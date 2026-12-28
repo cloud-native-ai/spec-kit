@@ -38,7 +38,7 @@ python3 .specify/scripts/python/probe-utils.py --action probe-inject \
   --unit custom:myteam/review-loop --workspace-root <fixture-root>
 ```
 
-**前提清单**：`probe-inject` 动作名与 `--unit` 参数形态以 `probe-utils.py:1355–1381` 实码为准；外部探针文件落 `<fixture-root>/.specify/memory/feedback/probes/`；fixture 需具备 `.specify/shared/definitions/probe-definitions.md`。
+**前提清单**：`probe-inject` 动作名与 `--unit` 参数形态以 `probe-utils.py:1355–1381` 实码为准；外部探针文件落 `<fixture-root>/.specify/feedback/probes/`；fixture 需具备 `.specify/shared/definitions/probe-definitions.md`。
 **钉住它的测试**：`tests/contract/test_client_armed_state.py`（计划，红先行记录见 SC-006）；注入动作的既有行为由 `tests/contract/test_feedback_probe_registry.py` 钉住。
 
 ## S4 一次评审运行自动采集一条指针条目（未实现 — 逐例豁免）

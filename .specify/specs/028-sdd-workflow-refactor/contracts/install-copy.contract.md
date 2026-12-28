@@ -27,7 +27,7 @@ if (resource_path / "shared").exists():
 
 ```python
 _CORE_SPECIFY_ASSETS = [
-    ".specify/memory",
+    ".specify",
     ".specify/templates",
     ".specify/scripts",
     ".specify/skills",

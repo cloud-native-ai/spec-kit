@@ -2,7 +2,7 @@
 
 **Purpose**: Judge whether the slice's requirement set (20 FR / 6 SC / 10 STR) is complete, unambiguous and decidable **before** implementation begins — i.e. whether every clause hands the implementer, the reviewer and the acceptance fixture a verdict they can reach without inventing intent.
 **Created**: 2026-10-29
-**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074a-authorized-routing/`
+**Feature (Requirement Scope)**: Feature 074（Goal/Team/Agent 与 SDD 开发流程统一）→ slice `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/`
 **Requirements (What)**: [requirements.md](../requirements.md)（20 FR / 6 SC / 10 STR；append-only `## Clarifications`；D-1/D-2/D-3）
 **Specifications (How, context only)**: [plan.md](../plan.md)、[tasks.md](../tasks.md)、[data-model.md](../data-model.md)、[contracts/](../contracts/) — 读它们只为暴露需求的缺口/歧义，不评分、不当作需求
 
@@ -82,7 +82,7 @@
 
 - **Verdict counts**: 32 items — **18 pass**, **14 fail**; every item carries a traceability anchor (`Req §…` / `Gap` / `Ambiguity` / `Assumption`), i.e. 32/32 = 100% ≥ the methodology's 80% floor, and no item asks about implementation behaviour (`Verify`/`Test`/`Confirm`/`Check` forms are absent by construction).
 - **Gap-finding method and same-author disclosure** (three facts, stated so a later reader can re-derive the evidentiary strength of every row): (1) the artifacts judged here were authored by the requirements / clarify / plan / tasks dispatches (commits `78e26f0ca`, `907d21fbe`, `a98155404`), not by this dispatch — a fresh, isolated execution — so per `.specify/shared/workflow/objective-analysis-gate.md` § When the gate fires the same-author condition does not fire for this session; (2) the dispatch brief fixed `decomposition=single-package` with no subagent dispatch, so no fresh-context detector was staffed even had the gate fired; (3) therefore every row above is `(direct read)`, and the program-derivable premises were executed rather than assumed — see the validator run below.
-- **Program evidence** (the authority for the counts, not hand-typed): `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074a-authorized-routing/requirements.md` → `status: ok`; `id-contiguous`, `doc-order`, `ref-resolvable`, `marker-count`, `dup-id` all `pass (0)`; `scanned: 492 lines, 26 definition rows, 10 shared strings`; `0 error(s), 0 warning(s)`; exit 0. Structural recounts at this stage: 3 user stories / 11 `Given` scenarios, 13 edge cases, 11 assumptions (`A1`–`A7`, `A9`–`A12`), Parent Mapping rows 20 FR + 6 SC + 10 STR.
+- **Program evidence** (the authority for the counts, not hand-typed): `python3 .specify/scripts/python/validate-requirements.py .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md` → `status: ok`; `id-contiguous`, `doc-order`, `ref-resolvable`, `marker-count`, `dup-id` all `pass (0)`; `scanned: 492 lines, 26 definition rows, 10 shared strings`; `0 error(s), 0 warning(s)`; exit 0. Structural recounts at this stage: 3 user stories / 11 `Given` scenarios, 13 edge cases, 11 assumptions (`A1`–`A7`, `A9`–`A12`), Parent Mapping rows 20 FR + 6 SC + 10 STR.
 - **Fail list (14)** — each is a requirement-set defect handed back, not repaired here (the repair path is the driver's `plan`/`tasks` loop, per this command's Handoffs):
   | Item | Gap | Design face that would inherit it |
   |------|-----|-----------------------------------|

@@ -128,11 +128,11 @@ Requirements served: (FR-024, SC-011).
 ## C-69 · EF-07 — Read-only: both reads leave the store byte-identical, and add no path
 
 Reading the store for the element and for the report MUST leave it unchanged: every file under
-`.specify/memory/exec-quant/` MUST compare equal before and after both reads (including the legacy stream files),
+`.specify/exec-quant/` MUST compare equal before and after both reads (including the legacy stream files),
 and **no new path** MAY be created anywhere under it by either read. No cache file, no derived index, no lock file,
 no migration marker (FR-024).
 
-*Judged by*: a per-file digest of `.specify/memory/exec-quant/` taken before and after both reads, plus a
+*Judged by*: a per-file digest of `.specify/exec-quant/` taken before and after both reads, plus a
 directory listing taken after, stored verbatim in `test-evidence/` (SC-012 Source); `tests/contract/test_measure.py`
 re-asserts the same property over a fixture store.
 

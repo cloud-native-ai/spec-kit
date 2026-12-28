@@ -147,7 +147,7 @@ Expected: with one `blocking` entry present, exit `1` and the printed reason nam
 ```
 
 **Execution status**: PINNED by `tests/contract/test_review_feedback_boundary.py`.
-**Premises**: the feedback store is the project-local `.specify/memory/feedback/`; the engine's entry key is `(unit_id, run_id)`; all three units (`/speckit.review`, `skill:review-sdd-process`, `skill:code-review`) are already registered in the probe registry, so no wrap-up recompilation is needed.
+**Premises**: the feedback store is the project-local `.specify/feedback/`; the engine's entry key is `(unit_id, run_id)`; all three units (`/speckit.review`, `skill:review-sdd-process`, `skill:code-review`) are already registered in the probe registry, so no wrap-up recompilation is needed.
 
 Expected: a framework friction item (a receipt gap, a missing renderer) is a legal entry; a code defect copied out of `code-review.md` is a violation of the written classification duty; the review command's closing step list is unchanged; nothing is transmitted automatically; and the run leaves three unit records rather than one merged or two truncated ones.
 

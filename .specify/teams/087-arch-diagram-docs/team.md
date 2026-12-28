@@ -22,7 +22,7 @@ territory:
     - templates/**
     - shared/**
     - tests/**
-    - .specify/memory/**
+    - .specify/**
     - .specify/skills/**
     - .specify/templates/**
   read:

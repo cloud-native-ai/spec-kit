@@ -33,8 +33,8 @@ territory:
     - shared/definitions/goal-definitions.md
     - .specify/shared/definitions/goal-definitions.md
     - tests/contract/**
-    - .specify/memory/features.md
-    - .specify/memory/features/094.md
+    - .specify/features.md
+    - .specify/features/094-goal-team-parallel.md
   read:
     - "**"
   forbidden:

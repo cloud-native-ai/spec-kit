@@ -8,7 +8,7 @@
 
 ```bash
 tmp=$(mktemp -d)
-mkdir -p "$tmp/.specify/memory/feedback"
+mkdir -p "$tmp/.specify/feedback"
 ```
 
 ## 1. 造两条 open 条目(模拟同单元同类摩擦) ⚙️
@@ -37,13 +37,13 @@ python3 .specify/scripts/python/feedback-utils.py --workspace-root "$tmp" \
 
 ## 3. 场景化分析(agent 推理)与报告落盘
 
-agent 调出 `/speckit.plan` 模板当前源码核验两条主张 → 聚类为一个 Finding → 按 `contracts/introspection-report.md` schema 写报告到 `$tmp/.specify/memory/feedback/introspection/introspection-<ts>.md`。
+agent 调出 `/speckit.plan` 模板当前源码核验两条主张 → 聚类为一个 Finding → 按 `contracts/introspection-report.md` schema 写报告到 `$tmp/.specify/feedback/introspection/introspection-<ts>.md`。
 
 ## 4. 注册报告(结构校验 + 条目关联) 📌 engine-cli C-1..C-6
 
 ```bash
 python3 .specify/scripts/python/feedback-utils.py --workspace-root "$tmp" \
-  --action introspect-register --report-file "$tmp/.specify/memory/feedback/introspection/introspection-<ts>.md"
+  --action introspect-register --report-file "$tmp/.specify/feedback/introspection/introspection-<ts>.md"
 ```
 
 → 输出 `report_id` / `linked=2` / `disposed=0`;条目 frontmatter 写入 `introspection_ref`。
@@ -62,7 +62,7 @@ python3 .specify/scripts/python/feedback-utils.py --workspace-root "$tmp" \
 ```bash
 python3 .specify/scripts/python/feedback-utils.py --workspace-root "$tmp" \
   --action package --include-introspection
-unzip -l "$tmp/.specify/memory/feedback/packages/feedback-*.zip"
+unzip -l "$tmp/.specify/feedback/packages/feedback-*.zip"
 ```
 
 → zip 内含条目 `.md` + `MANIFEST.md`(末尾 `## Introspection Reports` 节)+ `introspection/introspection-<ts>.md`。

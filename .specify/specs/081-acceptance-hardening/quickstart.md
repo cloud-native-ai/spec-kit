@@ -122,7 +122,7 @@ git status --porcelain | wc -l
 ```
 
 **The invocation shape is the audit's own**: the root is `--repo <root>` and the registry is read from
-`<root>/.specify/memory/features.md`; `--spec-dir` belongs to the single-feature mode and audit mode
+`<root>/.specify/features.md`; `--spec-dir` belongs to the single-feature mode and audit mode
 **rejects** it (exit `2`, naming the flag) rather than ignoring it — a gate that passed `--spec-dir`
 here would be exercising the single-feature shape against an audit root.
 
@@ -134,7 +134,7 @@ report the opposite of what C-10 requires of the mode. Declared expectation once
 audit lists the features that would become `Blocked` under the new rules, writes nothing, and exits
 `0`; the `git status --porcelain` line count is identical before and after.
 
-> **Premises**: (1) the audit reads `.specify/memory/features.md` as it stands, so whatever it reports is a reading of this repository and neither a long list nor an empty one is by itself a defect (081's own row is `Blocked` today and is not an audit subject); (2) audit mode never writes under the audited root, including no cache or lock file; (3) the audit's exit code reflects input validity only (C-10). **Carriers are 081d deliverables, not existing**: `tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing` and the **audit-root** fixture `tests/fixtures/acceptance-hardening/audit-history/` (a `.specify/memory/features.md` plus `.specify/specs/<key>/`, the second fixture shape `data-model.md` § Fixture set declares) are both authored in 081d (contract traceability row FR-020).
+> **Premises**: (1) the audit reads `.specify/features.md` as it stands, so whatever it reports is a reading of this repository and neither a long list nor an empty one is by itself a defect (081's own row is `Blocked` today and is not an audit subject); (2) audit mode never writes under the audited root, including no cache or lock file; (3) the audit's exit code reflects input validity only (C-10). **Carriers are 081d deliverables, not existing**: `tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing` and the **audit-root** fixture `tests/fixtures/acceptance-hardening/audit-history/` (a `.specify/features.md` plus `.specify/specs/<key>/`, the second fixture shape `data-model.md` § Fixture set declares) are both authored in 081d (contract traceability row FR-020).
 
 ---
 

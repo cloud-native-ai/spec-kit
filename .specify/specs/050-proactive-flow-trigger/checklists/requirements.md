@@ -31,7 +31,7 @@
 
 ## Notes
 
-- ~~`Feature ID: Need clarification` is pending by design~~ → **已解决**(clarify 2026-09-07 第二轮 R2-Q1):**新建 Feature 050 Proactive Flow Trigger**。注册义务已全部完成——`.specify/memory/features/050.md` 详情文件(0 残留占位符)、`features.md` 索引行 + 表头计数 49→50(**手工编辑**,`update-feature-index.sh` 为破坏性脚本,承 Feature 049 记录)、相邻 Feature 032 加反向交叉引用。索引一致性已程序校验:50 行 / header 50 / ID 唯一且 1–50 连续 / 详情文件 50 份。
+- ~~`Feature ID: Need clarification` is pending by design~~ → **已解决**(clarify 2026-09-07 第二轮 R2-Q1):**新建 Feature 050 Proactive Flow Trigger**。注册义务已全部完成——`.specify/features/050-proactive-flow-trigger.md` 详情文件(0 残留占位符)、`features.md` 索引行 + 表头计数 49→50(**手工编辑**,`update-feature-index.sh` 为破坏性脚本,承 Feature 049 记录)、相邻 Feature 032 加反向交叉引用。索引一致性已程序校验:50 行 / header 50 / ID 唯一且 1–50 连续 / 详情文件 50 份。
 - Validation details (2026-09-07, iteration 1):
   - **Content quality**: spec describes WHAT/WHY(埋点交付、情境评估建议、阈值晋升、规则优化). The only file paths cited are **existing repo anchors** in 现状锚点 and Measurement Sources(house convention from specs 047/049),不是对新解法的实现规定;新解法的落盘路径/格式/是否引擎化被显式推迟到 `/speckit.plan`(见 Assumptions)。
   - **NEEDS CLARIFICATION markers: 3 raised → 3 resolved**(2026-09-07,同会话内由用户裁定;残留 0):

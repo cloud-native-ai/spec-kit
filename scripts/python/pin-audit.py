@@ -110,7 +110,8 @@ EXIT_FINDINGS = 1
 EXIT_INPUT = 2
 EXIT_UNREADABLE = 3
 
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
+FENCE_OPEN_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})\s*$")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 FIELD_RE = re.compile(r"^\s*([A-Za-z][A-Za-z0-9_-]*)\s*:\s*(.*)$")
 CAP_RE = re.compile(r"本节字节上限\s*[:：]\s*([0-9][0-9,]*)\s*B")
@@ -200,6 +201,10 @@ def _closed_members(engine_repo, slug, expected):
     if not isinstance(statement, list):
         raise UsageError("declaration fact %r statement is not a list" % slug)
     members = tuple(str(member) for member in statement)
+    if len(members) != len(set(members)):
+        raise UsageError(
+            "declaration fact %r declares duplicate members %r" % (slug, members)
+        )
     if set(members) != set(expected):
         raise UsageError(
             "declaration fact %r declares %r; the engine's condition table expects %r"
@@ -277,13 +282,37 @@ def _resolve_scan(workspace, surface):
     return families, roots, instruction
 
 
+def _fence_flags(lines):
+    flags = [False] * len(lines)
+    opening = None
+    for index, line in enumerate(lines):
+        if opening is None:
+            match = FENCE_OPEN_RE.match(line)
+            if match:
+                run = match.group(1)
+                opening = (run[0], len(run))
+                flags[index] = True
+            continue
+        flags[index] = True
+        match = FENCE_CLOSE_RE.match(line)
+        if match:
+            run = match.group(1)
+            if run[0] == opening[0] and len(run) >= opening[1]:
+                opening = None
+    return flags
+
+
 def _comment_mask(lines):
+    fences = _fence_flags(lines)
     mask = [False] * len(lines)
     start = None
     for index, line in enumerate(lines):
         stripped = line.strip()
-        if start is None and "<!--" in stripped:
-            start = index
+        if start is None:
+            if fences[index]:
+                continue
+            if "<!--" in stripped:
+                start = index
         if start is not None:
             mask[index] = True
             if "-->" in stripped:
@@ -305,15 +334,14 @@ def _nearest_heading(lines, comment_mask, marker_index):
 
 def _markers(lines):
     comment_mask = _comment_mask(lines)
+    fences = _fence_flags(lines)
     markers = []
-    in_fence = False
     index = 0
     while index < len(lines):
-        if FENCE_RE.match(lines[index]):
-            in_fence = not in_fence
+        if fences[index]:
             index += 1
             continue
-        if not in_fence and lines[index].strip() == "<!-- pin":
+        if lines[index].strip() == "<!-- pin":
             entries = []
             cursor = index + 1
             closed = False
@@ -390,8 +418,12 @@ def _parse_marker(marker, domains):
 # locator resolution
 # --------------------------------------------------------------------------- #
 def _heading_texts(text):
+    lines = text.splitlines()
+    fences = _fence_flags(lines)
     texts = []
-    for line in text.splitlines():
+    for index, line in enumerate(lines):
+        if fences[index]:
+            continue
         match = HEADING_RE.match(line)
         if match:
             texts.append(match.group(2).strip())
@@ -410,14 +442,21 @@ def _resolve_locator(workspace, locator, unreadable, out_path_for):
     path_part, separator, heading = locator.partition("#")
     if not separator or not path_part or not heading:
         return False
-    target = workspace / path_part
+    candidate = workspace / path_part
+    workspace_root = workspace.resolve()
+    try:
+        target = candidate.resolve()
+    except OSError:
+        return False
+    if target != workspace_root and workspace_root not in target.parents:
+        return False
     if not target.is_file():
         return False
     text = _read_target(target)
     if isinstance(text, Exception):
         reason = getattr(text, "strerror", None) or text.__class__.__name__
-        unreadable.setdefault(str(target.resolve()), {
-            "path": out_path_for(target), "reason": str(reason),
+        unreadable.setdefault(str(target), {
+            "path": out_path_for(candidate), "reason": str(reason),
         })
         return None
     return _heading_texts(text).count(heading) == 1

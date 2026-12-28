@@ -13,7 +13,7 @@ python3 "${SKILL_WORKDIR:-.}/.specify/scripts/python/feedback-utils.py" --action
 | Option | Default | Notes |
 |--------|---------|-------|
 | `--action` | (required) | One of `record`, `status`, `list`, `mark-submitted`, `reindex`. |
-| `--workspace-root` | CWD | Store resolves to `<root>/.specify/memory/feedback/`. |
+| `--workspace-root` | CWD | Store resolves to `<root>/.specify/feedback/`. |
 | `--format` | `text` | `record`, `status`, `mark-submitted`, `reindex` ALWAYS emit JSON; `list` emits text unless `--format json`. |
 
 ## Action: `record`

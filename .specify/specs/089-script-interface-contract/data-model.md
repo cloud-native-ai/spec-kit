@@ -103,7 +103,7 @@ Rules: V-16 (pointer discipline), V-17 (rule/page agreement).
 | Field | Meaning | Carrier |
 |-------|---------|---------|
 | `template_principle` | the new principle on `templates/constitution-template.md` | that file |
-| `live_principle` | the same title on `.specify/memory/constitution.md`, its own next numeral | that file |
+| `live_principle` | the same title on `.specify/constitution.md`, its own next numeral | that file |
 | `mandate_entry` | the `- **<title>** — …` entry inside `- **MUST include**` | `skills/internal/manage-constitution/SKILL.md` |
 | `ambient_section` | `## Script Interface Contract` | `templates/instructions-template.md` + `.specify/instructions.md` |
 | `counts` | `TEMPLATE_COUNT` / `LIVE_COUNT` / `COMMAND_COUNT` / watchlist length | `tests/contract/test_constitution_double_landing.py` |

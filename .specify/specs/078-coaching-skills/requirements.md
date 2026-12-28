@@ -225,7 +225,7 @@
 | `STR-010` | `optimization: applied|skipped|unavailable|failed` | FR-017, SC-005, 运行报告 |
 | `STR-011` | `host-event` | FR-011, A6, 观测记录 |
 | `STR-012` | `self-report` | FR-011, A6, 观测记录 |
-| `STR-013` | `.specify/memory/coaching/<run-id>/` | FR-004, FR-011, FR-014, FR-015, FR-028, SC-001 |
+| `STR-013` | `.specify/coaching/<run-id>/` | FR-004, FR-011, FR-014, FR-015, FR-028, SC-001 |
 | `STR-014` | `expectation.md` | FR-004, SC-001, SC-002 |
 | `STR-015` | `observation.md` | FR-011, SC-001 |
 | `STR-016` | `deviations.md` | FR-014, SC-001 |
@@ -237,7 +237,7 @@
 
 ### Session 2026-10-30
 
-- Q: 078 的 Feature 绑定方式？（原为 Need clarification，无现成匹配 Feature） → A: 新建 Feature 078（Status: Draft），建立 `.specify/memory/features/078.md` 详情与索引行，并在 057 的 Related Specifications 追加反向交叉引用。
+- Q: 078 的 Feature 绑定方式？（原为 Need clarification，无现成匹配 Feature） → A: 新建 Feature 078（Status: Draft），建立 `.specify/features/078-coaching-skills.md` 详情与索引行，并在 057 的 Related Specifications 追加反向交叉引用。
 - Q: Trainee 要做的「真实工作」从哪里来？ → A: 第二个位置参数 `<work>`；教练与 Trainee 在**两个独立上下文**中分别理解同一份 work，保留两份独立读数用于交叉验证 harness 的有效性（落为 FR-029，并约束派发载荷只用 work 原文，FR-009）。
 - Q: 教练「观察」子代理执行的通道以什么为准？ → A: 宿主事件为主（[[STR-011]]）、子代理自报兜底（[[STR-012]]），逐字段标来源，字段级冲突以宿主事件为准（A6 / FR-011）。
 - Q: 四个产物落在哪里、以什么形态？ → A: 独立运行目录 [[STR-013]]，四个固定文件 [[STR-014]] / [[STR-015]] / [[STR-016]] / [[STR-017]]（FR-004 / FR-011 / FR-014 / FR-015 / FR-028）。

@@ -2,7 +2,7 @@
 
 **Branch**: `074b-nested-governance` | **Date**: 2026-10-29 | **Spec**: [requirements.md](requirements.md)
 **Requirement → Feature**: `074b-nested-governance` → Feature 074 Goal/Team/Agent 与 SDD 开发流程统一（Unified Goal/Team/Agent Control Hierarchy with SDD Invocation）
-**Input**: Specification from `.specify/specs/074b-nested-governance/requirements.md` (8 FR / 2 SC / 7 shared strings; requirements + clarify ratified 2026-10-29), projected from the parent design at `.specify/specs/074-goal-team-sdd-unification/` and from the implemented sibling slice `.specify/specs/074a-authorized-routing/` (merged at `9360718a1`)
+**Input**: Specification from `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` (8 FR / 2 SC / 7 shared strings; requirements + clarify ratified 2026-10-29), projected from the parent design at `.specify/specs/074-goal-team-sdd-unification/` and from the implemented sibling slice `.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/` (merged at `9360718a1`)
 
 ## Summary
 
@@ -87,12 +87,12 @@ program-derivable checks were actually executed instead — `clause_extract.py` 
 (measured clean), `flow-class-check.py` (79 units, 0 findings), the 19-file targeted set, and the
 containment baseline capture — with real output in `test-evidence/`.
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.15.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.15.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every local clause cites the requirement it serves and names the parent clause it projects (`parent C-nn`); each of `research.md` RB1–RB10 names the FR it serves (direct read, subagent unavailable) |
-| II | Feature-Centric Development | ✅ Pass | The slice binds to Feature 074 without adding a registry row; the stage appends its entry to `.specify/memory/features/074.md` § Latest Review; no feature is created, merged, or split (direct read, subagent unavailable) |
+| II | Feature-Centric Development | ✅ Pass | The slice binds to Feature 074 without adding a registry row; the stage appends its entry to `.specify/features/074-goal-team-sdd-unification.md` § Latest Review; no feature is created, merged, or split (direct read, subagent unavailable) |
 | III | Intent-Driven Development | ✅ Pass | The two user stories fix the what/why; `research.md` records the rejected alternative behind every projection choice (a second section owner, a new conceptual-model section, an SDD-host preset, a permanent superset ratchet) (direct read, subagent unavailable) |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | Three new behaviour groups with named pinning tests plus one suite whose case set grows in the superset direction; every FR maps to a clause and every clause to a surface (`feature-ref.md` § 3); the four-surface additivity is measured, not asserted (direct read, subagent unavailable) |
 | V | AI Agent Integration Standards | ✅ Pass | No agent roster, provider, or config-key change; the hosting-responsibility rule constrains authored definitions, and the neutral key set stays owned by `src/specify_cli/__init__.py` (cited, not edited) (direct read, subagent unavailable) |
@@ -128,7 +128,7 @@ targeted set 289 passed / 1 pre-existing failed. No new violation; no Complexity
 ### Documentation (this spec)
 
 ```text
-.specify/specs/074b-nested-governance/
+.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/
 ├── plan.md                 # This file (/speckit.plan output)
 ├── requirements.md         # Input (8 FR / 2 SC / 7 shared strings; parent mapping; D-1/D-2/D-3)
 ├── research.md             # Phase 0 output: rulings RB1–RB10 with measured anchors
@@ -253,7 +253,7 @@ re-derived here; each entry records what changed in the design and why.
 ## Parent Design Mapping
 
 **Reading**: this slice's requirement entries come from
-`.specify/specs/074b-nested-governance/requirements.md` § Parent Mapping (parent FR 020–024 and
+`.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md` § Parent Mapping (parent FR 020–024 and
 parent FR 026–028; parent SC 005 and parent SC 008; parent STR 001–003 and STR 007–010). The parent
 design at `.specify/specs/074-goal-team-sdd-unification/` is the design authority: every projected
 clause names the parent clause in its `parent C-nn` tag, and the parent contract file is recorded here
@@ -362,13 +362,13 @@ units, 0 findings; targeted set (19 files) → 289 passed, 1 pre-existing failed
 
 **E3 stage-status row (targeted evidence)** — `stage=plan`, `row_type=stage-status`, `status=ran`,
 `selection_basis=targeted-set-v1` (19 files, `test-evidence/targeted-set-v1-baseline.txt`),
-`changed_paths[]=.specify/specs/074b-nested-governance/{plan.md,research.md,data-model.md,contracts/*.md,quickstart.md,feature-ref.md,test-evidence/*}`,
-`evidence_ptr=.specify/specs/074b-nested-governance/test-evidence/targeted-set-v1-baseline.txt`.
+`changed_paths[]=.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/{plan.md,research.md,data-model.md,contracts/*.md,quickstart.md,feature-ref.md,test-evidence/*}`,
+`evidence_ptr=.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/test-evidence/targeted-set-v1-baseline.txt`.
 
 **Full-suite row (docs-only, six reduced fields per
 `.specify/skills/sdd-loop-driver/references/efficiency-model.md`)** — `stage=plan`,
 `row_type=stage-status`, `status=not-run-docs-only`, `selection_basis=no executable surface changed by
 this stage (design artifacts only), so the full suite has no new subject`,
-`changed_paths[]=.specify/specs/074b-nested-governance/** (markdown only)`,
-`evidence_ptr=.specify/specs/074b-nested-governance/test-evidence/plan-stage-checks.md`. Run fields do
+`changed_paths[]=.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/** (markdown only)`,
+`evidence_ptr=.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/test-evidence/plan-stage-checks.md`. Run fields do
 not apply and are not reported as `unknown`.

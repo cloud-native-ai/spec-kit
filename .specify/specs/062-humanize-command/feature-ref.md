@@ -64,8 +64,8 @@ templates/commands/humanize.md                    # 新增：薄命令模板（�
 .github/prompts/speckit.humanize.prompt.md        # 生成：同上
 .opencode/command/speckit.humanize.md             # 生成：同上
 .qoder/commands/speckit.humanize.md               # 生成：同上
-skills/external/humanize/SKILL.md                 # 新增：执行技能（源，external 分类）
-.specify/skills/humanize/SKILL.md                 # 镜像：sync-mirrors 平铺对（--only 特性限定同步）
+skills/external/humanize-conclusion/SKILL.md                 # 新增：执行技能（源，external 分类）
+.specify/skills/humanize-conclusion/SKILL.md                 # 镜像：sync-mirrors 平铺对（--only 特性限定同步）
 shared/definitions/probe-definitions.md           # 增强：skill-humanize-wrapup 单元行 + 绑定行（源；命令侧零单元）
 .specify/shared/definitions/probe-definitions.md  # 镜像：shared 对（基线已漂移 → 同步后绝对字节一致）
 docs/reference/commands/humanize.md               # 新增：逐命令参考文档（C-5 内容义务）
@@ -74,8 +74,8 @@ tests/contract/test_humanize_command_surface.py   # 新增：结构契约测试�
 tests/contract/test_feedback_command_classification.py  # 更新：钉扎 Simple 数 3 → 4（C-9；基线名单中无此节点）
 tests/contract/test_skill_layer_visibility_guards.py    # 更新：EXTERNAL_SKILLS + humanize、平铺计数 13 → 14（C-9）
 tests/fixtures/humanize/                          # 新增：评估语料 + rubric.md + 确定性差异脚本（E8）
-.specify/memory/features.md                       # 状态推进：Draft → Planned（本 plan 已落）
-.specify/memory/features/062.md                   # 状态推进 + Latest Review 记录（本 plan 已落）
+.specify/features.md                       # 状态推进：Draft → Planned（本 plan 已落）
+.specify/features/062-humanize-command.md                   # 状态推进 + Latest Review 记录（本 plan 已落）
 ```
 
 **不触碰**（C-8 边界），除上表明确列出的 027 分类契约与两个既有测试文件外：`src/specify_cli/`（分发机制按原样消费）、`scripts/` 既有引擎、其他 `/speckit.*` 命令模板、其余既有技能、`.specify/templates/`（commands 镜像已退役，模板不落镜像）。

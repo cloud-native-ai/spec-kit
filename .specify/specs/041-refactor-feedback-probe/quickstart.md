@@ -52,7 +52,7 @@ fb --action cleanup --package latest       # 清理:活跃库移除已打包条�
 
 ```bash
 fb --action probe-inject --unit custom:myteam/deploy-skill --notes-file notes.md
-# → 生成 .specify/memory/feedback/probes/ext-myteam-deploy-skill-wrapup.md
+# → 生成 .specify/feedback/probes/ext-myteam-deploy-skill-wrapup.md
 fb --action probes --format json | grep ext-   # 总览即刻可见
 fb --action map                                # 重建结构图(含新外部对象)
 ```

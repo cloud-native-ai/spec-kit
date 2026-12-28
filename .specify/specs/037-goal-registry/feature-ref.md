@@ -2,8 +2,8 @@
 
 **Requirement key**: `037-goal-registry`
 **Bound Feature**: **Feature 041 — Goal Registry**
-**Feature detail**: `.specify/memory/features/041.md`
-**Feature index row**: `.specify/memory/features.md`
+**Feature detail**: `.specify/features/041-goal-registry.md`
+**Feature index row**: `.specify/features.md`
 **Status transition owned by this plan**: Draft → **Planned**
 
 > Numbering caution: the requirement key `037` and the Feature ID `041` are different identifiers. Feature 037 is *Docs Command*, unrelated to this work. Always write "Feature 041", never a bare number.

@@ -41,7 +41,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.15.0, 18 principles in file order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.15.0, 18 principles in file order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -185,7 +185,7 @@ tests/
 tests/contract/test_expression_compatibility.py  # ALLOWED_POST_BASELINE_CHANGES 5 处登记面（D7：机制/策略侧三份新增 + 引用侧一份新增 + 一份既有键更新），MUST NOT 改哈希清单
 
 # 计划期义务（登记行落在既有单文件注册表上；不是本特性的代码交付面，D9）
-.specify/memory/glossary.md             # +1 词条 `机制/策略分离 (Mechanism–Policy Separation)`（Origin user / Status proposed）
+.specify/glossary.md             # +1 词条 `机制/策略分离 (Mechanism–Policy Separation)`（Origin user / Status proposed）
 .specify/shared/definitions/framework-map.md  # 既有 `definitions/` 行追加两份 owner 的文件名（不新增行、不新增目录）
 CHANGELOG.md                            # implement 收口时 +1 条
 
@@ -208,7 +208,7 @@ Baseline measured **before** any edit on this branch (2026-11-05, `research.md` 
 | `shared/definitions/mechanism-policy-definitions.md`（NEW）与 `shared/definitions/skill-reference-definitions.md`（起点已在工作树，本轮由 implement 定稿） | `.specify/shared/definitions/{mechanism-policy,skill-reference}-definitions.md` | `python3 scripts/python/sync-mirrors.py` 然后 `--check`；判据 = 该对 `ok` 且**无新增漂移**（基线六对全 ok）。所有新增断言 MUST NOT 钉 `shared/` 的文件计数 |
 | `skills/external/{create-skills,improve-skills,merge-skills,coaching-skills}/SKILL.md`（改写，四份全部改动：前三份加载机制/策略判定与引用归一化，`coaching-skills` 只加引用归一化接线）、`skills/internal/run-skills/SKILL.md`（改写：只加引用归一化接线）、`skills/external/create-skills/references/mechanism-policy-check.md`（NEW）、`skills/external/{improve-skills,merge-skills}/references/*.md`（改写） | `.specify/skills/{create-skills,improve-skills,merge-skills,coaching-skills}/**`（平铺层，`skills/external → .specify/skills` 对）与 `.specify/skills/internal/run-skills/**`（嵌套层，`skills/internal → .specify/skills/internal` 对） | 同一条再生成 + `--check`；判据 = `ok` 且无新增漂移。**两个能力在这一行合流**：`coaching-skills` 与 `run-skills` 是机制/策略侧的排除成员（SW-05，零改动），同时是技能引用侧的消费方（SR-06 / SR-01，必改）——两者的差集为空，故 SW-05 的可判形态改写为「正文中**机制/策略判定的字面**零命中」，而不是「文件零改动」（§ Scope Update Record 的 SU-01） |
 | `templates/commands/**`（**本特性零改动**） | `.claude/commands/speckit.*.md`、`.github/prompts/speckit.*.prompt.md`、`.qoder/commands/speckit.*.md`、`.opencode/command/speckit.*.md`（`regen-command-copies.py` 的按工具副本；`templates/commands/` 已退役） | `python3 scripts/python/regen-command-copies.py --check` → exit 0（本特性预期**零变化**）。这条义务的用途正是**证明**命令面零改动（SW-06），而不是等它漂移 |
-| `tests/**`、`CHANGELOG.md`、`.specify/memory/glossary.md`、`.specify/shared/definitions/framework-map.md` | 无镜像（`tests/` 不在 `MIRROR_PAIRS`；`glossary.md` 与 `.specify/shared/definitions/framework-map.md` 是**本仓的项目运行时产物**，无框架源对） | n/a。注意后者：`framework-map.md` 只存在于 `.specify/shared/definitions/`，**没有** `shared/definitions/framework-map.md` 源文件，因此它是一条「只在此处」的登记行，不是镜像漂移 |
+| `tests/**`、`CHANGELOG.md`、`.specify/glossary.md`、`.specify/shared/definitions/framework-map.md` | 无镜像（`tests/` 不在 `MIRROR_PAIRS`；`glossary.md` 与 `.specify/shared/definitions/framework-map.md` 是**本仓的项目运行时产物**，无框架源对） | n/a。注意后者：`framework-map.md` 只存在于 `.specify/shared/definitions/`，**没有** `shared/definitions/framework-map.md` 源文件，因此它是一条「只在此处」的登记行，不是镜像漂移 |
 
 ## Scope Update Record (2026-11-05, plan 更新)
 
@@ -275,9 +275,9 @@ Owner of this table's shape, its `Disposition` domain (`resolved | inherited | n
 
 **Extraction readings (the closed three-source set, measured)** — 三个源各测一次，结论是**零行**，而零行是一个读数、不是一种处置，故本表没有处置行。读数写成列表而不是表：本节的表形态只属于处置表，一张读数列在它前面的表会被守卫读成「一串没有处置的行」（本阶段实测：`pre-analyze-check.py --stage plan` 曾把该表的三行读成 `row-1`/`row-2`/`row-3` 的 undisposed 错误，DC-003）。
 
-- **`## Deferred` 节** — `grep -rn "^## Deferred" .specify/memory/features/` → **0 命中**（`.specify/memory/features/` 下没有任何特性详情携带该节）。
-- **`verification.md` 的 `blocked` / `deferred` / `partial` 状态行** — `grep -rln "SC-001_status" .specify/memory/features/` → **0 命中**（特性详情不承载 status 行；status 行只住在各 spec 目录的 `verification.md`，而依赖集为空，故不在抽取范围内）。
-- **非空的 `deferred_tasks=`** — `grep -rn "^deferred_tasks=" .specify/memory/features/` → **0 命中**。
+- **`## Deferred` 节** — `grep -rn "^## Deferred" .specify/features/` → **0 命中**（`.specify/features/` 下没有任何特性详情携带该节）。
+- **`verification.md` 的 `blocked` / `deferred` / `partial` 状态行** — `grep -rln "SC-001_status" .specify/features/` → **0 命中**（特性详情不承载 status 行；status 行只住在各 spec 目录的 `verification.md`，而依赖集为空，故不在抽取范围内）。
+- **非空的 `deferred_tasks=`** — `grep -rn "^deferred_tasks=" .specify/features/` → **0 命中**。
 
 **结论**：本特性**无继承 blocker**——依赖集为空，且三个源各产零行。MUST NOT 为一个不存在的行发明 locator（那正是 join key 要防的缺陷），也不为不存在的依赖写 `not-applicable` 行（`not-applicable` 要一个真实的 `Source row` 才有意义）。因此本节没有处置表，只有这一句零行结论。
 
@@ -364,7 +364,7 @@ FR-006 要求「形态 owner 唯一，其余位置以路径引用」。落点 = 
 
 ### D9 — glossary / framework-map / CHANGELOG 是计划期义务（登记，本阶段不写）
 
-- `.specify/memory/glossary.md`：+1 词条 `机制/策略分离 (Mechanism–Policy Separation)`，Origin `user`、Status `proposed`（按 `shared/workflow/glossary.md` 的协议）。它是跨特性共享的**单文件注册表**，按本阶段「只提交本特性产物」的边界不写，也**不作为交付面**声明（clarify U4 的 overlap 裁决：083 只按协议追加一行、把它当共享注册表，交付声明只写 `framework-map.md` 里自己的那行）。
+- `.specify/glossary.md`：+1 词条 `机制/策略分离 (Mechanism–Policy Separation)`，Origin `user`、Status `proposed`（按 `shared/workflow/glossary.md` 的协议）。它是跨特性共享的**单文件注册表**，按本阶段「只提交本特性产物」的边界不写，也**不作为交付面**声明（clarify U4 的 overlap 裁决：083 只按协议追加一行、把它当共享注册表，交付声明只写 `framework-map.md` 里自己的那行）。
 - `.specify/shared/definitions/framework-map.md`：既有 `| Shared definitions & conventions |` 行追加**两份** owner 的文件名——**不新增行、不新增目录**（C4；该文件不在 `sync-mirrors.py` 的 `MIRROR_PAIRS` 内，是本仓项目运行时产物，无框架源对）。
 - `CHANGELOG.md`：implement 收口时 +1 条（frame: 两份 owner + 五条元技能判定/引用行 + 11 个契约模块 + 1 份矩阵 fixture）。
 
@@ -515,7 +515,7 @@ Backfilled after the artifacts landed; every count below is read from the files,
 
 **DC-002 — `run-skills` 的真实路径（RP-1 路径近似错，已就地修复并披露）**：requirements § Constraints C1 把 `run-skills` 与 `skills/external/` 同段提及，实际文件在 `skills/internal/run-skills/SKILL.md`。恰有一种读法（C1 按**流程**裁定，从不按目录裁定），本计划的守卫与结构不变量按真实路径写；谓词与成员表**未改一行**（改谓词会触发 C1 末句的「全表重算」义务，本阶段不触发）。
 
-**DC-003 — `## Inherited Blockers` 读数形态纠正（RP-1 装配错，已就地修复并披露）**：本文件初稿在该节先放一张「三源抽取读数」表、再放处置表；`pre-analyze-check.py --stage plan` 实测把前者读成 `row-1`/`row-2`/`row-3` 三条 `inherited-blocker` 且 Disposition 为空 → `decision=fail, errors=3`（守卫的 `section_rows()` 取该节**第一张**表）。恰有一种读法与已记录意图一致：意图是「处置表」，读数是证据不是处置；且零行结论本身不构成任何待处置项（`.specify/memory/features/083.md` 无继承阻塞记录，三源实测零行）。故把读数改写为列表、把空处置表改写为一句零行结论，语义未变、守卫复跑 `decision=pass, errors=0`。
+**DC-003 — `## Inherited Blockers` 读数形态纠正（RP-1 装配错，已就地修复并披露）**：本文件初稿在该节先放一张「三源抽取读数」表、再放处置表；`pre-analyze-check.py --stage plan` 实测把前者读成 `row-1`/`row-2`/`row-3` 三条 `inherited-blocker` 且 Disposition 为空 → `decision=fail, errors=3`（守卫的 `section_rows()` 取该节**第一张**表）。恰有一种读法与已记录意图一致：意图是「处置表」，读数是证据不是处置；且零行结论本身不构成任何待处置项（`.specify/features/083-mechanism-policy-separation.md` 无继承阻塞记录，三源实测零行）。故把读数改写为列表、把空处置表改写为一句零行结论，语义未变、守卫复跑 `decision=pass, errors=0`。
 
 **DC-004 — `## Decomposition & Ceiling` 读数形态（本轮，装配错，已就地纠正并披露）**：本节初稿沿用上一版的「引用一段 `decomposition-check.py` 输出」写法，把 `fr_ceiling` 写成 30（那是预算校准**前**的读数）。本轮实跑输出为 `fr_ceiling=60`。恰有一种读法与已记录意图一致（意图是「本阶段实测的读数」），故把本节的数字整段替换为本次的逐字 JSON，并把证据指针改为 `test-evidence/plan-scope-update-gates.txt`。
 

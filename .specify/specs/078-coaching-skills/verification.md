@@ -87,7 +87,7 @@ verdict=pass
 SC-001_status=partial
 SC-001_value=4/4 artifacts + 1/1 primary artifact
 SC-001_transport=self-report (scripted one-shot runner, mode: run-skills-explicit-path)
-SC-001_note=the real fixture run produced `expectation.md`, `observation.md`, `deviations.md`, `improvement-plan.md` under `.specify/memory/coaching/20261030T083250Z-fixture-trainee/` and its Trainee artifact `checklist.md`; the run-shape validator returned no error; see notes/quickstart-run.md § Scenario 2 and test-evidence/sc001-run-artifacts.txt
+SC-001_note=the real fixture run produced `expectation.md`, `observation.md`, `deviations.md`, `improvement-plan.md` under `.specify/coaching/20261030T083250Z-fixture-trainee/` and its Trainee artifact `checklist.md`; the run-shape validator returned no error; see notes/quickstart-run.md § Scenario 2 and test-evidence/sc001-run-artifacts.txt
 SC-001_validation_gap=宿主原生子代理派发通道未实测：本轮由脚本化 one-shot runner 驱动，七行观测全为 `self-report`，FR-009「恰好一个子代理」与 A5 的原生派发优先阶梯未被该运行证据覆盖。已证事实保留：四产物 4/4 按序存在、主产物 `checklist.md` 真实存在（4/5 行完成，OC-1 未达，run: partial）。
 
 SC-002_status=pass
@@ -173,7 +173,7 @@ rc=0
 pre-analyze-check: stage=tasks decision=pass errors=0 advisories=5 waived=0
   advisories: plan.md:137 .specify/templates/commands/ (absent), plan.md:154 + tasks.md:22 + tasks.md:259
   .specify/skills/think-skills/ (the retired mirror, correctly absent), data-model.md:196
-  .specify/memory/coaching/.optimization-claims/ (created only when a claim is taken)
+  .specify/coaching/.optimization-claims/ (created only when a claim is taken)
 rc=0
 
 ### decomposition-check --mode tasks

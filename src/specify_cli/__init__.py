@@ -696,6 +696,8 @@ def render_agents_for_tool(project_path, tool, tracker=None):
     for rel_path, entry in previous_entries.items():
         if rel_path in new_entries or not rel_path.startswith(scope_prefix):
             continue
+        if _workspace_target_rejection(project_path, rel_path) is not None:
+            continue
         stale = project_path / rel_path
         if stale.is_symlink():
             stale.unlink()
@@ -2844,6 +2846,9 @@ def _prune_stale_legacy_render_manifest(
             if lexical_rel is None:
                 changed = True
                 continue
+            if _under_dir_symlink_prefix(lexical_rel):
+                kept[rel] = entry
+                continue
             if _path_has_ancestor_symlink(project_path, lexical_rel):
                 kept[rel] = entry
                 continue
@@ -2898,6 +2903,8 @@ def _prune_legacy_empty_ancestors(project_path: Path, disposed_paths) -> None:
         ancestors, key=lambda rel: (-len(Path(rel).parts), rel)
     )
     for rel in ordered:
+        if not _ancestors_are_real_dirs(project_path, rel):
+            continue
         target = project_path / rel
         st = _lstat_or_none(target)
         if st is None or not stat.S_ISDIR(st.st_mode):
@@ -3070,6 +3077,14 @@ def migrate_flat_internal_skills(
 
     for decision in plan_flat_internal_skill_migrations(project_path):
         flat = project_path / decision["path"]
+        target_rel = f".specify/skills/internal/{flat.name}"
+        rejection = (
+            _workspace_target_rejection(project_path, decision["path"])
+            or _workspace_target_rejection(project_path, target_rel)
+        )
+        if rejection is not None:
+            kept.append(decision["path"])
+            continue
         if decision["action"] == "remove-stale":
             # Nested target already present — the flat copy is a stale duplicate
             # of a framework-owned name: remove it (counted as removed_stale)
@@ -4863,6 +4878,41 @@ def _migrate_plan_migration_residue(ctx):
             )
             item._relocate_to = destination
             items.append(item)
+    claimed = {item.target for item in items}
+    for finding in engine.check_legacy_config_residue(ctx.workspace):
+        target = finding["target"]
+        if target in claimed:
+            continue
+        rejection = _workspace_target_rejection(ctx.workspace, target)
+        if rejection is not None:
+            continue
+        evidence = ["scripts/python/sanitize-utils.py#check_legacy_config_residue"]
+        if finding.get("disposition") == "repair":
+            path = ctx.workspace / target
+            try:
+                original = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            repaired = engine.legacy_config_repair_text(target, original)
+            if repaired is None or repaired == original:
+                continue
+            item = MigrateItem(
+                "migration-residue", target, "legacy configuration",
+                "history-clean configuration (archive-first repair)",
+                "replace", mechanism="replace", evidence=evidence,
+            )
+            item._legacy_repair_content = repaired
+            items.append(item)
+        else:
+            items.append(
+                MigrateItem(
+                    "migration-residue", target,
+                    finding.get("category") or "legacy-config",
+                    "absent (archived, recoverable)", "archive",
+                    mechanism="archive", evidence=evidence,
+                )
+            )
+        claimed.add(target)
     return items
 
 
@@ -5276,7 +5326,10 @@ def _migrate_archive_target(workspace, run_id, rel):
     if reason is not None:
         raise ValueError(f"refusing unsafe archive path {rel!r}: {reason}")
     parts = Path(rel).parts
-    if parts and parts[0] == ".specify":
+    # `.specify/.gitignore` and the root `.gitignore` are distinct legacy-config
+    # repair targets; keep the `.specify` segment on the former so both can be
+    # archived in one run without colliding on the stripped `.gitignore` path.
+    if parts and parts[0] == ".specify" and rel != ".specify/.gitignore":
         parts = parts[1:]
     if not parts:
         raise ValueError(
@@ -5287,7 +5340,14 @@ def _migrate_archive_target(workspace, run_id, rel):
     for part in parts:
         target = target / part
     try:
+        resolved_workspace = Path(workspace).resolve()
         resolved_root = archive_root.resolve()
+        resolved_root.relative_to(resolved_workspace)
+    except ValueError:
+        raise ValueError(f"archive root escapes the workspace: {rel!r}")
+    except (OSError, RuntimeError):
+        raise ValueError(f"archive target cannot be resolved: {rel!r}")
+    try:
         resolved_target = target.resolve()
         resolved_target.relative_to(resolved_root)
     except ValueError:
@@ -5337,6 +5397,11 @@ def _migrate_archive_object(ctx, item, change):
 
 
 def _migrate_write_copy(ctx, item):
+    rejection = _workspace_target_rejection(ctx.workspace, item.target)
+    if rejection is not None:
+        raise ValueError(
+            f"refusing to write {item.target!r} outside the workspace: {rejection}"
+        )
     source = Path(item._source)
     target = ctx.workspace / item.target
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -5344,7 +5409,24 @@ def _migrate_write_copy(ctx, item):
     item.status = "done"
 
 
+def _migrate_write_repair(ctx, item):
+    rejection = _workspace_target_rejection(ctx.workspace, item.target)
+    if rejection is not None:
+        raise ValueError(
+            f"refusing to repair {item.target!r} outside the workspace: {rejection}"
+        )
+    target = ctx.workspace / item.target
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(item._legacy_repair_content, encoding="utf-8")
+    item.status = "done"
+
+
 def _migrate_write_symlink(ctx, item):
+    rejection = _workspace_target_rejection(ctx.workspace, item.target)
+    if rejection is not None:
+        raise ValueError(
+            f"refusing to write symlink {item.target!r} outside the workspace: {rejection}"
+        )
     link = ctx.workspace / item.target
     link.parent.mkdir(parents=True, exist_ok=True)
     if link.is_dir() and not link.is_symlink():
@@ -5358,6 +5440,12 @@ def _migrate_write_symlink(ctx, item):
 
 
 def _migrate_execute_relocate(ctx, item):
+    for label, rel in (("source", item.target), ("destination", item._relocate_to)):
+        rejection = _workspace_target_rejection(ctx.workspace, rel)
+        if rejection is not None:
+            raise ValueError(
+                f"refusing to relocate {label} {rel!r} outside the workspace: {rejection}"
+            )
     source = ctx.workspace / item.target
     destination = ctx.workspace / item._relocate_to
     if destination.exists():
@@ -5589,6 +5677,8 @@ def _migrate_resume_complete_write(ctx, item, entry):
     try:
         if item.mechanism == "symlink":
             _migrate_write_symlink(ctx, item)
+        elif getattr(item, "_legacy_repair_content", None) is not None:
+            _migrate_write_repair(ctx, item)
         else:
             _migrate_write_copy(ctx, item)
     except OSError as exc:
@@ -5627,6 +5717,8 @@ def _migrate_execute_item(ctx, item):
             ctx.archives.append(_migrate_archive_object(ctx, item, "replaced"))
             if item.mechanism == "symlink":
                 _migrate_write_symlink(ctx, item)
+            elif getattr(item, "_legacy_repair_content", None) is not None:
+                _migrate_write_repair(ctx, item)
             else:
                 _migrate_write_copy(ctx, item)
         elif item.disposition == "archive":

@@ -22,6 +22,8 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 
 计划的维度闭集为 `templates-generated`、`anchor-layout`、`compat-links`、`mirror-consistency`、`migration-residue`、`store-layout`。第六维 `store-layout` 把退役容器（`.specify/shared/declarations/facts/runtime-store-layout.yaml` 的 `retired_container` 声明）下的每个已声明存储逐条搬到顶层 `.specify/<store>/`：搬迁以回执中的 `entries[]` manifest 为归档记录、逐字节 move、不向归档根复制字节；旧新两侧同时存在权威内容（`dual-content`）或同一相对路径两侧并存（`path-collision`）时拒绝并点名两侧路径与修复入口；退役容器只在无剩余路径时移除，未认领残留逐个列出并原样保留（结局 `blocked`，退出 3）。
 
+`migration-residue` 维度同时包含历史配置清理与修复（legacy-config 闭集）：累积的 `.migration-backups/`、`.specify/skills/.migration-backups/`、`.specify/agents/.backups/` 以 archive-first 方式归档；根 `.gitignore`、`.specify/.gitignore`、`.codexignore` 与活动指令载体（`.specify/instructions.md`、`.qoder/rules/instructions.md`、`AGENTS.md`、`QODER.md`、`HERMES.md` 的普通文件）中指向退役 退役 memory 容器 命名空间或旧 ignore 规则的引用被确定性修复为当前 `.specify/` 布局，修复前先归档原件；已被修复的工作区重跑不产生项。逐项报告被归档/修复的目标与恢复路径。
+
 1. **Dry-run first.** 运行 `specify migrate`（人读计划）或 `specify migrate --format json`（机器可读包络；模板原样转述，不解析键集），并逐项向用户转述计划：
 
 ```bash

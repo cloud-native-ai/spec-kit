@@ -53,7 +53,7 @@ import pathlib
 owner = pathlib.Path('shared/definitions/re-anchoring-definitions.md').read_text(encoding='utf-8')
 toks = ("不忘初心","温故而知新","规则锚","T0","T1","T2","on-track","correction-applied","decision-needed")
 print("owner_missing:", [t for t in toks if t not in owner])
-for rel in (".specify/memory/constitution.md","templates/constitution-template.md"):
+for rel in (".specify/constitution.md","templates/constitution-template.md"):
     print(rel, "Re-Anchoring (不忘初心 · 温故而知新)" in pathlib.Path(rel).read_text(encoding='utf-8'))
 for rel in ("templates/instructions-template.md",".specify/instructions.md"):
     t = pathlib.Path(rel).read_text(encoding='utf-8')
@@ -137,7 +137,7 @@ cd /cws_data/cloud-native-ai/spec-kit
 SPECKIT_PYTHON=/usr/bin/python3
 grep -E '^(TEMPLATE_COUNT|LIVE_COUNT|COMMAND_COUNT) = ' tests/contract/test_constitution_double_landing.py
 grep -cE '^### [IVXLC]+\. ' templates/constitution-template.md
-grep -cE '^### [IVXLC]+\. ' .specify/memory/constitution.md
+grep -cE '^### [IVXLC]+\. ' .specify/constitution.md
 $SPECKIT_PYTHON -m pytest tests/contract/test_constitution_double_landing.py -q
 ```
 

@@ -22,6 +22,8 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 
 - **Skill**: `sanitize-materials` — runtime path `.specify/skills/internal/sanitize-materials/SKILL.md`(materials 引擎:`.specify/scripts/python/sanitize-utils.py`;retention 引擎:`.specify/scripts/python/record-retention.py`;renumber 引擎:`.specify/scripts/python/renumber-utils.py`;layout 引擎:`.specify/scripts/python/anchor-layout-migrate.py`;发现 schema/合并语义/门控判据以引擎输出与 `--help` 为准)。
 - **Inputs**: `$ARGUMENTS` 解析出的参数(见上;`--lane` 选择 lane;`--roots` 部分扫描不自动收敛;`--auto-reversible` 自动执行可逆处置;`check` 止于 Present 不进入 Confirm，带 `--auto-reversible` 时只自动执行可逆处置);glossary 锚定先行。
+**历史配置清理与修复（legacy-config 闭集）。** materials lane 的确定性检查包含 `check_legacy_config_residue`：退役的 `.migration-backups/`、`.specify/skills/.migration-backups/`、`.specify/agents/.backups/` 以 `archive` 发现归档；根 `.gitignore`、`.specify/.gitignore`、`.codexignore` 与活动指令载体（`.specify/instructions.md`、`.qoder/rules/instructions.md`、`AGENTS.md`、`QODER.md`、`HERMES.md`）中的旧世代 退役 memory 容器引用与旧 ignore 规则以 `repair` 发现确定性修复（apply 先把原件归档到 `.specify/archive/legacy-config/` 再写回）。检测与修复规则由 `sanitize-utils.py` 单一拥有，与 `specify migrate` 的 `migration-residue` 维度共用同一闭集。
+
 - **Outputs**: materials 的发现台账与清理计划(`.specify/sanitize/`);retention 的摘要、回执、计划与回收审计(`.specify/retention/`);renumber 的重排计划、裁定登记与重排审计(`.specify/renumber/`);layout 的迁移计划(引擎输出,无独立台账)与调用方需更新的引用路径清单;可逆处置自动执行;不可逆破坏性计划经用户确认后为已执行清理/回收/重排/迁移 + 三要素执行报告(执行内容 / 变更工件 / 修改途径)。
 
 ## Residual probe (goal/team residuals — read-only)

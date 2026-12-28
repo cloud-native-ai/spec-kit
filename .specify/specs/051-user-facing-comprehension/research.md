@@ -183,7 +183,7 @@ FR-014 枚举 11 类。实测其规则真源**不是 11 个文件**——存在�
   - **XIII = `User-Facing Comprehension (No Jargon, With Context)`**(STR-003,新增)
   - 模板原则数 11 → **13**。
 - **顺序依据**:使模板与活动宪章的**相对顺序一致**——活动宪章已有 XIV = One Source of Truth,新增的是 XV = User-Facing Comprehension,即「OneSource 在前、Comprehension 在后」。模板取同序可避免两份名册读起来相反。
-- 活动宪章 `.specify/memory/constitution.md`:新增 **XV = User-Facing Comprehension**(它已含 XIV,故只加一条),原则数 14 → **15**;版本 `1.11.0`(`:215`)→ **`1.12.0`**(MINOR,依 `templates/commands/constitution.md:66`「adding/removing/renaming principles = MINOR」),并前置 Sync Impact Report(`:142-148`)。
+- 活动宪章 `.specify/constitution.md`:新增 **XV = User-Facing Comprehension**(它已含 XIV,故只加一条),原则数 14 → **15**;版本 `1.11.0`(`:215`)→ **`1.12.0`**(MINOR,依 `templates/commands/constitution.md:66`「adding/removing/renaming principles = MINOR」),并前置 Sync Impact Report(`:142-148`)。
 - **单条结构**(实测既有原则形态,以最短完整实例 XI `:132-141` 为范):`### <罗马数字>. <Title Case 名称>` → 一句以冒号结尾的主张 → 3–6 条 MUST/MUST NOT 要点(硬折行 <100 字符,`:166`)→ **恰好一个空行**(`:167`)→ `Rationale:` 段(1–4 句)。
 - **唯一的 guideline 锚定先例**:`:103-106`(Better-Harness 锚定 `.specify/shared/guidelines/better-harness.md` 并写明 "reference it, do not restate it"),配套范围限制要点在 `:110-111`("adds orientation, not machinery: it MUST NOT justify new scoring systems, maturity reports, or tracking/recording engines")。两条新原则各按此形态写一条锚定要点 + 一条范围限制要点。
 - **下游自动传导**:`templates/plan-template.md:31-42` 的 `## Constitution Check` 明写 `:37` "Do NOT hard-code principle names here"、`:38-39` 按 `### <roman-or-arabic-numeral>. <name>` 动态枚举、`:40-41` 每原则一行 ⇒ `plan-template.md` **零改动**。FR-026 要求实测验证,方式见 `quickstart.md` 场景 5。

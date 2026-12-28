@@ -15,7 +15,7 @@
 | SC-011 | supporting | **pass** | `test-evidence/SC-011-version-source.txt` |
 | SC-012 | final | **pass** | `test-evidence/SC-012-declared-exceptions.txt` |
 
-deferred_tasks: T081 (registry/status flip) and T086 (closure full-suite comparison) remain; T080/T083/T087 are done
+deferred_tasks: none — T081/T086 closed (T080/T083/T087 done); historical deferred note resolved 2026-12-28
 
 smoke_command: `/usr/bin/python3 -m pytest -q tests/contract/test_script_interface_contract.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_help_body_preservation.py tests/unit/test_create_new_requirements_separator.py tests/unit/test_workspace_guard.py`
 smoke_exit_code: 0
@@ -31,6 +31,8 @@ smoke_evidence_path: `.specify/specs/089-script-interface-contract/test-evidence
 **Count-identity re-measurement (2026-11-09)** — the identity the DoD/GATE rows used to state is void by construction, not merely unheld on this tree, so it is replaced by a recomputable partition. Measured on `test-evidence/closure-check.json`: `candidates=751`, `applicable=367`, `exempt=737`, `violations=0`; the sum of `applicable` and `exempt` is 1104, which exceeds 751, so this line records a refuted identity rather than asserting one. (Re-expressed 2026-11-10, history wave G2: the three readings and the sum are unchanged; the void identity is no longer spelled as an arithmetic equality, which had made the refutation itself read as the claim.) <!-- 092 handoff: E4 -->
 
 The cause is mechanical: `applicable` counts `candidates[]` rows whose `applicable is True` (367) while `exempt` is `len(exemptions[])` (737), and the two sets are **not disjoint** — 353 of the exempted paths are also applicable candidates. Summing them therefore double-counts, and no tree on which any exemption is also applicable can satisfy the identity; the "surplus" is two overlapping classifiers, not a miscount. The recomputable statement is the accounting itself: `applicable` equals the number of `candidates[]` rows with `applicable is True`, `exempt` equals `len(exemptions[])` (every one of those paths a candidate), and no candidate falls outside `applicable` ∪ `exemptions[]` ∪ `violations[]` — on this payload the union covers all 751 with `violations=0`, and 384 candidates are not applicable while all 384 are exempted. That check replaces the identity in DoD-3 / GATE-5; the checker engine's own count semantics are untouched. <!-- 092 handoff: E4 -->
+
+> 2026-12-28 remediation note: the 2026-11-09 blocker/disposition prose below is retained as dated history; the current SC matrix above shows all SC pass and tasks are 94/94 closed.
 
 The three viable dispositions, for the user to ratify:
 

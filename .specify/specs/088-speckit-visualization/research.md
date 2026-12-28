@@ -81,7 +81,7 @@ checks territory disjointness only. So the guard is genuinely new work, not a re
 
 ## RO-05 — Tool-record lookup (Tool Reuse gate) — no Tool covers a current-state digest
 
-`ls .specify/memory/tools/` shows the shipped Tool records; they cover shell/git/memory/feedback/history utility
+`ls .specify/tools/` shows the shipped Tool records; they cover shell/git/memory/feedback/history utility
 families. Reading `.specify/shared/workflow/tool-reuse-gate.md`'s criterion (a capability worth repeating,
 pre-verified, environment-specific invocation), a current-state digest is a **read of this framework's own state
 shapes**, not a reusable environment capability.
@@ -243,7 +243,7 @@ PY
 Measured 2026-11-06, verbatim:
 
 ```text
-storage_dir: .specify/memory/exec-quant
+storage_dir: .specify/exec-quant
 legacy stream records: 59   per-record files: 186   total: 245
 elapsed coverage: {'not_evaluated': 209, 'carried': 36}
 schema_version dist: {2: 226, 1: 19}
@@ -322,7 +322,7 @@ one observed case that a simpler rule would get wrong.
 
 ## RO-18 — No existing Tool record and no existing command covers measurement reading (second slice)
 
-`ls .specify/memory/tools/` (Tool Reuse gate, `.specify/shared/workflow/tool-reuse-gate.md`) plus a scan of
+`ls .specify/tools/` (Tool Reuse gate, `.specify/shared/workflow/tool-reuse-gate.md`) plus a scan of
 `templates/commands/` and `scripts/python/` for an existing measurement-reading surface, measured 2026-11-06:
 
 - `templates/commands/` holds 26 command templates; none reads the exec-quant store. The nearest neighbours are
@@ -344,9 +344,9 @@ grounded name, the same form as `flow-class-check.py`, `line-registry.py` and th
 ## RO-19 — Read-only is a measured property of the current reader, not an assumption (second slice)
 
 ```bash
-find .specify/memory/exec-quant -type f | sort | xargs md5sum > /tmp/eq_before.txt
+find .specify/exec-quant -type f | sort | xargs md5sum > /tmp/eq_before.txt
 python3 -c "…load_store(pathlib.Path('.'))…"   # full reader invocation
-find .specify/memory/exec-quant -type f | sort | xargs md5sum > /tmp/eq_after.txt
+find .specify/exec-quant -type f | sort | xargs md5sum > /tmp/eq_after.txt
 diff /tmp/eq_before.txt /tmp/eq_after.txt && echo IDENTICAL
 ```
 

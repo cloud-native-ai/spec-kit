@@ -25,7 +25,7 @@
 - DoD-7: **文档同步与漂移校正** — `docs/reference/commands/team.md` 四模式 + `## View Mode` 小节 + 两处 run 模式漂移校正；两个具名文件的模式表各 4 行且 `[[STR-004]]` 实时出现 0 次（SC-005、C-07、C-08、C-10）。
 - DoD-8: **范围与纪律** — 完整变更集 ⊆ `feature-ref.md` § Delivery surface（含其第 19 项 probe 注册面与第 20 项 flow-class 台账行）；既有脏文件不提交不还原；不 push；probe registry 经 `--validate` 与 `--reconcile` 双绿。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

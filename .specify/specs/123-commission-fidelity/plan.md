@@ -124,7 +124,7 @@
 ├── requirements.md      # Specification (/speckit.requirements / clarify 输出 — 本阶段只读)
 ├── plan.md              # This file (/speckit.plan command output)
 ├── research.md          # Phase 0 output — 八问调研（Q1–Q8）、实测读数 M-01…M-12、冲突消歧 C-D1…C-D4
-├── data-model.md        # Phase 1 output — E-1…E-6、I-01…I-12、V-01…V-16
+├── data-model.md        # Phase 1 output — E-1…E-6、I-01…I-12、V-01…V-17
 ├── quickstart.md        # Phase 1 output — 线后 /speckit.constitution 入参与期望（S-1…S-3）
 ├── contracts/           # Phase 1 output — 五份契约（principle-and-owner / ledger-and-classes / mapping / contract-test / scope-and-handoff；C-01…C-28）
 ├── feature-ref.md       # Phase 1 output — 共享交付根声明、FR→条款表（28 行）、SC→证据表（10 行）、跨特性边界
@@ -184,7 +184,7 @@ tests/contract/                        # 新增 test_commission_fidelity.py（�
 
 ## Fact Impact Sweep
 
-**Record shape**: this section carries one instance of the fact-impact-sweep record; the feature spec's `contracts/contract-test.contract.md` and `data-model.md` V-01…V-16 refine the per-fact and per-hit field sets. Do not define a second shape.
+**Record shape**: this section carries one instance of the fact-impact-sweep record; the feature spec's `contracts/contract-test.contract.md` and `data-model.md` V-01…V-17 refine the per-fact and per-hit field sets. Do not define a second shape.
 
 **Scope**: `tests/`（`--include=*.py`）——扫描面的判据是「既有钉住断言的宿主树」；本特性新增/修改的 token 与措辞若会改动既有断言，只可能通过 `tests/` 下的断言发生。所有命令以仓库根为相对基准、可复算。
 **Reading**: no affected hits（9 条事实类；两条有命中，全部 `coincidental`；零条 `affected`）

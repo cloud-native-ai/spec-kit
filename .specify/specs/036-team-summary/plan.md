@@ -47,7 +47,7 @@ Phase 0 已**实际执行**被调技能全链路(validate → load → check →
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, v1.9.0 — 13 principles):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, v1.9.0 — 13 principles):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -62,7 +62,7 @@ Phase 0 已**实际执行**被调技能全链路(validate → load → check →
 | IX | Framework Scope Discipline (No Over-Engineering) | ⚠ Partial — see Complexity Tracking | 新增两类工件(1 支生成器脚本 + 1 份 per-team 台账);二者均由 FR-008/FR-026 强制且有实测反证支撑,但确实超出"纯模板/提示"形态 → 见 Complexity Tracking |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 新增路径全为小写(`summary/`、`items.jsonl`、`summary-mapping.md`);未占用保留 ALL-CAPS 名;`.specify/teams/` 不属受管文档空间(项目根 + `docs/`) |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 本特性经自身 SDD 流程落地;且其产物正是让本项目 4 个存量团队获得可观测性——用自己的机制观测自己的团队 |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 已查 `.specify/memory/tools/`(4 条 Verified:evidence-utils / feedback-utils / refresh-tools / sync-mirrors),无一覆盖"从团队工件派生项目表单" → 按 Principle XII"无 Tool 则写代码是预期结果";实现后 SHOULD 提名晋升为 Tool |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 已查 `.specify/tools/`(4 条 Verified:evidence-utils / feedback-utils / refresh-tools / sync-mirrors),无一覆盖"从团队工件派生项目表单" → 按 Principle XII"无 Tool 则写代码是预期结果";实现后 SHOULD 提名晋升为 Tool |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Change Validation(团队状态可被验证而非自述)与 Learning Capture(累积台账供 `improve-team` 取证);未新增评分/成熟度报告系统 |
 
 **Gates Status**: ✅ All gates pass — 唯一非 Pass 行(IX)为 ⚠ Partial 且已在 Complexity Tracking 登记justification,无未经论证的违规。
@@ -125,7 +125,7 @@ tests/fixtures/                     # serial / parallel 夹具团队 + 共享同
 | `skills/internal/improve-team/SKILL.md` | `.specify/skills/internal/improve-team/SKILL.md` | `diff -q` |
 | `skills/internal/create-team/templates/teams/{artifact-optimizer,process-monitor,workspace-cluster}.md` | `.specify/skills/internal/create-team/templates/teams/*.md` | `diff -q` 三份预设 |
 
-统一入口:改动任一 canonical 源后运行 `python3 scripts/python/sync-mirrors.py --write`,再以 `--check` 验证(Tool 记录 `<TOOL:.specify/memory/tools/sync-mirrors.py.md>`)。**不得**手工编辑任何镜像或 per-tool 副本(生成副本带 `AUTO-GENERATED` 头)。
+统一入口:改动任一 canonical 源后运行 `python3 scripts/python/sync-mirrors.py --write`,再以 `--check` 验证(Tool 记录 `<TOOL:.specify/tools/sync-mirrors.py.md>`)。**不得**手工编辑任何镜像或 per-tool 副本(生成副本带 `AUTO-GENERATED` 头)。
 
 ## Complexity Tracking
 

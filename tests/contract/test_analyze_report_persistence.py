@@ -720,7 +720,8 @@ def test_c08_minimal_fields_and_conditional_requirements(tmp_path: Path):
 
 def test_c09_locus_grammar_invalid_forms(tmp_path: Path):
     bad_loci = ["no-colon", ":12", "requirements.md:abc", "requirements.md:0",
-                "requirements.md:-1", "requirements.md:1\nsecond"]
+                "requirements.md:-1", "requirements.md:1\nsecond",
+                "../outside.md:1", "src/../../outside.md:1"]
     for index, locus in enumerate(bad_loci):
         repo, spec = _make_repo(tmp_path / f"locus_{index}")
         record = _finding("I-01", locations=[locus], disposition="open", status="new", round=1)
@@ -1809,9 +1810,11 @@ def test_c33_eas_drift_guard_literal_pin():
 # bytes; the other six files remain byte-identical to the base, and 126 itself still
 # weakens no existing guard assertion.
 DECLARED_UPSTREAM_PROTECTED_GUARD_SHA256 = {
-    # Feature 127 (deterministic checklist gate) adds the create-checklist allow entry
+    # Feature 127 (deterministic checklist gate) adds the create-checklist allow entry;
+    # 2026-12-28 remediation re-pins after later improve-skills hardening (6702eef89)
+    # legitimately changed the same protected guard.
     "tests/contract/test_expression_compatibility.py": (
-        "c995f7bc71ee0b1453157925f6c1f2a5ea74ea681fd74a46711f01bfb277a612"
+        "9b635fafb393a27cd6911c1c6ebc54bc441e1315d4a6b2b278a22987c41da3d5"
     ),
     # Feature 130 (MIEB) raises the ambient instructions section byte ceiling
     "tests/contract/test_decision_governance_contracts.py": (

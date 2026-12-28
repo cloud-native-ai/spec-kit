@@ -17,7 +17,7 @@
 - DoD-5: 副本归零检索达标（quickstart S2 三组判据：成组共现恰 1 落点等）
 - DoD-6: SC-001..006 逐条在 verification.md 记录状态
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

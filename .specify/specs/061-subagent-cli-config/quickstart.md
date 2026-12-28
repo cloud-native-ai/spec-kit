@@ -181,7 +181,7 @@ python3 scripts/python/exec-quant.py --action list-records \
 python3 scripts/python/exec-quant.py --action score \
   --unit-id agent:sample-agent --run-id demo-label --score 4 \
   --workspace-root "$WS"
-wc -l < "$WS/.specify/memory/exec-quant/records.jsonl"
+wc -l < "$WS/.specify/exec-quant/records.jsonl"
 rm -rf "$WS"
 ```
 

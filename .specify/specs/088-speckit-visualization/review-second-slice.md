@@ -98,7 +98,7 @@ Positive checks (the brief's focus items, each verified):
 | Verdict | **block** (rc=1) |
 
 **Status consistency — disagreement recorded, not repaired.** The checker reads
-`claimed_status=Planned` from the `.specify/memory/features.md` row 087, while the honest state after the
+`claimed_status=Planned` from the `.specify/features.md` row 087, while the honest state after the
 second slice is **Blocked** (two final-path criteria remain `partial`; the feature's own detail page and the
 first-slice review both carry Blocked). The second-slice implement (Parts 7–8) and the closure record never
 moved the index row's Status cell back from the plan-stage `Planned`, so the checker's claimed-status
@@ -107,7 +107,7 @@ handed to the driver:
 
 | Severity | Finding |
 |----------|---------|
-| P1 | `.specify/memory/features.md` row 087 Status cell = `Planned` is stale against the delivered tree (final_path 8 pass / 2 partial ⇒ honest claim is `Blocked` with `final-path-not-pass: SC-001, SC-002`). Every closure re-run until the row is corrected will compare against `Planned`. |
+| P1 | `.specify/features.md` row 087 Status cell = `Planned` is stale against the delivered tree (final_path 8 pass / 2 partial ⇒ honest claim is `Blocked` with `final-path-not-pass: SC-001, SC-002`). Every closure re-run until the row is corrected will compare against `Planned`. |
 
 **SC-011…SC-014 evidence reality** — all four `pass` rows bind to files whose sha256 re-computed this session
 matches `verification.md` byte-for byte: `us5-efficiency-element.txt`, `us5-readonly-store.txt`,

@@ -35,7 +35,7 @@ helper (`pyproject.toml:5`; measured interpreter CPython 3.11.0rc1, `git version
 **Primary Dependencies**: none new — zero third-party imports; the executor is `git` itself, provided by the host
 (`requirements.md` RS-001), plus the stdlib-only test helper.
 **Storage**: one new per-run artifact class — the **close-out receipt**, `one file per run`, timestamp-named, under the
-record root the retention engine already owns (`.specify/memory/` sibling of `exec-quant/` / `feedback/` / `session/`),
+record root the retention engine already owns (`.specify/` sibling of `exec-quant/` / `feedback/` / `session/`),
 written once and never rewritten (FR-028; Concurrent Development Safety). No aggregate, index, ledger or second registry.
 **Testing**: `tests/contract/` — a new module `test_git_closeout_contract.py` (declaration, value domain, four model
 sequences, pointer duties, no-second-branch-table, SC-004/SC-008 closed-set claims) plus a fixture helper in the
@@ -58,13 +58,13 @@ status probe, and a dry run MUST write nothing (FR-016 / FR-019 / SC-006).
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/memory/constitution.md` (v1.19.0) in file
+Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/constitution.md` (v1.19.0) in file
 order; the `(NON-NEGOTIABLE)` annotation is carried verbatim where the principle block holds it (principle VII alone).
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every design clause below cites FR/SC; the 28 FR / 8 SC spec is the input and the § Contract Index maps each page to the FRs it discharges. |
-| II | Feature-Centric Development | ✅ Pass | Feature 091 has no row yet in `.specify/memory/features.md` (measured: 85 rows, last is 090) — this plan **creates** the row and the matching detail page under the feature memory tree, and lands status `Planned` (§ Feature Integration), never `Implemented`. |
+| II | Feature-Centric Development | ✅ Pass | Feature 091 has no row yet in `.specify/features.md` (measured: 85 rows, last is 090) — this plan **creates** the row and the matching detail page under the feature memory tree, and lands status `Planned` (§ Feature Integration), never `Implemented`. |
 | III | Intent-Driven Development | ✅ Pass | The user's verbatim goal ("提交,合并,推送 … 不需要每次都手动触发 … 需要和 git workflow 相结合") is the § Summary shape and the `T-001`/`T-004` decisions; the design brief's two open questions were settled at clarify (A5 / A6) and are not re-opened. |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | Every clause in `contracts/` names its guard, and no guard is claimed here — they are `tasks` work with a red-first obligation; the measured baseline for the modules this plan touches is `835 passed` (evidence `test-evidence/plan-gates.txt` § 4), so the criterion is *no NEW failure*, never "green". |
 | V | AI Agent Integration Standards | ✅ Pass | No host-specific surface is hand-written; the one new compiled face is rendered by `probe-utils.py --action compile-embeds` (FR-021), and per-tool command copies are regenerated, never edited. |
@@ -190,7 +190,7 @@ shared/definitions/                     # probe-definitions.md — one Handler r
 templates/                              # instructions-template.md — at most one pointer line in `## Git Workflow`
 tests/contract/                         # the feature's guard module (test_git_closeout_contract.py)
 tests/fixtures/                         # the new git-closeout fixture directory: repo + fake-remote builder for the guard module
-.specify/memory/                        # features.md row 091 + the feature's detail page; per-run receipts at run time
+.specify/                        # features.md row 091 + the feature's detail page; per-run receipts at run time
 ```
 
 **Structure Decision**: the feature extends three existing frameworks trees by additive rows/sections and adds exactly
@@ -226,8 +226,8 @@ Owner of this table's shape, of the `Status` and `Decision` value domains and of
 | EP-002 | `pytest` and `>=3.8` interpreters run the guard module and the fixture helper with no new third-party import | `pytest 8.4.2`; `pyproject.toml:5` `requires-python = ">=3.8"`; zero imports beyond stdlib + pytest in the design | verified | — |
 | EP-003 | The three modules this plan's clauses touch are green **before** the edit, so "no NEW failure" is a meaningful criterion | `pytest tests/contract/test_git_workflow_instructions_block.py tests/contract/test_wrap_up_wording_gate_safe.py tests/contract/test_mirror_parity_suite.py -q` → `835 passed in 1.23s` (`test-evidence/plan-gates.txt` § 4) | verified | — |
 | EP-004 | The managed block's read-only marking is machine-readable enough for the executor to exclude a remote by role, not by name | `.specify/workflow/git.md` carries `⚠ Remote roles` with the read-only upstream named; `assets/git-workflow-block.md` carries the same shape as guidance | verified | — |
-| EP-005 | A record receipt can live beside the record stores without a new store or index | `.specify/memory/retention/` already exists as the retention engine's home (`RETENTION_REL = .specify/memory/retention`); `exec-quant/records/` (243 files), `feedback/`, `session/` are per-entry stores | verified | — |
-| EP-006 | The feature has no row yet in the feature index, so this plan must create it (not advance a stale one) | `.specify/memory/features.md` carries 85 feature rows; the highest bound id is 090 — no 091 row exists | verified | — |
+| EP-005 | A record receipt can live beside the record stores without a new store or index | `.specify/retention/` already exists as the retention engine's home (`RETENTION_REL = .specify/retention`); `exec-quant/records/` (243 files), `feedback/`, `session/` are per-entry stores | verified | — |
+| EP-006 | The feature has no row yet in the feature index, so this plan must create it (not advance a stale one) | `.specify/features.md` carries 85 feature rows; the highest bound id is 090 — no 091 row exists | verified | — |
 | EP-007 | The user's authorization for this plan stage covers local commits of this feature's artifacts but **not** a push | assignment brief § Execution Requirements ("不要 push（除非明确授权）"); `confirmation-gates.md` § 破坏性动作清单 lists push | verified | — |
 
 ## Inherited Blockers
@@ -283,7 +283,7 @@ governance list) and needed a measurement record separable from the design. Find
    *set non-shrink by name* and MUST NOT re-assert a total constant; if a future change moves the total, that pin's
    owner re-rules first. Carried as a task-level constraint, not edited here.
 8. **The record stores are per-entry and `record-retention.py` already models "consume → receipt → retire"** (R8). Its
-   receipts live at `.specify/memory/retention/receipts/<stamp>-<hash>.json` keyed `(store, entry_id)` and gate deletion
+   receipts live at `.specify/retention/receipts/<stamp>-<hash>.json` keyed `(store, entry_id)` and gate deletion
    with a grace window. The close-out receipt is a **different subject** (a commit's coverage, not a record's
    retirement), so it must not reuse that key or that directory — but it MUST borrow the shape: one file per run,
    timestamp-named, never rewritten (FR-028 / A19).

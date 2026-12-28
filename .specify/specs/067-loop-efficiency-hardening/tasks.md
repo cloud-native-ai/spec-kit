@@ -34,7 +34,7 @@
 - DoD-6: SC-010 三项检索全过（运行时依赖 diff 为空 / 测试侧新增依赖仅在开发组 / 新增网络调用为 0）。
 - DoD-7: `verification.md` 记录哪些测试跑了、哪些未跑、waiver 原文（如有）；SC-001…SC-010 逐项有状态与证据指针；不可得指标记 `not_evaluated`。
 
-**DoD Status**: **green**（2026-10-22 closure — GATE-1…GATE-7 全过；closure E1 wall **553 s** ≤600；名称级 0 NEW / 69 fixed / 14 known debt；triage 83/83；覆盖 join unmatched 0；依赖边界三项 0；预算审计 `baseline:1 closure:1`、`stages=6 complete=6`）。
+**DoD Status**: green（2026-10-22 closure — GATE-1…GATE-7 全过；closure E1 wall **553 s** ≤600；名称级 0 NEW / 69 fixed / 14 known debt；triage 83/83；覆盖 join unmatched 0；依赖边界三项 0；预算审计 `baseline:1 closure:1`、`stages=6 complete=6`）。
 
 ## Completion Gate
 
@@ -69,7 +69,7 @@
 ## Path Conventions
 
 - 交付面（RC-06 / FR-021）：`tests/`（用例、夹具、conftest）、`scripts/bash/run-tests.sh`（预期零改动）、`pyproject.toml`（仅开发依赖组，预期零新增）、本 spec 目录 `test-evidence/` 与 `verification.md`。
-- 禁改面（全部任务通用）：`src/specify_cli/` 运行时行为（FR-021）；`scripts/python/` 引擎语义——镜像修复走引擎调用、测试进程内直调走 importlib 载入，都不改引擎（plan § Assumptions：引擎疑有缺陷按 Fast Fail 上升）；宿主 git 配置；`templates/`；注册表（`.specify/memory/features*`、`register.md`、`glossary.md`）；`requirements.md` / `plan.md`（无 `PLAN-EDIT:` 不改）。
+- 禁改面（全部任务通用）：`src/specify_cli/` 运行时行为（FR-021）；`scripts/python/` 引擎语义——镜像修复走引擎调用、测试进程内直调走 importlib 载入，都不改引擎（plan § Assumptions：引擎疑有缺陷按 Fast Fail 上升）；宿主 git 配置；`templates/`；注册表（`.specify/features*`、`register.md`、`glossary.md`）；`requirements.md` / `plan.md`（无 `PLAN-EDIT:` 不改）。
 - 镜像对（plan § Mirror Obligations）：`scripts/bash/run-tests.sh` ↔ `.specify/scripts/bash/`、`skills/external/sdd-loop-driver/` ↔ `.specify/skills/sdd-loop-driver/`（引擎 `--write --only` 同步，禁止手改镜像）；`tests/**` 与 `pyproject.toml` 开发组不在镜像对内。
 
 ## Notes（红线与既定裁决；各任务行不重复展开，冲突时以本节 + 契约为准）

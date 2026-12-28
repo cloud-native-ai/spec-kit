@@ -103,6 +103,17 @@ MATERIAL_ROOTS = [
     ("mirror-scripts", ".specify/scripts"),
     ("legacy-gitworkflow-state", ".specify/git-workflow.md"),
     ("legacy-memory-gitworkflow-state", ".specify/memory/git-workflow.md"),
+    ("legacy-config-migration-backups", ".migration-backups"),
+    ("legacy-config-skill-backups", ".specify/skills/.migration-backups"),
+    ("legacy-config-agent-backups", ".specify/agents/.backups"),
+    ("legacy-config-gitignore", ".gitignore"),
+    ("legacy-config-codexignore", ".codexignore"),
+    ("legacy-config-specify-gitignore", ".specify/.gitignore"),
+    ("legacy-config-instructions", ".specify/instructions.md"),
+    ("legacy-config-instructions-qoder", ".qoder/rules/instructions.md"),
+    ("legacy-config-instructions-agents", "AGENTS.md"),
+    ("legacy-config-instructions-qoder-md", "QODER.md"),
+    ("legacy-config-instructions-hermes", "HERMES.md"),
     ("tools-domain", ".specify/tools"),
     ("docs", "docs"),
 ]
@@ -117,6 +128,35 @@ COMPAT_SYMLINKS = [
     ".qoder/project_rules.md", ".qoder/rules/instructions.md",
     ".codex/skills", ".hermes/skills", ".qoder/skills",
 ]
+
+# Legacy-configuration closed class (historical generations of a Spec Kit workspace).
+# Single owner of both detection and deterministic repair; `specify migrate`'s
+# migration-residue dimension consumes these same two functions.
+LEGACY_CONFIG_ARCHIVE_PATHS = (
+    ".migration-backups",
+    ".specify/skills/.migration-backups",
+    ".specify/agents/.backups",
+)
+LEGACY_CONFIG_REPAIR_TARGETS = (
+    ".gitignore",
+    ".codexignore",
+    ".specify/.gitignore",
+    ".specify/instructions.md",
+    ".qoder/rules/instructions.md",
+    "AGENTS.md",
+    "QODER.md",
+    "HERMES.md",
+)
+LEGACY_CONFIG_INSTRUCTION_CARRIERS = (
+    ".specify/instructions.md",
+    ".qoder/rules/instructions.md",
+    "AGENTS.md",
+    "QODER.md",
+    "HERMES.md",
+)
+LEGACY_CONFIG_ANCHORS = (
+    "features.md", "constitution.md", "glossary.md", "register.md", "tools.md",
+)
 # A compat link is EXPECTED only when its owning tool surface exists; a client
 # workspace initialized for one CLI must not be flagged for another CLI's link.
 COMPAT_SYMLINK_EXPECTATIONS = {
@@ -747,6 +787,97 @@ def check_legacy_install_residue(root: Path) -> list:
     return findings
 
 
+def legacy_config_repair_text(target: str, text: str):
+    """Deterministic repair for a historical configuration carrier; None if unchanged."""
+    if target == ".specify/.gitignore":
+        pairs = (
+            (r"(?m)^(\s*)tools/\s*$", r"\1tools/*.json"),
+            (r"(?m)^(\s*)memory/sanitize/\s*$", r"\1sanitize/"),
+            (r"(?m)^(\s*)memory/trigger/telemetry\.jsonl\s*$", r"\1trigger/telemetry.jsonl"),
+            (r"(?m)^(\s*)# memory/trigger/index\.json stays tracked\s*$",
+             r"\1# trigger/index.json stays tracked"),
+            (r"(?m)^(\s*)# canonical definitions live in memory/tools/\s*$",
+             r"\1# canonical definitions live in .specify/tools/ — only the *.json inventories are ignored"),
+        )
+        repaired = text
+        for pattern, replacement in pairs:
+            repaired = re.sub(pattern, replacement, repaired)
+        return repaired if repaired != text else None
+    if target == ".codexignore":
+        if "!.specify/memory/" not in text:
+            return None
+        lines = text.splitlines(keepends=True)
+        out = []
+        released = [f"!.specify/{name}/" for name in sorted(STORES)]
+        for line in lines:
+            if line.strip() == "!.specify/memory/":
+                out.extend(item + "\n" for item in released)
+            else:
+                out.append(line)
+        repaired = "".join(out)
+        return repaired if repaired != text else None
+    if target == ".gitignore":
+        lines = text.splitlines(keepends=True)
+        kept = [
+            line for line in lines
+            if not re.match(r"^\s*!?\.specify/memory(?:/|\s|$)", line)
+        ]
+        repaired = "".join(kept)
+        return repaired if repaired != text else None
+    if target in LEGACY_CONFIG_INSTRUCTION_CARRIERS:
+        repaired = text
+        for store in sorted(STORES, key=len, reverse=True):
+            repaired = re.sub(
+                r"\.specify/memory/" + re.escape(store) + r"(?![A-Za-z0-9_-])",
+                ".specify/" + store,
+                repaired,
+            )
+        repaired = repaired.replace(".specify/memory/features/", ".specify/features/")
+        for anchor in LEGACY_CONFIG_ANCHORS:
+            repaired = re.sub(
+                r"\.specify/memory/" + re.escape(anchor) + r"(?![A-Za-z0-9_.-])",
+                ".specify/" + anchor,
+                repaired,
+            )
+        repaired = repaired.replace(".specify/memory/", ".specify/")
+        repaired = re.sub(r"\.specify/memory(?![A-Za-z0-9_./-])", ".specify", repaired)
+        return repaired if repaired != text else None
+    return None
+
+
+def check_legacy_config_residue(root: Path) -> list:
+    """Historical configuration residue and deterministic repair targets.
+
+    Closed class: accumulated migration / render backup directories are archive
+    residue; current-generation ignore files and active instruction carriers that
+    still carry retired-generation configuration are deterministic repair targets.
+    """
+    findings = []
+    for rel in LEGACY_CONFIG_ARCHIVE_PATHS:
+        path = root / rel
+        if path.exists() or path.is_symlink():
+            findings.append(_finding(
+                "stale-residue", rel,
+                f"旧世代配置备份目录 {rel} 堆积——归档清理（可按恢复路径取回）",
+                disposition="archive", severity="medium"))
+    for rel in LEGACY_CONFIG_REPAIR_TARGETS:
+        path = root / rel
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        repaired = legacy_config_repair_text(rel, text)
+        if repaired is not None and repaired != text:
+            findings.append(_finding(
+                "stale-residue", rel,
+                "历史配置仍引用旧世代 .specify/memory 命名空间或旧 ignore 规则——"
+                "确定性修复为当前布局（修复前归档原件）",
+                disposition="repair", severity="medium"))
+    return findings
+
+
 def check_flat_internal_duplicates(root: Path) -> list:
     """Flat leftovers of the nested internal layer (detection-rules §4a C-23).
 
@@ -815,6 +946,7 @@ CHECKERS = [
     ("broken-symlink", check_broken_symlinks),
     ("mirror-drift", check_mirror_drift),
     ("stale-residue", check_legacy_install_residue),
+    ("stale-residue", check_legacy_config_residue),
     ("redundant", check_flat_internal_duplicates),
 ]
 
@@ -1053,8 +1185,33 @@ def cmd_apply(root: Path, plan_file: str) -> int:
                 shutil.move(str(src), str(dest))
                 artifacts.append({"change": "archived", "path": target, "to": (ARCHIVE_REL / rel).as_posix()})
                 modify_paths.append((ARCHIVE_REL / rel).as_posix())
-            elif disposition in ("repair", "dismiss"):
-                artifacts.append({"change": f"{disposition}-state-only", "path": target})
+            elif disposition == "repair":
+                repaired = None
+                original = None
+                target_path = root / target
+                if target_path.is_file() and not target_path.is_symlink():
+                    try:
+                        original = target_path.read_text(encoding="utf-8")
+                    except (OSError, UnicodeDecodeError):
+                        original = None
+                    if original is not None:
+                        repaired = legacy_config_repair_text(target, original)
+                if repaired is None or original is None or repaired == original:
+                    artifacts.append({"change": "repair-state-only", "path": target})
+                    modify_paths.append(target)
+                else:
+                    archive = root / ARCHIVE_REL / "legacy-config" / target
+                    archive.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(target_path, archive)
+                    target_path.write_text(repaired, encoding="utf-8")
+                    archive_rel = archive.relative_to(root).as_posix()
+                    artifacts.append({
+                        "change": "repaired", "path": target,
+                        "archiveTo": archive_rel,
+                    })
+                    modify_paths.extend([target, archive_rel])
+            elif disposition == "dismiss":
+                artifacts.append({"change": "dismiss-state-only", "path": target})
                 modify_paths.append(target)
             f["state"] = "resolved"
             f["resolvedAt"] = run_ts

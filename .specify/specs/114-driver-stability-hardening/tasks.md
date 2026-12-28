@@ -10,6 +10,8 @@
 4. `SKILL.md` 只含指针；每条义务在其 owner 参考出现一次（重复计数为零）。
 5. 两载体状态一致（索引行与详情文件），记录与收尾回执齐备。
 
+**DoD Status**: green
+
 ## Completion Gate
 
 - **GATE-1**: 绿点分区完备——18 条款各恰一行认领，认领行序与条款序单调。
@@ -56,7 +58,7 @@
 
 | Contract | Clauses | Green tasks |
 |----------|---------|-------------|
-| driver-process-obligations | C-101…C-112 | C-101/C-102→T011；C-103/C-104/C-105→T012；C-106/C-107→T013；C-108/C-112→T014；C-109/C-110/C-111→T016 |
+| driver-process-obligations | C-101…C-112 | C-101/C-102→T011；C-103/C-104/C-105→T012；C-106/C-107→T013；C-108→T014；C-109/C-110/C-111/C-112→T016 |
 | attribution-envelope | C-201…C-206 | C-201…C-206→T015 |
 
 ## Phase 1: Setup (Shared Infrastructure)

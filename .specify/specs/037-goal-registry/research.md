@@ -15,9 +15,9 @@
 | Per-tool generated copies | 5 | `.claude/commands/speckit.team.md` (L83,88); `.github/prompts/speckit.team.prompt.md` (L83,88); `.qoder/commands/speckit.team.md` (L83,88); `.opencode/command/speckit.team.md` (L83,88); `.qwen/commands/speckit.team.toml` (L106,111) | **Regenerate** — never hand-edit |
 | Tests | 9 | `tests/contract/{test_summary_form_generator,test_summary_writeset,test_goal_identity,test_summary_trigger}.py`; `tests/integration/{test_summary_accumulation,test_goal_aggregation,test_goal_concurrent_refresh,test_summary_legacy_backfill,test_summary_four_patterns}.py` | **Rewrite path literals only** (FR-024: assertions must not weaken) |
 | User docs | 1 | `docs/reference/commands/team.md` (L68, 80 — layout tables) | **Rewrite** |
-| Tool record | 1 | `.specify/memory/tools/build-summary-input.py.md` | **Rewrite** |
+| Tool record | 1 | `.specify/tools/build-summary-input.py.md` | **Rewrite** |
 | **Live subtotal** | **24** | | |
-| Historical (append-only / archived) | 18 | `.specify/specs/036-team-summary/**`; `.specify/specs/037-goal-registry/**`; `.specify/memory/feedback/**`; `.specify/memory/features*` | **MUST NOT rewrite** |
+| Historical (append-only / archived) | 18 | `.specify/specs/036-team-summary/**`; `.specify/specs/037-goal-registry/**`; `.specify/feedback/**`; `.specify/features*` | **MUST NOT rewrite** |
 | Build artifacts | 9 | `**/__pycache__/*.pyc` | Ignore |
 
 **Decision D-1**: FR-022 / SC-011 are scoped by face — live residual MUST be 0, historical rewrites MUST be 0. A whole-repo zero is unachievable by construction: the 2026-08-04 Clarifications entry quotes `.specify/goal/` verbatim as the user's directive, and rewriting it would falsify the record. Spec corrected accordingly before this plan was filled.

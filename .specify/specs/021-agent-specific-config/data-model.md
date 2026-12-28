@@ -72,7 +72,7 @@ A structured markdown file capturing agent-specific execution obstacles.
 | `obstacle` | text | Description of the agent-specific issue | Required |
 | `workaround` | text | What was done to work around the issue | Optional (may be empty) |
 | `suggested_improvement` | text | Proposed change to the template/reference | Required |
-| `path` | string | File path | `.specify/memory/feedback/<source>-<agent-slug>-<timestamp>.md` |
+| `path` | string | File path | `.specify/feedback/<source>-<agent-slug>-<timestamp>.md` |
 
 **Identity**: Composite of `source` + `agent_slug` + `timestamp` (unique)  
 **Lifecycle**: Created on obstacle encounter; consumed by `improve-skills`/`improve-agent`; archived or deleted after incorporation  
@@ -107,6 +107,6 @@ Agent Profile (1) ──── (0..N) Agent Reference Document
 | State | Description | Trigger |
 |-------|-------------|---------|
 | Created | Feedback generated during execution | Agent-specific obstacle encountered |
-| Active | Available for discovery by improvement workflows | File exists in `.specify/memory/feedback/` |
+| Active | Available for discovery by improvement workflows | File exists in `.specify/feedback/` |
 | Incorporated | Feedback applied to template/reference | `improve-skills` or `improve-agent` processes it |
 | Archived | No longer active; kept for historical reference | Manual cleanup or retention policy |

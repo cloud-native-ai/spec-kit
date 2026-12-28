@@ -15,9 +15,9 @@
 - DoD-1: Backfilled task states reflect the recorded 2026-11-22 audit and the 2026-12-15 re-measurement; no unrecorded outcome is claimed.
 - DoD-2: Every measured coverage gap appears as an open task row rather than being hidden behind legacy `Completed`.
 - DoD-3: Backfill edits are limited to `plan.md`, `tasks.md` and `verification.md` in this spec directory; recorded evidence files are untouched.
-- DoD-4: Legacy `Completed` status remains recorded pending the explicit status decision named in the feature detail.
+- DoD-4: Explicit status decision recorded — legacy `Completed` reclassified to `Blocked` on 2026-12-28 (SC-001/SC-002/SC-003 partial; gap tasks T004–T007 remain open; T008 closed).
 
-**DoD Status**: pending — T004–T008 remain open; see `verification.md`.
+**DoD Status**: pending — T004–T007 remain open under Blocked status; T008 closed 2026-12-28; see `verification.md`.
 
 ## Completion Gate
 
@@ -33,4 +33,4 @@
 - [ ] T005 Close the frontmatter `handoffs` gap — recorded audit 21/32; 2026-12-15 re-measurement 21/33 templates carry a raw `handoffs:` key (12 lack it) — evidence `.specify/features/001-unify-command-handoffs.md` § Latest Review; `w3-fu-chains.md`
 - [ ] T006 Extend the quickstart command relationship table to every command template — recorded audit 15/32; 2026-12-15 re-measurement 15 rows in `docs/tutorials/quickstart.md` against 33 templates — evidence `.specify/features/001-unify-command-handoffs.md` § Latest Review; `w3-fu-chains.md`
 - [ ] T007 Repair malformed handoff YAML and recorded handoff metadata defects — feature detail § Implementation Notes records malformed handoff YAML in several templates and a `plan.md` handoff missing `send`; 2026-12-15 re-measurement finds YAML parse failure in `templates/commands/constitution.md` and `templates/commands/research.md`; `plan.md` now carries `send: true` on both handoffs — evidence `w3-fu-chains.md`
-- [ ] T008 Decide explicitly whether the legacy `Completed` status should change and resolve the `docs/usage.md` path gap — evidence `.specify/features/001-unify-command-handoffs.md` § Status Tracking / § Future Evolution Suggestions; `.specify/features.md:13`; `docs/usage.md` absent since commit `5152b8b66` — evidence commit `5152b8b66`
+- [X] T008 Decide explicitly whether the legacy `Completed` status should change and resolve the `docs/usage.md` path gap — evidence `.specify/features/001-unify-command-handoffs.md` § Status Tracking / § Future Evolution Suggestions; `.specify/features.md:13`; `docs/usage.md` absent since commit `5152b8b66` — evidence commit `5152b8b66` — 2026-12-28 decision: legacy `Completed` → `Blocked`; docs/usage.md path gap resolved as superseded by `docs/tutorials/quickstart.md` relationship table + `docs/reference/commands/`.

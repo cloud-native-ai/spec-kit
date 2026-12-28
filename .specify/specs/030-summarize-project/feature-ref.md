@@ -43,5 +43,5 @@ One theme — visualization-driven project information collection and presentati
 - Contract: [contracts/visual-reporting-skills.openapi.yaml](./contracts/visual-reporting-skills.openapi.yaml)
 - Quickstart: [quickstart.md](./quickstart.md)
 - Quality Checklist: [checklists/requirements.md](./checklists/requirements.md)
-- Feature Detail: `.specify/memory/features/013.md`
-- Feature Index: `.specify/memory/features.md`
+- Feature Detail: `.specify/features/013-skills-command.md`
+- Feature Index: `.specify/features.md`

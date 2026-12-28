@@ -16,8 +16,8 @@ territory:
     - .specify/specs/091-auto-git-closeout/**
     - .specify/state/091-auto-git-closeout.md
     - .specify/workflow/git.md
-    - .specify/memory/features.md
-    - .specify/memory/features/091.md
+    - .specify/features.md
+    - .specify/features/091-auto-git-closeout.md
     - shared/workflow/artifact-commit-step.md
     - .specify/shared/workflow/artifact-commit-step.md
     - shared/definitions/framework-map.md

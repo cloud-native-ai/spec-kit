@@ -200,7 +200,7 @@ The checkpoint proposals use the work-package reports, team run reports, and led
 - **FR-027**: The role names for the stages the user named MUST be `sdd-requirement-analyzer` for requirements, `sdd-plan-coordinator` for plan coordination, and `sdd-plan-executor` for plan work packages; the remaining stages MUST follow the same `<stage>-<role>` grammar.
 - **FR-028**: The number and type of agents per stage MUST be an implementation detail decided by the work-package benefit test, the effective concurrency, the ready package count, and the checkpoint evidence; no fixed per-stage count may be asserted as a contract.
 - **FR-029**: Every retained framework agent definition MUST carry `run-turn-budget: 500`, and every rendered host copy MUST carry the corresponding `maxTurns: 500` or `steps: 500`. Synthetic fixtures that test rendering are exempt.
-- **FR-030**: The live references to the removed generic agent in `create-agent`, `run-agent`, the SDD driver, `dispatch-recipes`, and the affected contract tests MUST be updated; dated records under `.specify/state/` and `.specify/memory/evidence/` MUST NOT be rewritten.
+- **FR-030**: The live references to the removed generic agent in `create-agent`, `run-agent`, the SDD driver, `dispatch-recipes`, and the affected contract tests MUST be updated; dated records under `.specify/state/` and `.specify/evidence/` MUST NOT be rewritten.
 
 **F. Per-agent worktree and integration queue**
 
@@ -303,7 +303,7 @@ The checkpoint proposals use the work-package reports, team run reports, and led
 - **A4**: A spec-scope goal is authored by the orchestrator from the requirements and design context; it is not mechanically derived from `SC-` rows and does not create a structural link from `requirements.md`.
 - **A5**: A spec-scope team has exactly one team per spec in the default flow; multiple runs append reports and checkpoints rather than creating new team directories.
 - **A6**: The disk preflight is a hard gate; a worktree allocation that cannot fit is surfaced, not worked around by deleting another agent's worktree.
-- **A7**: Historical records (`.specify/state/`, `.specify/memory/evidence/`, dated review/feedback entries) are immutable inputs to this feature; only live references and live definitions are edited.
+- **A7**: Historical records (`.specify/state/`, `.specify/evidence/`, dated review/feedback entries) are immutable inputs to this feature; only live references and live definitions are edited.
 
 ## Out of Scope
 

@@ -43,7 +43,7 @@
 **Item-by-item notes**:
 
 - *Content Quality*: the spec references framework-internal mechanisms (`goal-utils.py`, `items.jsonl`, exit-code semantics) — this is house convention for framework specs (same as 037) where the product under specification is the framework itself; concepts are delegated to the single source of truth ([[STR-004]]) rather than restated, and each story leads with user value.
-- *Related Feature*: NOT "Need clarification" — bound to Feature **041 Goal Registry** with explicit binding rationale (Target extends 037's Goal Registry; team side only gains two consumption surfaces, cross-referencing Feature 027). Feature 041 verified present in `.specify/memory/features.md` (status Implemented).
+- *Related Feature*: NOT "Need clarification" — bound to Feature **041 Goal Registry** with explicit binding rationale (Target extends 037's Goal Registry; team side only gains two consumption surfaces, cross-referencing Feature 027). Feature 041 verified present in `.specify/features.md` (status Implemented).
 - *Shared Strings*: STR-001…STR-004 all defined and cited (16 citation sites); no gap numbering.
 - *Scope*: Out of Scope lists 7 excluded items including the two rejected alternatives (run-level goal binding, static Team↔Goal M:N) whose ruling records live in Clarifications.
 - *Assumptions*: 4 items, including the manual-directory-creation note now superseded by Validation Log item 1 (branch exists as of 2026-08-11).

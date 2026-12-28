@@ -1,10 +1,10 @@
 # Contract: Glossary File Format
 
-**Artifact**: `.specify/memory/glossary.md` (one per project) — seeded from `templates/glossary-template.md`.
+**Artifact**: `.specify/glossary.md` (one per project) — seeded from `templates/glossary-template.md`.
 
 ## C-1 Location & cardinality
 
-- The glossary MUST live at exactly `.specify/memory/glossary.md`.
+- The glossary MUST live at exactly `.specify/glossary.md`.
 - There MUST be exactly one glossary per project. Per-feature glossaries MUST NOT be created.
 
 ## C-2 File structure

@@ -24,7 +24,7 @@ Turn the six P1 and two P2 findings of the 062-humanize-command process review (
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.13.0, principles I–XVI):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.13.0, principles I–XVI):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -85,7 +85,7 @@ templates/commands/               # analyze.md, review.md, implement.md (command
 templates/                        # tasks-template.md, verification-log-template.md, review-template.md, instructions-template.md
 scripts/python/                   # clause_extract.py, probe-utils.py, run-determination.py, feedback-utils.py, exec-quant.py
 tests/contract/                   # per-mechanism pins + mutation drills (clause forms/coverage, engine face, transition table, mirror guards)
-.specify/memory/feedback/backlog.md   # 2026-10-15 row flips closed with the recompile (C-25)
+.specify/feedback/backlog.md   # 2026-10-15 row flips closed with the recompile (C-25)
 ```
 
 **Structure Decision**: extends the existing framework-source layout in place — no new top-level directory, no new file families; the only new artifacts are contract tests under `tests/contract/` and (at implement) the engine args-manifest actions inside existing scripts. Runtime copies are generated, never hand-edited.

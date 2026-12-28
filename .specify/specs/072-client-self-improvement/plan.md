@@ -18,7 +18,7 @@ The single amendment to Feature 071's closed surfaces is the step enumeration (f
 
 **Language/Version**: Bash for the code-review script extension (host bash 5.x); Python 3.8+ for the feedback engine action and contract tests (host 3.11.11, pytest 8.4.2); Markdown for command templates, skills, shared owner docs, and docs pages.
 **Primary Dependencies**: none new. Reuses `feedback-utils.py`, `probe-utils.py`, `run-determination.py`, `evidence-utils.py`, `git-delta-review.sh`, `sync-mirrors.py`, `regen-command-copies.py`, and pytest.
-**Storage**: files only — client entries land in the existing `.specify/memory/feedback/` store (one file per entry, `kind: external` / `slice: host-custom` / `custom:` unit); external probe files in the existing `.specify/memory/feedback/probes/`; no new directory, aggregate, or index file is created anywhere (metrics are read-built).
+**Storage**: files only — client entries land in the existing `.specify/feedback/` store (one file per entry, `kind: external` / `slice: host-custom` / `custom:` unit); external probe files in the existing `.specify/feedback/probes/`; no new directory, aggregate, or index file is created anywhere (metrics are read-built).
 **Testing**: pytest contract suites under `tests/contract/`; five new files for the five FR-029 behavior groups, each red-first with a recorded failing run (command line, exit code, failure count); the fixture is a temporary git repository with a minimal installed `.specify/` runtime and no root-level framework source directories, plus a framework-hat twin fixture. Tests Mode = **ON**.
 **Target Platform**: the framework repository and every consuming client project; hosts with or without a TTY; un-upgraded `.specify/` runtimes (registry-missing branch is a specified disclosure, not a crash).
 **Project Type**: SDD framework (prompt templates, skills, shared workflow docs, deterministic scripts, contract tests) — no application runtime is added.
@@ -32,7 +32,7 @@ The single amendment to Feature 071's closed surfaces is the step enumeration (f
 
 **Same-author condition (disclosed, per `shared/workflow/objective-analysis-gate.md`)**: these design artifacts were authored in this session and this environment exposes no subagent dispatch capability, so scoring could not be delegated. Every row therefore carries `(direct read, subagent unavailable)`; the program-derivable checks were actually executed instead — `pre-analyze-check.py --stage plan`, `clause_extract.py` (all six contract files parse as `md-bold-closed`, C-1…C-62 in order), `account-clause-coverage.py` (FR lane), `sync-mirrors.py --check` / `regen-command-copies.py --check` (baseline drift recorded), plus the neighbouring guard suites (evidence in `test-evidence/`).
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.13.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.13.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

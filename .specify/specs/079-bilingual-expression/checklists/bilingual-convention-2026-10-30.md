@@ -3,7 +3,7 @@
 **Purpose**: 「需求写作质量」专项审计清单——检验 `requirements.md` 的规格文本本身写得是否完整、清晰、一致、可测量，而不是检验任何实现行为。与既有 `checklists/requirements.md`（requirements 阶段规格完备性门禁勾选项）互补：那份回答「规格阶段该填的格子填了没有」，本清单回答「填进去的文字质量是否经得起 implement / review 逐条追问」。
 **Created**: 2026-10-30
 **Depth**: Standard · **Audience**: Reviewer · **Focus**: 约定本体（FR-001…FR-006）写作质量 + 成功标准可测量性（top 2 relevance clusters）
-**Feature (Requirement Scope)**: `.specify/memory/features.md` Feature 079
+**Feature (Requirement Scope)**: `.specify/features.md` Feature 079
 **Requirements (What)**: `.specify/specs/079-bilingual-expression/requirements.md`
 **Specifications (How, context only)**: `plan.md` / `tasks.md` / `contracts/` 仅用于缺口发现与追溯，不作评分对象
 **Gate context**: flow_class=expression / flow_type=technique-document（`flow-class-check.py --action lookup --unit-id "spec:079-bilingual-expression"` exit 0，source=declaration，本阶段一次读取复用）；本阶段登记算子 G-checklist-reader（reader=not-applicable, findings=0）与 G-checklist-duplicate（duplicate=pass, findings=0）均已执行，原始输出 `test-evidence/checklist-doc-consistency-reader.txt` / `checklist-doc-consistency-duplicate.txt`

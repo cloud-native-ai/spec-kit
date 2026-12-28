@@ -19,7 +19,7 @@
 - DoD-5: The dogfood run records a temporary goal, a temporary team, concurrent stage agents, child worktrees, checkpoints, one ratified config change, and one rollback.
 - DoD-6: Documentation and the feature registry reflect the final state; dated historical records are unchanged.
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

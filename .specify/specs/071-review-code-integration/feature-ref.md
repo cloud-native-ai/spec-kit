@@ -1,7 +1,7 @@
 # Feature Reference: 071-review-code-integration
 
 **Requirement → Feature**: `071-review-code-integration` → Feature 071 Review 命令与代码评审技能的组合与治理（Review × Code-Review Composition）
-**Feature row**: `.specify/memory/features.md` (ID 071) | **Feature detail**: `.specify/memory/features/071.md`
+**Feature row**: `.specify/features.md` (ID 071) | **Feature detail**: `.specify/features/071-review-code-integration.md`
 **Date**: 2026-10-27
 
 ## 1. Binding

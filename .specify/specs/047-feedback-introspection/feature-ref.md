@@ -5,7 +5,7 @@
 | Requirement | `047-feedback-introspection` |
 | Feature | **028 — Feedback Mechanism**(Implemented;027 初建、041 递进、047 递进) |
 | 绑定裁定 | `/speckit.clarify` Session 2026-08-27(requirements.md ## Clarifications) |
-| 反向登记 | `.specify/memory/features/028.md`(Related Specifications + Last Updated) |
+| 反向登记 | `.specify/features/028-feedback-mechanism.md`(Related Specifications + Last Updated) |
 
 ## 需求 → 设计产物映射
 

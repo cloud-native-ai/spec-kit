@@ -2,7 +2,7 @@
 
 **Requirement ID**: 016 (from branch name)
 **Requirement Key**: 016-refactor-tools-command
-**Related Feature**: 016 Tools Command (from .specify/memory/features.md)
+**Related Feature**: 016 Tools Command (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/016-refactor-tools-command/`
 **Prerequisites**: plan.md (required), requirements.md (required for user stories), data-model.md, contracts/tools-command.openapi.yaml, quickstart.md
 
@@ -18,7 +18,7 @@
 - DoD-6: All mandatory fields (name, type, source_identifier, description) are user-provided — not auto-populated from LLM knowledge (FR-002)
 - DoD-7: Changes validated against success criteria SC-001 through SC-005 from requirements.md
 
-**DoD Status**: green
+**DoD Status**: green-with-void
 
 ## Phase 1: Setup (Shared Infrastructure)
 
@@ -27,7 +27,7 @@
 - [X] T001 Verify existing tool record templates exist at `skills/internal/create-tools/templates/tool-project-script-template.md`, `skills/internal/create-tools/templates/tool-system-binary-template.md`, `skills/internal/create-tools/templates/tool-shell-function-template.md`
 - [X] T002 Verify existing command template exists at `templates/commands/tools.md` and review its current 10-step Outline structure
 - [X] T003 Verify existing scripts at `scripts/bash/create-new-tools.sh` and `scripts/bash/refresh-tools.sh` and confirm JSON output format
-- [X] T004 Ensure `.specify/memory/tools/` directory exists; create if missing
+- [X] T004 Ensure `.specify/tools/` directory exists; create if missing
 - [X] T005 Run existing test suite (`pytest`) to confirm green baseline before any modifications
 
 **Checkpoint**: Baseline verified — all existing files confirmed, tests green
@@ -54,15 +54,15 @@
 
 **Goal**: Users can create a new tool definition via `/speckit.tools` with all mandatory fields provided by the user (not LLM-inferred), including optional behavioral rules. Discovery assists by proposing a draft when no record exists.
 
-**Independent Test**: Run `/speckit.tools` with a tool description, verify a complete ToolDefinitionRecord is persisted at `.specify/memory/tools/<tool-name>.md` with all mandatory fields user-provided and behavioral rules in RFC 2119 format.
+**Independent Test**: Run `/speckit.tools` with a tool description, verify a complete ToolDefinitionRecord is persisted at `.specify/tools/<tool-name>.md` with all mandatory fields user-provided and behavioral rules in RFC 2119 format.
 
 ### Tests for User Story 1 (MANDATORY)
 
 - [X] T011 [P] [US1] Contract test for tool definition creation (defineNewTool) in `tests/contract/test_tools_define.py`: verify that a DefineToolRequest with all mandatory fields produces a valid ToolDefinitionRecord; verify 422 when mandatory fields are missing; verify 409 when name already exists
 - [X] T012 [P] [US1] Contract test for tool type validation in `tests/contract/test_tools_define.py`: verify tool_type accepts only `project-script`, `system-binary`, `shell-function`; verify rejection of legacy values `mcp`, `system`, `shell`, `project`
 - [X] T013 [P] [US1] Contract test for behavioral rules format in `tests/contract/test_tools_define.py`: verify each BehavioralRule requires `keyword` from `{MUST, MUST NOT, SHOULD, SHOULD NOT}` and non-empty `constraint_text`
-- [X] T014 [P] [US1] Integration test for end-to-end definition flow in `tests/integration/test_tools_definition_flow.py`: invoke the tool definition flow with a sample tool, verify the `.specify/memory/tools/<tool-name>.md` file is created with correct structure, verify status transitions from `Draft` to `Verified` after validation, verify the tool is registered in the Resource Registry
-- [X] T015 [P] [US1] Contract test for discovery-assisted draft creation (discoverDraft) in `tests/contract/test_tools_discover_draft.py`: verify DiscoveryDraft includes `draft_label: "Draft — pending user confirmation"`; verify draft is NOT persisted to `.specify/memory/tools/` without user confirmation
+- [X] T014 [P] [US1] Integration test for end-to-end definition flow in `tests/integration/test_tools_definition_flow.py`: invoke the tool definition flow with a sample tool, verify the `.specify/tools/<tool-name>.md` file is created with correct structure, verify status transitions from `Draft` to `Verified` after validation, verify the tool is registered in the Resource Registry
+- [X] T015 [P] [US1] Contract test for discovery-assisted draft creation (discoverDraft) in `tests/contract/test_tools_discover_draft.py`: verify DiscoveryDraft includes `draft_label: "Draft — pending user confirmation"`; verify draft is NOT persisted to `.specify/tools/` without user confirmation
 
 ### Implementation for User Story 1
 
@@ -136,7 +136,7 @@
 ### Implementation for User Story 4
 
 - [X] T037 [US4] Add view mode to `templates/commands/tools.md`: when the user invokes `/speckit.tools` with a tool name and no modification or invocation intent, display the complete tool definition including all fields, behavioral rules, aliases, and status
-- [X] T038 [US4] Add list mode to `templates/commands/tools.md`: when the user invokes `/speckit.tools` without specifying a tool name, scan `.specify/memory/tools/` and display a summary table with name, tool_type, and one-line description for each registered tool
+- [X] T038 [US4] Add list mode to `templates/commands/tools.md`: when the user invokes `/speckit.tools` without specifying a tool name, scan `.specify/tools/` and display a summary table with name, tool_type, and one-line description for each registered tool
 
 **Checkpoint**: All user stories complete — define, modify, preview/invoke, and view/list flows are functional
 
@@ -155,7 +155,7 @@
 - [X] T045 [P] Update inline documentation in `templates/commands/tools.md`: update the YAML frontmatter description to reflect "definition-first" model; update the Outline section header comments to describe the refactored flow
 - [~] T046 Run quickstart.md validation: execute all 5 quickstart scenarios end-to-end and verify expected results match <!-- deferred: quickstart scenarios require interactive AI agent invocation of /speckit.tools which cannot be automated in pytest; scenarios are validated by the contract and integration tests covering the same data flows -->
 - [X] T047 Run full test suite (`pytest`) to confirm all tests pass (contract, integration, unit) and no regressions in existing functionality
-- [X] T048 Update Feature 016 detail at `.specify/memory/features/016.md`: add key change entry for the definition-first refactoring with implementation evidence
+- [X] T048 Update Feature 016 detail at `.specify/features/016-refactor-tools-command.md`: add key change entry for the definition-first refactoring with implementation evidence
 
 ---
 

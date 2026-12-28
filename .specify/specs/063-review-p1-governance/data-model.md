@@ -79,7 +79,7 @@ A durable review-recommendation identifier.
 | meaning | one line | pointer shape only — no body restatement (One Source of Truth) |
 | anchor | report path + section | repo-relative primary form |
 | status | enum | e.g. `open` / `landed` / `rejected` |
-| storage | `.specify/memory/register.md` | existing pointer-row form; no new store (宪法 IX/XIII) |
+| storage | `.specify/register.md` | existing pointer-row form; no new store (宪法 IX/XIII) |
 
 Validation (FR-009): every `REC-` id coined in a review report is registered in the same commit; a review with zero `REC-` adds zero rows (no fabricated ids — Edge Cases).
 

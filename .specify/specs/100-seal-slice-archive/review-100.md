@@ -291,7 +291,7 @@ The three `important` items are answered in §3 F2, F3 and F4 (agreement plus a 
 - The real 074 round is a genuine end-to-end acceptance object: 112 files moved as `R100`, zero deletions, byte-identical hashes, and an idempotent `already-archived` rerun.
 - The single manifest validator covers closed key sets at every level, path basis, three closure-arithmetic families and the C-034 digest, and is shared by the read and write paths.
 - The C-110 rollback recipe is documented and proven by a skip-a-step negative test that turns each completion check red.
-- The dated-record discipline held: `features.md` and `.specify/memory/**` were not touched by the archive batch, and the slice bytes are unchanged.
+- The dated-record discipline held: `features.md` and `.specify/**` were not touched by the archive batch, and the slice bytes are unchanged.
 - The contract-convergence commit (`abdf9a6df`) is a clean example of a fast-fail disposition: contradiction named, owner ruling recorded, contract + requirements + plan + tests + fixture updated together.
 - The evidence files carry verbatim commands, exit codes and payloads, so this review could recompute every headline count.
 

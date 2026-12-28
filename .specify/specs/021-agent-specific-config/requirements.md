@@ -78,7 +78,7 @@ After a command or skill execution encounters agent-specific obstacles (e.g., a 
 - **FR-006**: Reference documents MUST contain agent-specific guidance including: tool capabilities and limitations relevant to the command/skill, preferred tool call patterns, known pitfalls, and workarounds.
 - **FR-007**: When the executing agent cannot be identified or has no corresponding reference document, the command or skill MUST fall back to generic execution without errors.
 - **FR-008**: The feedback generation step MUST produce a structured markdown document capturing: agent identity, execution timestamp, obstacle encountered, workaround applied (if any), and suggested improvement for the command/skill template.
-- **FR-009**: Feedback documents MUST be stored at `.specify/memory/feedback/<skill-or-command>-<agent-slug>-<timestamp>.md`, centralizing all agent-specific execution feedback for cross-cutting analysis and discovery by `/speckit.improve-skills` and `/speckit.improve-agent`.
+- **FR-009**: Feedback documents MUST be stored at `.specify/feedback/<skill-or-command>-<agent-slug>-<timestamp>.md`, centralizing all agent-specific execution feedback for cross-cutting analysis and discovery by `/speckit.improve-skills` and `/speckit.improve-agent`.
 - **FR-010**: The Agent-Specific Configuration section MUST be additive — it augments existing command/skill behavior without modifying the core workflow or breaking execution for agents without specific references.
 - **FR-011**: Reference documents MUST use the `${SKILL_HOME}/references/` path convention for skills. Command templates do not use separate reference files; agent-specific guidance is embedded inline.
 
@@ -86,7 +86,7 @@ After a command or skill execution encounters agent-specific obstacles (e.g., a 
 
 - **Agent Profile**: Represents a supported AI agent tool with its identity slug, detection signals, and capability characteristics. Used for agent identification.
 - **Agent Reference Document**: A per-agent markdown file containing tool-specific guidance. For skills, lives in the `${SKILL_HOME}/references/` subdirectory. For command templates, guidance is embedded inline within the template file itself.
-- **Execution Feedback Document**: A structured capture of agent-specific execution obstacles. Contains agent identity, timestamp, obstacle description, and improvement suggestions. Stored centrally at `.specify/memory/feedback/`.
+- **Execution Feedback Document**: A structured capture of agent-specific execution obstacles. Contains agent identity, timestamp, obstacle description, and improvement suggestions. Stored centrally at `.specify/feedback/`.
 
 ## Success Criteria *(mandatory)*
 
@@ -121,4 +121,4 @@ After a command or skill execution encounters agent-specific obstacles (e.g., a 
 
 - Q: Which Feature should this spec bind to? → A: Feature 022 (AI Tools Support) — extends multi-tool support from initialization/coexistence to runtime template adaptation.
 - Q: How should agent-specific reference documents be organized for command templates? → A: `references/` subdirectories for skills only; command templates embed agent-specific guidance inline to avoid restructuring single-file templates.
-- Q: Where should agent-specific execution feedback documents be stored? → A: Centralized at `.specify/memory/feedback/<skill-or-command>-<agent-slug>-<timestamp>.md` for cross-cutting analysis.
+- Q: Where should agent-specific execution feedback documents be stored? → A: Centralized at `.specify/feedback/<skill-or-command>-<agent-slug>-<timestamp>.md` for cross-cutting analysis.

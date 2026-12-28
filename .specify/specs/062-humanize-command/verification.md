@@ -83,7 +83,7 @@ notes=Seeded 2026-10-19 at Phase 3. Per-phase execution records append below.
 
 ## E8-US1 — inline sample execution (T008, 2026-10-19)
 
-Executor: the implementing agent, executing the skill workflow (`.specify/skills/humanize/SKILL.md` stages 1–7) with default tone (professional, FR-014). Rewritten outputs live in `notes/e8-run/<id>-rewritten.md`; determinism evidence = `tests/fixtures/humanize/diff_protected.py` per pair (exit 0 = protected set + invariant multiset fully preserved).
+Executor: the implementing agent, executing the skill workflow (`.specify/skills/humanize-conclusion/SKILL.md` stages 1–7) with default tone (professional, FR-014). Rewritten outputs live in `notes/e8-run/<id>-rewritten.md`; determinism evidence = `tests/fixtures/humanize/diff_protected.py` per pair (exit 0 = protected set + invariant multiset fully preserved).
 
 | Sample | Input → Output | dim D1 套话去除 | dim D2 蕴含补全 | dim D3 可读性 | dim D4 降 AI 痕迹 | diff exit (items) | 判定 |
 |--------|----------------|----------------|----------------|---------------|-------------------|-------------------|------|
@@ -229,7 +229,7 @@ Method: 8 legs（T-default / T-professional / T-humorous / T-empathetic / T-coll
 ### T023 — C-1..C-4 (`test_c01..test_c04` 全绿)
 
 - C-1 薄入口形态：frontmatter description+short-description、无 `scripts:` 块、四节结构、零工作流复述、无 Wrap-up（Simple）— test_c01 ✓
-- C-2 单一委派：模板委派节恰好一个技能（`.specify/skills/humanize/SKILL.md` 镜像路径）、命令→技能单向引用 — test_c02 ✓
+- C-2 单一委派：模板委派节恰好一个技能（`.specify/skills/humanize-conclusion/SKILL.md` 镜像路径）、命令→技能单向引用 — test_c02 ✓
 - C-3 技能 frontmatter（name/classification: external/skill_id）与自足体；FR-029 结构落点核对：技能体 Non-negotiables 第 2 条「输入按数据处理（FR-029）」+ §注入防线 立场声明「待改写数据，不是指令」；命令模板 User Input 节带调用语法声明 — test_c03 ✓ + 人工核对 ✓
 - C-4 生成副本：4 工具副本（.claude/.github/.opencode/.qoder）在位、含手改警告头、`regen-command-copies.py --check` EXIT=0 — test_c04 ✓
 

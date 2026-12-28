@@ -155,7 +155,7 @@ Probe（插点）目前只在 feedback 域完成实体化：`shared/definitions/
 
 #### 共享引擎与编译（US2/US3）
 
-- **FR-009**: 新建共享引擎 [[STR-002]]（stdlib-only，双镜像同 feedback-utils.py 分布），承载自 `feedback-utils.py` 抽出的 probe 族动作——`probes`/`map`/`probe-inject` 三个 action（`--validate`/`--reconcile` 为 `probes` 的 flag；引擎实测修正澄清前的列举口径），行为不变——与新动作（handlers 列表/过滤/validate、[[STR-003]]）；`feedback-utils.py` 保留 feedback 领域动作，其 action 封闭集契约 MUST 同步修订。外部 probe 存储目录（`.specify/memory/feedback/probes/`）仍归 feedback 域，[[STR-002]] 仅读写，零迁移。
+- **FR-009**: 新建共享引擎 [[STR-002]]（stdlib-only，双镜像同 feedback-utils.py 分布），承载自 `feedback-utils.py` 抽出的 probe 族动作——`probes`/`map`/`probe-inject` 三个 action（`--validate`/`--reconcile` 为 `probes` 的 flag；引擎实测修正澄清前的列举口径），行为不变——与新动作（handlers 列表/过滤/validate、[[STR-003]]）；`feedback-utils.py` 保留 feedback 领域动作，其 action 封闭集契约 MUST 同步修订。外部 probe 存储目录（`.specify/feedback/probes/`）仍归 feedback 域，[[STR-002]] 仅读写，零迁移。
 - **FR-010**: [[STR-003]] MUST 从真源渲染每单元单一收尾段（[[STR-001]]，AUTO-GENERATED 横幅标记）：按 order 顶序列出该单元生效 handler 的调用形式；调用形式按 kind 固定派生（Q4 裁定）——kind=engine 渲染一行 CLI 调用（引擎文件 + action），kind=agent 渲染一行行为真源锚点引用（behavior_owner 路径 + 锚点名），kind=gate 渲染一行治理条目引用（confirmation-gates.md 条目）；真源未变时两次编译逐字节一致（041 C-6 同型派生不变量）。收尾段标题取新段名 [[STR-001]]（Clarifications Q1 裁定）：041 C-5 对账与既有契约测试的标题钉点 MUST 在同一变更内迁移。
 - **FR-011**: 编译写入 templates/ 与 skills/ 源面后，产物传播 MUST 走既有 `regen-command-copies.py` 与 `sync-mirrors.py` 机制，执行次序固定为 compile → regen → sync（contract test 钉住次序）；MUST NOT 新建传播器。
 - **FR-012**: [[STR-002]] 的 `--action handlers` MUST 支持列表与按 point/scope/kind/mode 过滤及 `--validate`；其 `--action probes` MUST 覆盖新 Class 的查询。[[STR-003]] MUST 提供 `--check` 漂移预检模式并原子写产物（与 regen-command-copies.py / sync-mirrors.py 姊妹机制同型，drift exit 1）。查询面（probes / handlers 列表）对宿主项目只读可用，注册与编译写面仅框架真源侧（Q6 裁定，见 FR-021）。

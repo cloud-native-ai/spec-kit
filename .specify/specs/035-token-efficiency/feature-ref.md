@@ -1,7 +1,7 @@
 # Feature Reference: spec 035 → Feature 040
 
 **Requirement**: `035-token-efficiency`(`.specify/specs/035-token-efficiency/requirements.md`)  
-**Bound Feature**: Feature 040 — Token Efficiency Discipline(`.specify/memory/features/040.md`,Status: Draft → Planned by this plan)
+**Bound Feature**: Feature 040 — Token Efficiency Discipline(`.specify/features/040-token-efficiency-discipline.md`,Status: Draft → Planned by this plan)
 
 ## 映射
 

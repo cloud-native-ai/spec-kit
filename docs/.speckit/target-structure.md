@@ -8,7 +8,7 @@ Content outside the managed block is reserved for human notes and must remain by
 
 ## 项目形态
 
-Spec Kit（spec-kit）是 SDD 导向的 CLI 工具包：用模板与脚本生成 `.specify/` 结构与指令文件，驱动 `/speckit.*` 的 spec → plan → tasks → implement 流程，支持 Claude Code、Codex CLI、Qoder CLI、GitHub Copilot、opencode 与 Hermes Agent。仓库同时是框架源（`templates/`、`shared/`、`scripts/`、`src/`、`skills/`、`agents/`）与自托管客户端（`.specify/`）。
+Spec Kit（spec-kit）是 SDD 导向的 CLI 工具包：用模板与脚本生成 `.specify/` 结构与指令文件，驱动 `/speckit.*` 的 spec → plan → tasks → implement 流程，支持 `codex`（Codex CLI）、`qodercli`（Qoder CLI）、`deepseek-harness`（DeepSeek Harness）、`hermes`（Hermes Agent）、`qoder`（Qoder Desktop）与 `qoder-ide`（Qoder IDE）六键（唯一 owner：`src/specify_cli/__init__.py` `AGENT_CONFIG`）。仓库同时是框架源（`templates/`、`shared/`、`scripts/`、`src/`、`skills/`、`agents/`）与自托管客户端（`.specify/`）。
 
 ## 目标读者
 

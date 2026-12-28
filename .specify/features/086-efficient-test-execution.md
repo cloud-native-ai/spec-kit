@@ -129,7 +129,7 @@
 
 ## Future Evolution Suggestions
 
-- parked TODO `.specify/memory/todo/20261030-suite-speed-optimizations.md` 的其余四项（slow marker、会话缓存、去 sleep、进程内直调）在本特性之外，可在并行默认稳定后逐项评估。
+- parked TODO `.specify/todo/20261030-suite-speed-optimizations.md` 的其余四项（slow marker、会话缓存、去 sleep、进程内直调）在本特性之外，可在并行默认稳定后逐项评估。
 - 若后续实测证明个别测试的并行不安全是结构性的（同一路径写、共享全局状态），可考虑把串行例外升级为可枚举的清单文件，并为其建立守卫。
 
 ## Related Files

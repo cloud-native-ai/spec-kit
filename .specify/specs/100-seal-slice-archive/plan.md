@@ -89,7 +89,7 @@ Owner of the record shape, admissibility, rejection forms and the load-bearing t
 
 ### T-003 — 日期化记录保持原字节，只经清单映射解析
 
-- **decision**: 分片内部文件、`.specify/memory/**`、`.specify/history/**`、`features.md` 叙述与详情时间线一律不改写；它们的旧路径只经 `archive-manifest.json` 的 `from → to` 前缀映射解析。（FR-012、FR-014、FR-015）
+- **decision**: 分片内部文件、`.specify/**`、`.specify/history/**`、`features.md` 叙述与详情时间线一律不改写；它们的旧路径只经 `archive-manifest.json` 的 `from → to` 前缀映射解析。（FR-012、FR-014、FR-015）
 - **antithesis**: 把所有文本中的旧路径机械改写为新路径，使 `grep` 与任何不读清单的读者都能直接命中；当「下游工具不查清单、且历史记录被允许统一迁移」时它更优——解析不再需要第二跳，仓库里的路径只有一个形态。
 - **binding_constraints**:
   - pole_a: 日期化记录 MUST NOT 被改写（non-disposable / 099 C-020 的 dated-record 红线），运行前后哈希必须一致。

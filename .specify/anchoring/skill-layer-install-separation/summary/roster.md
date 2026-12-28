@@ -7,7 +7,7 @@
 
 | 团队 | 身份 | 是否推进 | 声明的 Write Scope |
 |------|------|---------|--------------------|
-| skill-layer-install-separation | explicit | 是 | .claude/commands/**、.github/prompts/**、.opencode/command/**、.qoder/commands/**、.specify/instructions.md、.specify/memory/feedback/**、.specify/memory/glossary.md、.specify/memory/register.md、.specify/shared/**、.specify/skills/**、.specify/teams/skill-layer-install-separation/**、.specify/templates/**、docs/**、pyproject.toml、scripts/python/**、shared/**、skills/**、src/hatch_build.py、src/specify_cli/**、templates/**、tests/** |
+| skill-layer-install-separation | explicit | 是 | .claude/commands/**、.github/prompts/**、.opencode/command/**、.qoder/commands/**、.specify/instructions.md、.specify/feedback/**、.specify/glossary.md、.specify/register.md、.specify/shared/**、.specify/skills/**、.specify/teams/skill-layer-install-separation/**、.specify/templates/**、docs/**、pyproject.toml、scripts/python/**、shared/**、skills/**、src/hatch_build.py、src/specify_cli/**、templates/**、tests/** |
 
 ## 重叠检测
 

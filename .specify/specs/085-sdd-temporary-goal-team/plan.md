@@ -40,7 +40,7 @@ The design is deliberately additive: 074's global hierarchy, 070's `shared-tree`
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development as Foundation | ✅ Pass | Every design decision maps to an FR; requirements validated with 0 error / 0 warning; this plan cites the requirement rows. |
-| II | Feature-Centric Development | ✅ Pass | Feature 085 is registered in `features.md` and `.specify/memory/features/085.md`; the plan advances Draft → Planned at tasks. |
+| II | Feature-Centric Development | ✅ Pass | Feature 085 is registered in `features.md` and `.specify/features/085-sdd-temporary-goal-team.md`; the plan advances Draft → Planned at tasks. |
 | III | Intent-Driven Development | ✅ Pass | User decisions (spec-scope hierarchy, 24 default, per-agent worktrees, stage agents, maxTurns 500) are recorded in requirements § Clarifications; alternatives are recorded in research.md. |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | Tests Mode ON; each slice has a red-first behavior group; contracts own the new clauses. |
 | V | AI Agent Integration Standards | ✅ Pass | Agent changes use the existing neutral key set and renderer; no host-specific field is hand-written; every rendered copy is produced by `specify render-agents`. |
@@ -167,7 +167,7 @@ docs/reference/                              # EDIT: command/skill/agent docs
 | EP-001 | Python 3.8+ and pytest are available; deterministic checks and contract tests run locally without network or a daemon. | `python3 --version`; `python3 -m pytest --version`; `scripts/bash/run-tests.sh`; `pyproject.toml` | verified | — |
 | EP-002 | At least one supported host can load rendered agent definitions and run stage agents with the declared budget. | `docs/reference/cli/supported-agent-tools.md`; render manifest; dogfood run | unverified | — |
 | EP-003 | The repository has enough disk space for child worktrees and their integration copies; the preflight can measure it. | `df -h /storage` (729G free after user cleanup); `git check-ignore -q .specify/.tmp` | verified | — |
-| EP-004 | Features 070 and 064 are the compatibility baseline; their legacy modes remain available and testable. | `.specify/memory/features/070.md` (Implemented); `.specify/memory/features/064.md`; existing contract suites | verified | — |
+| EP-004 | Features 070 and 064 are the compatibility baseline; their legacy modes remain available and testable. | `.specify/features/070-subagent-task-teams.md` (Implemented); `.specify/features/064-subagent-concurrency.md`; existing contract suites | verified | — |
 
 ## Inherited Blockers
 

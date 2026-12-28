@@ -12,7 +12,7 @@
 
 **Language/Version**: Python ≥3.8（stdlib-only，无新增运行时依赖）
 **Primary Dependencies**: 既有引擎族（feedback-utils.py / trigger-utils.py / run-determination.py / evidence-utils.py）；新增共享引擎 probe-utils.py；Markdown 模板/技能面（纯文档投影，无运行时框架 — Constitution IX）
-**Storage**: 文件注册表 — Probe Class×Object 真源 `shared/definitions/probe-definitions.md`（既有，升格伞形）；Handler / HandlerBinding 注册表新增于同一文件（章节定位见 data-model.md）；外部 probe 存储 `.specify/memory/feedback/probes/`（既有约定，零迁移，FR-009）
+**Storage**: 文件注册表 — Probe Class×Object 真源 `shared/definitions/probe-definitions.md`（既有，升格伞形）；Handler / HandlerBinding 注册表新增于同一文件（章节定位见 data-model.md）；外部 probe 存储 `.specify/feedback/probes/`（既有约定，零迁移，FR-009）
 **Testing**: pytest（markers: contract / integration），契约测试落 `tests/contract/`
 **Target Platform**: 本仓库框架源（templates/ + skills/ + shared/ + scripts/）及其全部镜像/工具副本投影（4 个命令副本树 + 6 对镜像，见 Mirror Obligations）
 **Project Type**: 文档/提示词框架 + Python 脚本引擎（编译期代码生成，非运行时平台）
@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -95,7 +95,7 @@ docs/reference/skills/                    # 引擎/机制参考更新（FR-022�
 | `skills/internal/*/SKILL.md`（35 单元） | `.specify/skills/internal/*`（internal 对，133 文件面） | sync-mirrors --check 无 NEW drift |
 | `skills/external/*/SKILL.md`（11 单元） | `.specify/skills/*`（external 对，363 文件面） | sync-mirrors --check 无 NEW drift |
 | `shared/workflow/feedback-step.md`、`shared/workflow/docs-step.md` | `.specify/shared/workflow/` 对应副本 | sync-mirrors --check 无 NEW drift |
-| `docs/reference/**`、`.specify/memory/glossary.md` | 无镜像对（memory/ 与 docs/ 不在 MIRROR_PAIRS，finding 5） | N/A — 仅 host-side 编辑，无对账义务 |
+| `docs/reference/**`、`.specify/glossary.md` | 无镜像对（memory/ 与 docs/ 不在 MIRROR_PAIRS，finding 5） | N/A — 仅 host-side 编辑，无对账义务 |
 
 ## Complexity Tracking
 
@@ -107,7 +107,7 @@ N/A — Constitution Check 16 项全部 Pass，无需要 justified 的 violation
 
 **Findings（全部实测取证）**:
 
-1. **引擎动作分区（实测）**：feedback-utils.py 现有 14 个 action（choices 定义 L1933–1939）；probe 族动作 = probes / map / probe-inject 三个，`--validate` / `--reconcile` 是 probes 动作的旗标而非动作（L1986–1992）→ 迁移后 probe-utils.py 承接 3 个既有动作 + 新增 handlers / compile-embeds = 5 个动作；feedback-utils.py 保留 11 个领域动作。外部 probe 存储维持 `.specify/memory/feedback/probes/`（EXTERNAL_PROBES_DIRNAME，L1172），零迁移（FR-009）。
+1. **引擎动作分区（实测）**：feedback-utils.py 现有 14 个 action（choices 定义 L1933–1939）；probe 族动作 = probes / map / probe-inject 三个，`--validate` / `--reconcile` 是 probes 动作的旗标而非动作（L1986–1992）→ 迁移后 probe-utils.py 承接 3 个既有动作 + 新增 handlers / compile-embeds = 5 个动作；feedback-utils.py 保留 11 个领域动作。外部 probe 存储维持 `.specify/feedback/probes/`（EXTERNAL_PROBES_DIRNAME，L1172），零迁移（FR-009）。
 2. **单元枚举可复用（实测）**：scan_embed_units（feedback-utils.py L1342–1364）双向扫描 templates/commands/*.md + skills/{,external/,internal/}*/SKILL.md 中字面 `## Feedback` 段，与注册表互为对账（零缺口）——compile-embeds 复用同一单元枚举，天然覆盖两源面，不引入新扫描器（Constitution XII）。
 3. **散布探测点不入 MVP（实测）**：P1–P5 升级探测硬编码于 trigger-utils.py run_probes（L565–639）；满意度表为 run-determination.py 代码常量（_build_satisfaction_table L625）；证据引擎 lane 探测于 evidence-utils.py（L41/194/220/241）——均按 spec 增量策略留二期 binding，本次不动。
 4. **前提修正①（门控预算归属）**：预算 cap 由契约测试持有（test_confirmation_gates_sweep.py L161–168 断言 total ≤ 23.25），scan-confirmation-gates.py 脚本本身无 cap；BLOCKING_PATTERNS 共 17 个正则（L46–64），SCAN_DIRS 覆盖 templates/commands + skills + shared + 根 templates/*.md。编译段措辞的零命中义务由此约束；若需预算裁定，owner 在测试侧基线，不在脚本。

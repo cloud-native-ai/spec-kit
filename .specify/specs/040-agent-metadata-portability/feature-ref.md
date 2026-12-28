@@ -3,7 +3,7 @@
 ## Binding
 
 - **Requirement**: `040-agent-metadata-portability`(`.specify/specs/040-agent-metadata-portability/requirements.md`)
-- **Feature**: Feature 044 **Agent Metadata Portability**(`.specify/memory/features/044.md`)
+- **Feature**: Feature 044 **Agent Metadata Portability**(`.specify/features/044-agent-metadata-portability.md`)
 - **绑定来源**: 2026-08-13 `/speckit.clarify` 第一轮 Q1(创建新 Feature 而非并入 Feature 033)。
 - **相邻 Feature**: Feature 033 Agent Project Context Parameterization(互补层:033 渲染正文 Project Context 段,本 Feature 拥有元信息与分发管线;033 的渲染将来搭在本管线的刷新语义上)。
 

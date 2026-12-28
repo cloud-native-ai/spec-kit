@@ -1,13 +1,13 @@
 # Contract: glossary-utils.py CLI
 
-**Engine**: `scripts/python/glossary-utils.py` (stdlib-only, Python ≥ 3.8) — deterministic file operations on `.specify/memory/glossary.md`. Models the existing `feedback-utils.py` / `history-utils.py` engine style. Fuzzy judgment (homophone matching, meaning-conflict decisions) is NOT in scope for the engine — it is prompt-side.
+**Engine**: `scripts/python/glossary-utils.py` (stdlib-only, Python ≥ 3.8) — deterministic file operations on `.specify/glossary.md`. Models the existing `feedback-utils.py` / `history-utils.py` engine style. Fuzzy judgment (homophone matching, meaning-conflict decisions) is NOT in scope for the engine — it is prompt-side.
 
 Invocation: `python3 scripts/python/glossary-utils.py --action <action> [options]`. Output is JSON on stdout; errors go to stderr with a non-zero exit code.
 
 ## C-1 `--action init`
 
 - Options: `--from-template <path>` (default `templates/glossary-template.md`), `--force` (optional).
-- Behavior: create `.specify/memory/glossary.md` from the template **only if absent**. Without `--force`, an existing file is left untouched (non-destructive) and the action reports `{"created": false, "reason": "exists"}`.
+- Behavior: create `.specify/glossary.md` from the template **only if absent**. Without `--force`, an existing file is left untouched (non-destructive) and the action reports `{"created": false, "reason": "exists"}`.
 - MUST NOT overwrite an existing glossary unless `--force` is given.
 
 ## C-2 `--action list`

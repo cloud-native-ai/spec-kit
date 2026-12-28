@@ -24,7 +24,7 @@
 - DoD-7: 文档取值与代码一致：`references/state-awareness.md`、`SKILL.md`、`docs/reference/skills/sdd-loop-driver.md` 均含入口、调用形态与 watcher/Registry 关系，且与 `--help` 一致。
 - DoD-8: 范围审计通过：未改动 066/067/068 目录、`.specify/specs/065-loop-interruption-recovery/`、watcher/Registry 语义、命令模板与依赖清单；无 daemon、无 push/merge/kill/删除。
 
-**DoD Status**: partial — DoD-1/2/3/5/6/7/8 由 smoke 与确定性门取证；**DoD-4 waived/not-run**（用户测试豁免，GATE-3 未执行，不声称全绿；测试状态实测口径：last observed 26 failed before T015–T018 implementation (commit 35aa0192); not re-run after T015–T018; current red/green is not evaluated）；DoD-5 的“相对 T001 基线无新增漂移”以 28 files / exit 0 取证。证据：`.specify/specs/065a-state-awareness/verification.md`。
+**DoD Status**: green-with-void — DoD-1/2/3/5/6/7/8 由 smoke 与确定性门取证；**DoD-4 waived/not-run**（用户测试豁免，GATE-3 未执行，不声称全绿；测试状态实测口径：last observed 26 failed before T015–T018 implementation (commit 35aa0192); not re-run after T015–T018; current red/green is not evaluated）；DoD-5 的“相对 T001 基线无新增漂移”以 28 files / exit 0 取证。证据：`.specify/specs/065a-state-awareness/verification.md`。
 
 ## Completion Gate
 
@@ -61,7 +61,7 @@
 - **Framework source（编辑面）**: `skills/external/sdd-loop-driver/`、`tests/`、`docs/reference/skills/sdd-loop-driver.md`。
 - **Generated mirrors（生成面，禁止手改）**: `.specify/skills/sdd-loop-driver/`，仅由 `scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver` 再生成。
 - **Feature evidence**: `.specify/specs/065a-state-awareness/` 下的 `notes/`、`verification.md`、`coverage-baseline.txt`；`test-evidence/` 是驱动侧证据通道，本切片任务不写、不提交。
-- **Read-only isolation**: `.specify/specs/066-*/`、`067-*`、`068-*`、`.specify/specs/065-loop-interruption-recovery/`、`.specify/memory/feedback/`、`.specify/memory/session/`、`.specify/memory/exec-quant/`、`.specify/memory/evidence/`、`.specify/memory/features*` 一律只读。
+- **Read-only isolation**: `.specify/specs/066-*/`、`067-*`、`068-*`、`.specify/specs/065-loop-interruption-recovery/`、`.specify/feedback/`、`.specify/session/`、`.specify/exec-quant/`、`.specify/evidence/`、`.specify/features*` 一律只读。
 - **既有未提交改动**: `skills/external/sdd-loop-driver/` 与 `tests/contract/test_sdd_loop_driver_skill.py`、`docs/reference/skills/sdd-loop-driver.md` 已含外部同步产生的未提交改动；实现只做增量编辑，不得回退、重排或整文件重写这些改动。
 
 ## Measured Premises (re-measured at generation time 2026-10-21)

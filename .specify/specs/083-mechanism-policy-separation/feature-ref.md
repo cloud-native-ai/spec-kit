@@ -2,8 +2,8 @@
 
 **Requirement key**: `083-mechanism-policy-separation`
 **Bound Feature**: **Feature 083** — 元技能治理：机制/策略分离与技能引用归一化（Meta-Skill Governance: Mechanism–Policy Separation & Skill Reference Grammar）
-**Feature index row**: `.specify/memory/features.md`（行 `| 083 |`；绑定时已在同一趟重算 `Total Features`；scope update clarify 已按裁决把该行改名并追加第二能力段，**绑定不变**）
-**Feature detail**: `.specify/memory/features/083.md`
+**Feature index row**: `.specify/features.md`（行 `| 083 |`；绑定时已在同一趟重算 `Total Features`；scope update clarify 已按裁决把该行改名并追加第二能力段，**绑定不变**）
+**Feature detail**: `.specify/features/083-mechanism-policy-separation.md`
 **Binding basis**: `/speckit.clarify` Mode A（2026-11-05）按 `feature-integration.md` § Feature Binding Rules 复核 013／023／032／036／040／047／050／051／052／053／069／077／078／079／081 全部无归属，且无「反复吸收同类工作」的兄弟规格前例 → **新建**。裁决过程见 `requirements.md` § Clarifications § Session 2026-11-05；本文件不重复该论证。
 
 ## How this plan maps onto the Feature
@@ -44,6 +44,6 @@
 
 ## Overlap 注记（与 059 / 062 / 063 的历史交付面）
 
-- `.specify/memory/glossary.md` 的**协议源** `shared/workflow/glossary.md` **不是**本特性的交付面：083 只按 glossary 协议新增一行词条，把它当共享只读注册表，交付声明不把它列入「改写框架源」清单。`overlap-check.py` 因此仍会报 029 / 044 / 051 对它各一条同路径重叠——**这是如实残留，不是本条被撤销**：记录该裁决本身必须点名此文件，而 `overlap-check.py` 的声明扫描按 token 识别路径，故它仍会出现在 `current_paths` 中。本行因此**不**声称「已从交付声明移除该 token」；裁决按状态脊 § Overlap adjudication 原样保留、复跑结果如实登记于 `test-evidence/plan-scope-update-gates.txt` § G4-adjudication。
+- `.specify/glossary.md` 的**协议源** `shared/workflow/glossary.md` **不是**本特性的交付面：083 只按 glossary 协议新增一行词条，把它当共享只读注册表，交付声明不把它列入「改写框架源」清单。`overlap-check.py` 因此仍会报 029 / 044 / 051 对它各一条同路径重叠——**这是如实残留，不是本条被撤销**：记录该裁决本身必须点名此文件，而 `overlap-check.py` 的声明扫描按 token 识别路径，故它仍会出现在 `current_paths` 中。本行因此**不**声称「已从交付声明移除该 token」；裁决按状态脊 § Overlap adjudication 原样保留、复跑结果如实登记于 `test-evidence/plan-scope-update-gates.txt` § G4-adjudication。
 - `skills/external/{create-skills,improve-skills,merge-skills}/SKILL.md` **是**本特性的真实交付面（`data-model.md` § GM-03 第 1 / 3 / 5 行）。059 / 062 / 063 对这三个路径的历史重叠均属**已完成**特性，按状态脊 § Overlap adjudication 原样记录：083 是当前活动写线，无并发写线，MUST NOT 为追求 `clear` 删掉真实交付路径、MUST NOT 改历史 spec、MUST NOT 伪造「无重叠」声明。
 - 不变量：无第二条活动写线写这些路径；若出现并发写线，按状态脊的裁决流程重判，而不是就地删路径。

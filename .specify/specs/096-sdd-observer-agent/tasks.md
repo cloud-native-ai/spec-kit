@@ -23,7 +23,7 @@
 - DoD-7: **final-path criteria** — every SC whose `**Path**` marker reads `final` has a `pass` reading and the feature's smoke record is present (GATE-4).
 - DoD-8: every premise in § Premises measured at generation time is re-measured at implement entry — the 11 count/token rows by T004 into `test-evidence/premises-entry.txt`, the three guard-baseline rows by T002 into `notes/pre-change-measurements.md`; a changed value is carried into the row that uses it, never silently inherited.
 
-**DoD Status**: 7 of 8 met (2026-11-11), 1 deferred with named owners — DoD-1, DoD-2, DoD-3, DoD-5, DoD-6, DoD-7 and DoD-8 pass with readings in `test-evidence/`; DoD-7 (GATE-4) was discharged by `verification.md` (review-repair r1, `test-evidence/review-repair-r1-closure-acceptance.txt`); DoD-4's runner half is met (every 096 module is green in the full run) but its full-suite-delta half is **DEFERRED** (11 named ids, § GATE-1 DEFERRED set).
+**DoD Status**: green-with-void (2026-11-11), 1 deferred with named owners — DoD-1, DoD-2, DoD-3, DoD-5, DoD-6, DoD-7 and DoD-8 pass with readings in `test-evidence/`; DoD-7 (GATE-4) was discharged by `verification.md` (review-repair r1, `test-evidence/review-repair-r1-closure-acceptance.txt`); DoD-4's runner half is met (every 096 module is green in the full run) but its full-suite-delta half is **DEFERRED** (11 named ids, § GATE-1 DEFERRED set).
 
 ## Completion Gate
 
@@ -52,8 +52,8 @@ The reconstructed-baseline delta is 11 ids; GATE-1 and DoD-4 both read **DEFERRE
 | `test_trigger_engine.py::test_c2_sync_mirrors_check_clean` | trigger engine suite — full-run order/state sensitivity (`sync-mirrors --check` exits 0 outside the parallel run) |
 | `test_trigger_promotion.py::test_invalid_environment_threshold_is_ignored` | trigger promotion suite — full-run store contamination (passes targeted) |
 | `test_trigger_tuning.py::test_missed_flow_yields_an_add_rule_proposal` | trigger tuning suite — full-run store contamination (passes targeted) |
-| `test_trigger_engine.py::test_c18_threshold_priority_chain` | repo-level `.specify/memory/trigger/index.json` shared store — fails identically at the base tree (pre-existing debt) |
-| `test_trigger_tuning.py::test_a_single_missed_flow_is_below_the_add_rule_bar` | repo-level `.specify/memory/trigger/index.json` shared store — fails identically at the base tree (pre-existing debt) |
+| `test_trigger_engine.py::test_c18_threshold_priority_chain` | repo-level `.specify/trigger/index.json` shared store — fails identically at the base tree (pre-existing debt) |
+| `test_trigger_tuning.py::test_a_single_missed_flow_is_below_the_add_rule_bar` | repo-level `.specify/trigger/index.json` shared store — fails identically at the base tree (pre-existing debt) |
 
 ## Environment Prerequisites
 

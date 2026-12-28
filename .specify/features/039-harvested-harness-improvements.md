@@ -27,7 +27,7 @@ Twelve improvements (P1–P12) harvested from the 10 reference open-source proje
 - **P8** (ai-website-cloner-template): `generate_commands()` now prepends AUTO-GENERATED markers to every per-tool command copy.
 
 ### Phase 2 — medium mechanisms
-- **P1** (ai-website-cloner-template): `scripts/python/sync-mirrors.py` — single-source fan-out for templates/skills/agents/scripts/shared + delegated command regen; `--check` CI gate (exit 2 on drift); Tool record `.specify/memory/tools/sync-mirrors.py.md`; Mirror-sync map in instructions rewritten around it.
+- **P1** (ai-website-cloner-template): `scripts/python/sync-mirrors.py` — single-source fan-out for templates/skills/agents/scripts/shared + delegated command regen; `--check` CI gate (exit 2 on drift); Tool record `.specify/tools/sync-mirrors.py.md`; Mirror-sync map in instructions rewritten around it.
 - **P2** (loop-engineering + intellegix + claw-code-agent): `templates/gate-template.yaml` → `.specify/gate.yaml` + `scripts/python/gate-check.py` (deny>confirm>allow, exit 0/1/2/3); wired into implement.md step 6 and operating-loops ACT step.
 - **P3** (superpowers): pressure-test TDD (RED-GREEN-REFACTOR) — new `create-skills/references/pressure-testing.md`, step 6.5 in create-skills, behavior-edit re-test rule in improve-skills.
 - **P5** (claude-code-py code-review plugin): finding-validation subagent pass in analyze.md (§5.5) and review.md (§4.5) — CRITICAL/HIGH/P0 findings independently confirmed; DO-NOT-FLAG noise lists; rejected findings go to an Unvalidated appendix.

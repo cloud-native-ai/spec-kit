@@ -21,7 +21,7 @@
   "ok": true,
   "store": { "pending": 12, "resolved": 3, "byCategory": {...}, "bySeverity": {...} },
   "deterministic": { "detected": 10, "merged": 7, "autoResolved": 2 },
-  "semanticCandidates": [ { "material": ".specify/memory/todo/xxx.md", "claims": ["五项未落地"], "evidencePack": { "gitLog": ["1a090c72 ..."], "pathExistence": {...} } } ],
+  "semanticCandidates": [ { "material": ".specify/todo/xxx.md", "claims": ["五项未落地"], "evidencePack": { "gitLog": ["1a090c72 ..."], "pathExistence": {...} } } ],
   "notes": ["git unavailable - semantic detection degraded"]
 }
 ```
@@ -54,10 +54,10 @@
 
 ## 4. 范围红线(引擎强制)
 
-- **写入范围**:`collect`/`record`/`apply` 对文件系统的写入仅限 `.specify/memory/sanitize/`(台账/计划)与 `apply` 的 delete/archive 处置目标;`status` 零写入。
+- **写入范围**:`collect`/`record`/`apply` 对文件系统的写入仅限 `.specify/sanitize/`(台账/计划)与 `apply` 的 delete/archive 处置目标;`status` 零写入。
 - **被检材料零修改**:collect/record 阶段不得修改任何资料根本体(SC-002 机械验证锚点)。
 - **目标白名单**:apply 的 delete/archive 目标必须命中资料根(data-model §4);显式拒绝 `src/`、`tests/`、`node_modules/`、`.git/` 下任何路径(退出 2)。
-- **递归豁免**:引擎不得将 `.specify/memory/sanitize/` 自身纳入扫描。
+- **递归豁免**:引擎不得将 `.specify/sanitize/` 自身纳入扫描。
 
 ## 5. 复用接线(Tool Reuse,宪法 XII)
 

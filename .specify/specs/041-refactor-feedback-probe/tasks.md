@@ -65,7 +65,7 @@
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 - [X] T003 编写失败的注册表契约测试 `tests/contract/test_feedback_probe_registry.py`:按 `contracts/probe-registry.md` C-2/C-3/C-4(schema、五特征非空、kind 枚举、object 唯一、unit 语法、`ext-` 前缀)用 tmp 工作区夹具断言 `--action probes --validate` 的通过/违规(exit 2)两态
-- [X] T004 [blockedBy: T003] 在 `scripts/python/feedback-utils.py` 实现注册表加载器(框架真源 `shared/definitions/probe-definitions.md` + 项目外部 `.specify/memory/feedback/probes/*.md` 合并)与 `--action probes --format json` / `--validate`(engine-cli C-3.1/C-3.2)
+- [X] T004 [blockedBy: T003] 在 `scripts/python/feedback-utils.py` 实现注册表加载器(框架真源 `shared/definitions/probe-definitions.md` + 项目外部 `.specify/feedback/probes/*.md` 合并)与 `--action probes --format json` / `--validate`(engine-cli C-3.1/C-3.2)
 - [X] T005 [blockedBy: T004] 实现 `--action probes --reconcile`:对运行仓库实况 grep 嵌入点,输出双向缺漏清单,零缺漏 exit 0(engine-cli C-3.3;registry C-5)
 
 **Checkpoint**: `probes --validate/--reconcile` 可对夹具运行;story 实现可并行开始
@@ -98,7 +98,7 @@
 
 ### Implementation for User Story 2
 
-- [X] T010 [US2] [blockedBy: T009] 在 `scripts/python/feedback-utils.py` 实现 `--action map`:整体重建 `.specify/memory/feedback/probe-map.md`(竖状树 + Mermaid 源码块 + 明细表,见 data-model §6);不读旧文件、无合并语义
+- [X] T010 [US2] [blockedBy: T009] 在 `scripts/python/feedback-utils.py` 实现 `--action map`:整体重建 `.specify/feedback/probe-map.md`(竖状树 + Mermaid 源码块 + 明细表,见 data-model §6);不读旧文件、无合并语义
 - [X] T011 [US2] [blockedBy: T010] render-verify:生成 probe-map.md,Mermaid 块结构校验(节点数=Class+Object 数),连续两次执行 `diff` 零差异;证据存 `verification-scratch/sc-003.txt`
 
 **Checkpoint**: US2 独立可测——图 = 真源函数,SC-003 可判
@@ -157,7 +157,7 @@
 ### Implementation & Migration for User Story 5
 
 - [X] T023 [US5] [blockedBy: T022] 实现 `--action migrate-legacy --plan-file <plan>` 与 `status` 的 `legacy_remaining`/`external_count` 输出;migration-log.md 逐条记录(id|delete|re-register|rationale|date)
-- [X] T024 [US5] [blockedBy: T023] agent 整体 review 本仓库 `.specify/memory/feedback/` 旧格式条目(逐条核对优化点是否已合入或已过时),产出处置计划 `.specify/memory/feedback/migration-plan.md`,**停点:向用户确认计划后**方可执行
+- [X] T024 [US5] [blockedBy: T023] agent 整体 review 本仓库 `.specify/feedback/` 旧格式条目(逐条核对优化点是否已合入或已过时),产出处置计划 `.specify/feedback/migration-plan.md`,**停点:向用户确认计划后**方可执行
 - [X] T025 [US5] [blockedBy: T024] 执行迁移(`migrate-legacy --plan-file`)并验证 `legacy_remaining: 0`、重登记条目可按新格式检索、计数重算不重复触发提示;证据存 `verification-scratch/sc-005.txt`
 
 **Checkpoint**: US5 独立可测——旧格式归零且全程留痕
@@ -175,7 +175,7 @@
 
 ### Implementation for User Story 6
 
-- [X] T027 [US6] [blockedBy: T026] 实现 `--action probe-inject --unit custom:<owner>/<name> [--lifecycle-point] --notes-file`:写 `.specify/memory/feedback/probes/ext-<slug>.md`(registry C-4 schema),注入即入合并真源
+- [X] T027 [US6] [blockedBy: T026] 实现 `--action probe-inject --unit custom:<owner>/<name> [--lifecycle-point] --notes-file`:写 `.specify/feedback/probes/ext-<slug>.md`(registry C-4 schema),注入即入合并真源
 - [X] T028 [US6] [blockedBy: T027] 实现 package 外部排除 + MANIFEST 增列(probe/slice)+ JSON 输出 `excluded_external` 计数(engine-cli C-4);record 支持 `custom:` unit(`unit_type=custom-unit`,entry-schema C-3)
 - [X] T029 [US6] [blockedBy: T013] 更新 canonical 步骤 `shared/workflow/feedback-step.md`:record 经 probe 自动解析的说明、外部自定义单元的记录指引;**同步受牵连的内嵌副本**(canonical 块要求逐字内嵌——覆盖 plan.md Mirror Obligations 行 5):受措辞改动影响的 18 个 `templates/commands/*.md` 内嵌 `## Feedback` 节与 31 个 `skills/*/SKILL.md` 内嵌节同批更新,经 `python3 scripts/python/sync-mirrors.py --write` 再生 `.specify/` 镜像与各工具命令副本,逐副本 grep 新措辞核对(与 T019/T031 的镜像写操作串行执行,避免 `--write` 竞争)
 - [X] T030 [US6] [blockedBy: T028, T011] 手动 QA(quickstart §3~4):scratch 项目注入样例外部 probe → 模式一总览与 `--action map` 均含 `ext-*` 对象 → 记录一条外部条目 → package 后 `unzip -p <zip> '*.md' | grep -c '^kind: external'` 断言 0 并核 MANIFEST 无 external 行(与 GATE-6 同口径);证据存 `verification-scratch/sc-008.txt`
@@ -190,7 +190,7 @@
 
 - [X] T031 [blockedBy: T008, T015, T019, T029] 全仓镜像终检:`python3 scripts/python/sync-mirrors.py --check` exit 0(覆盖 plan.md Mirror Obligations 已触发的各行;行 5 的「再生副本含编辑」由 T029 的逐副本 grep 核验承担,`--check` 不提供该证明)
 - [X] T032 [blockedBy: T021, T025, T030] 全量 suite 复跑并与 T001 基线按名比对,零新增失败;记录到 verification-scratch
-- [X] T033 [P] 刷新工具记录 `.specify/memory/tools/feedback-utils.py.md`:新增 5 动作与新旗标入 Parameters/Behavioral Rules,Discovery Notes 记复验日期
+- [X] T033 [P] 刷新工具记录 `.specify/tools/feedback-utils.py.md`:新增 5 动作与新旗标入 Parameters/Behavioral Rules,Discovery Notes 记复验日期
 - [X] T034 [blockedBy: T031, T032] 撰写 `.specify/specs/041-refactor-feedback-probe/verification.md`(SC-001~008 逐条状态+证据路径);更新 `features/028.md`(Implemented 描述扩展)与 `features.md` 行 Notes(交付记录)
 
 ---

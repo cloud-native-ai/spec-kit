@@ -387,6 +387,61 @@ def test_engine_protocol_and_position_constants_are_pinned_per_c08():
         "facts-missing", "facts-unreadable", "facts-out-of-domain",
     )
     assert list(consts.get("STATEMENT_KEYS", ())) == STATEMENT_KEY_ORDER
+    assert consts.get("CLASS_NON_DECOMPOSABLE_ROLE") == 0
+    assert consts.get("CLASS_MULTI_UNIT_ROLE") == 2
+    assert [
+        consts.get("POS_" + name)
+        for name in (
+            "FACTS_MISSING", "FACTS_UNREADABLE", "FACTS_OUT_OF_DOMAIN",
+            "INPUT_MISSING", "INPUT_OUT_OF_DOMAIN", "RECORD_MISSING",
+            "RECORD_UNREADABLE", "BLOCK_MISSING", "BLOCK_UNREADABLE",
+            "BLOCK_FIELD_UNEXPECTED",
+        )
+    ] == list(range(10))
+    assert tuple(consts.get("BLOCK_REQUIRED_FIELDS", ())) == (
+        "class", "units", "graph_digest", "degree_rationale", "refusals",
+    )
+    assert tuple(consts.get("BLOCK_CONDITIONAL_FIELDS", ())) == (
+        "class_evidence", "deciding_shape", "supersession", "degradation_reason",
+    )
+    assert tuple(consts.get("UNIT_SCALAR_ROLES", ())) == (
+        "unit_id", "scope", "carrier", "verifier",
+    )
+    assert tuple(consts.get("UNIT_LIST_ROLES", ())) == (
+        "inputs", "output_paths", "write_domain", "depends_on",
+    )
+    assert tuple(consts.get("RECORD_TRIPLE_KEYS", ())) == (
+        "requested", "effective", "effective_reason",
+    )
+    assert tuple(consts.get("DEGREE_ROW_FIELDS", ())) == (
+        "unit_id", "axis", "comparison_basis", "margin", "obligation", "evidence",
+    )
+    assert tuple(consts.get("DEGREE_AXIS_KEYS", ())) == (
+        "axis", "comparison_basis", "margin",
+    )
+    assert tuple(consts.get("REFUSAL_ROW_FIELDS", ())) == (
+        "candidate_id", "reason", "evidence",
+    )
+    assert consts.get("MARGIN_TOLERANCE") == 1e-9
+    assert consts.get("SUPERSESSION_DIGEST_POSITION") == 0
+    assert consts.get("SUPERSESSION_CHANGE_REASON_POSITION") == 1
+    assert {
+        "FINDING_DIGEST_MISMATCH": "digest-mismatch",
+        "FINDING_CLASS_SHAPE": "class-shape",
+        "FINDING_CLASS_EVIDENCE": "class-evidence-missing",
+        "FINDING_GRAPH": "graph-well-formedness",
+        "FINDING_DEGREE": "degree-rationale-incomplete",
+        "FINDING_REFUSAL": "refusal-incomplete",
+        "FINDING_UNIT_SET": "unit-set-divergence",
+        "FINDING_CEILING": "unit-count-exceeds-ceiling",
+        "FINDING_SUPERSESSION": "supersession-invalid",
+        "FINDING_INPUT_ERROR": "input-error",
+    } == {key: consts.get(key) for key in (
+        "FINDING_DIGEST_MISMATCH", "FINDING_CLASS_SHAPE",
+        "FINDING_CLASS_EVIDENCE", "FINDING_GRAPH", "FINDING_DEGREE",
+        "FINDING_REFUSAL", "FINDING_UNIT_SET", "FINDING_CEILING",
+        "FINDING_SUPERSESSION", "FINDING_INPUT_ERROR",
+    )}
 
 
 def test_engine_mirror_exists_and_equals_the_source():

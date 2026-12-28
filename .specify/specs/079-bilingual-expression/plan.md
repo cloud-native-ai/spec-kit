@@ -31,9 +31,9 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md`，共 18 项；同作者降级说明见本节末）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md`，共 18 项；同作者降级说明见本节末）:
 
-<!-- 092 handoff: F3 — 「共 18 项」是 plan-time 快照，保留不改。名册的唯一值 owner 是 `.specify/memory/constitution.md`（2026-11-09 现值 22 条，版本 1.19.0）；引用时 MUST 重新枚举，MUST NOT 采信本行数字。参见 092 F3。 -->
+<!-- 092 handoff: F3 — 「共 18 项」是 plan-time 快照，保留不改。名册的唯一值 owner 是 `.specify/constitution.md`（2026-11-09 现值 22 条，版本 1.19.0）；引用时 MUST 重新枚举，MUST NOT 采信本行数字。参见 092 F3。 -->
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -48,7 +48,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | Pass | 交付物 = owner 文档 + ambient 小节 + 检查器 + 契约测试 + 登记（FR-015）；检查器为单文件 stdlib 脚本，无引擎、无服务、无第二份台账；`census` 超限的重开条件是改测量方式而非加平台 |
 | X | Documentation Naming & Location Conventions | Pass | owner 文档走 `shared/guidelines/`（同类兄弟 guidelines 目录的 kebab-case 命名，`bilingual-expression` 为 requirements 既定 slug）；契约测试走 `tests/contract/test_<subject>.py`；夹具走 `tests/fixtures/bilingual/`；不碰保留文件名 |
 | XI | Dogfooding (Self-Application) | Pass | 改动全落框架源，`.specify/` 副本经既有机制产出（contracts/distribution.md C-001）；本线自身走完整阶段链并在 requirements 头部先行自用双语形态（`双语表述（Bilingual Expression）`） |
-| XII | Tool Reuse Over Ad-Hoc Generation | Pass | 复用 `glossary-utils.py` 读取模式、`sync-mirrors.py`、`generate-instructions.sh`、`doc-consistency-check.py`（只读判定，不并入）；`.specify/memory/tools/` 无同能力记录，新检查器即「无 Tool 时写代码」的预期结果 |
+| XII | Tool Reuse Over Ad-Hoc Generation | Pass | 复用 `glossary-utils.py` 读取模式、`sync-mirrors.py`、`generate-instructions.sh`、`doc-consistency-check.py`（只读判定，不并入）；`.specify/tools/` 无同能力记录，新检查器即「无 Tool 时写代码」的预期结果 |
 | XIII | Better-Harness Orientation (Improvement North Star) | Pass | 强化 Task Understanding（定义处信号 S1…S4 让作者可自判）与 Change Validation（机械守卫把人工核验降为程序判定，但语义面留评审，configured ≠ used）；证据区分程序判决与评审判断（measurement.md C-004） |
 | XIV | One Source of Truth (Authority & Reference Discipline) | Pass | 六组事实唯一 owner = [[STR-001]]；ambient/契约/测试只引用不复述（owner-document.md C-007、distribution.md C-003）；关键词表程序派生不手写（measurement.md C-001）；漂移守卫 = 契约测试（distribution.md C-006） |
 | XV | User-Facing Comprehension (No-Jargon, With Context) | Pass | owner 文档头部按全局基准读者声明 Readers/Reading scenario（C-001，复用 `user-facing-comprehension.md` 基准，不新建第二套）；检查器 finding 行 `file:line [code] message` 自带定位，读者无需内部知识即可行动 |
@@ -212,7 +212,7 @@ tests/fixtures/bilingual/                        # 夹具（合规/全角违规/
 | 定义处可判定信号 S1…S4 | `shared/guidelines/bilingual-expression.md` | § 定义处与可判定信号 |
 | 读者基准 | `.specify/shared/guidelines/user-facing-comprehension.md` | § 基准读者与覆盖协议 |
 | 词汇表登记协议 | `shared/workflow/glossary.md` | 整文件（协议即判据） |
-| 跨文档一致性判定基准（词条） | `.specify/memory/glossary.md` | Canonical 列 |
+| 跨文档一致性判定基准（词条） | `.specify/glossary.md` | Canonical 列 |
 | 检查器行为（入口/退出码/扫描规则/判定边界） | `scripts/python/bilingual-expression-check.py` | 整文件（代码与契约并读；行为契约 contracts/checker.md 并参） |
 | SC 测量程序 | `.specify/specs/079-bilingual-expression/contracts/measurement.md` | 整文件 |
 | ambient 小节形态 | `templates/instructions-template.md` | § Bilingual Expression (双语表述) |

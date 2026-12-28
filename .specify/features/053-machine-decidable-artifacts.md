@@ -16,7 +16,7 @@
 
 判据边界很窄:只做**可机械判定的结构命题**,不做语义正确性判断(某条 FR 写得好不好、某个故事是否真的独立可测仍归 `/speckit.analyze` 与 `/speckit.clarify`)。因此本 Feature 不与任何既有 Feature 争夺语义评审的所有权,它只把已经写成 MUST 的那些命题接上一个会红的程序。
 
-五处缺口来自同一轮 `/speckit.feedback consume` 的自省报告,其中 5 项被路由为「需要新能力而非小编辑」,经 `.specify/memory/feedback/backlog.md` 以 **carried-by-spec-053** 状态移交至此。
+五处缺口来自同一轮 `/speckit.feedback consume` 的自省报告,其中 5 项被路由为「需要新能力而非小编辑」,经 `.specify/feedback/backlog.md` 以 **carried-by-spec-053** 状态移交至此。
 
 ## Latest Review
 
@@ -50,7 +50,7 @@
 
 **委托评分查出本特性自己的两处自指缺陷(均已订正)**:① **SC-006 的反空真哨兵曾是自我证伪的**——初版写成「两者之和等于字面 **110**」,而本特性自己的 7 份契约就在被扫描面内,落盘后同一命令的总数变为 **117**;一份声称「110/110」的核算在分母已变成 117 时**依然报绿**,这正是本特性要消灭的缺陷形态出现在它自己的规格里。已改为关系式(可解析数 + 点名数 == 本次实扫总数),并把逐形态计数的唯一拥有者收敛到 `notes/clause-form-census.md`(该文件现有可跑的普查命令、一张区分「可安全引用的字面量」与「MUST 现场重导的量」的稳定性列,并注明命令 MUST 从仓根运行——从 spec 目录运行会静默返回 `(0,0)` 而不报错)。② **`feature-ref.md` 映射表的生成器有两个互相抵消的缺陷**——把反引号包裹的**示例** `` `FR-7` `` 与 `` `FR-007` `` 当成对 FR-007 的两次引用(该行印出 `C-6,C-6`),以及用「单反引号奇偶」近似代码跨度而在正文含**行内围栏标记**处反相、把行尾真实的 `(FR-020)` 吞掉(FR-020 一度显示为零覆盖);**两个错误在总数上恰好抵消**,只看总数完全看不出来,只有按 `(文档, C-N)` 对去重后逐行核对才暴露。已修,并把规则升为契约条款 `requirements-checker.md` C-28(代码跨度 MUST 按 CommonMark 的 N-反引号串解析)与 C-29(先判提及/引用、再判代码跨度,顺序不可交换;计数 MUST 按对去重)。
 
-**第一轮评分的 2 Fail + 3 Partial 与第二轮的 1 Fail + 1 Partial 全部订正而非论证**,逐项处置记在 `plan.md` § Constitution Check 的两轮历史表:XII(`.specify/memory/tools/goal-utils.py.md:39` 只列 6 个 subcommand 而二进制实有 9 个,053 再加第 10 个,而该 Tool 记录不在任何交付面)→ 交付面新增一行;VI(`run-checks.md` C-27 要求 `docs/reference/commands/team.md` 与两份 `skills/create-team/references/*` 保持一致却无落点行)→ 新增两行;XIII(全套制品对 better-harness 零引用)→ 本文件 § Implementation Notes 增归因行;XV(新 owner 文档无 UFC 指针义务、新检查器 verdict **词汇**无约束)→ `clause-coverage.md` C-1 与 `checker-form.md` C-33;XIV(镜像义务表在 4 处重复且已分叉、普查计数在 ~10 处被当作当前现实复写、`plan.md` 复写交付面行数、`feature-ref.md` 抄录规格度量来源原文)→ 全部收敛为单一拥有者 + 引用;VIII(普查文件要求「数字 MUST 由命令重导」却没给命令,且其印的当前值已被自己追加的条款推翻)→ 补命令 + 稳定性列。
+**第一轮评分的 2 Fail + 3 Partial 与第二轮的 1 Fail + 1 Partial 全部订正而非论证**,逐项处置记在 `plan.md` § Constitution Check 的两轮历史表:XII(`.specify/tools/goal-utils.py.md:39` 只列 6 个 subcommand 而二进制实有 9 个,053 再加第 10 个,而该 Tool 记录不在任何交付面)→ 交付面新增一行;VI(`run-checks.md` C-27 要求 `docs/reference/commands/team.md` 与两份 `skills/create-team/references/*` 保持一致却无落点行)→ 新增两行;XIII(全套制品对 better-harness 零引用)→ 本文件 § Implementation Notes 增归因行;XV(新 owner 文档无 UFC 指针义务、新检查器 verdict **词汇**无约束)→ `clause-coverage.md` C-1 与 `checker-form.md` C-33;XIV(镜像义务表在 4 处重复且已分叉、普查计数在 ~10 处被当作当前现实复写、`plan.md` 复写交付面行数、`feature-ref.md` 抄录规格度量来源原文)→ 全部收敛为单一拥有者 + 引用;VIII(普查文件要求「数字 MUST 由命令重导」却没给命令,且其印的当前值已被自己追加的条款推翻)→ 补命令 + 稳定性列。
 
 **全量测试出现 2 条新增失败,均归因于断言侧而非被测物**:① `test_specify_script_paths.py::test_review_prerequisite_flags_are_supported` 的 exit-0 臂断言 `tasks.md` 必在 `AVAILABLE_DOCS` 里,而该数组只列**实际存在**的制品——于是它在每一个 `/speckit.plan` → `/speckit.tasks` 窗口内都会红,与其自身 docstring 声明的命题(「旗标被接受」)无关;已改为「`plan.md`/`tasks.md` 出现在列表里当且仅当其在盘上存在」,并做变异演练(把 `--include-plan` 改名 → 该断言转红 → 精确复原 → `diff -q` BYTE-IDENTICAL、7 passed、残留 0)。② `test_goal_migration.py::test_no_live_face_file_retains_the_old_path` 转红,因为 `research.md` 为报告 A-2 的路径冲突而**抄录了被守卫禁止的旧路径字面量**——与 clarify 轮那个「为描述不可解析引用而裸写 `[[STR-014]]`,于是它自己成了一个不可解析引用」是同一类;已改为只给坐标,并把该类推广成规则记在 A-2 末尾(报告一个被禁形态时 MUST 给坐标而不是给实例)。修复后名字级 `comm -13` **双向为空**(65 failed / 2927 passed,与 052 冻结基线同名同 md5)。
 
@@ -144,4 +144,4 @@
 | 051 User-Facing Comprehension | 消费其界面类封闭集:检查器的人读输出归 **⑪ 失败如实报告**。规格全文对该纪律真源零命中,故不构成新增界面类,MUST NOT 向其封闭集增行 |
 | 046 Confirmation Gate Governance | 受其门控预算约束(FR-045:total 23、整数余量 0)。本 Feature MUST NOT 新增门控停等点(FR-048)、MUST NOT 放宽被扫描文档集或调高上限 |
 | 041 Goal Registry | 消费 `goal-utils.py` 的既有解析函数与 `EXIT_*` 常量(FR-030 明令不重写第二套文法、FR-033 明令复用常量原义),并在 `shared/definitions/goal-definitions.md` 增指代形。**注意**:`features/041.md:57` 声明该文件非 041 所拥有,故 US5 的改动归属本 Feature 而非 041——这正是排除「绑到 041」的实测理由之一 |
-| 028 Feedback Mechanism | 本 Feature 的五处缺口由一轮 `/speckit.feedback consume` 的自省报告路由而来,经 `.specify/memory/feedback/backlog.md` 以 **carried-by-spec-053** 状态移交;FR-048 明令不新增门控停等点、不改变阶段划分或状态机,故不扩展其引擎 |
+| 028 Feedback Mechanism | 本 Feature 的五处缺口由一轮 `/speckit.feedback consume` 的自省报告路由而来,经 `.specify/feedback/backlog.md` 以 **carried-by-spec-053** 状态移交;FR-048 明令不新增门控停等点、不改变阶段划分或状态机,故不扩展其引擎 |

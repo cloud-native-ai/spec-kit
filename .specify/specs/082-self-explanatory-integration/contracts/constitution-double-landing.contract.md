@@ -80,10 +80,10 @@ reason it moves. This clause does not depend on the total's current value (see p
 
 ## C-9 — Live constitution landing
 
-`.specify/memory/constitution.md` MUST contain the principle, and:
+`.specify/constitution.md` MUST contain the principle, and:
 
 - its `**Version**:` line MUST be strictly greater than the baseline read from
-  `git show HEAD:.specify/memory/constitution.md` at implementation time (floor semantics: compare
+  `git show HEAD:.specify/constitution.md` at implementation time (floor semantics: compare
   the major.minor tuple, never an equality pin);
 - a Sync Impact Report MUST be prepended as an HTML comment at the top of the file, stating the
   version change arrow, and the head window of the file MUST name the principle **this** amendment

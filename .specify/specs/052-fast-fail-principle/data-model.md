@@ -144,7 +144,7 @@
 
 ## E8 观察条目 (Observation Entry)
 
-**物化位置**: `.specify/memory/feedback/<ts>-<unit>.md` 的优化点条目行  
+**物化位置**: `.specify/feedback/<ts>-<unit>.md` 的优化点条目行  
 **基数**: 每次触发快速失败或执行顺手修复的运行 ≥ 1;干净运行 **0**
 
 | 字段 | 形态 | 约束 | 来源 FR |

@@ -52,7 +52,7 @@ different ways:
 
 **Leg 1 — path-addressed records.** Taken from `renumber-utils.py`'s existing predicates, never a new "looks like
 history" heuristic: `EXCLUDED_PREFIXES` (`.specify/history/`, `.specify/archive/`, `.specify/specs/.archive/`),
-`MACHINE_PREFIXES` (`.specify/memory/sanitize/`, `.specify/memory/retention/`, `.specify/memory/renumber/`),
+`MACHINE_PREFIXES` (`.specify/sanitize/`, `.specify/retention/`, `.specify/renumber/`),
 `EVIDENCE_SEGMENTS` (`test-evidence`) and `DATED_RE` (date-named files). These four cover **paths only**.
 
 **Leg 2 — section-addressed records, which no path predicate can cover.** A `## Clarifications` block is a *section

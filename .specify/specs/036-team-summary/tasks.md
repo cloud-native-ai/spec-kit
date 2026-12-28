@@ -20,7 +20,7 @@
 - DoD-6: Every SC-001…SC-015 recorded with a status in `verification.md`
 - DoD-7: The two research.md § O carry-forwards (always-emit `coverage`; `DISPATCH_LOG_DIR` path discrepancy) are resolved or explicitly deferred with reasons
 
-**DoD Status**: pending
+**DoD Status**: green (2026-12-28 reconciliation: all seven DoD rows satisfied by delivery evidence in `verification.md` — 119 `[X]`, T049 `[~]` deferred and registered, SC-001…SC-015 recorded with SC-006/SC-010 partial and all others pass; zero new failures vs baseline and mirror parity exit 0 recorded).
 
 ## Completion Gate
 
@@ -297,7 +297,7 @@ This is a **code-generator / framework** repo (see plan.md § Structure Decision
 - [X] T098 Add a `## Team Summary` subsection to `docs/reference/skills/` coverage for `create-team`, documenting the concept mapping and pointing at `summary-mapping.md` as the single source of truth [blockedBy: T097]
 - [X] T099 Run the full suite and compare against the T001 baseline: `python3 -m pytest -q > /tmp/036-current.txt` then `comm -13 /tmp/036-baseline.txt /tmp/036-current.txt` must show zero new failures (GATE-1) [blockedBy: T086,T093,T094]
 - [X] T100 Write `verification.md` with a status row for every SC-001…SC-015, citing the task and captured evidence that proves each (GATE-4, DoD-6) [blockedBy: T032,T049,T059,T072,T086,T095,T096,T099]
-- [X] T101 Propose `build-summary-input.py` for promotion to a Tool record under `.specify/memory/tools/` per Constitution Principle XII, now that it is a verified repeatable capability [blockedBy: T099]
+- [X] T101 Propose `build-summary-input.py` for promotion to a Tool record under `.specify/tools/` per Constitution Principle XII, now that it is a verified repeatable capability [blockedBy: T099]
 
 ---
 

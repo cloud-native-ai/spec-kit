@@ -13,7 +13,7 @@
 **Feature Name**: SDD 循环中断感知与状态恢复（Loop Interruption Awareness & Recovery）  
 **Slice**: `065a-state-awareness`（Feature 065 的切片，不新建 Feature ID，不新建独立 Feature 行）
 
-绑定说明：Feature 065 已在 `2026-10-21` 由 `/speckit.clarify` 注册（`.specify/memory/features.md` 索引行与 `.specify/memory/features/065.md` 详情文件）。本切片只复用该绑定：不新建 Feature ID、不新增注册行；Draft→Planned 的状态推进由 plan 阶段按 Feature Integration 拥有。父特性 umbrella 的 `plan.md` / `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md` 均为未提交证据，不是本切片的权威输入；本切片不修改、不提交它们。
+绑定说明：Feature 065 已在 `2026-10-21` 由 `/speckit.clarify` 注册（`.specify/features.md` 索引行与 `.specify/features/065-loop-interruption-recovery.md` 详情文件）。本切片只复用该绑定：不新建 Feature ID、不新增注册行；Draft→Planned 的状态推进由 plan 阶段按 Feature Integration 拥有。父特性 umbrella 的 `plan.md` / `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md` 均为未提交证据，不是本切片的权威输入；本切片不修改、不提交它们。
 
 ## Slice Scope（分解边界）
 
@@ -55,7 +55,7 @@
 - **A-12 产物映射 owner**: 阶段→产物映射由脚本内数据 + 对应 reference 章节唯一定义，并与 U4 的产物核验清单对齐；plan 阶段使用 `efficiency-model.md` §3 的 plan-owned 集合；analyze 无提交要求，clarify 允许无变更。
 - **A-13 远端拓扑**: 聚合器在证据所在主机以同一执行身份运行，或消费调用方经 ssh 采集的 probe 快照；ssh 不可达记 `stalled(remote-unreachable)`，绝不记 `DEAD`。
 - **A-14 未派发语义**: 尚未派发的线不在本特性判定范围内；快照以 `UNKNOWN` + `reason=not-dispatched` 表达，恢复动作为 `none`。澄清（2026-10-21）：`not-dispatched` 的确定性判据为——无 `stage_started_at`、无四件套、无哨兵、无完成/提交证据，且 Registry 条目缺失或没有 `stage`；满足时输出 `UNKNOWN` + `reason=not-dispatched`、动作 `none`。`--stage` 只是调用方意图，不是派发证据；never-dispatched 时四件套/watchbeat/artifacts/commits 均记 `status=na`、`value_state=na`。排除条件：状态脊存在且 `spine_state` 非空时，即使无 `stage_started_at`/四件套，也 MUST NOT 判 `not-dispatched`。若 Registry 已有 `stage`/尝试或任一派发证据存在，但状态脊缺失，则按 Edge Cases 的「UNKNOWN + stop」处理，不得记为 `not-dispatched`。
-- **A-15 Feature 绑定**: 入口已声明特性 ID 065；`2026-10-21` `/speckit.clarify` 已新建并绑定 Feature 065（Draft），注册行与 `.specify/memory/features/065.md` 同批落盘；不另开新 ID。切片复用该绑定，不新增注册行。
+- **A-15 Feature 绑定**: 入口已声明特性 ID 065；`2026-10-21` `/speckit.clarify` 已新建并绑定 Feature 065（Draft），注册行与 `.specify/features/065-loop-interruption-recovery.md` 同批落盘；不另开新 ID。切片复用该绑定，不新增注册行。
 - **A-16 derived 映射**: 无活动 watcher 时，`loop_state` 由独立、固定优先级的聚合映射表导出，始终标注 `verdict_source=derived`；它不是 watcher 判定状态机的复制，不得声称具有 watcher 判定的语义或退出码。映射与状态脊 `last_verdict` 冲突时只报 `spine.consistent=false`，不静默择一。
 - **A-17 引擎 CLI 契约**: 三个动作共享同一 JSON 信封（含 `schema_version`）与退出码阶梯 `0/1/2`；`recover` 仅在 `resume/retry/stop` 且 `--apply` 时写状态脊恢复记录，`watch` 只刷新 watchbeat，`verify/none` 不写任何状态；远端 probe 快照经 `--probe <file>` 输入。切片落点：065a 冻结并验证 `snapshot` 的信封、退出码与 `--probe` 路径；其余动作在后续切片实现。
 - **A-18 状态脊机读段**: 使用独立 fence `<!-- loop-state:begin -->` … `<!-- loop-state:end -->` 与 `spine_schema: v1`；状态键使用 `spine_state:` 前缀，MUST NOT 使用裸 `state:` 键，以避免改变 `line-registry.py` 对首个 `state[:=]` 行的既有读取；状态枚举扩展为 `running / retrying / stalled / reentry-required / done`。切片落点：065a 只读解析并报告 schema，不写状态脊。

@@ -1,6 +1,6 @@
 ---
 name: sanitize-materials
-description: Framework material hygiene governance for the Spec Kit workspace — scan framework-owned materials (parked ideas, drafts, indexes, mirrors, compatibility links, the docs tree) for stale residue and redundancy, run deterministic correctness checks (dead references, index consistency, symlinks, mirror drift, init migration residue), persist findings in a ledger with pending state, and after explicit user confirmation clean up per the two-level criteria (destructive delete/archive behind a single front-loaded batch confirmation, reversible repairs auto-execute), closing with a three-element execution report. Also the wrap-up step after a cross-generation `specify init` migration, the record-retention lane for consumed exec-quant / feedback / session records (consume → receipt → retire; no receipt means no deletion; 30-day grace), the renumber lane that repairs sequence-number collisions left by concurrent/parallel lines (duplicate-only, spec directories / register IDs / REC-OI prefix-follow / feature-local T-CHK, single front-loaded confirmation, verification by re-scan), and the layout lane that converges a legacy anchor layout (anchors kept inside the retired store container — see the framework-map tombstone row — and feature details under its `features/` subpath) to the current one (anchors at the `.specify/` root, details as `<NNN>-<slug>.md`) through a rename-only migration engine that refuses existing targets and never deletes. Never evaluates, modifies, or reports user source code, product scripts, or test cases. Internal Spec Kit skill; it depends on the .specify/ structure. Use this when the user mentions ["sanitize", "资料卫生", "过期残留", "清理过期资料", "框架资料清理", "stale residue", "死引用", "dead reference", "镜像漂移", "mirror drift", "台账清理", "索引不一致", "init 迁移收尾", "迁移残留", "记录回收", "retention", "consume-then-retire", "序号重排", "编号冲突", "duplicate number", "renumber", "speckit.sanitize"].
+description: Framework material hygiene governance for the Spec Kit workspace — scan framework-owned materials (parked ideas, drafts, indexes, mirrors, compatibility links, the docs tree) for stale residue and redundancy, run deterministic correctness checks (dead references, index consistency, symlinks, mirror drift, init migration residue, legacy configuration cleanup and repair), persist findings in a ledger with pending state, and after explicit user confirmation clean up per the two-level criteria (destructive delete/archive behind a single front-loaded batch confirmation, reversible repairs auto-execute), closing with a three-element execution report. Also the wrap-up step after a cross-generation `specify init` migration, the record-retention lane for consumed exec-quant / feedback / session records (consume → receipt → retire; no receipt means no deletion; 30-day grace), the renumber lane that repairs sequence-number collisions left by concurrent/parallel lines (duplicate-only, spec directories / register IDs / REC-OI prefix-follow / feature-local T-CHK, single front-loaded confirmation, verification by re-scan), and the layout lane that converges a legacy anchor layout (anchors kept inside the retired store container — see the framework-map tombstone row — and feature details under its `features/` subpath) to the current one (anchors at the `.specify/` root, details as `<NNN>-<slug>.md`) through a rename-only migration engine that refuses existing targets and never deletes. Never evaluates, modifies, or reports user source code, product scripts, or test cases. Internal Spec Kit skill; it depends on the .specify/ structure. Use this when the user mentions ["sanitize", "资料卫生", "过期残留", "清理过期资料", "框架资料清理", "stale residue", "死引用", "dead reference", "镜像漂移", "mirror drift", "台账清理", "索引不一致", "init 迁移收尾", "迁移残留", "记录回收", "retention", "consume-then-retire", "序号重排", "编号冲突", "duplicate number", "renumber", "speckit.sanitize"].
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/sanitize-materials/SKILL.md>"
 ---
@@ -23,6 +23,8 @@ report. User code, product scripts, and test cases are out of scope entirely.
 Owning command: `/speckit.sanitize`. The command template keeps entry, parameter parsing,
 and the command-lifecycle wrap-up surfaces; this skill carries the entire executable
 seven-stage flow.
+
+**Legacy-config cleanup and repair** lives in the materials lane's deterministic checks (`check_legacy_config_residue` in `sanitize-utils.py`): accumulated migration / agent-render backup directories (`.migration-backups/`, `.specify/skills/.migration-backups/`, `.specify/agents/.backups/`) are `archive` findings; root `.gitignore`, `.specify/.gitignore`, `.codexignore`, and active instruction carriers (`.specify/instructions.md`, `.qoder/rules/instructions.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`) still carrying retired memory-container references (see the framework-map tombstone row) or old ignore rules are deterministic `repair` findings. Repair apply first archives the original under `.specify/archive/legacy-config/` and then writes the repaired text (`legacy_config_repair_text`); the same closed class and repair rule back `specify migrate`'s `migration-residue` dimension.
 
 The skill also owns a **record-retention lane** (`--lane retention`): a separate
 consume → receipt → retire lifecycle for the per-run record stores. It is not part of the
@@ -169,7 +171,7 @@ and the pending target list, summary-first — never paste raw evidence full tex
 one-shot closeout main entry is `/speckit.migrate`; this lane stays as the periodic
 recheck fallback — a successful migrate never requires a sanitize run to reach the
 post-migration expected state. The lane's checkers and dispositions are unchanged: the
-engine's migration-residue checks detect pre-layering leftovers (legacy skill directories,
+engine's migration-residue checks detect pre-layering leftovers (legacy configuration residue and repairs, legacy skill directories,
 the old git-workflow state files, the old tools-registry directory, flat duplicates of
 nested internal skills) and the symlink-form check covers `.<agent>/skills` links. Residue
 dispositions are `archive` (apply's delete refuses non-empty directories; content-bearing
@@ -216,7 +218,9 @@ Classify the plan by reversibility first (owner: `.specify/shared/guidelines/con
 
 - `repair` / `dismiss` / `archive` are reversible: `archive` moves the object under
   `.specify/archive/` with a recovery path; `repair` / `dismiss` change state or content
-  in place. In `--auto-reversible` mode execute them without confirmation (write the
+  in place (legacy-config `repair` rows are applied deterministically by the engine,
+  archiving the original under `.specify/archive/legacy-config/` before rewriting; other
+  repair rows remain agent-edited content). In `--auto-reversible` mode execute them without confirmation (write the
   auto plan with `confirmed: true`, run apply, and report per the execution-report rule).
 - `delete` is a true deletion (no archive copy; recovery is git history only) and stays
   in the destructive bucket. Merge only the `delete` items into ONE cleanup plan written
@@ -249,8 +253,9 @@ re-implements it.
 
 ### Stage 6 — Apply
 
-`--auto-reversible` path: first complete the reversible repairs (repair items' content
-modifications — the agent edits the materials directly), apply the auto plan
+`--auto-reversible` path: first complete the reversible repairs (non-legacy repair
+items' content modifications — the agent edits the materials directly; legacy-config
+repairs are written by the engine itself with an archive-first copy), apply the auto plan
 (`repair` / `dismiss` / `archive` items) with `confirmed: true`, and report each change
 with its archive path. Then, if true `delete` items remain, present the single-batch
 delete plan and apply it only after the user releases it.
@@ -258,7 +263,8 @@ delete plan and apply it only after the user releases it.
 Without `--auto-reversible`: after the user releases the plan, first complete the
 reversible repairs, set the plan `confirmed: true`, then run `--action apply`. The engine
 mechanically executes delete/archive (archives land under `.specify/archive/` preserving
-relative layout) and status updates (pending→resolved).
+relative layout), legacy-config repairs (archive-first under `.specify/archive/legacy-config/`),
+and status updates (pending→resolved).
 
 After execution, present the three-element execution report: what executed; changed
 artifacts (per-item locatable); modification path (git history recovers deleted items /

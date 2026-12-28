@@ -43,7 +43,7 @@ This slice belongs to **parent Feature 081** and changes no requirement. Every F
 - GATE-5: Mirror and per-tool-copy parity holds — check: `python3 scripts/python/sync-mirrors.py --check` and `python3 scripts/python/regen-command-copies.py --check` both exit 0
 - GATE-6: No `[ ]` or `[>]` row remains — check: `grep -cE '^- \[[ >]\]' .specify/specs/081-acceptance-hardening/tasks.md` returns 0
 - GATE-7: The review call site actually refuses — check: the invocation extracted from `templates/commands/review.md` run against `tests/fixtures/acceptance-hardening/negative` exits 1 with a reason drawn from the closed set, against `positive` exits 0, against `review-implemented-clean` exits 0 with `claimed_status` `Implemented` and every completion condition true, and against `review-implemented-blocked` exits 1 with `zero-final-path-pass`
-- GATE-8: The slice did not move the feature's status — check: `awk -F'|' '$2 ~ /^ *081 *$/ {print $5}' .specify/memory/features.md` still prints ` Blocked ` and `.specify/memory/features/081.md` `**Status**` still reads `Blocked`
+- GATE-8: The slice did not move the feature's status — check: `awk -F'|' '$2 ~ /^ *081 *$/ {print $5}' .specify/features.md` still prints ` Blocked ` and `.specify/features/081-acceptance-hardening.md` `**Status**` still reads `Blocked`
 
 ## Environment Prerequisites
 

@@ -43,7 +43,7 @@
 - C-22 **前代安装残留**(category `stale-residue`,处置一律 `archive`,severity 遵默认 high;apply 的 delete 拒绝非空目录且内容性残留遵循 archive-not-delete,故不经 delete):
   - **旧代技能目录**:`.specify/skills/<name>/` 为真实目录(符号链接豁免)且 `<name>` ∈ 旧代退役技能名集;**仅客户工作区适用**——`skills/external/` 源侧存在(框架仓)时该面归 mirror-drift 孤儿检查(C-12)管辖,避免同目标双报冲突处置。名集解析梯级:框架仓内读 `src/specify_cli/__init__.py` 的 OBSOLETE-ASSET-REGISTRY 标记块(活真源);客户工作区(无 `src/`)退回引擎内置 `LEGACY_SKILL_NAMES` 常量(CLI 清单的镜像,契约测试钉住防漂移;引擎侧同样置于注册表标记区内,零退役引用扫描按同一豁免机制剥离)。已知后继者(draw-*×6→draw-diagram、git-*×4→git-workspace、manage-project/visualize-project→summarize-project、sdd-workflow→shared/workflow)在 summary 中点名,供归档后核对引用面迁移。**用户自建技能永不入候选**。
   - **旧代 git-workflow 状态文件**:`docs/git-workflow.md` 或 `docs/git-workflow.md` 存在,且 `docs/git-workflow.md` 已存在(新模型状态面已落地——guard:两态皆无或仅旧态时不报,避免误报未迁移的旧代项目);summary 指向 git-workspace bootstrap 核对分支状态迁移。
-  - **旧代工具记录目录**:`.specify/tools/` 为目录且新址 `.specify/memory/tools/` 已存在;summary 指向 `shared/definitions/tool-definitions.md` § Terminology(术语与消歧真源)。
+  - **旧代工具记录目录**:`.specify/tools/` 为目录且新址 `.specify/tools/` 已存在;summary 指向 `shared/definitions/tool-definitions.md` § Terminology(术语与消歧真源)。
 - C-23 **内部分层平铺重复**(category `redundant`,处置 `archive`,severity=medium):`.specify/skills/internal/<name>/` 存在且同名平铺目录 `.specify/skills/<name>/` 亦为真实目录——平铺副本即 init 平铺迁移降级态(init 语义:nested 已存在时 flat 判 stale)。可从运行时树直接推导,不依赖任何名集。summary 提示归档前抽查平铺副本无本地独有修改。
 - C-24 **注册表优先级**:框架仓内 `load_obsolete_registry` 非空时以其为准(与 CLI 同源);客户工作区退回内置常量。两清单的一致性由契约测试以"常量 ⊇ CLI 清单"钉住(CLI 删除条目属正常收敛,不强制反向)。
 
@@ -52,7 +52,7 @@
 - C-14 候选材料:memory-todo/memory-draft 根下的 .md(每文件一候选)。
 - C-15 claims 抽取(机械):frontmatter 日期字段(parked_at/created/status 等)+ 正文中的状态声明短语(如"未落地""待办""P1–P5"清单行、"status: parked/draft")。抽取为短语列表,不做语义归纳。
 - C-16 evidencePack 组装:
-  - `gitLog`:`git log --oneline -n 20 -- <pathspecs>`——pathspec 由材料中的根前缀路径 + **文件名片段 glob**(`*<fragment>`,如 `*platforms/opencode.mjs` 匹配深层同尾路径)组成;**无日期过滤**——"未落地"类声明断言工作的缺失,矛盾提交常早于声明日期(结转抄写陈旧结论的典型形态),按计数截断(20 行)而非时间窗;无任何 pathspec 时退化为 `-- .specify/memory`;
+  - `gitLog`:`git log --oneline -n 20 -- <pathspecs>`——pathspec 由材料中的根前缀路径 + **文件名片段 glob**(`*<fragment>`,如 `*platforms/opencode.mjs` 匹配深层同尾路径)组成;**无日期过滤**——"未落地"类声明断言工作的缺失,矛盾提交常早于声明日期(结转抄写陈旧结论的典型形态),按计数截断(20 行)而非时间窗;无任何 pathspec 时退化为 `-- .specify`;
   - `pathExistence`:根前缀路径 → 存在/缺失映射(片段不参与,避免无根噪声)。
 - C-17 agent 判定输出(经 record 写入):verdict=stale-residue(声明与证据矛盾)/ redundant(内容已完整并入其他存活材料)/ insufficient(证据不足,不写入);每 verdict 附具体证据引用(commit 哈希/路径)。
 - C-18 处置映射:stale-residue → delete("已合入即删除"纪律);redundant → archive(被取代材料归档至 `.specify/archive/memory/<原相对路径>`)。

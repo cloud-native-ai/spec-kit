@@ -28,7 +28,7 @@
 
 ## Feature 登记
 
-- **WC-10**: Feature 062 MUST 保持 `Implemented`；本阶段只在 `.specify/memory/features/062.md` 的 `## Latest Review` 与 `## Key Changes` 追加扩展记录，在 `.specify/memory/features.md` 的 062 行 `Last Updated` 追加扩展标记；MUST NOT 新建 Feature 行、MUST NOT 回退状态（FR-029）。
+- **WC-10**: Feature 062 MUST 保持 `Implemented`；本阶段只在 `.specify/features/062-humanize-command.md` 的 `## Latest Review` 与 `## Key Changes` 追加扩展记录，在 `.specify/features.md` 的 062 行 `Last Updated` 追加扩展标记；MUST NOT 新建 Feature 行、MUST NOT 回退状态（FR-029）。
 - **WC-11**: 062 行的名称/描述 MUST 已是「动作输出人类友好化」口径（clarify 阶段已改）；若发现未对齐，同批修正并保持状态不变（FR-029）。
 
 ## 测试

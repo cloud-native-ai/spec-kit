@@ -29,11 +29,11 @@ As a Spec Kit user, I want to define a new tool via `/speckit.tools` by describi
 
 **Why this priority**: The entire refactoring is motivated by the need to replace discovery-driven (and thus LLM-knowledge-dependent) tool resolution with author-controlled, explicit definitions. If tool definition does not work correctly, the rest of the command has no foundation.
 
-**Independent Test**: Can be fully tested by running `/speckit.tools` with a tool description, verifying a complete tool definition record is persisted at `.specify/memory/tools/<tool-name>.md`, and confirming every mandatory field is populated from user-provided input rather than inferred by the LLM.
+**Independent Test**: Can be fully tested by running `/speckit.tools` with a tool description, verifying a complete tool definition record is persisted at `.specify/tools/<tool-name>.md`, and confirming every mandatory field is populated from user-provided input rather than inferred by the LLM.
 
 **Acceptance Scenarios**:
 
-1. **Given** no prior tool record exists for the named tool, **When** the user invokes `/speckit.tools` with a tool name and describes its purpose, parameters, and expected output, **Then** a new tool definition record is created at `.specify/memory/tools/<tool-name>.md` containing all user-supplied fields and no LLM-inferred defaults for mandatory fields.
+1. **Given** no prior tool record exists for the named tool, **When** the user invokes `/speckit.tools` with a tool name and describes its purpose, parameters, and expected output, **Then** a new tool definition record is created at `.specify/tools/<tool-name>.md` containing all user-supplied fields and no LLM-inferred defaults for mandatory fields.
 2. **Given** the user provides a tool name that matches a common system utility (e.g., "curl", "grep"), **When** the tool definition is created, **Then** the record captures only the user's stated purpose and parameter constraints — not a generic description derived from the LLM's general knowledge of that utility.
 3. **Given** a tool definition record has been created, **When** the AI agent encounters a request to use this tool, **Then** the agent references the persisted definition record and follows the behavioral rules specified there, rather than relying on its own training data about the tool.
 
@@ -99,7 +99,7 @@ As a Spec Kit user, I want to view the complete definition of any registered too
 - **FR-001**: The `/speckit.tools` command MUST treat tool definition (create and modify) as the primary action, not tool discovery or invocation.
 - **FR-002**: When creating a new tool definition, the system MUST require the user to provide at minimum: tool name, tool type, source identifier, and description — these fields MUST NOT be auto-populated from the LLM's built-in knowledge.
 - **FR-003**: Each tool definition record MUST include a "Behavioral Rules" section where users can specify constraints, guardrails, and usage patterns that the AI agent must follow when invoking the tool. Each rule MUST be a markdown bullet prefixed with an RFC 2119 keyword (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`) followed by free-form constraint text.
-- **FR-004**: Tool definition records MUST be persisted as structured markdown files at `.specify/memory/tools/<tool-name>.md` with a deterministic `tool_id` derived from the canonical file path.
+- **FR-004**: Tool definition records MUST be persisted as structured markdown files at `.specify/tools/<tool-name>.md` with a deterministic `tool_id` derived from the canonical file path.
 - **FR-005**: When modifying an existing tool definition, the system MUST perform field-level updates — changed fields are updated, unchanged fields are preserved, and no fields are re-inferred from LLM knowledge.
 - **FR-006**: The system MUST validate that all mandatory fields (name, type, source identifier, description) are present and non-empty before marking a tool definition as "Verified".
 - **FR-007**: Tool type MUST be one of four canonical values: `project-script`, `system-binary`, `shell-function`, or `webhook`.
@@ -113,7 +113,7 @@ As a Spec Kit user, I want to view the complete definition of any registered too
 
 ### Key Entities
 
-- **Tool Definition Record**: The core artifact — a structured file containing a tool's name, type, source identifier, description, parameters, return shape, behavioral rules, aliases, and status. Stored at `.specify/memory/tools/<tool-name>.md`.
+- **Tool Definition Record**: The core artifact — a structured file containing a tool's name, type, source identifier, description, parameters, return shape, behavioral rules, aliases, and status. Stored at `.specify/tools/<tool-name>.md`.
 - **Behavioral Rules**: A set of user-authored constraints within a tool definition, each expressed as an RFC 2119-prefixed markdown bullet (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`), that prescribe or prohibit specific invocation patterns, parameter combinations, or output handling behaviors. These override LLM assumptions.
 - **Tool Invocation Session**: A transient session representing one attempt to use a tool, including parameter resolution, preview display, user confirmation, execution, and result reporting.
 

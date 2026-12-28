@@ -2,7 +2,7 @@
 
 **Requirement ID**: 021 (from branch name)
 **Requirement Key**: 021-agent-specific-config
-**Related Feature**: 022 AI Tools Support (from .specify/memory/features.md)
+**Related Feature**: 022 AI Tools Support (from .specify/features.md)
 **Input**: Design documents from `.specify/specs/021-agent-specific-config/`
 **Prerequisites**: plan.md (required), requirements.md (required), data-model.md, contracts/, quickstart.md
 
@@ -14,13 +14,13 @@
 
 - DoD-1: All 7 target files contain `## Agent-Specific Configuration` section with three-step workflow
 - DoD-2: All 8 agent reference documents exist (2 per skill × 4 skills) with required sections
-- DoD-3: `.specify/memory/feedback/` directory exists with `.gitkeep`
+- DoD-3: `.specify/feedback/` directory exists with `.gitkeep`
 - DoD-4: All contract tests pass (C-001 through C-008)
 - DoD-5: Command templates embed inline agent guidance for Claude Code and Copilot
 - DoD-6: Agent-Specific Configuration sections are additive — removing them leaves core workflows intact
 - DoD-7: Changes validated against SC-001 through SC-006
 
-**DoD Status**: green
+**DoD Status**: green-with-void
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -32,7 +32,7 @@
 
 **Purpose**: Create directories and scaffold infrastructure needed by all user stories
 
-- [X] T001 Create feedback directory at `.specify/memory/feedback/` with `.gitkeep` file
+- [X] T001 Create feedback directory at `.specify/feedback/` with `.gitkeep` file
 - [X] T002 [P] Create `skills/internal/create-agent/references/` directory (does not exist yet)
 - [X] T003 [P] Create `skills/internal/improve-agent/references/` directory (does not exist yet)
 
@@ -67,7 +67,7 @@
 
 ### Implementation for User Story 1
 
-- [X] T009 [P] [US1] Add Agent-Specific Configuration section to `templates/commands/agents.md` — include Step 1 (agent identification via system prompt, available tools, directory markers), Step 2 (inline Claude Code and Copilot guidance subsections for agent creation workflows), Step 3 (feedback capture instructions pointing to `.specify/memory/feedback/`)
+- [X] T009 [P] [US1] Add Agent-Specific Configuration section to `templates/commands/agents.md` — include Step 1 (agent identification via system prompt, available tools, directory markers), Step 2 (inline Claude Code and Copilot guidance subsections for agent creation workflows), Step 3 (feedback capture instructions pointing to `.specify/feedback/`)
 - [X] T010 [P] [US1] Add Agent-Specific Configuration section to `templates/commands/skills.md` — include Step 1 (agent identification), Step 2 (inline Claude Code and Copilot guidance subsections for skill management workflows), Step 3 (feedback capture instructions)
 - [X] T011 [P] [US1] Add Agent-Specific Configuration section to `templates/commands/tools.md` — include Step 1 (agent identification), Step 2 (inline Claude Code and Copilot guidance subsections for tool management workflows), Step 3 (feedback capture instructions)
 - [X] T012 [US1] Run contract tests from T007–T008 and verify all pass
@@ -119,18 +119,18 @@
 
 ## Phase 5: User Story 3 — Execution Feedback Generation (Priority: P2)
 
-**Goal**: Ensure the feedback capture step in all 7 target files correctly instructs agents to generate feedback documents at `.specify/memory/feedback/` when agent-specific obstacles are encountered
+**Goal**: Ensure the feedback capture step in all 7 target files correctly instructs agents to generate feedback documents at `.specify/feedback/` when agent-specific obstacles are encountered
 
-**Independent Test**: Trigger an agent-specific obstacle during skill execution and verify a feedback document is created with required structure at `.specify/memory/feedback/`
+**Independent Test**: Trigger an agent-specific obstacle during skill execution and verify a feedback document is created with required structure at `.specify/feedback/`
 
 ### Tests for User Story 3 (MANDATORY) ⚠️
 
 - [X] T029 [P] [US3] Contract test for C-005 (feedback document structure): create a sample feedback document and verify it contains required fields (Source, Agent, Timestamp, Outcome, Obstacle, Suggested Improvement headings). Write at `tests/contract/test_agent_specific_config_feedback.py`
-- [X] T030 [P] [US3] Contract test for C-008 (feedback directory existence): verify `.specify/memory/feedback/` directory exists and contains `.gitkeep`. Write at `tests/contract/test_agent_specific_config_feedback.py`
+- [X] T030 [P] [US3] Contract test for C-008 (feedback directory existence): verify `.specify/feedback/` directory exists and contains `.gitkeep`. Write at `tests/contract/test_agent_specific_config_feedback.py`
 
 ### Implementation for User Story 3
 
-- [X] T031 [US3] Review all 7 target files and verify Step 3 (Capture Execution Feedback) sections are complete and consistent — each must instruct the agent to generate a feedback document at `.specify/memory/feedback/<source>-<agent-slug>-<timestamp>.md` with all required fields per the feedback template from T006
+- [X] T031 [US3] Review all 7 target files and verify Step 3 (Capture Execution Feedback) sections are complete and consistent — each must instruct the agent to generate a feedback document at `.specify/feedback/<source>-<agent-slug>-<timestamp>.md` with all required fields per the feedback template from T006
 - [X] T032 [US3] Create a sample feedback document at `.specify/specs/021-agent-specific-config/snippets/sample-feedback.md` demonstrating the expected structure for documentation and test fixture purposes
 - [X] T033 [US3] Run contract tests from T029–T030 and verify all pass
 
@@ -144,7 +144,7 @@
 
 - [X] T034 [P] Run full contract test suite (`pytest tests/contract/ -v`) and verify all agent-specific-config tests pass
 - [X] T035 [P] Verify additive constraint (C-007): for each of the 7 target files, confirm that removing the `## Agent-Specific Configuration` section leaves the file functional with no broken references
-- [X] T036 Update Feature 022 detail at `.specify/memory/features/022.md` with implementation notes for spec 021
+- [X] T036 Update Feature 022 detail at `.specify/features/022-ai-tools-support.md` with implementation notes for spec 021
 - [X] T037 Clean up snippet files from `.specify/specs/021-agent-specific-config/snippets/` — these were working drafts; canonical content now lives in the target files
 
 ---

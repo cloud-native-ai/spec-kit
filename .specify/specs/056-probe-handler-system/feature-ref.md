@@ -6,8 +6,8 @@
 
 - **Feature ID**: 056
 - **Feature Name**: Probe-Handler 体系（伞形：Probe / Handler / HandlerBinding 基础设施）
-- **Feature Detail**: `.specify/memory/features/056.md`
-- **Feature Index 行**: `.specify/memory/features.md`（本次规划推进 Draft → Planned；Implemented 属 /speckit.implement）
+- **Feature Detail**: `.specify/features/056-probe-handler-system.md`
+- **Feature Index 行**: `.specify/features.md`（本次规划推进 Draft → Planned；Implemented 属 /speckit.implement）
 - **绑定裁决**: clarify Q2 — 新建伞形 Feature 056；Feature 028 降为域实例（反向交叉引用已写入 028.md）。
 
 ## FR → 设计产物映射
@@ -41,5 +41,5 @@ SC 映射：SC-001–SC-008 的测量源冻结于 requirements.md § Measurement
 
 ## 本规划对 Feature 记录的更新义务（由 /speckit.plan 收尾执行）
 
-1. `.specify/memory/features.md`：行 056 状态 Draft → Planned；Last Updated 刷新。
-2. `.specify/memory/features/056.md`：Status → Planned；Latest Review 记录本规划裁决（引擎分区 5/11、69 编译单元实测、853 基线、behavior_owner kind 分派）。
+1. `.specify/features.md`：行 056 状态 Draft → Planned；Last Updated 刷新。
+2. `.specify/features/056-probe-handler-system.md`：Status → Planned；Latest Review 记录本规划裁决（引擎分区 5/11、69 编译单元实测、853 基线、behavior_owner kind 分派）。

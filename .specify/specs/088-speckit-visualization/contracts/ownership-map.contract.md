@@ -79,8 +79,8 @@ Requirements served: (FR-013, FR-024, FR-025, FR-029, SC-008).
 
 The changed-file set MUST introduce:
 
-- no new file under `.specify/state/`, `.specify/memory/`, or any registry directory — **including
-  `.specify/memory/exec-quant/`**, which is read-only for this feature and gains no record, index, cache or lock;
+- no new file under `.specify/state/`, `.specify/`, or any registry directory — **including
+  `.specify/exec-quant/`**, which is read-only for this feature and gains no record, index, cache or lock;
 - no new output file written by any delivered script except the reporter's own stream artifact (which is one of the
   triplet files the visibility contract already declares); `measure.py` writes nothing at all, not even a report
   file (`FR-026`, `FR-028`);

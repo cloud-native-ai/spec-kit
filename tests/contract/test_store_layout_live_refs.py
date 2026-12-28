@@ -68,11 +68,14 @@ LEGACY_RESIDUE = re.compile(
     r'|\("\.specify/git-workflow\.md",\s*"\.specify/memory/git-workflow\.md"\))'
 )
 
+LEGACY_CONFIG_CONTEXT = re.compile(r"legacy.?config|历史配置", re.IGNORECASE)
+LEGACY_CONFIG_LITERAL_LINE = re.compile(r"\.specify/memory")
+
 ALLOWLIST = {
     "shared/definitions/framework-map.md": (TOMBSTONE_ROW,),
     "shared/declarations/facts/runtime-store-layout.yaml": (DECLARATION_KEY,),
     "scripts/python/anchor-layout-migrate.py": (LEGACY_CONTEXT,),
-    "scripts/python/sanitize-utils.py": (LEGACY_RESIDUE,),
+    "scripts/python/sanitize-utils.py": (LEGACY_RESIDUE, LEGACY_CONFIG_CONTEXT, LEGACY_CONFIG_LITERAL_LINE),
 }
 
 # Files whose matching-line count is pinned exactly as well as filtered.
@@ -92,6 +95,8 @@ LEGACY_TEST_FILES = (
     "tests/integration/test_store_layout_migration_us1_us2.py",
     "tests/unit/test_migrate_planner.py",
     "tests/unit/test_sanitize_checks_migration.py",
+    "tests/unit/test_migrate_legacy_config.py",
+    "tests/unit/test_sanitize_legacy_config.py",
 )
 GUARD_TEST_FILES = (
     "tests/contract/test_runtime_store_layout.py",

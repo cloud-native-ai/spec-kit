@@ -2,7 +2,7 @@
 
 **Purpose**: Validate the quality, clarity, completeness and internal consistency of the requirements for Feature 062's 079 extension — `/speckit.humanize` becoming "run one instruction, then report on it": bare text parsed as an instruction, dispatch through the existing `run-agent` carrier, confirmation missing handled fail-closed, the five-section report, the source list, the legacy content mode, concurrency/nesting, and the wiring surface. Every item is a question about the requirement text, not about running the product.
 **Created**: 2026-10-30
-**Feature (Requirement Scope)**: `.specify/memory/features/062.md` (Feature 062 — Humanize Command / 动作输出人类友好化), extended by `080-humanize-run-output`
+**Feature (Requirement Scope)**: `.specify/features/062-humanize-command.md` (Feature 062 — Humanize Command / 动作输出人类友好化), extended by `080-humanize-run-output`
 **Requirements (What)**: [../requirements.md](../requirements.md) — 30 FR / 10 SC / 4 user stories / 15 Shared Strings
 **Specifications (How, context only)**: [../plan.md](../plan.md), [../data-model.md](../data-model.md), [../contracts/](../contracts/), [../quickstart.md](../quickstart.md), [../tasks.md](../tasks.md) — referenced only to expose gaps, ambiguities and conflicts in the requirements; never graded for their own quality.
 

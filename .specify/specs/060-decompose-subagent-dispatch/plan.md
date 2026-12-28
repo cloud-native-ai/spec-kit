@@ -24,7 +24,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance**（动态枚举自 `.specify/memory/constitution.md`，16 项；初步自评，同作者门委派复核结果见下文 Re-check 记录）:
+**Core Principles Compliance**（动态枚举自 `.specify/constitution.md`，16 项；初步自评，同作者门委派复核结果见下文 Re-check 记录）:
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|

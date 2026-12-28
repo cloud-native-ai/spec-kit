@@ -288,3 +288,9 @@ ARC 附读（原样抄录，不重算）：`completion_conditions` 四项全真�
 ## 8. Feedback
 
 Please share the contents of this document with the spec-kit framework developers.
+
+## Post-review remediation (2026-12-28)
+
+- The `digest-mismatch` suppression bug was fixed in `scripts/python/structure-review-check.py` (+ mirror); the graph test now expects both `graph-well-formedness` and `digest-mismatch`.
+- `tests/contract/test_structure_review_declarations.py` now pins the full C-08 protocol/position constant set.
+- `tests/contract/test_structure_review_owner.py` records the declared single-row removal from `flow-class-definitions.md` caused by the draw-diagram migration (`9676c0893`).

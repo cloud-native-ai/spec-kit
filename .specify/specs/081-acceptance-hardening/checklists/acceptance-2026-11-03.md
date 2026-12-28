@@ -3,7 +3,7 @@
 **Purpose**: 以「需求写作的单元测试」形态检查 Feature 081 当前切片（081a）的 requirements / plan / tasks / contracts 是否定义清楚、可判定、可追溯；本清单**不判定实现行为**，也不改写任何上游产物。
 **Created**: 2026-11-03
 **Depth / Audience**: Standard / Reviewer（brief §2 的 12 个维度全覆盖）
-**Feature (Requirement Scope)**: Feature 081「更严格的验收与产物审查」— `.specify/memory/features/081.md`
+**Feature (Requirement Scope)**: Feature 081「更严格的验收与产物审查」— `.specify/features/081-acceptance-hardening.md`
 **Requirements (What)**: `.specify/specs/081-acceptance-hardening/requirements.md`
 **Specifications (How, context only)**: `.specify/specs/081-acceptance-hardening/{plan,tasks,data-model}.md` + `contracts/`（仅用于暴露需求缺项、歧义与追溯断点）
 
@@ -35,9 +35,9 @@
 
 - [ ] CHK005 — 「081a 后本特性仍为 `Blocked`」是否被写成**可判定的状态值**（而不只是「不是 Implemented」），并且在该切片关闭时确实可写出该值？
   - **Verdict**: FAIL
-  - **Propagation**: `verification.md` 播种（T020）、`.specify/memory/features.md` 行、FR-018 的第三处词表 owner（081d）
+  - **Propagation**: `verification.md` 播种（T020）、`.specify/features.md` 行、FR-018 的第三处词表 owner（081d）
   - **Gap**: DoD-5 要求「it is `Blocked`」（`tasks.md:19`），但唯一的机械检查 GATE-5 只断言 awk 取出的第 5 列**不打印** `Implemented`（`tasks.md:30`）。实测该列现值为 `Planned`（`features.md:89` → `col5=[ Planned ]`），因此 GATE-5 在「状态原封不动」时同样通过，无法区分 `Blocked` 与 `Planned`。同时 081a 不向 `features.md` 写入任何值（`tasks.md:175`「Do not advance the feature status」），而承载该值词表的 `templates/feature-index-template.md` 要到 081d 才落地（`tasks.md:202`）。
-  - **Evidence**: `tasks.md:19`、`tasks.md:30`、`tasks.md:175`、`.specify/memory/features.md:89`、`templates/feature-index-template.md:20`（只有 `Status` 列，全文 21 行，**无取值域清单**——FR-018 称其为「词表 owner」与实测不符）。
+  - **Evidence**: `tasks.md:19`、`tasks.md:30`、`tasks.md:175`、`.specify/features.md:89`、`templates/feature-index-template.md:20`（只有 `Status` 列，全文 21 行，**无取值域清单**——FR-018 称其为「词表 owner」与实测不符）。
 
 - [x] CHK006 — 第四条件的「用户豁免」是否被定义为可核验载体（谁写、写在哪两处），且「agent 确认不是用户裁定」是否成文？[Clarity, Req §FR-016, §Edge Cases]
   - **Verdict**: PASS
@@ -87,7 +87,7 @@
 
 - [x] CHK015 — 依赖特性中所有 `## Deferred` / blocked 记录是否都被逐条处置，且分母是实测而非估计？[Coverage, Req §FR-011]
   - **Verdict**: PASS
-  - **Evidence**: 本次实测 — `071/verification.md:66`、`:86` 与 `077/verification.md:77`、`:89`、`:101` 共 5 条 `_status=partial`；`grep -rln '^## Deferred' .specify/memory/features/` 零命中；`deferred_tasks=` 在 `071:96`、`077:107` 均为空。`plan.md:226-233` 的 IB-001…IB-008 逐条覆盖（`resolved` × 3、`inherited` × 3、`not-applicable` × 2），处置率 5/5。
+  - **Evidence**: 本次实测 — `071/verification.md:66`、`:86` 与 `077/verification.md:77`、`:89`、`:101` 共 5 条 `_status=partial`；`grep -rln '^## Deferred' .specify/features/` 零命中；`deferred_tasks=` 在 `071:96`、`077:107` 均为空。`plan.md:226-233` 的 IB-001…IB-008 逐条覆盖（`resolved` × 3、`inherited` × 3、`not-applicable` × 2），处置率 5/5。
 
 - [x] CHK016 — 三张「前提／环境」表的不叠位边界（A13）是否只写在一处，并从三个承载处都指向它？[Consistency, Req §A13, §FR-019]
   - **Verdict**: PASS
@@ -221,10 +221,10 @@
 |---|------|------|
 | P1 | `python3 scripts/python/regen-command-copies.py --check` | exit 0（`OK: all per-tool command copies match the source templates.`） |
 | P2 | `python3 scripts/python/sync-mirrors.py --check` | exit 0（templates 22 / skills-external 408 / skills-internal 136 / agents 3 / scripts 118 / shared 61） |
-| P3 | `awk -F'\|' '$2 ~ /^ *081 *$/ {print $5}' .specify/memory/features.md` | ` col5=[ Planned ]`（→ CHK005：GATE-5 在状态未变时同样通过） |
+| P3 | `awk -F'\|' '$2 ~ /^ *081 *$/ {print $5}' .specify/features.md` | ` col5=[ Planned ]`（→ CHK005：GATE-5 在状态未变时同样通过） |
 | P4 | 逐行统计 SC 定义行的 `**Path**` 次数与行尾形态 | 9/9 行次数 = 1 且以 `**Path**: final\|supporting` 结尾 |
 | P5 | `grep -n "_status=partial" .specify/specs/071*/verification.md .specify/specs/077*/verification.md` | 5 条（071:66,86；077:77,89,101）→ 与 `plan.md` IB 行 1:1 |
-| P6 | `grep -rln '^## Deferred' .specify/memory/features/` | 零命中 |
+| P6 | `grep -rln '^## Deferred' .specify/features/` | 零命中 |
 | P7 | `wc -l baseline-failed.txt` + 基线日志末行 | 39 行 / `39 failed, 6970 passed, 7 skipped` |
 | P8 | `ls templates/commands`、`grep -n MIRROR_PAIRS -A 8 scripts/python/sync-mirrors.py` | 目录不存在（retired 属实）/ 六对与 `plan.md:192-200` 相符 |
 | P9 | `grep -rn test_acceptance_schema_ownership` 于 plan/tasks/quickstart + `ls tests/contract/` | 零命中、文件不存在（→ CHK024） |

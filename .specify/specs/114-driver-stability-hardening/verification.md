@@ -15,7 +15,7 @@ SC-004_value=pass — test_runtime_root_ignored_clean_status; .tmp/ ignore confi
 SC-005_status=pass
 SC-005_value=pass — test_attribution_envelope_run_field + test_watcher_reads_own_when_run_present + test_envelope_backward_compat_no_verdict_change (12 new tests, exit 0)
 SC-006_status=pass
-SC-006_value=pass — affected selection 9 failed names, all a strict subset of the frozen 107 baseline; zero new names (test-evidence/affected-failed-names.txt)
+SC-006_value=pass — affected selection 9 failed names, all a strict subset of the frozen 107 baseline (`.specify/specs/107-decision-governance/baseline-failed.txt`); zero new names (test-evidence/affected-failed-names.txt)
 SC-007_status=pass
 SC-007_value=pass — test_driver_contract_diff_zero; SKILL.md untouched (pointers only)
 

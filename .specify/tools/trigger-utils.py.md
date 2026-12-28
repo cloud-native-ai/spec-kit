@@ -3,7 +3,7 @@
 **Tool Name**: trigger-utils.py  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/python/trigger-utils.py  
-**Tool ID**: <TOOL:.specify/memory/tools/trigger-utils.py.md>  
+**Tool ID**: <TOOL:.specify/tools/trigger-utils.py.md>  
 **Aliases**: trigger-utils  
 **Status**: Draft  
 **Discovery Origin**: manual-entry  
@@ -33,8 +33,8 @@ Design boundaries that are **contractually enforced, not stylistic** — what th
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/trigger-utils.py.md>`
-- Canonical Path: `.specify/memory/tools/trigger-utils.py.md`
+- Canonical ID: `<TOOL:.specify/tools/trigger-utils.py.md>`
+- Canonical Path: `.specify/tools/trigger-utils.py.md`
 
 ## Invocation & I/O Contract
 
@@ -43,9 +43,9 @@ Design boundaries that are **contractually enforced, not stylistic** — what th
 - **Output Mode**: exactly one JSON object on stdout by default (`--format json`, `ensure_ascii=False`, indent 2); `--format text` renders a bounded human summary (≤ 60 lines) from the **same** envelope — the two formats never compute separately.
 - **Envelope (C-3)**: every response, in every action and on every exit path, carries exactly these nine camelCase top-level keys — `ok`, `action`, `workspaceRoot`, `generatedAt`, `errors[]`, `warnings[]`, `semanticJudgmentPending[]`, `notes[]`, `payload{}`. The four list keys are always arrays, never `null`. `ok` ⟺ exit 0 with empty `errors[]`, with **one contractual exception**: an `assess` that reports `ordering-violation` keeps `ok: true` at exit 0 (SC-012 — the turn still produced its telemetry; the violation is a reportable fact, not a failed call). The sibling of derive-utils' `semanticChecksPending` is deliberately named `semanticJudgmentPending` here. A parser-level usage error emits the envelope with `action: "unknown"` and `workspaceRoot: "."`, never bare argparse text.
 - **Closed code set (C-22)**: `errors[]` / `warnings[]` carry codes from the engine's pinned set — `ordering-violation`, `state-unreadable`, `threshold-below-floor`, `vocabulary-out-of-range`, `no-prior-assess`, `rule-not-found`, `proposal-not-found`, `identifier-malformed`, `seed-unreadable`, `telemetry-unwritable` (plus `input-error: <exc>` on an unhandled `OSError`). Owner: contract C-22 / the engine's `CODES` constant.
-- **State store**: `.specify/memory/trigger/` under the resolved workspace root.
+- **State store**: `.specify/trigger/` under the resolved workspace root.
   - `index.json` — **tracked** learning state (config, situations, rules, events, lastSuggestion, proposals, manualInvocations). Written atomically: `<path>.part` then `os.replace` (C-6 / V6.5), never half-written.
-  - `telemetry.jsonl` — **git-ignored** per-turn churn (V6.9): `init` appends `.specify/memory/trigger/telemetry.jsonl` to the workspace root's `.gitignore` when absent. Append-then-truncate keeps the window bound after every write (V4.3, default `telemetryWindow: 200`).
+  - `telemetry.jsonl` — **git-ignored** per-turn churn (V6.9): `init` appends `.specify/trigger/telemetry.jsonl` to the workspace root's `.gitignore` when absent. Append-then-truncate keeps the window bound after every write (V4.3, default `telemetryWindow: 200`).
   - Root resolution (C-7): explicit `--workspace` > engine self-location (fires only on a literal `.specify` component of the engine's own resolved path — the two-hats guard) > nearest `.specify` ancestor of CWD > CWD. A `--workspace` value resolving to a directory named `.specify` is lifted to its parent.
 - **Seed**: `proactive-trigger-seed.json`, sought at `<root>/.specify/templates/` then `<root>/templates/`, falling back to the engine repo's `templates/`. The seed owns the situation vocabulary instances and the initial rules (including every flow name and invocation); `init` is idempotent — a seed refresh updates `rationale`/`invocation` wording but **never reverts a user's tuning** (V2.3).
 - **Payload bounds (C-15)**: an `assess` payload rendered over 60 lines / 2000 chars is trimmed to its five identity keys with a note; snapshots and probe items are capped at 200 chars — artifact bodies never enter the store (V3.3).
@@ -107,7 +107,7 @@ The config key set is closed (E6): `enabled`, `threshold`, `telemetryWindow`, `p
 - MUST resolve the threshold through the chain explicit `--threshold` > env `SPECKIT_TRIGGER_THRESHOLD` > stored config > default 3, with floor 2 — isomorphic to `feedback-utils.py`'s chain (different env var name); an unusable environment value downgrades silently to the next level and never breaks a turn
 - MUST treat `tune` output as **proposals, not decisions**: adoption is a semantic judgment returned via `semanticJudgmentPending`, and only `tune-apply` with an explicit `--reason` ratifies and applies one — ratification and application are separately dated (SM-2), and for `add-rule`/`extend-vocabulary` the authoring of rule text and situation binding is handed back to the agent
 - MUST pass `--workspace` explicitly when invoking a copy of the engine on behalf of a project other than the one its CWD resolves in; self-location fires only on a literal `.specify` component of the engine's own resolved path (two-hats guard), and the fall-through order is `--workspace` > self-location > nearest `.specify` ancestor > CWD (C-7)
-- MUST NOT hand-edit `.specify/memory/trigger/index.json` or `telemetry.jsonl`: index writes are atomic (`.part` + `os.replace`), telemetry is append-then-truncate to the window, `rotate` is the telemetry-only maintenance path, and `init` is the idempotent seed reconciler (it preserves local tuning, V2.3)
+- MUST NOT hand-edit `.specify/trigger/index.json` or `telemetry.jsonl`: index writes are atomic (`.part` + `os.replace`), telemetry is append-then-truncate to the window, `rotate` is the telemetry-only maintenance path, and `init` is the idempotent seed reconciler (it preserves local tuning, V2.3)
 - MUST NOT expect artifact bodies anywhere in the store or output: without `--probe` no artifact file is opened at all (C-13), and probe items, snapshots and payloads are size-bounded (200-char items; 60-line/2000-char assess payload, trimmed with a note)
 - SHOULD read digests, not raw state: `status` for config/rule-state/telemetry digest with the budget verdict (C-23), `rules` for the full rule dump — never inject `index.json` into agent context (Summary-First)
 - SHOULD reuse this engine instead of writing ad-hoc trigger-state code (Principle XII): counting, promotion, suppression, tuning and rotation are all behind the closed eleven-action enumeration
@@ -132,11 +132,11 @@ Graded exit codes (C-5), mirroring the `derive-utils.py` paradigm:
 | Version Differences | Requires Python >= 3.8 per the project's `pyproject.toml`; `from __future__ import annotations` keeps the PEP 604 signatures 3.8-safe (house pattern); the declared floor is **unverified** |
 | Platform | linux (verified); standard library only (`argparse`, `datetime`, `json`, `os`, `re`, `subprocess`, `sys`, `pathlib`) — a third-party import is a contract failure (C-19); no OS-specific invocation known |
 | Architecture | x86_64 (verified); no architecture-specific behavior known |
-| Fallback | None — this is the only writer of `.specify/memory/trigger/`; do not hand-edit the store |
+| Fallback | None — this is the only writer of `.specify/trigger/`; do not hand-edit the store |
 | Preflight Check | `python3 scripts/python/trigger-utils.py --help` (exit 0) |
 
 **Status: Draft** — this record was authored against the landed source and one scratch round-trip, not against field invocation evidence. Promotion to Verified needs real agent-turn usage (and the declared Python floor exercised), not a re-read of this record; a `Draft` record does not satisfy the reuse gate and its `/speckit.tools` invocation is blocked by design (`.specify/shared/definitions/tool-definitions.md` § Edge Cases).
 
 ## Mirror
 
-Canonical `scripts/python/trigger-utils.py` is mirrored byte-identical to `.specify/scripts/python/trigger-utils.py` by `sync-mirrors.py` — the pair is **strict** (`("scripts", ".specify/scripts", True, set())`), so the engine acquired its mirror automatically and an orphan mirror file fails `--check`: source and mirror must land in the same batch. Never hand-edit the mirror. The engine tolerates being invoked from the mirror in place: self-location fires only on the literal `.specify` path component (C-7 two-hats guard). By contrast the data root it writes, `.specify/memory/trigger/`, is project runtime state, **not** a mirror pair — of which `index.json` stays tracked while `telemetry.jsonl` is git-ignored (V6.9).
+Canonical `scripts/python/trigger-utils.py` is mirrored byte-identical to `.specify/scripts/python/trigger-utils.py` by `sync-mirrors.py` — the pair is **strict** (`("scripts", ".specify/scripts", True, set())`), so the engine acquired its mirror automatically and an orphan mirror file fails `--check`: source and mirror must land in the same batch. Never hand-edit the mirror. The engine tolerates being invoked from the mirror in place: self-location fires only on the literal `.specify` path component (C-7 two-hats guard). By contrast the data root it writes, `.specify/trigger/`, is project runtime state, **not** a mirror pair — of which `index.json` stays tracked while `telemetry.jsonl` is git-ignored (V6.9).

@@ -18,7 +18,7 @@
 | E9 | Segment verdict | `git-delta-review.sh receipt` + the `blocking` presence count of the current record | inside E7, mirrored in E13 |
 | E10 | Gate verdict | `git-delta-review.sh report --summary --file` | E6, E13, feature detail entry |
 | E11 | Archived record | `git-delta-review.sh start` (rotation) | `<spec>/code-review-<YYYYMMDDTHHMMSSZ>.md` |
-| E12 | Feedback entry attribution | `feedback-utils.py` via each unit's wrap-up | `.specify/memory/feedback/` (existing store) |
+| E12 | Feedback entry attribution | `feedback-utils.py` via each unit's wrap-up | `.specify/feedback/` (existing store) |
 | E13 | Process-report code section | `review-sdd-process` (fills from E3) | `review.md` § 2.1 |
 
 ## E1 — Review run

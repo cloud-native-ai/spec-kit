@@ -6,13 +6,13 @@
 
 ## Summary
 
-Feature 068 把 `/speckit.feedback` 从「只回传框架摩擦条目」升级为「更通用的框架反馈通道」：客户项目打包时把 `.specify/memory/exec-quant` 全部可读记录作为一等载荷随包收回（全量包含、显式封顶、只读源存储），spec-kit 侧既有入站包路径把载荷解出到聚合层 `aggregated/`（按源项目归因、幂等去重），维护者可用显式汇总动作产出跨项目机器可读聚合视图。技术路线 = **扩展两个既有引擎，零新增命令**：打包腿与接收腿落在 `scripts/python/feedback-utils.py`（package 扩展 + 新动作 `ingest-exec-quant`），汇总腿落在 `scripts/python/exec-quant.py`（新动作 `aggregate`）；镜像经 `sync-mirrors.py` 同步，零手改。059 FR-011 仅打包腿修订（手动触发），零自动传输红线原样保留；全链路非阻塞、零网络、凭据零出现。
+Feature 068 把 `/speckit.feedback` 从「只回传框架摩擦条目」升级为「更通用的框架反馈通道」：客户项目打包时把 `.specify/exec-quant` 全部可读记录作为一等载荷随包收回（全量包含、显式封顶、只读源存储），spec-kit 侧既有入站包路径把载荷解出到聚合层 `aggregated/`（按源项目归因、幂等去重），维护者可用显式汇总动作产出跨项目机器可读聚合视图。技术路线 = **扩展两个既有引擎，零新增命令**：打包腿与接收腿落在 `scripts/python/feedback-utils.py`（package 扩展 + 新动作 `ingest-exec-quant`），汇总腿落在 `scripts/python/exec-quant.py`（新动作 `aggregate`）；镜像经 `sync-mirrors.py` 同步，零手改。059 FR-011 仅打包腿修订（手动触发），零自动传输红线原样保留；全链路非阻塞、零网络、凭据零出现。
 
 ## Technical Context
 
 **Language/Version**: Python ≥ 3.8（两引擎均为 stdlib-only 脚本：json / zipfile / hashlib / fcntl / argparse）
 **Primary Dependencies**: 无新增运行时依赖（pytest 为既有测试框架；引擎零第三方依赖）
-**Storage**: 文件存储——客户侧 exec-quant store（只读）；包内 `exec-quant/` 载荷目录；spec-kit 侧派生存储 `.specify/memory/exec-quant/aggregated/`（按条信封 + summaries，并发安全按条落盘）
+**Storage**: 文件存储——客户侧 exec-quant store（只读）；包内 `exec-quant/` 载荷目录；spec-kit 侧派生存储 `.specify/exec-quant/aggregated/`（按条信封 + summaries，并发安全按条落盘）
 **Testing**: pytest（markers: contract / integration）；red-first 取证 + 名字级基线比对（基线已冻结，见 Test Strategy）
 **Target Platform**: Linux / macOS（POSIX flock；无 fcntl 平台沿用引擎既有的文档化降级）
 **Project Type**: 框架源（scripts / skills / templates / shared / docs）+ 运行时镜像（`.specify/`，sync-mirrors 投影）
@@ -24,7 +24,7 @@ Feature 068 把 `/speckit.feedback` 从「只回传框架摩擦条目」升级�
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`；本运行无子代理派发工具，评分按 objective-analysis-gate §7 降级为直接有界复核——`scored: direct read, subagent unavailable`，见 Phase 0)：
+**Core Principles Compliance** (rendered from `.specify/constitution.md`；本运行无子代理派发工具，评分按 objective-analysis-gate §7 降级为直接有界复核——`scored: direct read, subagent unavailable`，见 Phase 0)：
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -84,7 +84,7 @@ tests/contract/                       # 新增 3 支契约测试（D11 命名）
 tests/unit/                           # 新增单元测试（identity/slug/payload 采集）
 tests/integration/                    # 新增端到端测试（package→ingest→aggregate）
 .specify/scripts/  .specify/skills/  .specify/shared/  # 运行时镜像（sync-mirrors 投影，禁手改）
-.specify/memory/exec-quant/aggregated/  # 运行时派生存储（接收/汇总产物；本仓按 records/ 惯例随 git 跟踪）
+.specify/exec-quant/aggregated/  # 运行时派生存储（接收/汇总产物；本仓按 records/ 惯例随 git 跟踪）
 ```
 
 **Structure Decision**: 不新增任何顶层目录；形状 = 「在既有双引擎（feedback-utils.py / exec-quant.py）的动作面各做一次加法，技能与文档面同步引用」，派生存储落在 059 已自有的 exec-quant store 内（`aggregated/` 与 `records/`、`scores/` 平行，A2 裁决）。唯一新的运行时目录是 `aggregated/`（store 内部，非仓库顶层）。

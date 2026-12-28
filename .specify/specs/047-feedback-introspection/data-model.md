@@ -6,11 +6,11 @@
 
 | 实体 | 载体 | 新建/扩展 |
 |------|------|-----------|
-| IntrospectionReport(自省报告) | `.specify/memory/feedback/introspection/<report-id>.md` | 新建 |
+| IntrospectionReport(自省报告) | `.specify/feedback/introspection/<report-id>.md` | 新建 |
 | Finding(问题/发现) | 报告正文内的结构区块 | 新建 |
 | RoutingDecision(分流决定) | Finding 的字段 | 新建(逻辑) |
-| FeedbackEntry(反馈条目) | `.specify/memory/feedback/<entry-id>.md` + `index.json` | 扩展(2 个可选字段) |
-| index.json(存储索引) | `.specify/memory/feedback/index.json` | 扩展(`introspections` 数组) |
+| FeedbackEntry(反馈条目) | `.specify/feedback/<entry-id>.md` + `index.json` | 扩展(2 个可选字段) |
+| index.json(存储索引) | `.specify/feedback/index.json` | 扩展(`introspections` 数组) |
 
 ## IntrospectionReport(自省报告)
 

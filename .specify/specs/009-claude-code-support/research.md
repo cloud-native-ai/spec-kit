@@ -9,8 +9,8 @@ This research reviews existing Spec Kit assistant integrations and project gover
 - `README.md`: Supported AI agents currently list GitHub Copilot, Qwen Code, opencode, and Qoder.
 - `docs/tutorials/installation.md`: Initialization examples currently expose `--ai copilot`, `--ai qwen`, `--ai opencode`, and `--ai qoder`.
 - `docs/tutorials/quickstart.md`: Describes Spec Kit slash-command workflow and contains Qoder maintenance guidance that can inform Claude Code maintenance guidance.
-- `.specify/memory/constitution.md`: Principle V currently approves only GitHub Copilot, Qwen Code, opencode, and Qoder.
-- `.specify/memory/features/020.md`: Qoder Support is the closest implementation pattern for adding a first-class assistant.
+- `.specify/constitution.md`: Principle V currently approves only GitHub Copilot, Qwen Code, opencode, and Qoder.
+- `.specify/features/020-qoder-support.md`: Qoder Support is the closest implementation pattern for adding a first-class assistant.
 - `src/specify_cli/__init__.py`: Contains `AGENT_CONFIG`, `generate_commands()`, initialization copy flow, assistant validation, and CLI help text.
 - `scripts/bash/generate-instructions.sh`: Generates canonical instructions and compatibility symlinks/files for multiple AI tools, including root-level `CLAUDE.md` but not full Claude Code custom command or ignore support.
 - `templates/commands/*.md`: Canonical Spec Kit workflow command templates to reuse for Claude Code custom command surfaces.

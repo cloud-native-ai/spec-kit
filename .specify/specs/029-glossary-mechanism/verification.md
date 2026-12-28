@@ -26,7 +26,7 @@ glossary_engine_actions=init,list,validate,detect-conflict,add,remove
 # -- Success Criteria evaluation --
 
 SC-001_status=pass
-SC-001_value=glossary created + valid on init (contract test_init_is_non_destructive_roundtrip; real .specify/memory/glossary.md created and `validate` passes)
+SC-001_value=glossary created + valid on init (contract test_init_is_non_destructive_roundtrip; real .specify/glossary.md created and `validate` passes)
 SC-001_note=Instruction-generation hook seeds the glossary from template if absent; empty-but-valid otherwise.
 
 SC-002_status=pass

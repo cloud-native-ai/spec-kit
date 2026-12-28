@@ -12,7 +12,7 @@ entity names the artifact that carries it; each rule names the contract clause t
 
 | Field | Meaning | Carrier |
 |-------|---------|---------|
-| `title` | `STR-001` verbatim — `Self-Explanatory Structure (不言自明)` | `templates/constitution-template.md`, `.specify/memory/constitution.md` |
+| `title` | `STR-001` verbatim — `Self-Explanatory Structure (不言自明)` | `templates/constitution-template.md`, `.specify/constitution.md` |
 | `numeral` | the next free numeral **on that surface** (template and live roster differ in size) | same |
 | `claim` | one sentence ending in a colon, between the heading and the first bullet | same |
 | `bullets` | 3–6 logical bullets, each carrying `MUST` / `MUST NOT` | same |
@@ -61,7 +61,7 @@ machine-regenerated copy, i.e. one of Constitution XIV's three legitimate duplic
 | `variants` | retired/synonym forms | `望文生义` (retired name only) |
 | `origin` | provenance | `auto` |
 | `status` | confirmation state | `proposed` |
-| `store` | the single glossary file | `.specify/memory/glossary.md` |
+| `store` | the single glossary file | `.specify/glossary.md` |
 
 ### E-6 — Contract guards
 
@@ -88,8 +88,8 @@ does not re-derive the owner's definitions (V-16).
 
 | Field | Meaning | Carrier |
 |-------|---------|---------|
-| `feature` | 082 | `.specify/memory/features.md`, `.specify/memory/features/082.md` |
-| `follow-up` | `OI-082-01` — wiring `/speckit.improve` to the optimization workflow | `.specify/memory/register.md` |
+| `feature` | 082 | `.specify/features.md`, `.specify/features/082-self-explanatory-integration.md` |
+| `follow-up` | `OI-082-01` — wiring `/speckit.improve` to the optimization workflow | `.specify/register.md` |
 | `stage evidence` | the E-3 `stage-status` row + baseline measurements | `test-evidence/` |
 
 ## Validation rules
@@ -108,7 +108,7 @@ contract clause that asserts it.
 | V-7 | The principle body contains none of the owner's section text (no verbatim copy of the definition) | C-20 |
 | V-8 | The principle block produces zero `BLOCKING_RE` hits | C-8 |
 | V-9 | The mandate list carries a `- **STR-001** — …` sub-entry with the truth-document anchor and the referenced-not-restated rule | C-5 |
-| V-10 | The live constitution contains the principle **and** its version advanced above the baseline `git show HEAD:.specify/memory/constitution.md` reading, with a Sync Impact Report naming the new principle in the head window | C-9 |
+| V-10 | The live constitution contains the principle **and** its version advanced above the baseline `git show HEAD:.specify/constitution.md` reading, with a Sync Impact Report naming the new principle in the head window | C-9 |
 | V-11 | The instructions template carries a top-level `## STR-001` section whose body contains `STR-004` | C-11 |
 | V-12 | The section's body is at most two summary sentences plus the pointer; it contains none of the owner's section bodies | C-20, C-21 |
 | V-13 | The generator, run on a fixture whose live file already carries custom sections, injects the missing section and leaves every existing section byte-identical | C-13 |

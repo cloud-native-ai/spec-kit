@@ -4,7 +4,7 @@
 
 ## 文件位置与命名
 
-- **C-1**: 报告文件 MUST 位于 `<workspace>/.specify/memory/feedback/introspection/` 子目录,文件名 `<report-id>.md`;`report-id` 形如 `introspection-<YYYYmmddTHHMMSSZ>`(与条目/包同一时间戳风格,冲突时追加 `-N` 序号)。
+- **C-1**: 报告文件 MUST 位于 `<workspace>/.specify/feedback/introspection/` 子目录,文件名 `<report-id>.md`;`report-id` 形如 `introspection-<YYYYmmddTHHMMSSZ>`(与条目/包同一时间戳风格,冲突时追加 `-N` 序号)。
 - **C-2**: 报告 MUST NOT 位于 feedback 存储根目录(`reindex` 对根目录 `*.md` glob 重建条目索引,报告落根会被误当条目)。
 - **C-3**: 报告为 UTF-8 Markdown,结构 = YAML frontmatter + 固定章节正文;`yaml.safe_dump` 写出时 MUST `allow_unicode=True`(中文不转义)。
 

@@ -37,32 +37,32 @@ post_change_new_tests=86
 # -- Evidence records (bind every `pass` claim to an archived file) --
 
 sample_id=SC-001
-evidence_path=.specify/specs/074a-authorized-routing/notes/green-t016.txt
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/green-t016.txt
 evidence_sha256=55ef7a5d717555667b21b38c91efec90cd4d61102ce5c2f78c39d86da3f0ef6d
 verdict=pass
 
 sample_id=SC-002
-evidence_path=.specify/specs/074a-authorized-routing/notes/golden-rows.txt
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/golden-rows.txt
 evidence_sha256=cc05b8724b4c98a0ba69ba23754ca00eb5a1ea0fe18f96307fef651f0deeadea
 verdict=pass
 
 sample_id=SC-003
-evidence_path=.specify/specs/074a-authorized-routing/notes/green-t016-demo.txt
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/green-t016-demo.txt
 evidence_sha256=97116fab2652ad597d7ee3bb2091f62678885045611b40f32e856f3d3f5a8727
 verdict=pass
 
 sample_id=SC-004
-evidence_path=.specify/specs/074a-authorized-routing/notes/green-t025.txt
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/green-t025.txt
 evidence_sha256=f81df8d28ff70014adaa5f2bbc57f7030d12bf1b6338897851584ddbb6fbb96e
 verdict=pass
 
 sample_id=SC-005
-evidence_path=.specify/specs/074a-authorized-routing/notes/quickstart-run.md
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/quickstart-run.md
 evidence_sha256=ddc4445c5b3b57b06dcf6cca4f4d808e2f22a4ba5a823dde28c57ba010166c40
 verdict=pass
 
 sample_id=SC-006
-evidence_path=.specify/specs/074a-authorized-routing/notes/green-t021.txt
+evidence_path=.specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/notes/green-t021.txt
 evidence_sha256=02a2451a06897d8b5f0609b37e588f2f9acc5d7a0a683f4e38b880868090fb31
 verdict=pass
 
@@ -85,7 +85,7 @@ SC-004_value=17 governance cases green; targeted non-regression set 191 passed w
 SC-004_note=Four dispatch forms decided (authorized / blocked-before-dispatch / stage-executor refusal / SDD-within-SDD refusal) plus the virtual-mode refusal; the three pre-existing anti-nesting assertions keep their verdict on every non-authorized path.
 
 SC-005_status=pass
-SC-005_value=command and skill name sets identical to the T001 commit; `.specify/state/` and `.specify/memory/` `comm -13` both empty; 34 added paths, none a registry / ledger / queue / ownership manifest / state spine
+SC-005_value=command and skill name sets identical to the T001 commit; `.specify/state/` and `.specify/` `comm -13` both empty; 34 added paths, none a registry / ledger / queue / ownership manifest / state spine
 SC-005_note=Line-registry reuse proven by mtime ordering (no entry written by this stage) and by two green contract cases; nested-run records resolve to the existing line entry and this loop's existing state spine.
 
 SC-006_status=pass
@@ -137,8 +137,8 @@ one T032 was written against.
 ### GATE-1 — task-file structure
 
 ```console
-$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/074a-authorized-routing/tasks.md
-PASS: .specify/specs/074a-authorized-routing/tasks.md — 0 error(s), 0 warning(s)
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md
+PASS: .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md — 0 error(s), 0 warning(s)
 RC=0
 ```
 
@@ -168,8 +168,8 @@ RC=0
 2. `feature-ref.md:60` → `tests/contract/test_nested_run_report.py`. That test belongs to 074b together
    with the report section it pins (recorded decision D-3). Absent by design.
 3. `checklists/requirements.md:62` → `feedback/20261028T160637Z-speckit-requirements.md`. The bundle
-   **does** exist, at `.specify/memory/feedback/20261028T160637Z-speckit-requirements.md`; the checklist
-   cites `.specify/memory/`-relative paths throughout (the same line cites `session/…` and
+   **does** exist, at `.specify/feedback/20261028T160637Z-speckit-requirements.md`; the checklist
+   cites `.specify/`-relative paths throughout (the same line cites `session/…` and
    `exec-quant/records/…` the same way), so this is a resolution-convention artefact rather than a
    missing artifact. The checklist is a dated record from an earlier stage; its citations are left
    byte-identical rather than rewritten in this stage.
@@ -178,8 +178,8 @@ RC=0
 
 ```console
 $ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks \
-    --requirements .specify/specs/074a-authorized-routing/requirements.md \
-    --tasks .specify/specs/074a-authorized-routing/tasks.md
+    --requirements .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/requirements.md \
+    --tasks .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md
 {"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 20, "task_count": 32,
  "fr_ceiling": 30, "task_ceiling": 40}, "reasons": [], "checked_at": "2026-10-29T03:55:13Z"}
 RC=0
@@ -218,11 +218,11 @@ last row is still open it reports 1, and that is what it returned on the first l
 the number is not read as a pre-close measurement:
 
 ```console
-$ grep -cE '^- \[[ >]\]' .specify/specs/074a-authorized-routing/tasks.md   # before closing T032
+$ grep -cE '^- \[[ >]\]' .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md   # before closing T032
 1
-$ grep -cE '^- \[[ >]\]' .specify/specs/074a-authorized-routing/tasks.md   # after closing T032
+$ grep -cE '^- \[[ >]\]' .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/tasks.md   # after closing T032
 0
-$ grep -cE '^- \*\*SC-00[1-6]\*\*' .specify/specs/074a-authorized-routing/verification.md
+$ grep -cE '^- \*\*SC-00[1-6]\*\*' .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing/verification.md
 6
 ```
 

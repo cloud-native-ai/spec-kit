@@ -14,7 +14,7 @@ anchor_slug: 086-efficient-test-execution
 territory:
   write:
     - .specify/specs/086-efficient-test-execution/**
-    - .specify/memory/**
+    - .specify/**
     - .specify/instructions.md
     - scripts/**
     - skills/**

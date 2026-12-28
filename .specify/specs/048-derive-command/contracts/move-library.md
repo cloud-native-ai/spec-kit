@@ -82,7 +82,7 @@
 ## 7. 版本控制与布局登记
 
 - C-32 库 MUST 被 git **跟踪**:`.gitignore` MUST NOT 新增任何命中 `.specify/derive/` 的条目(根级或嵌套)。契约测试 MUST 断言 `git check-ignore -v .specify/derive/moves.md` 与 `.specify/derive/<slug>/derive.md` 均返回非 0(即不被忽略)。
-- C-33 **与 `.specify/memory/sanitize/` 的对照**(该目录在 `.gitignore` 第 70 行被忽略)是判据本身:findings 台账被忽略,因为确定性检查器在每次 `collect` 时**重新推导**它,丢失可零成本重建;算子**不可重新推导** —— 它来自 agent 对某个来源论证方式的阅读,丢失即永久丢失累积的推理资本(FR-016 / 概念锚 §Move Library「Tracked, never ignored」)。故二者判据相反,且 MUST 各自保持:任何把 `moves.md` 归入「可再生缓存」的改动都是概念错误,不只是配置错误。
+- C-33 **与 `.specify/sanitize/` 的对照**(该目录在 `.gitignore` 第 70 行被忽略)是判据本身:findings 台账被忽略,因为确定性检查器在每次 `collect` 时**重新推导**它,丢失可零成本重建;算子**不可重新推导** —— 它来自 agent 对某个来源论证方式的阅读,丢失即永久丢失累积的推理资本(FR-016 / 概念锚 §Move Library「Tracked, never ignored」)。故二者判据相反,且 MUST 各自保持:任何把 `moves.md` 归入「可再生缓存」的改动都是概念错误,不只是配置错误。
 - C-34 `superseded` 行随库一并跟踪,MUST NOT 以「清理历史」为由从版本库中移除;需要理解某算子为何被放弃时,该行与其锚点是唯一证据。
 - C-35 `.specify/derive/` MUST 在框架布局图 `shared/definitions/framework-map.md` 的表中登记一行(FR-038),沿用该表三列形态(`What` | `Where` | `Notes`),Notes 只写「什么住在这里」不写「怎么用」:`Derivation store` | `.specify/derive/` | `moves.md`(项目级算子库,引擎独写)+ `<topic-slug>/derive.md`(一个主题一份推导档案);概念定义指向 `shared/definitions/derivation-definitions.md`。
 - C-36 `.specify/derive/` MUST NOT 出现在 `sync-mirrors.py` 的 `MIRROR_PAIRS` 中:它是**项目运行时数据根**(与 `.specify/goal/`、`.specify/specs/` 同类),不是框架分发面的镜像目标;把它登记为镜像会让 `specify init` 的加法 copytree 把一份示例库推进每个下游项目。

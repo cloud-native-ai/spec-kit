@@ -22,7 +22,7 @@
 |---|---|---|
 | 014 One Source of Truth | 拥有「唯一 owner + 指针不复制」的引用纪律；不拥有双语形态的任何规则（方向、形态、覆盖面、豁免） | 原则前序，不是归属 |
 | 018 Grounded Naming | 拥有命名来源顺序（用户 > 项目惯例 > 同类兄弟）；不拥有术语的双语呈现规则 | 命名来源 ≠ 双语形态；无关归属 |
-| Glossary / `.specify/memory/glossary.md` 机制 | 拥有术语的 Canonical/Variants 登记面；不拥有「定义处何时必须双语」的写作约定 | 是本约定的**消费方**（FR-005 以词汇表为准），不是归属 |
+| Glossary / `.specify/glossary.md` 机制 | 拥有术语的 Canonical/Variants 登记面；不拥有「定义处何时必须双语」的写作约定 | 是本约定的**消费方**（FR-005 以词汇表为准），不是归属 |
 | instructions 生成机制（008 / `/speckit.instructions`） | 拥有 ambient 小节的分发载体（`templates/instructions-template.md` → `generate-instructions.sh` → `.specify/instructions.md`）；不拥有双语规则本体 | 载体 ≠ 归属；本特性对其做「摘要 + 指针」扩展（FR-011） |
 | 069 执行/表达分类与文档型门禁 | 拥有特性线类别判据；本线按其判据自声明为 `expression`（理由见 § Assumptions A2） | 类别判据的引用方，不是归属 |
 
@@ -82,7 +82,7 @@ M-1/M-2 为行长匹配聚合数（同一行多次出现会重复计数），作
 
 ### User Story 2 - 词汇表维护者登记新术语时，Canonical 直接采用双语形态 (Priority: P1)
 
-维护 `.specify/memory/glossary.md` 的人新增或修订条目时，Canonical 列按 A5 采用 `中文(English)` 双语形态（纯英文专名豁免），其他文档的中文侧用词以该 Canonical 为准。
+维护 `.specify/glossary.md` 的人新增或修订条目时，Canonical 列按 A5 采用 `中文(English)` 双语形态（纯英文专名豁免），其他文档的中文侧用词以该 Canonical 为准。
 
 **Why this priority**：词汇表是 132/161 已双语化的最大定义面（M-7），也是 FR-005 一致性的判定基准；不把词汇表纳入约定，跨文档一致性没有锚点。
 
@@ -145,7 +145,7 @@ M-1/M-2 为行长匹配聚合数（同一行多次出现会重复计数），作
 - **FR-002**: 约束对象限定为「定义处」：核心概念（名词）与关键流程（动词/流程名）**被定义**的位置——owner 文档的定义行、词汇表条目、概念/流程的首次定义、章节标题中的概念名。每一次提及不要求双语；owner 文档 MUST 给出「定义处」的可判定信号清单（排版特征），供 FR-009 检查器与人工核验共用。
 - **FR-003**: 方向规则：文档主语言为中文 → 形态为 [[STR-002]]；文档主语言为英文 → 形态为 [[STR-003]]；括号内一律为另一语言，同一文档以文档主语言决定括号语言。主语言混合文档的判定信号与保守缺省由 owner 文档规定（Edge Cases 首条）。
 - **FR-004**: 豁免面为封闭集：代码标识符、路径、命令字面量、API 名、YAML/JSON 键、第三方专名；公认缩写（如 SDD）在首次双语定义后可单语使用。豁免面清单的唯一 owner 是 FR-001 的 owner 文档，本 FR 不复述其扩充规则。
-- **FR-005**: 一致性规则：同一概念在不同文档中的中英双语形态 MUST 一致；中文侧用词以项目词汇表（`.specify/memory/glossary.md`）Canonical 为准，不一致处以词汇表为准并登记变体（A8）。词汇表 Canonical 的双语化形态按 Assumptions A5 执行。
+- **FR-005**: 一致性规则：同一概念在不同文档中的中英双语形态 MUST 一致；中文侧用词以项目词汇表（`.specify/glossary.md`）Canonical 为准，不一致处以词汇表为准并登记变体（A8）。词汇表 Canonical 的双语化形态按 Assumptions A5 执行。
 - **FR-006**: 迁移边界：约定只约束**新写内容与 owner 文档的维护**；既有 dated records、已完成规格、历史记录不做追溯重写。存量不合规形态（现状锚点 M-1/M-2）记为已知差异，随各文档下次自然修订时收敛。
 
 #### B. 覆盖面（哪些定义面必须双语）
@@ -169,8 +169,8 @@ M-1/M-2 为行长匹配聚合数（同一行多次出现会重复计数），作
 - **FR-014**: 与 One Source of Truth（宪法 XIV）对齐：双语规则只有 FR-001 一处 owner；ambient 只有摘要 + 指针；漂移守卫由本特性的契约测试或检查器承担（plan 阶段落具体形式）。
 - **FR-015**: Scope Discipline（宪法 IX）：不新增运行时、服务、后台进程；交付物限于 owner 文档、ambient 小节、检查器脚本及其测试、 Feature 登记。
 - **FR-016**: 迁移执行边界：不做一次性大规模重写；存量差异清单化（由 FR-009 检查器的扫描输出派生）但不批量改写；每个文档在其下次自然修订时按 owner 约定收敛。
-- **FR-017**: Feature 登记：Feature 079 在 `.specify/memory/features.md` 登记行、`.specify/memory/features/079.md` 详情随本阶段落盘；登记遵守 `shared/workflow/feature-integration.md` 的索引纪律（手维护，头与行同改）。
-- **FR-018**: ID 登记：本特性产出的 durable identifier（契约条款号、决策记录号等）在首次 coin 时登记 `.specify/memory/register.md`。
+- **FR-017**: Feature 登记：Feature 079 在 `.specify/features.md` 登记行、`.specify/features/079-bilingual-expression.md` 详情随本阶段落盘；登记遵守 `shared/workflow/feature-integration.md` 的索引纪律（手维护，头与行同改）。
+- **FR-018**: ID 登记：本特性产出的 durable identifier（契约条款号、决策记录号等）在首次 coin 时登记 `.specify/register.md`。
 
 ### 显式排除项（Out of Scope）
 

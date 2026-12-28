@@ -80,12 +80,12 @@ clauses, all `md-bold-closed`), `pre-analyze-check.py --stage plan`, `account-cl
 `sync-mirrors.py --check` / `regen-command-copies.py --check` (baseline measured clean), `flow-class-check.py`
 (no new flow unit), and the 191-case targeted suite — evidence in `test-evidence/`.
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.15.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.15.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every design decision cites an FR or a recorded ruling: the owner document (row 1 of the delivery surface) is created *because* FR-014 requires one owner, and each of `research.md` R1–R14 names the FR it serves (direct read, subagent unavailable) |
-| II | Feature-Centric Development | ✅ Pass | Feature 074 is bound and registered; this stage advances `Draft → Planned` and records key changes in `.specify/memory/features/074.md`; no feature is created, merged, or split (direct read, subagent unavailable) |
+| II | Feature-Centric Development | ✅ Pass | Feature 074 is bound and registered; this stage advances `Draft → Planned` and records key changes in `.specify/features/074-goal-team-sdd-unification.md`; no feature is created, merged, or split (direct read, subagent unavailable) |
 | III | Intent-Driven Development | ✅ Pass | The spec's five user stories fix the what/why; `research.md` records the rejected alternative behind every structural choice (second engine, second skill, preset addition, gold table duplication) (direct read, subagent unavailable) |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | Six new behavior groups with named pinning tests, red-first by plan; the pre-change case sets are frozen as node-id sets before any edit (C-61/C-62); the fixture proves the authorized/unauthorized split the framework's own repo cannot reach (direct read, subagent unavailable) |
 | V | AI Agent Integration Standards | ✅ Pass | No agent roster, provider, or config-key change. The new metadata key is tool-neutral by construction (`renders_to_tools = False`), so no host's field mapping changes; `test_tool_mapping.py` (in the 191-case baseline) keeps every rendering key mapped (direct read, subagent unavailable) |

@@ -11,7 +11,7 @@
 ## 存储布局
 
 ```text
-.specify/memory/trigger/
+.specify/trigger/
 ├── index.json          # git 跟踪 — 配置 + 规则集 + 晋升聚合态 + 调优提议(每会话变数次)
 └── telemetry.jsonl     # git 忽略 — 每回合遥测,一行一 JSON 对象(每回合变一次,有保留窗口、可轮转)
 
@@ -148,7 +148,7 @@ E2 的内嵌对象,表达规则的自动执行资格。
 
 | Field | Type | 说明 |
 |---|---|---|
-| `store` | string | 恒 `.specify/memory/trigger/`(自描述,承 `feedback-utils.py` index 范式) |
+| `store` | string | 恒 `.specify/trigger/`(自描述,承 `feedback-utils.py` index 范式) |
 | `schemaVersion` | int | 不兼容即降级为"只建议"并从零重学(FR-013),MUST NOT 中断会话 |
 | `updated` | string | ISO-8601 UTC |
 | `config` | object | `{ enabled: bool, threshold: int, telemetryWindow: int, probeBudgetPct: int, minSample: int }` — 默认依次为 `true / 3 / 200 / 20 / 5` |
@@ -166,7 +166,7 @@ E2 的内嵌对象,表达规则的自动执行资格。
 - V6.5 写入一律原子:`index.json.part` + `os.replace`(承 `derive-utils.py:500–506`、`sanitize-utils.py:138–142`;**不**照 `feedback-utils.py:save_index` 的非原子写)。
 - V6.6 `probeBudgetPct` 默认 20,即 SC-011 的比率上限;`--action tune` 在报告中回显实测比率与该上限的对比。
 - V6.7 **会话级重复抑制(FR-008 的机制,不只是散文)**:`assess` 在解析出 `situationId` 与命中 `ruleId` 后,与该 `sessionId` 的 `lastSuggestion` 比对;两者均未变 → 返回 `payload.suppressed=true`、`suggestion=null`、遥测记 `suggested=false` / `visibleOutput=false`。`situationId` 或 `ruleId` 任一变化 → 正常产出建议并更新 `lastSuggestion`。故"状态未变不重复产出"由**情境身份的稳定性**定义,而非由回合计数定义。
-- V6.9 **遥测忽略条目由引擎自维护**:`init` 与首次 `assess` MUST 确保项目忽略机制(如 `.gitignore`)含 `.specify/memory/trigger/telemetry.jsonl` 条目;`index.json` MUST NOT 被忽略(它承载需跨 clone 存活的用户调优)。该义务由 `tasks.md` T022 交付,此前无任何 V 规则或契约条款钉住(analyze N-22)。
+- V6.9 **遥测忽略条目由引擎自维护**:`init` 与首次 `assess` MUST 确保项目忽略机制(如 `.gitignore`)含 `.specify/trigger/telemetry.jsonl` 条目;`index.json` MUST NOT 被忽略(它承载需跨 clone 存活的用户调优)。该义务由 `tasks.md` T022 交付,此前无任何 V 规则或契约条款钉住(analyze N-22)。
 - V6.8 `lastSuggestion` 按 `sessionId` 键控且**只保留每会话最近一条**;会话切换(新 `--session`)即视为状态可能已变,首回合不抑制。`reset --all` 与 `config --enabled false→true` MUST 清空全部 `lastSuggestion`(否则复位后首回合仍被抑制,用户看不到复位效果)。
 
 ---
@@ -208,7 +208,7 @@ E2 的内嵌对象,表达规则的自动执行资格。
 |---|---|---|---|---|---|---|
 | s01 | requirements-unclear | needs-clarification | `/speckit.clarify` | reversible | handoffs | `templates/commands/requirements.md` `## Handoffs`(「If spec has `[NEEDS CLARIFICATION]` or `Related Feature: Need clarification` → `/speckit.clarify`」) |
 | s02 | requirements-draft | no-plan | `/speckit.plan` | reversible | handoffs | `templates/commands/requirements.md` `## Handoffs`(「Otherwise → `/speckit.plan`」) |
-| s03 | no-spec | feature-index-absent | `/speckit.feature` | reversible | handoffs | `templates/commands/requirements.md` `## Handoffs`(「recommended whenever `.specify/memory/features.md` is absent or still a placeholder」) |
+| s03 | no-spec | feature-index-absent | `/speckit.feature` | reversible | handoffs | `templates/commands/requirements.md` `## Handoffs`(「recommended whenever `.specify/features.md` is absent or still a placeholder」) |
 | s04 | planned | no-tasks | `/speckit.tasks` | reversible | handoffs | `templates/commands/clarify.md` `## Handoffs`(「Mode B → `/speckit.tasks`」) |
 | s05 | tasks-ready | open-tasks, checklist-absent | `/speckit.checklist` | reversible | handoffs | `templates/commands/tasks.md` `## Handoffs`(**改指**:原引 `checklist.md` 不成立——命令不会 handoff 给自己) |
 | s06 | tasks-ready | open-tasks | `/speckit.implement` | **destructive** | handoffs | `templates/commands/checklist.md` `## Handoffs`(「Once satisfied → `/speckit.implement`」) |

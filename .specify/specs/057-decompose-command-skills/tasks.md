@@ -2,7 +2,7 @@
 
 **Requirement ID**: 057
 **Requirement Key**: 057-decompose-command-skills
-**Related Feature**: 057 命令技能化分解补全(from .specify/memory/features.md)
+**Related Feature**: 057 命令技能化分解补全(from .specify/features.md)
 **Input**: Design documents from `.specify/specs/057-decompose-command-skills/`(plan.md、requirements.md、data-model.md、contracts/run-skills-wiring.md + contracts/run-team-parity.md、quickstart.md、feature-ref.md)
 **Prerequisites**: plan.md(required)、requirements.md(required)、research.md(无——内联于 plan Phase 0)、data-model.md、contracts/
 

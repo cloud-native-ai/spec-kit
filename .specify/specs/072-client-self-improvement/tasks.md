@@ -23,7 +23,7 @@
 - DoD-6: plan 约束激活期间，任何 plan 属主制品（plan.md / requirements.md / research.md / data-model.md / contracts/* / quickstart.md / feature-ref.md）不得重写；确需修订时先行声明 `PLAN-EDIT: <path> — <reason>；分类=minor|substantive`，substantive 必须停止并回传异常行，不得就地修平。
 - DoD-7: 不 push、不 force、不手改运行时投影；不新增 `/speckit.*` 命令、引擎、存储、台账、评分、标识族、依赖、网络调用或常驻进程；零自动传输。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 
@@ -155,7 +155,7 @@
 
 **Purpose**: 五个测试组共用的模拟客户项目夹具；没有它，客户侧行为无法在框架仓自测走到的另一分支上被执行（FR-029 点名这是最易被"全绿自测"欺骗处）。
 
-- [X] T003 新建 `tests/fixtures/client_project.py`：`make_client_project(tmp_path)` 返回临时 git 仓 + 最小安装 `.specify/` 运行时（既有引擎可按绝对路径调用、探针定义就位、`.specify/memory/feedback/` 存储目录存在），根级无 `templates`/`skills`/`shared`/`scripts`/`src/specify_cli` 五框架源目录；`make_framework_hat_twin(tmp_path)` 五目录齐备；两个工厂都暴露帽子判定入口，帽子谓词双向可证。Test anchor: 夹具两头分别得出 client / framework 帽判定（probe 注册表在夹具内可用、外部探针计数为零）；evidence: `tests/fixtures/client_project.py` + T009/T025 的引用。
+- [X] T003 新建 `tests/fixtures/client_project.py`：`make_client_project(tmp_path)` 返回临时 git 仓 + 最小安装 `.specify/` 运行时（既有引擎可按绝对路径调用、探针定义就位、`.specify/feedback/` 存储目录存在），根级无 `templates`/`skills`/`shared`/`scripts`/`src/specify_cli` 五框架源目录；`make_framework_hat_twin(tmp_path)` 五目录齐备；两个工厂都暴露帽子判定入口，帽子谓词双向可证。Test anchor: 夹具两头分别得出 client / framework 帽判定（probe 注册表在夹具内可用、外部探针计数为零）；evidence: `tests/fixtures/client_project.py` + T009/T025 的引用。
 
 **Checkpoint**: 夹具就绪——T004/T009/T013/T016/T020 全部依赖它，US1–US6 的实现才能开始。
 
@@ -279,7 +279,7 @@
 
 - [X] T027 [P] [blockedBy: T007,T011,T014,T017,T018,T021] 镜像收尾：`python3 scripts/python/sync-mirrors.py --write` 后 `--check`，判词 = 相对 T001 测量无**新增**漂移（loop-playbook.md 既录除外）；`python3 scripts/python/regen-command-copies.py --write` 后 `--check` 报告 OK；确认探针注册面未被触碰（否则先 compile → regen → sync 并把偏离记为异常）。 Test anchor: 两条 check 输出留档 `test-evidence/`；evidence: `test-evidence/` 实现期镜像输出。
 - [X] T028 [blockedBy: T025] 在客户夹具内实跑 quickstart S3–S8，把真实输出（含拆卸步骤）贴入 `.specify/specs/072-client-self-improvement/notes/quickstart-run.md`（固定落点）；**不**改写 plan 属主的 `quickstart.md`——若实现期认定必须更新其"未实现"豁免措辞，先行声明 `PLAN-EDIT: .specify/specs/072-client-self-improvement/quickstart.md — <reason>；分类=minor`，substantive 一律停止回传。 Test anchor: notes/quickstart-run.md 六场Scenario输出齐备；evidence: `notes/quickstart-run.md`。
-- [X] T029 [blockedBy: T026,T027,T028] 更新 `.specify/memory/features/072.md`（实现运行留痕；状态保持 `Planned` 直到 implement 零 `[ ]` 为止，不得提前推进）并复核 `.specify/memory/features.md` 072 行无需变更（本阶段未发现新特性、无行失效）。 Test anchor: 详情 Latest Review 增实现期记录、登记表 Total Features 不变；evidence: `.specify/memory/features/072.md`。
+- [X] T029 [blockedBy: T026,T027,T028] 更新 `.specify/features/072-client-self-improvement.md`（实现运行留痕；状态保持 `Planned` 直到 implement 零 `[ ]` 为止，不得提前推进）并复核 `.specify/features.md` 072 行无需变更（本阶段未发现新特性、无行失效）。 Test anchor: 详情 Latest Review 增实现期记录、登记表 Total Features 不变；evidence: `.specify/features/072-client-self-improvement.md`。
 
 **Checkpoint**: 全部行 `[X]`、DoD 可翻绿、实现期证据各就其槽。
 

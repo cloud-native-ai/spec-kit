@@ -14,8 +14,8 @@ territory:
     - tests/**                      # F3 端态回归测试 + 相关用例修订
     - docs/**                       # 迁移方案收敛(notes → 升级节要点稿)与发布相关文档
     - .specify/teams/post-refactor-mechanism-integrity/**   # 团队自身 run 信息
-    - .specify/memory/feedback/**   # 反馈条目
-    - .specify/memory/register.md   # 编号登记追加(指针行)
+    - .specify/feedback/**   # 反馈条目
+    - .specify/register.md   # 编号登记追加(指针行)
     - .specify/skills/**            # 仅由 sync-mirrors.py 再生成写入;MUST NOT 手改
     - .qoder/commands/**, .claude/commands/**, .github/prompts/**, .opencode/command/**   # 仅由 regen-command-copies.py 写入
   read:
@@ -31,7 +31,7 @@ territory:
     - .qoder/skills/**             # 与 .specify/skills 的同源符号链接面
     - .github/skills               # 符号链接
     - AGENTS.md, CLAUDE.md, QODER.md, .github/copilot-instructions.md   # 兼容符号链接,经 /speckit.instructions 再生
-    - .specify/memory/feedback/probe-map.md   # 派生物:由 feedback-utils.py --action map 重建,禁手编
+    - .specify/feedback/probe-map.md   # 派生物:由 feedback-utils.py --action map 重建,禁手编
   non_path:
     - { type: dispatch-modality, target: 阶段内独立单元以 **native** 并发派发(一响应块多调用);framework-engineer / skill-verifier 两席均已驻宿主注册面;supervisor 由编排会话承担(virtual,不发任务给自身)。virtual 仅作宿主不可用时的降级并须披露 }
     - { type: write-authority, target: 业务路径(src/tests/docs)由 Worker 在 territory 内直写;定义类文件(team.md / agent 定义)由 Worker 产出工作区补丁、MUST 由唯一 Meta supervisor 落 canonical;SKILL.md 类文件本团队不涉(除非另行裁定) }

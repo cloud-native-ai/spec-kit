@@ -123,7 +123,7 @@
   - 缺口：验收标准与已记录的设计口径冲突；plan 已在文字上重新解释 SC，但未显式记录该重新解释。
   - 建议处置：裁定类/纠正类——把 SC-012 的镜像子句改为“本特性触碰的镜像对零 drift；相对冻结基线零 NEW drift”，或在规格中记录全局既有漂移的显式例外；不得静默按 plan 的窄口径执行而宣称满足 SC-012。
 - [x] CHK038 - Do the six Shared Strings resolve to their declaring rows and verbatim values, and is the Related Feature binding traceable to the registry without creating a new Feature? [Traceability, Req §Shared Strings; Related Feature]
-  - 判定依据：PASS — Shared Strings 表 6 行；`[[STR-001]]`…`[[STR-006]]` 的引用计数为 2/2/2/1/1/6，全部可解析；Related Feature 绑定 058，`features.md` 的 058 行为 `Implemented`，未新建 Feature（requirements.md:9-12/281-288；机器计数；`.specify/memory/features.md:66`）。
+  - 判定依据：PASS — Shared Strings 表 6 行；`[[STR-001]]`…`[[STR-006]]` 的引用计数为 2/2/2/1/1/6，全部可解析；Related Feature 绑定 058，`features.md` 的 058 行为 `Implemented`，未新建 Feature（requirements.md:9-12/281-288；机器计数；`.specify/features.md:66`）。
 - [x] CHK039 - Do the explicit exclusions cover the obvious scope creep (large-feature fast lane, default fast lane, skipping analyze/review, auto-push/merge, new services/dependencies/APIs, budget overrun) and does the evidence plan distinguish automated tests, recorded trace, and driver-owned closure without overclaiming? [Coverage, Req §Out of Scope; SC Measurement Sources; plan Complexity Tracking]
   - 判定依据：PASS — Out of Scope 9 条覆盖上述范围蔓延；Measurement Sources 逐 SC 给出证据来源；plan Complexity Tracking 把 LLM 编排序列标为录制 trace、确定性组件标为自动测试；tasks DoD-8 禁止把录制 trace 冒充自动测试；feature-ref SC 表逐条标注证据类别（requirements.md:225-235/266-277；plan.md:163-165；tasks.md:26；feature-ref.md:57-71）。
 

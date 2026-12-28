@@ -62,4 +62,4 @@
 
 ## 词汇表义务（FR-019，本契约的伴随更新面）
 
-- `.specify/memory/glossary.md`：新增 Probe（伞形）/ Handler / HandlerBinding 三术语（origin=auto, status=proposed）；改写 Probe Class / Probe Object / Feedback Probe / 「埋点」消歧条目。无镜像对（finding ②：memory/ 不在 MIRROR_PAIRS），host-side 编辑。
+- `.specify/glossary.md`：新增 Probe（伞形）/ Handler / HandlerBinding 三术语（origin=auto, status=proposed）；改写 Probe Class / Probe Object / Feedback Probe / 「埋点」消歧条目。无镜像对（finding ②：memory/ 不在 MIRROR_PAIRS），host-side 编辑。

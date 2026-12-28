@@ -3,7 +3,7 @@
 **Tool Name**: refresh-tools.sh  
 **Tool Type**: `project-script`  
 **Source Identifier**: scripts/bash/refresh-tools.sh  
-**Tool ID**: <TOOL:.specify/memory/tools/refresh-tools.sh.md>  
+**Tool ID**: <TOOL:.specify/tools/refresh-tools.sh.md>  
 **Aliases**: refresh-tools  
 **Status**: Verified  
 **Discovery Origin**: manual-entry  
@@ -18,12 +18,12 @@
 
 ## Description
 
-Discovers the helper tools available to this workspace across three sources (system binaries, shell functions, project scripts) and emits a unified JSON inventory. This is the discovery engine behind `/speckit.tools`; it populates the inventory at `.specify/memory/tools.md` and is **not** a definition-record writer.
+Discovers the helper tools available to this workspace across three sources (system binaries, shell functions, project scripts) and emits a unified JSON inventory. This is the discovery engine behind `/speckit.tools`; it populates the inventory at `.specify/tools.md` and is **not** a definition-record writer.
 
 ## Resource ID
 
-- Canonical ID: `<TOOL:.specify/memory/tools/refresh-tools.sh.md>`
-- Canonical Path: `.specify/memory/tools/refresh-tools.sh.md`
+- Canonical ID: `<TOOL:.specify/tools/refresh-tools.sh.md>`
+- Canonical Path: `.specify/tools/refresh-tools.sh.md`
 
 ## Invocation & I/O Contract
 
@@ -86,7 +86,7 @@ At least one source flag must be supplied; `--format markdown` is explicitly rej
 
 - MUST be run from the repository root directory
 - MUST be invoked with at least one source flag (`--system` / `--shell` / `--project`)
-- MUST NOT be used to write or edit tool definition records under `.specify/memory/tools/`
+- MUST NOT be used to write or edit tool definition records under `.specify/tools/`
 - MUST NOT be passed `--format markdown` — that form is rejected by design
 - SHOULD be paired with `--json` when the output is consumed programmatically
 - SHOULD be treated as a discovery snapshot only; the user confirms every field before a record reaches `Verified`

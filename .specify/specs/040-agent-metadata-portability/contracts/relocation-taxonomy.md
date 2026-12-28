@@ -42,4 +42,4 @@
 
 ## T-6 术语表锚定
 
-交付时 `.specify/memory/glossary.md` MUST 含:Meta Agent(目录级)、Worker Agent(模板级)、以及"原 Agent"为"元 Agent"语音易混淆的更正条目;写入遵循术语表协议(用户确认后写)。
+交付时 `.specify/glossary.md` MUST 含:Meta Agent(目录级)、Worker Agent(模板级)、以及"原 Agent"为"元 Agent"语音易混淆的更正条目;写入遵循术语表协议(用户确认后写)。

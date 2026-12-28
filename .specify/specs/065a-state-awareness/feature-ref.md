@@ -3,7 +3,7 @@
 **Bound Feature**: **Feature 065** — SDD 循环中断感知与状态恢复（Loop Interruption Awareness & Recovery）
 **Slice**: `065a-state-awareness`（Feature 065 的第一个切片）
 **Requirements**: [`requirements.md`](./requirements.md) · **Plan**: [`plan.md`](./plan.md)
-**Feature Registry**: `.specify/memory/features.md`（ID 065）· **Feature Detail**: `.specify/memory/features/065.md`
+**Feature Registry**: `.specify/features.md`（ID 065）· **Feature Detail**: `.specify/features/065-loop-interruption-recovery.md`
 
 ## 1. 绑定关系
 
@@ -57,8 +57,8 @@
 
 ## 6. 注册表变更（本阶段唯一允许的注册表改动）
 
-- `.specify/memory/features.md`：Feature 065 行 `Status: Draft → Planned`；`Last Updated` 追加本切片 plan 的事实与产物指针。
-- `.specify/memory/features/065.md`：`Status: Planned`；`Last Updated`；Latest Review 追加 065a plan 摘要；Related Specifications 增加切片规格与 plan 指针。
+- `.specify/features.md`：Feature 065 行 `Status: Draft → Planned`；`Last Updated` 追加本切片 plan 的事实与产物指针。
+- `.specify/features/065-loop-interruption-recovery.md`：`Status: Planned`；`Last Updated`；Latest Review 追加 065a plan 摘要；Related Specifications 增加切片规格与 plan 指针。
 - `Total Features` 不变（本次不新增 Feature 行）。
 
 **状态推进说明**：切片 `requirements.md` §Related Feature 已按 2026-10-21 analyze 修复改写为「不新建 Feature ID、不新增注册行；Draft→Planned 的状态推进由 plan 阶段按 Feature Integration 拥有」。本阶段据此执行 Draft→Planned，不新建 Feature ID、不新增注册行；requirements 与该推进现已一致（另见 `plan.md` §Disclosed Deviations）。

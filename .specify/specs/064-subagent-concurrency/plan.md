@@ -31,7 +31,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md` v1.13.0, in heading order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md` v1.13.0, in heading order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -46,7 +46,7 @@
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | 无 daemon/外部服务；新引擎只做原子状态读写与查询，不做调度/派发——所有编排仍是驱动提示词（并发决策由会话按合同表决）；R1 否决 SQLite/全局锁/项目内 registry |
 | X | Documentation Naming & Location Conventions | ✅ Pass | CLI schema owner 使用 `references/cli/index.md`（索引型文件按 X 的路径语义命名；X 的保留名阻断严格范围只覆盖项目根与 `docs/`，此处为命名一致性选择）；docs 路径语义化；未新增保留名 |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 本特性经 SDD 流程开发；编辑框架源 `skills/external/**` 后经 `sync-mirrors.py` 投影；两顶帽子已声明（`research.md` R12） |
-| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 `sync-mirrors.py` 的 Tool 记录（`.specify/memory/tools/sync-mirrors.py.md`）；`.specify/memory/tools/` 无 registry/watcher 能力记录，故按预期编写新引擎（Tool 复用门槛已查） |
+| XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 `sync-mirrors.py` 的 Tool 记录（`.specify/tools/sync-mirrors.py.md`）；`.specify/tools/` 无 registry/watcher 能力记录，故按预期编写新引擎（Tool 复用门槛已查） |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Controlled Execution（归属/隔离）、Change Validation（独立校验/证据）、Reliable Delivery（预算/集成队列）、Learning Capture（CLI 档案/反馈）四个维度；无新评分系统 |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 058 判定表/退出码引用 `watch-model.md` §3 与代码；061 矩阵只引用路径；063 吞吐保留其 owner；064 只拥有 Registry/信封/档案/生命周期；probe 行单点登记 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | 入口澄清问题模板给出候选的 line/project/branch/stage/state；U5/收尾报告沿用四要素并含路径指针 |

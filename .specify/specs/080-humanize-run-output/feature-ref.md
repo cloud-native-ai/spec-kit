@@ -12,8 +12,8 @@
 | 事实 | 值 | 来源 |
 |------|-----|------|
 | Feature ID | 062 | requirements § Related Feature |
-| Feature 详情 | `.specify/memory/features/062.md` | requirements FR-029 |
-| Feature 索引行 | `.specify/memory/features.md` 062 行 | requirements FR-029 |
+| Feature 详情 | `.specify/features/062-humanize-command.md` | requirements FR-029 |
+| Feature 索引行 | `.specify/features.md` 062 行 | requirements FR-029 |
 | 首个规格 | `.specify/specs/062-humanize-command/requirements.md` | 062 详情 `## Related Specifications/Requirements` |
 | 本规格 | `.specify/specs/080-humanize-run-output/requirements.md` | requirements 头 |
 | 绑定裁决 | clarify 2026-10-30（改名/描述更新，状态不回退） | requirements § Clarifications |

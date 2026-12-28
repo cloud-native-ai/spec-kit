@@ -141,7 +141,7 @@ root, never against the current working directory.
 
 **(a) 7 stale audit-fixture registry paths** — the tracked fixture
 `tests/fixtures/acceptance-hardening/audit-history/` stores its registry at
-`.specify/memory/features.md`, while the engine's audit mode reads `<root>/.specify/features.md`; the
+`.specify/features.md`, while the engine's audit mode reads `<root>/.specify/features.md`; the
 fixture predates the registry-path move and fails repo-wide.
 
 **(b) 9 host-dependent loop-state start-token fixtures** — the fixtures write `start=424242` while on

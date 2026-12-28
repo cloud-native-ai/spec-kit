@@ -50,7 +50,7 @@ addition only):
 
 4. **An efficiency dimension on the same surfaces** — the status line and the digest say not only
    *what* is running but *how long each step took*, read from the exec-quant store
-   (`.specify/memory/exec-quant/`), whose writer stays the existing exec-quant engine (FR-023,
+   (`.specify/exec-quant/`), whose writer stays the existing exec-quant engine (FR-023,
    FR-024, FR-025). A step is the `(unit_id, unit_type)` identity the record carries.
 5. **A dedicated measurement-reading command** — `/speckit.measure` analyses and summarises that
    store: per-unit elapsed time, token and call counts, distributions and baselines, for one
@@ -492,7 +492,7 @@ output, and that the store's files are unchanged after the run.
   not rendered in that render's existing omitted summary — never per-step, so two statements of one
   render never disagree.
 - **FR-024**: The efficiency dimension MUST be read **only** from the exec-quant store at
-  `.specify/memory/exec-quant/`, through the engine that owns it
+  `.specify/exec-quant/`, through the engine that owns it
   (`scripts/python/exec-quant.py`: its record directory, its legacy-stream compatibility path and
   its record schema declaration `shared/declarations/facts/quant-record-schema.yaml`). This feature
   MUST treat that store as **read-only** and MUST NOT create, migrate, rewrite, compact or delete a
@@ -658,7 +658,7 @@ output, and that the store's files are unchanged after the run.
 - **SC-009**: The full chain runs end to end on the dogfood line: a real multi-minute run reports on cadence, a supervised subordinate flow is reported by its master, a mid-run digest request is answered, and the guard returns a verdict on the line's own artifacts. **Path**: supporting
 - **SC-010**: The feature's changed-file set introduces no scheduler, timer service, daemon, new runtime dependency, new persistent store, new console channel, new registry, new state spine or new ledger. **Path**: supporting
 - **SC-011**: A status line and a digest rendered over the same fixture store each carry one efficiency element per step — the emitting step for the line, the digest's bounded step set for the digest — within the existing entry bound, and each element's unit is the record's `(unit_id, unit_type)` step identity rather than a listing row; a step whose record says `not_evaluated` renders the explicit not-evaluated marker and neither `0` nor an omission; an absent or empty store renders the explicit "no measurements" state with the rest of the line and digest unchanged; a step the surface names with no record at all still carries the not-evaluated marker rather than losing the element, and when the token/invocation quantities cannot fit the bound they are withdrawn from every step on that render together. **Path**: final
-- **SC-012**: Reading the exec-quant store for the efficiency dimension and for the measure report leaves it byte-identical — every file under `.specify/memory/exec-quant/` compares equal before and after both reads, including the legacy stream files, and no new path is created anywhere under it by either read. **Path**: final
+- **SC-012**: Reading the exec-quant store for the efficiency dimension and for the measure report leaves it byte-identical — every file under `.specify/exec-quant/` compares equal before and after both reads, including the legacy stream files, and no new path is created anywhere under it by either read. **Path**: final
 - **SC-013**: `/speckit.measure` over a fixture store of three units (several records each, plus one unreadable record and one legacy-format record) reports per unit the record count and the elapsed/token/invocation figures with their provenance, states the window and selection actually used, and reports the excluded-record counts by reason class; on an empty or absent store it reports "no measurements" and exits with the declared nothing-to-analyse status distinct from both success and error; two adjacent windows over one fixture store partition it — each record counted in exactly one of them — and a unit the store holds under two types is reported as two rows, not one. **Path**: final
 - **SC-014**: Two `/speckit.measure` runs over an unchanged store with the same window and selection produce byte-identical output, the command exits with only statuses from its declared closed set, and its changed-file set adds no process spawn, network call, written file or scheduled process — the additions are one command template, one stdlib-only script, the regenerated per-tool command copies and their tests. **Path**: supporting
 
@@ -675,7 +675,7 @@ output, and that the store's files are unchanged after the run.
 - **SC-009 Source**: The dogfood run record, the captured cadence lines, the master's subordinate report and the digest output, plus the guard's payload.
 - **SC-010 Source**: The changed-file set from `base..head` and a scan for new process-spawn, scheduler and store-creation sites.
 - **SC-011 Source**: One status-line render and one digest render over the same fixture store (measured, `not_evaluated`, absent-store, and step-with-no-record cases); their captured output plus the fixture store's record paths and the `(unit_id, unit_type)` identity of each rendered step, stored verbatim in `test-evidence/`.
-- **SC-012 Source**: A per-file digest of `.specify/memory/exec-quant/` taken before and after both reads, plus a directory listing of it taken after; the two digests and the listing stored verbatim.
+- **SC-012 Source**: A per-file digest of `.specify/exec-quant/` taken before and after both reads, plus a directory listing of it taken after; the two digests and the listing stored verbatim.
 - **SC-013 Source**: One command run over the fixture store with its full output, its exit status, the hand-computed expectation table and the per-reason exclusion counts; plus one run over an empty store with its exit status.
 - **SC-014 Source**: Two consecutive runs' captured outputs compared with a byte-level diff, the command's declared exit-status table, and the changed-file set from `base..head` with the process-spawn / network / write scan.
 
@@ -693,7 +693,7 @@ output, and that the store's files are unchanged after the run.
 | Token efficiency, summary-first consumption | `shared/guidelines/token-efficiency.md` | The status line and the digest are summary projections; no raw-log injection is introduced |
 | User-facing comprehension of every emitted line | `shared/guidelines/user-facing-comprehension.md` | The emitted lines are a governed surface; the discipline applies unchanged |
 | Exec-quant record schema: version, closed vocabularies, the eleven config fields, per-action argument manifest | `shared/declarations/facts/quant-record-schema.yaml#/statement`, read by `scripts/python/exec-quant.py` | The efficiency dimension and the measure report read records this declaration shapes; they restate no field name, enum or version, and a schema change is that owner's business (FR-025 admits the extension only there) |
-| Exec-quant store layout and write path: `.specify/memory/exec-quant/`, per-record files under `records/`, the legacy stream, `scores/`, `aggregated/` | `scripts/python/exec-quant.py` (`storage_dir` / `records_dir` / `scores_dir`) and the retention lane that consumes it (`scripts/python/record-retention.py`) | Read-only consumption for both new capabilities. The feature adds no subdirectory, no cache, no second format, no migration; the store's `aggregated/` layer stays feedback's channel and is not repurposed here |
+| Exec-quant store layout and write path: `.specify/exec-quant/`, per-record files under `records/`, the legacy stream, `scores/`, `aggregated/` | `scripts/python/exec-quant.py` (`storage_dir` / `records_dir` / `scores_dir`) and the retention lane that consumes it (`scripts/python/record-retention.py`) | Read-only consumption for both new capabilities. The feature adds no subdirectory, no cache, no second format, no migration; the store's `aggregated/` layer stays feedback's channel and is not repurposed here |
 | Record reading and record ordering: the per-record directory plus the legacy stream, their de-duplication by record identity, and the "latest record" resolution | `scripts/python/exec-quant.py` — its read path (`load_store` and the reader it composes) is the one reading, and its existing `list-records` action is the one entry already exposed over it | Both new capabilities read **through** that path by import, in-process; neither re-parses the format, re-implements the ordering nor shells out to the engine's command line. The measure entry is a second **projection** over the same reader, not a second reader (FR-028) |
 | Record retention, receipt-gated deletion, grace | `scripts/python/record-retention.py` and `shared/declarations/facts/memory-retention-thresholds.yaml#/statement` | Not touched: `/speckit.measure` presents figures over whatever records the store still holds and states its window; it retires nothing and offers no "delete these records" action |
 | "Measured, not impressed" — a quantity with no source reports itself as not evaluated | `shared/guidelines/single-run-evidence.md` § Run Determination and the exec-quant record's provenance discipline | The efficiency element and the measurement report carry the record's provenance verbatim; neither fills a missing quantity with `0`, an average or a guess |
@@ -778,7 +778,7 @@ output, and that the store's files are unchanged after the run.
   reporter is a dispatch like any other, so a reporter that stops growing is judged stalled by that
   same signal.
 - **A16 — the efficiency store is exec-quant, and the feature is its reader**: the user named
-  `.specify/memory/exec-quant` directly, so no store choice is open. Its **schema** is owned by
+  `.specify/exec-quant` directly, so no store choice is open. Its **schema** is owned by
   `shared/declarations/facts/quant-record-schema.yaml#/statement` and its **layout and write path**
   by `scripts/python/exec-quant.py` (`storage_dir` / `records_dir` / `scores_dir`); this feature
   reads through that engine and restates neither. One consequence is accepted explicitly: the
@@ -871,7 +871,7 @@ output, and that the store's files are unchanged after the run.
 - Renaming or re-specifying the reporter seat's host tool surface; the reporter is a Template in the
   existing template layer and renders through the existing agent rendering path.
 - **A second measurement store, record format, cache file or derived database** for the efficiency
-  dimension or the measure report; both read `.specify/memory/exec-quant/` through its owning engine
+  dimension or the measure report; both read `.specify/exec-quant/` through its owning engine
   and write nothing.
 - **A second recorder or timer**: populating elapsed time is the exec-quant engine's existing
   collection path; this feature adds no instrumentation of its own and no per-step timing hook.
@@ -953,7 +953,7 @@ with five closed questions; the reasoning is recorded because the user was not a
 The user's revision input is two sentences; where they leave a choice open it was adjudicated in this
 stage rather than deferred, and the adjudication is recorded here because the user was not asked:
 
-- Q: Whose store is `.specify/memory/exec-quant/`, and may this feature extend it? → A: The user
+- Q: Whose store is `.specify/exec-quant/`, and may this feature extend it? → A: The user
   named the path, so the store is fixed. Its schema and write path stay with
   `shared/declarations/facts/quant-record-schema.yaml#/statement` and
   `scripts/python/exec-quant.py`; this feature is a **reader** (A16, FR-024). An extension needed to
@@ -1056,7 +1056,7 @@ FR-001…FR-022 / SC-001…SC-010 are untouched.
   or digest still comes from the surface's own state source. The ordinary degraded case is therefore
   not "a listing row with no record" but "a step whose quantity the record leaves `not_evaluated` or
   for which no record was collected", which renders the explicit not-evaluated marker rather than
-  dropping the element. Evidence: the records under `.specify/memory/exec-quant/records/` carry
+  dropping the element. Evidence: the records under `.specify/exec-quant/records/` carry
   `unit_id` / `unit_type` / `collected_at` per record and are keyed by step, so a step is directly
   resolvable and needs no join to a listing. Dependants corrected with it: the User Story 5 narrative
   and its acceptance scenario 4, the listed-unit Edge Case, FR-023 (now names the step as the unit),

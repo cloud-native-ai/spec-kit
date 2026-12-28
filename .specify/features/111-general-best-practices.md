@@ -24,7 +24,7 @@ Ported from the closed ai-harness `087-general-best-practices` capability as add
 
 ## Implementation Notes
 
-- Tasks T001–T019 closed; implement P1/P2 serial write units; GATE-1…GATE-8 green; containment 0 violations; full-suite zero NEW failed names.
+- Tasks T001–T020 closed (including T007A); implement P1/P2 serial write units; GATE-1…GATE-8 green; containment 0 violations; full-suite zero NEW failed names.
 - Analyze: round 1 CRITICAL/HIGH repaired (AR1-01/02/03); round 2 open set C 0 / H 0 / M 4 / L 6 deferred.
 - Registry row added by driver repair after the implement closure because the stage did not register the feature; reconcile with master's rows at U6.
 

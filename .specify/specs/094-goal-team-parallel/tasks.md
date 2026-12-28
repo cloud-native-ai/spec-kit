@@ -40,7 +40,7 @@
 - DoD-7: **every `final`-path criterion has a `pass` reading and a smoke record** — the path roster is owned by the `**Path**:` markers in `requirements.md` (SC-001 is `supporting` under ruling R2; SC-009, SC-010, SC-011 are `supporting`); this row does not restate the roster. `verification.md` emits one `SC-NNN_status=` line per criterion (the only form `closure-acceptance-check.py` reads). Check: GATE-5.
 - DoD-8: every ruling this stage made is disclosed in § Notes — the threshold value, the package boundaries, the alias removal point, the disposal rows whose fact survives — never folded silently into green.
 
-**DoD Status**: pass (2026-11-09 closure — all eight items met on the attribution-based comparison surface; decision record `notes/closure-gate-decision.md`, readings `notes/repairwave.md`)
+**DoD Status**: green (2026-11-09 closure — all eight items met on the attribution-based comparison surface; decision record `notes/closure-gate-decision.md`, readings `notes/repairwave.md`)
 
 ## Completion Gate
 

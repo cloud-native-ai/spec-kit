@@ -17,7 +17,7 @@
 - **承载位置**: owner 文档 § 定义处与可判定信号（信号清单的唯一登记处）
 - **属性**: 所在文档主语言（zh/en）、可判定信号（S1…S4，封闭集）、所属覆盖定义面（E1 封闭集成员）
 - **可判定信号（plan 预设计，owner 文档成文时落字）**:
-  - S1 词汇表条目行：`.specify/memory/glossary.md` 中表体行（`| Canonical | …` 表内）
+  - S1 词汇表条目行：`.specify/glossary.md` 中表体行（`| Canonical | …` 表内）
   - S2 覆盖定义面文档的章节标题行（概念/流程名在标题中被定义）
   - S3 加粗引导定义行：prose 中 `**<词条>**` 紧接 `（`/`(`/`—`/`:` 的行
   - S4 文档主语言声明行（owner 文档登记的每文档主语言判定信号；无声明时按正文 CJK/拉丁字母占比的保守缺省）
@@ -26,7 +26,7 @@
 
 ## E3 术语条目（Glossary Entry）
 
-- **承载位置**: `.specify/memory/glossary.md`（本仓运行时词汇表；协议 owner 为 `shared/workflow/glossary.md`）
+- **承载位置**: `.specify/glossary.md`（本仓运行时词汇表；协议 owner 为 `shared/workflow/glossary.md`）
 - **属性**: Canonical（A5 双语形态 `中文(English)`）、Variants（收集中文侧易混写）、Origin/Status（协议字段）
 - **与约定的关系**: FR-005 跨文档一致性的唯一判定基准；本特性 MUST NOT 改动词汇表引擎（`glossary-utils.py`）行为，只复用其读取模式
 - **校验规则**: 新增/修订条目的 Canonical 采用双语形态（纯英文专名豁免，FR-004）；双语条目数是 dated record（M-7 = 132/161），引用时带 as-of

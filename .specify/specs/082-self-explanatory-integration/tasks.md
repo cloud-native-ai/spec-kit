@@ -22,7 +22,7 @@
 - DoD-6: glossary 登记 `STR-003`（`origin=auto` / `status=proposed`）,退役名只作变体
 - DoD-7: 本特性未触碰任何 plan-owned 制品（`plan.md` / `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md`）,也未接线 `/speckit.improve`（`OI-082-01`）
 
-**DoD Status**: done
+**DoD Status**: green
 
 ## Completion Gate
 
@@ -59,7 +59,7 @@
 **Purpose**: 冻结阶段基线,并把本阶段要产出的运行期证据落点建好。本特性没有需要初始化的项目骨架(仓库已是框架源),故 Setup 只承担「先量后改」的前提复位。
 
 - [X] T001 [P] 在 `.specify/specs/082-self-explanatory-integration/notes/` 建目录并冻结运行期证据落点(red-first-evidence / quickstart-run / pre-change-measurements 三个空占位不预写内容),该目录是后续证据行的固定落点 [green: contracts/mirror-distribution.contract.md#C-23]
-- [X] T002 [P] 重取改动前基线并写入 `.specify/specs/082-self-explanatory-integration/notes/pre-change-measurements.md`: `wc -c .specify/instructions.md`(实测 32739)、`grep -n '^INSTRUCTIONS_BUDGET_BYTES=' scripts/bash/generate-instructions.sh`(实测 `38:INSTRUCTIONS_BUDGET_BYTES=32768`)、`grep -cE '^### [IVXLC0-9]+\. ' templates/constitution-template.md .specify/memory/constitution.md`(实测 17 / 18)、live 宪章版本行与 `python3 scripts/python/scan-confirmation-gates.py --json` 的 `total`(实测 27),每条附命令、输出与 2026-11-05 日期
+- [X] T002 [P] 重取改动前基线并写入 `.specify/specs/082-self-explanatory-integration/notes/pre-change-measurements.md`: `wc -c .specify/instructions.md`(实测 32739)、`grep -n '^INSTRUCTIONS_BUDGET_BYTES=' scripts/bash/generate-instructions.sh`(实测 `38:INSTRUCTIONS_BUDGET_BYTES=32768`)、`grep -cE '^### [IVXLC0-9]+\. ' templates/constitution-template.md .specify/constitution.md`(实测 17 / 18)、live 宪章版本行与 `python3 scripts/python/scan-confirmation-gates.py --json` 的 `total`(实测 27),每条附命令、输出与 2026-11-05 日期
 - [X] T003 冻结条款覆盖基线: `python3 scripts/python/account-clause-coverage.py .specify/specs/082-self-explanatory-integration --freeze > .specify/specs/082-self-explanatory-integration/coverage-baseline.txt` [green: contracts/constitution-double-landing.contract.md#C-9]
 
 **Checkpoint**: 基线已冻结;后续任一「改动前/改动后」断言都可对照本阶段的三份记录。
@@ -103,7 +103,7 @@
 - [X] T014 [US1] [blockedBy: T013] 同步镜像 `python3 scripts/python/sync-mirrors.py --write --only templates --only skills`(或全量 `--write` 后复查),使 `.specify/templates/constitution-template.md` 与 `.specify/skills/internal/manage-constitution/SKILL.md` 与本阶段源文件逐字节一致;本行不提交,提交在 T039 [green: contracts/mirror-distribution.contract.md#C-24]
 - [X] T015 [US1] [blockedBy: T014] 运行 US1 守卫的 US1 子集确认转绿: `python3 -m pytest tests/contract/test_self_explanatory_constitution.py -q -k 'not c21'`（C-21 的 instructions 小节要到 T022 才存在；该条的红/绿配对归 T024/T051，不在本行的 US1 子集里）；把该次输出与 T006 的红旗记录成对写入 `notes/red-first-evidence.md`
 - [X] T016 [US1] [blockedBy: T015] 扩展既有守卫 `tests/contract/test_constitution_double_landing.py`:把 `Self-Explanatory Structure (不言自明)` 追加为 `DOUBLE_LANDING_WATCHLIST` 的最后一项,并把 `TEMPLATE_COUNT` 17→18、`LIVE_COUNT` 18→19、`COMMAND_COUNT` 10→11 各 +1,每条注记同步写上改动来源;保持「数值不参与标题匹配」的既有形态 [blockedBy: T011,T013] [green: contracts/constitution-double-landing.contract.md#C-9]
-- [X] T017 [US1] [blockedBy: T016] live 宪章落点:按 `skills/internal/manage-constitution/SKILL.md` 的模板引导路径在 `.specify/memory/constitution.md` 的下一个可用编号处新增同一原则(从**模板**取标题与正文,编号取 live 自身)、把 `**Version**:` 按 MINOR 推进,并在文件顶部前置 Sync Impact Report(HTML 注释、写明版本箭头、点名本次新增原则、记录必含清单条目数与确认门控 total 不变) [green: contracts/constitution-double-landing.contract.md#C-4]
+- [X] T017 [US1] [blockedBy: T016] live 宪章落点:按 `skills/internal/manage-constitution/SKILL.md` 的模板引导路径在 `.specify/constitution.md` 的下一个可用编号处新增同一原则(从**模板**取标题与正文,编号取 live 自身)、把 `**Version**:` 按 MINOR 推进,并在文件顶部前置 Sync Impact Report(HTML 注释、写明版本箭头、点名本次新增原则、记录必含清单条目数与确认门控 total 不变) [green: contracts/constitution-double-landing.contract.md#C-4]
 - [X] T018 [US1] [blockedBy: T017] 变异腿 M-1/M-2:在 `mktemp -d` 副本上分别删除模板原则块与必含清单子条目,断言 C-3/C-7 的对应成员判定转 `False`、并断言真实文件未被触碰(输出写入 `notes/red-first-evidence.md`) [green: contracts/constitution-double-landing.contract.md#C-1]
 
 **Checkpoint**: US1 可独立验收——三表面同标题、live 版本已推进、两条变异腿都能红。
@@ -191,10 +191,10 @@
 
 **Purpose**: 三故事合流后的整体核对:名称一致、镜像总表、成本与结构、以及 Feature 索引。
 
-- [X] T047 [P] 名称一致性终检: `grep -cF 'Self-Explanatory Structure (不言自明)' templates/constitution-template.md templates/instructions-template.md .specify/memory/constitution.md .specify/instructions.md` 逐文件各 ≥ 1,且 `grep -cF '.specify/shared/definitions/self-explanatory-definitions.md'` 在每个客户端面向输出 ≥ 1;输出写入 `notes/quickstart-run.md`
+- [X] T047 [P] 名称一致性终检: `grep -cF 'Self-Explanatory Structure (不言自明)' templates/constitution-template.md templates/instructions-template.md .specify/constitution.md .specify/instructions.md` 逐文件各 ≥ 1,且 `grep -cF '.specify/shared/definitions/self-explanatory-definitions.md'` 在每个客户端面向输出 ≥ 1;输出写入 `notes/quickstart-run.md`
 - [X] T048 [blockedBy: T014,T026,T031] 镜像总表核对: 逐行对照 plan.md § Mirror Obligations 的十行,`python3 scripts/python/sync-mirrors.py --check` 退出 0;`python3 scripts/python/regen-command-copies.py --check` 打印 `OK: all per-tool command copies match the source templates.`(本特性未改 `templates/commands/`,这条是未变面断言)
 - [X] T049 [blockedBy: T012,T024] 成本与结构终检: `bash scripts/bash/generate-instructions.sh` 的 `BUDGET` 行为 `within`,并把「旧值 → 新值 / 本次实测尺寸 / 理由」三件套写进同一提交的提交说明(plan T-001、C-18);`python3 scripts/python/scan-confirmation-gates.py --json` 的 `total` 仍为 27(与 T002 基线相同)→ 本特性零新增门控命中
-- [X] T050 [blockedBy: T047] Feature 索引同步: `.specify/memory/features/082.md` § Latest Review 追加 tasks 阶段条目(行数统计、`validate-tasks.py` 结论、条款认领数),`.specify/memory/features.md` 的 082 行状态**保持 `Planned`**(`Implemented` 属 `/speckit.implement`)
+- [X] T050 [blockedBy: T047] Feature 索引同步: `.specify/features/082-self-explanatory-integration.md` § Latest Review 追加 tasks 阶段条目(行数统计、`validate-tasks.py` 结论、条款认领数),`.specify/features.md` 的 082 行状态**保持 `Planned`**(`Implemented` 属 `/speckit.implement`)
 - [X] T051 [blockedBy: T006] 红旗取证收尾: 把 T006 的红、T015/T024/T031/T043 的绿成对整理进 `notes/red-first-evidence.md`,每条含命令、真实输出与退出码;缺任一配对即视为该守卫未被证明有效
 - [X] T052 结构校验终检: `python3 .specify/scripts/python/validate-tasks.py .specify/specs/082-self-explanatory-integration/tasks.md` 退出 0;并跑 § Completion Gate 的 GATE-1…GATE-4 四条检查,把四条命令与输出写入 `notes/quickstart-run.md`
 
@@ -268,7 +268,7 @@ python3 -m pytest tests/contract/test_self_explanatory_constitution.py -q   # �
 # 再落三个表面的制品:
 #   1) templates/constitution-template.md 新增原则
 #   2) skills/internal/manage-constitution/SKILL.md 新增必含子条目
-#   3) .specify/memory/constitution.md 经模板引导路径新增 + 版本推进 + Sync Impact Report
+#   3) .specify/constitution.md 经模板引导路径新增 + 版本推进 + Sync Impact Report
 ```
 
 ## Implementation Strategy

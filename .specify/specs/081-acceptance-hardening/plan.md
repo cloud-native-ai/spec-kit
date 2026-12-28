@@ -32,7 +32,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Core Principles Compliance** (rendered from `.specify/memory/constitution.md`, 18 principles in file order):
+**Core Principles Compliance** (rendered from `.specify/constitution.md`, 18 principles in file order):
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
@@ -228,7 +228,7 @@ Owner of this table's shape, its `Disposition` domain (`resolved | inherited | n
 
 **Row grammar (one syntax, owned by `requirements.md` FR-011)**: `Source row` = `<feature-id>:<row-locator>`, no whitespace, `<row-locator>` ∈ `SC-\d{3}_status` / `deferred_tasks` / `deferred:<slug>`; it is the **join key** between the rows extracted from the dependencies and the dispositions below. `Carrier` = `task:<T-ID>+test:<repo-relative test path>` (conjunctive) or `gate:<GATE-ID>`; `Carrier slice` = `this-slice` or a later slice id, and a later slice reads as **`inherited-later`** (legal while Feature 081 is `Blocked` and the slice is in § D10's table — disclosed, neither blocking nor resolved). The extraction set is the closed three-source set: `## Deferred` rows, `blocked`/`deferred`/**`partial`** status rows, non-empty `deferred_tasks=` — `partial` is in it because the five rows actually found below are `partial` and nothing else; excluding it would make this table's extraction empty and the fourth finding unreachable.
 
-**Extraction readings (the closed three sources, measured — two of them yield zero rows, and a zero-row source is a reading, not a disposition)**: `071` detail `## Deferred` → 0 rows, because the section does not exist anywhere in the registry (`grep -rln '^## Deferred' .specify/memory/features/` zero hits) — recorded as **IB-001**; `071` `deferred_tasks=` → empty (line 96) — recorded as **IB-002**; `077` `deferred_tasks=` → empty (line 107), `tasks.md` zero `[~]` rows — recorded as **IB-005**; `071` / `077` `verification.md` status rows in `blocked`/`deferred`/**`partial`** → **five** rows, all `partial` (071 lines 66, 86; 077 lines 77, 89, 101) — these five are the only disposition rows and they are IB-003 · IB-004 · IB-006 · IB-007 · IB-008 below. A source that yields zero rows MUST be recorded as such here and MUST NOT be given an invented locator: a disposition row for a row that does not exist would poison the join key the fourth finding rides on.
+**Extraction readings (the closed three sources, measured — two of them yield zero rows, and a zero-row source is a reading, not a disposition)**: `071` detail `## Deferred` → 0 rows, because the section does not exist anywhere in the registry (`grep -rln '^## Deferred' .specify/features/` zero hits) — recorded as **IB-001**; `071` `deferred_tasks=` → empty (line 96) — recorded as **IB-002**; `077` `deferred_tasks=` → empty (line 107), `tasks.md` zero `[~]` rows — recorded as **IB-005**; `071` / `077` `verification.md` status rows in `blocked`/`deferred`/**`partial`** → **five** rows, all `partial` (071 lines 66, 86; 077 lines 77, 89, 101) — these five are the only disposition rows and they are IB-003 · IB-004 · IB-006 · IB-007 · IB-008 below. A source that yields zero rows MUST be recorded as such here and MUST NOT be given an invented locator: a disposition row for a row that does not exist would poison the join key the fourth finding rides on.
 
 | # | Source row | Disposition | Carrier | Carrier slice | Evidence / note |
 |---|-----------|-------------|---------|---------------|-----------------|

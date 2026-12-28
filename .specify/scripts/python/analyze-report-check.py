@@ -98,6 +98,8 @@ def _parse_locus(locus):
     path, sep, line = locus.rpartition(":")
     if not sep or not path or path.startswith("/"):
         return None
+    if ".." in path.split("/"):
+        return None
     if not LOCUS_LINE_RE.match(line):
         return None
     number = int(line)
@@ -225,7 +227,10 @@ def _entry_verdict(entry, repo):
     if not _entry_structure_ok(entry):
         return "invalid"
     rel, line_no = _parse_locus(entry["locus"])
-    target = repo / rel
+    repo_root = repo.resolve()
+    target = (repo / rel).resolve()
+    if target != repo_root and repo_root not in target.parents:
+        return "stale"
     try:
         text = target.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):

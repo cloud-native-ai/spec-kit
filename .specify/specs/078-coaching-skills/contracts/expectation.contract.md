@@ -6,7 +6,7 @@
 
 ## C-1 File Shape and Timing
 
-- The file lives at `.specify/memory/coaching/<run-id>/expectation.md`.
+- The file lives at `.specify/coaching/<run-id>/expectation.md`.
 - It is written **before** any dispatch action. Its modification time and the DispatchRecord's `dispatched-at` are the ordering evidence.
 - It contains both `## Outcome Correctness` and `## Process Efficiency`; a missing section fails the run.
 - Mandatory companion sections: `## Run header` (run-id, trainee, started-at), `## Trainee`, `## Assumptions`, `## Unknowns`, `## Forbidden Side Effects`, `## Trainee Failure Semantics`.

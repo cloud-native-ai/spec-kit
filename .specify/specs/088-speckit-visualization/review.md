@@ -8,10 +8,10 @@
 
 | Field | Value |
 |-------|-------|
-| Requirement ID | 087 |
+| Requirement ID | 088 |
 | Requirement Key | 088-speckit-visualization |
 | Requirement Name | Speckit 框架可视化（Speckit Framework Visualization） |
-| Related Feature | 087 — same id; bound at `/speckit.clarify` (Clarification Q1) |
+| Related Feature | 088 — same id; bound at `/speckit.clarify` (Clarification Q1) |
 | Repository | spec-kit |
 | Repository URL | `git@gitee.com:cloud-native-ai/spec-kit.git`, `git@github.com:cloud-native-ai/spec-kit.git`, `git@gitlab.alibaba-inc.com:cloud-native-ai/spec-kit.git` (SSH remotes; `origin` is the UPSTREAM `github/spec-kit` and does **not** contain these commits) |
 | Reachability of COMMIT_SHA | UNRESOLVABLE: `git branch -r --contains HEAD` is empty — no remote branch carries `0df6f6c6`. Cite absolute paths plus `git show <sha>:<path>`; all SSH remotes cannot render `blob/` web URLs |

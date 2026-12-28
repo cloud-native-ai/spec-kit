@@ -22,9 +22,9 @@ python3 .specify/scripts/python/feedback-utils.py --action status --format json
 #   → {"count_since_submission": 114, "threshold": 10, "should_prompt": true, ...} (exit=0)
 
 # 样例客户项目存储形态（route (a), ls 实测）:
-ls /storage/project/cloud-native-tools/cws-lib-python/.specify/memory/exec-quant/records/
+ls /storage/project/cloud-native-tools/cws-lib-python/.specify/exec-quant/records/
 #   → 20261022T031603362890Z-fbc69dd4.json ...（7 条 v2）
-ls /storage/project/cloud-native-tools/cws-lib-python/.specify/memory/exec-quant/scores/
+ls /storage/project/cloud-native-tools/cws-lib-python/.specify/exec-quant/scores/
 #   → （空目录）
 ```
 
@@ -39,7 +39,7 @@ ls /storage/project/cloud-native-tools/cws-lib-python/.specify/memory/exec-quant
 python3 .specify/scripts/python/feedback-utils.py --action package --format json
 # 期望输出新增: "exec_quant_payload": {"record_count": 7, "skipped_unreadable": 0,
 #   "truncated_count": 0, "source_form_counts": {"records-dir": 7, "legacy-jsonl": 0}, ...}
-unzip -l .specify/memory/feedback/packages/feedback-<ts>.zip | grep exec-quant
+unzip -l .specify/feedback/packages/feedback-<ts>.zip | grep exec-quant
 #   → exec-quant/payload-manifest.json + exec-quant/records/*.json（7 条）
 ```
 
@@ -59,8 +59,8 @@ python3 .specify/scripts/python/feedback-utils.py --action ingest-exec-quant \
   --package feedback/feedback-<ts>.zip --format json
 # 期望输出: {"record_count": 7, "ingested": 7, "duplicates_skipped": 0, ...}
 # 二次执行同一包 → {"ingested": 0, "duplicates_skipped": 7}（幂等, C-13）
-ls .specify/memory/exec-quant/aggregated/cws-lib-python-*/records/ | wc -l   # → 7
-ls .specify/memory/feedback/*.md | grep -c exec-quant || true               # → 0（零混入）
+ls .specify/exec-quant/aggregated/cws-lib-python-*/records/ | wc -l   # → 7
+ls .specify/feedback/*.md | grep -c exec-quant || true               # → 0（零混入）
 ```
 
 **Premises**: ① 动作名 `ingest-exec-quant` 与 `--package` 旗标（C-10）；
@@ -75,7 +75,7 @@ C-30）由测试的 store 隔离断言钉住。
 # 聚合层含 ≥2 源项目后，维护者显式执行（接收不自动汇总, C-23）：
 python3 .specify/scripts/python/exec-quant.py --action aggregate --format json
 # 期望: stdout JSON（sources[] 按 project 分组, units/quality/coverage/record_files,
-#       totals）+ 落盘 .specify/memory/exec-quant/aggregated/summaries/<id>.json
+#       totals）+ 落盘 .specify/exec-quant/aggregated/summaries/<id>.json
 ```
 
 **Premises**: ① 动作名 `aggregate` 与 `--format` 旗标（C-18）；② 视图字段

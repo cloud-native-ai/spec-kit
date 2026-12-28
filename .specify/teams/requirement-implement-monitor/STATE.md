@@ -13,7 +13,7 @@ Maturity: L1   Cadence: 2h   Current target: **agent-template-consolidation**（
 - 增量锚点：git HEAD=8da7fc5f；create-agent/templates=10 文件、create-team/templates=8 文件
 
 ## Recent Noise (本 cycle 看过但判定不值得动作)
-- `.specify/memory/feedback/` 无本任务相关新条目（尾部仍为 20260729T095410Z）
+- `.specify/feedback/` 无本任务相关新条目（尾部仍为 20260729T095410Z）
 
 ## Resolved (剪枝归档)
 - ~~前身使命：better-harness→spec-kit 复刻监控~~ → **已收官**（2026-07-29）：spec 034 全部

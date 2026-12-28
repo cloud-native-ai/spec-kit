@@ -22,7 +22,7 @@ The page MUST contain the literals `不忘初心`, `温故而知新`, `规则锚
 
 **C-3** — Both constitution surfaces carry the principle, with the same title
 
-`templates/constitution-template.md` and `.specify/memory/constitution.md` MUST each carry the heading title
+`templates/constitution-template.md` and `.specify/constitution.md` MUST each carry the heading title
 `Re-Anchoring (不忘初心 · 温故而知新)`. The numeral is **not** part of the proposition: the template holds it as `XXI`
 and the live roster as `XXII`, because the live roster carries project-specific principles the template does not.
 

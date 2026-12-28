@@ -146,9 +146,9 @@ E8 的显式输出外，没有任何实体落盘。字段名与语义在本文�
 |------|------|------|------|
 | `action_result` | E5 | 动作输出/证据来源 | FR-014 |
 | `governance.instructions` | `read` \| `unavailable` \| `not-read` | `.specify/instructions.md` | FR-014, FR-015 |
-| `governance.constitution` | 同上 | `.specify/memory/constitution.md` | FR-014, FR-015 |
-| `governance.glossary` | 同上 | `.specify/memory/glossary.md` | FR-014, FR-015 |
-| `governance.feature_registry` | 同上 | `.specify/memory/features.md`（索引行投影，非整文件注入） | FR-014, FR-015 |
+| `governance.constitution` | 同上 | `.specify/constitution.md` | FR-014, FR-015 |
+| `governance.glossary` | 同上 | `.specify/glossary.md` | FR-014, FR-015 |
+| `governance.feature_registry` | 同上 | `.specify/features.md`（索引行投影，非整文件注入） | FR-014, FR-015 |
 | `session` | `read` \| `not-read` \| `unavailable` | 本次会话上下文（三态与治理来源同一口径） | FR-014, FR-015 |
 
 不变量：来源清单只列 `read` 的来源；`unavailable` / `not-read` 必须在 `## Risks & Limits` 声明缺失

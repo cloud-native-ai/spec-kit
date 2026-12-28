@@ -47,7 +47,7 @@
   未知字段零丢弃，FR-007）；tmp+rename 原子写。
 - 文件名沿用接收时刻 `entry_filename()` 形态（时间戳-uuid），与源名解耦
   （源名不保证跨包唯一）。
-- exec-quant 记录 MUST NOT 进入 feedback store（`.specify/memory/feedback/`）
+- exec-quant 记录 MUST NOT 进入 feedback store（`.specify/feedback/`）
   ——059 FR-009 存储分界保留（FR-006）。
 
 - **C-15** 兼容归一（读取侧）
