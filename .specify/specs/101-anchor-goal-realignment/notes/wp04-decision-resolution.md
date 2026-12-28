@@ -84,7 +84,7 @@ halted with `ANOMALY:` before T058–T060; no definition was hand-edited.
   writer of record.
 - Dated records (`runs/**`, SPEC 037/038/042/074/085/094, dated spec dirs, `.specify/history/**`,
   `docs/notes/**`, pre-existing `.specify/archive/**`) were not touched.
-- `smoke-081.txt` and `.specify/.specify/` were left as found.
+- `smoke-081.txt` and `.specify/` were left as found.
 - No push was performed.
 
 ## Readings (evidence)

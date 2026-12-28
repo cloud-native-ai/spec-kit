@@ -4,7 +4,7 @@
 
 - sentinel: PLAN-DONE
 - U4: pass — commits `419fe9a3` (plan, research, data-model, 4 contracts, quickstart, feature-ref, registry) and `bda143ba`; `pre-analyze --stage plan` decision=pass (errors=0); `decomposition-check --mode plan` proceed (fr=10)
-- artifacts: `.specify/specs/090-re-anchoring/{plan.md,research.md,data-model.md,contracts/,quickstart.md,feature-ref.md}`; `.specify/memory/features.md` (090 → Planned), `.specify/memory/features/090.md`
+- artifacts: `.specify/specs/090-re-anchoring/{plan.md,research.md,data-model.md,contracts/,quickstart.md,feature-ref.md}`; `.specify/features.md` (090 → Planned), `.specify/memory/features/090.md`
 - wrap-up: `run-determination` record `20261108T224015Z-run-determination-speckit-plan-r20261108t220214z-8647.md`; `exec-quant` `20261108T224015657741Z-79e76b5b.json`; feedback entry with `--feature 090-re-anchoring`
 - driver correction (fast-fail, disclosed): requirements.md received its four `**Path**: final` markers and `### Measurement Sources & Collection Methods` (commit `ce108516`); `validate-requirements` 0 error, `validate-decision-tensions` status ok
 - anomaly: 4 from the executor — (a) SC-002's ordering has no red-when-reversed test (routed to tasks, contract C-7 OPEN); (b) the two requirements defects above (now repaired driver-side); (c) the repo-wide contract suite is red before the stage (49 named failures; acceptance is "no new failure vs baseline"); (d) the fresh-context analysis gate is unavailable to a stage worker (disclosed in plan § Phase 0)

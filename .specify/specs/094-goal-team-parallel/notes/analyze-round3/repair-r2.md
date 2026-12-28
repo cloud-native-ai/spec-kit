@@ -45,7 +45,7 @@ Changes:
 ### M-4 — registry refresh
 
 - `.specify/memory/features/094.md` — full refresh to current truth: FR 43 / SC 12 / 113 clauses (C-1…C-113, incl. C-112/C-113) / tasks 83 (T001–T083) / 7 packages (15+17+19+8+16+6+2) / plan-stage gates `fr=43` / round-1+2 closures / **round 3 NOT-READY (2 HIGH) → repair round 3 running** with links to `notes/analyze-round3-findings.md` and the two repair ledgers / renumber from 092 recorded (commit `29c3aa08`) / L-03 residual kept.
-- `.specify/memory/features.md:101` — `| 094 |` row rewritten: description drops the dead `.specify/goal` path and adopts `.specify/anchoring/`; counts 113 / 43-43 / 12-12 / 83 rows / 7 packages; stage record ends at "analyze round 3 NOT-READY (2 HIGH) → repair round 3 running"; renumber note added; **Feature Details pointer corrected** from the dead `.specify/memory/features/094-goal-team-parallel.md` to the existing `.specify/memory/features/094.md` (only `092.md` and `094.md` exist in that directory).
+- `.specify/features.md:101` — `| 094 |` row rewritten: description drops the dead `.specify/goal` path and adopts `.specify/anchoring/`; counts 113 / 43-43 / 12-12 / 83 rows / 7 packages; stage record ends at "analyze round 3 NOT-READY (2 HIGH) → repair round 3 running"; renumber note added; **Feature Details pointer corrected** from the dead `.specify/features/094-goal-team-parallel.md` to the existing `.specify/memory/features/094.md` (only `092.md` and `094.md` exist in that directory).
 
 ### L-1 — live SC range + dated 42/111 caveats
 
@@ -72,7 +72,7 @@ Changes:
 
 ### Register
 
-- `.specify/memory/register.md:193` — new row `R3-H-1…L-5@094`: round-3 finding set meaning, authority `notes/analyze-round3-findings.md` + the two repair ledgers, status `open（repair round 3 running）`. The existing `C-01…L-03@094` row (line 192) is untouched.
+- `.specify/register.md:193` — new row `R3-H-1…L-5@094`: round-3 finding set meaning, authority `notes/analyze-round3-findings.md` + the two repair ledgers, status `open（repair round 3 running）`. The existing `C-01…L-03@094` row (line 192) is untouched.
 
 ## Gate reading
 

@@ -51,7 +51,7 @@
 | # | Step / Event | Evidence (commit SHA, file, or quoted excerpt) | Deviation from prescribed flow? |
 |---|--------------|------------------------------------------------|---------------------------------|
 | 1 | 10:17 分支基座提交「improve skills」(驱动层技能自改进,先于特性;12 文件全为 improve-skills/sdd-loop-driver 及其镜像) | `git show 289be39d --stat` | 无(特性外工作,但不属于任何 /speckit.* 命令的产物——驱动环境自备) |
-| 2 | 10:55 requirements 提交:仅 `requirements.md`(180 行)+ `checklists/requirements.md`(37 行);**features.md 未动**——特性注册义务未履行 | `git show 4166a5be --stat`(2 文件,无 `.specify/memory/features.md`) | **是**:feature-integration.md § Feature Binding Rules 要求 requirements 期落 Draft 行(根因见 F3) |
+| 2 | 10:55 requirements 提交:仅 `requirements.md`(180 行)+ `checklists/requirements.md`(37 行);**features.md 未动**——特性注册义务未履行 | `git show 4166a5be --stat`(2 文件,无 `.specify/features.md`) | **是**:feature-integration.md § Feature Binding Rules 要求 requirements 期落 Draft 行(根因见 F3) |
 | 3 | 11:12 clarify 提交:注册行补落(features.md 行 67 + `features/059.md` 57 行)+ requirements 修订(27 处)+ 清单更新;Q1 绑定自身、Q2 引擎定名锁定;注册顺延被记为「上游偏差并披露」 | `git show c9a1e646 --stat`;requirements.md Clarifications:「requirements 会话仅提交规格 + 清单、未落注册行，登记义务顺延本轮补齐，记为上游偏差并披露」 | 恢复性偏差;偏差标签本身由 F3 的所有权矛盾制造 |
 | 4 | 12:03 plan 提交:plan + data-model + 2 契约 + quickstart + feature-ref 同批落盘;Constitution 16/16 Pass;同作者委托复评 3 处缺陷就地修复(动作名同名/union 机制误述/常量重复) | plan.md § Constitution Check Re-check 段 | 无(同作者复评按门禁执行且修复在制品内——此处回写做到了,F1 是 implement 期 counterpart 缺失) |
 | 5 | 12:28 tasks 提交:16 任务 / DoD / GATE-1..6 / A-tasks-1..7(含 `[green:]` 不可用实测与 D11 收窄) | `git show 94f344a1 --stat`(单文件 237 行) | 无(A-tasks-2 是对框架缺口的**记录**,缺口本身见 F5) |
@@ -295,7 +295,7 @@
   ```
   | Implemented | .specify/memory/features/059.md | .specify/specs/059-exec-quant-recording/requirements.md | 2026-10-16 …implemented via /speckit.implement (Planned → **Implemented**…
   ```
-  (.specify/memory/features.md 行 67,同提交翻转)
+  (.specify/features.md 行 67,同提交翻转)
 
   评审时 grep 全部命令模板与 scripts/python:无任何命令或脚本更新该头字段——它是只写一次的僵字段。
 

@@ -75,7 +75,7 @@ No earlier artifact fixed these; each is recorded here once and owned by the fac
 
 ## Register / write-domain note
 
-`.specify/memory/register.md` was inside this package's write domain but no new durable identifier was
+`.specify/register.md` was inside this package's write domain but no new durable identifier was
 coined by WP1: the one residue (the unadjudicated verdict) is already carried by `F-093-003`, whose row
 records that the value belongs to the [[STR-011]] owner. No register row was added, and nothing outside
 the declared domain was written (the `.specify/shared/declarations/**` files are the engine-regenerated

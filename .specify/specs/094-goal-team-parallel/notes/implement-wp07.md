@@ -3,7 +3,7 @@
 **Package**: `wp07-closure` (read-only + evidence) · **Rows**: T079–T080 ·
 **Branch**: `094-wp07` (base `03efbb1f6`, master @ wp01–wp06 + wp04b) · **Date**: 2026-11-09
 
-**ANOMALY: the worktree lives under the main repo's `.specify/.tmp/`, so engines that self-resolve through a literal `.specify` path component resolve the MAIN repo — `test_ask_record_repeat.py::test_canonical_engine_does_not_self_resolve_to_the_framework_repo` fails exactly on the trap, the trigger family (52 ids) is red for that reason, and the runs mutated the main repo's live `.specify/memory/trigger/index.json` (`updated` 12:30:05Z → 13:04:27Z); the final GATE-1 reading must be re-run serially in the main tree after every `.specify/.tmp` fixture and worktree is removed. Additionally, `migrate-archive --apply` was refused before execution by the host action classifier under this package's read-only dispatch, so T079's applied half and SC-003 remain outstanding.**
+**ANOMALY: the worktree lives under the main repo's `.specify/.tmp/`, so engines that self-resolve through a literal `.specify` path component resolve the MAIN repo — `test_ask_record_repeat.py::test_canonical_engine_does_not_self_resolve_to_the_framework_repo` fails exactly on the trap, the trigger family (52 ids) is red for that reason, and the runs mutated the main repo's live `.specify/trigger/index.json` (`updated` 12:30:05Z → 13:04:27Z); the final GATE-1 reading must be re-run serially in the main tree after every `.specify/.tmp` fixture and worktree is removed. Additionally, `migrate-archive --apply` was refused before execution by the host action classifier under this package's read-only dispatch, so T079's applied half and SC-003 remain outstanding.**
 
 ## Rows — 1 closed / 2, 1 partially delivered
 
@@ -53,7 +53,7 @@ Full list and evidence in `notes/closure-readings.md` § 3. The load-bearing one
    exclusion-list repair; two further feature-introduced reds are one-line repairs
    (`qoder_command_frontmatter` goal.md description, `summary_trigger` retired path pin).
 4. GATE-1 cannot be read from a nested worktree; re-run it in the main tree after teardown.
-   The main repo's `.specify/memory/trigger/index.json` was mutated by the contaminated
+   The main repo's `.specify/trigger/index.json` was mutated by the contaminated
    runs; wp07 did not restore it (shared-tree write outside its guard) — the driver decides.
 5. All 85 task sigils remain `- [ ]`; the row-state sweep belongs to integration close-out.
 

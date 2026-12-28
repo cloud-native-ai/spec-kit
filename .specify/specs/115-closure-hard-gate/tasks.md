@@ -56,7 +56,7 @@
 ## Path Conventions
 
 - **框架源（编辑面）**: `shared/workflow/`、`skills/external/sdd-loop-driver/references/`、`skills/internal/implement-feature/`、`templates/commands/`、`tests/contract/`。
-- **生成面（MUST NOT 手改）**: `.specify/shared/**`、`.specify/skills/**`（`sync-mirrors.py` 投影）；四个 per-tool 命令副本 `.claude/commands/speckit.implement.md`、`.github/prompts/speckit.implement.prompt.md`、`.qoder/commands/speckit.implement.md`、`.opencode/command/speckit.implement.md`（`regen-command-copies.py` 生成）；`.specify/templates/commands/` 已退役，无镜像。
+- **生成面（MUST NOT 手改）**: `.specify/shared/**`、`.specify/skills/**`（`sync-mirrors.py` 投影）；四个 per-tool 命令副本 `.claude/commands/speckit.implement.md`、`.github/prompts/speckit.implement.prompt.md`、`.qoder/commands/speckit.implement.md`、`.opencode/command/speckit.implement.md`（`regen-command-copies.py` 生成）；`templates/commands/` 已退役，无镜像。
 - **证据落点（本特性）**: `notes/` 下的 `red-first-evidence.md`、`quickstart-run.md`、`pre-change-measurements.md`；spec 根下的 `coverage-baseline.txt`；`test-evidence/` 下的 `suite-baseline-names.txt`、`suite-comparison.txt`、`mirror-parity.txt`、`fanout-guard-run.txt`、`guard-full-run.txt`、`stage-evidence-index.md`、`smoke-closure-verdict.json`、`smoke-closure-verdict-block.json`、`closure-verdict.json`、`tasks-validator.txt`、`tasks-pre-analyze.txt`；临时载荷目录 `.specify/.tmp/implement-115-quickstart/`（已忽略，teardown 清除）。
 - **只读面（零修改）**: `scripts/python/closure-acceptance-check.py`、`shared/declarations/facts/driver-completion-sentinels.yaml`、`tests/fixtures/acceptance-hardening/**`、全部既有测试文件、requirements / plan / research / data-model / contracts / quickstart / feature-ref（plan-owned）。
 - **共享写入面（串行）**: `notes/red-first-evidence.md`、`test-evidence/mirror-parity.txt`、`verification.md`——同一文件永不由两行并行写。

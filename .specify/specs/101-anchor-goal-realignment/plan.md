@@ -230,7 +230,7 @@ tests/
 top-level directory. `.specify/goals/` is a **new second definition store beside the existing
 `.specify/anchoring/`**, registered in `framework-map.md` as a documented directory (Constitution XVII) and
 written only by the engine. The command templates fan out through the existing per-tool copy model;
-`.specify/templates/commands/` stays retired.
+`templates/commands/` stays retired.
 
 ### Mirror Obligations
 
@@ -244,9 +244,9 @@ therefore **"no NEW drift on the pairs this feature touches"**, never a bare exi
 | `shared/definitions/*.md` (8 files) | `.specify/shared/definitions/` (same 8 files) | `sync-mirrors.py --check` reports no NEW DIFF for `shared/` |
 | `shared/patterns/interview-pattern.md` | `.specify/shared/patterns/` | same check, same pair |
 | `skills/internal/manage-anchor/**`, `skills/internal/manage-goal/**` | `.specify/skills/internal/manage-anchor/**`, `…/manage-goal/**` | `sync-mirrors.py --check`, `skills/` pair, no NEW DIFF |
-| `skills/external/sdd-project-setup/**`, `sdd-house-keeping/**`, `create-team/**`, `improve-team/**`, `run-team/**`, `summarize-project/**` | `.specify/skills/external/…` (same trees) | same check, `skills/` pair |
+| `skills/external/sdd-project-setup/**`, `sdd-house-keeping/**`, `create-team/**`, `improve-team/**`, `run-team/**`, `summarize-project/**` | `skills/external/…` (same trees) | same check, `skills/` pair |
 | `scripts/python/goal-utils.py` (+ 4 consumer scripts) | `.specify/scripts/python/…` | same check, `scripts/` pair |
-| `templates/commands/anchor.md` (new) | `.claude/commands/speckit.anchor.md`; `.github/prompts/speckit.anchor.prompt.md`; `.qoder/commands/speckit.anchor.md`; `.opencode/command/speckit.anchor.md` — via `regen-command-copies.py`; **no** `.specify/templates/commands/` mirror (retired) | `regen-command-copies.py --check` exits 0 and the four copies carry the seven-mode hint |
+| `templates/commands/anchor.md` (new) | `.claude/commands/speckit.anchor.md`; `.github/prompts/speckit.anchor.prompt.md`; `.qoder/commands/speckit.anchor.md`; `.opencode/command/speckit.anchor.md` — via `regen-command-copies.py`; **no** `templates/commands/` mirror (retired) | `regen-command-copies.py --check` exits 0 and the four copies carry the seven-mode hint |
 | `templates/commands/goal.md` (rewritten) | the same four copies for `/speckit.goal` | same check; copies carry the four-mode hint |
 
 ## Execution Premises

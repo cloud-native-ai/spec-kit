@@ -114,7 +114,7 @@ binds, not only here.
 1. `spec` leaves the archive-scope value domain — recorded in plan.md T-004 and C-9.
 2. Handoff creation timing is derived from one declared fact, not from two independent settings — plan.md T-006.
 3. Migration is an explicit command, never implicit on read — plan.md T-007 and C-45.
-4. Pre-analyze advisory "`.specify/templates/commands/` retired" is a known landing-point fact, ruled non-blocking in
+4. Pre-analyze advisory "`templates/commands/` retired" is a known landing-point fact, ruled non-blocking in
    plan.md § Complexity Tracking.
 5. The `binding` read action and the `command-family` read action are new; neither rewrites `flow-class-check.py` — C-10,
    C-85.

@@ -143,7 +143,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
 
 - **Severity**: P1
 - **Category**: Workflow
-- **Location**: `.specify/memory/features.md` row 071 and `.specify/memory/features/071.md` (absolute: `/storage/project/cloud-native-ai/spec-kit/.specify/memory/features/071.md`); the rule is `templates/feature-details-template.md` § Canonical Status State Machine
+- **Location**: `.specify/features.md` row 071 and `.specify/memory/features/071.md` (absolute: `/storage/project/cloud-native-ai/spec-kit/.specify/memory/features/071.md`); the rule is `templates/feature-details-template.md` § Canonical Status State Machine
 - **Evidence** (verbatim quote):
 
   ```

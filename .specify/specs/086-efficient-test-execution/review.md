@@ -173,7 +173,7 @@ No full suite was run by this review: the T047 closure slot already records the 
 | Field | Value | Source |
 |-------|-------|--------|
 | Claimed status (read, never written) | Implemented | `.specify/features/086-efficient-test-execution.md`, copied |
-| `final_path` record, copied verbatim (7/7) | pass 8 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 8 | `scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/086-efficient-test-execution --repo . --feature-detail .specify/memory/features/086.md --feature-registry .specify/memory/features.md --json`, never recomputed here |
+| `final_path` record, copied verbatim (7/7) | pass 8 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 8 | `scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/086-efficient-test-execution --repo . --feature-detail .specify/memory/features/086.md --feature-registry .specify/features.md --json`, never recomputed here |
 | Comparison verdict | agree | the checker returned `"verdict": "accept"` with `"reasons": []`, `"waived": []`, and all four completion conditions `true`; the claim `Implemented` agrees with that verdict, no `F-ACCEPTANCE` item fires |
 | Failed condition, on refusal | none — not a refusal | — |
 | Fixed item, on refusal | none | — |
@@ -378,7 +378,7 @@ No full suite was run by this review: the T047 closure slot already records the 
   is not generated at init time at all. That is the product's designed shape
   ```
 
-- **Why it's a problem**: measured this run, a fresh `specify init` at `a0426644` in a directory **inside** the repo produces a `.specify/memory/constitution.md` that already carries `### XIX. Efficient Test Execution (Concurrent by Default)` — because in that layout the CLI finds local templates and copies the packaged `constitution-template.md` over the placeholder. Both observations are true; they differ by which template copy the init consumed (the packaged source vs the nested `.specify/templates` copy), and the evidence file does not record which. A later reader comparing the record with a fresh init sees a contradiction that is really an unrecorded variable.
+- **Why it's a problem**: measured this run, a fresh `specify init` at `a0426644` in a directory **inside** the repo produces a `.specify/constitution.md` that already carries `### XIX. Efficient Test Execution (Concurrent by Default)` — because in that layout the CLI finds local templates and copies the packaged `constitution-template.md` over the placeholder. Both observations are true; they differ by which template copy the init consumed (the packaged source vs the nested `.specify/templates` copy), and the evidence file does not record which. A later reader comparing the record with a fresh init sees a contradiction that is really an unrecorded variable.
 - **Proposed fix**: record the template source the init consumed in the evidence file (the CLI prints `ok Using local templates: constitution.md copied` — quote that line), and state explicitly whether the init ran inside or outside a spec-kit checkout. The same discipline should apply to any evidence that depends on which of two shipped copies won.
 
 ### F13 — The two-pass status composition rule is pinned only on the `--names-out` path
@@ -481,9 +481,9 @@ record; none was written on another's behalf and none was back-filled.
 
 | Step | `/speckit.review` | `skill:review-sdd-process` | `skill:review-feature-quality` | `skill:code-review` |
 |------|-------------------|----------------------------|-------------------------------|---------------------|
-| 1 Run Determination | record `.specify/memory/session/20261106T075020Z-run-determination-speckit-review-r20261106t120000z-086rev.md`; four axes `not_evaluated` (`source_unavailable` ×2, `no_declared_checks`, `pending_next_turn`) | `…-skill-review-sdd-process-…md`, same axis shape | `…-skill-review-feature-quality-…md`, same axis shape | `…-skill-code-review-…md`, same axis shape |
+| 1 Run Determination | record `.specify/session/20261106T075020Z-run-determination-speckit-review-r20261106t120000z-086rev.md`; four axes `not_evaluated` (`source_unavailable` ×2, `no_declared_checks`, `pending_next_turn`) | `…-skill-review-sdd-process-…md`, same axis shape | `…-skill-review-feature-quality-…md`, same axis shape | `…-skill-code-review-…md`, same axis shape |
 | 2 Exec Quant | record `exec-quant/records/20261106T075023661339Z-f6aafb52.json` | `…075023857234Z-455cea8c.json` | `…075024032854Z-a6188ca2.json` | `…075024223229Z-35afe9cd.json` |
-| 3 Feedback Record | `.specify/memory/feedback/20261106T075030Z-speckit-review.md` | `…075035Z-skill-review-sdd-process.md` | `…075040Z-skill-review-feature-quality.md` | `…075045Z-skill-code-review.md` |
+| 3 Feedback Record | `.specify/feedback/20261106T075030Z-speckit-review.md` | `…075035Z-skill-review-sdd-process.md` | `…075040Z-skill-review-feature-quality.md` | `…075045Z-skill-code-review.md` |
 | 4 Threshold Notice | `should_prompt: true` (292 since submission, threshold 10) — one consolidated non-blocking notification raised below | same store, same counter | same store, same counter | same store, same counter |
 | 5 Token Reflection | embedded in each unit's own `## Review` / `## Optimization Points` — no unit's entry restates another's | — | — | — |
 | 6 Docs Sync Eval | **无需记录** — `docs/contribute/dev-setup.md` already carries the parallel default, the `--serial` / `--workers` / `SPECKIT_TEST_WORKERS` precedence, the three `reason=` fallbacks and the `serial` marker enumeration (landed with WP-A3, commit `58d30bde`), and `CHANGELOG.md` carries the 086 entry; this review produced no new user-facing capability to document | | | |

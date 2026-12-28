@@ -129,7 +129,7 @@ round claimed F1–F6 repaired. Every claim below was re-measured on the tree in
 | **F6** — a pointer resolved from the authoring file's own directory | P1 | **CLOSED** | the template points at `.specify/shared/guidelines/decision-tension.md` in repo-root form; the assertion derives its base from an instantiated `.specify/specs/<key>/plan.md`, asserts the plan-relative reading is dead, and asserts the pointer does **not** resolve from the template directory — the old base is now a negative control instead of the assertion's base |
 | **F7** — `post_change_commit=` cannot be filled by the run that writes the log | P2 | **accepted-for-roadmap** (not repaired) | `verification.md` still writes `post_change_commit=3c1a288c` with an inline explanation |
 | **F8** — the feature detail's `## Latest Review` carrier was stale | P2 | **repaired by this run's own obligation** — the status gate requires writing it, and it is rewritten in the same commit as this report | `.specify/memory/features/076.md` § Latest Review |
-| **F9** — artifacts copied a status fact (reviewer over-counted three sites) | P2 | **corrected** — the finding's "all three copied it wrong" was wrong: `tasks.md:6` quoted the owner correctly. The repair added the missing live pointer and a dated trace to that line | `tasks.md:6` now carries a dated CORRECTED comment pointing at the live status home (`.specify/memory/features.md`, row 076) |
+| **F9** — artifacts copied a status fact (reviewer over-counted three sites) | P2 | **corrected** — the finding's "all three copied it wrong" was wrong: `tasks.md:6` quoted the owner correctly. The repair added the missing live pointer and a dated trace to that line | `tasks.md:6` now carries a dated CORRECTED comment pointing at the live status home (`.specify/features.md`, row 076) |
 | **F10** — an SC's own count did not match its measurement source | P2 | **WITHDRAWN (reviewer error)** — review #1's arithmetic was wrong. SC-001's parenthetical enumerates six inverse-input **classes**, the first of which expands to six runs: 6 + 5 = 11 inverse runs, plus one compliant run = the 12 its Source states. The criterion reconciles; only the stylistic advice (state a cardinal once) survives, and it is recorded as a requirements-template recommendation, not as a defect | `requirements.md:233` vs `:244`; previous round's §9.2 |
 | **F11** — `/speckit.analyze` leaves no artifact | P2 | **accepted-for-roadmap** (not repaired) | still no analyze report on disk; three analyze rounds exist only as prose in the state spine |
 | **F12** — framework bash scripts hard-require an undeclared variable | P2 | **deferred** (not repaired) | `check-prerequisites.sh` unchanged; this run never invoked it |
@@ -316,7 +316,7 @@ connected surface; the other is a documentation seam the repair created.
 - [x] **Deliberate deviation from the handoff's id family**: this report coins **no `REC-…`
   identifiers**, for the same reason review #1 gave — the stage brief restricts writes to the two
   review artifacts, the status update and stage evidence, so a durable `REC-…` id could not be
-  registered in `.specify/memory/register.md` in the same commit as the ID Register rule requires.
+  registered in `.specify/register.md` in the same commit as the ID Register rule requires.
   New findings continue the prior round's `F-` sequence (F13, F14) so the two rounds cross-reference
   without ambiguity.
 

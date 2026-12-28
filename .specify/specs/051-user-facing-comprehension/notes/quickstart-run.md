@@ -193,14 +193,14 @@ Run by T034 · 2026-09-18.
 | Expectation | Observed | Verdict |
 |---|---|---|
 | `templates/constitution-template.md` principles **11 → 13** | 13 | ✅ |
-| `.specify/memory/constitution.md` principles **14 → 15** | 15 | ✅ |
+| `.specify/constitution.md` principles **14 → 15** | 15 | ✅ |
 | `One Source` hits in template **0 → 1** | 1 | ✅ |
 | `One Source` hits in command **0 → 1** | 1 | ✅ |
 | `MUST include` entries **5 → 7** | 7 | ✅ |
 | version **1.11.0 → 1.12.0** | `**Version**: 1.12.0` | ✅ |
 | watchlist lands on both sides (C-7) + mutation probe (C-10) | `3 passed` | ✅ |
 
-`grep -c 'User-Facing Comprehension' .specify/memory/constitution.md` → **4** (the principle
+`grep -c 'User-Facing Comprehension' .specify/constitution.md` → **4** (the principle
 heading, the Sync Impact Report's added-principles line, its backflow note, and the truth-doc
 anchor), against an expectation of ≥1.
 

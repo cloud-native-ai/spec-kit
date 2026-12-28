@@ -141,7 +141,7 @@ Reconstructed from 34 commits touching the spec directory plus the whole-tree co
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | Blocked | `.specify/memory/features.md` row 087 and `.specify/memory/features/088.md` § Status Tracking |
+| Claimed status (read, never written) | Blocked | `.specify/features.md` row 087 and `.specify/memory/features/088.md` § Status Tracking |
 | `final_path` record, copied verbatim (7/7) | pass 5 · blocked 0 · deferred 0 · partial 2 · fail 0 · unknown 0 · total 7 | `scripts/python/closure-acceptance-check.py --json`, never recomputed here |
 | Comparison verdict | agree | `block` against a `Blocked` claim |
 | Failed condition, on refusal | none (the claim is already `Blocked`; the checker's own reason codes are `final-path-not-pass` for SC-001 and SC-002) | — |
@@ -213,7 +213,7 @@ Reconstructed from 34 commits touching the spec directory plus the whole-tree co
 
 - **Severity**: P1
 - **Category**: Workflow
-- **Location**: `.specify/memory/features.md` row 087 (Last Updated cell) vs `.specify/memory/features/088.md` § Status Tracking
+- **Location**: `.specify/features.md` row 087 (Last Updated cell) vs `.specify/memory/features/088.md` § Status Tracking
 - **Evidence** (verbatim quote, features.md row 087):
 
   ```
@@ -272,11 +272,11 @@ Reconstructed from 34 commits touching the spec directory plus the whole-tree co
 - **Why it's a problem**: the commit landed after the analyze checkpoint, touches a framework Agent Template no requirement or task row names, and describes only tasks-row repairs in its message. Nothing downstream re-reads the whole delta against `tasks.md`: `/speckit.implement` builds its contract from `tasks.md`, and `/speckit.review`'s own implementation segment is the first place the edit becomes visible. A single-field cosmetic edit is harmless; the same channel would carry a harmful one.
 - **Proposed fix**: give the analyze repair wave a declared write scope (the three stage artifacts) and have `analyze`'s wrap-up fail when a commit after its checkpoint touches a path outside it — or at minimum require the commit body to enumerate every path in the diff.
 
-### F8 — `run-determination` writes session files into the tracked `.specify/memory/session/` tree, so every run leaves the working tree dirty
+### F8 — `run-determination` writes session files into the tracked `.specify/session/` tree, so every run leaves the working tree dirty
 
 - **Severity**: P2
 - **Category**: Workflow
-- **Location**: `.specify/memory/session/` (modified by ten earlier run determinations; new records untracked)
+- **Location**: `.specify/session/` (modified by ten earlier run determinations; new records untracked)
 - **Evidence** (verbatim quote, `git status --short` at review time):
 
   ```

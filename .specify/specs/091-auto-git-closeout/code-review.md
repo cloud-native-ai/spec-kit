@@ -84,7 +84,7 @@ in another; the findings are unaffected (they are reads of the delta). Root caus
 
 ### 🔴 [BLOCKING] tests/contract/test_git_closeout_contract.py (Line 577)
 
-> C2: SC-005 single-owner guard reds on skills/git-utils/references/closeout-commands.md
+> C2: SC-005 single-owner guard reds on .specify/skills/git-utils/references/closeout-commands.md
 
 <sub>13:37:37</sub>
 
@@ -119,7 +119,7 @@ in another; the findings are unaffected (they are reads of the delta). Root caus
 
 
 
-> **未提交范围（未评审）**: 8 个未提交路径未计入本次评审对象（.specify/memory/exec-quant/records/20261109T053548472154Z-e0e08f1f.json, .specify/memory/exec-quant/records/20261109T053548795074Z-6e7093c5.json, .specify/memory/feedback/20261109T053552Z-skill-review-sdd-process.md, .specify/memory/session/20261109T053527Z-run-determination-skill-review-feature-quality-r20261109t023.md, .specify/memory/session/20261109T053545Z-run-determination-skill-review-sdd-process-r20261109t023000z.md, .specify/specs/091-auto-git-closeout/review.md, .specify/specs/091-auto-git-closeout/test-evidence/arc-closure-check.json, .specify/specs/091-auto-git-closeout/test-evidence/review-2026-11-09/）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 8 个未提交路径未计入本次评审对象（.specify/exec-quant/records/20261109T053548472154Z-e0e08f1f.json, .specify/exec-quant/records/20261109T053548795074Z-6e7093c5.json, .specify/feedback/20261109T053552Z-skill-review-sdd-process.md, .specify/session/20261109T053527Z-run-determination-skill-review-feature-quality-r20261109t023.md, .specify/session/20261109T053545Z-run-determination-skill-review-sdd-process-r20261109t023000z.md, .specify/specs/091-auto-git-closeout/review.md, .specify/specs/091-auto-git-closeout/test-evidence/arc-closure-check.json, .specify/specs/091-auto-git-closeout/test-evidence/review-2026-11-09/）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -333,83 +333,83 @@ file.099.path=.qoder/commands/speckit.todo.md
 file.099.verdict=reviewed
 file.100.path=.qoder/commands/speckit.tools.md
 file.100.verdict=reviewed
-file.101.path=.specify/memory/exec-quant/records/20261109T022650325741Z-305d27ac.json
+file.101.path=.specify/exec-quant/records/20261109T022650325741Z-305d27ac.json
 file.101.verdict=reviewed
-file.102.path=.specify/memory/exec-quant/records/20261109T023419477214Z-26fe7a30.json
+file.102.path=.specify/exec-quant/records/20261109T023419477214Z-26fe7a30.json
 file.102.verdict=reviewed
-file.103.path=.specify/memory/exec-quant/records/20261109T024808293296Z-6583474b.json
+file.103.path=.specify/exec-quant/records/20261109T024808293296Z-6583474b.json
 file.103.verdict=reviewed
-file.104.path=.specify/memory/exec-quant/records/20261109T030007008075Z-8b6b0304.json
+file.104.path=.specify/exec-quant/records/20261109T030007008075Z-8b6b0304.json
 file.104.verdict=reviewed
-file.105.path=.specify/memory/exec-quant/records/20261109T030942740348Z-10c58876.json
+file.105.path=.specify/exec-quant/records/20261109T030942740348Z-10c58876.json
 file.105.verdict=reviewed
-file.106.path=.specify/memory/exec-quant/records/20261109T031303295529Z-d5f880aa.json
+file.106.path=.specify/exec-quant/records/20261109T031303295529Z-d5f880aa.json
 file.106.verdict=reviewed
-file.107.path=.specify/memory/exec-quant/records/20261109T032439928949Z-5f18730f.json
+file.107.path=.specify/exec-quant/records/20261109T032439928949Z-5f18730f.json
 file.107.verdict=reviewed
-file.108.path=.specify/memory/exec-quant/records/20261109T033025424349Z-559cb7da.json
+file.108.path=.specify/exec-quant/records/20261109T033025424349Z-559cb7da.json
 file.108.verdict=reviewed
-file.109.path=.specify/memory/exec-quant/records/20261109T050941886215Z-44baddaa.json
+file.109.path=.specify/exec-quant/records/20261109T050941886215Z-44baddaa.json
 file.109.verdict=reviewed
-file.110.path=.specify/memory/exec-quant/scores/20261109T032442971294Z-e080253e.json
+file.110.path=.specify/exec-quant/scores/20261109T032442971294Z-e080253e.json
 file.110.verdict=reviewed
-file.111.path=.specify/memory/exec-quant/scores/20261109T033028117852Z-81580f88.json
+file.111.path=.specify/exec-quant/scores/20261109T033028117852Z-81580f88.json
 file.111.verdict=reviewed
-file.112.path=.specify/memory/features.md
+file.112.path=.specify/features.md
 file.112.verdict=reviewed
 file.113.path=.specify/memory/features/091.md
 file.113.verdict=reviewed
-file.114.path=.specify/memory/feedback/20261109T022654Z-skill-create-requirements.md
+file.114.path=.specify/feedback/20261109T022654Z-skill-create-requirements.md
 file.114.verdict=reviewed
-file.115.path=.specify/memory/feedback/20261109T023425Z-skill-sdd-loop-driver.md
+file.115.path=.specify/feedback/20261109T023425Z-skill-sdd-loop-driver.md
 file.115.verdict=reviewed
-file.116.path=.specify/memory/feedback/20261109T024802Z-skill-create-plan.md
+file.116.path=.specify/feedback/20261109T024802Z-skill-create-plan.md
 file.116.verdict=reviewed
-file.117.path=.specify/memory/feedback/20261109T030015Z-skill-create-tasks.md
+file.117.path=.specify/feedback/20261109T030015Z-skill-create-tasks.md
 file.117.verdict=reviewed
-file.118.path=.specify/memory/feedback/20261109T030951Z-skill-create-checklist.md
+file.118.path=.specify/feedback/20261109T030951Z-skill-create-checklist.md
 file.118.verdict=reviewed
-file.119.path=.specify/memory/feedback/20261109T031308Z-speckit-analyze.md
+file.119.path=.specify/feedback/20261109T031308Z-speckit-analyze.md
 file.119.verdict=reviewed
-file.120.path=.specify/memory/feedback/20261109T032455Z-skill-sdd-loop-driver.md
+file.120.path=.specify/feedback/20261109T032455Z-skill-sdd-loop-driver.md
 file.120.verdict=reviewed
-file.121.path=.specify/memory/feedback/20261109T033042Z-skill-sdd-loop-driver.md
+file.121.path=.specify/feedback/20261109T033042Z-skill-sdd-loop-driver.md
 file.121.verdict=reviewed
-file.122.path=.specify/memory/feedback/20261109T050944Z-skill-sdd-loop-driver.md
+file.122.path=.specify/feedback/20261109T050944Z-skill-sdd-loop-driver.md
 file.122.verdict=reviewed
-file.123.path=.specify/memory/session/20261015T034643Z-run-determination-skill-create-tasks-20261015t114512z-tasks.md
+file.123.path=.specify/session/20261015T034643Z-run-determination-skill-create-tasks-20261015t114512z-tasks.md
 file.123.verdict=reviewed
-file.124.path=.specify/memory/session/20261028T134545Z-run-determination-skill-sdd-loop-driver-r20261028t132000z-07.md
+file.124.path=.specify/session/20261028T134545Z-run-determination-skill-sdd-loop-driver-r20261028t132000z-07.md
 file.124.verdict=reviewed
-file.125.path=.specify/memory/session/20261030T123430Z-run-determination-skill-sdd-loop-driver-r20261030t081645z-07.md
+file.125.path=.specify/session/20261030T123430Z-run-determination-skill-sdd-loop-driver-r20261030t081645z-07.md
 file.125.verdict=reviewed
-file.126.path=.specify/memory/session/20261106T042740Z-run-determination-skill-create-tasks-r20261106t033959z-086a.md
+file.126.path=.specify/session/20261106T042740Z-run-determination-skill-create-tasks-r20261106t033959z-086a.md
 file.126.verdict=reviewed
-file.127.path=.specify/memory/session/20261106T075522Z-run-determination-skill-sdd-loop-driver-r20261106t033959z-08.md
+file.127.path=.specify/session/20261106T075522Z-run-determination-skill-sdd-loop-driver-r20261106t033959z-08.md
 file.127.verdict=reviewed
-file.128.path=.specify/memory/session/20261106T094333Z-run-determination-speckit-analyze-r20261106t090000z-086a-r3.md
+file.128.path=.specify/session/20261106T094333Z-run-determination-speckit-analyze-r20261106t090000z-086a-r3.md
 file.128.verdict=reviewed
-file.129.path=.specify/memory/session/20261109T013904Z-run-determination-skill-sdd-loop-driver-r20261108t220214z-86.md
+file.129.path=.specify/session/20261109T013904Z-run-determination-skill-sdd-loop-driver-r20261108t220214z-86.md
 file.129.verdict=reviewed
-file.130.path=.specify/memory/session/20261109T022648Z-run-determination-skill-create-requirements-r20261109t023000.md
+file.130.path=.specify/session/20261109T022648Z-run-determination-skill-create-requirements-r20261109t023000.md
 file.130.verdict=reviewed
-file.131.path=.specify/memory/session/20261109T023417Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
+file.131.path=.specify/session/20261109T023417Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
 file.131.verdict=reviewed
-file.132.path=.specify/memory/session/20261109T024806Z-run-determination-skill-create-plan-r20261109t025000z-auto-c.md
+file.132.path=.specify/session/20261109T024806Z-run-determination-skill-create-plan-r20261109t025000z-auto-c.md
 file.132.verdict=reviewed
-file.133.path=.specify/memory/session/20261109T030000Z-run-determination-skill-create-tasks-r20261109t030000z-auto.md
+file.133.path=.specify/session/20261109T030000Z-run-determination-skill-create-tasks-r20261109t030000z-auto.md
 file.133.verdict=reviewed
-file.134.path=.specify/memory/session/20261109T030907Z-run-determination-skill-create-checklist-r20261109t023000z-a.md
+file.134.path=.specify/session/20261109T030907Z-run-determination-skill-create-checklist-r20261109t023000z-a.md
 file.134.verdict=reviewed
-file.135.path=.specify/memory/session/20261109T031300Z-run-determination-speckit-analyze-20261109t031256z.md
+file.135.path=.specify/session/20261109T031300Z-run-determination-speckit-analyze-20261109t031256z.md
 file.135.verdict=reviewed
-file.136.path=.specify/memory/session/20261109T032435Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
+file.136.path=.specify/session/20261109T032435Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
 file.136.verdict=reviewed
-file.137.path=.specify/memory/session/20261109T032942Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
+file.137.path=.specify/session/20261109T032942Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
 file.137.verdict=reviewed
-file.138.path=.specify/memory/session/20261109T033017Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
+file.138.path=.specify/session/20261109T033017Z-run-determination-skill-sdd-loop-driver-r20261109t023000z-au.md
 file.138.verdict=reviewed
-file.139.path=.specify/memory/session/20261109T050936Z-run-determination-skill-sdd-loop-driver-implement-091-slice2.md
+file.139.path=.specify/session/20261109T050936Z-run-determination-skill-sdd-loop-driver-implement-091-slice2.md
 file.139.verdict=reviewed
 file.140.path=.specify/shared/definitions/probe-definitions.md
 file.140.verdict=reviewed

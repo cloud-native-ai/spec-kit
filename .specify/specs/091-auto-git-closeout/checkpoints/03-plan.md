@@ -9,7 +9,7 @@
 - `overlap-check.py` → `checked=82 overlaps=36 decision=overlap`; all 36 rows land on completed spec lines, zero on an active line (`line-registry --action list --active` => []). Same reading as clarify C-16; the 7 declared paths are unchanged in identity, only row 4's target moved to a new sibling reference.
 - Structure: one top-level `# Implementation Plan:` heading; `**Requirement → Feature**` stamp present; zero residual `[UPPER_SNAKE_CASE]` placeholders across plan/research/data-model/quickstart/feature-ref/contracts.
 - artifacts (new): `plan.md` (321 lines), `research.md` (R1–R12), `data-model.md` (6 entities / 14 rules), `contracts/closeout-declaration.contract.md` (C-1..C-7), `contracts/closeout-lifecycle.contract.md` (C-1..C-7), `contracts/closeout-executor.contract.md` (C-1..C-7), `contracts/closeout-verification.contract.md` (C-1..C-5), `quickstart.md` (S-0..S-7), `test-evidence/plan-gates.txt`, `test-evidence/pre-analyze-plan.json`, `test-evidence/decision-tensions-plan.json`, `test-evidence/overlap-check-plan.json`, `test-evidence/plan-baseline-named-tests.txt`
-- artifacts (edited): `feature-ref.md` (adjacency re-measure, FR→contract map, SC→measurement map, disclosed rulings P-1..P-3, stage status), `.specify/memory/features.md` (row 091 + Total 85→86), `.specify/memory/features/091.md` (new detail page)
+- artifacts (edited): `feature-ref.md` (adjacency re-measure, FR→contract map, SC→measurement map, disclosed rulings P-1..P-3, stage status), `.specify/features.md` (row 091 + Total 85→86), `.specify/memory/features/091.md` (new detail page)
 - anomaly: two corrections applied in passing during the stage (EP-006 Evidence cell contained a `| 090 |` table cell that the gate parsed as a Status value; the Inherited Blockers `Disposition` cell used `—` outside the closed set). Both were local, reversible and had exactly one reading consistent with the recorded intent; no downstream premise was falsified. Everything else that did not fit is in § 5 and `framework_observations`.
 
 ## 2. Temporary Goal progress
@@ -40,5 +40,5 @@ All four criteria now have a named, testable carrier; none is yet demonstrated.
 - Q2 process: pass — plan artifacts produced from the authority set; three gates driven to green by correcting artifacts, never by weakening a gate; overlap adjudicated rather than skipped
 - Q3 next action: pass — tasks is the next stage in the stage plan; not started here (only the current stage is advanced)
 - Q4 spine freshness: correction-applied — this stage rewrote the spine's `stage`/`last_verdict`/`gates.plan`/`wrapup` block; `next_action` needs to name the tasks U4 gate
-- Q5 territory/workspace: pass — spec-dir artifacts, `.specify/memory/features.md` + `features/091.md` (Feature Integration Protocol obligation), `test-evidence/`; no pre-existing dirty file was committed or reverted
+- Q5 territory/workspace: pass — spec-dir artifacts, `.specify/features.md` + `features/091.md` (Feature Integration Protocol obligation), `test-evidence/`; no pre-existing dirty file was committed or reverted
 - verdict: correction-applied

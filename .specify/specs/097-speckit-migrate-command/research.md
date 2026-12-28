@@ -34,7 +34,7 @@
 | 镜像一致性 | `sync-mirrors.py --check` | `scripts/python/sync-mirrors.py`：`MIRROR_PAIRS` :93-100、`--check` :690、漂移/孤儿 exit 2、从不写入 | 只读 |
 | 框架资产刷新/退役 | `cleanup_obsolete_framework_assets`、`migrate_flat_internal_skills` | `src/specify_cli/__init__.py:2011-2015`、:2097-2100；init 调用点 :2494、:2638 | 模块级可导入；`tracker=None` 允许 |
 
-`sanitize-utils.py` 的发现项形态（`_finding`, :300-314）：`id`（sha1(category|target)[:12]）、`category`、`target`、`severity`、`summary`、`evidenceRefs`、`detection`、`disposition`、`reversibility`、`state`。检查器全部可进程内导入（先例：`tests/script_api.py:18-33` 按路径装载 `sanitize_utils`；`sanitize-utils.py:755-768` 同样装载 `docs-utils.py`）。`--action collect` 会写 `.specify/memory/sanitize/findings.json` 台账（:49、:904），因此按 FR-010 只能导入检查器，不能以 collect 作为计划输入。
+`sanitize-utils.py` 的发现项形态（`_finding`, :300-314）：`id`（sha1(category|target)[:12]）、`category`、`target`、`severity`、`summary`、`evidenceRefs`、`detection`、`disposition`、`reversibility`、`state`。检查器全部可进程内导入（先例：`tests/script_api.py:18-33` 按路径装载 `sanitize_utils`；`sanitize-utils.py:755-768` 同样装载 `docs-utils.py`）。`--action collect` 会写 `.specify/sanitize/findings.json` 台账（:49、:904），因此按 FR-010 只能导入检查器，不能以 collect 作为计划输入。
 
 ## R-3 init 的复制语义（期望态投影的唯一机制）
 
@@ -43,7 +43,7 @@
 1. memory：锚点 `constitution.md`、`features.md` 复制到 `.specify/` 根（:2256-2289），其余子目录逐文件 create-only（:2290-2311）。
 2. `scripts/` → `.specify/scripts/`，`copy_tree_with_rewrite`（:2313-2321）。
 3. `templates/`（排除 `commands/`）→ `.specify/templates/`（:2323-2338）；`tools.md`、`workflow/git.md` create-only 种子（:2340-2357）。
-4. 命令副本：`generate_commands` 按所选 assistant 生成到各工具目录（:2359-2414）；未知工具回退 `.specify/templates/commands`。
+4. 命令副本：`generate_commands` 按所选 assistant 生成到各工具目录（:2359-2414）；未知工具回退 `templates/commands`。
 5. `migrate_flat_internal_skills` 在技能复制**之前**运行（:2482-2495，顺序是承重的）。
 6. `skills/external/*` 平铺、`skills/internal/*` 嵌套复制，均经 `copy_tree_with_rewrite`（:2497-2517）。
 7. `agents/` → `.specify/agents/templates/`（`ensure_agent_layer_dirs`，:2519-2540）；`shared/` → `.specify/shared/`（:2542-2551）。
@@ -61,7 +61,7 @@
 - 四个运行期副本树（实测各 29 份）：`.github/prompts/*.prompt.md`、`.claude/commands/speckit.*.md`、`.qoder/commands/speckit.*.md`、`.opencode/command/speckit.*.md`。`regen-command-copies.py` 按 `_ASSISTANT_COMMAND_DIRS`/`_ASSISTANT_EXTENSIONS`（`__init__.py:802-819`）只处理已存在的目录。
 - 命令文档：`docs/reference/commands/*.md` 实测 **27** 个（无索引文件；`tests/contract/test_goal_targets_engine.py:330-334` 钉住「无嵌套 README」惯例）。
 - 冻结名单基线：`tests/contract/test_migration_distribution.py` `COMMAND_BASELINE`（:98-106）与 `assert len(COMMAND_BASELINE) == 29`（:127）——新增命令须同步改为 30。
-- `.specify/templates/commands/` 已退役：templates 镜像对排除 `commands`（`sync-mirrors.py:93-100`），命令副本只经 regen 分发。
+- `templates/commands/` 已退役：templates 镜像对排除 `commands`（`sync-mirrors.py:93-100`），命令副本只经 regen 分发。
 
 ## R-5 回执的版本字段（FR-020、SC-004）
 
@@ -82,7 +82,7 @@
 
 - `.specify/memory/` 子目录登记在 `shared/definitions/framework-map.md` 的 Project memory 行（:9），镜像 `.specify/shared/definitions/framework-map.md` 由 sync-mirrors 维护；登记义务见 `shared/guidelines/directory-governance.md` §3。
 - 已有归档布局先例：`.specify/archive/spec/`（sanitize archive-spec）、`.specify/archive/goal-team/`（`goal migrate-archive` 的 `receipts/` + `trees/`）。migrate 的归档沿用 `.specify/archive/` 家族。
-- 回执落点按 FR-018 定名 `.specify/memory/migrate/receipts/`；逐运行一文一件（并发开发安全纪律）。
+- 回执落点按 FR-018 定名 `.specify/migrate/receipts/`；逐运行一文一件（并发开发安全纪律）。
 
 ## R-8 基线读数（2026-11-10，本 worktree，可供 Mirror Obligations 的 NO-NEW-DRIFT 判据引用）
 
@@ -96,6 +96,6 @@
 1. **期望态构建**：客户端模式以「运行 init 的同一复制机制到临时参照树、再逐文件对照」为唯一投影；不逐文件重写比较（T-001）。
 2. **双工作区语义**：框架源工作区（`skills/external/` 存在，与 sanitize 既有 guard 同源）委托 `sync-mirrors.py --check` 与 `regen-command-copies.py --check`；客户端模式用参照树对照（T-002）。
 3. **处置与安全**：差异项映射进 FR-014 六值封闭集；移动（锚点、平铺内部技能）与合并归 `archive` / `replace` 的 archive-first 处置，可归档恢复即按可逆动作自动执行；旧新锚点普通文件冲突由引擎合并保留双方，只有不可合并的结构冲突归 `refuse`；无归档路径的破坏性处置归 `blocked`。
-4. **回执**：apply 落盘 `.specify/memory/migrate/receipts/<run-id>.json`；dry-run 为零写入，回执体随 stdout/`--format json` 输出。
+4. **回执**：apply 落盘 `.specify/migrate/receipts/<run-id>.json`；dry-run 为零写入，回执体随 stdout/`--format json` 输出。
 5. **归档**：`.specify/archive/migrate/<run-id>/<相对路径>`。
 6. **无遗留 NEEDS CLARIFICATION**。

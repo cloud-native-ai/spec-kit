@@ -544,7 +544,7 @@ FAILED tests/integration/test_feedback_exec_quant_channel.py::test_no_payload_is
    （红先期被 argparse 层红掩盖、4b 首绿跑暴露）：断言用 `startswith("aggregated")`
    比对相对工作区的快照路径，而本测试文件自身的 `_agg` helper 与 C-19/C-22、
    T019 的 `_aggregated` 都把聚合层钉在
-   `.specify/memory/exec-quant/aggregated`——原前缀形态不可能满足（产物唯一
+   `.specify/exec-quant/aggregated`——原前缀形态不可能满足（产物唯一
    合法落点即被判失败）。修正 = 前缀改为 store 内聚合层全相对路径；守卫意图
    （全部字节级变化落聚合层内 + 恰一产物）零变化，精确等值断言保留。
 2. **T016 `test_quality_shape_normalization` 两处直读字面量与同测试自带重放

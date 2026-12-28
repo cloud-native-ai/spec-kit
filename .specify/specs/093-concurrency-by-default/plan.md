@@ -258,7 +258,7 @@ per-tool command copies ok). The Verify column is therefore "no NEW drift", judg
 | `skills/external/sdd-loop-driver/**` | `.specify/skills/sdd-loop-driver/**` plus the flat `.specify/skills/<name>/**` layer (417 files) | same run |
 | `skills/internal/**` | `.specify/skills/internal/**` (139 files) | same run |
 | `agents/*.agent.md` | `.specify/agents/templates/*.agent.md` (17 files) | same run |
-| `templates/commands/<stem>.md` | `.claude/commands/speckit.<stem>.md`; `.qoder/commands/speckit.<stem>.md`; per-tool copies via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror (retired) | copies regenerated; `sync-mirrors.py --check` reports the per-tool line ok |
+| `templates/commands/<stem>.md` | `.claude/commands/speckit.<stem>.md`; `.qoder/commands/speckit.<stem>.md`; per-tool copies via `regen-command-copies.py`; NO `templates/commands/` mirror (retired) | copies regenerated; `sync-mirrors.py --check` reports the per-tool line ok |
 | `templates/plan-template.md` | `.specify/templates/plan-template.md` | same run |
 
 ## Execution Premises

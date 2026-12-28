@@ -32,6 +32,6 @@
 - Q2 process: `correction-applied` — the WP-04 decision was resolved with N-8/N-9/N-10 + SC-005, then re-run to zero; no hand-edit, no deletion, no dated record rewritten.
 - Q3 next action: pass — WP-05 is the next package and owns the guard/test alignment for the 2 base-from-WP-03 reds.
 - Q4 spine freshness: pass — spine is updated to WP-05 with the completed cleanup baseline.
-- Q5 territory/workspace: pass — the cleanup commit contains only this feature’s stores/team files/receipts/evidence; the pre-existing `smoke-081.txt` and `.specify/.specify/` were untouched.
+- Q5 territory/workspace: pass — the cleanup commit contains only this feature’s stores/team files/receipts/evidence; the pre-existing `smoke-081.txt` and `.specify/` were untouched.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction`.

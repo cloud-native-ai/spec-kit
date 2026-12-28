@@ -18,7 +18,7 @@ final_path: pass=8 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=8
 reason: none
 ```
 
-Command: `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/memory/features.md`
+Command: `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/features.md`
 (exit 0; reading `test-evidence/repairwave-closure-acceptance.txt`).
 
 The total fell from 9 to 8 because R2 moved SC-001 from the `final` path to `supporting`;
@@ -117,7 +117,7 @@ this wave.
    and worktree is removed (execution lesson 2). The worktree reading above is
    environment-degraded with named causes, never a pass.
 2. **ANOMALY — main-repo trigger state mutated again**: the suite run (started
-   `13:23:32Z`) wrote the MAIN repo's `.specify/memory/trigger/index.json`
+   `13:23:32Z`) wrote the MAIN repo's `.specify/trigger/index.json`
    (mtime `2026-11-09 13:23:59 +0800`; `git status` in the main repo shows it modified).
    Same trap as wp07's ANOMALY 1; it cannot be prevented from a nested worktree. The
    driver decides whether to restore the main-repo file.

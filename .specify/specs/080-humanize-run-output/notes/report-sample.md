@@ -19,7 +19,7 @@ verdict: success — 成功：指令 `python3 -c "print('out')"` 已执行，退
 
 - 无已知风险。
 - 限制：本次运行在会话内执行（`mode: in-session-degraded`），没有独立上下文与独立工具集；观测来自本会话。
-- 来源清单：`.specify/instructions.md`（read）、`.specify/memory/constitution.md`（read）、`.specify/memory/glossary.md`（read）、`.specify/memory/features.md` 062 行投影（read）、本次会话（read）。缺失来源：无。
+- 来源清单：`.specify/instructions.md`（read）、`.specify/constitution.md`（read）、`.specify/glossary.md`（read）、`.specify/features.md` 062 行投影（read）、本次会话（read）。缺失来源：无。
 
 ## Next Steps
 

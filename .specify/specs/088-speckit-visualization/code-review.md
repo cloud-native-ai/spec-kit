@@ -243,7 +243,7 @@
 <sub>15:58:29</sub>
 
 
-> **未提交范围（未评审）**: 29 个未提交路径未计入本次评审对象（.specify/memory/session/20261104T080021Z-run-determination-speckit-requirements-20261104t080021z.md, .specify/memory/session/20261105T030823Z-run-determination-speckit-clarify-20261105t030823z.md, .specify/memory/session/20261105T033628Z-run-determination-speckit-tasks-r20261105t033022z-082tasks.md, .specify/memory/session/20261105T034151Z-run-determination-speckit-requirements-r20261105t033420z-082.md, .specify/memory/session/20261105T034532Z-run-determination-speckit-clarify-r20261105t033420z-082a.md, .specify/memory/session/20261105T063435Z-run-determination-speckit-tasks-r20261105t033420z-082a.md, .specify/memory/session/20261105T075127Z-run-determination-speckit-requirements-r20261105t074027z-084.md, .specify/memory/session/20261105T080146Z-run-determination-speckit-clarify-r20261105t074027z-084a.md, .specify/memory/session/20261105T083523Z-run-determination-speckit-tasks-r20261105t074027z-084a.md, .specify/memory/session/20261105T094508Z-run-determination-speckit-analyze-r20261105t074027z-084a-r2.md, .specify/memory/session/20261105T111722Z-run-determination-speckit-analyze-r20261105t074027z-084a-r3.md, .specify/memory/exec-quant/records/20261106T040830002388Z-9d3fe0ac.json, .specify/memory/exec-quant/records/20261106T041355578171Z-fe0c1645.json, .specify/memory/exec-quant/records/20261106T043320619084Z-f4299a57.json, .specify/memory/exec-quant/records/20261106T043928897970Z-72b5067e.json, .specify/memory/exec-quant/records/20261106T044957654772Z-98988b68.json, .specify/memory/feedback/20261106T040836Z-speckit-requirements.md, .specify/memory/feedback/20261106T041358Z-speckit-clarify.md, .specify/memory/feedback/20261106T041409Z-speckit-clarify.md, .specify/memory/feedback/20261106T043324Z-speckit-tasks.md, .specify/memory/feedback/20261106T043933Z-speckit-checklist.md, .specify/memory/feedback/20261106T045013Z-speckit-analyze.md, .specify/memory/session/20261106T040825Z-run-determination-speckit-requirements-r20261106t040353z-087.md, .specify/memory/session/20261106T041353Z-run-determination-speckit-clarify-r20261106t040353z-087a.md, .specify/memory/session/20261106T043318Z-run-determination-speckit-tasks-r20261106t040353z-087a.md, .specify/memory/session/20261106T044954Z-run-determination-speckit-analyze-r20261106t040353z-087a.md, .specify/specs/088-speckit-visualization/test-evidence/review-smoke/, .specify/state/088-speckit-visualization.md, .specify/state/wp/）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 29 个未提交路径未计入本次评审对象（.specify/session/20261104T080021Z-run-determination-speckit-requirements-20261104t080021z.md, .specify/session/20261105T030823Z-run-determination-speckit-clarify-20261105t030823z.md, .specify/session/20261105T033628Z-run-determination-speckit-tasks-r20261105t033022z-082tasks.md, .specify/session/20261105T034151Z-run-determination-speckit-requirements-r20261105t033420z-082.md, .specify/session/20261105T034532Z-run-determination-speckit-clarify-r20261105t033420z-082a.md, .specify/session/20261105T063435Z-run-determination-speckit-tasks-r20261105t033420z-082a.md, .specify/session/20261105T075127Z-run-determination-speckit-requirements-r20261105t074027z-084.md, .specify/session/20261105T080146Z-run-determination-speckit-clarify-r20261105t074027z-084a.md, .specify/session/20261105T083523Z-run-determination-speckit-tasks-r20261105t074027z-084a.md, .specify/session/20261105T094508Z-run-determination-speckit-analyze-r20261105t074027z-084a-r2.md, .specify/session/20261105T111722Z-run-determination-speckit-analyze-r20261105t074027z-084a-r3.md, .specify/exec-quant/records/20261106T040830002388Z-9d3fe0ac.json, .specify/exec-quant/records/20261106T041355578171Z-fe0c1645.json, .specify/exec-quant/records/20261106T043320619084Z-f4299a57.json, .specify/exec-quant/records/20261106T043928897970Z-72b5067e.json, .specify/exec-quant/records/20261106T044957654772Z-98988b68.json, .specify/feedback/20261106T040836Z-speckit-requirements.md, .specify/feedback/20261106T041358Z-speckit-clarify.md, .specify/feedback/20261106T041409Z-speckit-clarify.md, .specify/feedback/20261106T043324Z-speckit-tasks.md, .specify/feedback/20261106T043933Z-speckit-checklist.md, .specify/feedback/20261106T045013Z-speckit-analyze.md, .specify/session/20261106T040825Z-run-determination-speckit-requirements-r20261106t040353z-087.md, .specify/session/20261106T041353Z-run-determination-speckit-clarify-r20261106t040353z-087a.md, .specify/session/20261106T043318Z-run-determination-speckit-tasks-r20261106t040353z-087a.md, .specify/session/20261106T044954Z-run-determination-speckit-analyze-r20261106t040353z-087a.md, .specify/specs/088-speckit-visualization/test-evidence/review-smoke/, .specify/state/088-speckit-visualization.md, .specify/state/wp/）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -311,19 +311,19 @@ file.026.path=.specify/agents/templates/reporter.agent.md
 file.026.verdict=reviewed
 file.027.path=.specify/agents/templates/sdd-analysis-worker.agent.md
 file.027.verdict=reviewed
-file.028.path=.specify/memory/exec-quant/records/20261106T042455074010Z-718d1935.json
+file.028.path=.specify/exec-quant/records/20261106T042455074010Z-718d1935.json
 file.028.verdict=reviewed
-file.029.path=.specify/memory/features.md
+file.029.path=.specify/features.md
 file.029.verdict=reviewed
 file.030.path=.specify/memory/features/088.md
 file.030.verdict=reviewed
-file.031.path=.specify/memory/feedback/20261106T042459Z-speckit-plan.md
+file.031.path=.specify/feedback/20261106T042459Z-speckit-plan.md
 file.031.verdict=reviewed
-file.032.path=.specify/memory/glossary.md
+file.032.path=.specify/glossary.md
 file.032.verdict=reviewed
-file.033.path=.specify/memory/register.md
+file.033.path=.specify/register.md
 file.033.verdict=reviewed
-file.034.path=.specify/memory/session/20261106T042449Z-run-determination-speckit-plan-r20261106t040353z-087a.md
+file.034.path=.specify/session/20261106T042449Z-run-determination-speckit-plan-r20261106t040353z-087a.md
 file.034.verdict=reviewed
 file.035.path=.specify/scripts/python/status-digest.py
 file.035.verdict=reviewed

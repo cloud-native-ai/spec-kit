@@ -76,7 +76,7 @@ python3 - <<'EOF'  # direct dual-width extraction over the fixture corpus
   one commit); a clean clone resolved both repo-relative targets (`test -f` green);
   the external target stays external.
 - Note (recorded fact, no live-register mutation): the live
-  `.specify/memory/register.md` holds zero `REC-` rows — 062's review (read-only per
+  `.specify/register.md` holds zero `REC-` rows — 062's review (read-only per
   FR-029/C-34) coined its `REC-C5`/`REC-C6` ids without registering them, and 063 does
   not retro-edit 062 artifacts. The C-12 mechanism landed by this feature is the
   *carrier* (template enumeration + register duty text at instructions line 176); the
@@ -115,7 +115,7 @@ substituted per the compiled convention line (尖括号为本轮运行时值—�
    "s63-test-20261019T182908Z"` echoed back unchanged — the engine never mints or
    replaces a run-id (C-24).
 6. `probe-utils.py --action compile-embeds --check` → `ok: True units: 74 drift: 0`.
-7. Backlog row: `.specify/memory/feedback/backlog.md` line 89 reads `closed(063
+7. Backlog row: `.specify/feedback/backlog.md` line 89 reads `closed(063
    C-20..C-25 落位 …)` — flipped in commit cf8c882e, the same commit as the recompile
    evidence (`git show --stat cf8c882e` carries backlog.md + the registry row).
 8. Teardown: `git worktree remove --force /tmp/s63-s6-worktree`; the worktree's

@@ -315,6 +315,6 @@ A–H 映射表与 Measurement Sources 两节按 092 原文一并搬运，未做
 | E 闭集声明被测量证伪 | 083 范围自相矛盾与基线三值；083 声称宪法第一条原则实不存在；089 恒等式 `367+737≠751`；084 排除行 8 vs 38 | `false-closed-set` | ND-FR-020 | ND-SC-008 | II（083 / 089 / 084 正文修复；本特性交付恒等式复算检出） |
 | F 常量与计数漂移 | 分解上限 40/60/80/30/120/160 六处；指令预算 37888 vs 38400；宪法 roster 陈旧计数；特性总数算术陈旧 | `stale-constant`, `multi-owner` | ND-FR-011, ND-FR-012, ND-FR-013 | ND-SC-006 | I（无 owner 的重复常量建 owner + 指针）与 II（历史正文的陈旧复制） |
 | G 守卫有语义缺口 | 090 顺序守卫丢失位置比较；`first_no == "1"` 同义反复；`RULE_SET` 漏 ⑧ | `superseded-live`（守卫侧） | ND-FR-009 | ND-SC-005 | I（首轮修复 + 守卫回收检出） |
-| H 路径与证据残留 | 086 写不存在的 `.specify/skills/external/…`；082/085 指向不存在的证据文件；`.specify/.tmp/086-*` 属正当历史 | `orphan-path` | ND-FR-009, ND-FR-016 | ND-SC-005, ND-SC-007 | II（正文路径字面量移交 086 / 082 / 085）；`.specify/.tmp/086-*` 登记为排除 |
+| H 路径与证据残留 | 086 写不存在的 `skills/external/…`；082/085 指向不存在的证据文件；`.specify/.tmp/086-*` 属正当历史 | `orphan-path` | ND-FR-009, ND-FR-016 | ND-SC-005, ND-SC-007 | II（正文路径字面量移交 086 / 082 / 085）；`.specify/.tmp/086-*` 登记为排除 |
 
 **双向校验（092 原文保留）**：无 ND-FR 承接的组（空集）与无组承接的检测类别（`deferral-marker` 目前只由理念层 ND-FR-002…ND-FR-005 承接、无 A–H 代表条目）都 MUST 在 plan 阶段显式说明——后者是预期，因为 A–H 回顾不专门检查延期措辞。

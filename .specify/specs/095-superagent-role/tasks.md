@@ -28,7 +28,7 @@
 
 ## Completion Gate
 
-- GATE-1: Full suite has zero NEW failures vs the implement-start baseline — check: `bash scripts/bash/run-tests.sh --names-out <current-names>`（baseline 的路径/旗标/比较形式归 `.specify/templates/commands/implement.md` § **Test runs**，不在此复述）后 `comm -13 <baseline-names> <current-names>` 在本次特性范围内为空
+- GATE-1: Full suite has zero NEW failures vs the implement-start baseline — check: `bash scripts/bash/run-tests.sh --names-out <current-names>`（baseline 的路径/旗标/比较形式归 `templates/commands/implement.md` § **Test runs**，不在此复述）后 `comm -13 <baseline-names> <current-names>` 在本次特性范围内为空
 - GATE-2: Every mirror obligation from `plan.md` § Mirror Obligations verified — check: `python3 scripts/python/sync-mirrors.py --check` 与 `notes/pre-change-measurements.md` §2 记录的 428 行 DIFF-class 基线比对，被触及的镜像对无 NEW drift
 - GATE-3: No `[ ]` or `[>]` task rows remain — check: `grep -cE '^- \[[ >]\]' .specify/specs/095-superagent-role/tasks.md` 返回 0
 - GATE-4: Every `final`-path success criterion is `pass` **and** the feature's smoke record is present — check: `verification.md` 中每个 `**Path**` 为 `final` 的 SC 行有 `SC-NNN_status=pass`，且 `smoke_command=`、`smoke_exit_code=0`、`smoke_evidence_path=`（路径存在且非空）俱在；条件集 owner：`shared/workflow/acceptance-hardening.md` § Gates
@@ -85,7 +85,7 @@
 
 **Purpose**: 建立证据落点并冻结后续行要读的基线，不改任何行为。
 
-- [X] T001 Capture the implement-start full-suite baseline by failure name through the runner (`bash scripts/bash/run-tests.sh --names-out <path>`) — the baseline's landing path, capture flag and name-level comparison form are owned by `.specify/templates/commands/implement.md` § **Test runs**（指针，不复述）; the targeted red-first set is each story's own contract module; the closure full-suite run is T051 (FR-036, FR-037)
+- [X] T001 Capture the implement-start full-suite baseline by failure name through the runner (`bash scripts/bash/run-tests.sh --names-out <path>`) — the baseline's landing path, capture flag and name-level comparison form are owned by `templates/commands/implement.md` § **Test runs**（指针，不复述）; the targeted red-first set is each story's own contract module; the closure full-suite run is T051 (FR-036, FR-037)
 - [X] T002 [P] Refresh the task-generation measurements into `.specify/specs/095-superagent-role/notes/pre-change-measurements.md` — re-run every command in that file (instruction sizes, mirror baseline, digest output, payload row count, slice inventory) and carry any changed value forward; the file was seeded by this tasks run on 2026-11-10 with real outputs (FR-033, FR-036)
 - [X] T003 [P] Re-freeze the clause-coverage baseline — `python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/095-superagent-role --freeze > .specify/specs/095-superagent-role/coverage-baseline.txt`; this tasks run froze it on 2026-11-10 (642 lines, `base-sha: 2c8da54c06e7`), and the implement pre-flight re-captures it (never cached) (FR-036) — [resolved 2026-11-10 (review-repair r1): the tasks-frozen baseline was first archived to `notes/coverage-baseline-2026-11-10-tasks-frozen.txt` (642 lines, base-sha 2c8da54c0) so the analyze reports' citations stay resolvable, then re-frozen in place at the implement pre-flight position (642 lines, base-sha d54b1c012)]
 

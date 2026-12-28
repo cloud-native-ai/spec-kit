@@ -8,7 +8,7 @@
   - `.specify/specs/086-efficient-test-execution/{plan.md,research.md,data-model.md,feature-ref.md,quickstart.md}`
   - `.specify/specs/086-efficient-test-execution/contracts/{runner-contract-086,budget-ledger-parser,principle-landing,dogfood-and-preservation}.contract.md`
   - `.specify/specs/086-efficient-test-execution/test-evidence/plan-gates.txt`
-  - `.specify/memory/features.md` row 086 and `.specify/memory/features/086.md` — Draft → Planned
+  - `.specify/features.md` row 086 and `.specify/memory/features/086.md` — Draft → Planned
   - commit `67bbae51`; branch `086-efficient-test-execution`
 - anomaly: none — no source/template/test edits, no deletions, 085 paths untouched (`git diff --stat` empty).
 

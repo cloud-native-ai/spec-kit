@@ -8,7 +8,7 @@
 
 - **No unmerged files / no conflict markers**: Git auto-merged all 7 overlapping files.
 - Semantic checks:
-  - `.specify/memory/features.md`: `Total Features: 65`; 068 row present; 058 row carries the 067 evolution note.
+  - `.specify/features.md`: `Total Features: 65`; 068 row present; 058 row carries the 067 evolution note.
   - `tests/contract/test_dogfooding_practice.py`: `FEEDBACK_ENGINE_ACTIONS` includes `ingest-exec-quant`; upstream's C-3 mirror test remains folded into `test_mirror_parity_suite.py`.
   - Six feature mirror pairs `cmp=0` (`feedback-utils.py`, `exec-quant.py`, `shared/workflow/feedback-step.md`, manage-feedback `SKILL.md` + two references).
   - Full `sync-mirrors.py --check` exit 0; `git diff --check` clean.

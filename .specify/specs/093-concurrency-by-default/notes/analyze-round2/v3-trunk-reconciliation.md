@@ -15,7 +15,7 @@
 | `.specify/anchoring/` | exists, **6** entries: `command-logic-as-classified-skills`, `draw-diagram-interactive`, `draw-two-layer-structure`, `post-refactor-mechanism-integrity`, `session-driven-self-improvement`, `skill-layer-install-separation` |
 | Owner page | `shared/definitions/goal-definitions.md:3` declares itself single source of truth; `:31` global scope = Anchoring at `.specify/anchoring/<slug>/goal.md`; `:34` **"No 'temporary' property. A scope is not a lifetime"**; `:44` and `:189` map the retired names forward ("Temporary Goal" / "Temporary Team" → spec-scoped Goal / team); `:180` says the directory rename is the path side of the concept rename |
 | Partial rename (confirmed, not repaired by 093) | `scripts/python/goal-utils.py:59` `ARCHIVE_DIRNAME = ".specify/anchoring"`; `:63` `DEFINITION_FILENAME = "goal.md"`; `:146`/`:1339` `--scope` closed set still `global / spec / auto` |
-| Checkpoint protocol section name | `skills/sdd-loop-driver/references/checkpoint-protocol.md:19,171` → **"## 2. Goal progress"** (093's checkpoints say "Temporary Goal progress") |
+| Checkpoint protocol section name | `.specify/skills/sdd-loop-driver/references/checkpoint-protocol.md:19,171` → **"## 2. Goal progress"** (093's checkpoints say "Temporary Goal progress") |
 | Feature registry | `features.md` carries **two `092` rows**: row with 092 Non-Disposable (merged into 090, archive pointer) and row with 092 Goal/Team Parallel; 093 is row 093 |
 
 ---

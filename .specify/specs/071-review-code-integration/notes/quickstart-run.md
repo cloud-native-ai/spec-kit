@@ -233,7 +233,7 @@ The `/speckit.feedback` run itself is **blocked**: it is a prompt, and this stag
 
 - the classification duty is on both surfaces C-57 names — `templates/commands/review.md:117` ("Only framework friction may be posted… a code defect … MUST NOT be posted as a feedback entry") and `skills/internal/code-review/SKILL.md:96-97` (the Chinese counterpart, with the `code-review.md` retention rule);
 - all three units are already registered in the probe registry, so no wrap-up recompilation is needed — `speckit-review-wrapup` (line 78), `skill-code-review-wrapup` (line 87), `skill-review-sdd-process-wrapup` (line 174) of `.specify/shared/definitions/probe-definitions.md`;
-- the store named on both surfaces is project-local (`scope: local`, `.specify/memory/feedback/`), unbounded-auto-transmission is forbidden by the surrounding text, and this feature added no second destination.
+- the store named on both surfaces is project-local (`scope: local`, `.specify/feedback/`), unbounded-auto-transmission is forbidden by the surrounding text, and this feature added no second destination.
 
 The two constructed samples — a framework-friction entry judged legal, a code defect judged a violation — are pinned by `tests/contract/test_review_feedback_boundary.py`, which is green in this part's closure run (T036). That is a second witness, not a run of the scenario.
 

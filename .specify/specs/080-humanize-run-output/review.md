@@ -92,7 +92,7 @@
 | Segment verdict | `not-evaluated` | reason: this stage's directive limits the review object to the SDD process; the `code-review` skill was not loaded and no subagent was dispatched |
 | Gate verdict | `not-evaluated` | the `Implemented → Ready for Review` transition was not judged; no `code-review.md` existence test was performed |
 | Reason, when one applies | `not-evaluated`: 本阶段指令把评审对象限定为 SDD 过程（process segment only），code segment 未派发，故无 coverage receipt、无合并门判定 | run directive; `templates/commands/review.md:31,105` |
-| Uncommitted scope | 工作树未被评审：`M .specify/memory/session/20261029T101833Z-run-determination-speckit-checklist-r20261029t172918z-076a-c.md`（既有脏文件，未触碰）、`?? .specify/specs/080-humanize-run-output/baseline-failed.txt`、`?? .specify/state/080-humanize-run-output.md`（驱动状态脊）。本报告不据此作出任何通过结论。 | `git status --short` at review time |
+| Uncommitted scope | 工作树未被评审：`M .specify/session/20261029T101833Z-run-determination-speckit-checklist-r20261029t172918z-076a-c.md`（既有脏文件，未触碰）、`?? .specify/specs/080-humanize-run-output/baseline-failed.txt`、`?? .specify/state/080-humanize-run-output.md`（驱动状态脊）。本报告不据此作出任何通过结论。 | `git status --short` at review time |
 | Record | `not written` | triage value is not `run` |
 | Archive | `none` | first review run for this feature |
 
@@ -281,7 +281,7 @@
   ```
 
   实测：`ls .specify/specs/080-humanize-run-output/code-review.md` → `No such file or directory`。
-- **Why it's a problem**: 命令模板把双段写成不可选择、不可跳过；无人值守的 review 阶段却只派发了过程段，所以第三个条件（`code-review.md` 存在）从未被检验，`Implemented → Ready for Review` 的迁移也没有被判定。模板允许 `not-evaluated` 的代码段不阻塞迁移，但前提是它被显式记录；本特性连 `code-review.md` 与代码段记录都不存在，读者无法区分“代码段没跑”与“跑了但没发现问题”。该缺口已在 078 评审登记为 **REC-078-07**（`.specify/memory/register.md`，`open`），本特性再次命中——这是复发，不是新发现。
+- **Why it's a problem**: 命令模板把双段写成不可选择、不可跳过；无人值守的 review 阶段却只派发了过程段，所以第三个条件（`code-review.md` 存在）从未被检验，`Implemented → Ready for Review` 的迁移也没有被判定。模板允许 `not-evaluated` 的代码段不阻塞迁移，但前提是它被显式记录；本特性连 `code-review.md` 与代码段记录都不存在，读者无法区分“代码段没跑”与“跑了但没发现问题”。该缺口已在 078 评审登记为 **REC-078-07**（`.specify/register.md`，`open`），本特性再次命中——这是复发，不是新发现。
 - **Proposed fix**: 执行已登记的 **REC-078-07**：为 `/speckit.review` 增加一个非阻断的 process-only triage 值，并把未判定的迁移门写进 § 2.1。若该行短期不落地，至少由驱动侧在 review 阶段补写 `not-evaluated` 的代码段记录。
 
 ### F10 — plan 与 checklist 的同作者自评没有独立复核，只有 analyze 阶段补上了（P2）

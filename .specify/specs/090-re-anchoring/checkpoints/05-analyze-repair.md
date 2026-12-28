@@ -4,7 +4,7 @@
 
 - sentinel: TASKS-DONE
 - U4: pass — commit `52d0700d`; `validate-tasks.py` PASS (0 error / 0 warning); `decomposition-check --mode tasks` proceed (10 FR / 39 rows / 31 clause claims); `account-clause-coverage.py --spec-dir .specify/specs/090-re-anchoring` exit 0 (`fr.claimed 10/10`, `uncovered_beyond_baseline 0`)
-- artifacts: `.specify/specs/090-re-anchoring/tasks.md` (§ Green Partition, § FR → citation group, DoD-1/DoD-2/DoD-6, GATE-6, T032/T033 rewritten, T039 added), the four `contracts/` pages (canonical clause form + citation groups), `research.md` R9, `feature-ref.md` F-1/F-2, `.specify/memory/register.md` (F-01…F-05@090)
+- artifacts: `.specify/specs/090-re-anchoring/tasks.md` (§ Green Partition, § FR → citation group, DoD-1/DoD-2/DoD-6, GATE-6, T032/T033 rewritten, T039 added), the four `contracts/` pages (canonical clause form + citation groups), `research.md` R9, `feature-ref.md` F-1/F-2, `.specify/register.md` (F-01…F-05@090)
 - evidence: `test-evidence/{validate-tasks,account-clause-coverage,decomposition-tasks}-analyze-repair.txt`, `green-partition-check.txt`, `fr-lane-check.txt`, `resolved-markers.txt`
 - anomaly: the instruction called the remaining finding "MEDIUM F-05"; the repo records F-05 as an environment fact (no pytest on `PATH` `python3`), so F-05 was read as the recovery of `research.md` R9 + `feature-ref.md` F-1/F-2, which is what the instruction then described
 

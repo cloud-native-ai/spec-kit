@@ -25,6 +25,6 @@
 - Q2 process: `decision-needed` was surfaced by the executor, not smoothed over; the driver resolved it as a correction consistent with FR-061 and dispatched a bounded repair. The 5 downstream reds remain owned by T039/T040.
 - Q3 next action: pass — WP-02b is the package’s repair before WP-03.
 - Q4 spine freshness: pass — spine will record attempt 2 before the repair dispatch.
-- Q5 territory/workspace: pass — the partial commit contains only WP-02 files; the pre-existing `smoke-081.txt` and `.specify/.specify/` were untouched.
+- Q5 territory/workspace: pass — the partial commit contains only WP-02 files; the pre-existing `smoke-081.txt` and `.specify/` were untouched.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction`.

@@ -160,7 +160,7 @@ write territory and the dispatch forbids changing a team definition for this fin
 
 - **C1 (2)**: `shared/definitions/derivation-definitions.md` and its `.specify/shared/` mirror —
   `| **Goal** | Project-level authored end state, measured by degree — a different plane entirely |`
-- **C4 (1)**: `.specify/memory/tools/build-summary-input.py.md:35` — stale `--out` default
+- **C4 (1)**: `.specify/tools/build-summary-input.py.md:35` — stale `--out` default
   `.specify/goal/<goal-slug>/summary/data/project-input.yaml`
 
 C2 / C3 / C5 / C6 / C7 read **0**; the injection case still turns the scan red. T067's "C1–C7 = 0" is

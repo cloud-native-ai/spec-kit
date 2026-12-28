@@ -1,0 +1,10 @@
+{
+  "kind": "speckit.renumber.dismissal",
+  "schema_version": 1,
+  "group_id": "b947bdf1616e",
+  "decided_at": "2026-12-28T13:43:36Z",
+  "reason": ".specify/renumber/dismissals/20261228-dismiss-all-34-reason.md",
+  "reopened": false,
+  "family": "local",
+  "old_token": "CHK012"
+}

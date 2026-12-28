@@ -70,7 +70,7 @@
 
 - **M-10 副本再生成**：`python3 scripts/python/regen-command-copies.py --check` → `OK: all per-tool command copies match the source templates.`，rc 0。docs 命令副本四份在位（`.claude/commands/speckit.docs.md`、`.github/prompts/speckit.docs.prompt.md`、`.qoder/commands/speckit.docs.md`、`.opencode/command/speckit.docs.md`）。
 - **M-10 技能镜像**：`python3 scripts/python/sync-mirrors.py --check --only skills/external/create-docs --only skills/external/improve-docs` → `ok skills/external/ == .specify/skills/ (8 files, byte-identical)`，rc 0。两技能的镜像目录均在位。
-- `.specify/templates/commands/` 已 RETIRED（模板与测试双证：`sync-mirrors.py` 注释 + `test_c1_source_and_mirror`）；命令面只经 `regen-command-copies.py` 扇出。
+- `templates/commands/` 已 RETIRED（模板与测试双证：`sync-mirrors.py` 注释 + `test_c1_source_and_mirror`）；命令面只经 `regen-command-copies.py` 扇出。
 
 **结论**：EP-004 成立。镜像义务判据 = 相对上述基线零**新增**漂移；编辑只发生在框架源（`templates/commands/docs.md`、`skills/external/*`）。
 

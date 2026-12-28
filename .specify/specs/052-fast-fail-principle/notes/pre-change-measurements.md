@@ -104,9 +104,9 @@ done
 | 4 | 活动指令文件 `## ` 节数 | `grep -c '^## ' .specify/instructions.md` | **19** | 20 |
 | 5 | 三个锚点章节行号 | `grep -n '^## Token Efficiency Discipline\|^## User-Facing Comprehension\|^## Dogfooding Practice' templates/instructions-template.md` | **66 / 74 / 86** | 递增,新章节落在 74 与 86 之间 |
 | 6 | 宪章模板原则数 | `grep -c '^### [IVX]*\. ' templates/constitution-template.md` | **13** | 14 |
-| 7 | 活动宪章原则数 | `grep -c '^### [IVX]*\. ' .specify/memory/constitution.md` | **15** | 16 |
+| 7 | 活动宪章原则数 | `grep -c '^### [IVX]*\. ' .specify/constitution.md` | **15** | 16 |
 | 8 | 命令 `MUST include` 条目数 | `grep -c 'MUST include' templates/commands/constitution.md` | **7** | 8 |
-| 9 | 活动宪章版本 | `grep -oP '^\*\*Version\*\*: \K[0-9.]+' .specify/memory/constitution.md` | **1.12.0** | 1.13.0 |
+| 9 | 活动宪章版本 | `grep -oP '^\*\*Version\*\*: \K[0-9.]+' .specify/constitution.md` | **1.12.0** | 1.13.0 |
 | 10 | 出厂 Agent 预设份数 | `ls -1 agents/*.agent.md \| wc -l` | **2** | 2(不变) |
 | 11 | Per-Agent Payload 字段行数 | `awk '/^Per-Agent Payload:/,/^Context Isolation Rules:/' skills/internal/create-team/references/patterns.md \| grep -c '^| \`'` | **5** | 6 |
 | 12 | UFC 类表规则真源路径数(去重) | 见下方脚本(口径同 `test_user_facing_comprehension_doc.py:394-397`) | **8**(8 个路径逐个 `is_file()` 为 True) | 9 |
@@ -125,7 +125,7 @@ done
 
 ### 第 9 行的命令形态警告(本轮实测踩过)
 
-裸 `grep -o '1\.[0-9]*\.[0-9]*' .specify/memory/constitution.md | head -1` 会命中 Sync Impact Report 的 `Version change: 1.11.0 →` 行而得 **1.11.0**(错);MUST 用锚定形态 `grep -oP '^\*\*Version\*\*: \K[0-9.]+'` 得 **1.12.0**(对)。
+裸 `grep -o '1\.[0-9]*\.[0-9]*' .specify/constitution.md | head -1` 会命中 Sync Impact Report 的 `Version change: 1.11.0 →` 行而得 **1.11.0**(错);MUST 用锚定形态 `grep -oP '^\*\*Version\*\*: \K[0-9.]+'` 得 **1.12.0**(对)。
 
 ### 第 22 行的两个命令形态警告(本轮实测踩过)
 
@@ -245,4 +245,4 @@ gitignore 准入:本运行预期写出的 9 个产物路径(`notes/*.md` ×4、`
 `.specify/gate.yaml` **存在**,故每个阶段的编辑前 MUST 跑 `gate-check.py` 并把判定回显。
 
 - Phase 1 计划写入路径 ×2 → `allow` ×2,**GATE_EXIT=0**。
-- ⚠️ **已预见的 CONFIRM**:`confirm:` 清单含 `.specify/memory/constitution.md`,即 **T022 的写入目标**。Phase 5 将返回 exit 1,届时 MUST 先取得用户明确同意再写,不得自行绕过。
+- ⚠️ **已预见的 CONFIRM**:`confirm:` 清单含 `.specify/constitution.md`,即 **T022 的写入目标**。Phase 5 将返回 exit 1,届时 MUST 先取得用户明确同意再写,不得自行绕过。

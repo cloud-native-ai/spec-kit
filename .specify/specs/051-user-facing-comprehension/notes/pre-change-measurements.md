@@ -215,7 +215,7 @@ re-freeze yields an empty set and the criterion's shape is unchanged.
 | `## ` sections in `templates/instructions-template.md` | **17** | `grep -c '^## ' templates/instructions-template.md` |
 | `## ` sections in `.specify/instructions.md` | **18** | `grep -c '^## ' .specify/instructions.md` |
 | Principles in `templates/constitution-template.md` | **11** (I…XI) | `grep -cE '^### [IVXLC0-9]+\.' templates/constitution-template.md` |
-| Principles in `.specify/memory/constitution.md` | **14** (I…XIV) | same, on that file |
+| Principles in `.specify/constitution.md` | **14** (I…XIV) | same, on that file |
 | `**MUST include** a principle for` entries | **5** | `grep -c '\*\*MUST include\*\* a principle for' templates/commands/constitution.md` |
 | `len(BLOCKING_PATTERNS)` | **17** | importlib-load the scanner, then `len(m.BLOCKING_PATTERNS)` |
 
@@ -282,7 +282,7 @@ wrong.
 ## ⑤ Unit + integration baseline (added at US3, 2026-09-18)
 
 T001 froze only `tests/contract/`, because that is what GATE-1 and DoD-10 compare. US3 edited
-`templates/constitution-template.md` and `.specify/memory/constitution.md`, which the
+`templates/constitution-template.md` and `.specify/constitution.md`, which the
 `tests/unit` and `tests/integration` suites also read, so their state had to be attributed
 rather than assumed. Measured by running the same selection in a throwaway worktree at the
 comparison base and diffing the failure-name sets:

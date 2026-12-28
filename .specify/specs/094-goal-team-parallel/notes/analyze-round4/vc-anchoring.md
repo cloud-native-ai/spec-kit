@@ -129,7 +129,7 @@ Neither 16 nor 18 matches the tree. **MEDIUM** — fix `plan.md:53`, `plan.md:25
 - H-5: `data-model.md:21,42`
 - M-1: `contracts/unified-archive-and-migration.md:125` (keep 6)
 - M-2: `contracts/owner-rewrites-and-tests.md:22` (→ `Goal/Team（085）`)
-- M-3: `.specify/memory/features.md:4` (→ 88)
+- M-3: `.specify/features.md:4` (→ 88)
 - M-4: `team/094-goal-team-parallel/team.md:2,4,17,37`
 - M-5: `plan.md:53`, `plan.md:258`, `requirements.md:320`
 - M-6: `requirements.md:14`; `tasks.md:3,5`

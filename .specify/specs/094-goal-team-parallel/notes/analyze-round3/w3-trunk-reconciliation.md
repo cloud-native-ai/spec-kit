@@ -168,7 +168,7 @@ Partition check: L ∪ P ∪ D ∪ S = **43**, pairwise disjoint, no FR unclassi
 ### 4.1 The two `092` rows on trunk
 
 - `features.md:99` — `| 092 | Non-Disposable（不可一次性处置） | … | Planned | .specify/memory/features/092.md | .specify/specs/092-non-disposable/requirements.md |` — status note says **"merged into 090 … registry row retained as an archive pointer"**.
-- `features.md:101` — `| 092 | Goal/Team Parallel（目标/施工队 × spec 并行） | … | Planned | .specify/memory/features/094-goal-team-parallel.md | .specify/specs/094-goal-team-parallel/requirements.md |` — **ours**.
+- `features.md:101` — `| 092 | Goal/Team Parallel（目标/施工队 × spec 并行） | … | Planned | .specify/features/094-goal-team-parallel.md | .specify/specs/094-goal-team-parallel/requirements.md |` — **ours**.
 
 Detail-file split is already in place and is **not** ambiguous:
 - `features/092.md` = Non-Disposable (title line `**Feature ID**: 092`)
@@ -196,14 +196,14 @@ The **pattern** is: the *incoming* line yields the number; the registry header c
 | Spec directory | `.specify/specs/094-goal-team-parallel/` | rename → `094-goal-team-parallel/` |
 | State spine | `.specify/state/094-goal-team-parallel.md` | rename; `slice:` / run_id / `stage_base_commit` lines stay as recorded history |
 | Registry row | `features.md:101` | id `092` → `094`; header `Total Features: 87` → `88` is then automatically consistent (88 rows / 88 ids) |
-| Feature detail | `.specify/memory/features/094-goal-team-parallel.md` | rename → `094-…md`; in-file id lines |
+| Feature detail | `.specify/features/094-goal-team-parallel.md` | rename → `094-…md`; in-file id lines |
 | Register entries | `register.md:192` (`C-01…L-03@092`), possibly any `D-*` / `REC-*` rows we own | rewrite the `@092` tag and cited paths |
 | In-spec identity | `requirements.md:1` title, `:3` branch, `:5`/`plan.md` inputs, `goal/094-goal-team-parallel/goal.md`, `team/094-goal-team-parallel/team.md` (slug + `name:`), `coverage-baseline.txt`, `feature-ref.md`, checkpoints, `quickstart.md` | mechanical rewrite, 45 in-dir references |
 | 14 out-of-dir references | `features.md`, `features/094-goal-team-parallel.md`, `register.md`, `.specify/state/094-goal-team-parallel.md`, 3 feedback files, 7 run-determination session files | feedback + session files are **dated records** → see below |
 
 **MUST NOT change** (recorded history / dated evidence):
 - historical commit messages (`d03fca61`, `096f825e`, …) — never rewrite history
-- `.specify/memory/session/*run-determination*` files and `.specify/memory/feedback/*` files — dated one-file-per-entry records carrying `r20261109T064500Z-092a`; rewriting them would falsify a measurement record
+- `.specify/session/*run-determination*` files and `.specify/feedback/*` files — dated one-file-per-entry records carrying `r20261109T064500Z-092a`; rewriting them would falsify a measurement record
 - `test-evidence/*` readings (they quote run ids and paths as measured)
 - the ND feature's own `092` (`092-non-disposable`) — it is a *different* feature and its id stays; the archive-pointer row at `features.md:99` stays as is
 - the unrelated `092 handoff` notes in `.specify/agents/templates/reporter.agent.md:51`, `.specify/shared/definitions/harness-triple-definitions.md:53`, `.specify/shared/declarations/exclusions/no-harness-asset.yaml:271` — **these refer to a THIRD 092 lineage** (092 A2/A3/D3/D4 handoff items), not to non-disposable and not to us. See anomaly A-02.
@@ -259,7 +259,7 @@ The **only** consumer of the number `092` outside our line is feature `093`. Its
 ## 7. Evidence pointers
 
 - Trunk HEAD: `738a42fa`; upstream merge `a72138e1`; rename+merge commit `8edd955d`
-- Registry: `.specify/memory/features.md:4` (Total Features 87), `:98` (090 Implemented), `:99` (092 ND pointer), `:101` (092 ours)
+- Registry: `.specify/features.md:4` (Total Features 87), `:98` (090 Implemented), `:99` (092 ND pointer), `:101` (092 ours)
 - Concept owner: `.specify/shared/definitions/goal-definitions.md:25-44` (scope), `:163-182` (storage/archive), `:191-197` (binding), `:198-208` (terminology)
 - Engine: `scripts/python/goal-utils.py:59` (`ARCHIVE_DIRNAME`), `:63` (`DEFINITION_FILENAME`), `:1340-1354` (`--scope` choices), live `resolve-scope` run 2026-11-09T09:04Z
 - Un-migrated surfaces: `.specify/shared/definitions/framework-map.md:12`, `.specify/shared/definitions/sdd-routing-definitions.md:41`, `skills/external/sdd-loop-driver/SKILL.md:45`, `.specify/specs/090-re-anchoring/requirements.md:190,198,248`, `.specify/specs/085-sdd-temporary-goal-team/requirements.md:26,180,194,267`

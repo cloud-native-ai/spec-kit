@@ -67,7 +67,7 @@ A `refuse`/`blocked` item MUST NOT be silently skipped: it stays in the plan and
 ## M-6 Receipt and resume
 
 - New runs write `receiptVersion=2` receipts at `.specify/migrate/receipts/<run-id>.json` (the store's new root; `migrate_receipts_dir` is updated). The run's own receipt is created with `O_EXCL` before planning-as-applied begins; dry-runs write no receipt.
-- Resume input: the most recent `status=running` receipt (or the last `aborted`). Version-1 receipts are read-only inputs during the transition: before the old receipts store has been relocated, the resume scan MAY read `.specify/memory/migrate/receipts/` as a legacy location — the literal lives only in the declaration's `retired_container` (L-5), so this is a declaration-derived legacy read (A-8), not a runtime fallback.
+- Resume input: the most recent `status=running` receipt (or the last `aborted`). Version-1 receipts are read-only inputs during the transition: before the old receipts store has been relocated, the resume scan MAY read `.specify/migrate/receipts/` as a legacy location — the literal lives only in the declaration's `retired_container` (L-5), so this is a declaration-derived legacy read (A-8), not a runtime fallback.
 - Resume decisions use the old receipt's `entries[]`/`recover[]` and the current digests, never paths recomputed from the new run's assumptions.
 - Idempotence: after a completed run, a second apply sees no old roots, emits no store items, and exits `clean`. A second dry-run is byte-identical to the first after completion.
 - Concurrency: two simultaneous runs produce distinct run-id paths; the store items are guarded by digest/manifest checks, so a concurrent old-version writer produces a digest mismatch → `failed` + `aborted`, never silent loss.
@@ -75,7 +75,7 @@ A `refuse`/`blocked` item MUST NOT be silently skipped: it stays in the plan and
 ## M-7 Ordering and interactions
 
 - `anchor-layout` remains the only owner of anchor relocation; `store-layout` never moves `constitution.md`, `features.md`, or `features/` entries (they are not store entries).
-- `migration-residue` MUST drop the obsolete `legacy-tools-registry` finding (`.specify/tools` flagged when `.specify/memory/tools` exists): the target semantics invert in this feature (A-5). No other residue class changes.
+- `migration-residue` MUST drop the obsolete `legacy-tools-registry` finding (`.specify/tools` flagged when `.specify/tools` exists): the target semantics invert in this feature (A-5). No other residue class changes.
 - The `migrate` receipt store is itself a store item (`migrate`); a run's own receipt is excluded from conflict counting (M-3).
 - `specify init` never migrates; it seeds the new layout, skips legacy content, and prints the pointer to `specify migrate` (FR-013).
 - After completion, no engine reads the old root; the only remaining readers are this migration, the anchor-layout migration, and the sanitize legacy-residue scanner (L-5).

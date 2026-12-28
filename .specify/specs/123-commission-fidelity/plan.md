@@ -180,7 +180,7 @@ tests/contract/                        # 新增 test_commission_fidelity.py（�
 | `shared/definitions/commission-fidelity-definitions.md` | `.specify/shared/definitions/commission-fidelity-definitions.md`（pair `shared → .specify/shared`，lenient，无排除） | `python3 scripts/python/sync-mirrors.py --check --only shared` — 与编辑前基线比较无**新增**漂移；`cmp` 新对逐字节一致 |
 | `tests/`、`.specify/specs/123-commission-fidelity/`、registry 载体 | —（无镜像 / 无分发义务） | 登记为 no-mirror surfaces；`feature-ref.md` § 镜像映射同表 |
 
-`templates/commands/` 与 per-tool 命令副本**不在本变更集内**（零命令模板改动）；`.specify/templates/commands/` 已 RETIRED，本特性不涉及 `regen-command-copies.py`。
+`templates/commands/` 与 per-tool 命令副本**不在本变更集内**（零命令模板改动）；`templates/commands/` 已 RETIRED，本特性不涉及 `regen-command-copies.py`。
 
 ## Fact Impact Sweep
 

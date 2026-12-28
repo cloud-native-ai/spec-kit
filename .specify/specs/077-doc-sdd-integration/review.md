@@ -190,7 +190,7 @@ The findings themselves live in `.specify/specs/077-doc-sdd-integration/code-rev
 
 - **Severity**: P2
 - **Category**: Documentation
-- **Location**: `.specify/memory/features.md:86`（absolute: `/Users/liuqiming.lqm/project/cloud-native-ai/spec-kit/.specify/memory/features.md`）
+- **Location**: `.specify/features.md:86`（absolute: `/Users/liuqiming.lqm/project/cloud-native-ai/spec-kit/.specify/memory/features.md`）
 - **Evidence** (verbatim quote):
 
   ```
@@ -250,7 +250,7 @@ The findings themselves live in `.specify/specs/077-doc-sdd-integration/code-rev
 ### 5.5 Documentation Improvements
 
 - **REC_D1 — 派生计数只在一处落值** — Target: `.specify/specs/*/checklists/readiness-*.md` 的处置表 + 状态脊阶段记录. Change: analyze 每轮的严重度计数只在处置表出现；状态脊与 `features.md` 只写指针（"见处置表第 N 行"）。Source: F4, F5. Expected impact: 同一个数字不会三处两个值。
-- **REC_D2 — 登记面必须与本特性的全部阶段轮次对齐** — Target: `.specify/memory/features.md` 的 feature 行与 `features/<ID>.md` § Latest Review. Change: `/speckit.implement` 收尾时用一条脚本从状态脊的 `### analyze` 段生成该行文字，而不是手写。Source: F5. Expected impact: 第三轮 analyze 这类"发生在 implement 之前、却要在 implement 收尾才登记"的事件不再漏记。
+- **REC_D2 — 登记面必须与本特性的全部阶段轮次对齐** — Target: `.specify/features.md` 的 feature 行与 `features/<ID>.md` § Latest Review. Change: `/speckit.implement` 收尾时用一条脚本从状态脊的 `### analyze` 段生成该行文字，而不是手写。Source: F5. Expected impact: 第三轮 analyze 这类"发生在 implement 之前、却要在 implement 收尾才登记"的事件不再漏记。
 
 （`### 5.2 Command Prompt Improvements` 无推荐项，按模板要求不保留空标题。）
 

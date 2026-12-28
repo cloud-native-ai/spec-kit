@@ -160,7 +160,7 @@ Baseline measured **before** any edit (2026-11-10): `python3 scripts/python/sync
 | `skills/internal/create-team/SKILL.md`, `references/patterns.md` | `.specify/skills/internal/create-team/…` | same |
 | `skills/external/sdd-loop-driver/SKILL.md`, `references/stage-prompts.md` | `.specify/skills/sdd-loop-driver/…` | same |
 
-No `.specify/templates/commands/` mirror exists (retired); this feature changes no `/speckit.*` command file, so `regen-command-copies.py` is not invoked. Disclosed: syncing the three pre-existing-dirty definition mirrors necessarily commits their pre-existing path-prefix drift in normalized (source) form; every other dirty file in the tree is left untouched and uncommitted.
+No `templates/commands/` mirror exists (retired); this feature changes no `/speckit.*` command file, so `regen-command-copies.py` is not invoked. Disclosed: syncing the three pre-existing-dirty definition mirrors necessarily commits their pre-existing path-prefix drift in normalized (source) form; every other dirty file in the tree is left untouched and uncommitted.
 
 ## Execution Premises
 

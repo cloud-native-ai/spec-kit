@@ -36,7 +36,7 @@
 | 15 | `tests/contract/test_fast_fail_discipline.py` | edit — deliberate `FACTORY_PRESETS` 17 → 18 and the bounded count 19 → 20 | FR-001 |
 | 16 | `tests/fixtures/sdd-observer/` | **NEW** fixture directory — line builder (spine + quartet + checkpoints + git), dual-line builder, failure builder | SC-001, SC-003, SC-005, SC-007 |
 | 17 | `docs/reference/skills/sdd-loop-driver.md` | edit — one short observer section (mechanism sentence + owner pointers) | FR-001, FR-018 |
-| 18 | `.specify/features.md` row 096 + `.specify/features/096.md` | registry (this plan creates both; status `Planned`) | — |
+| 18 | `.specify/features.md` row 096 + `.specify/features/096-sdd-observer-agent.md` | registry (this plan creates both; status `Planned`) | — |
 | 19 | `.specify/specs/096-sdd-observer-agent/test-evidence/` | plan + implement evidence (gate readings, tamper drills, baseline captures) | SC-001…SC-007 |
 
 Every row 2, 3, 6 and 10 reaches the runtime tree through framework generators, so none is written twice by hand.

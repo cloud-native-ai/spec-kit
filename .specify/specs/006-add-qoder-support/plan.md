@@ -3,7 +3,7 @@
 **Branch**: `006-add-qoder-support` | **Date**: 2026-03-29 | **Spec**: [.specify/specs/006-add-qoder-support/requirements.md](.specify/specs/006-add-qoder-support/requirements.md)
 **Input**: Specification from `.specify/specs/006-add-qoder-support/requirements.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command. See `templates/commands/plan.md` for the execution workflow.
 
 ## Summary
 

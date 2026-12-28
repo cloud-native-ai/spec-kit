@@ -401,7 +401,7 @@ was changed by this audit; `G7` and `G2` keep their documented `direct` verdicts
 ## 5. spec-kit / SDD Improvement Recommendations
 
 > `REC-…` identifiers below are coined here and are **not** registered in
-> `.specify/memory/register.md` by this run: the dispatch that commissioned this review scopes the
+> `.specify/register.md` by this run: the dispatch that commissioned this review scopes the
 > commit to `review.md` plus its evidence and forbids staging anything else, so registration is left
 > to the driver. Coining without registering is disclosed rather than silently done.
 

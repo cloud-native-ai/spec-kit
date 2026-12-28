@@ -320,7 +320,7 @@
 
 
 
-> **未提交范围（未评审）**: 28 个未提交路径未计入本次评审对象（.specify/memory/evidence/ev-20261105-065313-sdd-project-setup/, .specify/memory/exec-quant/records/20261105T034151386780Z-daca16a4.json, .specify/memory/exec-quant/records/20261105T034532226069Z-96d1a028.json, .specify/memory/exec-quant/records/20261105T041200397349Z-a9009299.json, .specify/memory/exec-quant/records/20261105T063435844961Z-07328654.json, .specify/memory/exec-quant/records/20261105T064151381207Z-e872cc64.json, .specify/memory/exec-quant/records/20261105T064501480379Z-39045a33.json, .specify/memory/exec-quant/records/20261105T070126815174Z-7b76709d.json, .specify/memory/feedback/20261105T034201Z-speckit-requirements.md, .specify/memory/feedback/20261105T034532Z-speckit-clarify.md, .specify/memory/feedback/20261105T041200Z-speckit-plan.md, .specify/memory/feedback/20261105T063435Z-speckit-tasks.md, .specify/memory/feedback/20261105T064151Z-speckit-checklist.md, .specify/memory/feedback/20261105T064512Z-speckit-analyze.md, .specify/memory/feedback/20261105T064532Z-speckit-analyze.md, .specify/memory/feedback/20261105T070132Z-speckit-analyze.md, .specify/memory/session/20261105T034151Z-run-determination-speckit-requirements-r20261105t033420z-082.md, .specify/memory/session/20261105T034532Z-run-determination-speckit-clarify-r20261105t033420z-082a.md, .specify/memory/session/20261105T041200Z-run-determination-speckit-plan-r20261105t033420z-082a.md, .specify/memory/session/20261105T063435Z-run-determination-speckit-tasks-r20261105t033420z-082a.md, .specify/memory/session/20261105T064151Z-run-determination-speckit-checklist-r20261105t033420z-082a.md, .specify/memory/session/20261105T064459Z-run-determination-speckit-analyze-r20261105t033420z-082a.md, .specify/memory/session/20261105T070114Z-run-determination-speckit-analyze-082-mechanism-policy-separ.md, .specify/specs/083-mechanism-policy-separation/test-evidence/implement-part3b-stage-status.jsonl, .specify/state/083-mechanism-policy-separation.md, .specify/state/083-budget-calibration-tests.txt, .specify/state/083-budget-calibration.md, .specify/state/083-loop-state-self-test.txt）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 28 个未提交路径未计入本次评审对象（.specify/evidence/ev-20261105-065313-sdd-project-setup/, .specify/exec-quant/records/20261105T034151386780Z-daca16a4.json, .specify/exec-quant/records/20261105T034532226069Z-96d1a028.json, .specify/exec-quant/records/20261105T041200397349Z-a9009299.json, .specify/exec-quant/records/20261105T063435844961Z-07328654.json, .specify/exec-quant/records/20261105T064151381207Z-e872cc64.json, .specify/exec-quant/records/20261105T064501480379Z-39045a33.json, .specify/exec-quant/records/20261105T070126815174Z-7b76709d.json, .specify/feedback/20261105T034201Z-speckit-requirements.md, .specify/feedback/20261105T034532Z-speckit-clarify.md, .specify/feedback/20261105T041200Z-speckit-plan.md, .specify/feedback/20261105T063435Z-speckit-tasks.md, .specify/feedback/20261105T064151Z-speckit-checklist.md, .specify/feedback/20261105T064512Z-speckit-analyze.md, .specify/feedback/20261105T064532Z-speckit-analyze.md, .specify/feedback/20261105T070132Z-speckit-analyze.md, .specify/session/20261105T034151Z-run-determination-speckit-requirements-r20261105t033420z-082.md, .specify/session/20261105T034532Z-run-determination-speckit-clarify-r20261105t033420z-082a.md, .specify/session/20261105T041200Z-run-determination-speckit-plan-r20261105t033420z-082a.md, .specify/session/20261105T063435Z-run-determination-speckit-tasks-r20261105t033420z-082a.md, .specify/session/20261105T064151Z-run-determination-speckit-checklist-r20261105t033420z-082a.md, .specify/session/20261105T064459Z-run-determination-speckit-analyze-r20261105t033420z-082a.md, .specify/session/20261105T070114Z-run-determination-speckit-analyze-082-mechanism-policy-separ.md, .specify/specs/083-mechanism-policy-separation/test-evidence/implement-part3b-stage-status.jsonl, .specify/state/083-mechanism-policy-separation.md, .specify/state/083-budget-calibration-tests.txt, .specify/state/083-budget-calibration.md, .specify/state/083-loop-state-self-test.txt）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -400,13 +400,13 @@ file.021.reason=generated
 file.022.path=.specify/agents/templates/structure-adjuster.agent.md
 file.022.verdict=skipped
 file.022.reason=generated
-file.023.path=.specify/memory/features.md
+file.023.path=.specify/features.md
 file.023.verdict=skipped
 file.023.reason=non-code-file
 file.024.path=.specify/memory/features/083.md
 file.024.verdict=skipped
 file.024.reason=non-code-file
-file.025.path=.specify/memory/glossary.md
+file.025.path=.specify/glossary.md
 file.025.verdict=skipped
 file.025.reason=non-code-file
 file.026.path=.specify/shared/definitions/flow-class-definitions.md

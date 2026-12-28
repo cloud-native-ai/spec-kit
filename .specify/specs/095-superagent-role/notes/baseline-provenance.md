@@ -1,6 +1,6 @@
 # Baseline provenance — implement-start full-suite baseline (reconstructed)
 
-**Why this file exists**: the Setup package (T001) was marked closed but left no `--names-out` artifact on disk (measured: no `baseline-*` file existed under the spec directory or `notes/` at P5 start; the same absence is disclosed in `test-evidence/zero-mechanism-readings.txt` §5). Per `.specify/templates/commands/implement.md` § Baseline pre-flight, a missing baseline is a **first capture with provenance recorded**, never zero drift.
+**Why this file exists**: the Setup package (T001) was marked closed but left no `--names-out` artifact on disk (measured: no `baseline-*` file existed under the spec directory or `notes/` at P5 start; the same absence is disclosed in `test-evidence/zero-mechanism-readings.txt` §5). Per `templates/commands/implement.md` § Baseline pre-flight, a missing baseline is a **first capture with provenance recorded**, never zero drift.
 
 **What was reconstructed** (2026-11-10, P6):
 

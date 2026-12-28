@@ -2,7 +2,7 @@
 
 **Worker**: W2 (fork fix writer). **Tree**: MAIN `/storage/project/cloud-native-ai/spec-kit`, branch `master`,
 HEAD `ea799326`. No commits, no push, no subagents; no cross-file gates run. Territory: `quickstart.md`,
-`feature-ref.md`, `data-model.md`, `plan.md`, `requirements.md`, `research.md`, `.specify/memory/features.md`
+`feature-ref.md`, `data-model.md`, `plan.md`, `requirements.md`, `research.md`, `.specify/features.md`
 (header + `| 094 |` row), `.specify/memory/features/094.md`, `team/094-goal-team-parallel/team.md`.
 Sibling W1 owns `contracts/*`, `tasks.md`, `coverage-baseline.txt` — none of those was touched.
 

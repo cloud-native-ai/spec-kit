@@ -133,7 +133,7 @@ tests/contract/test_probe_nonentity_catalog.py  # probe census pin follows the n
 | `shared/definitions/framework-map.md`, `shared/definitions/probe-definitions.md` | each file's same relative path under `.specify/shared/` | same mirror check — no NEW drift on the pairs touched here |
 | `skills/internal/decide-batch/SKILL.md` (new) | `.specify/skills/internal/decide-batch/SKILL.md` | same mirror check — no NEW drift; the wrap-up block is compiled by `probe-utils.py --action compile-embeds`, never hand-written |
 | `scripts/python/decision-batch.py` (new) | `.specify/scripts/python/decision-batch.py` | same mirror check — no NEW drift; the engine answers `--help` / `--version` from both copies |
-| `templates/commands/decide.md` (new) | `.claude/commands/speckit.decide.md`; `.github/prompts/speckit.decide.prompt.md`; `.qoder/commands/speckit.decide.md`; `.opencode/command/speckit.decide.md` — via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror (retired) | `regen-command-copies.py --check` rc 0 at baseline (M-10) and rc 0 after regeneration; regenerated copies contain the edit |
+| `templates/commands/decide.md` (new) | `.claude/commands/speckit.decide.md`; `.github/prompts/speckit.decide.prompt.md`; `.qoder/commands/speckit.decide.md`; `.opencode/command/speckit.decide.md` — via `regen-command-copies.py`; NO `templates/commands/` mirror (retired) | `regen-command-copies.py --check` rc 0 at baseline (M-10) and rc 0 after regeneration; regenerated copies contain the edit |
 | `docs/reference/commands/decide.md` (new) | none — `docs/` is this project's development documentation, never shipped | no mirror duty |
 | test files (new/changed under `tests/`) | none — tests are not distributed | no mirror duty |
 

@@ -135,7 +135,7 @@
 
 `- [ ] T001 [P?] [USn?] description with file path [blockedBy: T001,T002] [green: contracts/<file>#<C-NN>]`，单行（含文件路径），任务 ID 按执行序顺序编号；`[green: contracts/<file>#<C-NN>]` 为绿点归属（语义归 `.specify/templates/tasks-template.md` § Format，本文件不复述）；显式依赖用 `[blockedBy: T001,T002]` 标签（括号形态归模板 § Format）；故事标签 `[USn]` 仅出现于用户故事阶段行（Setup / Foundational / Polish 为零）；所有路径以仓库根为基准。本特性无外部环境依赖（本地仓 + CPython ≥3.8 标准库 + 既有唯一测试入口 `scripts/bash/run-tests.sh` + 本地 git CLI），故无 Environment Prerequisites 节。
 
-**双身份与镜像纪律**：框架源在 `shared/`、`skills/`、`scripts/`、`templates/`；`.specify/` 下为运行时投影，只由 `scripts/python/sync-mirrors.py --write` 生成（禁止手改镜像）；`templates/commands/{implement,review,seal}.md` 的 per-tool 副本由 `scripts/python/regen-command-copies.py` 再生（无 `.specify/templates/commands/` 镜像，已退役）。读面：`requirements.md` / `plan.md` / `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md` 只读消费（PLAN CONSTRAINT：任何 plan-owned 改动只允许 minor 并以 `PLAN-EDIT:` 声明）；规格子树证据落 `.specify/specs/135-path-time-positioning/`（`test-evidence/`、`notes/`、`coverage-baseline.txt`、`verification.md`）。
+**双身份与镜像纪律**：框架源在 `shared/`、`skills/`、`scripts/`、`templates/`；`.specify/` 下为运行时投影，只由 `scripts/python/sync-mirrors.py --write` 生成（禁止手改镜像）；`templates/commands/{implement,review,seal}.md` 的 per-tool 副本由 `scripts/python/regen-command-copies.py` 再生（无 `templates/commands/` 镜像，已退役）。读面：`requirements.md` / `plan.md` / `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md` 只读消费（PLAN CONSTRAINT：任何 plan-owned 改动只允许 minor 并以 `PLAN-EDIT:` 声明）；规格子树证据落 `.specify/specs/135-path-time-positioning/`（`test-evidence/`、`notes/`、`coverage-baseline.txt`、`verification.md`）。
 
 **测试唯一入口**：`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <路径/参数>`（缺省 xdist 形态 `-n <effective> --dist load`，路径与其余参数原样转交）；本阶段为文档型阶段（无测试/实现面路径变更），E3 `stage-status` 行记 `status=not-run-docs-only`（`test-evidence/tasks.jsonl`）；红跑、守卫与变异演练在 implement 阶段经该入口执行。
 
@@ -466,7 +466,7 @@ Task: "Wire skills/external/sdd-loop-driver/SKILL.md"
 - 既有 4 个钉值测试只允许按 C-59 同趟精确重钉且不削弱断言：`tests/contract/test_declaration_facts.py`、`tests/contract/test_structure_review_declarations.py`、`tests/contract/test_skill_delegation_surfaces_contract.py`、`tests/contract/test_stage_class_wiring.py`。
 - 既有 owner 只读边界：`pinning-definitions.md`、`pin-audit.py`、`skill-reference-definitions.md`、`evidence-step.md`/`evidence-contract.md`/`evidence-utils.py`（`evidence-step.md` 仅 C-51 指针句）、`journal-format.yaml`/`journal-utils.py`、`seal-utils.py`、`documentation-model.md`、`checklist-methodology.md`、`anchor-definitions.md`、`goal-definitions.md`、`feedback-step.md` 及 feedback/wrap-up 引擎保持语义不变；3 个 shared workflow 仅 C-51 指针句。
 - 单一新概念 owner + 单一最小事实 + 单一只读引擎；不新增第二套机制/存储/注册表/运行时/调度器/队列/载荷 schema/依赖/技能/命令；不新增常驻 instructions 节。
-- `.specify/` 镜像仅由 `scripts/python/sync-mirrors.py --write` 生成，禁止手改；per-tool 命令副本仅由 `scripts/python/regen-command-copies.py` 再生；无 `.specify/templates/commands/` 镜像。
+- `.specify/` 镜像仅由 `scripts/python/sync-mirrors.py --write` 生成，禁止手改；per-tool 命令副本仅由 `scripts/python/regen-command-copies.py` 再生；无 `templates/commands/` 镜像。
 - `.specify/specs/135-path-time-positioning/` 是证据落点（`test-evidence/`、`notes/`、`coverage-baseline.txt`、`verification.md`）；`test-evidence/` 是驱动侧证据通道；不写第二份收据或第二条提交路径。
 - 不 push、不提交既有脏文件、不还原既有脏文件（对照基线 `test-evidence/dirty-file-baseline.txt`）、不修改既有 spec 目录；临时探针只落受制裁根 `<worktree>/.specify/.tmp/` 并在结束前清理（Gitignore Discipline 两检查点见 § Format）。
 - 文档型阶段（tasks）测试预算 `status=not-run-docs-only`（六项缩减字段，`test-evidence/tasks.jsonl`）；pytest、变异演练与基线比较留待 implement。

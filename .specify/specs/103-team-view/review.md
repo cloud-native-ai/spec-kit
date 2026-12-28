@@ -59,7 +59,7 @@
 | 11 | implement P4 (T032–T044) | `328847007` (error paths, quickstart run, verification, gates), `a5b81b881` (close-out evidence); second PLAN-EDIT (minor): flow-class ledger row (item 20) | Yes — second mid-chain registry repair (F3) |
 | 12 | package verifications P1–P4 | fresh-context verifiers, each `VERDICT: pass` (6/6, 8/8, 7/7, 6/6) | No |
 | 13 | review (this run) | base `df1b204f5`..head `a5b81b881`; triage `run` (78 changed, 7 code paths); targeted 103 passed; smoke 19 passed; ARC `accept`; code gate `allow` | No |
-| 14 | machine side effect during the line | `run-determination.py` settled prior pending session records of the same units (`settled_at` filled; `pending_next_turn → no_user_input`) in 4 tracked `.specify/memory/session/*` files; left uncommitted | No — engine's documented `settle` behaviour; disclosed, not committed |
+| 14 | machine side effect during the line | `run-determination.py` settled prior pending session records of the same units (`settled_at` filled; `pending_next_turn → no_user_input`) in 4 tracked `.specify/session/*` files; left uncommitted | No — engine's documented `settle` behaviour; disclosed, not committed |
 
 ## 2. Findings Summary
 

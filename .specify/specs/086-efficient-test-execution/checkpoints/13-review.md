@@ -14,7 +14,7 @@
 - **Acceptance Reality Check** — copied `final_path` record: pass 8 · blocked 0 · deferred 0 ·
   partial 0 · fail 0 · unknown 0 · total 8; comparison against the feature's own claim: **agree**.
 - **Transition** — `Implemented → Ready for Review`; the four conditions hold on both carriers
-  (`.specify/memory/features.md` row 086 and `.specify/memory/features/086.md`); nothing waived.
+  (`.specify/features.md` row 086 and `.specify/memory/features/086.md`); nothing waived.
 - **Scope** — no 085 path in the review commit; no source/test/runner edit; `review.md` +
   `code-review.md` + registry/detail + engine wrap-up records only. Worktree clean after commit.
 - **Review findings** — process family P0 0 / P1 8 / P2 5; code family `blocking 0` / `important 2`

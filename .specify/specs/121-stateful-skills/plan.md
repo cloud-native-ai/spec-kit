@@ -143,7 +143,7 @@ tests/fixtures/stateful-skills/                     # NEW 夹具（有状态/无
 | `skills/internal/run-skills/SKILL.md` | `.specify/skills/internal/run-skills/SKILL.md` | 同上 |
 | 60 个 `skills/**/SKILL.md`（重编译变更；全仓 61 个，`skills/internal/manage-anchor/SKILL.md` 无最终小节不带编译面） | `.specify/skills/**` 对应镜像 | `compile-embeds` 后投影；`compile-embeds --check` rc=0 且 `sync-mirrors.py --check` rc=0 |
 | `templates/skills-template.md` | `.specify/templates/skills-template.md` | `sync-mirrors.py --check` rc=0 |
-| `templates/commands/*.md`（27 个 banner + `skills.md` 指针；33 个模板全部在再生成校验范围） | `.claude/commands/speckit.*.md`、`.github/prompts/speckit.*.prompt.md`、`.opencode/command/speckit.*.md`、`.qoder/commands/speckit.*.md`（既有目录；`regen-command-copies.py` 再生成；**无** `.specify/templates/commands/` 镜像——已退役） | `regen-command-copies.py --check` rc=0（基线 rc=0） |
+| `templates/commands/*.md`（27 个 banner + `skills.md` 指针；33 个模板全部在再生成校验范围） | `.claude/commands/speckit.*.md`、`.github/prompts/speckit.*.prompt.md`、`.opencode/command/speckit.*.md`、`.qoder/commands/speckit.*.md`（既有目录；`regen-command-copies.py` 再生成；**无** `templates/commands/` 镜像——已退役） | `regen-command-copies.py --check` rc=0（基线 rc=0） |
 | `scripts/` — 零编辑 | `.specify/scripts/` | `sync-mirrors.py --check` rc=0（无新漂移） |
 
 ## Execution Premises

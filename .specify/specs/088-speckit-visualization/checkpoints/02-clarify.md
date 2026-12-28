@@ -4,7 +4,7 @@
 
 - sentinel: `CLARIFY-DONE`（阶段回传最后一行）
 - U4: pass — 驱动独立复跑：`overlap-check.py` → `decision=clear`（0 overlaps；feature-ref 尚未产生属 plan 前正常态）；`pre-analyze-check.py --stage requirements` → `pass`（errors=0，advisories=1 = `shared/guidelines/reporting-obligations.md` 计划路径，advisory）；`validate-requirements.py` → `status ok`（22 FR / 10 SC，492 行，32 定义行，0 error / 0 warning）；`decomposition-check.py --mode plan` → `proceed`（fr_count=22 ≤ 60）；`flow-class-check.py` → `execution / source=declaration`；证据：`test-evidence/{validator-requirements-clarify.txt,feature-binding-087.txt,clarify-mode-probe.txt,flow-class-lookup.txt}`
-- artifacts: `requirements.md`（Related Feature 绑定 087；`## Clarifications` 5 条裁决；FR 18→22；Assumptions 8→15；Out of Scope 7→10）、`checklists/requirements.md`（派生计数刷新）、`.specify/memory/features.md` 087 行、`.specify/memory/features/088.md`；提交 `6e969caa`
+- artifacts: `requirements.md`（Related Feature 绑定 087；`## Clarifications` 5 条裁决；FR 18→22；Assumptions 8→15；Out of Scope 7→10）、`checklists/requirements.md`（派生计数刷新）、`.specify/features.md` 087 行、`.specify/memory/features/088.md`；提交 `6e969caa`
 - anomaly: 未发现异常（pre-analyze 的 1 条 advisory 是计划中 owner 文档的待创建路径，不构成失败）
 
 ## 2. Temporary Goal progress

@@ -42,7 +42,7 @@ pointer, text removed, or text kept with a dated record. There is no fifth dispo
   alone is `mirror-only` and will be overwritten on refresh. (FR-033, R-11, Constitution XI)
 - **C-089** — The per-agent command copies MUST be regenerated, not hand-edited; a hand edit to `.claude/commands/` or
   `.qoder/commands/` is `hand-edited-copy`. (FR-033, C-062)
-- **C-090** — Retiring `.specify/templates/commands/` (already retired) MUST NOT be reversed by this feature; a
+- **C-090** — Retiring `templates/commands/` (already retired) MUST NOT be reversed by this feature; a
   reintroduced copy is `retired-path-revived`. (FR-033, R-11)
 
 ## E. Adjacent semantics left untouched

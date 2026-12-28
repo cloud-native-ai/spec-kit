@@ -638,7 +638,7 @@ disclosed in `test-evidence/implement-part-9.md`.
 
 ## T046 — `/speckit.improve` is not wired (executed 2026-11-05, implement part 9)
 
-This row's subject is `OI-082-01` (`.specify/memory/register.md`: wiring
+This row's subject is `OI-082-01` (`.specify/register.md`: wiring
 `shared/workflow/best-practice-optimization.md` into `/speckit.improve`). The row exists to make the
 distinction impossible to lose: **"the document is mirrored and distributed" is not "the command is
 wired"**, and no acceptance reading of this feature may upgrade one into the other.

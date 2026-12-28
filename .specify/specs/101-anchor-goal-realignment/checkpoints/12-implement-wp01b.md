@@ -30,6 +30,6 @@
 - Q2 process: `correction-applied` — the docstring write-table omission was repaired in passing and disclosed; T005’s missing measurement file and the T043 deferral are recorded, not hidden; the 6 remaining reds are attributed.
 - Q3 next action: pass — WP-02 is the next package in the plan.
 - Q4 spine freshness: pass — spine is updated to WP-02 with the base commit and the package list.
-- Q5 territory/workspace: pass — the package wrote the T016–T025 paths and the T024 mirrors; the pre-existing `smoke-081.txt` and `.specify/.specify/` were neither staged nor reverted.
+- Q5 territory/workspace: pass — the package wrote the T016–T025 paths and the T024 mirrors; the pre-existing `smoke-081.txt` and `.specify/` were neither staged nor reverted.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction` (new commits only).

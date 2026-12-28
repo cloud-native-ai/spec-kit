@@ -213,8 +213,8 @@ E         '.specify/memory/' is contained here:
 E           ontext to .specify/memory/session/ and long-term distilled knowledge to .specify/memory/knowledge/.
 ```
 
-- Reading: the two memory skills still name `.specify/memory/session/` and
-  `.specify/memory/knowledge/` in their description and Path Conventions — the injection surface a
+- Reading: the two memory skills still name `.specify/session/` and
+  `.specify/knowledge/` in their description and Path Conventions — the injection surface a
   `memory-recall`-declaring child loads. Fix side: the subject (T019 skill-text wiring), not the
   assertion; P-3 requires every injected memory reference to resolve under the new roots.
 - Already green at authoring (structural + behavioural half of the fixture): the owner protocol keeps
@@ -341,7 +341,7 @@ FAILED test_runtime_store_layout.py::test_repo_has_no_retired_root
     `tests/contract/test_store_layout_live_refs.py`, `tests/contract/test_tools_domain.py`,
     `tests/integration/test_dispatch_injection_paths.py`, `tests/integration/test_init_new_layout.py`,
     `tests/integration/test_memory_preservation.py`;
-  - live-target rewrites across 76 modules; stale repairs for `.specify/memory/features…` and
+  - live-target rewrites across 76 modules; stale repairs for `.specify/features…` and
     anchor paths; non-disposable corpora renamed `.specify/memory` → `.specify/session` (fixture
     data only), `tests/fixtures/client_project.py` feedback_dir → `.specify/feedback`.
 - Batch gate: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh <76 touched

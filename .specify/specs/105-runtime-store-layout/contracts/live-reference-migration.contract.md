@@ -8,12 +8,12 @@ This contract defines how every live reference moves, which files are never rewr
 
 | Old form | New form | Notes |
 |---|---|---|
-| `.specify/memory/session/` | `.specify/session/` | memory tier |
-| `.specify/memory/knowledge/` | `.specify/knowledge/` | memory tier |
+| `.specify/session/` | `.specify/session/` | memory tier |
+| `.specify/knowledge/` | `.specify/knowledge/` | memory tier |
 | `.specify/memory/<store>/` | `.specify/<store>/` | every other declared store |
-| `.specify/memory/tools/` | `.specify/tools/` | records; inventories share the domain |
-| `.specify/memory/migrate/` | `.specify/migrate/` | receipts |
-| `.specify/memory/features/<ID>.md` | `.specify/features/<ID>.md` | already the current anchor location; a stale form is repaired, not migrated |
+| `.specify/tools/` | `.specify/tools/` | records; inventories share the domain |
+| `.specify/migrate/` | `.specify/migrate/` | receipts |
+| `.specify/features/<ID>.md` | `.specify/features/<ID>.md` | already the current anchor location; a stale form is repaired, not migrated |
 | `.specify/memory/{constitution,features,glossary,register,tools}.md` | `.specify/<name>` | already the current anchor location since 2026-11-10; stale form repaired |
 | `.specify/memory` (container) | tombstone only | no live replacement path |
 | source-form `memory/...` | the runtime form `.specify/<store>/...` | the installer no longer rewrites a `memory` segment (C-7) |

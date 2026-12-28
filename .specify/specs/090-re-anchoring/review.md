@@ -337,7 +337,7 @@ Owner of the record's key set and verdict values: `.specify/shared/declarations/
 
 | Field | Value | Source |
 |---|---|---|
-| Claimed status (read, never written) | `Planned` | `.specify/memory/features.md:98` |
+| Claimed status (read, never written) | `Planned` | `.specify/features.md:98` |
 | `final_path` record (7/7) | pass **0** · blocked **0** · deferred **0** · partial **0** · fail **0** · unknown **4** · total **4** | `closure-acceptance-check.py --json`, `review-gates.txt` |
 | Comparison verdict | **refused** — a `Planned` claim is itself legal, but the record is non-trivial only as `unknown`; see the condition below | `verdict: block`, `reasons: [{code: zero-final-path-pass}]` |
 | Failed condition | `zero-final-path-pass` — the `pass` bucket is 0, and completion condition `status_row_per_criterion` is `false` alongside it | same |

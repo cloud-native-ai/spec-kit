@@ -36,7 +36,7 @@ receipts_dir_exists=False
 teardown: rm -rf .specify/.tmp/pkg07/quickstart/demo -> exists=False
 ```
 
-Verdict: exit 0, tree hash unchanged, no receipt file, no `.specify/memory/migrate/` directory created.
+Verdict: exit 0, tree hash unchanged, no receipt file, no `.specify/migrate/` directory created.
 
 ## Scenario 2 — legacy workspace: plan → apply → clean
 

@@ -245,7 +245,7 @@ unpassable whenever unrelated drift predates this spec.
 | `shared/declarations/facts/*.yaml`, `shared/declarations/contract.yaml` | `.specify/shared/declarations/…` | same — no NEW drift on `shared`; `declaration_reader.py --action get --fact <slug>` returns the new entry |
 | `skills/internal/{create-team,manage-goal,run-team,improve-team}/**` | `.specify/skills/internal/…` (MIRROR_PAIRS `skills/internal`) | same — no NEW drift on `skills/internal` |
 | `skills/external/sdd-loop-driver/**` | `.specify/skills/sdd-loop-driver/**` (MIRROR_PAIRS `skills/external`) | same — no NEW drift on `skills/external` |
-| `templates/commands/{goal,team,feedback}.md` | per-tool copies `.claude/commands/speckit.*.md`, `.github/prompts/speckit.*.prompt.md`, `.qoder/commands/speckit.*.md`, `.opencode/command/speckit.*.md` via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` — regenerated copies contain the edit and no other copy moves |
+| `templates/commands/{goal,team,feedback}.md` | per-tool copies `.claude/commands/speckit.*.md`, `.github/prompts/speckit.*.prompt.md`, `.qoder/commands/speckit.*.md`, `.opencode/command/speckit.*.md` via `regen-command-copies.py`; NO `templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` — regenerated copies contain the edit and no other copy moves |
 
 ## Execution Premises
 

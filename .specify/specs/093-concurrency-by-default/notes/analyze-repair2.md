@@ -89,7 +89,7 @@ V3-F1…V3-F9 are **verification-local ids** (`notes/analyze-round2/v3-trunk-rec
 | V3-F9 | no new id — closed in place | `notes/analyze-findings.md` two dated corrections |
 | V2 manifest gap (15/20) | promoted to implement rows | `tasks.md` T144–T152; `plan.md` manifest table |
 
-Register row: `.specify/memory/register.md` — a single grouped row (`V2/V3@093-analyze-round2`) points here; no new `F-093-*` number was coined because every item closes inside this repair, and coining ids for closed verification notes would bloat the register without a consumer.
+Register row: `.specify/register.md` — a single grouped row (`V2/V3@093-analyze-round2`) points here; no new `F-093-*` number was coined because every item closes inside this repair, and coining ids for closed verification notes would bloat the register without a consumer.
 
 ---
 

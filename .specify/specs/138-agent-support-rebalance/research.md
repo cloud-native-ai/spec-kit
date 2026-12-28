@@ -30,7 +30,7 @@
   - `shared/ == .specify/shared/`（153 files）
   - 6 条 `projected[...] ok`（bash-version-guard 3 + python-version-bridge 3）。
 - `python3 scripts/python/regen-command-copies.py --check` → **rc 0**（`OK: all per-tool command copies match the source templates.`）。
-- MIRROR_PAIRS 实测（`scripts/python/sync-mirrors.py:93-99`）：`templates→.specify/templates`（排除 `commands`）、`skills/external→.specify/skills`（排除 `site`,`internal`）、`skills/internal→.specify/skills/internal`（排除 `site`）、`agents→.specify/agents/templates`、`scripts→.specify/scripts`（strict）、`shared→.specify/shared`。`.specify/templates/commands/` 为已退役镜像面（不在 pair 内）。
+- MIRROR_PAIRS 实测（`scripts/python/sync-mirrors.py:93-99`）：`templates→.specify/templates`（排除 `commands`）、`skills/external→.specify/skills`（排除 `site`,`internal`）、`skills/internal→.specify/skills/internal`（排除 `site`）、`agents→.specify/agents/templates`、`scripts→.specify/scripts`（strict）、`shared→.specify/shared`。`templates/commands/` 为已退役镜像面（不在 pair 内）。
 
 ### M-02 — CLI 核心符号与行号（`src/specify_cli/__init__.py`，6424 行 / 245,484 字节）
 
@@ -62,7 +62,7 @@
 | `ensure_specify_symlink` | 2075–2112 | 通用目录 symlink 工具，用于 skills links |
 | `plan_obsolete_framework_asset_removals` | 2172–2234 | 纯决策函数，返回 `[{path,kind}]`；只覆盖 obsolete skills/files/templates/commands（含 active agent dir + fallback template） |
 | `cleanup_obsolete_framework_assets` | 2237–2289 | 依决策执行删除（skill dir 用 `rmtree`；file/command 用 unlink），返回 removed paths；无 preserved 报告 |
-| `copy_local_templates` | 2441–2910 | 写盘前未校验 `ai_assistant ∈ AGENT_CONFIG`；命令分支 2589–2648 为 copilot/opencode/qoder/claude/codex/hermes 显式 elif + else 通用 fallback（`copy_tree_with_rewrite` 到 `.specify/templates/commands`）；claude 分支复制 claudeignore 2663–2675、codex 分支复制 codexignore 2676–2685；末尾 cleanup 2853–2858；agent 渲染 2831–2851 仅 render 模式 |
+| `copy_local_templates` | 2441–2910 | 写盘前未校验 `ai_assistant ∈ AGENT_CONFIG`；命令分支 2589–2648 为 copilot/opencode/qoder/claude/codex/hermes 显式 elif + else 通用 fallback（`copy_tree_with_rewrite` 到 `templates/commands`）；claude 分支复制 claudeignore 2663–2675、codex 分支复制 codexignore 2676–2685；末尾 cleanup 2853–2858；agent 渲染 2831–2851 仅 render 模式 |
 | `detect_migrate_tool_surfaces` | 3487–3494 | 按 `_ASSISTANT_COMMAND_DIRS.items()` 检测存在目录，返回 assistant→rel（共享目录可返回多个 key） |
 | `build_client_reference_tree` | 3515–3548 | init copy + 每个 detected surface `generate_commands` |
 | `_migrate_obsolete_decisions` | 3803–3812 | 对 detected surfaces 的 assistant 并集调用 `plan_obsolete_framework_asset_removals`，按 path 去重；无 surface 时取 `_OFFICIAL_ASSISTANT_KEYS[0]` |
@@ -149,7 +149,7 @@
 
 ### M-09 — `copy_local_templates` 校验/副作用现状
 
-- 当前 `copy_local_templates` 在入口处 `project_path.mkdir()`（非 is_current_dir）与 `.specify` mkdir 后才在命令分支处理 `ai_assistant`；未知 key 会走 `else` fallback 复制命令模板到 `.specify/templates/commands`（静默支持）→ 新设计必须在任何 mkdir/写盘前校验 `ai_assistant ∈ AGENT_CONFIG`，抛 `KeyError`（与 `get_assistant_profile` 对齐），并移除/封死 fallback 对未知 key 的可达性（六键各有显式行为；DSH 分支；无 else 静默回退）。
+- 当前 `copy_local_templates` 在入口处 `project_path.mkdir()`（非 is_current_dir）与 `.specify` mkdir 后才在命令分支处理 `ai_assistant`；未知 key 会走 `else` fallback 复制命令模板到 `templates/commands`（静默支持）→ 新设计必须在任何 mkdir/写盘前校验 `ai_assistant ∈ AGENT_CONFIG`，抛 `KeyError`（与 `get_assistant_profile` 对齐），并移除/封死 fallback 对未知 key 的可达性（六键各有显式行为；DSH 分支；无 else 静默回退）。
 - `cleanup_obsolete_framework_assets` 目前无摘要报告；`init` 仅传 tracker（无 summary）。设计新增 preserved 查询/报告面（见 data-model E-07 / 契约 C-34…C-38），且 `copy_local_templates` 保持旧返回类型与旧调用方兼容（新增可选 `summary` 参数，默认 None）。
 
 ### M-10 — `render_agents_for_tool` 现状与共享目标风险
@@ -162,7 +162,7 @@
 ### M-11 — 遗留物决策与迁移同源现状
 
 - `plan_obsolete_framework_asset_removals` 已作为 init/migrate 共用函数（`_migrate_obsolete_decisions` 调用），返回 `{path,kind}`，按 path 排序（dict seen setdefault，后排序）。新 legacy 四类需在同一函数扩展；保留项需要 companion pure query（`plan_obsolete_framework_asset_preservations`）与排序（path, reason）。`cleanup_obsolete_framework_assets` 需移除/归档对应 manifest 条目并清理 stale entries（文件不存在静默清理）；migrate `_migrate_plan_migration_residue` 接入四类 legacy kind（archive mechanism），preserved notes 进 `ctx.notes` 并在 receipt `notes` 体现；dry-run 零写；apply archive-first；幂等。
-- 现有 obsolete 删除范围：`_OBSOLETE_SKILLS` / `_OBSOLETE_SKILL_FILES` / `_OBSOLETE_TEMPLATES` / `_OBSOLETE_COMMANDS`（含 active assistant cmd dir + fallback `.specify/templates/commands/<stem>.md`），语义保持不变；新 DSH 目录包避免被现有 obsolete-command 平文件公式误拼 `speckit.<stem>.SKILL.md`（需按 ext 分支处理）。
+- 现有 obsolete 删除范围：`_OBSOLETE_SKILLS` / `_OBSOLETE_SKILL_FILES` / `_OBSOLETE_TEMPLATES` / `_OBSOLETE_COMMANDS`（含 active assistant cmd dir + fallback `templates/commands/<stem>.md`），语义保持不变；新 DSH 目录包避免被现有 obsolete-command 平文件公式误拼 `speckit.<stem>.SKILL.md`（需按 ext 分支处理）。
 - `.claudeignore` 退役模板摘要 `a2320c…` 来自 base `9c5b6398` 的 `templates/claudeignore-template`；repo 当前 `.claudeignore` digest 为 `b3f7e23d…`（差 `!.specify/memory/` 等行）→ repo 删除由 FR-015 显式执行，init cleanup 对 digest-mismatch 保留并上报（两条语义不冲突、须测试分别覆盖）。
 - 兼容别名 7 条路径与期望目标：`CLAUDE.md`、`.claude/project_rules.md`、`.github/copilot-instructions.md`、`.opencode/instructions.md` → `<project>/.specify/instructions.md`；`.github/skills`、`.claude/skills`、`.opencode/skills` → `<project>/.specify/skills`。要点：规范化相对链接父目录后比较，悬空但指向 canonical 的链接也算候选。
 

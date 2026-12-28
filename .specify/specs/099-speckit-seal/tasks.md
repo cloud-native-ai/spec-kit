@@ -88,7 +88,7 @@ Probed 2026-11-10 in `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sd
 
 ## Path Conventions
 
-两顶帽子（plan.md § Structure Decision、§ Mirror Obligations）：`scripts/`、`shared/`、`skills/`、`templates/`、`tests/` 是**框架源**；`.specify/scripts/`、`.specify/shared/`、`.specify/skills/` 是 `scripts/python/sync-mirrors.py` 生成的运行时投影，绝不手改。`.specify/templates/commands/` 已退役 —— 命令模板经 `scripts/python/regen-command-copies.py` 投影到四个 per-tool 副本。全部路径为仓库根相对路径。
+两顶帽子（plan.md § Structure Decision、§ Mirror Obligations）：`scripts/`、`shared/`、`skills/`、`templates/`、`tests/` 是**框架源**；`.specify/scripts/`、`.specify/shared/`、`.specify/skills/` 是 `scripts/python/sync-mirrors.py` 生成的运行时投影，绝不手改。`templates/commands/` 已退役 —— 命令模板经 `scripts/python/regen-command-copies.py` 投影到四个 per-tool 副本。全部路径为仓库根相对路径。
 
 ---
 

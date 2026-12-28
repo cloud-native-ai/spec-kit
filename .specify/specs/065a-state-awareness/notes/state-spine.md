@@ -4,7 +4,7 @@
 - **run_id**: sdd-loop-065a-20261022T1723Z
 - **target_project**: /Users/liuqiming.lqm/project/cloud-native-ai/spec-kit
 - **topology**: local (native subagent)
-- **authority**: `.specify/specs/065a-state-awareness/{requirements.md,plan.md,tasks.md,contracts/}`, `.specify/memory/features/065.md`, `.specify/memory/constitution.md`, `test-evidence/analyze-findings-r3.md`
+- **authority**: `.specify/specs/065a-state-awareness/{requirements.md,plan.md,tasks.md,contracts/}`, `.specify/memory/features/065.md`, `.specify/constitution.md`, `test-evidence/analyze-findings-r3.md`
 - **slice**: 065a-state-awareness (Feature 065 active; 066 archived)
 - **breakpoint**: `implement` — U1 observed 30/30 tasks open, `loop-state.py` and `verification.md` missing, analyze GREEN
 - **stage_plan**: implement → U4 independent verify → review → U4 verify → U6 local merge (push requires separate authorization)

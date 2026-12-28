@@ -29,6 +29,6 @@
 - Q2 process: `decision-needed` was surfaced by the executor, not smoothed; the driver resolved it as a contract/engine correction consistent with FR-047/FR-058/FR-066 plus an SC-005 reading correction; no data deleted, no definition hand-edited.
 - Q3 next action: pass — WP-04b completes the cleanup and T058–T060.
 - Q4 spine freshness: pass — spine will record attempt 2 before the repair dispatch.
-- Q5 territory/workspace: pass — the live cleanup is uncommitted but contained: 10 anchors, 3 goals, 2 archives, receipts; the pre-existing `smoke-081.txt`/`.specify/.specify/` untouched.
+- Q5 territory/workspace: pass — the live cleanup is uncommitted but contained: 10 anchors, 3 goals, 2 archives, receipts; the pre-existing `smoke-081.txt`/`.specify/` untouched.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction`.

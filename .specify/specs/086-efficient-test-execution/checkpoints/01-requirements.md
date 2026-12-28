@@ -8,7 +8,7 @@
   - `.specify/specs/086-efficient-test-execution/requirements.md`
   - `.specify/specs/086-efficient-test-execution/checklists/requirements.md`
   - `.specify/specs/086-efficient-test-execution/test-evidence/requirements-gates.txt`
-  - `.specify/memory/features.md` (row 086; 81 rows / Total Features 81)
+  - `.specify/features.md` (row 086; 81 rows / Total Features 81)
   - `.specify/memory/features/086.md`
   - commit `2a88a9e7` (stage); branch `086-efficient-test-execution`
 - anomaly: `ANOMALY: stale stage gate evidence (RS-002/RS-005 non-resolving contract cells) repaired; requirements-stage Wrap-up records were missing and were run by the driver; the temporary goal was first created in global scope by an option-order error, removed and recreated spec-local. See §Anomalies and repairs.`

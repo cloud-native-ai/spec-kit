@@ -131,7 +131,7 @@
 - **FR-015**: [[STR-004]]（`--apply`）是本命令唯一的写入授权。破坏性动作 MUST archive-first：原件先复制进逐运行归档根，回执逐项记录 `recover` 路径；因此这些动作是可逆动作，MUST 在交互与非交互环境下自动执行，MUST NOT 要求第二次确认，MUST NOT 提供 `--yes` / `--force` / `--confirm` / `--non-interactive` 等确认旗标。没有归档路径的不可逆动作 MUST NOT 自动执行，以 `blocked` 收束并报告原因；判据与清单的唯一 owner 是 `.specify/shared/guidelines/confirmation-gates.md`，本规格不复述清单。无 tty 或无人值守环境与本条一致：可逆项照常执行，只报告真正无法完成或无法合并的项。
 - **FR-016**: 用户内容保护 MUST 成立：用户自建技能、项目专属扩展、用户手改的框架文件 MUST NOT 被当作残留删除；替换用户内容的处置 MUST 先归档再写，并在回执中给出恢复路径；旧新同位置普通文件的冲突 MUST 合并而不是择一，双方内容都保留，两个原件都先归档；替换、合并与归档 MUST 沿用 reconcile 家族的 archive-not-delete 语义。
 - **FR-017**: 幂等与可续跑 MUST 成立：成功应用后再次运行 MUST 为 clean 计划且零写入；应用中断后再次运行 MUST 能从已落盘的回执与计划续做，MUST NOT 二次搬移已归档对象；同一对象的重复处置 MUST 收敛为 no-op。失败语义 MUST 为前向续跑 + 逐项经归档位置找回（FR-016、FR-018）；命令 MUST NOT 提供全局回滚/undo 动作，回滚能力不在本特性范围内。
-- **FR-018**: 每次运行（干跑与应用）MUST 产出一份逐运行回执，承载运行时间、源版本与目标版本、运行状态、续跑标识（续跑时指向被接续的运行）、差异项清单、逐项处置、归档位置、拒绝原因、恢复途径与最终结果；回执 MUST 是一文一件的逐条目记录（并发开发安全纪律），MUST NOT 写入单一可变聚合文件。干跑回执 MUST 以输出流承载、不落盘（FR-006 零写入的适用形态）；应用回执的落点 MUST 为 `.specify/memory/migrate/receipts/` 下的独立文件（文件名含运行时间戳/运行 ID），该目录须按目录治理在同一变更内登记。
+- **FR-018**: 每次运行（干跑与应用）MUST 产出一份逐运行回执，承载运行时间、源版本与目标版本、运行状态、续跑标识（续跑时指向被接续的运行）、差异项清单、逐项处置、归档位置、拒绝原因、恢复途径与最终结果；回执 MUST 是一文一件的逐条目记录（并发开发安全纪律），MUST NOT 写入单一可变聚合文件。干跑回执 MUST 以输出流承载、不落盘（FR-006 零写入的适用形态）；应用回执的落点 MUST 为 `.specify/migrate/receipts/` 下的独立文件（文件名含运行时间戳/运行 ID），该目录须按目录治理在同一变更内登记。
 - **FR-019**: 命令 MUST 稳定区分四类运行结局并给出可脚本判定的退出码：`clean`（无差异，退出 0）、`planned`（有差异的干跑，退出 1）、`applied`（应用完成或已无剩余差异，退出 0）、`blocked`（因结构性冲突、无归档路径或执行失败未完成，退出 3）；输入或前置条件错误退出 2。应用模式的结局 MUST 按优先级聚合：存在任一 `refuse` / `blocked` 项或执行期 I/O 失败时结局为 `blocked`（退出 3），否则为 `applied`（退出 0）；干跑按计划是否为空取 `clean` / `planned`。结局 MUST 以机器可读 token 载明（文本输出与 `--format json` 包络均含该词），使脚本无需解析自然语言即可判定。同一结局的退出码 MUST 稳定，MUST NOT 用退出 0 掩盖未完成的处置。
 
 #### E. 跨版本与分发
@@ -210,14 +210,14 @@
 - Q: `--dry-run` 默认的具体形态？ → A: 默认运行即干跑、零写入；写入只经 `--apply` 显式进入；干跑与应用共享同一份计划。见 A3。
 - Q: 期望态从哪里读？ → A: 当前已安装版本的随包声明与资产，由 CLI 自身与安装产物回答；不按源项目版本号分支，不内置旧结构猜测。见 A4。
 - Q: 处置结果是否需要封闭集？ → A: 需要；FR-014 给出六值封闭集并作为唯一 owner，机器 token 即该条列出的取值，plan 的契约只引用不复述。
-- Q: 回执落点在哪里？ → A: 逐运行一文一件；候选落点 `.specify/memory/migrate/`，最终路径由 plan 在并发开发安全约束下定名，并配两写者不同路径的测试。见 A6。
+- Q: 回执落点在哪里？ → A: 逐运行一文一件；候选落点 `.specify/migrate/`，最终路径由 plan 在并发开发安全约束下定名，并配两写者不同路径的测试。见 A6。
 - Q: 无人值守时破坏性动作怎么办？ → A: 归档优先的可逆动作自动执行并由回执记录恢复路径；没有归档路径的不可逆动作不自动执行、以 `blocked` 收束并给出报告（confirmation-gates 的可逆/不可逆两级判据）。见 A9。
 
 ### Session 2026-11-10（clarify，无人值守自我裁决）
 
 - Q: Feature 绑定——本规格归入既有 Feature 还是新建？ → A: 绑定既有 Feature 024（Specification Workspace Versioning，Draft）；其能力域正是「跨 CLI 版本的 `.specify/` 工作区安全升级」，且当前没有已绑定规格（Spec Path 为 `-`）。024 早先设想的 `.specify/version` 标记、版本→迁移注册表与 `specify upgrade` 命令由本规格的「声明驱动期望态 + 一次直达」取代（FR-005、FR-020）；依据：仓库当前不存在 `.specify/version`，而声明/引擎面均已就绪。候选对照：015 CLI Interface 仅泛化终端界面、047 框架材料卫生仅周期治理，均不如 024 贴合。registry 集成（024 详情 related-specifications、索引行 Last Updated）受本阶段「只改 requirements.md」约束，记为待办恢复点。
 - Q: 混杂态判定清单的确定性来源是什么，是否使用版本标记/模板指纹？ → A: 钉名五个既有 owner 作为唯一来源（退役清单＝CLI 的 `OBSOLETE-ASSET-REGISTRY`；检查器＝`sanitize-utils.py`；锚点布局＝`anchor-layout-migrate.py` check；副本/镜像一致性＝`regen-command-copies.py --check` / `sync-mirrors.py --check`；刷新退役＝init 的 `cleanup_obsolete_framework_assets` / `migrate_flat_internal_skills`），见 FR-005；不使用 `.specify/version` 标记（不存在且不新增）、项目侧版本号或模板指纹识别旧版本。`--dry-run` 默认维持既有裁定（默认即干跑、零写入；A3）。
-- Q: 与 sanitize 的复用方式与写面边界？ → A: 只读消费检查器（进程内导入或引擎只读动作扩展）；MUST NOT 以 `--action collect` 作计划输入（它写 `findings.json` 台账），MUST NOT 读写 sanitize 台账（FR-010）；sanitize-materials 的 Migration wrap-up lane 定位声明在同一变更内改为「周期复检兜底，一次性收尾主入口是 migrate」，其检查器与处置语义不变（FR-012）。migrate 的唯一写面是自有逐运行回执，落点定名 `.specify/memory/migrate/receipts/`（FR-018）。
+- Q: 与 sanitize 的复用方式与写面边界？ → A: 只读消费检查器（进程内导入或引擎只读动作扩展）；MUST NOT 以 `--action collect` 作计划输入（它写 `findings.json` 台账），MUST NOT 读写 sanitize 台账（FR-010）；sanitize-materials 的 Migration wrap-up lane 定位声明在同一变更内改为「周期复检兜底，一次性收尾主入口是 migrate」，其检查器与处置语义不变（FR-012）。migrate 的唯一写面是自有逐运行回执，落点定名 `.specify/migrate/receipts/`（FR-018）。
 - Q: 确认门形态与失败回滚语义？ → A: 单授权——[[STR-004]] 是唯一写入开关；归档优先使破坏性处置成为可逆动作，交互与非交互环境都自动执行并由回执记录恢复路径（FR-015、FR-019），不提供任何确认旗标。没有归档路径的不可逆动作不自动执行、以 blocked 收束。失败语义为前向续跑（从回执续做）加逐项归档找回，不提供全局回滚/undo（FR-017）；跨版本 N→N+k 一次直达维持 FR-020/A5。
 - Q: 旧布局夹具的构成从哪来？ → A: 只由 FR-005 钉名的声明与检查器已知的残留/布局类合成（退役清单条目、旧代状态文件、平铺 internal 残留、旧锚点布局），不得取自历史发行快照或命令内猜测清单；夹具与探测共享同一来源（FR-023）。
 
@@ -228,7 +228,7 @@
 - **A3（dry-run 默认）**: 默认运行即干跑、零写入；写入只经显式应用旗标进入；干跑与应用共享同一计划。与 sanitize 需确认后 apply、migrate-archive 需互斥旗标的既有安全默认一致。
 - **A4（期望态来源）**: 期望态取「当前已安装版本」的声明与资产，不从项目侧文件猜测版本；具体读取入口已于 clarify 钉入 FR-005，不再留给 plan 选型。
 - **A5（跨版本直达）**: 期望态判据与源版本无关，故 N→N+k 一次收敛；本特性不产出按版本号的迁移脚本链，也不要求中间版本。
-- **A6（回执落点）**: 回执逐运行一文一件，落点于 clarify 定名为 `.specify/memory/migrate/receipts/`（FR-018）；目录登记与两写者不同路径测试随实现落地。
+- **A6（回执落点）**: 回执逐运行一文一件，落点于 clarify 定名为 `.specify/migrate/receipts/`（FR-018）；目录登记与两写者不同路径测试随实现落地。
 - **A7（不在本命令重做 install/init）**: 缺 `.specify/` 时拒绝并指向 init；命令不下载包、不重建基础设施。
 - **A8（goal/team 档案迁移排除）**: 沿用 sanitize 模板既有声明——该迁移唯一入口是 `/speckit.goal` 的 `migrate-archive`；migrate 以静止指针列出责任方，不探测、不处置。
 - **A9（无人值守行为）**: 依 `.specify/shared/guidelines/confirmation-gates.md` 的决策门矩阵「无人值守」行：可逆写自动执行并记录；不可逆动作停住并给 blocked 报告，不产生确认提问。

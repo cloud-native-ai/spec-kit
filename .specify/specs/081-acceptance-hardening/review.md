@@ -170,7 +170,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Ready for Review` | `.specify/memory/features.md` row 081 (the checker's `claimed_status_source`); `.specify/memory/features/081.md` `**Status**` line 6 reads the same |
+| Claimed status (read, never written) | `Ready for Review` | `.specify/features.md` row 081 (the checker's `claimed_status_source`); `.specify/memory/features/081.md` `**Status**` line 6 reads the same |
 | `final_path` record, copied verbatim (7/7) | pass 2 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 2 | `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/081-acceptance-hardening --json`, run by this review; never recomputed here |
 | Comparison verdict | `agree` | the checker's verdict is `accept` (exit 0, `reasons: []`) and the claim is `Ready for Review`; the `pass` bucket is 2, so `F-ACCEPTANCE` cannot fire |
 | Failed condition, on refusal | `none` — no refusal | the payload's `.reasons` is empty |
@@ -184,7 +184,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
 
 - **Severity**: P1
 - **Category**: Workflow
-- **Location**: `/Users/liuqiming.lqm/project/cloud-native-ai/spec-kit/.specify/specs/081-acceptance-hardening/tasks.md` (T018, line 154) and `a8dbb599` (`.specify/memory/features.md` row 081, `.specify/memory/features/081.md`); owner text at `templates/feature-details-template.md` lines 78 and 108
+- **Location**: `/Users/liuqiming.lqm/project/cloud-native-ai/spec-kit/.specify/specs/081-acceptance-hardening/tasks.md` (T018, line 154) and `a8dbb599` (`.specify/features.md` row 081, `.specify/memory/features/081.md`); owner text at `templates/feature-details-template.md` lines 78 and 108
 - **Evidence** (verbatim quote):
 
   ```

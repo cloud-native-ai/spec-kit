@@ -288,7 +288,7 @@ $ ls -A .specify/.tmp/humanize/ | wc -l
 0
 ```
 
-`git status --porcelain` 只显示本特性产物与既有脏文件（`.specify/memory/session/…-076a-c.md`，本段未触碰）：
+`git status --porcelain` 只显示本特性产物与既有脏文件（`.specify/session/…-076a-c.md`，本段未触碰）：
 
 ```text
  M .claude/commands/speckit.humanize.md

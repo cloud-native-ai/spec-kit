@@ -194,7 +194,7 @@ Owner of this table's shape, the `Status` and `Decision` value domains and the i
 | EP-005 | The per-tool agent render entry is available and needs no new mechanism | `specify render-agents --help` lists qoder, claude, copilot and opencode; `import specify_cli` succeeds | verified | — |
 | EP-006 | The runner quartet envelopes have the formats the engine parses (R-02) | `stage-runner.sh` lines 222 / 223 / 350; `watch-model` thresholds untouched | verified | — |
 | EP-007 | The supervised-label convention accepts `<line>--<run>--observer` with no new pattern | `status-digest.py` `SUPERVISION_LABEL_PATTERN` matches the three-segment form; verified by the engine's pattern check in the new test | verified | — |
-| EP-008 | The feature registry has no 096 row, so this plan creates it | `.specify/features.md` 89 rows, highest 094; `.specify/features/096.md` absent (R-10) | verified | — |
+| EP-008 | The feature registry has no 096 row, so this plan creates it | `.specify/features.md` 89 rows, highest 094; `.specify/features/096-sdd-observer-agent.md` absent (R-10) | verified | — |
 
 ## Inherited Blockers
 
@@ -244,7 +244,7 @@ Counts below were backfilled **after** the artifacts landed on disk.
 | `WP-1 journal-core` | 4 — journal-format.yaml; journal-utils.py; fixture builder; `test_journal_engine.py` | `shared/declarations/facts/`, `scripts/python/`, `tests/fixtures/sdd-observer/`, `tests/contract/test_journal_engine.py` |
 | `WP-2 observer-definition` | 4 — agent template; FAST_FAIL preset-enumeration update; `test_sdd_observer_agent.py`; per-tool render | `agents/`, `tests/contract/test_fast_fail_discipline.py`, `tests/contract/test_sdd_observer_agent.py`, `.claude|.qoder|.github|.opencode agents/` |
 | `WP-3 driver-lifecycle` | 6 — SKILL.md section; observer-lifecycle.md; stage-prompts.md pointer; SKILL pin update; `test_sdd_observer_lifecycle.py`; docs page | `skills/external/sdd-loop-driver/`, `tests/contract/test_sdd_loop_driver_skill.py`, `tests/contract/test_sdd_observer_lifecycle.py`, `docs/reference/skills/` |
-| `WP-4 release-and-evidence` | 5 — feature registry row/detail; mirror sync; SC baseline capture; full runner pass; evidence record | `.specify/features.md`, `.specify/features/096.md`, generated mirrors, `test-evidence/` |
+| `WP-4 release-and-evidence` | 5 — feature registry row/detail; mirror sync; SC baseline capture; full runner pass; evidence record | `.specify/features.md`, `.specify/features/096-sdd-observer-agent.md`, generated mirrors, `test-evidence/` |
 
 Dependencies: WP-1 and WP-2/write domains are pairwise disjoint and may run concurrently; WP-3's SKILL test references the reference file from WP-3 only; WP-4 integrates last. Each package stays far below the 16-item ceiling.
 

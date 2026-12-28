@@ -30,6 +30,6 @@
 - Q2 process: `correction-applied` — the decision was resolved against FR-061 (027 frozen, live test overlay) and the remaining reds are attributed to T039/T040; no coverage was weakened, no dated record edited.
 - Q3 next action: pass — WP-03 is the next package and owns the remaining 3 + 2 reds.
 - Q4 spine freshness: pass — spine is updated to WP-03 with the package list.
-- Q5 territory/workspace: pass — WP-02b wrote only the test/evidence; the pre-existing `smoke-081.txt` and `.specify/.specify/` were untouched.
+- Q5 territory/workspace: pass — WP-02b wrote only the test/evidence; the pre-existing `smoke-081.txt` and `.specify/` were untouched.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction`.

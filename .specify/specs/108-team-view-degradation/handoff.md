@@ -30,7 +30,7 @@ T001–T029 as defined in `.specify/specs/108-team-view-degradation/tasks.md`. T
 - write: `.specify/specs/108-team-view-degradation/{notes,writeback,test-evidence}/**`
 - write: `.specify/{session,knowledge,feedback,evidence,exec-quant,trigger,retention,renumber,sanitize,housekeeping,coaching,todo,tools,migrate}/**`
 - write: `shared/**`, `skills/**`, `scripts/**`, `src/specify_cli/**`, `templates/**`, `agents/**`, `tests/**`, `docs/reference/**`, `docs/concepts/**`, `docs/tutorials/**`
-- write: `.specify/{shared,scripts,templates,agents/templates,skills}/**`, `.github/prompts/**`, `.claude/commands/**`, `.qoder/commands/**`, `.opencode/command/**`, `.specify/instructions.md`, `.specify/glossary.md`, `.specify/.gitignore`, `pyproject.toml`
+- write: `.specify/{shared,scripts,templates,.specify/agents/templates,skills}/**`, `.github/prompts/**`, `.claude/commands/**`, `.qoder/commands/**`, `.opencode/command/**`, `.specify/instructions.md`, `.specify/glossary.md`, `.specify/.gitignore`, `pyproject.toml`
 
 Forbidden to every seat carrying the expansion (C-62): `requirements.md`, `tasks.md`, `verification.md`, `handoff.md`, `plan.md`, `data-model.md`, `contracts/**`, `quickstart.md`, `research.md`, `feature-ref.md`, `checkpoints/**`, `.specify/anchoring/**`, `.specify/teams/**`, `.specify/state/**`, `.specify/features.md`, `.specify/features/027-team-management.md`, dated documentation trees. `verification.md` stays forbidden because it is derived spec-side from the crew's `test-evidence/verification-input.md`, not written by a seat.
 

@@ -49,7 +49,7 @@
 
 ## E-3 Receipt — 迁移回执（逐运行一文一件）
 
-落点：`.specify/memory/migrate/receipts/<run-id>.json`（apply 模式）。干跑零写入：同一结构作为 `receipt` 字段随 stdout / `--format json` 输出，**不落盘**。
+落点：`.specify/migrate/receipts/<run-id>.json`（apply 模式）。干跑零写入：同一结构作为 `receipt` 字段随 stdout / `--format json` 输出，**不落盘**。
 
 | 字段 | 类型 | 约束 |
 |------|------|------|

@@ -62,7 +62,7 @@
 
 ### ❓ [QUESTION] skills/external/sdd-loop-driver/scripts/integrate-lines.py (Line 159)
 
-> The registry the gate reads is the line worktree own copy (worktree / .specify/memory/features.md), not the driver repository registry; at line closure the worktree copy is the natural source, but GW-03 says only "the registry row" without locating the file, so the contract and the code can drift apart on which tree is read.
+> The registry the gate reads is the line worktree own copy (worktree / .specify/features.md), not the driver repository registry; at line closure the worktree copy is the natural source, but GW-03 says only "the registry row" without locating the file, so the contract and the code can drift apart on which tree is read.
 
 <sub>19:06:41</sub>
 
@@ -86,7 +86,7 @@ skipped_files=0
 gap_files=0
 lines_added=865
 lines_deleted=121
-file.01.path=.specify/memory/features.md
+file.01.path=.specify/features.md
 file.01.verdict=reviewed
 file.02.path=.specify/memory/features/081.md
 file.02.verdict=reviewed

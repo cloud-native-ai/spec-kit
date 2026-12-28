@@ -76,7 +76,7 @@ Probed 2026-11-09 in `/storage/project/cloud-native-ai/spec-kit` on `master` (ba
 
 ## Path Conventions
 
-Two hats (`plan.md` § Structure Decision, § Mirror Obligations): `scripts/`, `shared/`, `skills/`, `templates/`, `tests/` are **framework sources**; `.specify/scripts/`, `.specify/shared/`, `.specify/skills/` are their runtime projections produced by `scripts/python/sync-mirrors.py`, never hand-edited. `.specify/templates/commands/` is retired — command templates project through `scripts/python/regen-command-copies.py` into the per-tool copies. All paths below are repo-relative.
+Two hats (`plan.md` § Structure Decision, § Mirror Obligations): `scripts/`, `shared/`, `skills/`, `templates/`, `tests/` are **framework sources**; `.specify/scripts/`, `.specify/shared/`, `.specify/skills/` are their runtime projections produced by `scripts/python/sync-mirrors.py`, never hand-edited. `templates/commands/` is retired — command templates project through `scripts/python/regen-command-copies.py` into the per-tool copies. All paths below are repo-relative.
 
 ### Premises measured at generation time (2026-11-09)
 

@@ -181,7 +181,7 @@ action observed through `_emit` gives `as_json=False` for `["--json","list"]` an
 `["list","--json"]`. Fixing it (suppressing the subparser defaults) would change flag precedence
 for all ten actions, which is outside FR-029…FR-034 — so it is escalated as `research.md` **A-9**
 and handled the way A-1 was: the false comment and the false Tool-record line
-(`.specify/memory/tools/goal-utils.py.md`, which said "accepted **both before and after** the
+(`.specify/tools/goal-utils.py.md`, which said "accepted **both before and after** the
 subcommand") are corrected to state the measured behaviour, `contracts/run-checks.md` C-11's
 falsified premise is annotated in place, and `test_run_checks.py` pins **both directions** so a
 future fix and a further regression both fail loudly. Every invocation in this record passes the

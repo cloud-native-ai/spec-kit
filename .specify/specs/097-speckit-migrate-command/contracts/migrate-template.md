@@ -46,7 +46,7 @@ short-description: <短标签供 Qoder 副本生成 description>
 | Qoder frontmatter | `.qoder/commands/speckit.migrate.md` | `description` 来自 `short-description`（既有 `test_qoder_command_frontmatter.py` 覆盖） |
 | 命令文档 | `docs/reference/commands/migrate.md` | 存在；含执行流、选项、结局/退出码、回执与归档落点、与 init/sanitize 的边界 |
 | 冻结基线 | `tests/contract/test_migration_distribution.py` | `COMMAND_BASELINE` 加 `migrate`，长度 29 → 30 |
-| 退役面 | `.specify/templates/commands/` | MUST NOT 出现 `migrate.md`（该镜像面已退役） |
+| 退役面 | `templates/commands/` | MUST NOT 出现 `migrate.md`（该镜像面已退役） |
 
 ## T-5 代理会话中的自动执行与披露
 
@@ -56,4 +56,4 @@ short-description: <短标签供 Qoder 副本生成 description>
 
 ## T-6 回执指向
 
-apply 后模板 MUST 报告回执路径（`.specify/memory/migrate/receipts/<run-id>.json`）与归档根（`.specify/archive/migrate/<run-id>/`），并说明恢复途径以回执 `recover` 字段为准。
+apply 后模板 MUST 报告回执路径（`.specify/migrate/receipts/<run-id>.json`）与归档根（`.specify/archive/migrate/<run-id>/`），并说明恢复途径以回执 `recover` 字段为准。

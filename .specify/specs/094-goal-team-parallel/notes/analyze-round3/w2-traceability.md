@@ -111,7 +111,7 @@ without a date caveat (LOW-5).
 ## 5. Registry
 
 - `features.md` Goal/Team row (`| 092 | Goal/Team Parallel …`) points at
-  `.specify/memory/features/094-goal-team-parallel.md` and `/.specify/specs/094-goal-team-parallel/requirements.md` — correct; the file exists.
+  `.specify/features/094-goal-team-parallel.md` and `/.specify/specs/094-goal-team-parallel/requirements.md` — correct; the file exists.
 - The other 092 row (Non-Disposable) points at `.specify/memory/features/092.md` — the merged archive pointer, correct.
 - **The detail file's stage record is stale** (M-4, recorded, not refreshed): `features/094-goal-team-parallel.md`
   still says "5 页 111 条款 … unified-archive-and-migration C-031…C-052", "FR 42/42、SC 11/11", "tasks.md 80 行 / 7 包",

@@ -60,7 +60,7 @@
 ## Path Conventions
 
 - **框架源（编辑面）**: `shared/definitions/`（owner 页新建、probe 注册表两行、framework-map 一行）、`skills/external/create-skills/|improve-skills/|merge-skills/`、`skills/internal/run-skills/`、`templates/skills-template.md`、`templates/commands/skills.md`、`tests/`（五个新守卫 + `tests/fixtures/stateful-skills/` 夹具）。
-- **生成面（MUST NOT 手改）**: `.specify/shared/**`、`.specify/templates/**`、`.specify/skills/**`（由 `sync-mirrors.py` 投影）；60 个技能 `## Wrap-up` 与 27 个命令模板编译面（由 `probe-utils.py --action compile-embeds` 再生成）；每工具命令副本（由 `regen-command-copies.py` 再生成；`.specify/templates/commands/` 已退役，MUST NOT 重建）。
+- **生成面（MUST NOT 手改）**: `.specify/shared/**`、`.specify/templates/**`、`.specify/skills/**`（由 `sync-mirrors.py` 投影）；60 个技能 `## Wrap-up` 与 27 个命令模板编译面（由 `probe-utils.py --action compile-embeds` 再生成）；每工具命令副本（由 `regen-command-copies.py` 再生成；`templates/commands/` 已退役，MUST NOT 重建）。
 - **证据落点（本特性）**: `.specify/specs/121-stateful-skills/notes/` 下的 `red-first-evidence.md`、`pre-change-measurements.md`、`quickstart-run.md`；`test-evidence/` 下的各证据文件与 `container-baseline-<entry-sha>.txt`；`coverage-baseline.txt`（tasks 生成时已冻结）。
 - **只读面（零修改）**: `.specify/specs/121-stateful-skills/{requirements.md,plan.md,data-model.md,quickstart.md,research.md,feature-ref.md}`（plan-owned；契约仅在锁定的 citation 修复后在实现阶段零修改）；`docs/`（不在本特性交付面）。
 - **共享写入面（串行）**: 各证据 sink 与本 `tasks.md`——同一文件永不由两行并行写。

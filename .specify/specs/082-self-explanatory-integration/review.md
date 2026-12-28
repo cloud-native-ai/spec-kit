@@ -52,7 +52,7 @@ Reconstructed from `git log` on the feature branch, `5085f46ff` first commit `dc
 
 | # | Step / Event | Evidence (commit SHA, file, or quoted excerpt) | Deviation from prescribed flow? |
 |---|--------------|------------------------------------------------|---------------------------------|
-| 1 | Feature registered via `/speckit.clarify` | `dc83514e`, `.specify/memory/features.md` 082 row | none |
+| 1 | Feature registered via `/speckit.clarify` | `dc83514e`, `.specify/features.md` 082 row | none |
 | 2 | requirements + plan + tasks + checklist + analyze landed stage by stage | `f712cf58` … `d4d6a396` | none |
 | 3 | Implement run split into 10 parts with one E3 evidence file per part | `test-evidence/implement-part-{2..10b}.md`, `part2-stage-checks.md` | none (per-part discipline followed) |
 | 4 | US1 carrier landed (`templates/instructions-template.md` unchanged, tpl 31) | `2161ac40` | none |
@@ -94,7 +94,7 @@ Findings by id: `F1` P1/Workflow · `F2` P2/Automation · `F3` P2/Workflow · `F
 | Segment verdict | `pass` | the record's `verdict=pass` |
 | Gate verdict | `allow` (`blocking_entries=0`); 2 `important` items open and answered in § 3.5 | `git-delta-review.sh report --summary --file code-review.md` |
 | Reason, when one applies | none | — |
-| Uncommitted scope | 31 paths outside this record's subject (mostly `.specify/memory/session/` and `exec-quant/` records of earlier runs); disclosed, never concluded over | `receipt` line `uncommitted_scope=31` |
+| Uncommitted scope | 31 paths outside this record's subject (mostly `.specify/session/` and `exec-quant/` records of earlier runs); disclosed, never concluded over | `receipt` line `uncommitted_scope=31` |
 | Record | `.specify/specs/082-self-explanatory-integration/code-review.md` | written (triage `run`) |
 | Archive | none | first code-segment run for this slice |
 

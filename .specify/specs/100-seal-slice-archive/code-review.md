@@ -410,7 +410,7 @@
 <sub>14:23:48</sub>
 
 
-> **未提交范围（未评审）**: 15 个未提交路径未计入本次评审对象（.specify/specs/100-seal-slice-archive/review.md, .specify/templates/gitignore-specify-template, .specify/memory/exec-quant/records/20261111T061002731745Z-c16c0110.json, .specify/memory/exec-quant/records/20261111T061003197722Z-9a5863cc.json, .specify/memory/exec-quant/records/20261111T061003661020Z-337c8cb3.json, .specify/memory/exec-quant/records/20261111T061004127027Z-0b8e8637.json, .specify/memory/feedback/20261111T061010Z-skill-review-feature-quality.md, .specify/memory/feedback/20261111T061010Z-skill-review-sdd-process.md, .specify/memory/feedback/20261111T061010Z-speckit-review.md, .specify/memory/session/20261111T061002Z-run-determination-skill-review-sdd-process-r20261111t060957z.md, .specify/memory/session/20261111T061002Z-run-determination-speckit-review-r20261111t060957z-b100-revi.md, .specify/memory/session/20261111T061003Z-run-determination-skill-code-review-r20261111t060957z-b100-r.md, .specify/memory/session/20261111T061003Z-run-determination-skill-review-feature-quality-r20261111t060.md, .specify/specs/100-seal-slice-archive/review-100.md, .specify/specs/100-seal-slice-archive/test-evidence/review-r2-smoke.txt）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 15 个未提交路径未计入本次评审对象（.specify/specs/100-seal-slice-archive/review.md, .specify/templates/gitignore-specify-template, .specify/exec-quant/records/20261111T061002731745Z-c16c0110.json, .specify/exec-quant/records/20261111T061003197722Z-9a5863cc.json, .specify/exec-quant/records/20261111T061003661020Z-337c8cb3.json, .specify/exec-quant/records/20261111T061004127027Z-0b8e8637.json, .specify/feedback/20261111T061010Z-skill-review-feature-quality.md, .specify/feedback/20261111T061010Z-skill-review-sdd-process.md, .specify/feedback/20261111T061010Z-speckit-review.md, .specify/session/20261111T061002Z-run-determination-skill-review-sdd-process-r20261111t060957z.md, .specify/session/20261111T061002Z-run-determination-speckit-review-r20261111t060957z-b100-revi.md, .specify/session/20261111T061003Z-run-determination-skill-code-review-r20261111t060957z-b100-r.md, .specify/session/20261111T061003Z-run-determination-skill-review-feature-quality-r20261111t060.md, .specify/specs/100-seal-slice-archive/review-100.md, .specify/specs/100-seal-slice-archive/test-evidence/review-r2-smoke.txt）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -445,37 +445,37 @@ file.006.reason=non-code-file
 file.007.path=.specify/features/099-speckit-seal.md
 file.007.verdict=skipped
 file.007.reason=non-code-file
-file.008.path=.specify/memory/exec-quant/records/20261111T024124389486Z-258bc966.json
+file.008.path=.specify/exec-quant/records/20261111T024124389486Z-258bc966.json
 file.008.verdict=skipped
 file.008.reason=generated
-file.009.path=.specify/memory/exec-quant/records/20261111T025219170277Z-25d4e8df.json
+file.009.path=.specify/exec-quant/records/20261111T025219170277Z-25d4e8df.json
 file.009.verdict=skipped
 file.009.reason=generated
-file.010.path=.specify/memory/exec-quant/records/20261111T034446399229Z-12f02d26.json
+file.010.path=.specify/exec-quant/records/20261111T034446399229Z-12f02d26.json
 file.010.verdict=skipped
 file.010.reason=generated
-file.011.path=.specify/memory/feedback/20261111T024128Z-speckit-tasks.md
+file.011.path=.specify/feedback/20261111T024128Z-speckit-tasks.md
 file.011.verdict=skipped
 file.011.reason=generated
-file.012.path=.specify/memory/feedback/20261111T025219Z-speckit-checklist.md
+file.012.path=.specify/feedback/20261111T025219Z-speckit-checklist.md
 file.012.verdict=skipped
 file.012.reason=generated
-file.013.path=.specify/memory/feedback/20261111T034446Z-speckit-analyze.md
+file.013.path=.specify/feedback/20261111T034446Z-speckit-analyze.md
 file.013.verdict=skipped
 file.013.reason=generated
-file.014.path=.specify/memory/retention/closeout/20261111T024300Z-r20261111T024200Z-b100-tasks.md
+file.014.path=.specify/retention/closeout/20261111T024300Z-r20261111T024200Z-b100-tasks.md
 file.014.verdict=skipped
 file.014.reason=generated
-file.015.path=.specify/memory/retention/closeout/20261111T025239Z-r20261111T025146Z-b100-checklist.md
+file.015.path=.specify/retention/closeout/20261111T025239Z-r20261111T025146Z-b100-checklist.md
 file.015.verdict=skipped
 file.015.reason=generated
-file.016.path=.specify/memory/session/20261111T024044Z-run-determination-speckit-tasks-r20261111t024200z-b100-tasks.md
+file.016.path=.specify/session/20261111T024044Z-run-determination-speckit-tasks-r20261111t024200z-b100-tasks.md
 file.016.verdict=skipped
 file.016.reason=generated
-file.017.path=.specify/memory/session/20261111T025211Z-run-determination-speckit-checklist-r20261111t025146z-b100-c.md
+file.017.path=.specify/session/20261111T025211Z-run-determination-speckit-checklist-r20261111t025146z-b100-c.md
 file.017.verdict=skipped
 file.017.reason=generated
-file.018.path=.specify/memory/session/20261111T034440Z-run-determination-speckit-analyze-r20261111t034400z-b100-ana.md
+file.018.path=.specify/session/20261111T034440Z-run-determination-speckit-analyze-r20261111t034400z-b100-ana.md
 file.018.verdict=skipped
 file.018.reason=generated
 file.019.path=.specify/register.md

@@ -15,7 +15,7 @@
   - M2：F-02 收窄未传播到 `requirements.md:289` Out of Scope、`plan.md:30/32/81`、`feature-ref.md:72`；操作门 GATE-6 已正确。requirements 的 Out of Scope 修正属 re-baseline 事件，交 implement 前的驱动处置或 review 承接。
   - M3：C-01 夹具不变量仅在 `data-model.md` E6 改为「仓库副本 == 登记构成」；`plan.md:493`、`tasks.md:22/77`、`quickstart.md:164` 仍是旧读法；DoD-4 字面不可满足。
   - M4：测试文件预算「2 个新文件」与 tasks 的 4 个新文件（T009 carriers、T028/T031/T032/T034 reuse）矛盾；plan 表 A C-014 引用 reuse 文件。
-  - L1：`feature-ref.md:30` 仍列 `.specify/templates/commands/docs.md` 为生成副本（不存在/已退役）。
+  - L1：`feature-ref.md:30` 仍列 `templates/commands/docs.md` 为生成副本（不存在/已退役）。
   - L2：`feature-ref.md:75`、`plan.md:84` 仍称 OI-087-01 未决；register 已 resolved。
   - L3：`data-model.md:46` 仍把「封闭五值 + 有序优先级」记在 C-004 名下；C-016 是唯一 owner。
   - L4：`quickstart.md:217` 用 unit 文件 `-k reconcile` 选 C-008a 断言；实际断言在 integration 文件。

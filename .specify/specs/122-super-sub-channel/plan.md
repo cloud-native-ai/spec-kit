@@ -204,7 +204,7 @@ tests/                               # 契约测试、集成测试与夹具（�
 | `docs/reference/agents/design.md` | — | 无镜像（`docs/` 不随框架分发） |
 | `tests/`、`.specify/specs/122-super-sub-channel/test-evidence/` | — | 无镜像 / 无分发义务 |
 
-`templates/instructions-template.md` 与 `.specify/instructions.md` **不在本变更集内**。`.specify/templates/commands/` 已 RETIRED；本特性不触及任何命令模板，因此不涉及 `regen-command-copies.py` 的 per-tool 副本扇出。
+`templates/instructions-template.md` 与 `.specify/instructions.md` **不在本变更集内**。`templates/commands/` 已 RETIRED；本特性不触及任何命令模板，因此不涉及 `regen-command-copies.py` 的 per-tool 副本扇出。
 
 ## Fact Impact Sweep
 

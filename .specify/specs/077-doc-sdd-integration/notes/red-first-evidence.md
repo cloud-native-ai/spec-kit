@@ -163,7 +163,7 @@
 
 - **重放命令**：
   - `python3 scripts/python/flow-class-check.py --action check`
-  - `grep -nE "\|\s*(flow_class|Flow Class)\s*\|" .specify/memory/features.md`
+  - `grep -nE "\|\s*(flow_class|Flow Class)\s*\|" .specify/features.md`
   - `grep -nE "^\*\*Flow Class\*\*:|^\s*[-*]?\s*flow_class\s*[:=]" .specify/memory/features/077.md`
   - `/Users/liuqiming.lqm/project/profiles/.venv/bin/python -m pytest tests/unit/test_flow_class_spec_key.py tests/contract/test_flow_class_spec_declaration.py -q`
 - **真实输出**：

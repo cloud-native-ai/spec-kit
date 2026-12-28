@@ -16,7 +16,7 @@ Reality Check are **not** run here; the checker's `final_path` record is quoted,
 | Reachability | pushed: `gitee/master`, `github/master`, `gitlab/master` (`git branch -r --contains HEAD`) |
 | Review date | 2026-11-09 |
 | Environment | Linux x86_64, Python 3.11.11, pytest 8.4.2, git 2.43.5 (plan § Environment Prerequisites) |
-| Registry row (read, not written) | `.specify/memory/features.md:101` — status `Planned` (correct for a review-stage line; unchanged by this record) |
+| Registry row (read, not written) | `.specify/features.md:101` — status `Planned` (correct for a review-stage line; unchanged by this record) |
 
 **Artifact inventory** (repo-relative, line counts):
 
@@ -124,7 +124,7 @@ quoted verbatim, the repair wave refuses to claim its one non-attributable fixed
 | AF-3 | P2 | `verification.md:120` vs `requirements.md:209` | **The human-readable view marks SC-012 `supporting` while the criterion is `final`.** Row: `| SC-012 | supporting | pass | test_resident_backfill.py green + T083 readings |`. The closure checker reads only the `SC-NNN_status=` lines, so this does not change the verdict — but the rendered view contradicts the owner record. Fix: re-render the table from the requirements' `Path` markers. |
 | AF-4 | P2 | `feature-ref.md:81-88` | **The SC→module map is stale after R2 and its description cells do not match the criteria.** Line 81 maps SC-001 to `tests/contract/test_command_run_goal_team.py` (absent, and R2 explicitly says no new guard is implemented); line 82's SC-002 text is "every engine write path reports its binding record" (not SC-002's zero-spec-local-writers criterion); line 88's SC-008 text is the command-family sentence, not the 临时/全局-scan criterion. Fix: regenerate the row descriptions from `requirements.md` and record the R2 delegation for SC-001. |
 | AF-5 | P2 | `tasks.md:37` | **DoD-4 names two evidence files that were never produced:** "the T079 readings in `test-evidence/migration-applied.json` plus `test-evidence/residual-after.txt`" — both absent; the actual readings are `repairwave-T079-apply.txt` / `repairwave-T079-probe-after.json`. Fix: point DoD-4 at the produced filenames. |
-| AF-6 | P2 | `.specify/memory/features.md:101`; `.specify/memory/features/094.md:47`; `tasks.md:30` | **Registry row and feature detail still record 83 rows `T001–T083`** ("`tasks.md` 83 行（T001–T083）/ 7 包") while `tasks.md` now declares "85 rows, T001…T085" and the gates read 85. The status `Planned` is correct and must not change; the counts are stale. Fix: refresh the count text in the same pass that later moves the status at close-out. |
+| AF-6 | P2 | `.specify/features.md:101`; `.specify/memory/features/094.md:47`; `tasks.md:30` | **Registry row and feature detail still record 83 rows `T001–T083`** ("`tasks.md` 83 行（T001–T083）/ 7 包") while `tasks.md` now declares "85 rows, T001…T085" and the gates read 85. The status `Planned` is correct and must not change; the counts are stale. Fix: refresh the count text in the same pass that later moves the status at close-out. |
 
 ### 2.4 Ruling records — explicit check
 

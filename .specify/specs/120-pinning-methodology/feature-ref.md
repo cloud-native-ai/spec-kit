@@ -34,7 +34,7 @@
 | — | `.specify/instructions.md`（live） | `generate-instructions.sh` additive whole-section reconcile |
 | `skills/external/create-skills/SKILL.md` | `.specify/skills/create-skills/SKILL.md` | `sync-mirrors.py`（pair `skills/external`） |
 | `skills/external/improve-skills/references/constraint-placement.md` | `.specify/skills/improve-skills/references/constraint-placement.md` | same |
-| `templates/commands/skills.md`, `templates/commands/instructions.md` | per-tool copies（`.claude/commands/`, `.qoder/commands/`, `.github/prompts/`, `.opencode/command/`, …） | `regen-command-copies.py`（no `.specify/templates/commands/` mirror — retired） |
+| `templates/commands/skills.md`, `templates/commands/instructions.md` | per-tool copies（`.claude/commands/`, `.qoder/commands/`, `.github/prompts/`, `.opencode/command/`, …） | `regen-command-copies.py`（no `templates/commands/` mirror — retired） |
 | `tests/`, `test-evidence/`, `notes/` | none — no mirror / no distribution duty（SC-004(d)） | not distributed; registered as no-mirror surfaces |
 
 Distribution to downstream projects rides the existing publish → install → `specify init` / refresh flow（A-07 / FR-017）；the fresh-init fixture is `tests/integration/test_pinning_fresh_init.py`.

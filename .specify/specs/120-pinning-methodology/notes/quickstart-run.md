@@ -39,7 +39,7 @@ python3 scripts/python/surface-interface-check.py --action inventory | head -4
 ```bash
 python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/120-pinning-methodology --stage plan --repo .
 ```
-- output: `pre-analyze-check: stage=plan decision=pass errors=0 advisories=32 waived=0` (advisory set: external-clause AP-ID prose + the retired `.specify/templates/commands/` mentions; the advisory count is not frozen); **exit: 0**
+- output: `pre-analyze-check: stage=plan decision=pass errors=0 advisories=32 waived=0` (advisory set: external-clause AP-ID prose + the retired `templates/commands/` mentions; the advisory count is not frozen); **exit: 0**
 
 ```bash
 python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/120-pinning-methodology

@@ -30,7 +30,7 @@ five source trees and their mirrors:
 | `skills/external/<name>/` | `.specify/skills/<name>/` | `scripts/python/sync-mirrors.py` (the `external/` component is dropped) |
 | `skills/internal/<name>/` | `.specify/skills/internal/<name>/` | `scripts/python/sync-mirrors.py` |
 | `scripts/` | `.specify/scripts/` | `scripts/python/sync-mirrors.py` (**STRICT** pair) |
-| `templates/commands/` | `.claude/commands/`, `.github/prompts/`, `.opencode/command/`, `.qoder/commands/` | `scripts/python/regen-command-copies.py` (`.specify/templates/commands/` is retired) |
+| `templates/commands/` | `.claude/commands/`, `.github/prompts/`, `.opencode/command/`, `.qoder/commands/` | `scripts/python/regen-command-copies.py` (`templates/commands/` is retired) |
 
 **Overlap declaration for later stages**: this feature's write scope is disjoint from every other active feature
 line at the time of planning — checked by listing the line registry

@@ -53,7 +53,7 @@ reason — **SC-006** — which is the feature's honest `not_evaluated` state, n
 | T127 | closed | every fact `kind` ∈ the existing five-member set; kind-assignment tests green |
 | T128 | closed | pre-093 key set (16561f2ad) vs current: 9 existing keys untouched, the 8 slug keys appended (plus `registered_facts` from 094's master sync) |
 | T130 | closed | `sync-mirrors.py --check` exit 0 against the frozen baseline; `regen-command-copies.py --check` exit 0 (`wp5-t130-t131-release-parity.txt`) |
-| T131 | closed | copies regenerated (no template changed in this wave); `.specify/templates/commands/` stays absent |
+| T131 | closed | copies regenerated (no template changed in this wave); `templates/commands/` stays absent |
 | T133 | closed | every `pointer` ledger row's evidence path resolves (5/5); the preset's slot sentence is a pointer, the four seats unchanged |
 | T134 (C-092) | closed | `notes/disposal-ledger.md` — 12 rows, closed four-value domain; the live ledger test passes; the four-carrier and slot dispositions recorded |
 | T137 | closed | `notes/quickstart-run.md` — S-0…S-6 run against the live tree with a teardown note; S-5's record-less command repaired in place |

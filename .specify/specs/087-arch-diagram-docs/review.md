@@ -35,7 +35,7 @@
 | ID | Sev | Status | Round-3 evidence |
 |----|-----|--------|------------------|
 | F2 | P1 | **closed** | `requirements.md:289`, `plan.md:32`, `plan.md:81` and `feature-ref.md:72` now state the same one-file FR-001 exception and the same "a second changed path under `docs/` is the breach" rule; `requirements.md` has zero diff since `6ecf00a3` (the exception landed at `b06c93a7` as a single Out-of-Scope line), so FR/SC semantics are unchanged |
-| F13 | P2 | **closed** | `feature-ref.md:30` now lists `.specify/skills/create-docs/**`, `.specify/skills/improve-docs/**` and the four per-tool copies; the retired `.specify/templates/commands/` subtree is named only as retired, and the cited source `templates/commands/docs.md` exists; `.specify/templates/commands/docs.md` no longer appears as a generated copy |
+| F13 | P2 | **closed** | `feature-ref.md:30` now lists `.specify/skills/create-docs/**`, `.specify/skills/improve-docs/**` and the four per-tool copies; the retired `templates/commands/` subtree is named only as retired, and the cited source `templates/commands/docs.md` exists; `templates/commands/docs.md` no longer appears as a generated copy |
 | F17 | P2 | **partial — one residual** | S3 steps 1–2 and all three S5 commands reproduce their printed verdicts with `20261106T090000Z-0870a1b2-diagram-trace.json` and a root-relative `--record`; the old `000000Z-aaaaaaaa` name and the double-root form are gone from `quickstart.md`. The printed S3 step 3 (`mktemp` + `cp -R`) leaves all three faces with one identical mtime and returns `satisfied`, where the block prints `stale` — the inequality is only made inside the tests by `conftest.apply_mtime_step` (R3.5) |
 | F26 | P2 | **closed** | `grep -rn "specs/087" skills/ .specify/skills/` → no match; every Markdown link in the two shipped skills resolves inside the skill tree (`references/diagram-obligation.md`, `../create-docs/references/diagram-obligation.md`) or the shipped `shared/` tree; the guard `test_c007_baseline_single_owner` was strengthened to require a name citation, not a link |
 | F27 | P2 | **closed** | the shipped reference's header declares itself the client-facing projection and not a design record; the contract gained the reciprocal paragraph and stays the owner (a disagreement makes the projection the defect); its precedence table is 9 rows one-for-one with `C-016` (orders 6/7 unmerged); the "six-value" sentence now reads five verdicts vs six criterion statuses; no second runtime owner |
@@ -64,7 +64,7 @@ literal); the rest is shipped skill text, the shipped reference, spec artifacts 
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Planned` | `.specify/memory/features.md:94`; `.specify/memory/features/087.md:6` |
+| Claimed status (read, never written) | `Planned` | `.specify/features.md:94`; `.specify/memory/features/087.md:6` |
 | `final_path` record, copied verbatim | `pass=6 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=6` | `closure-acceptance-check.py --spec-dir .specify/specs/087-arch-diagram-docs` |
 | Closure verdict | `accept` | same, exit 0 |
 | Completion conditions | `every_final_path_pass=true`, `no_open_rows=true`, `smoke_record_pass=true`, `status_row_per_criterion=true` | `--json` payload |
@@ -155,7 +155,7 @@ No full-suite run was made; the baseline slot belongs to the driver.
 | F10 | P2 | **open** (accepted as dated history) | The `/tmp/087-toolenv` and `/tmp/w087/` readings remain in dated stage evidence; this round used `.specify/.tmp/` and removed it. No new occurrence |
 | F11 | P2 | **open** (partially labelled) | The round-2 analyze report labels 77 as the measured reading (L6); `analyze-repair-round1.md:129` still carries the unlabelled 84 |
 | F12 | P2 | **closed** | The four stale assertion names are replaced; all four implemented names resolve (`test_c003_same_run_wording`, `test_c007_no_record_not_satisfied`, `test_c018_hard_constraints_kept`, `test_c018_top_level_sequence_unchanged_and_confirm_literal_kept`) |
-| F13 | P2 | **open** (partial) | `feature-ref.md:30` still lists `.specify/templates/commands/docs.md` as a generated copy; that subtree is absent on disk and `plan.md:266` says it is retired on both sides. The `OI-087-01` half is fixed |
+| F13 | P2 | **open** (partial) | `feature-ref.md:30` still lists `templates/commands/docs.md` as a generated copy; that subtree is absent on disk and `plan.md:266` says it is retired on both sides. The `OI-087-01` half is fixed |
 | F14 | P2 | **closed** | `data-model.md:46` attributes the five values to `C-004` and the precedence to `C-016` only |
 | F15 | P2 | **closed** | `quickstart.md` S8 cites real sections; contract `C-014` names `tasks.md` as the DoD owner instead of a nonexistent `plan.md § Definition of Done` |
 | F16 | P2 | **closed** | `.specify/memory/features/087.md` reads `C-001…C-016`, `flow-obligations` A–F + `C-008a`, and `S1–S9` |
@@ -189,7 +189,7 @@ No full-suite run was made; the baseline slot belongs to the driver.
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Planned` | `.specify/memory/features.md:94`; `.specify/memory/features/087.md:6` |
+| Claimed status (read, never written) | `Planned` | `.specify/features.md:94`; `.specify/memory/features/087.md:6` |
 | `final_path` record, copied verbatim | `pass=6 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=6` | `closure-acceptance-check.py --spec-dir .specify/specs/087-arch-diagram-docs` |
 | Closure verdict | `accept` | same, exit 0 |
 | Completion conditions | `every_final_path_pass=true`, `no_open_rows=true`, `smoke_record_pass=true`, `status_row_per_criterion=true` | `--json` payload |
@@ -368,7 +368,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
 | P1 | `.specify/specs/087-arch-diagram-docs/requirements.md` | 289 | — | Out of Scope still says the repo's `docs/` content is not changed, while FR-001/T064 deliver exactly one `docs/` file; propagated to plan.md:32/81 and feature-ref.md:72; see F2 |
 | P1 | `.specify/specs/087-arch-diagram-docs/data-model.md` | 93 | — | E6's "repository copy == registered composition" contradicts the plan/tasks/quickstart "pre-deletion green state" wording; DoD-4 is unsatisfiable as written; see F3 |
 | P2 | `.specify/specs/087-arch-diagram-docs/plan.md` | 449 | — | Table B names four assertions that no test file defines (`test_c003_record_same_run`, `test_c003_missing_record_not_satisfied`, `test_c018_improve_docs_literal_kept`, `test_c018_w1_section_byte_unchanged`); see F12 |
-| P2 | `.specify/specs/087-arch-diagram-docs/feature-ref.md` | 30 | — | Row 10 still lists the retired `.specify/templates/commands/docs.md`; row 75 still calls `OI-087-01` an open item; see F13 |
+| P2 | `.specify/specs/087-arch-diagram-docs/feature-ref.md` | 30 | — | Row 10 still lists the retired `templates/commands/docs.md`; row 75 still calls `OI-087-01` an open item; see F13 |
 | P2 | `.specify/specs/087-arch-diagram-docs/data-model.md` | 46 | — | `verdict` is attributed to `C-004` "closed five + ordered priority", but C-016 is the sole precedence owner; see F14 |
 | P2 | `.specify/specs/087-arch-diagram-docs/quickstart.md` | 308 | — | S8 cites `plan.md § Delivery Surfaces`; contract C-014 cites `plan.md § Definition of Done`; neither section exists; see F15 |
 | P2 | `.specify/memory/features/087.md` | 69 | — | Related Specifications says the checker contract has `C-001…C-015` and quickstart has `S1–S8`; the artifacts have 16 clauses and 9 scenarios; see F16 |
@@ -405,7 +405,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Planned` | `.specify/memory/features/087.md` line 6 and `.specify/memory/features.md` line 94, copied |
+| Claimed status (read, never written) | `Planned` | `.specify/memory/features/087.md` line 6 and `.specify/features.md` line 94, copied |
 | `final_path` record, copied verbatim (7/7) | **not produced** — `closure-acceptance-check.py --spec-dir .specify/specs/087-arch-diagram-docs --json` exited 2 with `input error: required input not found: .../verification.md` | the checker returned an input error, not a verdict; no bucket was recomputed or invented |
 | Comparison verdict | `not-evaluated (input error)` | the checker's own refusal; a missing input is never reported as `block` and never as `accept` |
 | Failed condition, on refusal | `verification.md` is absent, so the `Planned → Implemented` completeness condition ② and the smoke-record condition ④ cannot be evaluated, and the `Implemented → Ready for Review` judgement has no `final_path` input | named condition, not merely "the transition was refused" |
@@ -605,7 +605,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
     .specify/templates/commands/docs.md，加四家 per-tool 命令副本 …"
   feature-ref.md:75: "`checklists/requirements.md` 的派生计数漂移**本阶段不改**，登记为未决项（`OI-087-01`）"
   ```
-- **Why it's a problem**: `.specify/templates/commands/` is a retired subtree (the plan's Mirror Obligations says both sides are gone), and `OI-087-01` is `resolved` in `register.md` and closed by checklist N6. The feature-ref is the binding map a later reader uses to find mirrors and open items (analyze L1/L2, only partially repaired).
+- **Why it's a problem**: `templates/commands/` is a retired subtree (the plan's Mirror Obligations says both sides are gone), and `OI-087-01` is `resolved` in `register.md` and closed by checklist N6. The feature-ref is the binding map a later reader uses to find mirrors and open items (analyze L1/L2, only partially repaired).
 - **Proposed fix**: remove the retired path from row 10, list only the four per-tool copies, and change row 75 to the resolved status with the N6 pointer.
 
 ### F14 — `data-model.md` still attributes the precedence order to `C-004`

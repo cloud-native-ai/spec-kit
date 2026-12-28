@@ -9,7 +9,7 @@
 
   Status narrative (2026-11-11, review-repair r2 / review finding F7): the checker was
   rerun on the edited tree with explicit carrier paths (`--feature-detail
-  .specify/features/096.md --feature-registry .specify/features.md`) — `verdict: accept`,
+  .specify/features/096-sdd-observer-agent.md --feature-registry .specify/features.md`) — `verdict: accept`,
   exit 0, `final_path` pass 4 / total 4, `reasons: []`
   (`test-evidence/review-repair-r2-closure-acceptance.txt`). The registry status flip
   `Planned → Implemented` was written only after that verdict; no SC status row was

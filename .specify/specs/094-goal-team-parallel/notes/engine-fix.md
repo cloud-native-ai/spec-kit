@@ -205,4 +205,4 @@ Source-only, explicit paths, no push:
 - `fix(094-enginefix): implement command-family and handoff-decision actions — green the 8 wp03 engine tests (F-094-R3-1)`
   — `scripts/python/goal-utils.py`, `skills/internal/create-team/SKILL.md`.
 - `docs(094-enginefix): register T084/T085 in wp05 and record F-094-R3-1`
-  — `.specify/specs/094-goal-team-parallel/tasks.md`, `.specify/memory/register.md`, this file.
+  — `.specify/specs/094-goal-team-parallel/tasks.md`, `.specify/register.md`, this file.

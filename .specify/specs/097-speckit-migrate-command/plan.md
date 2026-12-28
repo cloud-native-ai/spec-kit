@@ -16,7 +16,7 @@
 
 **Language/Version**: Python `>=3.8`（沿用 `pyproject.toml` 的 `requires-python`）；本特性零新增第三方依赖。
 **Primary Dependencies**: `typer`（既有 CLI 框架）；引擎侧为标准库 + 仓库内既有脚本（`sanitize-utils.py`、`anchor-layout-migrate.py`、`sync-mirrors.py`、`regen-command-copies.py`）。
-**Storage**: 纯文件系统——回执 `.specify/memory/migrate/receipts/<run-id>.json`（逐运行一文一件）；归档 `.specify/archive/migrate/<run-id>/<相对路径>`；无数据库、无索引文件。
+**Storage**: 纯文件系统——回执 `.specify/migrate/receipts/<run-id>.json`（逐运行一文一件）；归档 `.specify/archive/migrate/<run-id>/<相对路径>`；无数据库、无索引文件。
 **Testing**: `pytest`，唯一入口 `bash scripts/bash/run-tests.sh`（默认并行 `-n <effective> --dist load`）；新增 contract / integration / unit 三组测试，夹具在 `tmp_path` 内现场生成。
 **Target Platform**: 支持符号链接的 Linux/macOS CLI 环境为主；无符号链接平台按降级事实报告（`refuse`），不崩溃。命令不依赖 git。
 **Project Type**: 单包框架 CLI + 命令模板/技能分发（`src/specify_cli/`、`templates/commands/`、`skills/`）。
@@ -46,7 +46,7 @@
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 处置域引用 FR-014、期望态 owner 引用 FR-005 路径；契约不复述其清单 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | 计划面/命令 help/回执文案按全局基准读者书写，术语走 `.specify/glossary.md` |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | 可合并冲突自动合并、不可合并冲突 `refuse` 指名双方、无归档路径 `blocked`、无静默跳过（契约不变量 I-4） |
-| XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | `.specify/memory/migrate/receipts/` 与 `.specify/archive/migrate/` 在同一变更登记（WP10） |
+| XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | `.specify/migrate/receipts/` 与 `.specify/archive/migrate/` 在同一变更登记（WP10） |
 | XVIII | Grounded Naming | ✅ Pass | `specify migrate` / `/speckit.migrate` 名称来自 requirements STR-001/STR-002，贯穿全部落点 |
 | XIX | Self-Explanatory Structure (不言自明) | ✅ Pass | 命令面只投影四类结局 + 六值处置，不增额外面；回执字段即用户审阅所需最小集 |
 | XX | Efficient Test Execution (Concurrent by Default) | ✅ Pass | 测试只经 `run-tests.sh` 运行；夹具用 `tmp_path` 隔离，可并行；不新增 runner 或慢速全局夹具 |
@@ -141,7 +141,7 @@ tests/contract/test_migration_distribution.py   # COMMAND_BASELINE 29 → 30
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
-| `templates/commands/migrate.md` | `.github/prompts/speckit.migrate.prompt.md`; `.claude/commands/speckit.migrate.md`; `.qoder/commands/speckit.migrate.md`; `.opencode/command/speckit.migrate.md`（`regen-command-copies.py` 生成；无 `.specify/templates/commands/` 镜像——该面已退役） | 再生成后 `regen-command-copies.py --check` 相对 R-8 基线无 NEW drift；引用模板名的 `AUTO-GENERATED` 标记存在 |
+| `templates/commands/migrate.md` | `.github/prompts/speckit.migrate.prompt.md`; `.claude/commands/speckit.migrate.md`; `.qoder/commands/speckit.migrate.md`; `.opencode/command/speckit.migrate.md`（`regen-command-copies.py` 生成；无 `templates/commands/` 镜像——该面已退役） | 再生成后 `regen-command-copies.py --check` 相对 R-8 基线无 NEW drift；引用模板名的 `AUTO-GENERATED` 标记存在 |
 | `skills/internal/sanitize-materials/SKILL.md` | `.specify/skills/internal/sanitize-materials/SKILL.md` | `sync-mirrors.py --write --only skills/internal/sanitize-materials` 后 `--check` 无 NEW drift；`diff -q` 两文件一致 |
 | `shared/definitions/framework-map.md` | `.specify/shared/definitions/framework-map.md` | 同上（`--only shared/definitions/framework-map.md`）；两文件字节一致 |
 | `src/specify_cli/__init__.py`、`docs/reference/commands/migrate.md` | 无镜像（前者入 wheel，后者是项目开发文档、不分发） | 不适用；由 WP08/WP14 的装配面测试覆盖 |
@@ -155,11 +155,11 @@ tests/contract/test_migration_distribution.py   # COMMAND_BASELINE 29 → 30
 | WP03 | 五维规划器：模板与生成物、锚点布局、兼容链接、镜像一致性、迁移残留；稳定排序、按 target 去重、逐项「维度/当前态/期望态/拟处置/依据路径」 | FR-006, FR-007, FR-008 |
 | WP04 | 处置分类与安全门：六值域映射（引用 FR-014）、可逆性分类（判据与清单 owner = `.specify/shared/guidelines/confirmation-gates.md`）、`--apply` 单授权、archive-first 自动执行、锚点合并、无归档路径 blocked、结构冲突/平台降级 refuse | FR-014, FR-015, FR-016 |
 | WP05 | 执行器：write/replace/archive 逐项执行、归档布局、锚点引擎 apply 委托、平铺移动、链接与副本写、幂等与中断续跑、引擎写模式委托 | FR-009, FR-010, FR-011, FR-016, FR-017 |
-| WP06 | 回执：apply 落盘 `.specify/memory/migrate/receipts/<run-id>.json`、干跑只走 stdout、逐项状态、恢复路径、并发两写者不同路径 | FR-018 |
+| WP06 | 回执：apply 落盘 `.specify/migrate/receipts/<run-id>.json`、干跑只走 stdout、逐项状态、恢复路径、并发两写者不同路径 | FR-018 |
 | WP07 | init 决策/执行拆分：从 `cleanup_obsolete_framework_assets` / `migrate_flat_internal_skills` 提出纯决策函数，两入口共享；等价性测试 | FR-009 |
 | WP08 | 模板与装配：`templates/commands/migrate.md`、四副本再生、Qoder frontmatter、`docs/reference/commands/migrate.md`、`COMMAND_BASELINE` 29→30 | FR-002, FR-021, FR-022 |
 | WP09 | sanitize lane 定位声明收敛：Migration wrap-up lane 改为「周期复检兜底，一次性收尾主入口是 migrate」，镜像同步 | FR-012 |
-| WP10 | 目录治理：`shared/definitions/framework-map.md` 登记 `.specify/memory/migrate/` 与 `.specify/archive/migrate/`，镜像同步 | FR-018（目录治理约束） |
+| WP10 | 目录治理：`shared/definitions/framework-map.md` 登记 `.specify/migrate/` 与 `.specify/archive/migrate/`，镜像同步 | FR-018（目录治理约束） |
 | WP11 | 夹具构建器：由声明生成的纯旧版 / 新旧混杂 / 已最新三类夹具（退役清单、旧代状态文件、平铺残留、旧锚点布局） | FR-023 |
 | WP12 | 集成验收 US1+US3：干跑零写入、应用收敛、再跑 clean、N→N+k 一次直达、中断续跑不二次搬移 | FR-008, FR-017, FR-020, FR-023, FR-025 |
 | WP13 | 安全与用户内容验收 US2：非交互自动执行、归档逐条找回、合并保留双方、结构冲突指名双方、用户内容逐字节不变、变异注入转红（含移除归档动作后对应检查转红的断言，FR-008/FR-024） | FR-008, FR-015, FR-016, FR-024 |

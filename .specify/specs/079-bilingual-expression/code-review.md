@@ -100,7 +100,7 @@
 
 ### 🟠 [IMPORTANT] scripts/python/bilingual-expression-check.py (Line 320)
 
-> S1 词汇表解析缺口：header_re '^\|\s*Canonical\s*\|' 先命中词汇表文件前面的 Column Definitions 行（'| Canonical | The agreed project term ... |'，2 列），in_table=True 后在 '## Glossary' 处 break，真正的 5 列词条表从未进入判定——missing-bilingual 的机械落点对真实词汇表整体失效。实测：scan --path .specify/memory/glossary.md rc=0，但 :48 '工作项四态色板' 与 :52 'qwen3 系列模型 ID' 均为含 CJK 无括号 Canonical，按 owner 文档机械边界应判 missing-bilingual。契约测试只经 census（独立 parser）触碰真词汇表，scan 动作无真实词汇表形状的覆盖，红先行未捕获。本轮修复（review 阶段内）：header 判定要求 >=5 列 + 新增契约腿钉住该形状。
+> S1 词汇表解析缺口：header_re '^\|\s*Canonical\s*\|' 先命中词汇表文件前面的 Column Definitions 行（'| Canonical | The agreed project term ... |'，2 列），in_table=True 后在 '## Glossary' 处 break，真正的 5 列词条表从未进入判定——missing-bilingual 的机械落点对真实词汇表整体失效。实测：scan --path .specify/glossary.md rc=0，但 :48 '工作项四态色板' 与 :52 'qwen3 系列模型 ID' 均为含 CJK 无括号 Canonical，按 owner 文档机械边界应判 missing-bilingual。契约测试只经 census（独立 parser）触碰真词汇表，scan 动作无真实词汇表形状的覆盖，红先行未捕获。本轮修复（review 阶段内）：header 判定要求 >=5 列 + 新增契约腿钉住该形状。
 
 <sub>19:53:30</sub>
 
@@ -119,7 +119,7 @@
 <sub>19:53:30</sub>
 
 
-> **未提交范围（未评审）**: 24 个未提交路径未计入本次评审对象（.specify/memory/glossary.md, .specify/memory/exec-quant/records/20261030T083918790503Z-f8939806.json, .specify/memory/exec-quant/records/20261030T085107907633Z-a7bab550.json, .specify/memory/exec-quant/records/20261030T092645260580Z-5971aa00.json, .specify/memory/exec-quant/records/20261030T094938860069Z-de43de63.json, .specify/memory/exec-quant/records/20261030T095702898652Z-99db466a.json, .specify/memory/exec-quant/records/20261030T100808443372Z-d2dde88a.json, .specify/memory/exec-quant/records/20261030T102951042752Z-d9a89927.json, .specify/memory/feedback/20261030T083930Z-speckit-requirements.md, .specify/memory/feedback/20261030T085125Z-speckit-clarify.md, .specify/memory/feedback/20261030T092645Z-speckit-plan.md, .specify/memory/feedback/20261030T095006Z-speckit-tasks.md, .specify/memory/feedback/20261030T095742Z-speckit-checklist.md, .specify/memory/feedback/20261030T100808Z-speckit-analyze.md, .specify/memory/feedback/20261030T103034Z-speckit-implement.md, .specify/memory/session/20261030T083906Z-run-determination-speckit-requirements-r20261030t081645z-078.md, .specify/memory/session/20261030T085107Z-run-determination-speckit-clarify-r20261030t081645z-078a.md, .specify/memory/session/20261030T092629Z-run-determination-speckit-plan-r20261030t081645z-078a.md, .specify/memory/session/20261030T094953Z-run-determination-speckit-tasks-r20261030t081645z-078a.md, .specify/memory/session/20261030T095733Z-run-determination-speckit-checklist-r20261030t081645z-078a.md, .specify/memory/session/20261030T100757Z-run-determination-speckit-analyze-r20261030t081645z-078a.md, .specify/memory/session/20261030T102937Z-run-determination-speckit-implement-r20261030t081645z-078a.md, .specify/memory/todo/, .specify/state/078-bilingual-expression.md）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 24 个未提交路径未计入本次评审对象（.specify/glossary.md, .specify/exec-quant/records/20261030T083918790503Z-f8939806.json, .specify/exec-quant/records/20261030T085107907633Z-a7bab550.json, .specify/exec-quant/records/20261030T092645260580Z-5971aa00.json, .specify/exec-quant/records/20261030T094938860069Z-de43de63.json, .specify/exec-quant/records/20261030T095702898652Z-99db466a.json, .specify/exec-quant/records/20261030T100808443372Z-d2dde88a.json, .specify/exec-quant/records/20261030T102951042752Z-d9a89927.json, .specify/feedback/20261030T083930Z-speckit-requirements.md, .specify/feedback/20261030T085125Z-speckit-clarify.md, .specify/feedback/20261030T092645Z-speckit-plan.md, .specify/feedback/20261030T095006Z-speckit-tasks.md, .specify/feedback/20261030T095742Z-speckit-checklist.md, .specify/feedback/20261030T100808Z-speckit-analyze.md, .specify/feedback/20261030T103034Z-speckit-implement.md, .specify/session/20261030T083906Z-run-determination-speckit-requirements-r20261030t081645z-078.md, .specify/session/20261030T085107Z-run-determination-speckit-clarify-r20261030t081645z-078a.md, .specify/session/20261030T092629Z-run-determination-speckit-plan-r20261030t081645z-078a.md, .specify/session/20261030T094953Z-run-determination-speckit-tasks-r20261030t081645z-078a.md, .specify/session/20261030T095733Z-run-determination-speckit-checklist-r20261030t081645z-078a.md, .specify/session/20261030T100757Z-run-determination-speckit-analyze-r20261030t081645z-078a.md, .specify/session/20261030T102937Z-run-determination-speckit-implement-r20261030t081645z-078a.md, .specify/todo/, .specify/state/078-bilingual-expression.md）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -135,11 +135,11 @@ lines_added=7370
 lines_deleted=2
 file.01.path=.specify/instructions.md
 file.01.verdict=reviewed
-file.02.path=.specify/memory/features.md
+file.02.path=.specify/features.md
 file.02.verdict=reviewed
 file.03.path=.specify/memory/features/079.md
 file.03.verdict=reviewed
-file.04.path=.specify/memory/register.md
+file.04.path=.specify/register.md
 file.04.verdict=reviewed
 file.05.path=.specify/scripts/python/bilingual-expression-check.py
 file.05.verdict=reviewed

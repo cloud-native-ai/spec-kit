@@ -186,7 +186,7 @@ Baseline measured 2026-11-11 before any edit: `sync-mirrors.py --check` exit 2 w
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
-| `templates/commands/seal.md` | `.claude/commands/speckit.seal.md`; `.github/prompts/speckit.seal.prompt.md`; `.opencode/command/speckit.seal.md`; `.qoder/commands/speckit.seal.md` — via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` reports no drift for the four copies (baseline exit 0) |
+| `templates/commands/seal.md` | `.claude/commands/speckit.seal.md`; `.github/prompts/speckit.seal.prompt.md`; `.opencode/command/speckit.seal.md`; `.qoder/commands/speckit.seal.md` — via `regen-command-copies.py`; NO `templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` reports no drift for the four copies (baseline exit 0) |
 | `skills/internal/seal-artifact/SKILL.md` | `.specify/skills/internal/seal-artifact/SKILL.md` | `sync-mirrors.py --check` no NEW drift on `skills/internal` (baseline ok) |
 | `scripts/python/seal-utils.py` | `.specify/scripts/python/seal-utils.py` (strict pair) | `sync-mirrors.py --check` no NEW drift on `scripts` (baseline ok) |
 | `shared/definitions/non-disposable-definitions.md` | `.specify/shared/definitions/non-disposable-definitions.md` | `sync-mirrors.py --check` no NEW drift on `shared` (baseline ok) |

@@ -47,7 +47,7 @@
 
 | # | Step / Event | Evidence (commit SHA, file, or quoted excerpt) | Deviation from prescribed flow? |
 |---|--------------|------------------------------------------------|---------------------------------|
-| 1 | `/speckit.requirements` creates the spec and binds Feature 083 | `88f8da14`; `.specify/memory/features.md` row 083 | no |
+| 1 | `/speckit.requirements` creates the spec and binds Feature 083 | `88f8da14`; `.specify/features.md` row 083 | no |
 | 2 | `/speckit.clarify` Mode A, zero questions, A1–A10 ratified | `aaee504c`; `test-evidence/clarify-gates.txt` | Mode A differs from an interactive clarify, by the dispatch |
 | 3 | Scope update: the concurrent skill-reference implementation is folded in as capability two | `518466db`, `00641764`; `requirements.md` § Assumptions A11 | scope change mid-feature; ratified by the user |
 | 4 | `/speckit.plan` + research, data-model, 4 contracts, quickstart | `58d3dc5b`, `d20ed616`; `plan.md` § Scope Update Record | no |
@@ -135,7 +135,7 @@ This subsection carries the verdict and the pointers only: no opinion body, no p
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Implemented` | `.specify/memory/features.md` row 083, read before the flip |
+| Claimed status (read, never written) | `Implemented` | `.specify/features.md` row 083, read before the flip |
 | `final_path` record, copied verbatim (7/7) | pass 8 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 8 | `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/083-mechanism-policy-separation --json`; never recomputed here |
 | Comparison verdict | `agree` | checker `accept` with the claim `Implemented` |
 | Failed condition, on refusal | none | - |

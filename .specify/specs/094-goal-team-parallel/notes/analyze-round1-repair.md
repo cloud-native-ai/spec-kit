@@ -19,7 +19,7 @@ M-01…M-05 + L-01 → H-05 → H-01 → L-02. No framework source touched; no o
 | M-04 | closed | FR-009 carries the no-lineage prohibition; A11 keeps the rationale and points at FR-009. | `requirements.md` FR-009, A11 |
 | M-05 | closed (deliberately not "fixed") | FR-041's double citation of A7 is **left intact**: it is the only anchor for the irreversible 085 removal, and L-01's paragraph removes the ambiguity that made the double-A7 look like a defect. Recorded in § Notes instead of silently de-duplicated. | `requirements.md` § Notes |
 | L-01 | closed | One paragraph after `#### E. 判定面与取证` states that all 42 FRs are registered contiguously under `A` (group headings are titles only) and supplies a searchable A–F → FR correspondence that explicitly "不构成第二份清单". | `requirements.md` § E |
-| L-02 | closed | Stage record refreshed in both the index row and the feature detail. | `.specify/memory/features.md` (092 row), `.specify/memory/features/092.md` |
+| L-02 | closed | Stage record refreshed in both the index row and the feature detail. | `.specify/features.md` (092 row), `.specify/memory/features/092.md` |
 | L-03 | **residual** | `team/094-goal-team-parallel/team.md` carries `name: SDD Temporary Team 092`, the same generation name as 085–091 (7 files, measured). C-107's scan surface is `shared/` `skills/` `scripts/` `templates/` `src/`, which does **not** include `.specify/specs/**`, so the scan is not triggered today; whether the generation name should also be rewritten is an implement-stage question, not a requirements one. Reported, not patched. | see § 3 residual risks |
 
 ## 2. Gate readings (evidence, `test-evidence/`)

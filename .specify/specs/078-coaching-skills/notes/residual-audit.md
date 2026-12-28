@@ -11,7 +11,7 @@ The candidate set is **not** a hand-written list. It is derived at run time by t
 2. `scripts/python/regen-command-copies.py` → the per-tool command-copy directories that exist
    (`specify_cli._ASSISTANT_COMMAND_DIRS`, filtered to present directories);
 3. A10's residual hand-edited members no generator reaches, pinned as literals inside that test
-   (`.qoder/agents`, the compiled `## Wrap-up` face, `.specify/memory/feedback/probe-map.md`,
+   (`.qoder/agents`, the compiled `## Wrap-up` face, `.specify/feedback/probe-map.md`,
    plus `templates/commands/skills.md`, `src/specify_cli/__init__.py`, the two authored docs).
 
 `git grep -n` below is **diagnostic side evidence only**; the verdict is the guard test.
@@ -107,7 +107,7 @@ src/specify_cli/__init__.py: occurrences=1
 - `.specify/agents/templates` — 0. Mirror of `agents/`.
 - `.specify/shared/definitions` — 0. Mirror of `shared/definitions/`; the ledger and probe rows
   name `skill:coaching-skills` / `skill-coaching-skills-wrapup`.
-- `.specify/memory/feedback/probe-map.md` — 0. Rebuilt by `probe-utils.py --action map`.
+- `.specify/feedback/probe-map.md` — 0. Rebuilt by `probe-utils.py --action map`.
 - `src/specify_cli/__init__.py` — exactly 1, and it is the tuple entry itself, inside the
   sanctioned `OBSOLETE-ASSET-REGISTRY` block. That is A10's one permitted difference.
 

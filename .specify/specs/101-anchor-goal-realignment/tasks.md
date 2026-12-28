@@ -130,7 +130,7 @@ Probed 2026-11-12 in `/storage/project/cloud-native-ai/spec-kit` on `master`（s
 - [ ] T030 [WP-02] 经 `regen-command-copies.py` 只对**已存在**的四套副本目录重新生成两个命令的副本并 `--check` 复核：不新建工具目录、不手写任何副本，副本携带七模式 / 四模式 hint（FR-013, FR-010, FR-019）。write: `.claude/commands/speckit.anchor.md`, `.github/prompts/speckit.anchor.prompt.md`, `.qoder/commands/speckit.anchor.md`, `.opencode/command/speckit.anchor.md` 及 `/speckit.goal` 的同名四份。[blockedBy: T026, T027, T028, T029]
 - [ ] T031 [WP-02] 编写参考页 `docs/reference/commands/anchor.md`：七模式的执行流程、唯一撰写入口定位、`--scope` 按 owner 引用、与四模式命令的分工（FR-013, FR-057）。write: `docs/reference/commands/anchor.md`。[blockedBy: T026]
 - [ ] T032 [P] [WP-02] 重写参考页 `docs/reference/commands/goal.md`：新概念与四模式；任何活段落不得再把该命令写成项目级目标的撰写入口或锚点档案入口（FR-026, FR-057）。write: `docs/reference/commands/goal.md`。[blockedBy: T027]
-- [ ] T033 [WP-02] 同步本包镜像并复核：两个技能树落到 `.specify/skills/internal/` 对应位置，`sync-mirrors.py --check` 无新增漂移；同时断言 `templates/commands/` 不产生 `.specify/templates/commands/` 镜像（该镜像面已退役）（FR-013）。write: `.specify/skills/internal/manage-anchor/SKILL.md`, `.specify/skills/internal/manage-goal/SKILL.md`。[blockedBy: T028, T029]
+- [ ] T033 [WP-02] 同步本包镜像并复核：两个技能树落到 `.specify/skills/internal/` 对应位置，`sync-mirrors.py --check` 无新增漂移；同时断言 `templates/commands/` 不产生 `templates/commands/` 镜像（该镜像面已退役）（FR-013）。write: `.specify/skills/internal/manage-anchor/SKILL.md`, `.specify/skills/internal/manage-goal/SKILL.md`。[blockedBy: T028, T029]
 - [ ] T034 [WP-02] 更新本包改名所触红的既有测试模块（集合由 T005 给出，覆盖模板解析、hint 模式数、参考页矩阵与副本一致性），红先 diff 记入证据文件（FR-010, FR-019）。write: T005 点名的本包既有测试模块；证据: `notes/red-first-evidence.md`。[blockedBy: T030, T033]
 
 ## Phase 4: WP-03 — 活面收敛

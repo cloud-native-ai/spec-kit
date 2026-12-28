@@ -6,7 +6,7 @@
 - U4: **pass** — evidence: `test-evidence/clarify-gates.txt`; independent driver re-runs: `overlap-check` = clear (checked=1, overlaps=0), `validate-requirements` = 0/0, `pre-analyze --stage requirements` = pass (errors=0, advisories=1 future owner guideline)
 - artifacts:
   - `.specify/specs/086-efficient-test-execution/requirements.md` (Related Feature = 086; 4 self-adjudicated Q/A; A13–A19; FR-024 flags)
-  - `.specify/memory/features.md` row 086 and `.specify/memory/features/086.md`
+  - `.specify/features.md` row 086 and `.specify/memory/features/086.md`
   - `.specify/specs/086-efficient-test-execution/test-evidence/clarify-gates.txt`
   - commits `fee3f874` (spec/evidence), `554d8333` (state spine + Wrap-up records)
 - anomaly: `ANOMALY: two stale "待绑定" notes in the checklist/feature registry were corrected in passing (disclosed in clarify-gates.txt); no load-bearing anomaly.`

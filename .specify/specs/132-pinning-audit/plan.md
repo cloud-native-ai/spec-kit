@@ -252,7 +252,7 @@ tests/contract/test_declaration_facts.py      # MODIFIED guard: allow set unions
 | `shared/declarations/contract.yaml` | `.specify/shared/declarations/contract.yaml` | 同上 |
 | `shared/definitions/pinning-definitions.md` | `.specify/shared/definitions/pinning-definitions.md` | 同上 |
 | `shared/definitions/framework-map.md` | `.specify/shared/definitions/framework-map.md` | 同上 |
-| `templates/commands/plan.md`、`templates/commands/implement.md` | `.claude/commands/speckit.{plan,implement}.md`；`.github/prompts/speckit.{plan,implement}.prompt.md`；`.qoder/commands/speckit.{plan,implement}.md`；`.opencode/command/speckit.{plan,implement}.md` — per-tool copies via `regen-command-copies.py`；NO `.specify/templates/commands/` mirror（retired） | `regen-command-copies.py --check` 无新增漂移；副本含新增接线 bullet |
+| `templates/commands/plan.md`、`templates/commands/implement.md` | `.claude/commands/speckit.{plan,implement}.md`；`.github/prompts/speckit.{plan,implement}.prompt.md`；`.qoder/commands/speckit.{plan,implement}.md`；`.opencode/command/speckit.{plan,implement}.md` — per-tool copies via `regen-command-copies.py`；NO `templates/commands/` mirror（retired） | `regen-command-copies.py --check` 无新增漂移；副本含新增接线 bullet |
 | `tests/`、规格子树、`.specify/features/132-pinning-audit.md`、`.specify/features.md`、`test-evidence/` | —（无镜像 / 无分发义务） | 登记为 no-mirror surfaces；`feature-ref.md` § 镜像映射同表 |
 
 ## Fact Impact Sweep

@@ -102,7 +102,7 @@ Probed 2026-11-11 in this worktree（`100-seal-slice-archive` @ `90bab87ee`）�
 
 ## Path Conventions
 
-两顶帽子（plan.md § Structure Decision、§ Mirror Obligations）：`scripts/`、`shared/`、`skills/`、`templates/`、`tests/` 是**框架源**；`.specify/scripts/`、`.specify/shared/`、`.specify/skills/` 是 `scripts/python/sync-mirrors.py` 生成的运行时投影，绝不手改；命令模板经 `scripts/python/regen-command-copies.py` 投影到 `.claude/commands/`、`.github/prompts/`、`.opencode/command/`、`.qoder/commands/` 四份副本（`.specify/templates/commands/` 已退役）。`<parent>/slices/` 是父 spec 内的**数据**目录。全部路径为仓库根相对路径。
+两顶帽子（plan.md § Structure Decision、§ Mirror Obligations）：`scripts/`、`shared/`、`skills/`、`templates/`、`tests/` 是**框架源**；`.specify/scripts/`、`.specify/shared/`、`.specify/skills/` 是 `scripts/python/sync-mirrors.py` 生成的运行时投影，绝不手改；命令模板经 `scripts/python/regen-command-copies.py` 投影到 `.claude/commands/`、`.github/prompts/`、`.opencode/command/`、`.qoder/commands/` 四份副本（`templates/commands/` 已退役）。`<parent>/slices/` 是父 spec 内的**数据**目录。全部路径为仓库根相对路径。
 
 ## FR → row trace
 

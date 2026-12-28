@@ -7,7 +7,7 @@ then cross-check the registry claim against the closure verdict.
 
 ## 1. Closure verdict — measured vs claimed
 
-**Measured (main tree, exit 0)** — `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/memory/features.md`:
+**Measured (main tree, exit 0)** — `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/features.md`:
 
 ```
 verdict: accept
@@ -111,7 +111,7 @@ Task sigils measured directly: `^- [ ]` = 0, `^- [>]` = 0, `^- [x]` = 85. Smoke 
 
 ## 4. Registry row vs closure verdict
 
-- `.specify/memory/features.md` row 094: Status cell = `Planned` (header:
+- `.specify/features.md` row 094: Status cell = `Planned` (header:
   `ID | Name | Description | Status | Feature Details | Spec Path | Last Updated`). The
   closure check's `claimed_status: Planned` is read from that file
   (`claimed_status_source` = features.md).
@@ -143,7 +143,7 @@ Secondary record readings:
 - Final GATE-1 main-tree reading “after every `.specify/.tmp` fixture and worktree is
   removed” remains owed: `.specify/.tmp` still holds `sdd-loop/worktrees/093-*` and
   `tmp/gate1-094-*` files (notes/repairwave.md § 5 item 1).
-- Worktree suite runs mutated the MAIN repo's `.specify/memory/trigger/index.json`
+- Worktree suite runs mutated the MAIN repo's `.specify/trigger/index.json`
   (repairwave § 5 item 2; wp07 ANOMALY 1).
 - `.specify/specs/088-speckit-visualization/team/team.md` (one-level non-conforming) sits
   outside the probe glob and the migration (repairwave § 5 item 4).

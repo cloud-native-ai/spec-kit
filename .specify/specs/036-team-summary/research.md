@@ -110,7 +110,7 @@
 
 ### D-6 交付目录与非交互调用
 
-- 交付目录 `[[STR-001]]` = `.specify/goal/<goal-slug>/`(2026-08-04 范围修订前为团队目录下的 `summary/`)。被调技能的交付目录**本就可由用户指定**("用户可指定其他位置"),故 FR-024(技能不变)成立。实测 `.specify/.gitignore` 仅忽略 `teams/.work/` 与 `agents/execution/logs/`,`.specify/project/` 未被忽略,该目录保持 tracked。
+- 交付目录 `[[STR-001]]` = `.specify/goal/<goal-slug>/`(2026-08-04 范围修订前为团队目录下的 `summary/`)。被调技能的交付目录**本就可由用户指定**("用户可指定其他位置"),故 FR-024(技能不变)成立。实测 `.specify/.gitignore` 仅忽略 `teams/.work/` 与 `.specify/agents/execution/logs/`,`.specify/project/` 未被忽略,该目录保持 tracked。
 - 被调技能 Step 4 默认有**四道逐层交互确认门禁**;团队触发是自动流程,故 MUST 以**非交互模式**调用并在 `## 元信息` 标注(技能已支持"用户显式声明跳过 → 自动确认并标注")。
 
 ### D-7 双索引:goal 为聚合索引,team 为运行索引(2026-08-04 范围修订)

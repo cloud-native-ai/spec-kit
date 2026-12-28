@@ -96,9 +96,9 @@ to the anchor store and the dated surface is left to its own successor notes.
 
 | Engine | Result | Record |
 |--------|--------|--------|
-| `run-determination.py --action determine` | `duplicate: true` — this (unit_id, run_id) was already determined in the plan stage run; idempotent, nothing new written | `.specify/memory/session/20261112T073235Z-run-determination-speckit-plan-r20261112t064607z-b101.md` |
-| `exec-quant.py --action collect` | duplicate record for (`/speckit.plan`, `r20261112T064607Z-b101`); no second row written | `.specify/memory/exec-quant/records` |
-| `feedback-utils.py --action record` | `duplicate: true`, entry id `20261112T073308Z-speckit-plan`; `count_since_submission: 480`, threshold 10 → `should_prompt: true` (non-blocking notice only, never auto-transmits) | `.specify/memory/feedback/20261112T073308Z-speckit-plan.md` |
+| `run-determination.py --action determine` | `duplicate: true` — this (unit_id, run_id) was already determined in the plan stage run; idempotent, nothing new written | `.specify/session/20261112T073235Z-run-determination-speckit-plan-r20261112t064607z-b101.md` |
+| `exec-quant.py --action collect` | duplicate record for (`/speckit.plan`, `r20261112T064607Z-b101`); no second row written | `.specify/exec-quant/records` |
+| `feedback-utils.py --action record` | `duplicate: true`, entry id `20261112T073308Z-speckit-plan`; `count_since_submission: 480`, threshold 10 → `should_prompt: true` (non-blocking notice only, never auto-transmits) | `.specify/feedback/20261112T073308Z-speckit-plan.md` |
 
 Duplicate verdicts are the engines' own idempotency guarantee for a re-entered run id, not a
 failure: each emitted path already holds this run's single record from the same stage run.

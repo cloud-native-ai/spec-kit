@@ -307,7 +307,7 @@ tests/contract/test_stage_class_wiring.py                    # 既有守卫 A-04
 | `scripts/python/path-time-positioning.py` | `.specify/scripts/python/path-time-positioning.py`（pair `scripts → .specify/scripts`，strict） | 同上 |
 | `skills/internal/{review-feature-quality,review-sdd-process,code-review,implement-feature,seal-artifact,collect-evidence,manage-features,manage-history,memory-record}/SKILL.md` | `.specify/skills/internal/<name>/SKILL.md`（pair `skills/internal → .specify/skills/internal`） | 同上 |
 | `skills/external/sdd-loop-driver/SKILL.md` | `.specify/skills/sdd-loop-driver/SKILL.md`（pair `skills/external → .specify/skills` 扁平） | 同上 |
-| `templates/commands/{implement,review,seal}.md` | `.claude/commands/speckit.{implement,review,seal}.md`；`.github/prompts/speckit.{implement,review,seal}.prompt.md`；`.qoder/commands/speckit.{implement,review,seal}.md`；`.opencode/command/speckit.{implement,review,seal}.md`（12 文件；per-tool copies via `regen-command-copies.py`；NO `.specify/templates/commands/` mirror — retired） | `regen-command-copies.py --check` 无 NEW drift；副本含新增指针行 |
+| `templates/commands/{implement,review,seal}.md` | `.claude/commands/speckit.{implement,review,seal}.md`；`.github/prompts/speckit.{implement,review,seal}.prompt.md`；`.qoder/commands/speckit.{implement,review,seal}.md`；`.opencode/command/speckit.{implement,review,seal}.md`（12 文件；per-tool copies via `regen-command-copies.py`；NO `templates/commands/` mirror — retired） | `regen-command-copies.py --check` 无 NEW drift；副本含新增指针行 |
 | `tests/`、规格子树、`.specify/features/135-path-time-positioning.md`、`.specify/features.md`、`test-evidence/` | —（无镜像 / 无分发义务） | 登记为 no-mirror surfaces；`feature-ref.md` §3 同表 |
 
 ## Fact Impact Sweep

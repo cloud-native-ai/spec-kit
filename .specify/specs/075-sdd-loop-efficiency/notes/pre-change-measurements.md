@@ -104,4 +104,4 @@ Update targets (9) — all present:
 - `docs/reference/skills/sdd-loop-driver.md`
 - `tests/contract/test_sdd_loop_driver_skill.py`
 - `.specify/memory/features/058.md`
-- `.specify/memory/features.md`
+- `.specify/features.md`

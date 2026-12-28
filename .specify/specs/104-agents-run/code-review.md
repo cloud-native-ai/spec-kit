@@ -155,7 +155,7 @@
 <sub>15:58:15</sub>
 
 
-> **未提交范围（未评审）**: 16 个未提交路径未计入本次评审对象（.specify/skills/coaching-skills/SKILL.md, .specify/skills/coaching-skills/references/trainee-resolution.md, .specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt, .specify/memory/exec-quant/records/20261124T065207935567Z-b36e3245.json, .specify/memory/exec-quant/records/20261124T075305220044Z-ff9da73c.json, .specify/memory/feedback/20261124T054130Z-skill-sdd-loop-driver.md, .specify/memory/feedback/20261124T065213Z-speckit-analyze.md, .specify/memory/feedback/20261124T065225Z-speckit-analyze.md, .specify/memory/feedback/20261124T075305Z-speckit-implement.md, .specify/memory/session/20261124T065204Z-run-determination-speckit-analyze-r20261124t054500z-9b2d.md, .specify/memory/session/20261124T075304Z-run-determination-speckit-implement-r20261124t054500z-9b2d.md, .specify/specs/104-agents-run/test-evidence/review-closure-acceptance.err, .specify/specs/104-agents-run/test-evidence/review-closure-acceptance.json, .specify/specs/104-agents-run/test-evidence/review-failed.txt, .specify/specs/104-agents-run/test-evidence/review-smoke.txt, .specify/specs/104-agents-run/test-evidence/review-targeted.txt）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 16 个未提交路径未计入本次评审对象（.specify/skills/coaching-skills/SKILL.md, .specify/skills/coaching-skills/references/trainee-resolution.md, .specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt, .specify/exec-quant/records/20261124T065207935567Z-b36e3245.json, .specify/exec-quant/records/20261124T075305220044Z-ff9da73c.json, .specify/feedback/20261124T054130Z-skill-sdd-loop-driver.md, .specify/feedback/20261124T065213Z-speckit-analyze.md, .specify/feedback/20261124T065225Z-speckit-analyze.md, .specify/feedback/20261124T075305Z-speckit-implement.md, .specify/session/20261124T065204Z-run-determination-speckit-analyze-r20261124t054500z-9b2d.md, .specify/session/20261124T075304Z-run-determination-speckit-implement-r20261124t054500z-9b2d.md, .specify/specs/104-agents-run/test-evidence/review-closure-acceptance.err, .specify/specs/104-agents-run/test-evidence/review-closure-acceptance.json, .specify/specs/104-agents-run/test-evidence/review-failed.txt, .specify/specs/104-agents-run/test-evidence/review-smoke.txt, .specify/specs/104-agents-run/test-evidence/review-targeted.txt）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -190,67 +190,67 @@ file.06.reason=non-code-file
 file.07.path=.specify/features/019-agents-command.md
 file.07.verdict=skipped
 file.07.reason=non-code-file
-file.08.path=.specify/memory/exec-quant/records/20261124T055021660345Z-15a00536.json
+file.08.path=.specify/exec-quant/records/20261124T055021660345Z-15a00536.json
 file.08.verdict=skipped
 file.08.reason=non-code-file
-file.09.path=.specify/memory/exec-quant/records/20261124T055714605200Z-a5ab764f.json
+file.09.path=.specify/exec-quant/records/20261124T055714605200Z-a5ab764f.json
 file.09.verdict=skipped
 file.09.reason=non-code-file
-file.10.path=.specify/memory/exec-quant/records/20261124T061924115729Z-68a1aeca.json
+file.10.path=.specify/exec-quant/records/20261124T061924115729Z-68a1aeca.json
 file.10.verdict=skipped
 file.10.reason=non-code-file
-file.11.path=.specify/memory/exec-quant/records/20261124T063155612856Z-4adeed98.json
+file.11.path=.specify/exec-quant/records/20261124T063155612856Z-4adeed98.json
 file.11.verdict=skipped
 file.11.reason=non-code-file
-file.12.path=.specify/memory/exec-quant/records/20261124T063832316960Z-3b81f5b5.json
+file.12.path=.specify/exec-quant/records/20261124T063832316960Z-3b81f5b5.json
 file.12.verdict=skipped
 file.12.reason=non-code-file
-file.13.path=.specify/memory/exec-quant/records/20261124T063842638570Z-0db154e8.json
+file.13.path=.specify/exec-quant/records/20261124T063842638570Z-0db154e8.json
 file.13.verdict=skipped
 file.13.reason=non-code-file
-file.14.path=.specify/memory/feedback/20261124T055026Z-speckit-requirements.md
+file.14.path=.specify/feedback/20261124T055026Z-speckit-requirements.md
 file.14.verdict=skipped
 file.14.reason=non-code-file
-file.15.path=.specify/memory/feedback/20261124T055722Z-speckit-clarify.md
+file.15.path=.specify/feedback/20261124T055722Z-speckit-clarify.md
 file.15.verdict=skipped
 file.15.reason=non-code-file
-file.16.path=.specify/memory/feedback/20261124T061959Z-speckit-plan.md
+file.16.path=.specify/feedback/20261124T061959Z-speckit-plan.md
 file.16.verdict=skipped
 file.16.reason=non-code-file
-file.17.path=.specify/memory/feedback/20261124T063204Z-speckit-tasks.md
+file.17.path=.specify/feedback/20261124T063204Z-speckit-tasks.md
 file.17.verdict=skipped
 file.17.reason=non-code-file
-file.18.path=.specify/memory/feedback/20261124T063839Z-speckit-checklist.md
+file.18.path=.specify/feedback/20261124T063839Z-speckit-checklist.md
 file.18.verdict=skipped
 file.18.reason=non-code-file
-file.19.path=.specify/memory/feedback/20261124T063845Z-skill-create-checklist.md
+file.19.path=.specify/feedback/20261124T063845Z-skill-create-checklist.md
 file.19.verdict=skipped
 file.19.reason=non-code-file
-file.20.path=.specify/memory/retention/closeout/20261124T055056Z-104-agents-run-requirements.md
+file.20.path=.specify/retention/closeout/20261124T055056Z-104-agents-run-requirements.md
 file.20.verdict=skipped
 file.20.reason=non-code-file
-file.21.path=.specify/memory/retention/closeout/20261124T055740Z-104-agents-run-clarify.md
+file.21.path=.specify/retention/closeout/20261124T055740Z-104-agents-run-clarify.md
 file.21.verdict=skipped
 file.21.reason=non-code-file
-file.22.path=.specify/memory/retention/closeout/20261124T063918Z-104-agents-run-checklist.md
+file.22.path=.specify/retention/closeout/20261124T063918Z-104-agents-run-checklist.md
 file.22.verdict=skipped
 file.22.reason=non-code-file
-file.23.path=.specify/memory/session/20261124T055009Z-run-determination-speckit-requirements-r20261124t054500z-9b2.md
+file.23.path=.specify/session/20261124T055009Z-run-determination-speckit-requirements-r20261124t054500z-9b2.md
 file.23.verdict=skipped
 file.23.reason=non-code-file
-file.24.path=.specify/memory/session/20261124T055708Z-run-determination-speckit-clarify-r20261124t054500z-9b2d.md
+file.24.path=.specify/session/20261124T055708Z-run-determination-speckit-clarify-r20261124t054500z-9b2d.md
 file.24.verdict=skipped
 file.24.reason=non-code-file
-file.25.path=.specify/memory/session/20261124T061921Z-run-determination-speckit-plan-r20261124t054500z-9b2d.md
+file.25.path=.specify/session/20261124T061921Z-run-determination-speckit-plan-r20261124t054500z-9b2d.md
 file.25.verdict=skipped
 file.25.reason=non-code-file
-file.26.path=.specify/memory/session/20261124T063151Z-run-determination-speckit-tasks-r20261124t054500z-9b2d.md
+file.26.path=.specify/session/20261124T063151Z-run-determination-speckit-tasks-r20261124t054500z-9b2d.md
 file.26.verdict=skipped
 file.26.reason=non-code-file
-file.27.path=.specify/memory/session/20261124T063829Z-run-determination-speckit-checklist-r20261124t054500z-9b2d.md
+file.27.path=.specify/session/20261124T063829Z-run-determination-speckit-checklist-r20261124t054500z-9b2d.md
 file.27.verdict=skipped
 file.27.reason=non-code-file
-file.28.path=.specify/memory/session/20261124T063842Z-run-determination-skill-create-checklist-r20261124t054500z-9.md
+file.28.path=.specify/session/20261124T063842Z-run-determination-skill-create-checklist-r20261124t054500z-9.md
 file.28.verdict=skipped
 file.28.reason=non-code-file
 file.29.path=.specify/skills/internal/run-agent/SKILL.md
@@ -455,4 +455,4 @@ file.99.verdict=reviewed
 <!-- coverage-receipt:end -->
 
 > **段裁决（segment verdict）**: `pass` — changed 99 / judged 14 / skipped 85 / gap 0；合入门禁 `allow`（0 blocking / 0 important / 2 suggestion / 2 nitpick / 0 question / 1 praise）。裁决来源：`git-delta-review.sh report --summary --file .specify/specs/104-agents-run/code-review.md --format json`（exit 0）。
-> **未提交范围（未评审）**: 3 个既有脏文件与 8 条既有未跟踪运行时记录未计入本次评审对象（`.specify/skills/coaching-skills/SKILL.md`, `.specify/skills/coaching-skills/references/trainee-resolution.md`, `.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt`, `.specify/memory/exec-quant/records/20261124T065207935567Z-b36e3245.json`, `.specify/memory/exec-quant/records/20261124T075305220044Z-ff9da73c.json`, `.specify/memory/feedback/20261124T054130Z-skill-sdd-loop-driver.md`, `.specify/memory/feedback/20261124T065213Z-speckit-analyze.md`, `.specify/memory/feedback/20261124T065225Z-speckit-analyze.md`, `.specify/memory/feedback/20261124T075305Z-speckit-implement.md`, `.specify/memory/session/20261124T065204Z-run-determination-speckit-analyze-r20261124t054500z-9b2d.md`, `.specify/memory/session/20261124T075304Z-run-determination-speckit-implement-r20261124t054500z-9b2d.md`）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 3 个既有脏文件与 8 条既有未跟踪运行时记录未计入本次评审对象（`.specify/skills/coaching-skills/SKILL.md`, `.specify/skills/coaching-skills/references/trainee-resolution.md`, `.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt`, `.specify/exec-quant/records/20261124T065207935567Z-b36e3245.json`, `.specify/exec-quant/records/20261124T075305220044Z-ff9da73c.json`, `.specify/feedback/20261124T054130Z-skill-sdd-loop-driver.md`, `.specify/feedback/20261124T065213Z-speckit-analyze.md`, `.specify/feedback/20261124T065225Z-speckit-analyze.md`, `.specify/feedback/20261124T075305Z-speckit-implement.md`, `.specify/session/20261124T065204Z-run-determination-speckit-analyze-r20261124t054500z-9b2d.md`, `.specify/session/20261124T075304Z-run-determination-speckit-implement-r20261124t054500z-9b2d.md`）；本回执不对该范围给出任何结论。

@@ -266,7 +266,7 @@ The checker's own completion conditions all read true: `every_final_path_pass=tr
 ### 5.3 Automation / Script Improvements
 
 - **Pointer-resolution check in the closure chain** — Target: `scripts/python/closure-acceptance-check.py` (absolute supplement: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/097-speckit-migrate-command/scripts/python/closure-acceptance-check.py). Change: add a read-only check that every `evidence_path`/`SC-*_value` pointer in `verification.md` resolves and that `smoke_command` matches the header of the file it cites. Source: F6 (A2/A3). Expected impact: the three pointer defects of this feature become gate failures instead of review findings.
-- **Spine-vs-history reconciliation** — Target: the SDD loop-driver's state spine step (owner: `.specify/skills/external/sdd-loop-driver/`). Change: before a line is re-entered, assert that the spine's `stage` and `stage_base_commit` agree with the branch history; mismatch surfaces as an anomaly. Source: F1. Expected impact: a stalled spine can no longer describe a running line.
+- **Spine-vs-history reconciliation** — Target: the SDD loop-driver's state spine step (owner: `skills/external/sdd-loop-driver/`). Change: before a line is re-entered, assert that the spine's `stage` and `stage_base_commit` agree with the branch history; mismatch surfaces as an anomaly. Source: F1. Expected impact: a stalled spine can no longer describe a running line.
 
 ### 5.4 Workflow Improvements
 

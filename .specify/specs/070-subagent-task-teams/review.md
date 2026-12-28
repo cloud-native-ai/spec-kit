@@ -11,7 +11,7 @@
 | Requirement ID | 070 |
 | Requirement Key | `070-subagent-task-teams` |
 | Requirement Name | Task Decomposition & Team Coordination for Subagent-Driven SDD（驱动子代理的任务拆解与配合机制） |
-| Related Feature | Feature 070 — same name; registry status `Planned`; `.specify/memory/features.md` row 070; detail `.specify/memory/features/070.md` |
+| Related Feature | Feature 070 — same name; registry status `Planned`; `.specify/features.md` row 070; detail `.specify/memory/features/070.md` |
 | Repository | `spec-kit` (distributed as `specify-cli`; `pyproject.toml` version `0.0.22`) |
 | Repository URL | `origin` = `git@github.com:github/spec-kit.git` (upstream); work remotes: `github`/`gitee` = `cloud-native-ai/spec-kit`, `gitlab` = `gitlab.alibaba-inc.com:cloud-native-ai/spec-kit.git` |
 | Reachability of COMMIT_SHA | **UNRESOLVABLE** — `git branch -r --contains HEAD` is empty; the commit is unpushed. All commit-anchored citations below use absolute paths plus `git show <sha>:<path>` recovery instructions, never a web URL. |

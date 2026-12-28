@@ -17,7 +17,7 @@ Exit status **1**. Measured against the WP5 record (`test-evidence/wp5-closure-r
 |---|---|---|---|
 | `verdict` | `block` | `block` | yes |
 | `final_path` | pass=5 blocked=1 deferred=0 partial=0 fail=0 unknown=0 total=6 | identical | yes |
-| `claimed_status` | `Planned` | `Planned` (source: this worktree's `.specify/memory/features.md`) | yes |
+| `claimed_status` | `Planned` | `Planned` (source: this worktree's `.specify/features.md`) | yes |
 | `reason` | `final-path-not-pass: SC-006` | identical, sole reason; `waived: []` | yes |
 | `flow_class` | `execution` | `execution` | yes |
 | `tasks` | open=159, closed=0, in_progress=0, deferred=0 | identical | yes |
@@ -69,7 +69,7 @@ Exit status **1**. Measured against the WP5 record (`test-evidence/wp5-closure-r
 - **Caveat**: this is a string-presence guard, not a semantic proof that no stage executor can start an SDD run. Acceptable on a `supporting` path; it should not be cited as enforcement evidence.
 - **Verdict**: supported.
 
-## 4. Registry judgement — `.specify/memory/features.md` row 093
+## 4. Registry judgement — `.specify/features.md` row 093
 
 **Measured**: the registry row (line 102) carries Status **`Planned`**; the checker resolved `claimed_status: Planned` from this worktree's registry. The row does not overclaim completion.
 

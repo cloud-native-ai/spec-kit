@@ -129,7 +129,7 @@ tests/contract/test_agents_run_scope_contract.py   # static zero-second-mechanis
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
-| `templates/commands/agents.md` | `.claude/commands/speckit.agents.md`; `.github/prompts/speckit.agents.prompt.md`; `.qoder/commands/speckit.agents.md`; `.opencode/command/speckit.agents.md` (via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror — retired) | `regen-command-copies.py` (no argument regenerates in place) then `--check` rc 0; the four copies contain the body's `run <agent-name> [task]` run row (the generator projects the body only — frontmatter `argument-hint` is not a copy face) |
+| `templates/commands/agents.md` | `.claude/commands/speckit.agents.md`; `.github/prompts/speckit.agents.prompt.md`; `.qoder/commands/speckit.agents.md`; `.opencode/command/speckit.agents.md` (via `regen-command-copies.py`; NO `templates/commands/` mirror — retired) | `regen-command-copies.py` (no argument regenerates in place) then `--check` rc 0; the four copies contain the body's `run <agent-name> [task]` run row (the generator projects the body only — frontmatter `argument-hint` is not a copy face) |
 | `skills/internal/run-agent/SKILL.md` (plus `references/` only if an edit there is required) | `.specify/skills/internal/run-agent/**` (pair `skills/internal` ↔ `.specify/skills/internal`) | `sync-mirrors.py --write --only skills/internal` then `--check`; pair `ok`; `diff -q` on the skill file empty |
 
 `docs/**`, `tests/**`, `.specify/specs/104-agents-run/**` and `.specify/features*` have no mirror; `.specify/features*` are single-owner registries and are never split.

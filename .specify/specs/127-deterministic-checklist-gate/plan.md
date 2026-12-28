@@ -534,7 +534,7 @@ skills/{external,internal}/<60 skills>/SKILL.md            # compiled faces (60)
 | `skills/internal/create-checklist/SKILL.md`、`skills/internal/sanitize-materials/SKILL.md` | `.specify/skills/internal/.../SKILL.md`（pair `skills/internal → .specify/skills/internal`，lenient，排除 `site`） | 同上 |
 | `skills/external/sdd-loop-driver/references/stage-prompts.md` | `.specify/skills/sdd-loop-driver/references/stage-prompts.md`（pair `skills/external → .specify/skills`，lenient，排除 `site`/`internal`） | 同上 |
 | `scripts/python/run-determination.py` manifest → 87 编译单元 | `templates/commands/*.md`（27）与 `skills/**/SKILL.md`（60）经 `probe-utils.py --action compile-embeds` 重编译 | `compile-embeds --check` 零漂移；全量单元渲染 `--feature <FEATURE>` |
-| `templates/commands/*.md`（27 编译命令） | `.claude/commands/speckit.<stem>.md`；`.github/prompts/speckit.<stem>.prompt.md`；`.opencode/command/speckit.<stem>.md`；`.qoder/commands/speckit.<stem>.md`（108 副本，`regen-command-copies.py` 全量再生；NO `.specify/templates/commands/` mirror — retired） | `regen-command-copies.py --check` 与编辑前基线比较无新增漂移；副本内容随模板再生成 |
+| `templates/commands/*.md`（27 编译命令） | `.claude/commands/speckit.<stem>.md`；`.github/prompts/speckit.<stem>.prompt.md`；`.opencode/command/speckit.<stem>.md`；`.qoder/commands/speckit.<stem>.md`（108 副本，`regen-command-copies.py` 全量再生；NO `templates/commands/` mirror — retired） | `regen-command-copies.py --check` 与编辑前基线比较无新增漂移；副本内容随模板再生成 |
 | 60 个技能 `SKILL.md` 源 | `.specify/skills/**/SKILL.md`（60 镜像，`sync-mirrors.py --write`） | `sync-mirrors.py --check` 无新增漂移；`cmp` 逐字节一致 |
 | `src/specify_cli/__init__.py`、`docs/reference/commands/migrate.md`、`tests/*`、规格子树、registry 载体 | —（无镜像 / 无分发义务） | 登记为 no-mirror surfaces；`feature-ref.md` § 镜像映射同表 |
 

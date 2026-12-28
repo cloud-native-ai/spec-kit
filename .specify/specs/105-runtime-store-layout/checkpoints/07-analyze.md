@@ -6,7 +6,7 @@
 - **U4**: pass — fresh independent re-analysis (attempt 4, baseline `c333ac007`) returned **0 CRITICAL / 0 HIGH**; both prior HIGHs (I-07, I-08) are provably closed against the repaired `data-model.md`
 - **open residue**: 7 MEDIUM + 10 LOW (17 findings) — pre-existing plus two new MEDIUM (G-03 constitution literal, U-09 unreachable-fixture row); non-blocking per the analyze severity rule, carried for review
 - **independent gate re-run (U4, not the executor's claim)**: `validate-requirements` 0/0; `validate-tasks` 0/0 (43 rows); `validate-decision-tensions` `high=0`; `pre-analyze-check` requirements/plan/tasks all `decision=pass errors=0`; `decomposition-check` `proceed` 27 FR / 43 tasks
-- **artifacts**: no artifact changed by the stage; close-out receipt `.specify/memory/retention/closeout/20261125T043957Z-105-runtime-store-layout-analyze-rerun2.md`
+- **artifacts**: no artifact changed by the stage; close-out receipt `.specify/retention/closeout/20261125T043957Z-105-runtime-store-layout-analyze-rerun2.md`
 - **commits**: stage baseline `c333ac007`; accounting `a57219c53`
 - **workspace signature**: `git status --porcelain` empty; HEAD `a57219c53`
 - **anomaly**: no stage anomaly. One in-passing correction disclosed: a coverage capture was briefly written to bare `/tmp` and removed; no tracked file changed.

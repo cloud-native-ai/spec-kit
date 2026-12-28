@@ -97,7 +97,7 @@
 <sub>14:45:12</sub>
 
 
-### ❓ [QUESTION] .specify/memory/features.md (Line 90)
+### ❓ [QUESTION] .specify/features.md (Line 90)
 
 > Delta hygiene: the Feature 082 row's status went Planned -> Implemented in commit 1f6ab51c ('close implement'), yet the diff stat for that commit reports 4 changed lines and the post-implementation closure commit b2880fa0 has an EMPTY diff, so the state spine's per-part checkpoint discipline (a spine write per part) was not honoured for part 10b. Additionally the spine's part-8 checkpoint was committed at 5085f46f, after the part-9 code carrier 32fc3e70 landed, so commit order does not reconstruct part attribution. Every evidence file does declare its stage_base, so the per-part timeline stays recoverable from artifacts — this degradation is recorded rather than treated as missing history. Which commit carried the status flip is the question the table cannot answer on its own.
 
@@ -118,7 +118,7 @@
 <sub>14:45:23</sub>
 
 
-> **未提交范围（未评审）**: 31 个未提交路径未计入本次评审对象（.specify/memory/session/20261019T184302Z-run-determination-speckit-implement-063-implement-attempt2-2.md, .specify/memory/session/20261030T102937Z-run-determination-speckit-implement-r20261030t081645z-078a.md, .specify/memory/session/20261030T130915Z-run-determination-speckit-tasks-r20261030t110000z-079a-tasks.md, .specify/memory/session/20261030T161739Z-run-determination-speckit-implement-r20261030t110000z-079a.md, .specify/memory/session/20261102T234434Z-run-determination-speckit-tasks-r20261102t225758z-081a.md, .specify/memory/session/20261103T050136Z-run-determination-speckit-analyze-r20261103t043000z-081b.md, .specify/specs/082-self-explanatory-integration/notes/red-first-evidence.md, .specify/specs/082-self-explanatory-integration/test-evidence/implement-part-8.md, tests/contract/test_fast_fail_discipline.py, .specify/memory/exec-quant/records/20261104T064101087309Z-72e14493.json, .specify/memory/exec-quant/records/20261104T080021522767Z-9c34974b.json, .specify/memory/exec-quant/records/20261105T030823449585Z-93411926.json, .specify/memory/exec-quant/records/20261105T033022907426Z-2932d61f.json, .specify/memory/exec-quant/records/20261105T033630408551Z-b337d0f2.json, .specify/memory/exec-quant/records/20261105T035525387720Z-9e2fbd29.json, .specify/memory/exec-quant/records/20261105T040449355071Z-b07129a1.json, .specify/memory/feedback/20261104T064101Z-speckit-interview.md, .specify/memory/feedback/20261104T080021Z-speckit-requirements.md, .specify/memory/feedback/20261105T030823Z-speckit-clarify.md, .specify/memory/feedback/20261105T033022Z-speckit-plan.md, .specify/memory/feedback/20261105T033635Z-speckit-tasks.md, .specify/memory/feedback/20261105T035530Z-speckit-checklist.md, .specify/memory/feedback/20261105T040452Z-speckit-analyze.md, .specify/memory/session/20261104T064100Z-run-determination-speckit-interview-20261104t064100z.md, .specify/memory/session/20261104T080021Z-run-determination-speckit-requirements-20261104t080021z.md, .specify/memory/session/20261105T030823Z-run-determination-speckit-clarify-20261105t030823z.md, .specify/memory/session/20261105T033022Z-run-determination-speckit-plan-r20261105t033022z-e4a7.md, .specify/memory/session/20261105T033628Z-run-determination-speckit-tasks-r20261105t033022z-082tasks.md, .specify/memory/session/20261105T040447Z-run-determination-speckit-analyze-r20261105t032102z-c139-ana.md, .specify/memory/session/interview-wangwenshengyi.dag.json, .specify/specs/082-self-explanatory-integration/test-evidence/implement-part2-stage-checks.md）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 31 个未提交路径未计入本次评审对象（.specify/session/20261019T184302Z-run-determination-speckit-implement-063-implement-attempt2-2.md, .specify/session/20261030T102937Z-run-determination-speckit-implement-r20261030t081645z-078a.md, .specify/session/20261030T130915Z-run-determination-speckit-tasks-r20261030t110000z-079a-tasks.md, .specify/session/20261030T161739Z-run-determination-speckit-implement-r20261030t110000z-079a.md, .specify/session/20261102T234434Z-run-determination-speckit-tasks-r20261102t225758z-081a.md, .specify/session/20261103T050136Z-run-determination-speckit-analyze-r20261103t043000z-081b.md, .specify/specs/082-self-explanatory-integration/notes/red-first-evidence.md, .specify/specs/082-self-explanatory-integration/test-evidence/implement-part-8.md, tests/contract/test_fast_fail_discipline.py, .specify/exec-quant/records/20261104T064101087309Z-72e14493.json, .specify/exec-quant/records/20261104T080021522767Z-9c34974b.json, .specify/exec-quant/records/20261105T030823449585Z-93411926.json, .specify/exec-quant/records/20261105T033022907426Z-2932d61f.json, .specify/exec-quant/records/20261105T033630408551Z-b337d0f2.json, .specify/exec-quant/records/20261105T035525387720Z-9e2fbd29.json, .specify/exec-quant/records/20261105T040449355071Z-b07129a1.json, .specify/feedback/20261104T064101Z-speckit-interview.md, .specify/feedback/20261104T080021Z-speckit-requirements.md, .specify/feedback/20261105T030823Z-speckit-clarify.md, .specify/feedback/20261105T033022Z-speckit-plan.md, .specify/feedback/20261105T033635Z-speckit-tasks.md, .specify/feedback/20261105T035530Z-speckit-checklist.md, .specify/feedback/20261105T040452Z-speckit-analyze.md, .specify/session/20261104T064100Z-run-determination-speckit-interview-20261104t064100z.md, .specify/session/20261104T080021Z-run-determination-speckit-requirements-20261104t080021z.md, .specify/session/20261105T030823Z-run-determination-speckit-clarify-20261105t030823z.md, .specify/session/20261105T033022Z-run-determination-speckit-plan-r20261105t033022z-e4a7.md, .specify/session/20261105T033628Z-run-determination-speckit-tasks-r20261105t033022z-082tasks.md, .specify/session/20261105T040447Z-run-determination-speckit-analyze-r20261105t032102z-c139-ana.md, .specify/session/interview-wangwenshengyi.dag.json, .specify/specs/082-self-explanatory-integration/test-evidence/implement-part2-stage-checks.md）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
@@ -134,21 +134,21 @@ lines_added=8169
 lines_deleted=48
 file.01.path=.specify/instructions.md
 file.01.verdict=reviewed
-file.02.path=.specify/memory/constitution.md
+file.02.path=.specify/constitution.md
 file.02.verdict=reviewed
-file.03.path=.specify/memory/exec-quant/records/20261105T063815894632Z-d9e6df67.json
+file.03.path=.specify/exec-quant/records/20261105T063815894632Z-d9e6df67.json
 file.03.verdict=reviewed
-file.04.path=.specify/memory/features.md
+file.04.path=.specify/features.md
 file.04.verdict=reviewed
 file.05.path=.specify/memory/features/082.md
 file.05.verdict=reviewed
-file.06.path=.specify/memory/feedback/20261105T063820Z-speckit-implement.md
+file.06.path=.specify/feedback/20261105T063820Z-speckit-implement.md
 file.06.verdict=reviewed
-file.07.path=.specify/memory/glossary.md
+file.07.path=.specify/glossary.md
 file.07.verdict=reviewed
-file.08.path=.specify/memory/register.md
+file.08.path=.specify/register.md
 file.08.verdict=reviewed
-file.09.path=.specify/memory/session/20261105T063813Z-run-determination-speckit-implement-r20261105t032102z-c139.md
+file.09.path=.specify/session/20261105T063813Z-run-determination-speckit-implement-r20261105t032102z-c139.md
 file.09.verdict=reviewed
 file.10.path=.specify/scripts/bash/generate-instructions.sh
 file.10.verdict=reviewed

@@ -31,6 +31,6 @@
 - Q2 process: `correction-applied` — four disclosed corrections; the T039/T040 reds closed; no new failure outside the E2 baseline.
 - Q3 next action: pass — WP-04 is the next package and performs the classified cleanup/migration.
 - Q4 spine freshness: pass — spine is updated to WP-04 with the base commit and package list.
-- Q5 territory/workspace: pass — WP-03 wrote the live-surface files and mirrors; the pre-existing `smoke-081.txt` and `.specify/.specify/` were untouched.
+- Q5 territory/workspace: pass — WP-03 wrote the live-surface files and mirrors; the pre-existing `smoke-081.txt` and `.specify/` were untouched.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction`.

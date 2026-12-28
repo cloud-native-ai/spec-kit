@@ -179,8 +179,8 @@ $ diff -q skills/external/sdd-loop-driver/references/dispatch-recipes.md .specif
 | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` | True | True | **①+②** |
 | `skills/internal/run-agent/references/dispatch-preflight.md` | `skills/internal/run-agent/references/dispatch-preflight.md` | True | True | **①+②** |
 | `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal/create-team/scripts/dispatch.sh` | True | True | **①+②** |
-| `skills/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | True | True | **①+②** |
-| `skills/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | True | True | **①+②** |
+| `.specify/skills/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | True | True | **①+②** |
+| `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | True | True | **①+②** |
 
 - 8 个副本文件全部归入 ①+②；`unpaired`（第三类）计数 = **0**；违反清单为空。
 - 反方向（帽 1 → 帽 2）：每个有镜像的已改源文件，其镜像在同一变更集内在位且逐字节相等（8/8）。

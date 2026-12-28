@@ -10,7 +10,7 @@
   - `flow-class-check.py --action lookup`：`flow_class=execution` / `flow_type=-` / `source=declaration`，exit 0
 - artifacts:
   - `.specify/specs/087-arch-diagram-docs/requirements.md`（314 行；`Related Feature` 已绑定 Feature 087；`## Clarifications` Session 2026-11-06 共 8 行裁定；新增 A11/A12）
-  - `.specify/memory/features.md`（087 行，Draft，Spec Path 指向本 spec；Total Features 80 → 81）
+  - `.specify/features.md`（087 行，Draft，Spec Path 指向本 spec；Total Features 80 → 81）
   - `.specify/memory/features/087.md`（Feature Detail，Draft）
   - `.specify/specs/087-arch-diagram-docs/test-evidence/clarify-stage-status.jsonl`（`not-run-docs-only`，六项缩减字段）
   - commit `e5bc0764`（4 个显式路径；无分支操作、无 push、未提交运行记录）

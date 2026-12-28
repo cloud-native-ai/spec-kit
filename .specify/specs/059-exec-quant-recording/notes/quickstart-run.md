@@ -4,7 +4,7 @@
 
 ## 场景 1:一次执行落恰好一条记录(SC-001 / US1)— T009
 
-前置复核:① 动作封闭集(实测 `--action nonsense` 报 `choose from 'collect', 'list-records', 'score'`);② kind 字面量(实测记录 `kind: "speckit.exec-quant"`);③ 存储路径(实测 `.specify/memory/exec-quant/records.jsonl`);④ compile→regen→sync 顺序(实测三步 exit 0,注册表投影先行——见 tasks T008 备注);⑤ 标签机械派生(实测编译行 `2. Exec Quant — …`,位于 Run Determination 之后)。
+前置复核:① 动作封闭集(实测 `--action nonsense` 报 `choose from 'collect', 'list-records', 'score'`);② kind 字面量(实测记录 `kind: "speckit.exec-quant"`);③ 存储路径(实测 `.specify/exec-quant/records.jsonl`);④ compile→regen→sync 顺序(实测三步 exit 0,注册表投影先行——见 tasks T008 备注);⑤ 标签机械派生(实测编译行 `2. Exec Quant — …`,位于 Run Determination 之后)。
 
 执行的真实受测单元 = `/speckit.implement`(本特性实现命令自身),按其编译面 wrap-up 顺序实跑步骤 1–2(run_id 由调用方补参,既有约定):
 

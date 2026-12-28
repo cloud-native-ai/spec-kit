@@ -28,7 +28,7 @@
 | AF-3 | `verification.md` SC-012 row | Path cell `supporting` → `final` (re-render from requirements) |
 | AF-4 | `feature-ref.md` SC→module map | Regenerate description cells from `requirements.md`; record SC-001's R2 delegation (module absent) |
 | AF-5 / F-C3 | `tasks.md` DoD-4 + T079 | Pointers → `test-evidence/repairwave-T079-apply.txt` / `repairwave-T079-probe-after.json` |
-| AF-6 | `.specify/memory/features.md` row 094 + `features/094.md` | Count text 83 → 85 rows; status stays `Planned` until close-out |
+| AF-6 | `.specify/features.md` row 094 + `features/094.md` | Count text 83 → 85 rows; status stays `Planned` until close-out |
 | F-C4 | `test-evidence/wp05-T044-mutation.txt`; `verification.md` SC-006 pointer | Record command + fixture identity; re-describe SC-006's evidence to the declaration-refusal test arms |
 | ARC ANOMALY | `verification.md` SC-010 | `pass` → `partial` + note citing the ARC reading (post-disposal contract exit 1 / 86 ids; guard zero-new green); supporting path, final-path verdict unchanged |
 

@@ -235,7 +235,7 @@ One candidate was initially rated P0 and **was confirmed by independent validati
   - **pending**：(1) 体量 37415 → 37443 B，超 32768 B 预算 4675 B——快照过滤后无 R1/R2 候选（…），需整全 reconcile 或预算再裁；(2) `## Fact, Correctness & Logic Checks` 落后模板 403 B（inherited-premises 条款缺失）——同类仅增量机制的遗留漂移，按部分更新范围留给下次整全刷新；
   ```
 
-  The recurring siblings — four identical feedback entries (e.g. `.specify/memory/feedback/20261015T031340Z-speckit-plan.md` line 23):
+  The recurring siblings — four identical feedback entries (e.g. `.specify/feedback/20261015T031340Z-speckit-plan.md` line 23):
 
   ```
   - instructions 尺寸 33898 B 超 32768 B 预算 1130 B，且 R1/R2 均无合法候选（…）——预算收敛机制对"项目填充型大章节"无解，需用户裁定预算值或章节拆分。
@@ -269,7 +269,7 @@ One candidate was initially rated P0 and **was confirmed by independent validati
   Every durable identifier — a decision (D-…), open item (OI-…), stage (S…), target (T-…), finding (F-…), criterion (B-…), recommendation (`REC-…`) — MUST be recorded in `.specify/memory/register.md` **at the moment the ID is coined**, never left only in session history, a git-ignored workspace, or conversation: an unregistered ID is uninterpretable to any later session, and **citing it as known is the silent-context failure this register closes**.
   ```
 
-  `grep -c "REC-" .specify/memory/register.md` = **0**, while this feature's plan, contracts, and tasks cite `REC-C5`/`REC-C6` as the named targets two mechanisms were built on. 061's 22 `REC-` ids are all unregistered.
+  `grep -c "REC-" .specify/register.md` = **0**, while this feature's plan, contracts, and tasks cite `REC-C5`/`REC-C6` as the named targets two mechanisms were built on. 061's 22 `REC-` ids are all unregistered.
 
 - **Why it's a problem**: The ids resolve today only because the 061 report body still exists and names them — the register, the file whose purpose is making ids interpretable without opening reports, cannot interpret the very ids 063 cites as authority. The just-landed same-commit registration duty (C-11, in the review command's Handoff) covers **future** reports only; the existing rule's "anything cited by a tracked artifact … registers" clause already makes 061's cited ids violations, and no stage owns backfilling them. The forward-only seam means the register's completeness silently decays backward in time.
 - **Proposed fix**: REC-063-09 — backfill register rows for all cited 061 `REC-` ids (pointer form: id → one-line meaning → `062-humanize-command/review.md` § 5 anchor → status) in the same shape the new duty prescribes; the review-command Handoff row gains a backfill line so each review also registers its predecessors' cited-but-unregistered ids.
@@ -329,7 +329,7 @@ One candidate was initially rated P0 and **was confirmed by independent validati
 - **REC-063-03 Execution-verified plan premises** — Target: `skills/internal/create-plan/SKILL.md` (absolute: `/storage/project/cloud-native-ai/spec-kit/skills/internal/create-plan/SKILL.md`), Phase 0 research rules. Change: a research decision that asserts engine/mechanism behavior MUST carry an executed probe (command + real output) at freeze time; a premise contradicting an existing contract test fails plan's constitution check. Source: F2. Expected impact: mechanism-owner premises stop being falsified mid-implement; halts like this run's become avoidable at plan time.
 - **REC-063-07 Correct falsified recipe literals at observation time** — Target: `skills/internal/implement-feature/SKILL.md` verification-log step (absolute: `/storage/project/cloud-native-ai/spec-kit/skills/internal/implement-feature/SKILL.md`). Change: a quickstart/recipe literal that observation falsified is corrected in the same pass as the observation is recorded (correction-class, disclosed). Source: F6. Expected impact: the committed recipe and the recorded observation never diverge; future re-runs exercise the real path.
 - **REC-063-08 Durable carriers for stage residuals** — Target: `skills/internal/manage-instructions/SKILL.md` Action 5 (absolute: `/storage/project/cloud-native-ai/spec-kit/skills/internal/manage-instructions/SKILL.md`) + the wrap-up residual convention in `.specify/shared/workflow/feedback-step.md`. Change: unresolved stage residuals (budget overruns, section lag) land as `register.md` OI- rows or feedback-engine backlog rows in the same commit as stage closure; a DONE verdict with an uncarried residual is non-compliant; the 32768 B budget value gets one explicit adjudication. Source: F7, F9. Expected impact: residuals stop dying in run logs; the recurring budget overrun gets a decision instead of per-run re-deferral.
-- **REC-063-09 Backfill cited REC- registrations** — Target: `.specify/memory/register.md` (absolute: `/storage/project/cloud-native-ai/spec-kit/.specify/memory/register.md`) + `templates/commands/review.md` Handoff (absolute: `/storage/project/cloud-native-ai/spec-kit/templates/commands/review.md`). Change: backfill pointer rows for all cited 061 `REC-` ids; the Handoff gains a line so each review also registers its predecessors' cited-but-unregistered ids. Source: F8. Expected impact: the ID Register becomes backward-complete; cited ids resolve from the register, not from report archaeology.
+- **REC-063-09 Backfill cited REC- registrations** — Target: `.specify/register.md` (absolute: `/storage/project/cloud-native-ai/spec-kit/.specify/memory/register.md`) + `templates/commands/review.md` Handoff (absolute: `/storage/project/cloud-native-ai/spec-kit/templates/commands/review.md`). Change: backfill pointer rows for all cited 061 `REC-` ids; the Handoff gains a line so each review also registers its predecessors' cited-but-unregistered ids. Source: F8. Expected impact: the ID Register becomes backward-complete; cited ids resolve from the register, not from report archaeology.
 
 ## 6. Priority Roadmap
 
@@ -342,7 +342,7 @@ One candidate was initially rated P0 and **was confirmed by independent validati
 | P2 | REC-063-06 engine-filled closure fields | `templates/verification-log-template.md` | F5 |
 | P2 | REC-063-07 fix falsified recipe literals | `skills/internal/implement-feature/SKILL.md` | F6 |
 | P2 | REC-063-08 durable residual carriers | `skills/internal/manage-instructions/SKILL.md`, `shared/workflow/feedback-step.md` | F7, F9 |
-| P2 | REC-063-09 backfill REC- registrations | `.specify/memory/register.md`, `templates/commands/review.md` | F8 |
+| P2 | REC-063-09 backfill REC- registrations | `.specify/register.md`, `templates/commands/review.md` | F8 |
 | P2 | REC-063-10 closed-window pin rule | `skills/internal/create-tasks/SKILL.md` | F9 |
 
 ## 7. Self-Containment Check
@@ -363,4 +363,4 @@ Please share the contents of this document with the spec-kit framework developer
 
 ## Registration Note
 
-Per the review command's Handoff (C-11, landed): `REC-063-01` … `REC-063-10` are registered in `.specify/memory/register.md` **in the same commit** as this report, pointer form (id → one-line meaning → this file § 5 anchor → status `open`).
+Per the review command's Handoff (C-11, landed): `REC-063-01` … `REC-063-10` are registered in `.specify/register.md` **in the same commit** as this report, pointer form (id → one-line meaning → this file § 5 anchor → status `open`).

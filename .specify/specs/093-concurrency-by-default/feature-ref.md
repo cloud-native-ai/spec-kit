@@ -97,7 +97,7 @@ recorded at implement/review.
 | Tests (new) | `tests/contract/test_concurrency_*.py` (9 modules) + `tests/unit/test_concurrency_check_engine.py` | new |
 | Evidence | `.specify/specs/093-concurrency-by-default/test-evidence/` | new records, one file per entry |
 
-**Not on this surface**: the SDD stage chain and its sentinels, `.specify/templates/commands/` (retired by an
+**Not on this surface**: the SDD stage chain and its sentinels, `templates/commands/` (retired by an
 earlier feature — this feature must not revive it, C-090), and every per-agent command copy under
 `.claude/commands/` / `.qoder/commands/` (regenerated, never hand-edited, C-089).
 

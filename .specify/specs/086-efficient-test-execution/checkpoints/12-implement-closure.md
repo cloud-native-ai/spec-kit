@@ -49,7 +49,7 @@
 - **GATE-6 interpreter** — the row's `python3 -c "import tomllib"` cannot run on this host's 3.9.6
   `python3`; the reading used `/opt/homebrew/bin/python3` (3.14.6) and was cross-checked against the
   merge-base `pyproject.toml`.
-- **Runtime residue** — `.specify/memory/trigger/index.json` is a machine-managed trigger index that
+- **Runtime residue** — `.specify/trigger/index.json` is a machine-managed trigger index that
   the session updated; it is not part of this feature and must not be committed. Restored after merge.
 
 ## 4. Temporary Goal progress

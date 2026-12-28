@@ -4,7 +4,7 @@
 
 - sentinel: `REQUIREMENTS-DONE`
 - U4: pass — `test-evidence/requirements-gates.txt`；驱动者独立复跑 `validate-requirements.py`（ok，303 行，0 error / 0 warning）、`pre-analyze-check --stage requirements`（pass，0 advisories）、`decomposition-check --mode plan`（proceed，23/60）
-- artifacts: `.specify/specs/089-script-interface-contract/requirements.md`、`checklists/requirements.md`、`test-evidence/requirements-gates.txt`、`.specify/memory/features/086.md`、`.specify/memory/features.md`（086 行）
+- artifacts: `.specify/specs/089-script-interface-contract/requirements.md`、`checklists/requirements.md`、`test-evidence/requirements-gates.txt`、`.specify/memory/features/086.md`、`.specify/features.md`（086 行）
 - commits: `27b8080d`、`5b470835`、`19f53dd2`
 - wrap-up: 执行者未产出记账，驱动者已补跑 run-determination / exec-quant / feedback（unit-id `/speckit.requirements`，run-id `r20261106T090000Z-086a`，feature `089-script-interface-contract`）
 - anomaly: `ANOMALY: refresh-tools.sh 实测已有 --help（简报基线错误，已在 Assumptions A2 更正）`；`ANOMALY: 事故的 +70/-0 diff 在 git 历史中不可复核（SC-002 已改写为自包含哈希实验）`

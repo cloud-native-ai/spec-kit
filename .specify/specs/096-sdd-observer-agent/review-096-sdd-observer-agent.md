@@ -144,7 +144,7 @@ Artifacts: 6 / 7   missing: verification.md
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | Planned | `.specify/features/096.md` `**Status**`（与 `.specify/features.md` 096 行一致） |
+| Claimed status (read, never written) | Planned | `.specify/features/096-sdd-observer-agent.md` `**Status**`（与 `.specify/features.md` 096 行一致） |
 | `final_path` record, copied verbatim (7/7) | **not produced** — `closure-acceptance-check.py --spec-dir .specify/specs/096-sdd-observer-agent --json` exits 2: `input error: required input not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/096-sdd-observer-agent/.specify/specs/096-sdd-observer-agent/verification.md` | `scripts/python/closure-acceptance-check.py`, never recomputed here |
 | Comparison verdict | refused | the transition cannot be granted |
 | Failed condition, on refusal | (i) from-state is not `Implemented` — the claim reads `Planned`, and `Planned → Ready for Review` is not a transition; (ii) the ARC input `verification.md` is absent (checker exit 2), so no `final_path` record exists and the fourth condition cannot be evaluated; (iii) the current code record carries a `blocking` entry (condition (c) fails); (iv) no user waiver names any condition | named, not merely "the transition was refused" |

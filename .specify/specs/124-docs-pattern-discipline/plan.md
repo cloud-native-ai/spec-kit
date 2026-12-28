@@ -211,7 +211,7 @@ tests/contract/test_expression_compatibility.py  # PA7：既有允许条目的�
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
-| `templates/commands/docs.md` | `.claude/commands/speckit.docs.md`；`.github/prompts/speckit.docs.prompt.md`；`.qoder/commands/speckit.docs.md`；`.opencode/command/speckit.docs.md` — per-tool copies via `regen-command-copies.py`；NO `.specify/templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` — 与编辑前基线比较无新增漂移；副本内容随模板再生成 |
+| `templates/commands/docs.md` | `.claude/commands/speckit.docs.md`；`.github/prompts/speckit.docs.prompt.md`；`.qoder/commands/speckit.docs.md`；`.opencode/command/speckit.docs.md` — per-tool copies via `regen-command-copies.py`；NO `templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` — 与编辑前基线比较无新增漂移；副本内容随模板再生成 |
 | `skills/external/create-docs/SKILL.md` | `.specify/skills/create-docs/`（pair `skills/external → .specify/skills`，lenient，无排除） | `python3 scripts/python/sync-mirrors.py --check --only skills/external/create-docs` — 失败对集合无新增；`cmp` 该对逐字节一致 |
 | `skills/external/improve-docs/SKILL.md` | `.specify/skills/improve-docs/`（同上） | `python3 scripts/python/sync-mirrors.py --check --only skills/external/improve-docs` — 同上 |
 | `docs/concepts/documentation-model.md`、`tests/contract/*.py`、registry 载体、spec 子树 | —（无镜像 / 无分发义务；docs 与 tests 不镜像） | 登记为 no-mirror surfaces；`feature-ref.md` § 镜像映射同表 |

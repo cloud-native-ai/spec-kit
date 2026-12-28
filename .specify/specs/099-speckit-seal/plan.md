@@ -217,7 +217,7 @@ this spec touches — never a bare "all green" re-statement of a pre-measured pa
 
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
-| `templates/commands/seal.md` | `.claude/commands/speckit.seal.md`; `.github/prompts/speckit.seal.prompt.md`; `.opencode/command/speckit.seal.md`; `.qoder/commands/speckit.seal.md` — via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` reports no drift for the four copies (baseline 0) |
+| `templates/commands/seal.md` | `.claude/commands/speckit.seal.md`; `.github/prompts/speckit.seal.prompt.md`; `.opencode/command/speckit.seal.md`; `.qoder/commands/speckit.seal.md` — via `regen-command-copies.py`; NO `templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` reports no drift for the four copies (baseline 0) |
 | `skills/internal/seal-artifact/SKILL.md` | `.specify/skills/internal/seal-artifact/SKILL.md` | `sync-mirrors.py --check` no NEW drift on `skills/internal` |
 | `scripts/python/seal-utils.py` | `.specify/scripts/python/seal-utils.py` (strict pair) | `sync-mirrors.py --check` no NEW drift on `scripts` (strict extras) |
 | `shared/workflow/acceptance-hardening.md` | `.specify/shared/workflow/acceptance-hardening.md` | byte-identical via `sync-mirrors.py --check` |

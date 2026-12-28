@@ -46,6 +46,6 @@ The six round-2 repair targets are **genuinely closed** (W1: file-level `git sho
 ## Territories
 
 - **R1**: `contracts/*.md` + `tasks.md` + `coverage-baseline.txt` (D1, H-2, M-1..M-3, L-4, L-5, T014 anchors, SC range in tasks).
-- **R2**: `requirements.md` + `plan.md` + `feature-ref.md` + `quickstart.md` + `.specify/memory/features.md` row + `.specify/memory/features/094.md` + `.specify/memory/register.md` rows (D4, M-4, L-1..L-3, SC range in requirements).
+- **R2**: `requirements.md` + `plan.md` + `feature-ref.md` + `quickstart.md` + `.specify/features.md` row + `.specify/memory/features/094.md` + `.specify/register.md` rows (D4, M-4, L-1..L-3, SC range in requirements).
 
 Both writers: no commits (driver integrates), no gate weakening, no baseline freeze except D3 by R1.

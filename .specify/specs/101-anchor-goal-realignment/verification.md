@@ -181,7 +181,7 @@ gives **3** ids, `comm -23` gives 2 fixed ids.
    (1), `test_migrate_distribution_assembly` (1 — 31 → 32 with a dated rationale), the
    probe-registry object for `skill:manage-anchor` (1), `test_docs_step_injection` (2),
    `test_binding_model` (1), `test_summary_trigger` (2), and the two workspace-residue
-   artifacts: `.specify/.specify/` excluded by skipping `.specify` ancestors (artifact
+   artifacts: `.specify/` excluded by skipping `.specify` ancestors (artifact
    never deleted) and `.specify/.tmp` added to the sanctioned skip set.
 2. **1 suite-time id was self-inflicted and repaired after the run**: the rewritten
    `test_temp_goal_contract.py` collapsed four classified subprocess sites into a `_run`

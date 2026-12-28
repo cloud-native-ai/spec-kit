@@ -138,7 +138,7 @@ reason: final-path-not-pass: SC-002
 reason: final-path-not-pass: SC-003
 ```
 
-Command: `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/memory/features.md`
+Command: `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/features.md`
 (exit 1; JSON payload `wp07-closure-acceptance.json`, human output
 `wp07-closure-acceptance.txt`).
 
@@ -162,10 +162,10 @@ Command: `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify
 6. **ANOMALY 1 — worktree self-location contamination**: engines self-resolve to the main
    repo from this nested worktree (guard test red by design of the trap). Consequences:
    (a) the trigger family (52 ids) is red for environmental reasons; (b) the runs mutated
-   the MAIN repo's live `.specify/memory/trigger/index.json` (measured: `updated`
+   the MAIN repo's live `.specify/trigger/index.json` (measured: `updated`
    12:30:05Z → 13:04:27Z, stats/promotion counters moved; worktree-side files untouched).
    The main repo file was NOT restored by wp07 (a shared working-tree write outside the
-   worktree guard); the driver decides — `git checkout -- .specify/memory/trigger/index.json`
+   worktree guard); the driver decides — `git checkout -- .specify/trigger/index.json`
    in the main repo if the prior state is wanted.
 7. **GATE-1 must be re-read in the main tree** after teardown; the plan baseline (46) is
    stale and the implement-entry baseline (113) is itself worktree-contaminated per T002.

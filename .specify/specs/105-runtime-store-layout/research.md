@@ -18,7 +18,7 @@
 | Engine-on-demand stores absent in this tree | `ls .specify/memory/{sanitize,migrate,draft}` | all absent — they are engine-created or legacy-only, which matches requirements § Store Inventory rows 9/14/15 |
 | Legacy non-store | `ls .specify/memory/git-workflow.md` | absent; requirements row 16 remains a classification, not a current file |
 | Ignored runtime files | `git status --short --ignored .specify/memory` | `exec-quant/.write.lock`, `exec-quant/aggregated/.write.lock` |
-| `sanitize/` ignore | `git check-ignore -v .specify/memory/sanitize/findings.json` | `.specify/.gitignore:23:memory/sanitize/` |
+| `sanitize/` ignore | `git check-ignore -v .specify/sanitize/findings.json` | `.specify/.gitignore:23:memory/sanitize/` |
 | telemetry ignore | `git check-ignore -v .specify/memory/trigger/telemetry.jsonl` | `.specify/.gitignore:27:memory/trigger/telemetry.jsonl` |
 | `tools/` ignore | `git check-ignore -v .specify/tools/system.json` | `.specify/.gitignore:16:tools/` |
 
@@ -148,13 +148,13 @@ Dated candidates measured but **not** rewritten (see R-9): `docs/reference/histo
 
 ### R-2.5 Tests
 
-`grep -rl '\.specify/memory' tests/` → **89 files**. Top carriers: `test_record_retention_engine.py` 17, `test_test_entry_guard.py` 9, `test_no_organize_agents_refs.py` 9, `test_workspace_isolation_contract.py` 6, `test_sanitize_engine_contract.py` 6, `test_feedback_introspection_engine.py` 6, `test_feedback_entry_schema.py` 6, `test_memory_utils.py` 5, `test_tools_inventory_ownership.py` 5. Three of these also contain **already-stale anchors** (`.specify/memory/glossary.md`, `.specify/memory/features.md`) that must be repaired to today's real locations while touching them — this is a correction inside the migration surface, not a new decision (constitution VIII: code/tree is truth).
+`grep -rl '\.specify/memory' tests/` → **89 files**. Top carriers: `test_record_retention_engine.py` 17, `test_test_entry_guard.py` 9, `test_no_organize_agents_refs.py` 9, `test_workspace_isolation_contract.py` 6, `test_sanitize_engine_contract.py` 6, `test_feedback_introspection_engine.py` 6, `test_feedback_entry_schema.py` 6, `test_memory_utils.py` 5, `test_tools_inventory_ownership.py` 5. Three of these also contain **already-stale anchors** (`.specify/glossary.md`, `.specify/features.md`) that must be repaired to today's real locations while touching them — this is a correction inside the migration surface, not a new decision (constitution VIII: code/tree is truth).
 
 Test classification for the migration (normative rule in `contracts/live-reference-migration.md` L-3):
 
 1. **Live-target** — the test exercises an engine/store that moves: rewrite to the new root.
 2. **Legacy-fixture** — the test constructs a pre-migration workspace on purpose (migrate-097 builders, anchor-layout legacy fixtures, sanitize legacy-residue, upgrade-end-state): keep old literals, confined to an explicit allowlist.
-3. **Stale** — the literal names a path that is already wrong today (e.g. `.specify/memory/glossary.md`): repair to the current authoritative path.
+3. **Stale** — the literal names a path that is already wrong today (e.g. `.specify/glossary.md`): repair to the current authoritative path.
 
 ## R-3 `specify migrate` anatomy (the transition vehicle)
 
@@ -163,7 +163,7 @@ Measured in `src/specify_cli/__init__.py`:
 - `MIGRATE_DIMENSIONS` (line 2830) is the closed five-token tuple `templates-generated, anchor-layout, compat-links, mirror-consistency, migration-residue`; `MigrateItem` validates its `dimension` against it; receipts and the summary iterate it in order.
 - `MIGRATE_DISPOSITIONS` is the six-value domain `converged, write, replace, archive, refuse, blocked`; `MIGRATE_MECHANISMS` is `copy, replace, archive, relocate, symlink, anchor-engine, mirror-engine, none`.
 - The executor implements `write / replace / archive / relocate / anchor / mirror` mechanisms. `_migrate_execute_relocate` performs `shutil.move` (atomic rename on one filesystem), records `archiveTo = <target>` plus a digest, and appends a `{path, archiveTo, change: "relocated", digest}` archive entry — **no byte copy**. This is the existing, reviewed interpretation of "archive-first for relocation" (097 review r2 accepted it).
-- Receipts: one JSON per run at `migrate_receipts_dir()` = `.specify/memory/migrate/receipts/<run-id>.json`, created with `O_EXCL`, `status=running` at apply start, completed at the end; `load_migrate_resume_state` scans receipts and resumes from the *receipt's own recorded* items.
+- Receipts: one JSON per run at `migrate_receipts_dir()` = `.specify/migrate/receipts/<run-id>.json`, created with `O_EXCL`, `status=running` at apply start, completed at the end; `load_migrate_resume_state` scans receipts and resumes from the *receipt's own recorded* items.
 - Outcomes/exit codes: clean 0 / planned 1 / applied 0 / blocked 3 / input error 2.
 - Dimension pins that constrain an extension: `tests/contract/test_migrate_engine_contract.py::test_dimension_tokens_and_order_come_from_data_model_e8` and `tests/unit/test_migrate_planner.py::test_dimension_tokens_and_order_come_from_data_model_e8` compare the code tuple **exactly** against 097's `data-model.md` E-8. 097 contract C-1 declares the dimension set closed and says an extension requires revising requirements.
 - The current dry-run on this repo (`test-evidence/plan-migrate-dryrun.json`) returns `outcome=planned`, 450 items — **all** `replace` from the pre-existing mirror drift (R-6); zero store items because the layout is still old. This verifies both the command form and the five dimensions' operation before any edit.
@@ -174,7 +174,7 @@ Design consequence: the store relocation is a **sixth dimension `store-layout`**
 
 | Site | Reading | Effect |
 |---|---|---|
-| Package seed | `memory/` in the source/wheel: `constitution.md`, `features.md`, `session/.gitkeep`, `knowledge/.gitkeep`; `pyproject.toml` force-includes `memory` → `specify_cli/memory` | init copies anchors → `.specify/`, subdirs → `.specify/memory/session|knowledge`; it also creates `.specify/memory/` itself |
+| Package seed | `memory/` in the source/wheel: `constitution.md`, `features.md`, `session/.gitkeep`, `knowledge/.gitkeep`; `pyproject.toml` force-includes `memory` → `specify_cli/memory` | init copies anchors → `.specify/`, subdirs → `.specify/session|knowledge`; it also creates `.specify/memory/` itself |
 | `copy_local_templates` (≈2403–2467) | creates `.specify/memory/`; special-cases the two anchors; copies each seed subdir under memory; skip-and-defers when a legacy anchor exists under memory | must seed `.specify/session/` + `.specify/knowledge/`, never create `.specify/memory`; skip-and-defer for legacy anchors stays but its message must point at `specify migrate` without naming the retired root as a live location (tombstone wording allowed) |
 | `migrate_placeholder_dir()` (≈3495) | `resource/memory` used to recognise placeholder anchors | re-point to the seed dir |
 | `_CORE_SPECIFY_ASSETS` (line 1157) | includes `.specify/memory` | replace with the two seeded memory tiers |
@@ -211,9 +211,9 @@ Design consequence: rename the package seed root `memory/` → `seed/` (grounded
 
 ## R-8 Tools domain (A-5)
 
-- Current split: definitions at `.specify/memory/tools/*.md` (10 records, tracked); generated inventories at `.specify/tools/{system,shell,project}.json` (absent in this tree; root `.gitignore` ignores them).
-- Live consumers of the record path: `tools-utils.py` (canonical layout + workspace-root resolver), `skills-utils.py` (tool resource id prefix `<TOOL:.specify/memory/tools/...>`), `create-new-tools.sh`, `templates/tools.md`, `templates/commands/tools.md`, `shared/definitions/tool-definitions.md`, `shared/workflow/tool-reuse-gate.md`, `templates/instructions-template.md`, `docs/reference/{commands/tools,cli/supported-agent-tools}.md`, plus the `create-tools` / `improve-tools` skills.
-- The sanitize legacy check `legacy-tools-registry` currently flags `.specify/tools` as obsolete when `.specify/memory/tools` exists — **the inverse of the target semantics**. It must be removed (its repair pointer becomes wrong), and the `MATERIAL_ROOTS` entry renamed from a legacy registry to the tools domain.
+- Current split: definitions at `.specify/tools/*.md` (10 records, tracked); generated inventories at `.specify/tools/{system,shell,project}.json` (absent in this tree; root `.gitignore` ignores them).
+- Live consumers of the record path: `tools-utils.py` (canonical layout + workspace-root resolver), `skills-utils.py` (tool resource id prefix `<TOOL:.specify/tools/...>`), `create-new-tools.sh`, `templates/tools.md`, `templates/commands/tools.md`, `shared/definitions/tool-definitions.md`, `shared/workflow/tool-reuse-gate.md`, `templates/instructions-template.md`, `docs/reference/{commands/tools,cli/supported-agent-tools}.md`, plus the `create-tools` / `improve-tools` skills.
+- The sanitize legacy check `legacy-tools-registry` currently flags `.specify/tools` as obsolete when `.specify/tools` exists — **the inverse of the target semantics**. It must be removed (its repair pointer becomes wrong), and the `MATERIAL_ROOTS` entry renamed from a legacy registry to the tools domain.
 - `.specify/tools.md` is the guide file at the `.specify/` root; it is not a directory and does not collide.
 
 ## R-9 Cross-store consumers and the dated-record boundary

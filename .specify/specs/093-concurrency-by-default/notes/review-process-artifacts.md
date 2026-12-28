@@ -19,8 +19,8 @@ the driver's review-dispatch spine update (`stage: review`, `stage_base_commit: 
   test-baseline.txt.
 - `test-evidence/`: 80 recorded readings; 64 `test-evidence/`/`notes/` paths cited by `verification.md` and
   the notes were machine-checked and **all 64 resolve**.
-- Registry surfaces: `.specify/memory/features.md` row 093, `.specify/memory/features/093.md`,
-  `.specify/memory/register.md` (F-093 rows, FR-036@093).
+- Registry surfaces: `.specify/features.md` row 093, `.specify/memory/features/093.md`,
+  `.specify/register.md` (F-093 rows, FR-036@093).
 - **Diff-scope caveat**: the prescribed command `git diff $(git merge-base master HEAD)..HEAD -- …` spans the
   merge base `6a87db2b6`, and `master` has since advanced to `064b81b84`; the diff therefore mixes the
   master-sync content merged at `ed8168a0d` (094's scope-vocabulary rename, the humanize rename) into the
@@ -118,7 +118,7 @@ deviations) are each recorded in a dated artifact with evidence, which is the pr
 | `test-evidence/` | 80 files | **pass with findings** | AF-2: GATE-1 comparison numbers from a different run |
 | `checkpoints/` 01–07 + `goal/` | present | **pass** | direction audits present; corrections dated |
 | Registry row + feature detail | present | **pass with findings** | AF-6: `Planned` + plan-era notes; no implementation notes; stale 33 FR; header 88 vs 89 rows |
-| ID register (`.specify/memory/register.md`) | F-093 rows present | **pass with findings** | AF-7: 093's T-001…T-005 unregistered; FR-036@093 stale "open" |
+| ID register (`.specify/register.md`) | F-093 rows present | **pass with findings** | AF-7: 093's T-001…T-005 unregistered; FR-036@093 stale "open" |
 
 ## Segment B — artifact findings
 
@@ -184,7 +184,7 @@ exactly what `feature-integration.md` § Feature Binding Rules warns about.
 
 **AF-7 (P2) — ID-register gaps for 093's own identifiers.**
 `plan.md` Decision Tensions **T-001…T-005** are cited by name across checkpoints, analyze notes and the
-register's own F-093-004 row ("plan T-004") but are not registered in `.specify/memory/register.md`; the
+register's own F-093-004 row ("plan T-004") but are not registered in `.specify/register.md`; the
 register holds F-093-001…020, the V2/V3 and V1B/V3B grouped rows, and FR-036@093. FR-036@093
 (`register.md:204`) still reads "open（pending implement）" although T156–T159 landed and the guard is green
 (re-run `sync-mirrors` exit 0; `tests/contract/test_test_entry_guard.py` present). F-093-004's "093 认领 92

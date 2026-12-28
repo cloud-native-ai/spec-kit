@@ -30,6 +30,6 @@
 - Q2 process: `correction-applied` — T006’s commit was re-made as a pure rename; the 56 transition failures are disclosed and owned, not hidden; the E2 baseline was not re-run inside the package.
 - Q3 next action: pass — WP-01b is the next package in the plan.
 - Q4 spine freshness: pass — spine is updated to WP-01b with the base commit and the package list.
-- Q5 territory/workspace: pass — the package wrote only T006–T015 paths; the `.specify/` mirrors are intentionally deferred to T024 (WP-01b); the pre-existing `smoke-081.txt` and `.specify/.specify/` were neither staged nor reverted.
+- Q5 territory/workspace: pass — the package wrote only T006–T015 paths; the `.specify/` mirrors are intentionally deferred to T024 (WP-01b); the pre-existing `smoke-081.txt` and `.specify/` were neither staged nor reverted.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction` (new commits only).

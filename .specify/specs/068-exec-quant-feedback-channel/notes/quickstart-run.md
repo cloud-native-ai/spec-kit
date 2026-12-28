@@ -131,7 +131,7 @@ python3 .specify/scripts/python/exec-quant.py --action aggregate \
 
 - `rm -rf /tmp/speckit-068-quickstart`（夹具树整体删除；`ls` 复核不存在）。
 - 真实入站包 sha256 实跑前后一致（见文件头）；本仓运行时记录
-  `.specify/memory/exec-quant/records|feedback/` 零新写入；样例客户项目仅
+  `.specify/exec-quant/records|feedback/` 零新写入；样例客户项目仅
   只读 `ls`。
 
 ## 探针修正披露（SKILL § TDD 归因，零弱化）

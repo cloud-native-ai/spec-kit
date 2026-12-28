@@ -36,7 +36,7 @@ Notes:
 
 ## 3. Registry (must state the current truth)
 
-- `.specify/memory/features.md:101` (`| 094 |` row): description on `.specify/anchoring/`; counts `113 条款，C-1…C-113`, `FR 43/43、SC 12/12`, `83 行 T001–T083 / 7 包`; links `notes/analyze-round3-findings.md`. **No stale counts.** Feature Details pointer resolves to the existing `.specify/memory/features/094.md`.
+- `.specify/features.md:101` (`| 094 |` row): description on `.specify/anchoring/`; counts `113 条款，C-1…C-113`, `FR 43/43、SC 12/12`, `83 行 T001–T083 / 7 包`; links `notes/analyze-round3-findings.md`. **No stale counts.** Feature Details pointer resolves to the existing `.specify/memory/features/094.md`.
 - `.specify/memory/features/094.md`: same counts; package breakdown 15+17+19+8+16+6+2; 46-id baseline; links the round-3 findings and both repair ledgers. **No stale counts.**
 - **VB-1 (LOW, open)**: both still say **"repair round 3 进行中"** (`features.md:101`; `features/094.md:59`) and the row ends `下一阶段 = repair round 3 收口 → analyze 第 4 轮`. The repair landed in `84d8765f` (with `2c704003` refreshing these very rows) and the state spine's own `last_verdict` records `Repair round 3 = H-1/H-2 closed … ALL GATES GREEN`. Per this round's criterion the status should read round 3 **repaired** → round 4 running.
 - Known-open, declared in the state spine, outside the `| 094 |` row: `features.md:4` `Total Features: 87` vs **88** table rows / **88** distinct ids (re-measured this round).

@@ -11,7 +11,7 @@ segment, `.specify/skills/internal/code-review/` six-level vocabulary for the co
 `templates/commands/review.md`. **Writes**: this file only.
 
 **Uncommitted scope (disclosed, never concluded over)**: the working tree carries changes outside the
-094 delta — `.specify/memory/trigger/index.json` (mutated by the repair-wave full-suite run; the
+094 delta — `.specify/trigger/index.json` (mutated by the repair-wave full-suite run; the
 repairwave ANOMALY), the study-code restructure (`skills/external/study-code/**`,
 `tests/**` helper renames) and small coaching edits. The code judgment is made against HEAD `19003b613`;
 none of the uncommitted scope is attributed to, or excused by, this review.
@@ -150,10 +150,10 @@ test rewrites preserve intent.
    and the migration; a future ruling must dispose it explicitly (`repairwave.md` § 5.4).
 4. **Uncommitted tree state** (trigger index mutation + study-code/coaching edits) is disclosed in the
    header; the repairwave ANOMALY (main-repo trigger state mutated by the nested-worktree suite) stands
-   until the driver decides to restore `.specify/memory/trigger/index.json`.
+   until the driver decides to restore `.specify/trigger/index.json`.
 
 **ANOMALY**: the main-tree working copy carries uncommitted changes outside the 094 delta — the
-repair-wave suite mutated `.specify/memory/trigger/index.json` (the disclosed nested-worktree
+repair-wave suite mutated `.specify/trigger/index.json` (the disclosed nested-worktree
 self-location trap) and concurrent study-code/coaching edits are present — so the code judgment was made
 at committed HEAD `19003b613` and no conclusion is issued over the uncommitted scope. In-passing repairs
 made by this review: none (read-only seat; only this notes file was written).

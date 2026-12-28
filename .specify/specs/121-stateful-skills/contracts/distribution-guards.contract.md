@@ -17,7 +17,7 @@
 
 ## C-082 — Command copies
 
-`templates/commands/skills.md` 与其 banner 指纹变化后的全部命令模板 MUST 经 `scripts/python/regen-command-copies.py` 再生成；`--check` exit 0。全仓 33 个命令模板全部在再生成校验范围内（其中 27 个携带编译面、banner 变化；`skills.md` 另有指针变化）。`.specify/templates/commands/` 为退役镜像面，MUST NOT 产生或更新。
+`templates/commands/skills.md` 与其 banner 指纹变化后的全部命令模板 MUST 经 `scripts/python/regen-command-copies.py` 再生成；`--check` exit 0。全仓 33 个命令模板全部在再生成校验范围内（其中 27 个携带编译面、banner 变化；`skills.md` 另有指针变化）。`templates/commands/` 为退役镜像面，MUST NOT 产生或更新。
 
 引用组: (FR-011)
 

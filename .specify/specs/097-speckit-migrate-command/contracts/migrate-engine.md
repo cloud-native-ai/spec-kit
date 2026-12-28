@@ -58,7 +58,7 @@
 |------|-----------|--------------------|----------|
 | 资产投影（rewrite/命令生成） | `copy_local_templates` / `rewrite_paths` / `generate_commands` | 直接调用 | 源码检查：migrate 段内不得出现自写路径改写正则或第二套命令渲染 |
 | 退役资产与平铺收敛的**决策** | `cleanup_obsolete_framework_assets` / `migrate_flat_internal_skills`（WP07 拆出纯决策函数，两入口共享） | 调用决策函数；执行策略由 migrate 的归档层承担 | 等价性测试：同一夹具上 init 与 migrate 的判定集合相同 |
-| 残留/链接检查 | `sanitize-utils.py` 检查器 | 进程内导入调用 | 禁止 `--action collect`；禁止读写 `.specify/memory/sanitize/` |
+| 残留/链接检查 | `sanitize-utils.py` 检查器 | 进程内导入调用 | 禁止 `--action collect`；禁止读写 `.specify/sanitize/` |
 | 锚点布局 | `anchor-layout-migrate.py` check/apply | CLI 动作调用 | 源码检查：无布局判定/移动实现 |
 | 兼容链接修复 | 声明：`sanitize-utils.COMPAT_SYMLINKS` + `COMPAT_SYMLINK_EXPECTATIONS`（与 `shared/workflow/symlink-model.md` 同源）；目录级链接动作复用 `ensure_specify_symlink` | 指令文件链接按声明目标创建符号链接（无既有 Python 动作；`generate-instructions.sh` 的 `ln -sf` 集合与声明同源） | 链接名单与目标一律从 sanitize 声明导入；源码检查：migrate 段内不得出现第二份链接名单 |
 
@@ -78,7 +78,7 @@
 ## C-7 归档、回执、幂等与续跑
 
 - 归档布局：`.specify/archive/migrate/<run-id>/<rel>`，`<rel>` 为对象相对工作区路径（剥离前导 `.specify/`），与 sanitize archive 布局同构；锚点引擎的归档落在 `.specify/archive/migrate/<run-id>/anchor-layout/<rel>`（同一 `<rel>` 规则），合并项的两个原件各有一条归档记录。
-- 回执：`.specify/memory/migrate/receipts/<run-id>.json`，逐运行一文一件；apply 开始时写 `status=running`，逐项更新 `items[].status` 与 `archives[]`，收束写 `completed`。两并发运行产生不同 `run-id` 路径（单元测试钉住）。
+- 回执：`.specify/migrate/receipts/<run-id>.json`，逐运行一文一件；apply 开始时写 `status=running`，逐项更新 `items[].status` 与 `archives[]`，收束写 `completed`。两并发运行产生不同 `run-id` 路径（单元测试钉住）。
 - 干跑回执只走输出流，零落盘。
 - 幂等：apply 后重跑为 `clean` 且零写入。
 - 续跑（承重）：启动时扫描本工作区回执，若存在 `status=running` 的最近回执，则报告中断阶段（计划 `notes` + 新回执 `resumedFrom`）。逐项判断以**该旧回执自己的记录**为准，绝不以新运行自己计算的路径推断：旧回执 `items[].status=done` 且目标已等于期望 → 记 `converged`；旧回执 `archives[]` 条目存在、其 `archiveTo`（搬迁类为 `to`）已存在而目标缺失 → 直接完成写入，不二次归档/搬迁；新归档只落新 run-id 且仅限旧回执未覆盖的项。

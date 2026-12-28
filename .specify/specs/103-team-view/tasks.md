@@ -171,7 +171,7 @@
 
 ### Tests for User Story 3 (MANDATORY) ⚠️
 
-- [X] T026 [US3] 追加路由与文档断言段到 `tests/contract/test_team_view_command.py`：C-09 七条路由样例的确定性代理断言（每条样例的特征 token 出现在其期望模式的表行、view 特征 token 不出现在 create/modify/run 行）、C-04 三条不变量（create/modify/run 不落 view、歧义非空输入只报四项能力且不执行、`--target` 视为模式/参数冲突）、C-05 默认行为能力摘要四模式、C-07 文档四模式 + `## View Mode` 小节 + Companion Skills 含 `view-team`、C-08 两处漂移与三个假断言字面量各 0 次、C-10 两文件四模式且 [[STR-004]] 0 次、C-12 不存在 `.specify/templates/commands/` 镜像；测试名 `test_view_target_conflict_declared` 与路由样例逐条覆盖（FR-002, FR-017；SC-003, SC-005；C-04、C-05、C-07、C-08、C-09、C-10、C-12）。write: `tests/contract/test_team_view_command.py` [blockedBy: T017]
+- [X] T026 [US3] 追加路由与文档断言段到 `tests/contract/test_team_view_command.py`：C-09 七条路由样例的确定性代理断言（每条样例的特征 token 出现在其期望模式的表行、view 特征 token 不出现在 create/modify/run 行）、C-04 三条不变量（create/modify/run 不落 view、歧义非空输入只报四项能力且不执行、`--target` 视为模式/参数冲突）、C-05 默认行为能力摘要四模式、C-07 文档四模式 + `## View Mode` 小节 + Companion Skills 含 `view-team`、C-08 两处漂移与三个假断言字面量各 0 次、C-10 两文件四模式且 [[STR-004]] 0 次、C-12 不存在 `templates/commands/` 镜像；测试名 `test_view_target_conflict_declared` 与路由样例逐条覆盖（FR-002, FR-017；SC-003, SC-005；C-04、C-05、C-07、C-08、C-09、C-10、C-12）。write: `tests/contract/test_team_view_command.py` [blockedBy: T017]
 - [X] T027 [US3] 先跑 T026 并把红读数（路由流、默认行为与文档尚未同步）写入 `notes/red-first-evidence.md`（FR-021）。write: `.specify/specs/103-team-view/notes/red-first-evidence.md` [blockedBy: T026]
 
 ### Implementation for User Story 3

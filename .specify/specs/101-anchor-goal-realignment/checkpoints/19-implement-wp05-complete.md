@@ -3,7 +3,7 @@
 ## 1. Artifact verification
 
 - sentinel: `IMPLEMENT-WP05-DONE` (WP-05b)
-- U4: pass — commit `c6b8b9534` (two live corrections): `shared/definitions/derivation-definitions.md:414` now reads `**Anchor** … anchor-definitions.md`; `.specify/memory/tools/build-summary-input.py.md:35` now declares `.specify/anchoring/<slug>/summary/data/project-input.yaml`. The `.specify/shared` mirror is byte-identical (`sync-mirrors --check` rc 0, 114 files); the live-residue guard is **7 passed** (C1/C4 = 0).
+- U4: pass — commit `c6b8b9534` (two live corrections): `shared/definitions/derivation-definitions.md:414` now reads `**Anchor** … anchor-definitions.md`; `.specify/tools/build-summary-input.py.md:35` now declares `.specify/anchoring/<slug>/summary/data/project-input.yaml`. The `.specify/shared` mirror is byte-identical (`sync-mirrors --check` rc 0, 114 files); the live-residue guard is **7 passed** (C1/C4 = 0).
 - WP-05 delivered: commits `773e1c6dc` (11 guard modules/fixtures/evidence) + `6419de99b` (`.specify/goal/**` prohibition-field classification); guard suite **111 passed** (110 + the closed live-residue test); the 2 base-from-WP-03 `test_goal_writeset` reds aligned test-side (48 passed); no failure outside the E2 baseline.
 - SC-008 docs-build limb `not-evaluated` (Hugo 0.141.0, EP-006); the other limbs measured.
 - `.specify/goal/**` in 12 live `team.md` files classified as a stale address in a forbidden-path prohibition field; recorded, not edited.
@@ -26,6 +26,6 @@
 - Q2 process: `correction-applied` — the WP-05 live residue was routed and then corrected in the two live files; the guard was not weakened; the `.specify/goal/**` prohibition classification is recorded, not edited.
 - Q3 next action: pass — WP-06 is the final implement package.
 - Q4 spine freshness: pass — spine is updated to WP-06 with the closed guard baseline.
-- Q5 territory/workspace: pass — WP-05/WP-05b wrote only guards/fixtures/evidence/live-residue files; the pre-existing `smoke-081.txt`/`.specify/.specify/` remain untouched.
+- Q5 territory/workspace: pass — WP-05/WP-05b wrote only guards/fixtures/evidence/live-residue files; the pre-existing `smoke-081.txt`/`.specify/` remain untouched.
 - verdict: `correction-applied`.
 - 5b published-state: `n/a — no history correction`.

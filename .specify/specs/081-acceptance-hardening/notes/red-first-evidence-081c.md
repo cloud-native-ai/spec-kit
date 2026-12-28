@@ -512,9 +512,9 @@ slice's part boundary falls between the sentence and the pins). Neither module w
 - **`tests/contract/test_client_guard_sweep.py::test_c57_shipped_text_adds_no_fresh_neutrality_violation` is red on
   a pre-existing cause, not on anything this part wrote.** The offending line is
   `shared/workflow/acceptance-hardening.md:363` — the dependency-declaration example
-  `- \`071\`: \`.specify/memory/features/071.md\`, \`.specify/specs/071-review-code-integration/verification.md\``,
+  `- \`071\`: \`.specify/features/071.md\`, \`.specify/specs/071-review-code-integration/verification.md\``,
   introduced by `021f80b0 fix(081b): align the plan gate with the declared dependency set` and matched by C-57's
-  `\.specify/specs/\d{3}-` / `\.specify/memory/features/\d{3}` patterns. Measured: the pattern hits the same line at
+  `\.specify/specs/\d{3}-` / `\.specify/features/\d{3}` patterns. Measured: the pattern hits the same line at
   `HEAD` (`git show HEAD:shared/workflow/acceptance-hardening.md`), so the failure precedes this part. It is **not**
   repaired here because a repair needs a decision this part cannot make — the example illustrates a syntax whose whole
   point is naming a dependency's real paths, so "rewrite the example to a placeholder" and "whitelist the file in

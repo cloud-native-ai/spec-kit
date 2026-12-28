@@ -42,7 +42,7 @@ specify migrate --workspace legacy-demo
 echo $?
 ```
 
-预期：第 1 步退出 **1**（`planned`），逐项列出维度/当前态/期望态/拟处置/依据路径；第 2 步退出 **0**（`applied`），回执落 `.specify/memory/migrate/receipts/<run-id>.json`，归档落 `.specify/archive/migrate/<run-id>/`；第 3 步退出 **0**（`clean`）且零写入。
+预期：第 1 步退出 **1**（`planned`），逐项列出维度/当前态/期望态/拟处置/依据路径；第 2 步退出 **0**（`applied`），回执落 `.specify/migrate/receipts/<run-id>.json`，归档落 `.specify/archive/migrate/<run-id>/`；第 3 步退出 **0**（`clean`）且零写入。
 
 **前提清单**：`legacy-demo` 由 `build_legacy_project` 生成（构造只取自 FR-005 钉名的声明：`_OBSOLETE_*`、旧代 git-workflow 状态文件、`.specify/tools/`、平铺 internal 残留、旧锚点布局、一个缺失/被改的框架文件、一个缺失链接）；五项维度各有差异项；干跑哈希不变；第二次 apply 无二次搬移。
 **钉住测试**：`tests/integration/test_migrate_us1_converge.py`、`tests/integration/test_migrate_us3_crossversion.py`、`contracts/migrate-engine.md` C-8。

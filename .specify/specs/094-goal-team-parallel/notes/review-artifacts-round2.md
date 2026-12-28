@@ -6,16 +6,16 @@ read-only; this note is the only write. No subagents, no commits.
 (the repair commit). **Date**: 2026-11-09.
 **Inputs**: `notes/review-consolidated.md` § 3–§ 4; `notes/review-process-artifacts.md` § 2.3, § 5;
 `notes/review-arc.md` § 3, § 6; `git diff 19003b613..0f02c32fb` over the 094 spec dir +
-`.specify/memory/features.md` + `.specify/memory/features/094.md`.
+`.specify/features.md` + `.specify/memory/features/094.md`.
 
 **Working-tree disclosure** (required by the dispatch): the reviewed artifacts
-(`.specify/specs/094-goal-team-parallel/*`, `.specify/memory/features.md`,
+(`.specify/specs/094-goal-team-parallel/*`, `.specify/features.md`,
 `.specify/memory/features/094.md`) are **clean at HEAD = `0f02c32fb`**. Two working-tree facts touch
 this review and are disclosed, not judged: (a) `.specify/state/094-goal-team-parallel.md` is modified —
 a driver spine update recording the review / review-repair stage readings and this re-review dispatch
 (read for context only); (b) the four `notes/review-*.md` segment records are untracked (they are the
 inputs to this review). The unrelated humanize→humanize-conclusion rename / study-code batch does not
-touch any artifact under judgment here; `.specify/memory/trigger/index.json` is also modified
+touch any artifact under judgment here; `.specify/trigger/index.json` is also modified
 uncommitted but was not read.
 
 ---
@@ -29,7 +29,7 @@ uncommitted but was not read.
 | AF-3 | **closed** | `verification.md:125` — "`| SC-012 | final | pass | test_resident_backfill.py green + T083 readings |`" and `verification.md:92` `SC-012_status=pass`; `requirements.md:209` ends "`**Path**: final`". Record and rendered view now agree. |
 | AF-4 | **closed** | `feature-ref.md:81` SC-001 — "`… R2 (2026-11-09): the criterion is supporting — its named module is absent and acceptance delegates to SC-004 / SC-005 | tests/contract/test_command_run_goal_team.py (absent on this tree; no new guard under R2 — see requirements.md § Clarifications)`". SC-002 cell states its own criterion ("`zero code paths write a goal or team tree under .specify/specs/<spec>/ …`"), SC-008 its own ("`no classification use of the retired 临时/全局 vocabulary on the runtime surfaces … a re-injected phrase turns the scan red`"). All 12 description cells were checked against `requirements.md:198–209`; none contradicts the criteria, and SC-003/SC-012 cells keep the "MUST NOT restate the count" rule (no numbers restated). Count paragraph (lines 94–99) records the R2 delegation and `supporting`/`partial` consistently with `verification.md`. |
 | AF-5 | **closed** | `tasks.md:37` DoD-4 — "`Check: the T079 readings in test-evidence/repairwave-T079-apply.txt plus test-evidence/repairwave-T079-probe-after.json.`" and `tasks.md:185` T079 — "`evidence: … migration-dryrun.json + repairwave-T079-apply.txt + repairwave-T079-probe-after.json.`" Files exist and are non-empty: `repairwave-T079-apply.txt` 21,111 B (16 `delete_policy: archive-not-delete`, `"migrated": 16`, conflict 0, `exit=0`); `repairwave-T079-probe-after.json` 106 B (`"counts": {"goal": 0, "teams": 0}`); the retained `migration-dryrun.json` is 20,998 B. |
-| AF-6 | **closed** | `.specify/memory/features.md:101` — Status cell `Planned` (cell 3 of 7, verified by cell split), Last Updated text "`tasks 已跑（85 行 T001–T085 / 7 包，validate-tasks 0 error + 1 disclosed warning）`". `.specify/memory/features/094.md:47` — "`tasks.md 85 行（T001–T085）/ 7 包（15+17+19+8+18+6+2）`"; the sum matches `tasks.md:126` "`15 + 17 + 19 + 8 + 18 + 6 + 2 = **85** rows`" and the Package Map row sets (15/17/19/8/18/6/2). Row description is internally consistent with `tasks.md` on counts, packages and the disclosed warning. |
+| AF-6 | **closed** | `.specify/features.md:101` — Status cell `Planned` (cell 3 of 7, verified by cell split), Last Updated text "`tasks 已跑（85 行 T001–T085 / 7 包，validate-tasks 0 error + 1 disclosed warning）`". `.specify/memory/features/094.md:47` — "`tasks.md 85 行（T001–T085）/ 7 包（15+17+19+8+18+6+2）`"; the sum matches `tasks.md:126` "`15 + 17 + 19 + 8 + 18 + 6 + 2 = **85** rows`" and the Package Map row sets (15/17/19/8/18/6/2). Row description is internally consistent with `tasks.md` on counts, packages and the disclosed warning. |
 | ARC ANOMALY | **closed** | `verification.md:79` — `SC-010_status=partial`; `:81` — "`SC-010_note=ARC reading (notes/review-arc.md § 3, 2026-11-09): the criterion's own implementation reading test-evidence/wp05-contract-post-disposal.txt records exit status 1 with 86 failing ids, so the literal "contract suite all green on >=3.8" limb is not met as written … The status is therefore partial, not pass; SC-010 is a supporting-path criterion, so the final-path verdict is unchanged.`" The five ladder fields are present (`SC-010_blocked_at`, `_reduced_measurement`, `_reduced_measurement_run`, `_why_reduced_insufficient`, `_unblock`, `verification.md:82–86`); the human view row agrees (`:123`). Path is `supporting` (`requirements.md:207`), and the final-path verdict still measures `pass=8 … fail=0 total=8` (gate re-run below). |
 
 **Answer to "any remaining ticked row with absent evidence?"** — one: **T022** (`tasks.md:189`) names
@@ -44,7 +44,7 @@ the AF-1 acceptance-honesty class, because the deliverable is present and commit
 
 ## 2. Gate readings (re-run independently on the MAIN tree @ `0f02c32fb`)
 
-**Closure acceptance** — `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/memory/features.md` (exit 0):
+**Closure acceptance** — `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/094-goal-team-parallel --feature-registry .specify/features.md` (exit 0):
 
 ```
 verdict: accept

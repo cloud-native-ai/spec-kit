@@ -45,7 +45,7 @@
 - **ROEQ** — 引擎被本次派发的硬约束禁止(任何模式):用**只读等价物**核其印出的结论(mirror 用 `ast.literal_eval` 解析 `MIRROR_PAIRS`/`IGNORE_NAMES` + `filecmp` 复刻引擎的 MISS/DIFF/EXTRA 语义;指令再生用 `grep -c` / `test -L`)。
 - **NR** — 本轮**未实跑**(被禁且无只读等价物),引用实现期取证位置。
 
-**并发编辑告知**:编排者在本轮期间并发编辑 `templates/commands/feedback.md`、`docs/reference/skills/feedback.md`、`docs/reference/history/00-cross-cutting-lessons.md` 与 `.specify/memory/feedback/` 存储。凡读到这些面的结果都可能是一次中间态。已观测到一例:第一次全量套件跑时 `tests/contract/test_feedback_command_classification.py` 的分类表解析**抛错**(使两个 docs 测试连带失败),数分钟后同一解析返回 **25 条**、两测试转为 passed——即该面确实在本轮期间处于中间态。
+**并发编辑告知**:编排者在本轮期间并发编辑 `templates/commands/feedback.md`、`docs/reference/skills/feedback.md`、`docs/reference/history/00-cross-cutting-lessons.md` 与 `.specify/feedback/` 存储。凡读到这些面的结果都可能是一次中间态。已观测到一例:第一次全量套件跑时 `tests/contract/test_feedback_command_classification.py` 的分类表解析**抛错**(使两个 docs 测试连带失败),数分钟后同一解析返回 **25 条**、两测试转为 passed——即该面确实在本轮期间处于中间态。
 
 ---
 
@@ -206,7 +206,7 @@
 
 | # | 位置 | 印出的值 | 路线与命令 | 实测 | 判定 |
 |---|---|---|---|---|---|
-| 1 | :7 | 索引 `Total Features` 51 → **52** | LIVE `grep -n 'Total Features' .specify/memory/features.md` | `:4` **52** | 相符 |
+| 1 | :7 | 索引 `Total Features` 51 → **52** | LIVE `grep -n 'Total Features' .specify/features.md` | `:4` **52** | 相符 |
 | 2 | :107 | `grep -oE '^\| FR-[0-9]{3} \|' feature-ref.md \| sort -u \| wc -l` → **78** | LIVE 逐字跑该命令 | 78 | 相符 |
 | 3 | :110 | `grep -c '^- \*\*FR-[0-9]'` requirements → **78**(两数相等) | LIVE | 78 = 78 | 相符 |
 | 4 | :104 | 按行计数会得 **85** | LIVE `grep -cE '^\| FR-[0-9]{3} \|'` | 85 | 相符 |
@@ -403,7 +403,7 @@
 | `/tmp/ffdrill` | 场景 6 / 10 的演练制品 | `rm -rf` 后 `ls` → `No such file or directory`(跑前亦复核其不存在,避免与他人产物混淆) |
 | `mktemp -d`(桩实验目录) | 复现 tasks.md:34 的 `-k` token 实验(5 个桩函数) | `rm -rf` 后 `ls -d` → `No such file or directory` |
 | `/tmp/t058-gate1-full.log`、`/tmp/t058-gate1-rerun.log`、`/tmp/t058-skills-diff.txt` | 全量套件输出与 skills DIFF 集合的中间态 | 审计结束后删除,并以 `ls` 复核计数归零 |
-| 真实反馈存据 `.specify/memory/feedback/` | — | **未写入**(N3 的 `record` 一步未执行);只读 `list` 前后 `count: 0` 一致,存据条目文件数 8 未变 |
+| 真实反馈存据 `.specify/feedback/` | — | **未写入**(N3 的 `record` 一步未执行);只读 `list` 前后 `count: 0` 一致,存据条目文件数 8 未变 |
 
 仓内唯一被本轮命令改写的文件是 `.specify/specs/052-fast-fail-principle/current-failed.txt`(GATE-1 的 `--names-out` 规定输出,66 条),属该门禁的既定产物。
 

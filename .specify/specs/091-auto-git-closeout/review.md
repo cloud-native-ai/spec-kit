@@ -54,7 +54,7 @@ Reconstructed from `git log` scoped to the spec dir plus the state spine (`/stor
 | 7 | implement slice 1 (500-turn host limit) → WIP preserved | `18d9c3bc` | **partial-stage hand-back avoided** by a WIP commit + reentry, per the driver contract |
 | 8 | implement completion slice 2: 62/62, verification, five pins re-derived, full suite | `9f635f75`, `273470cf` | one out-of-territory correction disclosed in checkpoint 09: `skills/external/humanize/SKILL.md` body trimmed 5023 → 4998 tokens |
 | 9 | checkpoint 09 + **branch correction**: SDD commits moved from `master` to `091-auto-git-closeout`, `master` aligned to `gitlab/master` | `85457d83` (only the checkpoint + spine; the branch move itself is invisible in history and is verified by state: `git log ec17c599..HEAD` = 18, `git log master ^091-auto-git-closeout` = 0) | correction applied and disclosed, but **the moved-from commits had already been published to `gitee`/`github`** (F2) |
-| 10 | feature status flipped to `Implemented` **inside the implement stage** | `9f635f75` diff of `.specify/memory/features.md` (row 091 `Planned` → `Implemented`) | deviation: no stage rule authorises the implement stage to write that claim (F1) |
+| 10 | feature status flipped to `Implemented` **inside the implement stage** | `9f635f75` diff of `.specify/features.md` (row 091 `Planned` → `Implemented`) | deviation: no stage rule authorises the implement stage to write that claim (F1) |
 | 11 | review dispatch (this run) | spine `stage: review`, `stage_base_commit: 9d5acb7a` | none |
 
 ## 2. Findings Summary
@@ -144,7 +144,7 @@ gate=deny
 | Severity | Diff path | Line | Why the line is absent | Finding |
 |----------|-----------|------|------------------------|---------|
 | P1 | `tests/fixtures/git_closeout/plan.py` | 144 | — | the read-only exclusion is never applied: `targets = tuple(r for r in remotes if r not in set(readonly))` computes the exclusion, but the push arm uses `target_remote = plan.targets[0]` and pushes it once — so a remote the planner correctly excluded would still be pushed to, and a *second* declared remote is silently dropped (I-01, F4) |
-| P1 | `tests/contract/test_git_closeout_contract.py` | 577 | — | the SC-005 negative search excludes only `path == COMMIT_STEP` and `test_*` names, then reds on `## Close-out` headings anywhere under `skills/**` — which includes `skills/git-utils/references/closeout-commands.md`, a surface this feature authors and whose heading set the neighbouring test asserts (I-02, F5) |
+| P1 | `tests/contract/test_git_closeout_contract.py` | 577 | — | the SC-005 negative search excludes only `path == COMMIT_STEP` and `test_*` names, then reds on `## Close-out` headings anywhere under `skills/**` — which includes `.specify/skills/git-utils/references/closeout-commands.md`, a surface this feature authors and whose heading set the neighbouring test asserts (I-02, F5) |
 | P2 | `tests/contract/test_git_closeout_contract.py` | 676 | — | every behavioural arm calls `run_closeout(repo, plan, …)` without `remote_name=`, so the model-level "read-only exclusion" branch is unexercised; combined with I-01 the omission is why the inverted logic stayed green |
 | P2 | `tests/fixtures/git_closeout/repo.py` | 243 | — | `build_repo` leaves byte-code under `tests/fixtures/git_closeout/__pycache__/` (present in the tree at generation); untracked-cache pollution is invisible to the feature's own guards |
 
@@ -166,7 +166,7 @@ The claimed status is left **unchanged** (`Implemented` stays `Implemented`): a 
 
 - **Severity**: **P0**
 - **Category**: Workflow
-- **Location**: `.specify/memory/features.md:99` (claimed status) against `.specify/specs/091-auto-git-closeout/test-evidence/arc-closure-check.json`
+- **Location**: `.specify/features.md:99` (claimed status) against `.specify/specs/091-auto-git-closeout/test-evidence/arc-closure-check.json`
 - **Evidence** (verbatim, copied from the checker):
 
   ```
@@ -181,7 +181,7 @@ The claimed status is left **unchanged** (`Implemented` stays `Implemented`): a 
 
 - **Severity**: **P0**
 - **Category**: Workflow
-- **Location**: `.specify/specs/091-auto-git-closeout/verification.md:199` and `.specify/memory/features.md:99`
+- **Location**: `.specify/specs/091-auto-git-closeout/verification.md:199` and `.specify/features.md:99`
 - **Evidence** (verbatim):
 
   ```
@@ -190,7 +190,7 @@ The claimed status is left **unchanged** (`Implemented` stays `Implemented`): a 
   feature is ready for review, and it does not touch `code-review.md`.
   ```
 
-  while the same commit (`9f635f75`) writes, in `.specify/memory/features.md`:
+  while the same commit (`9f635f75`) writes, in `.specify/features.md`:
   `| 091 | Automatic git Close-out（自动收口） | … | Implemented | .specify/memory/features/091.md | …`
 
 - **Why it's a problem**: `verification.md` declines the claim in one paragraph and the implementing stage makes it in the same commit. The closure checker already knows the answer — `verdict: block`, `status-claims-implemented-but-blocked` — but nothing in the chain runs it before the claim lands, so the feature was `Implemented` for the whole review stage with zero `final`-path passes.
@@ -267,7 +267,7 @@ The claimed status is left **unchanged** (`Implemented` stays `Implemented`): a 
 
   while `tests/contract/test_git_closeout_contract.py:460` asserts that the command reference carries a close-out heading of its own.
 
-- **Why it's a problem**: two guards in one module make contradictory claims about the same surface. The negative search enumerates a closed mechanism set but performs an open-ended search over every `skills/**` document, so any reasonable close-out section in `skills/git-utils/references/closeout-commands.md` (the file the feature adds and the sibling test checks) trips it. Whichever order the two tests run in, one of them is evidence of the wrong thing. Both SC-005 and its mutation arm are therefore unwitnessed.
+- **Why it's a problem**: two guards in one module make contradictory claims about the same surface. The negative search enumerates a closed mechanism set but performs an open-ended search over every `skills/**` document, so any reasonable close-out section in `.specify/skills/git-utils/references/closeout-commands.md` (the file the feature adds and the sibling test checks) trips it. Whichever order the two tests run in, one of them is evidence of the wrong thing. Both SC-005 and its mutation arm are therefore unwitnessed.
 - **Proposed fix**: restrict the negative search to *owner-shaped* documents — files whose body declares the close-out as a lifecycle step (the § heading set `## Close-out` under `shared/workflow/` and `shared/definitions/`) — and add the command-surface file to an explicit allow-list carrying the reason ("it describes the operation, it does not own the step"). Then re-run the mutation arm to prove the relaxed predicate still reds on a synthetic second owner.
 
 ### F6 — contract-test fixtures leave byte-code under the fixture package

@@ -8,12 +8,12 @@
 - `.specify/goal/**` in 12 live team.md files classified as a stale address in a **forbidden-path prohibition field** (not a binding/definition reference); the closed C1–C7 classes do not cover prohibition fields; owner = the team-definition surface; recorded, not edited.
 - new guards: command-surface (anchor/goal), anchor-definitions, goal-store write boundary, binding rename, live semantic residue, cleanup idempotency/resume, protected paths, convergence, command-family; fixtures under `tests/fixtures/anchor-goal-realignment/`.
 - wrap-up: `skill:implement-feature` records for `r20261112T064607Z-b101`; duplicates counted as satisfied.
-- working tree: only the pre-existing `smoke-081.txt` and `.specify/.specify/` remain outside the committed WP-05 files.
+- working tree: only the pre-existing `smoke-081.txt` and `.specify/` remain outside the committed WP-05 files.
 
 ## 2. Ruling
 
 1. **C1** — `shared/definitions/derivation-definitions.md:414` still defines **Goal** as “Project-level authored end state, measured by degree” and points at `goal-definitions.md`. Under the new model the project-level long-term concept is **Anchor**; correct the row to `**Anchor** … anchor-definitions.md` (live definition, not a dated record) and sync the `.specify/shared` mirror.
-2. **C4** — `.specify/memory/tools/build-summary-input.py.md:35` still declares the default `--out` as `.specify/goal/<goal-slug>/summary/data/project-input.yaml`; the engine (WP-01b/T022) now writes `.specify/anchoring/<slug>/summary/`. Correct the tool record to the live path.
+2. **C4** — `.specify/tools/build-summary-input.py.md:35` still declares the default `--out` as `.specify/goal/<goal-slug>/summary/data/project-input.yaml`; the engine (WP-01b/T022) now writes `.specify/anchoring/<slug>/summary/`. Correct the tool record to the live path.
 3. Re-run the `test_live_semantic_residue.py` guard; C1/C4 → 0; the guard suite passes; commit the two live fixes + evidence. Do not weaken the guard, do not edit dated records, do not touch team definitions for the `.specify/goal/**` prohibition classification.
 4. The WP-05b repair is a bounded correction, not a new design; after it, WP-06 (registry/close) runs the final full-suite closure.
 

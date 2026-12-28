@@ -25,7 +25,7 @@
 - D-I3/C-2: add the three red-arm tests (undeclared stage; `off` without decision; partition under `--ceiling`) to `tests/unit/test_concurrency_check_engine.py` as `test_coverage_undeclared_stage_turns_red`, `test_coverage_off_without_decision_turns_red`, `test_coverage_partition_under_ceiling_turns_red`.
 - D-S1: replace the two conditional skips in `test_concurrency_disposal.py` / `test_concurrency_real_run_evidence.py` with hard assertions.
 
-**R2 — records / registry** (territory `.specify/specs/093-concurrency-by-default/`, `.specify/memory/features.md`, `.specify/memory/features/093.md`, `.specify/memory/register.md`, `.specify/state/093-concurrency-by-default.md`):
+**R2 — records / registry** (territory `.specify/specs/093-concurrency-by-default/`, `.specify/features.md`, `.specify/memory/features/093.md`, `.specify/register.md`, `.specify/state/093-concurrency-by-default.md`):
 - AF-1: reword DoD-1's FR→row sentence to the measured clause statement (69/94 map, 39/94 row citations) and name the FR half as not machine-checked.
 - AF-3: GATE-1 and DoD-3 → "zero NEW 093-caused failures" with the attribution surface (44 master-inherited + 2 trigger-order).
 - AF-2/C-1: `test-evidence/wp5-gate1-comparison.txt` summary line → 207 failed / 8256 passed / 2 skipped, naming `wp5-suite-final.txt` as the source run; note the 211/8252 superseded run.

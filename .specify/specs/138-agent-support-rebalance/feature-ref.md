@@ -22,7 +22,7 @@
 | `templates/tools.md` | `.specify/templates/tools.md` | 同上 | 同上 |
 | `templates/skills-template.md` | `.specify/templates/skills-template.md` | 同上 | 同上 |
 | `templates/claudeignore-template`（删除） | `.specify/templates/claudeignore-template`（删除） | 同上 | 两侧均不存在 |
-| `templates/commands/{agents,instructions,tools}.md` | `.qoder/commands/speckit.{agents,instructions,tools}.md`（共享目录，官方顺序首 key `qodercli` 生成；不重建 `.specify/templates/commands/`） | `regen-command-copies.py --write`（共享 dir 去重 + DSH 目录包识别） | `--check` rc 0；其余 `.qoder/commands` 33 副本无 drift |
+| `templates/commands/{agents,instructions,tools}.md` | `.qoder/commands/speckit.{agents,instructions,tools}.md`（共享目录，官方顺序首 key `qodercli` 生成；不重建 `templates/commands/`） | `regen-command-copies.py --write`（共享 dir 去重 + DSH 目录包识别） | `--check` rc 0；其余 `.qoder/commands` 33 副本无 drift |
 | `shared/workflow/agent-configuration.md` | `.specify/shared/workflow/agent-configuration.md` | `sync-mirrors.py --write` | 逐字节 |
 | `shared/workflow/symlink-model.md` | `.specify/shared/workflow/symlink-model.md` | 同上 | 逐字节 |
 | `shared/definitions/agent-definitions.md` | `.specify/shared/definitions/agent-definitions.md` | 同上 | 逐字节 |

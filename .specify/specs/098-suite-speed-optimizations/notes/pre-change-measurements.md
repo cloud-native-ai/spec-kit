@@ -721,7 +721,7 @@ tests/contract/test_coaching_wiring_contract.py::test_c6_the_single_permitted_oc
 tests/contract/test_coaching_wiring_contract.py::test_c6_each_named_face_carries_zero_occurrences[.qoder/agents]
 tests/contract/test_coaching_wiring_contract.py::test_c6_each_named_face_carries_zero_occurrences[.specify/agents/templates]
 tests/contract/test_coaching_wiring_contract.py::test_c6_each_named_face_carries_zero_occurrences[.specify/shared/definitions]
-tests/contract/test_coaching_wiring_contract.py::test_c6_each_named_face_carries_zero_occurrences[.specify/memory/feedback/probe-map.md]
+tests/contract/test_coaching_wiring_contract.py::test_c6_each_named_face_carries_zero_occurrences[.specify/feedback/probe-map.md]
 tests/contract/test_coaching_wiring_contract.py::test_c6_the_old_mirror_directory_is_gone_and_the_new_one_exists
 tests/contract/test_coaching_wiring_contract.py::test_c3_probe_compiled_face_is_zero_drift
 tests/contract/test_coaching_wiring_contract.py::test_c3_mirrors_and_command_copies_are_zero_drift
@@ -2575,7 +2575,7 @@ tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_su
 tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_surface_has_no_residual_reference[.qoder/commands/speckit.team.md]
 tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_surface_has_no_residual_reference[.opencode/command/speckit.team.md]
 tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_surface_has_no_residual_reference[docs/reference/commands/team.md]
-tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_surface_has_no_residual_reference[.specify/memory/tools/build-summary-input.py.md]
+tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_surface_has_no_residual_reference[.specify/tools/build-summary-input.py.md]
 tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_no_live_face_file_retains_the_old_path
 tests/contract/test_goal_migration.py::TestHistoricalFacesArePreserved::test_the_user_directive_quoting_the_old_path_survives_verbatim
 tests/contract/test_goal_migration.py::TestHistoricalFacesArePreserved::test_historical_face_is_not_empty

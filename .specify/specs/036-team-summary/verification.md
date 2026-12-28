@@ -40,7 +40,7 @@ env_sync_mirrors=scripts/python/sync-mirrors.py --check exits 0 (no pre-existing
 env_plantuml=render verified live via server http://xuanji-plantuml.aliyun-inc.com:9696/plantuml (SVG 1987x1687 + PNG produced); java 21 present but NO local plantuml.jar, so no offline fallback — T095 is [~]-eligible if the server is unreachable
 env_plantuml_invocation_caveat=render-plantuml.sh <input.puml> <output_dir> <prefix> — omitting output_dir writes diagram.{puml,svg,png} into the CWD (measured); never invoke from the repo root
 env_writability=all 24 target directories from plan.md Source Code tree + Mirror Obligations probed writable at run start
-env_ignore_admission=goal delivery dir, per-team items.jsonl, fixtures and verification.md all ADMITTED by .gitignore; teams/.work/ and agents/execution/logs/ correctly ignored
+env_ignore_admission=goal delivery dir, per-team items.jsonl, fixtures and verification.md all ADMITTED by .gitignore; teams/.work/ and .specify/agents/execution/logs/ correctly ignored
 env_gate_check=.specify/gate.yaml present; all Phase 1-2 planned write paths return `allow` (exit 0) via scripts/python/gate-check.py
 
 # -- /speckit.implement results --
