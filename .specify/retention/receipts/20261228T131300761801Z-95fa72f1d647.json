@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261124T031033Z-skill-clarify-artifact",
+  "entry_file": ".specify/feedback/20261124T031033Z-skill-clarify-artifact.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261124T151412Z#F-05",
+    "path": "feedback/introspection",
+    "digest": "8c55e2197e7c"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261116T085809Z-speckit-clarify",
+  "entry_file": ".specify/feedback/20261116T085809Z-speckit-clarify.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: 四项引擎事实经核实全部成立，无可行动点",
+    "digest": "b13d22418037"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

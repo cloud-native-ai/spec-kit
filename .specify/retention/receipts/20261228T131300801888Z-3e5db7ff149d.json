@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261014T173237Z-skill-run-team",
+  "entry_file": ".specify/feedback/20261014T173237Z-skill-run-team.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261015T081832Z#F-04",
+    "path": "feedback/introspection",
+    "digest": "77de71ed1417"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

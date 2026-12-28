@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261112T083845Z-speckit-analyze",
+  "entry_file": ".specify/feedback/20261112T083845Z-speckit-analyze.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: HIGH-1/HIGH-2 已修复，问题已过时",
+    "digest": "749b7354ed3e"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

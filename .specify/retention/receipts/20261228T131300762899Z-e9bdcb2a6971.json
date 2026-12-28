@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261116T120815Z-speckit-review",
+  "entry_file": ".specify/feedback/20261116T120815Z-speckit-review.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: closure 重跑与 analyze stage-status 已修复，审计为绿",
+    "digest": "70b33c67dc24"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

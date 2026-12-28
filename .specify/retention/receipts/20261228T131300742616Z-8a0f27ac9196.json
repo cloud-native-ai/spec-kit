@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261203T041338Z-speckit-analyze",
+  "entry_file": ".specify/feedback/20261203T041338Z-speckit-analyze.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "intake:no-actionable-point (digest 2026-12-11)",
+    "digest": "3e48beb882b5"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

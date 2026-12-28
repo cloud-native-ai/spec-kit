@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "run-determination",
+  "entry_id": "20261125T024118Z-run-determination-speckit-requirements-r20261125t022857z-06d",
+  "entry_file": ".specify/session/20261125T024118Z-run-determination-speckit-requirements-r20261125t022857z-06d.md",
+  "carrier": {
+    "type": "summary",
+    "path": ".specify/retention/summaries/run-determination/20261228T131300841755Z-2026-11.json",
+    "digest": "8117bd55f845"
+  },
+  "summary_file": ".specify/retention/summaries/run-determination/20261228T131300841755Z-2026-11.json",
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261127T080418Z-skill-create-tasks",
+  "entry_file": ".specify/feedback/20261127T080418Z-skill-create-tasks.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261127T162331Z#F-12",
+    "path": "feedback/introspection",
+    "digest": "bf7aecbc6b86"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

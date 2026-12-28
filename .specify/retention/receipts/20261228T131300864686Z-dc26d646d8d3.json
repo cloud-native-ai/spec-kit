@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "run-determination",
+  "entry_id": "20261201T141356Z-run-determination-skill-analyze-artifacts-r20261129t183000z",
+  "entry_file": ".specify/session/20261201T141356Z-run-determination-skill-analyze-artifacts-r20261129t183000z.md",
+  "carrier": {
+    "type": "summary",
+    "path": ".specify/retention/summaries/run-determination/20261228T131300859845Z-2026-12.json",
+    "digest": "22804709af10"
+  },
+  "summary_file": ".specify/retention/summaries/run-determination/20261228T131300859845Z-2026-12.json",
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

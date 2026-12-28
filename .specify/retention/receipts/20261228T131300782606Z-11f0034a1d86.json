@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261105T064512Z-speckit-analyze",
+  "entry_file": ".specify/feedback/20261105T064512Z-speckit-analyze.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "text corrupted by unquoted backticks in shell heredoc; entry re-recorded cleanly under the same run_id",
+    "digest": "bbc1b0f1943a"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

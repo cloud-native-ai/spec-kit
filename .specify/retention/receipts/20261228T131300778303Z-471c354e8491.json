@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261106T075040Z-skill-review-feature-quality",
+  "entry_file": ".specify/feedback/20261106T075040Z-skill-review-feature-quality.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261106T081504Z#F-03",
+    "path": "feedback/introspection",
+    "digest": "91557eb9c11f"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

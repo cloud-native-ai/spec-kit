@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261021T163037Z-speckit-feedback",
+  "entry_file": ".specify/feedback/20261021T163037Z-speckit-feedback.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "self-referential run record; introspection-20261021T161900Z F-01 loop finding routed to improve-skills; no new actionable points",
+    "digest": "119e5491b1ba"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

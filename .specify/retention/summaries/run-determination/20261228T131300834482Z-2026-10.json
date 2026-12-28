@@ -1,0 +1,636 @@
+{
+  "kind": "speckit.record-retention.summary",
+  "schema_version": 1,
+  "store": "run-determination",
+  "month": "2026-10",
+  "generated_at": "2026-12-28T13:13:00Z",
+  "record_count": 73,
+  "units": {
+    "/speckit.review": 10,
+    "/speckit.implement": 8,
+    "/speckit.tasks": 12,
+    "skill:sdd-loop-driver": 4,
+    "/speckit.analyze": 8,
+    "/speckit.plan": 8,
+    "/speckit.requirements": 5,
+    "/speckit.checklist": 6,
+    "skill:code-review": 1,
+    "skill:review-sdd-process": 1,
+    "/speckit.clarify": 2,
+    "skill:manage-constitution": 1,
+    "skill:analyze-artifacts": 1,
+    "skill:manage-feedback": 2,
+    "/speckit.feedback": 1,
+    "skill:create-tasks": 1,
+    "/speckit.team": 2
+  },
+  "axes": {
+    "token_consumption": {
+      "not_evaluated": 73
+    },
+    "elapsed": {
+      "not_evaluated": 68,
+      "improved": 1,
+      "regressed": 4
+    },
+    "artifact_correctness": {
+      "not_evaluated": 69,
+      "ok": 4
+    },
+    "satisfaction": {
+      "accepted": 40,
+      "not_evaluated": 31,
+      "rejected": 2
+    }
+  },
+  "qualifications": {
+    "qualified": 70,
+    "partial": 3
+  },
+  "records": [
+    {
+      "entry_id": "20261030T162758Z-run-determination-speckit-review-r20261030t110000z-079a-revi",
+      "file": ".specify/session/20261030T162758Z-run-determination-speckit-review-r20261030t110000z-079a-revi.md",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T110000Z-079a-review",
+      "determined_at": "2026-10-30T16:27:58Z",
+      "settled_at": "2026-11-05T06:53:34Z"
+    },
+    {
+      "entry_id": "20261030T161739Z-run-determination-speckit-implement-r20261030t110000z-079a",
+      "file": ".specify/session/20261030T161739Z-run-determination-speckit-implement-r20261030t110000z-079a.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T110000Z-079a",
+      "determined_at": "2026-10-30T16:17:39Z",
+      "settled_at": "2026-11-05T06:38:07Z"
+    },
+    {
+      "entry_id": "20261030T130915Z-run-determination-speckit-tasks-r20261030t110000z-079a-tasks",
+      "file": ".specify/session/20261030T130915Z-run-determination-speckit-tasks-r20261030t110000z-079a-tasks.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T110000Z-079a-tasksfix2",
+      "determined_at": "2026-10-30T13:09:15Z",
+      "settled_at": "2026-11-05T03:36:28Z"
+    },
+    {
+      "entry_id": "20261030T123430Z-run-determination-skill-sdd-loop-driver-r20261030t081645z-07",
+      "file": ".specify/session/20261030T123430Z-run-determination-skill-sdd-loop-driver-r20261030t081645z-07.md",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "r20261030T081645Z-078a",
+      "determined_at": "2026-10-30T12:34:30Z",
+      "settled_at": "2026-11-09T02:34:13Z"
+    },
+    {
+      "entry_id": "20261030T115529Z-run-determination-speckit-tasks-r20261030t110000z-079a-tasks",
+      "file": ".specify/session/20261030T115529Z-run-determination-speckit-tasks-r20261030t110000z-079a-tasks.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T110000Z-079a-tasksfix1",
+      "determined_at": "2026-10-30T11:55:29Z",
+      "settled_at": "2026-10-30T13:09:15Z"
+    },
+    {
+      "entry_id": "20261030T113208Z-run-determination-speckit-analyze-r20261030t110000z-079a",
+      "file": ".specify/session/20261030T113208Z-run-determination-speckit-analyze-r20261030t110000z-079a.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T110000Z-079a",
+      "determined_at": "2026-10-30T11:32:08Z",
+      "settled_at": "2026-10-30T15:22:39Z"
+    },
+    {
+      "entry_id": "20261030T110747Z-run-determination-speckit-plan-r20261030t110000z-079a",
+      "file": ".specify/session/20261030T110747Z-run-determination-speckit-plan-r20261030t110000z-079a.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T110000Z-079a",
+      "determined_at": "2026-10-30T11:07:47Z",
+      "settled_at": "2026-10-30T11:47:21Z"
+    },
+    {
+      "entry_id": "20261030T102937Z-run-determination-speckit-implement-r20261030t081645z-078a",
+      "file": ".specify/session/20261030T102937Z-run-determination-speckit-implement-r20261030t081645z-078a.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T081645Z-078a",
+      "determined_at": "2026-10-30T10:29:37Z",
+      "settled_at": "2026-11-05T06:38:10Z"
+    },
+    {
+      "entry_id": "20261030T100546Z-run-determination-speckit-requirements-20261030t100600z-requ",
+      "file": ".specify/session/20261030T100546Z-run-determination-speckit-requirements-20261030t100600z-requ.md",
+      "unit_id": "/speckit.requirements",
+      "run_id": "20261030T100600Z-requirements-079",
+      "determined_at": "2026-10-30T10:05:46Z",
+      "settled_at": "2026-10-30T11:41:41Z"
+    },
+    {
+      "entry_id": "20261030T084759Z-run-determination-speckit-review-r20261030t054502z-078a",
+      "file": ".specify/session/20261030T084759Z-run-determination-speckit-review-r20261030t054502z-078a.md",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T054502Z-078a",
+      "determined_at": "2026-10-30T08:47:59Z",
+      "settled_at": "2026-10-30T08:59:47Z"
+    },
+    {
+      "entry_id": "20261030T084031Z-run-determination-speckit-implement-r20261030t054502z-078a",
+      "file": ".specify/session/20261030T084031Z-run-determination-speckit-implement-r20261030t054502z-078a.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T054502Z-078a",
+      "determined_at": "2026-10-30T08:40:31Z",
+      "settled_at": "2026-10-30T16:17:35Z"
+    },
+    {
+      "entry_id": "20261030T074757Z-run-determination-speckit-analyze-r20261030t054502z-078a-a3",
+      "file": ".specify/session/20261030T074757Z-run-determination-speckit-analyze-r20261030t054502z-078a-a3.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T054502Z-078a-a3",
+      "determined_at": "2026-10-30T07:47:57Z",
+      "settled_at": "2026-10-30T11:32:08Z"
+    },
+    {
+      "entry_id": "20261030T073828Z-run-determination-speckit-tasks-r20261030t1540z-078-tasksfix",
+      "file": ".specify/session/20261030T073828Z-run-determination-speckit-tasks-r20261030t1540z-078-tasksfix.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T1540Z-078-tasksfix2",
+      "determined_at": "2026-10-30T07:38:28Z",
+      "settled_at": "2026-10-30T11:15:36Z"
+    },
+    {
+      "entry_id": "20261030T064620Z-run-determination-speckit-analyze-r20261030t054502z-078a-a2",
+      "file": ".specify/session/20261030T064620Z-run-determination-speckit-analyze-r20261030t054502z-078a-a2.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T054502Z-078a-a2",
+      "determined_at": "2026-10-30T06:46:20Z",
+      "settled_at": "2026-10-30T07:47:55Z"
+    },
+    {
+      "entry_id": "20261030T063724Z-run-determination-speckit-tasks-r20261030t054502z-078a-tfix",
+      "file": ".specify/session/20261030T063724Z-run-determination-speckit-tasks-r20261030t054502z-078a-tfix.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T054502Z-078a-tfix",
+      "determined_at": "2026-10-30T06:37:24Z",
+      "settled_at": "2026-10-30T11:15:38Z"
+    },
+    {
+      "entry_id": "20261030T063126Z-run-determination-speckit-plan-r20261030t054502z-078a",
+      "file": ".specify/session/20261030T063126Z-run-determination-speckit-plan-r20261030t054502z-078a.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T054502Z-078a",
+      "determined_at": "2026-10-30T06:31:26Z",
+      "settled_at": "2026-10-30T07:34:49Z"
+    },
+    {
+      "entry_id": "20261030T061850Z-run-determination-speckit-analyze-r20261030t054502z-078a",
+      "file": ".specify/session/20261030T061850Z-run-determination-speckit-analyze-r20261030t054502z-078a.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T054502Z-078a",
+      "determined_at": "2026-10-30T06:18:50Z",
+      "settled_at": "2026-10-30T06:46:20Z"
+    },
+    {
+      "entry_id": "20261030T060833Z-run-determination-speckit-checklist-r20261030t054502z-078a",
+      "file": ".specify/session/20261030T060833Z-run-determination-speckit-checklist-r20261030t054502z-078a.md",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261030T054502Z-078a",
+      "determined_at": "2026-10-30T06:08:33Z",
+      "settled_at": "2026-10-30T11:21:09Z"
+    },
+    {
+      "entry_id": "20261030T060457Z-run-determination-speckit-tasks-r20261030t054502z-078a",
+      "file": ".specify/session/20261030T060457Z-run-determination-speckit-tasks-r20261030t054502z-078a.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T054502Z-078a",
+      "determined_at": "2026-10-30T06:04:57Z",
+      "settled_at": "2026-10-30T06:37:24Z"
+    },
+    {
+      "entry_id": "20261029T195020Z-run-determination-speckit-implement-r20261030t010236z-077a-i",
+      "file": ".specify/session/20261029T195020Z-run-determination-speckit-implement-r20261030t010236z-077a-i.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T010236Z-077a-impl",
+      "determined_at": "2026-10-29T19:50:20Z",
+      "settled_at": "2026-10-30T08:40:02Z"
+    },
+    {
+      "entry_id": "20261029T175253Z-run-determination-speckit-checklist-r20261030t010236z-077a-c",
+      "file": ".specify/session/20261029T175253Z-run-determination-speckit-checklist-r20261030t010236z-077a-c.md",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261030T010236Z-077a-chk",
+      "determined_at": "2026-10-29T17:52:53Z",
+      "settled_at": "2026-10-30T06:08:33Z"
+    },
+    {
+      "entry_id": "20261029T173208Z-run-determination-speckit-plan-r20261030t010236z-077a-plan",
+      "file": ".specify/session/20261029T173208Z-run-determination-speckit-plan-r20261030t010236z-077a-plan.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T010236Z-077a-plan",
+      "determined_at": "2026-10-29T17:32:08Z",
+      "settled_at": "2026-10-30T05:53:19Z"
+    },
+    {
+      "entry_id": "20261029T122416Z-run-determination-speckit-implement-r20261029t172918z-076a-i",
+      "file": ".specify/session/20261029T122416Z-run-determination-speckit-implement-r20261029t172918z-076a-i.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261029T172918Z-076a-impl",
+      "determined_at": "2026-10-29T12:24:16Z",
+      "settled_at": "2026-10-30T08:40:06Z"
+    },
+    {
+      "entry_id": "20261029T101833Z-run-determination-speckit-checklist-r20261029t172918z-076a-c",
+      "file": ".specify/session/20261029T101833Z-run-determination-speckit-checklist-r20261029t172918z-076a-c.md",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261029T172918Z-076a-chk",
+      "determined_at": "2026-10-29T10:18:33Z",
+      "settled_at": "2026-10-30T11:21:11Z"
+    },
+    {
+      "entry_id": "20261029T100933Z-run-determination-speckit-tasks-r20261029t172918z-076a-tasks",
+      "file": ".specify/session/20261029T100933Z-run-determination-speckit-tasks-r20261029t172918z-076a-tasks.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261029T172918Z-076a-tasks",
+      "determined_at": "2026-10-29T10:09:33Z",
+      "settled_at": "2026-10-29T17:41:39Z"
+    },
+    {
+      "entry_id": "20261029T095734Z-run-determination-speckit-plan-r20261029t172918z-076a-plan",
+      "file": ".specify/session/20261029T095734Z-run-determination-speckit-plan-r20261029t172918z-076a-plan.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261029T172918Z-076a-plan",
+      "determined_at": "2026-10-29T09:57:34Z",
+      "settled_at": "2026-10-30T05:53:22Z"
+    },
+    {
+      "entry_id": "20261029T064138Z-run-determination-speckit-implement-r20261029t064500z-074b4",
+      "file": ".specify/session/20261029T064138Z-run-determination-speckit-implement-r20261029t064500z-074b4.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261029T064500Z-074b4",
+      "determined_at": "2026-10-29T06:41:38Z",
+      "settled_at": "2026-10-30T08:40:31Z"
+    },
+    {
+      "entry_id": "20261029T053420Z-run-determination-speckit-analyze-r20261029t053000z-b074an2",
+      "file": ".specify/session/20261029T053420Z-run-determination-speckit-analyze-r20261029t053000z-b074an2.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261029T053000Z-b074an2",
+      "determined_at": "2026-10-29T05:34:20Z",
+      "settled_at": "2026-10-30T06:18:50Z"
+    },
+    {
+      "entry_id": "20261029T052323Z-run-determination-speckit-analyze-r20261029t052224z-b074fix",
+      "file": ".specify/session/20261029T052323Z-run-determination-speckit-analyze-r20261029t052224z-b074fix.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261029T052224Z-b074fix",
+      "determined_at": "2026-10-29T05:23:23Z",
+      "settled_at": "2026-10-30T07:47:57Z"
+    },
+    {
+      "entry_id": "20261029T040353Z-run-determination-skill-code-review-review-20261029t0402z-07",
+      "file": ".specify/session/20261029T040353Z-run-determination-skill-code-review-review-20261029t0402z-07.md",
+      "unit_id": "skill:code-review",
+      "run_id": "review-20261029T0402Z-074a-authorized-routing",
+      "determined_at": "2026-10-29T04:03:53Z",
+      "settled_at": "2026-10-29T06:57:13Z"
+    },
+    {
+      "entry_id": "20261029T040353Z-run-determination-skill-review-sdd-process-review-20261029t0",
+      "file": ".specify/session/20261029T040353Z-run-determination-skill-review-sdd-process-review-20261029t0.md",
+      "unit_id": "skill:review-sdd-process",
+      "run_id": "review-20261029T0402Z-074a-authorized-routing",
+      "determined_at": "2026-10-29T04:03:53Z",
+      "settled_at": "2026-10-29T06:57:13Z"
+    },
+    {
+      "entry_id": "20261029T040350Z-run-determination-speckit-review-review-20261029t0402z-074a",
+      "file": ".specify/session/20261029T040350Z-run-determination-speckit-review-review-20261029t0402z-074a.md",
+      "unit_id": "/speckit.review",
+      "run_id": "review-20261029T0402Z-074a-authorized-routing",
+      "determined_at": "2026-10-29T04:03:50Z",
+      "settled_at": "2026-10-29T06:56:15Z"
+    },
+    {
+      "entry_id": "20261029T035638Z-run-determination-speckit-implement-r20261028t132000z-074d",
+      "file": ".specify/session/20261029T035638Z-run-determination-speckit-implement-r20261028t132000z-074d.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261028T132000Z-074d",
+      "determined_at": "2026-10-29T03:56:38Z",
+      "settled_at": "2026-10-30T16:17:39Z"
+    },
+    {
+      "entry_id": "20261029T023137Z-run-determination-speckit-analyze-r20261028t132000z-074d-ana",
+      "file": ".specify/session/20261029T023137Z-run-determination-speckit-analyze-r20261028t132000z-074d-ana.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261028T132000Z-074d-analyze",
+      "determined_at": "2026-10-29T02:31:37Z",
+      "settled_at": "2026-10-29T02:50:07Z"
+    },
+    {
+      "entry_id": "20261029T022534Z-run-determination-speckit-checklist-r20261028t132000z-074d-c",
+      "file": ".specify/session/20261029T022534Z-run-determination-speckit-checklist-r20261028t132000z-074d-c.md",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261028T132000Z-074d-checklist",
+      "determined_at": "2026-10-29T02:25:34Z",
+      "settled_at": "2026-10-29T05:00:05Z"
+    },
+    {
+      "entry_id": "20261029T021009Z-run-determination-speckit-plan-r20261028t132000z-074d-plan2",
+      "file": ".specify/session/20261029T021009Z-run-determination-speckit-plan-r20261028t132000z-074d-plan2.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261028T132000Z-074d-plan2",
+      "determined_at": "2026-10-29T02:10:09Z",
+      "settled_at": "2026-10-29T04:46:22Z"
+    },
+    {
+      "entry_id": "20261028T160359Z-run-determination-speckit-requirements-r20261028t132000z-074",
+      "file": ".specify/session/20261028T160359Z-run-determination-speckit-requirements-r20261028t132000z-074.md",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261028T132000Z-074d",
+      "determined_at": "2026-10-28T16:03:59Z",
+      "settled_at": "2026-10-29T04:31:31Z"
+    },
+    {
+      "entry_id": "20261028T134545Z-run-determination-skill-sdd-loop-driver-r20261028t132000z-07",
+      "file": ".specify/session/20261028T134545Z-run-determination-skill-sdd-loop-driver-r20261028t132000z-07.md",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "r20261028T132000Z-074d",
+      "determined_at": "2026-10-28T13:45:45Z",
+      "settled_at": "2026-11-09T02:34:16Z"
+    },
+    {
+      "entry_id": "20261028T134339Z-run-determination-speckit-plan-r20261028t132000z-074d",
+      "file": ".specify/session/20261028T134339Z-run-determination-speckit-plan-r20261028t132000z-074d.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261028T132000Z-074d",
+      "determined_at": "2026-10-28T13:43:39Z",
+      "settled_at": "2026-10-29T04:46:25Z"
+    },
+    {
+      "entry_id": "20261028T131037Z-run-determination-speckit-clarify-20261028t1305z-074-clarify",
+      "file": ".specify/session/20261028T131037Z-run-determination-speckit-clarify-20261028t1305z-074-clarify.md",
+      "unit_id": "/speckit.clarify",
+      "run_id": "20261028T1305Z-074-clarify",
+      "determined_at": "2026-10-28T13:10:37Z",
+      "settled_at": "2026-10-29T02:00:04Z"
+    },
+    {
+      "entry_id": "20261027T132218Z-run-determination-speckit-review-20261027t132204z",
+      "file": ".specify/session/20261027T132218Z-run-determination-speckit-review-20261027t132204z.md",
+      "unit_id": "/speckit.review",
+      "run_id": "20261027T132204Z",
+      "determined_at": "2026-10-27T13:22:18Z",
+      "settled_at": "2026-10-29T06:56:50Z"
+    },
+    {
+      "entry_id": "20261027T103456Z-run-determination-skill-manage-constitution-r20261027t1828z",
+      "file": ".specify/session/20261027T103456Z-run-determination-skill-manage-constitution-r20261027t1828z.md",
+      "unit_id": "skill:manage-constitution",
+      "run_id": "r20261027T1828Z-directory-governance",
+      "determined_at": "2026-10-27T10:34:56Z",
+      "settled_at": "2026-10-27T11:25:09Z"
+    },
+    {
+      "entry_id": "20261027T095352Z-run-determination-speckit-plan-r20261027t095352z-072plan",
+      "file": ".specify/session/20261027T095352Z-run-determination-speckit-plan-r20261027t095352z-072plan.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261027T095352Z-072plan",
+      "determined_at": "2026-10-27T09:53:52Z",
+      "settled_at": "2026-10-29T04:46:31Z"
+    },
+    {
+      "entry_id": "20261027T090014Z-run-determination-speckit-review-r20261027t061144z-a3ec",
+      "file": ".specify/session/20261027T090014Z-run-determination-speckit-review-r20261027t061144z-a3ec.md",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261027T061144Z-a3ec",
+      "determined_at": "2026-10-27T09:00:14Z",
+      "settled_at": "2026-10-29T06:56:53Z"
+    },
+    {
+      "entry_id": "20261027T070336Z-run-determination-skill-analyze-artifacts-r20261027t061144z",
+      "file": ".specify/session/20261027T070336Z-run-determination-skill-analyze-artifacts-r20261027t061144z.md",
+      "unit_id": "skill:analyze-artifacts",
+      "run_id": "r20261027T061144z-a3ec",
+      "determined_at": "2026-10-27T07:03:36Z",
+      "settled_at": "2026-11-06T04:56:26Z"
+    },
+    {
+      "entry_id": "20261027T070314Z-run-determination-speckit-analyze-r20261027t061144z-a3ec",
+      "file": ".specify/session/20261027T070314Z-run-determination-speckit-analyze-r20261027t061144z-a3ec.md",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261027T061144z-a3ec",
+      "determined_at": "2026-10-27T07:03:14Z",
+      "settled_at": "2026-10-29T02:31:37Z"
+    },
+    {
+      "entry_id": "20261027T065612Z-run-determination-speckit-checklist-r20261027t061144z-a3ec",
+      "file": ".specify/session/20261027T065612Z-run-determination-speckit-checklist-r20261027t061144z-a3ec.md",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261027T061144z-a3ec",
+      "determined_at": "2026-10-27T06:56:12Z",
+      "settled_at": "2026-10-29T05:00:08Z"
+    },
+    {
+      "entry_id": "20261027T063828Z-run-determination-speckit-plan-r20261027t061144z-a3ec",
+      "file": ".specify/session/20261027T063828Z-run-determination-speckit-plan-r20261027t061144z-a3ec.md",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261027T061144Z-a3ec",
+      "determined_at": "2026-10-27T06:38:28Z",
+      "settled_at": "2026-10-29T04:46:48Z"
+    },
+    {
+      "entry_id": "20261027T062008Z-run-determination-speckit-requirements-r20261027t061144z-a3e",
+      "file": ".specify/session/20261027T062008Z-run-determination-speckit-requirements-r20261027t061144z-a3e.md",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261027T061144Z-a3ec",
+      "determined_at": "2026-10-27T06:20:08Z",
+      "settled_at": "2026-10-27T09:18:25Z"
+    },
+    {
+      "entry_id": "20261024T182535Z-run-determination-speckit-review-069b-review-20261025",
+      "file": ".specify/session/20261024T182535Z-run-determination-speckit-review-069b-review-20261025.md",
+      "unit_id": "/speckit.review",
+      "run_id": "069b-review-20261025",
+      "determined_at": "2026-10-24T18:25:35Z",
+      "settled_at": "2026-10-29T06:56:59Z"
+    },
+    {
+      "entry_id": "20261024T164126Z-run-determination-speckit-checklist-checklist-069b-20261025t",
+      "file": ".specify/session/20261024T164126Z-run-determination-speckit-checklist-checklist-069b-20261025t.md",
+      "unit_id": "/speckit.checklist",
+      "run_id": "checklist-069b-20261025t0042z",
+      "determined_at": "2026-10-24T16:41:26Z",
+      "settled_at": "2026-10-29T05:00:17Z"
+    },
+    {
+      "entry_id": "20261024T124553Z-run-determination-speckit-tasks-tasks-069a-20261024t1245z",
+      "file": ".specify/session/20261024T124553Z-run-determination-speckit-tasks-tasks-069a-20261024t1245z.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "tasks-069a-20261024T1245Z",
+      "determined_at": "2026-10-24T12:45:53Z",
+      "settled_at": "2026-10-28T15:24:53Z"
+    },
+    {
+      "entry_id": "20261022T114334Z-run-determination-skill-manage-feedback-r20261022t105731z-fb",
+      "file": ".specify/session/20261022T114334Z-run-determination-skill-manage-feedback-r20261022t105731z-fb.md",
+      "unit_id": "skill:manage-feedback",
+      "run_id": "r20261022T105731Z-fbconsume",
+      "determined_at": "2026-10-22T11:43:34Z",
+      "settled_at": "2026-11-06T08:49:50Z"
+    },
+    {
+      "entry_id": "20261021T163011Z-run-determination-speckit-feedback-feedback-consume-20261021",
+      "file": ".specify/session/20261021T163011Z-run-determination-speckit-feedback-feedback-consume-20261021.md",
+      "unit_id": "/speckit.feedback",
+      "run_id": "feedback-consume-20261021T161900Z",
+      "determined_at": "2026-10-21T16:30:11Z",
+      "settled_at": "2026-10-22T11:43:19Z"
+    },
+    {
+      "entry_id": "20261021T132909Z-run-determination-speckit-tasks-tasks-066a-20261021",
+      "file": ".specify/session/20261021T132909Z-run-determination-speckit-tasks-tasks-066a-20261021.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "tasks-066a-20261021",
+      "determined_at": "2026-10-21T13:29:09Z",
+      "settled_at": "2026-10-24T12:45:44Z"
+    },
+    {
+      "entry_id": "20261021T092651Z-run-determination-speckit-clarify-065-clarify-20261021",
+      "file": ".specify/session/20261021T092651Z-run-determination-speckit-clarify-065-clarify-20261021.md",
+      "unit_id": "/speckit.clarify",
+      "run_id": "065-clarify-20261021",
+      "determined_at": "2026-10-21T09:26:51Z",
+      "settled_at": "2026-10-21T11:49:35Z"
+    },
+    {
+      "entry_id": "20261021T085931Z-run-determination-speckit-requirements-065-requirements-2026",
+      "file": ".specify/session/20261021T085931Z-run-determination-speckit-requirements-065-requirements-2026.md",
+      "unit_id": "/speckit.requirements",
+      "run_id": "065-requirements-20261021",
+      "determined_at": "2026-10-21T08:59:31Z",
+      "settled_at": "2026-10-21T11:13:04Z"
+    },
+    {
+      "entry_id": "20261020T130418Z-run-determination-speckit-review-063-review-a108ff11",
+      "file": ".specify/session/20261020T130418Z-run-determination-speckit-review-063-review-a108ff11.md",
+      "unit_id": "/speckit.review",
+      "run_id": "063-review-a108ff11",
+      "determined_at": "2026-10-20T13:04:18Z",
+      "settled_at": "2026-10-24T15:14:24Z"
+    },
+    {
+      "entry_id": "20261020T042213Z-run-determination-speckit-tasks-speckit-tasks-20261020t04215",
+      "file": ".specify/session/20261020T042213Z-run-determination-speckit-tasks-speckit-tasks-20261020t04215.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "speckit-tasks-20261020T042157Z",
+      "determined_at": "2026-10-20T04:22:13Z",
+      "settled_at": "2026-10-24T12:45:53Z"
+    },
+    {
+      "entry_id": "20261020T033654Z-run-determination-speckit-requirements-064-subagent-concurre",
+      "file": ".specify/session/20261020T033654Z-run-determination-speckit-requirements-064-subagent-concurre.md",
+      "unit_id": "/speckit.requirements",
+      "run_id": "064-subagent-concurrency-requirements-20261020",
+      "determined_at": "2026-10-20T03:36:54Z",
+      "settled_at": "2026-10-21T11:13:54Z"
+    },
+    {
+      "entry_id": "20261019T191328Z-run-determination-skill-sdd-loop-driver-sdd-loop-driver-063",
+      "file": ".specify/session/20261019T191328Z-run-determination-skill-sdd-loop-driver-sdd-loop-driver-063.md",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "sdd-loop-driver-063-p1-governance-20261020",
+      "determined_at": "2026-10-19T19:13:28Z",
+      "settled_at": "2026-10-22T10:04:59Z"
+    },
+    {
+      "entry_id": "20261019T190638Z-run-determination-speckit-review-speckit-review-063-20261019",
+      "file": ".specify/session/20261019T190638Z-run-determination-speckit-review-speckit-review-063-20261019.md",
+      "unit_id": "/speckit.review",
+      "run_id": "speckit-review-063-20261019T190638Z",
+      "determined_at": "2026-10-19T19:06:38Z",
+      "settled_at": "2026-10-24T15:14:32Z"
+    },
+    {
+      "entry_id": "20261019T184302Z-run-determination-speckit-implement-063-implement-attempt2-2",
+      "file": ".specify/session/20261019T184302Z-run-determination-speckit-implement-063-implement-attempt2-2.md",
+      "unit_id": "/speckit.implement",
+      "run_id": "063-implement-attempt2-20261019T184302Z",
+      "determined_at": "2026-10-19T18:43:02Z",
+      "settled_at": "2026-11-05T06:38:13Z"
+    },
+    {
+      "entry_id": "20261019T133423Z-run-determination-speckit-tasks-tasks-063-20261019t133409z",
+      "file": ".specify/session/20261019T133423Z-run-determination-speckit-tasks-tasks-063-20261019t133409z.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "tasks-063-20261019T133409Z",
+      "determined_at": "2026-10-19T13:34:23Z",
+      "settled_at": "2026-10-28T15:25:03Z"
+    },
+    {
+      "entry_id": "20261019T120253Z-run-determination-skill-sdd-loop-driver-sdd-loop-driver-062",
+      "file": ".specify/session/20261019T120253Z-run-determination-skill-sdd-loop-driver-sdd-loop-driver-062.md",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "sdd-loop-driver-062-humanize-20261019",
+      "determined_at": "2026-10-19T12:02:53Z",
+      "settled_at": "2026-10-22T10:05:05Z"
+    },
+    {
+      "entry_id": "20261019T114140Z-run-determination-speckit-review-speckit-review-20261019t114",
+      "file": ".specify/session/20261019T114140Z-run-determination-speckit-review-speckit-review-20261019t114.md",
+      "unit_id": "/speckit.review",
+      "run_id": "speckit-review-20261019T114047Z",
+      "determined_at": "2026-10-19T11:41:40Z",
+      "settled_at": "2026-10-24T15:14:37Z"
+    },
+    {
+      "entry_id": "20261019T080637Z-run-determination-speckit-tasks-062-humanize-command-tasks-2",
+      "file": ".specify/session/20261019T080637Z-run-determination-speckit-tasks-062-humanize-command-tasks-2.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "062-humanize-command-tasks-20261019",
+      "determined_at": "2026-10-19T08:06:37Z",
+      "settled_at": "2026-10-19T08:59:05Z"
+    },
+    {
+      "entry_id": "20261018T034039Z-run-determination-speckit-review-review-061-20261018",
+      "file": ".specify/session/20261018T034039Z-run-determination-speckit-review-review-061-20261018.md",
+      "unit_id": "/speckit.review",
+      "run_id": "review-061-20261018",
+      "determined_at": "2026-10-18T03:40:39Z",
+      "settled_at": "2026-10-24T15:14:42Z"
+    },
+    {
+      "entry_id": "20261018T013101Z-run-determination-speckit-tasks-speckit-tasks-20261018t01302",
+      "file": ".specify/session/20261018T013101Z-run-determination-speckit-tasks-speckit-tasks-20261018t01302.md",
+      "unit_id": "/speckit.tasks",
+      "run_id": "speckit-tasks-20261018T013026Z",
+      "determined_at": "2026-10-18T01:31:01Z",
+      "settled_at": "2026-10-19T08:06:37Z"
+    },
+    {
+      "entry_id": "20261015T090804Z-run-determination-skill-manage-feedback-feedback-consume-202",
+      "file": ".specify/session/20261015T090804Z-run-determination-skill-manage-feedback-feedback-consume-202.md",
+      "unit_id": "skill:manage-feedback",
+      "run_id": "feedback-consume:20261015T081832Z",
+      "determined_at": "2026-10-15T09:08:04Z",
+      "settled_at": "2026-10-22T11:43:34Z"
+    },
+    {
+      "entry_id": "20261015T034643Z-run-determination-skill-create-tasks-20261015t114512z-tasks",
+      "file": ".specify/session/20261015T034643Z-run-determination-skill-create-tasks-20261015t114512z-tasks.md",
+      "unit_id": "skill:create-tasks",
+      "run_id": "20261015T114512Z-tasks-058",
+      "determined_at": "2026-10-15T03:46:43Z",
+      "settled_at": "2026-11-09T03:00:00Z"
+    },
+    {
+      "entry_id": "20261012T115630Z-run-determination-speckit-team-20261012t115331z",
+      "file": ".specify/session/20261012T115630Z-run-determination-speckit-team-20261012t115331z.md",
+      "unit_id": "/speckit.team",
+      "run_id": "20261012T115331Z",
+      "determined_at": "2026-10-12T11:56:30Z",
+      "settled_at": "2026-10-14T12:19:36Z"
+    },
+    {
+      "entry_id": "20261009T032028Z-run-determination-speckit-team-command-logic-as-classified-s",
+      "file": ".specify/session/20261009T032028Z-run-determination-speckit-team-command-logic-as-classified-s.md",
+      "unit_id": "/speckit.team",
+      "run_id": "command-logic-as-classified-skills-20261009T031357Z",
+      "determined_at": "2026-10-09T03:20:28Z",
+      "settled_at": "2026-10-09T03:46:54Z"
+    }
+  ]
+}

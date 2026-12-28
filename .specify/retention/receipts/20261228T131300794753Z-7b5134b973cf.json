@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261021T135429Z-speckit-feedback",
+  "entry_file": ".specify/feedback/20261021T135429Z-speckit-feedback.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "introspection-20261021T160835Z: excluded (governance decision recorded / already backlogged M-01)",
+    "digest": "fa0d6789f055"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

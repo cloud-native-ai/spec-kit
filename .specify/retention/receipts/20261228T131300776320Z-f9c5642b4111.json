@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261106T105455Z-skill-review-sdd-process",
+  "entry_file": ".specify/feedback/20261106T105455Z-skill-review-sdd-process.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261108T192504Z#F-04",
+    "path": "feedback/introspection",
+    "digest": "1f4c1b21ac25"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

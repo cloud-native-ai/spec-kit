@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261109T085243Z-speckit-analyze",
+  "entry_file": ".specify/feedback/20261109T085243Z-speckit-analyze.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: citation-group 规则已由 owner 文档拥有，已过时",
+    "digest": "229cee7642db"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

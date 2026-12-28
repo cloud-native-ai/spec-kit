@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261022T114334Z-skill-manage-feedback",
+  "entry_file": ".specify/feedback/20261022T114334Z-skill-manage-feedback.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "self-record-nonconvergent: introspection-20261022T105731Z F-01",
+    "digest": "370fd6799d5b"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

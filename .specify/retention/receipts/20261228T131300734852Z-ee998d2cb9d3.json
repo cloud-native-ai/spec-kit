@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261211T063035Z-speckit-requirements",
+  "entry_file": ".specify/feedback/20261211T063035Z-speckit-requirements.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261216T074125Z#F-01",
+    "path": "feedback/introspection",
+    "digest": "689765e23ef9"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

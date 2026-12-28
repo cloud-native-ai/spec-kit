@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261110T151935Z-skill-review-feature-quality",
+  "entry_file": ".specify/feedback/20261110T151935Z-skill-review-feature-quality.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: C-1 read-twice 已加守卫，feature detail 已有 Status/Latest Review",
+    "digest": "12b253d14c65"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

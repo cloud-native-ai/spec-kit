@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261110T065627Z-skill-coaching-skills",
+  "entry_file": ".specify/feedback/20261110T065627Z-skill-coaching-skills.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: 无优化点，不成立",
+    "digest": "2c793e61f6ac"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

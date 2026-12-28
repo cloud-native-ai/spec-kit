@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261110T121646Z-speckit-status",
+  "entry_file": ".specify/feedback/20261110T121646Z-speckit-status.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: closed hidden / executor-primary 已实现，已过时",
+    "digest": "a529fc91bea2"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

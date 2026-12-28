@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261110T082855Z-skill-create-requirements",
+  "entry_file": ".specify/feedback/20261110T082855Z-skill-create-requirements.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: 未主张任何缺陷，不成立",
+    "digest": "9b03ef4d8c8e"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

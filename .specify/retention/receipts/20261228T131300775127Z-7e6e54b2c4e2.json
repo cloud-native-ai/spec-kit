@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261109T015812Z-skill-manage-feedback",
+  "entry_file": ".specify/feedback/20261109T015812Z-skill-manage-feedback.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "self-record of feedback digest run 20261108",
+    "digest": "bffa069b3f48"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

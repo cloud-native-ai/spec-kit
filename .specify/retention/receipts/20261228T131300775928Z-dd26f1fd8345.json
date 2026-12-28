@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261108T155333Z-skill-git-utils",
+  "entry_file": ".specify/feedback/20261108T155333Z-skill-git-utils.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "introspection-20261108T191359Z: excluded (clean run)",
+    "digest": "d8b148d16b96"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

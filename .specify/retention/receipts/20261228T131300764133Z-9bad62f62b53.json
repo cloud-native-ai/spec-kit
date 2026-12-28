@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261112T121643Z-skill-implement-feature",
+  "entry_file": ".specify/feedback/20261112T121643Z-skill-implement-feature.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "excluded by introspection-20261116T141525Z: cleanup --check/--apply 已进引擎，已过时",
+    "digest": "9afc1060d7fc"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

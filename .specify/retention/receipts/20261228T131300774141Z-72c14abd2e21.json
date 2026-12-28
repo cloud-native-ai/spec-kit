@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261109T033042Z-skill-sdd-loop-driver",
+  "entry_file": ".specify/feedback/20261109T033042Z-skill-sdd-loop-driver.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261116T141525Z#F-29",
+    "path": "feedback/introspection",
+    "digest": "8002d8747793"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

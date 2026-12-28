@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "exec-quant",
+  "entry_id": "record:20261106T040443520576Z-7ea40fdc.json",
+  "entry_file": ".specify/exec-quant/records/20261106T040443520576Z-7ea40fdc.json",
+  "carrier": {
+    "type": "summary",
+    "path": ".specify/retention/summaries/exec-quant/20261228T131300660093Z-2026-11.json",
+    "digest": "30c49a7423fd"
+  },
+  "summary_file": ".specify/retention/summaries/exec-quant/20261228T131300660093Z-2026-11.json",
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

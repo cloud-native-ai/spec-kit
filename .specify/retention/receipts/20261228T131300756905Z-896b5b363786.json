@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261125T163801Z-skill-analyze-artifacts",
+  "entry_file": ".specify/feedback/20261125T163801Z-skill-analyze-artifacts.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "introspection:introspection-20261127T162331Z:excluded",
+    "digest": "939f430fe867"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

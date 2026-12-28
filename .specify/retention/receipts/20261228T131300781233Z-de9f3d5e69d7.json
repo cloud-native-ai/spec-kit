@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261105T130648Z-skill-sdd-house-keeping",
+  "entry_file": ".specify/feedback/20261105T130648Z-skill-sdd-house-keeping.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261106T084116Z#F-09",
+    "path": "feedback/introspection",
+    "digest": "93a4dc1bd733"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261116T163101Z-skill-manage-feedback",
+  "entry_file": ".specify/feedback/20261116T163101Z-skill-manage-feedback.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "clean-run-no-points",
+    "digest": "ab792d84e0d7"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

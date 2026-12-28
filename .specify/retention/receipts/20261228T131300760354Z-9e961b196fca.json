@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261124T065213Z-speckit-analyze",
+  "entry_file": ".specify/feedback/20261124T065213Z-speckit-analyze.md",
+  "carrier": {
+    "type": "disposition_reason",
+    "text": "transcription error: wrong run-id r20261124T065204Z; superseded by 20261124T065225Z-speckit-analyze (correct run r20261124T054500Z-9b2d)",
+    "digest": "e9d6449d3417"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

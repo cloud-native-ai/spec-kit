@@ -1,0 +1,14 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "run-determination",
+  "entry_id": "20261125T074156Z-run-determination-speckit-review-r20261125t022857z-06dd",
+  "entry_file": ".specify/session/20261125T074156Z-run-determination-speckit-review-r20261125t022857z-06dd.md",
+  "carrier": {
+    "type": "summary",
+    "path": ".specify/retention/summaries/run-determination/20261228T131300841755Z-2026-11.json",
+    "digest": "8117bd55f845"
+  },
+  "summary_file": ".specify/retention/summaries/run-determination/20261228T131300841755Z-2026-11.json",
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

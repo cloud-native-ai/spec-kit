@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261126T125545Z-skill-implement-feature",
+  "entry_file": ".specify/feedback/20261126T125545Z-skill-implement-feature.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261127T162331Z#F-25",
+    "path": "feedback/introspection",
+    "digest": "b75e39d8bc2b"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

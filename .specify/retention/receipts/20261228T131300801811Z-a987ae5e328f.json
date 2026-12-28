@@ -1,0 +1,15 @@
+{
+  "kind": "speckit.record-retention.receipt",
+  "schema_version": 1,
+  "store": "feedback",
+  "entry_id": "20261014T173428Z-skill-draw-diagram",
+  "entry_file": ".specify/feedback/20261014T173428Z-skill-draw-diagram.md",
+  "carrier": {
+    "type": "introspection",
+    "ref": "introspection-20261015T081832Z#F-11",
+    "path": "feedback/introspection",
+    "digest": "b616d4950cd3"
+  },
+  "summary_file": null,
+  "consumed_at": "2026-12-28T13:13:00Z"
+}

@@ -1,0 +1,1001 @@
+{
+  "kind": "speckit.record-retention.summary",
+  "schema_version": 1,
+  "store": "exec-quant",
+  "month": "2026-10",
+  "generated_at": "2026-12-28T13:13:00Z",
+  "record_count": 135,
+  "units": {
+    "/speckit.requirements": 16,
+    "/speckit.clarify": 14,
+    "skill:improve-skills": 3,
+    "/speckit.plan": 15,
+    "/speckit.tasks": 14,
+    "/speckit.checklist": 11,
+    "/speckit.feedback": 4,
+    "skill:git-utils": 1,
+    "skill:analyze-artifacts": 3,
+    "skill:sdd-loop-driver": 4,
+    "skill:manage-feedback": 1,
+    "/speckit.review": 12,
+    "skill:clarify-artifact": 2,
+    "skill:create-plan": 2,
+    "/speckit.analyze": 12,
+    "skill:review-sdd-process": 5,
+    "skill:code-review": 5,
+    "skill:manage-constitution": 1,
+    "skill:create-requirements": 1,
+    "/speckit.implement": 7,
+    "/speckit.instructions": 1,
+    "skill:closure-repair": 1
+  },
+  "quality": {
+    "elapsed_ms": {
+      "evaluated": 28,
+      "not_evaluated": 107
+    },
+    "tokens": {
+      "evaluated": 0,
+      "not_evaluated": 135
+    },
+    "errors": {
+      "evaluated": 0,
+      "not_evaluated": 135
+    },
+    "satisfaction": {
+      "evaluated": 0,
+      "not_evaluated": 135
+    },
+    "exit_code": {
+      "evaluated": 0,
+      "not_evaluated": 135
+    }
+  },
+  "records": [
+    {
+      "entry_id": "record:20261021T085946403145Z-15763fca.json",
+      "file": ".specify/exec-quant/records/20261021T085946403145Z-15763fca.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "065-requirements-20261021",
+      "collected_at": "2026-10-21T08:59:46Z"
+    },
+    {
+      "entry_id": "record:20261021T092711556300Z-33cbf387.json",
+      "file": ".specify/exec-quant/records/20261021T092711556300Z-33cbf387.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "065-clarify-20261021",
+      "collected_at": "2026-10-21T09:27:11Z"
+    },
+    {
+      "entry_id": "record:20261021T105257147310Z-e3870a7b.json",
+      "file": ".specify/exec-quant/records/20261021T105257147310Z-e3870a7b.json",
+      "unit_id": "skill:improve-skills",
+      "run_id": "improve-sdd-project-setup-20261021",
+      "collected_at": "2026-10-21T10:52:57Z"
+    },
+    {
+      "entry_id": "record:20261021T111412214020Z-2fcdf404.json",
+      "file": ".specify/exec-quant/records/20261021T111412214020Z-2fcdf404.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "066a-requirements-20261021",
+      "collected_at": "2026-10-21T11:14:12Z"
+    },
+    {
+      "entry_id": "record:20261021T111615559782Z-d4f408a9.json",
+      "file": ".specify/exec-quant/records/20261021T111615559782Z-d4f408a9.json",
+      "unit_id": "skill:improve-skills",
+      "run_id": "improve-sdd-loop-driver-20261021",
+      "collected_at": "2026-10-21T11:16:15Z"
+    },
+    {
+      "entry_id": "record:20261021T114953431703Z-191a176c.json",
+      "file": ".specify/exec-quant/records/20261021T114953431703Z-191a176c.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "clarify-066a-20261021T114935Z",
+      "collected_at": "2026-10-21T11:49:53Z"
+    },
+    {
+      "entry_id": "record:20261021T130301312221Z-fcfa849a.json",
+      "file": ".specify/exec-quant/records/20261021T130301312221Z-fcfa849a.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "plan-066a-20261021",
+      "collected_at": "2026-10-21T13:03:01Z"
+    },
+    {
+      "entry_id": "record:20261021T132924217283Z-0d6ff311.json",
+      "file": ".specify/exec-quant/records/20261021T132924217283Z-0d6ff311.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "tasks-066a-20261021",
+      "collected_at": "2026-10-21T13:29:24Z"
+    },
+    {
+      "entry_id": "record:20261021T134904292226Z-d7da5ae5.json",
+      "file": ".specify/exec-quant/records/20261021T134904292226Z-d7da5ae5.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "20261021T134847Z-checklist-066a",
+      "collected_at": "2026-10-21T13:49:04Z"
+    },
+    {
+      "entry_id": "record:20261021T135412844599Z-4d487a84.json",
+      "file": ".specify/exec-quant/records/20261021T135412844599Z-4d487a84.json",
+      "unit_id": "/speckit.feedback",
+      "run_id": "feedback-consume-20261021T133447Z",
+      "collected_at": "2026-10-21T13:54:12Z"
+    },
+    {
+      "entry_id": "record:20261021T155442415854Z-88c4d10f.json",
+      "file": ".specify/exec-quant/records/20261021T155442415854Z-88c4d10f.json",
+      "unit_id": "skill:git-utils",
+      "run_id": "git-utils-commit-push-20261021T2354Z",
+      "collected_at": "2026-10-21T15:54:42Z"
+    },
+    {
+      "entry_id": "record:20261021T161145175932Z-daefcde8.json",
+      "file": ".specify/exec-quant/records/20261021T161145175932Z-daefcde8.json",
+      "unit_id": "/speckit.feedback",
+      "run_id": "feedback-consume-20261021T160835Z",
+      "collected_at": "2026-10-21T16:11:45Z"
+    },
+    {
+      "entry_id": "record:20261021T163022129168Z-53fc8ea6.json",
+      "file": ".specify/exec-quant/records/20261021T163022129168Z-53fc8ea6.json",
+      "unit_id": "/speckit.feedback",
+      "run_id": "feedback-consume-20261021T161900Z",
+      "collected_at": "2026-10-21T16:30:22Z"
+    },
+    {
+      "entry_id": "record:20261021T164132464229Z-b20ab24b.json",
+      "file": ".specify/exec-quant/records/20261021T164132464229Z-b20ab24b.json",
+      "unit_id": "skill:analyze-artifacts",
+      "run_id": "066-analyze-20261021T164101Z",
+      "collected_at": "2026-10-21T16:41:32Z"
+    },
+    {
+      "entry_id": "record:20261021T171054648311Z-b084f4af.json",
+      "file": ".specify/exec-quant/records/20261021T171054648311Z-b084f4af.json",
+      "unit_id": "skill:analyze-artifacts",
+      "run_id": "065a-analyze-rerun-20261022",
+      "collected_at": "2026-10-21T17:10:54Z"
+    },
+    {
+      "entry_id": "record:20261022T064104611801Z-555a87c7.json",
+      "file": ".specify/exec-quant/records/20261022T064104611801Z-555a87c7.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261022T063341Z-068a",
+      "collected_at": "2026-10-22T06:41:04Z"
+    },
+    {
+      "entry_id": "record:20261022T064746217592Z-1811bb0f.json",
+      "file": ".specify/exec-quant/records/20261022T064746217592Z-1811bb0f.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261022T064706Z-068a",
+      "collected_at": "2026-10-22T06:47:46Z"
+    },
+    {
+      "entry_id": "record:20261022T093747772792Z-d3f326cb.json",
+      "file": ".specify/exec-quant/records/20261022T093747772792Z-d3f326cb.json",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "r20261022T061700Z-067a",
+      "collected_at": "2026-10-22T09:37:47Z"
+    },
+    {
+      "entry_id": "record:20261022T100515197156Z-2ba8dead.json",
+      "file": ".specify/exec-quant/records/20261022T100515197156Z-2ba8dead.json",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "r20261022T063341Z-068a",
+      "collected_at": "2026-10-22T10:05:15Z"
+    },
+    {
+      "entry_id": "record:20261022T114319590049Z-b5cfa7b6.json",
+      "file": ".specify/exec-quant/records/20261022T114319590049Z-b5cfa7b6.json",
+      "unit_id": "/speckit.feedback",
+      "run_id": "r20261022T105731Z-fbconsume",
+      "collected_at": "2026-10-22T11:43:19Z"
+    },
+    {
+      "entry_id": "record:20261022T114334664330Z-8f151d8c.json",
+      "file": ".specify/exec-quant/records/20261022T114334664330Z-8f151d8c.json",
+      "unit_id": "skill:manage-feedback",
+      "run_id": "r20261022T105731Z-fbconsume",
+      "collected_at": "2026-10-22T11:43:34Z"
+    },
+    {
+      "entry_id": "record:20261024T042048454345Z-aa788745.json",
+      "file": ".specify/exec-quant/records/20261024T042048454345Z-aa788745.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "069-req-20261024T1220Z",
+      "collected_at": "2026-10-24T04:20:48Z"
+    },
+    {
+      "entry_id": "record:20261024T043043138703Z-5d6b88ec.json",
+      "file": ".specify/exec-quant/records/20261024T043043138703Z-5d6b88ec.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "20261024T043100Z-speckit-clarify-069",
+      "collected_at": "2026-10-24T04:30:43Z"
+    },
+    {
+      "entry_id": "record:20261024T122325278000Z-e9cba0a1.json",
+      "file": ".specify/exec-quant/records/20261024T122325278000Z-e9cba0a1.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "plan-069a-20261024",
+      "collected_at": "2026-10-24T12:23:25Z"
+    },
+    {
+      "entry_id": "record:20261024T124558229923Z-ebf6e230.json",
+      "file": ".specify/exec-quant/records/20261024T124558229923Z-ebf6e230.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "tasks-069a-20261024T1245Z",
+      "collected_at": "2026-10-24T12:45:58Z"
+    },
+    {
+      "entry_id": "record:20261024T125553396297Z-3a2caefd.json",
+      "file": ".specify/exec-quant/records/20261024T125553396297Z-3a2caefd.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "checklist-069a-20261024t2055z",
+      "collected_at": "2026-10-24T12:55:53Z"
+    },
+    {
+      "entry_id": "record:20261024T151446773981Z-643b8ad8.json",
+      "file": ".specify/exec-quant/records/20261024T151446773981Z-643b8ad8.json",
+      "unit_id": "/speckit.review",
+      "run_id": "069a-review-20261024T1515Z",
+      "collected_at": "2026-10-24T15:14:46Z"
+    },
+    {
+      "entry_id": "record:20261024T164129846418Z-90a0eec9.json",
+      "file": ".specify/exec-quant/records/20261024T164129846418Z-90a0eec9.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "checklist-069b-20261025t0042z",
+      "collected_at": "2026-10-24T16:41:29Z"
+    },
+    {
+      "entry_id": "record:20261024T182539727152Z-45431642.json",
+      "file": ".specify/exec-quant/records/20261024T182539727152Z-45431642.json",
+      "unit_id": "/speckit.review",
+      "run_id": "069b-review-20261025",
+      "collected_at": "2026-10-24T18:25:39Z"
+    },
+    {
+      "entry_id": "record:20261027T062012806015Z-6a45767f.json",
+      "file": ".specify/exec-quant/records/20261027T062012806015Z-6a45767f.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T06:20:12Z"
+    },
+    {
+      "entry_id": "record:20261027T062558979526Z-671517ad.json",
+      "file": ".specify/exec-quant/records/20261027T062558979526Z-671517ad.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T06:25:58Z"
+    },
+    {
+      "entry_id": "record:20261027T062614328509Z-1bfbc283.json",
+      "file": ".specify/exec-quant/records/20261027T062614328509Z-1bfbc283.json",
+      "unit_id": "skill:clarify-artifact",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T06:26:14Z"
+    },
+    {
+      "entry_id": "record:20261027T063831182687Z-13de340b.json",
+      "file": ".specify/exec-quant/records/20261027T063831182687Z-13de340b.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T06:38:31Z"
+    },
+    {
+      "entry_id": "record:20261027T063834551204Z-8a50297f.json",
+      "file": ".specify/exec-quant/records/20261027T063834551204Z-8a50297f.json",
+      "unit_id": "skill:create-plan",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T06:38:34Z"
+    },
+    {
+      "entry_id": "record:20261027T065020751912Z-de6773c7.json",
+      "file": ".specify/exec-quant/records/20261027T065020751912Z-de6773c7.json",
+      "unit_id": "skill:improve-skills",
+      "run_id": "r20261027T065020Z-24b6",
+      "collected_at": "2026-10-27T06:50:20Z"
+    },
+    {
+      "entry_id": "record:20261027T065615532716Z-2ee11746.json",
+      "file": ".specify/exec-quant/records/20261027T065615532716Z-2ee11746.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261027T061144z-a3ec",
+      "collected_at": "2026-10-27T06:56:15Z"
+    },
+    {
+      "entry_id": "record:20261027T070317586599Z-c364fe74.json",
+      "file": ".specify/exec-quant/records/20261027T070317586599Z-c364fe74.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261027T061144z-a3ec",
+      "collected_at": "2026-10-27T07:03:17Z"
+    },
+    {
+      "entry_id": "record:20261027T070337079267Z-c35ed2e8.json",
+      "file": ".specify/exec-quant/records/20261027T070337079267Z-c35ed2e8.json",
+      "unit_id": "skill:analyze-artifacts",
+      "run_id": "r20261027T061144z-a3ec",
+      "collected_at": "2026-10-27T07:03:37Z"
+    },
+    {
+      "entry_id": "record:20261027T090021268910Z-bad257f2.json",
+      "file": ".specify/exec-quant/records/20261027T090021268910Z-bad257f2.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T09:00:21Z"
+    },
+    {
+      "entry_id": "record:20261027T090058416027Z-b02e3c36.json",
+      "file": ".specify/exec-quant/records/20261027T090058416027Z-b02e3c36.json",
+      "unit_id": "skill:review-sdd-process",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T09:00:58Z"
+    },
+    {
+      "entry_id": "record:20261027T090058693202Z-ded6cd44.json",
+      "file": ".specify/exec-quant/records/20261027T090058693202Z-ded6cd44.json",
+      "unit_id": "skill:code-review",
+      "run_id": "r20261027T061144Z-a3ec",
+      "collected_at": "2026-10-27T09:00:58Z"
+    },
+    {
+      "entry_id": "record:20261027T091835013215Z-98675a85.json",
+      "file": ".specify/exec-quant/records/20261027T091835013215Z-98675a85.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261027T091830Z-072a",
+      "collected_at": "2026-10-27T09:18:34Z"
+    },
+    {
+      "entry_id": "record:20261027T092936938951Z-54306103.json",
+      "file": ".specify/exec-quant/records/20261027T092936938951Z-54306103.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261027T092832Z-072clr",
+      "collected_at": "2026-10-27T09:29:36Z"
+    },
+    {
+      "entry_id": "record:20261027T095403802726Z-129b7f05.json",
+      "file": ".specify/exec-quant/records/20261027T095403802726Z-129b7f05.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261027T095352Z-072plan",
+      "collected_at": "2026-10-27T09:54:03Z"
+    },
+    {
+      "entry_id": "record:20261027T095404023158Z-571875a4.json",
+      "file": ".specify/exec-quant/records/20261027T095404023158Z-571875a4.json",
+      "unit_id": "skill:create-plan",
+      "run_id": "r20261027T095352Z-072plan",
+      "collected_at": "2026-10-27T09:54:04Z"
+    },
+    {
+      "entry_id": "record:20261027T103511066498Z-6c783303.json",
+      "file": ".specify/exec-quant/records/20261027T103511066498Z-6c783303.json",
+      "unit_id": "skill:manage-constitution",
+      "run_id": "r20261027T1828Z-directory-governance",
+      "collected_at": "2026-10-27T10:35:11Z"
+    },
+    {
+      "entry_id": "record:20261027T132218809972Z-30520f91.json",
+      "file": ".specify/exec-quant/records/20261027T132218809972Z-30520f91.json",
+      "unit_id": "/speckit.review",
+      "run_id": "20261027T132204Z",
+      "collected_at": "2026-10-27T13:22:18Z"
+    },
+    {
+      "entry_id": "record:20261027T132235209553Z-b8e8e274.json",
+      "file": ".specify/exec-quant/records/20261027T132235209553Z-b8e8e274.json",
+      "unit_id": "skill:review-sdd-process",
+      "run_id": "20261027T132204Z",
+      "collected_at": "2026-10-27T13:22:35Z"
+    },
+    {
+      "entry_id": "record:20261027T132235544529Z-347f2468.json",
+      "file": ".specify/exec-quant/records/20261027T132235544529Z-347f2468.json",
+      "unit_id": "skill:code-review",
+      "run_id": "20261027T132204Z",
+      "collected_at": "2026-10-27T13:22:35Z"
+    },
+    {
+      "entry_id": "record:20261028T124651937182Z-7fd772fb.json",
+      "file": ".specify/exec-quant/records/20261028T124651937182Z-7fd772fb.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "20261028T1245Z-074-goal-team-sdd-unification",
+      "collected_at": "2026-10-28T12:46:51Z"
+    },
+    {
+      "entry_id": "record:20261028T124652237453Z-e4ba14f4.json",
+      "file": ".specify/exec-quant/records/20261028T124652237453Z-e4ba14f4.json",
+      "unit_id": "skill:create-requirements",
+      "run_id": "20261028T1245Z-074-goal-team-sdd-unification",
+      "collected_at": "2026-10-28T12:46:52Z"
+    },
+    {
+      "entry_id": "record:20261028T131040921319Z-0fce00d5.json",
+      "file": ".specify/exec-quant/records/20261028T131040921319Z-0fce00d5.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "20261028T1305Z-074-clarify",
+      "collected_at": "2026-10-28T13:10:40Z"
+    },
+    {
+      "entry_id": "record:20261028T131041222137Z-9c32540e.json",
+      "file": ".specify/exec-quant/records/20261028T131041222137Z-9c32540e.json",
+      "unit_id": "skill:clarify-artifact",
+      "run_id": "20261028T1305Z-074-clarify",
+      "collected_at": "2026-10-28T13:10:41Z"
+    },
+    {
+      "entry_id": "record:20261028T134350629408Z-c59db43d.json",
+      "file": ".specify/exec-quant/records/20261028T134350629408Z-c59db43d.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261028T132000Z-074d",
+      "collected_at": "2026-10-28T13:43:50Z"
+    },
+    {
+      "entry_id": "record:20261028T134548856368Z-4f876af9.json",
+      "file": ".specify/exec-quant/records/20261028T134548856368Z-4f876af9.json",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "r20261028T132000Z-074d",
+      "collected_at": "2026-10-28T13:45:48Z"
+    },
+    {
+      "entry_id": "record:20261028T152505986776Z-4f97c686.json",
+      "file": ".specify/exec-quant/records/20261028T152505986776Z-4f97c686.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261028T132000Z-074d",
+      "collected_at": "2026-10-28T15:25:05Z"
+    },
+    {
+      "entry_id": "record:20261028T160403218399Z-7663625e.json",
+      "file": ".specify/exec-quant/records/20261028T160403218399Z-7663625e.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261028T132000Z-074d",
+      "collected_at": "2026-10-28T16:04:03Z"
+    },
+    {
+      "entry_id": "record:20261029T020007282103Z-e5f8d1e6.json",
+      "file": ".specify/exec-quant/records/20261029T020007282103Z-e5f8d1e6.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "20261029T0200Z-074a-clarify",
+      "collected_at": "2026-10-29T02:00:07Z"
+    },
+    {
+      "entry_id": "record:20261029T021014316987Z-0f6b248c.json",
+      "file": ".specify/exec-quant/records/20261029T021014316987Z-0f6b248c.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261028T132000Z-074d-plan2",
+      "collected_at": "2026-10-29T02:10:14Z"
+    },
+    {
+      "entry_id": "record:20261029T022001803573Z-2ae19888.json",
+      "file": ".specify/exec-quant/records/20261029T022001803573Z-2ae19888.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261028T132000Z-074d-tasks",
+      "collected_at": "2026-10-29T02:20:01Z"
+    },
+    {
+      "entry_id": "record:20261029T022536807989Z-62e25de8.json",
+      "file": ".specify/exec-quant/records/20261029T022536807989Z-62e25de8.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261028T132000Z-074d-checklist",
+      "collected_at": "2026-10-29T02:25:36Z"
+    },
+    {
+      "entry_id": "record:20261029T023140000541Z-c8e92070.json",
+      "file": ".specify/exec-quant/records/20261029T023140000541Z-c8e92070.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261028T132000Z-074d-analyze",
+      "collected_at": "2026-10-29T02:31:39Z"
+    },
+    {
+      "entry_id": "record:20261029T025011351885Z-51cf9de6.json",
+      "file": ".specify/exec-quant/records/20261029T025011351885Z-51cf9de6.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261029T024852Z-074d-ana2",
+      "collected_at": "2026-10-29T02:50:11Z"
+    },
+    {
+      "entry_id": "record:20261029T035638996096Z-56c7b7cc.json",
+      "file": ".specify/exec-quant/records/20261029T035638996096Z-56c7b7cc.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261028T132000Z-074d",
+      "collected_at": "2026-10-29T03:56:38Z"
+    },
+    {
+      "entry_id": "record:20261029T040359086501Z-86aa72b4.json",
+      "file": ".specify/exec-quant/records/20261029T040359086501Z-86aa72b4.json",
+      "unit_id": "/speckit.review",
+      "run_id": "review-20261029T0402Z-074a-authorized-routing",
+      "collected_at": "2026-10-29T04:03:59Z"
+    },
+    {
+      "entry_id": "record:20261029T040402239893Z-30f4a197.json",
+      "file": ".specify/exec-quant/records/20261029T040402239893Z-30f4a197.json",
+      "unit_id": "skill:review-sdd-process",
+      "run_id": "review-20261029T0402Z-074a-authorized-routing",
+      "collected_at": "2026-10-29T04:04:02Z"
+    },
+    {
+      "entry_id": "record:20261029T040402462462Z-8f49942f.json",
+      "file": ".specify/exec-quant/records/20261029T040402462462Z-8f49942f.json",
+      "unit_id": "skill:code-review",
+      "run_id": "review-20261029T0402Z-074a-authorized-routing",
+      "collected_at": "2026-10-29T04:04:02Z"
+    },
+    {
+      "entry_id": "record:20261029T043134701475Z-49b4c069.json",
+      "file": ".specify/exec-quant/records/20261029T043134701475Z-49b4c069.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T04:31:34Z"
+    },
+    {
+      "entry_id": "record:20261029T043510043737Z-418c9bbc.json",
+      "file": ".specify/exec-quant/records/20261029T043510043737Z-418c9bbc.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T04:35:10Z"
+    },
+    {
+      "entry_id": "record:20261029T044654214591Z-4ff0250f.json",
+      "file": ".specify/exec-quant/records/20261029T044654214591Z-4ff0250f.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T04:46:54Z"
+    },
+    {
+      "entry_id": "record:20261029T045342638935Z-8bb67394.json",
+      "file": ".specify/exec-quant/records/20261029T045342638935Z-8bb67394.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T04:53:42Z"
+    },
+    {
+      "entry_id": "record:20261029T050019919695Z-dba780bf.json",
+      "file": ".specify/exec-quant/records/20261029T050019919695Z-dba780bf.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261029t050500z-074bchk",
+      "collected_at": "2026-10-29T05:00:19Z"
+    },
+    {
+      "entry_id": "record:20261029T050717259584Z-4f40a8a1.json",
+      "file": ".specify/exec-quant/records/20261029T050717259584Z-4f40a8a1.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T05:07:17Z"
+    },
+    {
+      "entry_id": "record:20261029T052326986793Z-eb6bed6d.json",
+      "file": ".specify/exec-quant/records/20261029T052326986793Z-eb6bed6d.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261029T052224Z-b074fix",
+      "collected_at": "2026-10-29T05:23:26Z"
+    },
+    {
+      "entry_id": "record:20261029T053423866846Z-d36c9c5e.json",
+      "file": ".specify/exec-quant/records/20261029T053423866846Z-d36c9c5e.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261029T053000Z-b074an2",
+      "collected_at": "2026-10-29T05:34:23Z"
+    },
+    {
+      "entry_id": "record:20261029T064147507252Z-1450eb1c.json",
+      "file": ".specify/exec-quant/records/20261029T064147507252Z-1450eb1c.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261029T064500Z-074b4",
+      "collected_at": "2026-10-29T06:41:47Z"
+    },
+    {
+      "entry_id": "record:20261029T065715528259Z-d517cd28.json",
+      "file": ".specify/exec-quant/records/20261029T065715528259Z-d517cd28.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T06:57:15Z"
+    },
+    {
+      "entry_id": "record:20261029T065715754210Z-de6b30d7.json",
+      "file": ".specify/exec-quant/records/20261029T065715754210Z-de6b30d7.json",
+      "unit_id": "skill:review-sdd-process",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T06:57:15Z"
+    },
+    {
+      "entry_id": "record:20261029T065715975834Z-7c9e8177.json",
+      "file": ".specify/exec-quant/records/20261029T065715975834Z-7c9e8177.json",
+      "unit_id": "skill:code-review",
+      "run_id": "r20261029T045000Z-b074",
+      "collected_at": "2026-10-29T06:57:15Z"
+    },
+    {
+      "entry_id": "record:20261029T094030453739Z-59b4aeae.json",
+      "file": ".specify/exec-quant/records/20261029T094030453739Z-59b4aeae.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261029T172918Z-076a-req",
+      "collected_at": "2026-10-29T09:40:30Z"
+    },
+    {
+      "entry_id": "record:20261029T094633212966Z-6057f28d.json",
+      "file": ".specify/exec-quant/records/20261029T094633212966Z-6057f28d.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261029T172918Z-076a-clar",
+      "collected_at": "2026-10-29T09:46:33Z"
+    },
+    {
+      "entry_id": "record:20261029T095734276905Z-ff850903.json",
+      "file": ".specify/exec-quant/records/20261029T095734276905Z-ff850903.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261029T172918Z-076a-plan",
+      "collected_at": "2026-10-29T09:57:34Z"
+    },
+    {
+      "entry_id": "record:20261029T100933802398Z-ea7a85a4.json",
+      "file": ".specify/exec-quant/records/20261029T100933802398Z-ea7a85a4.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261029T172918Z-076a-tasks",
+      "collected_at": "2026-10-29T10:09:33Z"
+    },
+    {
+      "entry_id": "record:20261029T101833503982Z-4c4c2b13.json",
+      "file": ".specify/exec-quant/records/20261029T101833503982Z-4c4c2b13.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261029T172918Z-076a-chk",
+      "collected_at": "2026-10-29T10:18:33Z"
+    },
+    {
+      "entry_id": "record:20261029T122416974268Z-c860beae.json",
+      "file": ".specify/exec-quant/records/20261029T122416974268Z-c860beae.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261029T172918Z-076a-impl",
+      "collected_at": "2026-10-29T12:24:16Z"
+    },
+    {
+      "entry_id": "record:20261029T130058076686Z-c61c0bd1.json",
+      "file": ".specify/exec-quant/records/20261029T130058076686Z-c61c0bd1.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261029T172918Z-076a-rev",
+      "collected_at": "2026-10-29T13:00:58Z"
+    },
+    {
+      "entry_id": "record:20261029T171000858951Z-ad4a4625.json",
+      "file": ".specify/exec-quant/records/20261029T171000858951Z-ad4a4625.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261030T010236Z-077a",
+      "collected_at": "2026-10-29T17:10:00Z"
+    },
+    {
+      "entry_id": "record:20261029T171908361077Z-cc3b82c2.json",
+      "file": ".specify/exec-quant/records/20261029T171908361077Z-cc3b82c2.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261030T010236Z-077a-clar",
+      "collected_at": "2026-10-29T17:19:08Z"
+    },
+    {
+      "entry_id": "record:20261029T173208404124Z-4ca01b03.json",
+      "file": ".specify/exec-quant/records/20261029T173208404124Z-4ca01b03.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T010236Z-077a-plan",
+      "collected_at": "2026-10-29T17:32:08Z"
+    },
+    {
+      "entry_id": "record:20261029T174143320900Z-8af20635.json",
+      "file": ".specify/exec-quant/records/20261029T174143320900Z-8af20635.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T010236Z-077a",
+      "collected_at": "2026-10-29T17:41:43Z"
+    },
+    {
+      "entry_id": "record:20261029T175253931395Z-6ece5de4.json",
+      "file": ".specify/exec-quant/records/20261029T175253931395Z-6ece5de4.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261030T010236Z-077a-chk",
+      "collected_at": "2026-10-29T17:52:53Z"
+    },
+    {
+      "entry_id": "record:20261029T195020625181Z-26783fdb.json",
+      "file": ".specify/exec-quant/records/20261029T195020625181Z-26783fdb.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T010236Z-077a-impl",
+      "collected_at": "2026-10-29T19:50:20Z"
+    },
+    {
+      "entry_id": "record:20261029T195901489264Z-5de135a7.json",
+      "file": ".specify/exec-quant/records/20261029T195901489264Z-5de135a7.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T010236Z-077a-review",
+      "collected_at": "2026-10-29T19:59:01Z"
+    },
+    {
+      "entry_id": "record:20261030T035021928701Z-804b4a45.json",
+      "file": ".specify/exec-quant/records/20261030T035021928701Z-804b4a45.json",
+      "unit_id": "/speckit.instructions",
+      "run_id": "20261030T115000Z-instructions-size",
+      "collected_at": "2026-10-30T03:50:21Z"
+    },
+    {
+      "entry_id": "record:20261030T052311722923Z-d42e98fc.json",
+      "file": ".specify/exec-quant/records/20261030T052311722923Z-d42e98fc.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "20261030T052500Z-requirements-078",
+      "collected_at": "2026-10-30T05:23:11Z"
+    },
+    {
+      "entry_id": "record:20261030T053840605060Z-52951296.json",
+      "file": ".specify/exec-quant/records/20261030T053840605060Z-52951296.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "20261030T053800Z-clarify-078",
+      "collected_at": "2026-10-30T05:38:40Z"
+    },
+    {
+      "entry_id": "record:20261030T055325145072Z-b2d1fedf.json",
+      "file": ".specify/exec-quant/records/20261030T055325145072Z-b2d1fedf.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "20261030T055314Z-plan-078",
+      "collected_at": "2026-10-30T05:53:25Z"
+    },
+    {
+      "entry_id": "record:20261030T060504271190Z-8889e035.json",
+      "file": ".specify/exec-quant/records/20261030T060504271190Z-8889e035.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T06:05:04Z"
+    },
+    {
+      "entry_id": "record:20261030T060835933294Z-4dd2a5a2.json",
+      "file": ".specify/exec-quant/records/20261030T060835933294Z-4dd2a5a2.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T06:08:35Z"
+    },
+    {
+      "entry_id": "record:20261030T061858460953Z-5f504997.json",
+      "file": ".specify/exec-quant/records/20261030T061858460953Z-5f504997.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T06:18:58Z"
+    },
+    {
+      "entry_id": "record:20261030T062335871067Z-1c92b1ba.json",
+      "file": ".specify/exec-quant/records/20261030T062335871067Z-1c92b1ba.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T06:23:35Z"
+    },
+    {
+      "entry_id": "record:20261030T063131112255Z-fa6e66f8.json",
+      "file": ".specify/exec-quant/records/20261030T063131112255Z-fa6e66f8.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T06:31:31Z"
+    },
+    {
+      "entry_id": "record:20261030T063727051586Z-3e9d000e.json",
+      "file": ".specify/exec-quant/records/20261030T063727051586Z-3e9d000e.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T054502Z-078a-tfix",
+      "collected_at": "2026-10-30T06:37:27Z"
+    },
+    {
+      "entry_id": "record:20261030T064624017179Z-ba2f67bf.json",
+      "file": ".specify/exec-quant/records/20261030T064624017179Z-ba2f67bf.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T054502Z-078a-a2",
+      "collected_at": "2026-10-30T06:46:23Z"
+    },
+    {
+      "entry_id": "record:20261030T073452069687Z-0de51516.json",
+      "file": ".specify/exec-quant/records/20261030T073452069687Z-0de51516.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T1534Z-078-planfix2",
+      "collected_at": "2026-10-30T07:34:52Z"
+    },
+    {
+      "entry_id": "record:20261030T073831819544Z-062e1e2b.json",
+      "file": ".specify/exec-quant/records/20261030T073831819544Z-062e1e2b.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T1540Z-078-tasksfix2",
+      "collected_at": "2026-10-30T07:38:31Z"
+    },
+    {
+      "entry_id": "record:20261030T074801845105Z-7758ca84.json",
+      "file": ".specify/exec-quant/records/20261030T074801845105Z-7758ca84.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T054502Z-078a-a3",
+      "collected_at": "2026-10-30T07:48:01Z"
+    },
+    {
+      "entry_id": "record:20261030T083918790503Z-f8939806.json",
+      "file": ".specify/exec-quant/records/20261030T083918790503Z-f8939806.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T08:39:18Z"
+    },
+    {
+      "entry_id": "record:20261030T084034228947Z-fc4baf15.json",
+      "file": ".specify/exec-quant/records/20261030T084034228947Z-fc4baf15.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T08:40:34Z"
+    },
+    {
+      "entry_id": "record:20261030T084803562470Z-3225b4bb.json",
+      "file": ".specify/exec-quant/records/20261030T084803562470Z-3225b4bb.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T054502Z-078a",
+      "collected_at": "2026-10-30T08:48:03Z"
+    },
+    {
+      "entry_id": "record:20261030T085107907633Z-a7bab550.json",
+      "file": ".specify/exec-quant/records/20261030T085107907633Z-a7bab550.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T08:51:07Z"
+    },
+    {
+      "entry_id": "record:20261030T085950940814Z-a77280ff.json",
+      "file": ".specify/exec-quant/records/20261030T085950940814Z-a77280ff.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T085940Z-078a-repair",
+      "collected_at": "2026-10-30T08:59:50Z"
+    },
+    {
+      "entry_id": "record:20261030T092645260580Z-5971aa00.json",
+      "file": ".specify/exec-quant/records/20261030T092645260580Z-5971aa00.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T09:26:45Z"
+    },
+    {
+      "entry_id": "record:20261030T094938860069Z-de43de63.json",
+      "file": ".specify/exec-quant/records/20261030T094938860069Z-de43de63.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T09:49:38Z"
+    },
+    {
+      "entry_id": "record:20261030T095702898652Z-99db466a.json",
+      "file": ".specify/exec-quant/records/20261030T095702898652Z-99db466a.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T09:57:02Z"
+    },
+    {
+      "entry_id": "record:20261030T100546827906Z-7a74a649.json",
+      "file": ".specify/exec-quant/records/20261030T100546827906Z-7a74a649.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "20261030T100600Z-requirements-079",
+      "collected_at": "2026-10-30T10:05:46Z"
+    },
+    {
+      "entry_id": "record:20261030T100808443372Z-d2dde88a.json",
+      "file": ".specify/exec-quant/records/20261030T100808443372Z-d2dde88a.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T10:08:08Z"
+    },
+    {
+      "entry_id": "record:20261030T102951042752Z-d9a89927.json",
+      "file": ".specify/exec-quant/records/20261030T102951042752Z-d9a89927.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T10:29:51Z"
+    },
+    {
+      "entry_id": "record:20261030T103949897816Z-97279141.json",
+      "file": ".specify/exec-quant/records/20261030T103949897816Z-97279141.json",
+      "unit_id": "/speckit.clarify",
+      "run_id": "20261030T104000Z-clarify-079",
+      "collected_at": "2026-10-30T10:39:49Z"
+    },
+    {
+      "entry_id": "record:20261030T110757342445Z-3d9b780b.json",
+      "file": ".specify/exec-quant/records/20261030T110757342445Z-3d9b780b.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T110000Z-079a",
+      "collected_at": "2026-10-30T11:07:57Z"
+    },
+    {
+      "entry_id": "record:20261030T111544745653Z-e496746e.json",
+      "file": ".specify/exec-quant/records/20261030T111544745653Z-e496746e.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T110000Z-079a",
+      "collected_at": "2026-10-30T11:15:44Z"
+    },
+    {
+      "entry_id": "record:20261030T112113750651Z-d789a884.json",
+      "file": ".specify/exec-quant/records/20261030T112113750651Z-d789a884.json",
+      "unit_id": "/speckit.checklist",
+      "run_id": "r20261030T110000Z-079a",
+      "collected_at": "2026-10-30T11:21:13Z"
+    },
+    {
+      "entry_id": "record:20261030T113211402294Z-dd8f04d5.json",
+      "file": ".specify/exec-quant/records/20261030T113211402294Z-dd8f04d5.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T110000Z-079a",
+      "collected_at": "2026-10-30T11:32:11Z"
+    },
+    {
+      "entry_id": "record:20261030T114145304481Z-33e9cc80.json",
+      "file": ".specify/exec-quant/records/20261030T114145304481Z-33e9cc80.json",
+      "unit_id": "/speckit.requirements",
+      "run_id": "r20261030T110000Z-079a",
+      "collected_at": "2026-10-30T11:41:45Z"
+    },
+    {
+      "entry_id": "record:20261030T114724319702Z-8dd22f72.json",
+      "file": ".specify/exec-quant/records/20261030T114724319702Z-8dd22f72.json",
+      "unit_id": "/speckit.plan",
+      "run_id": "r20261030T110000Z-079a-planfix1",
+      "collected_at": "2026-10-30T11:47:24Z"
+    },
+    {
+      "entry_id": "record:20261030T115532855279Z-ab4e1a98.json",
+      "file": ".specify/exec-quant/records/20261030T115532855279Z-ab4e1a98.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T110000Z-079a-tasksfix1",
+      "collected_at": "2026-10-30T11:55:32Z"
+    },
+    {
+      "entry_id": "record:20261030T120737135526Z-b569ae69.json",
+      "file": ".specify/exec-quant/records/20261030T120737135526Z-b569ae69.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T12:07:37Z"
+    },
+    {
+      "entry_id": "record:20261030T120737432776Z-e3e5ade0.json",
+      "file": ".specify/exec-quant/records/20261030T120737432776Z-e3e5ade0.json",
+      "unit_id": "skill:review-sdd-process",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T12:07:37Z"
+    },
+    {
+      "entry_id": "record:20261030T120737722224Z-758be936.json",
+      "file": ".specify/exec-quant/records/20261030T120737722224Z-758be936.json",
+      "unit_id": "skill:code-review",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T12:07:37Z"
+    },
+    {
+      "entry_id": "record:20261030T122430876731Z-3302071f.json",
+      "file": ".specify/exec-quant/records/20261030T122430876731Z-3302071f.json",
+      "unit_id": "skill:closure-repair",
+      "run_id": "r20261030t081645z-078a",
+      "collected_at": "2026-10-30T12:24:30Z"
+    },
+    {
+      "entry_id": "record:20261030T123430359262Z-177ba799.json",
+      "file": ".specify/exec-quant/records/20261030T123430359262Z-177ba799.json",
+      "unit_id": "skill:sdd-loop-driver",
+      "run_id": "r20261030T081645Z-078a",
+      "collected_at": "2026-10-30T12:34:30Z"
+    },
+    {
+      "entry_id": "record:20261030T130921914315Z-79aeefc6.json",
+      "file": ".specify/exec-quant/records/20261030T130921914315Z-79aeefc6.json",
+      "unit_id": "/speckit.tasks",
+      "run_id": "r20261030T110000Z-079a-tasksfix2",
+      "collected_at": "2026-10-30T13:09:21Z"
+    },
+    {
+      "entry_id": "record:20261030T152242405893Z-fdea7fd2.json",
+      "file": ".specify/exec-quant/records/20261030T152242405893Z-fdea7fd2.json",
+      "unit_id": "/speckit.analyze",
+      "run_id": "r20261030T110000Z-079a-analyze-r3",
+      "collected_at": "2026-10-30T15:22:42Z"
+    },
+    {
+      "entry_id": "record:20261030T161756289711Z-4398a221.json",
+      "file": ".specify/exec-quant/records/20261030T161756289711Z-4398a221.json",
+      "unit_id": "/speckit.implement",
+      "run_id": "r20261030T110000Z-079a",
+      "collected_at": "2026-10-30T16:17:56Z"
+    },
+    {
+      "entry_id": "record:20261030T162804250916Z-498a046f.json",
+      "file": ".specify/exec-quant/records/20261030T162804250916Z-498a046f.json",
+      "unit_id": "/speckit.review",
+      "run_id": "r20261030T110000Z-079a-review",
+      "collected_at": "2026-10-30T16:28:04Z"
+    }
+  ]
+}
