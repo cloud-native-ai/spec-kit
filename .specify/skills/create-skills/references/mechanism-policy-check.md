@@ -24,5 +24,5 @@ owner and it adds no rule.
   parameter the caller or the environment supplies, and when it is absent ask (§ Consumption
   Contract of the owner), never inherit the value already in the text.
 - Mechanism left in the run-environment side: move the rule, step order or branch into the skill
-  assets — the body, `references/` or `scripts/` — and leave the run-environment note carrying
+  assets — the body, `references/` or `.specify/scripts/` — and leave the run-environment note carrying
   only which input this run uses.

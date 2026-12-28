@@ -19,7 +19,7 @@ Before executing workflows that require agent-specific file operations, identify
 
 ## Step 2: Per-Agent File Operation Guidance
 
-All supported agents share the same project layout: canonical instructions in `.specify/instructions.md` (aliases per `shared/workflow/symlink-model.md`), commands in the per-key command directory, and rendered agents (where supported) in `.qoder/agents/`. Guidance below covers only tool-specific operating notes.
+All supported agents share the same project layout: canonical instructions in `.specify/instructions.md` (aliases per `.specify/shared/workflow/symlink-model.md`), commands in the per-key command directory, and rendered agents (where supported) in `.qoder/agents/`. Guidance below covers only tool-specific operating notes.
 
 ### Codex CLI (`codex`)
 

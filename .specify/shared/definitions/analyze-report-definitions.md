@@ -1,6 +1,6 @@
 # Analyze Report Persistence Definitions(分析报告持久化定义·真源)
 
-> **Single source of truth(单一真源)**: 本文件是 analyze 报告/ledger/digest 持久化契约的唯一 owner(所有者)，框架源在 `shared/definitions/analyze-report-definitions.md`，安装为 `.specify/shared/definitions/analyze-report-definitions.md`（镜像投影，永不手改，经 `scripts/python/sync-mirrors.py` 生成）。任何其他表面 MUST 以「路径（+ 节锚）」引用本文件，MUST NOT 复述其规则表、封闭词表或字段枚举。
+> **Single source of truth(单一真源)**: 本文件是 analyze 报告/ledger/digest 持久化契约的唯一 owner(所有者)，框架源在 `.specify/shared/definitions/analyze-report-definitions.md`，安装为 `.specify/shared/definitions/analyze-report-definitions.md`（镜像投影，永不手改，经 `.specify/scripts/python/sync-mirrors.py` 生成）。任何其他表面 MUST 以「路径（+ 节锚）」引用本文件，MUST NOT 复述其规则表、封闭词表或字段枚举。
 
 ## Owner Declaration(所有者声明)
 
@@ -33,11 +33,11 @@
 
 | 主题 | 所有者（owner） |
 |------|-----------------|
-| analyze 检测 passes / severity 推导 / 验证波 / 报告版式 | `skills/internal/analyze-artifacts/SKILL.md` 与 `skills/internal/analyze-artifacts/references/validation-and-report.md` |
-| driver 并发波 / 确定性归并 / 测试预算 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` 与 `skills/external/sdd-loop-driver/references/efficiency-model.md` |
-| 脚本接口契约（CLI 接口面） | `shared/definitions/script-interface-definitions.md` |
-| 新目录种类登记（directory governance） | `shared/guidelines/directory-governance.md` |
-| 验证词汇 / 门条件 / 闭环判据 | `shared/workflow/acceptance-hardening.md` |
+| analyze 检测 passes / severity 推导 / 验证波 / 报告版式 | `.specify/skills/internal/analyze-artifacts/SKILL.md` 与 `.specify/skills/internal/analyze-artifacts/references/validation-and-report.md` |
+| driver 并发波 / 确定性归并 / 测试预算 | `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` 与 `.specify/skills/sdd-loop-driver/references/efficiency-model.md` |
+| 脚本接口契约（CLI 接口面） | `.specify/shared/definitions/script-interface-definitions.md` |
+| 新目录种类登记（directory governance） | `.specify/shared/guidelines/directory-governance.md` |
+| 验证词汇 / 门条件 / 闭环判据 | `.specify/shared/workflow/acceptance-hardening.md` |
 
 ---
 
@@ -80,7 +80,7 @@
 
 - validation wave 的只读证明（分析仓库 `git status --porcelain` 未变化）MUST 先于持久化写盘（before persistence writes）执行；持久化落盘（report/ledger/digest/round record）MUST 发生在只读证明通过之后。
 - 证明 MUST NOT exclude declared paths（MUST NOT 以排除声明路径的方式保留“工作树干净”），MUST NOT weaken（不得削弱）只读保证。
-- 既有 validation wave 方法正文归 `skills/internal/analyze-artifacts/references/validation-and-report.md`，本页不复述。
+- 既有 validation wave 方法正文归 `.specify/skills/internal/analyze-artifacts/references/validation-and-report.md`，本页不复述。
 
 ---
 
@@ -132,8 +132,8 @@
   - `reused_domains`：条目形如 `{"path": "<仓库相对路径>", "sha256": "<文件字节 SHA-256 小写 hex>"}` 的列表；
   - `carried`：逐 `status: "carried"` finding 的 `{"id", "disposition", "reason"}` 列表（与 ledger 的 carried 行一一对应，`reason` 与 ledger 行一致）。
 - **条件字段**: 当存在 `disposition: "fixed"` 的 ledger 行时，`round.json` MUST 同时携带 `digest_provenance`（每个 fixed ID 的标记，封闭集 `supplied` / `carried-authoritative` / `carried-unverified`）与 `digest_authority`（每个 fixed ID 映射权威轮整数或 `null`）；缺失或与预期不符判 `digest-provenance-missing` / `digest-authority-missing` / `digest-authority-mismatch`。
-- **增量复检与永久保留**: 增量复检轮 MUST 把 `touched_loci`、`reused_domains` 与逐 carried finding 的 `disposition` / `reason` 持久化到该轮 `round.json`（MUST NOT 只写在对话里）；每轮记录永久（permanent）按路径/轮次可检索；新一轮 MUST NOT 销毁、覆盖或修改上一轮目录，无自动清理（无自动清理上限）。增量复检方法归 `skills/internal/analyze-artifacts/SKILL.md` § Incremental re-check protocol；规则正文归本页。
-- **检查器指针**: 确定性判定由 `scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）按 `--spec-dir <spec-dir> [--round <NN>] [--repo <repo-root>] [--json]` 只读给出；本页拥有规则语义，脚本行为事实 owner 为代码。
+- **增量复检与永久保留**: 增量复检轮 MUST 把 `touched_loci`、`reused_domains` 与逐 carried finding 的 `disposition` / `reason` 持久化到该轮 `round.json`（MUST NOT 只写在对话里）；每轮记录永久（permanent）按路径/轮次可检索；新一轮 MUST NOT 销毁、覆盖或修改上一轮目录，无自动清理（无自动清理上限）。增量复检方法归 `.specify/skills/internal/analyze-artifacts/SKILL.md` § Incremental re-check protocol；规则正文归本页。
+- **检查器指针**: 确定性判定由 `.specify/scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）按 `--spec-dir <spec-dir> [--round <NN>] [--repo <repo-root>] [--json]` 只读给出；本页拥有规则语义，脚本行为事实 owner 为代码。
 
 ## 12. After-Text Digest and Verification Verdicts(修复后核对摘要与核对判决)
 
@@ -148,4 +148,4 @@
   - **全部条件成立** → `match`：文件存在、行号在范围内、当前行文本（去行终止符）与 `after_text` 逐字相等且 `sha256` 等于 `sha256(after_text)`。
 - **关闭证据**: 只有 `match` 构成关闭证据（closure evidence）；`stale` / `missing-digest` / `invalid` 均 MUST NOT 计为 fixed、MUST NOT 计入 Resolved、MUST NOT 关闭门禁；判决 MUST 由程序退出码 / 结构化输出给出（MUST NOT 由模型主观判定）。
 - **权威轮与携带条目核对**: 存在权威轮时，携带条目 MUST 与权威轮条目逐字一致（`carried-authoritative`）并对其核对；不一致且不构成 § 10 re-anchor 判 `invalid`；re-anchor 转换（本轮新提交的结构有效条目核对为 `match`）取代旧权威轮并恢复 Resolved；无权威轮时携带条目按 § 10 标记 `unverified`（条目标记不是 verdict），本轮补交新的结构有效且 `match` 的条目成为首个权威轮。
-- **检查器指针**: 确定性核对由 `scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）只读执行；规则语义归本页拥有，脚本行为事实 owner 为代码。
+- **检查器指针**: 确定性核对由 `.specify/scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）只读执行；规则语义归本页拥有，脚本行为事实 owner 为代码。

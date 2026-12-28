@@ -1,6 +1,6 @@
 # Pre-Action Structure Review — Owner Definitions（行动前结构审视）
 
-**Single meaning owner**: this document is the one owner of the pre-action structure review concept. No other document defines these meanings. Every machine-read token, domain, order, margin, ceiling and field set is owned by `shared/declarations/facts/pre-action-structure-review.yaml` and referenced here by pointer only; this page never copies their members.
+**Single meaning owner**: this document is the one owner of the pre-action structure review concept. No other document defines these meanings. Every machine-read token, domain, order, margin, ceiling and field set is owned by `.specify/shared/declarations/facts/pre-action-structure-review.yaml` and referenced here by pointer only; this page never copies their members.
 
 ## Ownership
 
@@ -15,7 +15,7 @@ This document owns, once and only here:
 - **the degradation rules** — explicit degradation with a declared reason, never a guessed class or split;
 - **the boundaries** with the integration owners named by path in "Boundaries" below.
 
-No other document defines these meanings. The machine-read value domains live only in `shared/declarations/facts/pre-action-structure-review.yaml`.
+No other document defines these meanings. The machine-read value domains live only in `.specify/shared/declarations/facts/pre-action-structure-review.yaml`.
 
 ## Concept and purpose
 
@@ -25,14 +25,14 @@ Its purpose is to make the size-and-shape decision of a request explicit and jud
 
 ## The gate and its one-shot rule
 
-The gate is the existing pre-action assessment owned by `shared/definitions/subagent-definitions.md` § The Concurrency Obligation (`Pre-action assessment` paragraph): same trigger, same run identity, same reading record. The structure review does not start a second gate; it is the structure face of that one assessment and runs before the first state-changing action or dispatch of every request, with no exemption for any request class and with the same treatment for automated surfaces as for human requests. Evidence reads made to classify the request are inside the gate and are not real actions.
+The gate is the existing pre-action assessment owned by `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation (`Pre-action assessment` paragraph): same trigger, same run identity, same reading record. The structure review does not start a second gate; it is the structure face of that one assessment and runs before the first state-changing action or dispatch of every request, with no exemption for any request class and with the same treatment for automated surfaces as for human requests. Evidence reads made to classify the request are inside the gate and are not real actions.
 
 Inside the one assessment:
 
 1. the existing carrier capability probe is read first as in-gate evidence (pointer: `concurrency-check.py capability`); it supplies the no legal carrier signal and is not a real action;
 2. the structure face assigns exactly one structure class and its evidence line (see "Classification");
 3. candidate units are admitted or refused under the degree bound (see "Degree bound"), producing the explicit unit graph when a split is admitted;
-4. the existing concurrency conditions then judge that admitted unit set (pointer: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation and the five concurrency facts named in "Boundaries").
+4. the existing concurrency conditions then judge that admitted unit set (pointer: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation and the five concurrency facts named in "Boundaries").
 
 One request yields one shape and one reading record. Internal skill delegation reuses the caller's assessment through the existing delegation-reuse carrier and writes no second record.
 
@@ -52,9 +52,9 @@ Every assessment records exactly one class and one `class_evidence` line. A non-
 
 ### trivial
 
-**Criterion**: the request is not non-decomposable and its size hits the trivial tier of the scale tier source pointed at by `shared/guidelines/task-complexity-rubric.md`. Every candidate split is refused before the two-or-more test, with the declared anti-fragmentation refusal reason and the rubric's trivial-tier criterion line as its evidence.
+**Criterion**: the request is not non-decomposable and its size hits the trivial tier of the scale tier source pointed at by `.specify/shared/guidelines/task-complexity-rubric.md`. Every candidate split is refused before the two-or-more test, with the declared anti-fragmentation refusal reason and the rubric's trivial-tier criterion line as its evidence.
 
-**Required evidence**: a non-blank `class_evidence` line naming the trivial tier criterion; one declared refusal reason plus its deciding evidence for every refused candidate; and exactly one admitted unit recorded with the existing factual serial code for a unit set of size zero or one (owner: `shared/declarations/facts/serial-reason.yaml`).
+**Required evidence**: a non-blank `class_evidence` line naming the trivial tier criterion; one declared refusal reason plus its deciding evidence for every refused candidate; and exactly one admitted unit recorded with the existing factual serial code for a unit set of size zero or one (owner: `.specify/shared/declarations/facts/serial-reason.yaml`).
 
 ### decomposable
 
@@ -66,7 +66,7 @@ Every assessment records exactly one class and one `class_evidence` line. A non-
 
 **Criterion**: the conservative fallback for every request that is not non-decomposable, not trivial, and not admitted with two or more units. A request whose classification cannot be determined falls back here with the determining reason recorded; it never falls back to a defaulted split.
 
-**Required evidence**: a non-blank `class_evidence` line recording why the request remains a single unit (including the recorded reason for an unjudgeable classification), and exactly one admitted unit recorded with the existing factual serial code for a unit set of size zero or one (owner: `shared/declarations/facts/serial-reason.yaml`).
+**Required evidence**: a non-blank `class_evidence` line recording why the request remains a single unit (including the recorded reason for an unjudgeable classification), and exactly one admitted unit recorded with the existing factual serial code for a unit set of size zero or one (owner: `.specify/shared/declarations/facts/serial-reason.yaml`).
 
 ## Execution graph
 
@@ -75,7 +75,7 @@ When a split is admitted, the assessment produces an explicit superagent↔subag
 - **Declared unit fields**: every unit carries the eight declared unit fields; membership and declaration order are owned by `digest.unit_fields` in the facts entry and are not repeated here. A unit missing a declared field is not admitted; a unit carrying any other field is rejected.
 - **Declared order is merge order**: the order of the block `units` list is the declaration order, the merge order and an input of the graph digest; replaying the same declaration yields the same order and the same digest.
 - **Join rule**: each declared dependency edge has one join point; a consuming step waits for all of its predecessors to settle before it continues.
-- **Merge rule**: deterministic concatenation of the unit results in declared order. Dispatch, join, merge, retry and failure rules are owned by `shared/definitions/subagent-definitions.md` § The Concurrency Obligation and the five concurrency facts named in "Boundaries"; this document adds none.
+- **Merge rule**: deterministic concatenation of the unit results in declared order. Dispatch, join, merge, retry and failure rules are owned by `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation and the five concurrency facts named in "Boundaries"; this document adds none.
 - **Well-formedness invariants** (judged by the read-only judgement): (i) `unit_id` is unique inside the run; (ii) every `depends_on` id resolves to an earlier declaration position, so the graph is acyclic; (iii) an edge exists if and only if the dependent unit's declared `inputs` intersect the predecessor's declared `output_paths` — an undeclared consumption and a declared edge without consumption are both defects.
 - **Graph digest**: the graph identity is computed over the block `units` in declaration order from the declared unit fields, using the algorithm, canonicalization identifier and field order owned by `digest` in the facts entry. The canonical form serializes each unit as sorted compact JSON over the declared fields, joins the unit serializations with a single newline and hashes the UTF-8 bytes to lowercase hex. The judgement always renders the recorded digest, the recomputed digest and their match; a mismatch is a documented check failure. Recomputation reads only block fields and depends on no environment.
 
@@ -85,7 +85,7 @@ A candidate unit is admitted only when it passes the granularity floor and is wo
 
 - **Granularity floor**: a candidate is admitted only if it is independently verifiable — it carries its own acceptance evidence and a verifier distinct from its executor. A candidate that fails this test is merged back into its parent unit, and the refusal is recorded with one declared refusal reason from `refusal_reasons` in the facts entry plus the deciding evidence. The refusal reason set is closed and grows only by revising the facts entry; a refusal missing its reason or its evidence is an incomplete reading.
 - **Coordination-cost test**: a split is admitted only when the expected independent execution beats the merged single-unit path by at least the declared margin on one axis named in the declared axis domain, or when a declared separation obligation token requires separated execution with its declared evidence form. The axis domain, margin, unit, and obligation tokens with their evidence forms are owned by `coordination_cost` in the facts entry; this document repeats none of them. The declared margin must be a positive number; a rationale row names either an axis with a non-empty comparison basis and a numeric margin whose absolute difference from the declared margin is less than `1e-9`, or a declared separation obligation token with non-empty evidence. A missing or invalid rationale row, or a missing rationale row for an admitted unit in a non-degraded reading, is an incomplete reading.
-- **Unit-count ceiling**: `unit_count_ceiling` in the facts entry is the declared integer ceiling of admitted units and is at least two. It is an independent declared value: it is never derived from `shared/declarations/facts/concurrency-slot-and-reserve.yaml` or from any runtime slot bound, and it never widens a runtime dispatch bound (at dispatch the smaller bound applies). When the ceiling binds, the proposal admits the first declared candidates in declaration order up to the ceiling and refuses the rest with the declared ceiling refusal reason and its evidence, merging them; the judgement reports a documented check failure when an admitted reading exceeds the declared ceiling. The declared ceiling is read at judgement time and is never frozen into source.
+- **Unit-count ceiling**: `unit_count_ceiling` in the facts entry is the declared integer ceiling of admitted units and is at least two. It is an independent declared value: it is never derived from `.specify/shared/declarations/facts/concurrency-slot-and-reserve.yaml` or from any runtime slot bound, and it never widens a runtime dispatch bound (at dispatch the smaller bound applies). When the ceiling binds, the proposal admits the first declared candidates in declaration order up to the ceiling and refuses the rest with the declared ceiling refusal reason and its evidence, merging them; the judgement reports a documented check failure when an admitted reading exceeds the declared ceiling. The declared ceiling is read at judgement time and is never frozen into source.
 
 ## Non-decomposable mapping
 
@@ -93,13 +93,13 @@ A request carrying a non-decomposable signal proceeds serially as exactly one un
 
 **Total shape precedence**: the four non-decomposable shapes are considered in the key order of `shape_serial_codes` in the facts entry; the first shape whose condition holds decides the mapped code row, and the deciding shape key is written to `deciding_shape`. In priority order the shapes are: a single writer (intersecting file-level write paths); a fixed combination order; atomic acceptance (the change can only be accepted as one whole unit); and no legal carrier (decided by the carrier capability probe condition, with exactly one mapped code recorded per reading).
 
-The mapped serial codes are existing members of the closed vocabulary `shared/declarations/facts/serial-reason.yaml`; this feature extends no vocabulary and coins no code. Each recorded serial reason carries the declared evidence form of its code in that vocabulary (a bare placeholder is never evidence). The capability probe decides which code applies for the no legal carrier shape. A budget reserve condition remains a dispatch budget condition and is never a structural shape.
+The mapped serial codes are existing members of the closed vocabulary `.specify/shared/declarations/facts/serial-reason.yaml`; this feature extends no vocabulary and coins no code. Each recorded serial reason carries the declared evidence form of its code in that vocabulary (a bare placeholder is never evidence). The capability probe decides which code applies for the no legal carrier shape. A budget reserve condition remains a dispatch budget condition and is never a structural shape.
 
 The judgement performs its shape check only as a member comparison of the recorded `effective_reason` against the declared code row of the recorded `deciding_shape`; it never re-derives or recomputes the serial code.
 
 ## Recording obligations
 
-The assessment records its outcome inside the same existing concurrency reading record — the record handed to `concurrency-check.py reading --record` under the existing per-entry naming convention; the record schema and the existing reading judgement stay owned by `shared/declarations/facts/effective-concurrency.yaml` and `scripts/python/concurrency-check.py`. No second record, store, index, cache or log is created.
+The assessment records its outcome inside the same existing concurrency reading record — the record handed to `concurrency-check.py reading --record` under the existing per-entry naming convention; the record schema and the existing reading judgement stay owned by `.specify/shared/declarations/facts/effective-concurrency.yaml` and `.specify/scripts/python/concurrency-check.py`. No second record, store, index, cache or log is created.
 
 **Structure block**: the outcome lives in the block at the dotted location owned by `structure_block.location` in the facts entry (the `evidence.structure` block of that record). The block field set is closed and owned by `structure_block.fields`; the required fields and the conditional presence of `deciding_shape`, `supersession` and `degradation_reason` follow that entry. A field outside the declared set is rejected as an input error naming the offending field; a missing required block field is an input error; the block is never extended with undeclared fields.
 
@@ -113,7 +113,7 @@ The assessment records its outcome inside the same existing concurrency reading 
 
 ## Degradation
 
-Degradation is explicit and fail-closed. When the facts entry or a required input is missing, unreadable, structurally incomplete, or carries an out-of-domain value, the assessment records the degradation class literal — read by pointer from `shared/declarations/facts/effective-concurrency.yaml` (`not_evaluated_literal`) — together with one declared degradation reason from `degradation_reasons` in the facts entry, and continues as exactly one serial unit with the existing factual serial code for a unit set of size zero or one. It never records a guessed class or a guessed split.
+Degradation is explicit and fail-closed. When the facts entry or a required input is missing, unreadable, structurally incomplete, or carries an out-of-domain value, the assessment records the degradation class literal — read by pointer from `.specify/shared/declarations/facts/effective-concurrency.yaml` (`not_evaluated_literal`) — together with one declared degradation reason from `degradation_reasons` in the facts entry, and continues as exactly one serial unit with the existing factual serial code for a unit set of size zero or one. It never records a guessed class or a guessed split.
 
 A degraded reading is a recorded reading: the judgement renders it faithfully and passes (exit 0), with no `class_evidence` required and an empty degree rationale allowed, and its shape constraint is exactly one unit. Degradation reason tokens and their fixed positions are owned by `degradation_reasons` in the facts entry; the fail-closed fallback group for an unreadable facts entry is an engine protocol constant only.
 
@@ -123,10 +123,10 @@ When the recorded structure block is missing or unreadable, carries a field outs
 
 This document defines meanings only; it integrates with the following owners by pointer and never restates their rules:
 
-- `shared/definitions/subagent-definitions.md` — the concurrency obligation, the Pre-action assessment paragraph, the three execution modes, and dispatch/join/merge/failure rules; the structure review is the structure face of that same one-shot assessment, and this integration owner is not edited here.
-- `shared/declarations/facts/concurrency-class.yaml`, `shared/declarations/facts/serial-reason.yaml`, `shared/declarations/facts/effective-concurrency.yaml`, `shared/declarations/facts/concurrency-slot-and-reserve.yaml`, `shared/declarations/facts/concurrency-contract.yaml` — the concurrency class table, the serial-reason vocabulary, the reading schema and literal, the slot and reserve bounds and the concurrency contract; this feature adds no code, no metric and no bound to them.
-- `shared/guidelines/task-complexity-rubric.md` — the size tier source cited by the classification criteria; its tier names, signals and thresholds are not repeated here.
-- `shared/guidelines/confirmation-gates.md` — the gate criteria and destructive list stay owned there: the structure review adds no gate, exemption or criterion and never widens the destructive list; a refusal there stops only the affected unit, never the whole assessment.
-- `shared/definitions/flow-class-definitions.md` — the flow-class axis is a different axis and stays untouched.
+- `.specify/shared/definitions/subagent-definitions.md` — the concurrency obligation, the Pre-action assessment paragraph, the three execution modes, and dispatch/join/merge/failure rules; the structure review is the structure face of that same one-shot assessment, and this integration owner is not edited here.
+- `.specify/shared/declarations/facts/concurrency-class.yaml`, `.specify/shared/declarations/facts/serial-reason.yaml`, `.specify/shared/declarations/facts/effective-concurrency.yaml`, `.specify/shared/declarations/facts/concurrency-slot-and-reserve.yaml`, `.specify/shared/declarations/facts/concurrency-contract.yaml` — the concurrency class table, the serial-reason vocabulary, the reading schema and literal, the slot and reserve bounds and the concurrency contract; this feature adds no code, no metric and no bound to them.
+- `.specify/shared/guidelines/task-complexity-rubric.md` — the size tier source cited by the classification criteria; its tier names, signals and thresholds are not repeated here.
+- `.specify/shared/guidelines/confirmation-gates.md` — the gate criteria and destructive list stay owned there: the structure review adds no gate, exemption or criterion and never widens the destructive list; a refusal there stops only the affected unit, never the whole assessment.
+- `.specify/shared/definitions/flow-class-definitions.md` — the flow-class axis is a different axis and stays untouched.
 
-**Out of scope**: no second assessment, trigger, record, store, index, cache, log, metric or gate; no dispatch mechanism, scheduler, queue or transport; no extension of the serial-reason vocabulary; no persistence of structure history or dashboards; no new resident instruction section. The machine-read domains remain the single facts entry `shared/declarations/facts/pre-action-structure-review.yaml`, and every framework source here is projected to its runtime mirror by the existing mirror generator rather than hand-edited.
+**Out of scope**: no second assessment, trigger, record, store, index, cache, log, metric or gate; no dispatch mechanism, scheduler, queue or transport; no extension of the serial-reason vocabulary; no persistence of structure history or dashboards; no new resident instruction section. The machine-read domains remain the single facts entry `.specify/shared/declarations/facts/pre-action-structure-review.yaml`, and every framework source here is projected to its runtime mirror by the existing mirror generator rather than hand-edited.

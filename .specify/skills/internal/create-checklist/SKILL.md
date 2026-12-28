@@ -1,6 +1,6 @@
 ---
 name: create-checklist
-description: Generate a requirements-quality checklist for the current feature — "unit tests for requirements writing" that validate the quality, clarity and completeness of requirements rather than implementation behaviour. Produces a NEW dated checklist file under the requirements directory, items numbered from CHK001 in question form, grouped by quality dimension, with the traceability floor, forbidden leading words and soft cap owned by the methodology page (`shared/guidelines/checklist-methodology.md`) and the engine constants in `scripts/python/validate-checklist.py`. Use this when the user mentions ["checklist", "requirements checklist", "质量检查清单", "需求质量", "CHK", "unit tests for english", "spec quality gate", "需求验收清单", "quality dimensions"].
+description: Generate a requirements-quality checklist for the current feature — "unit tests for requirements writing" that validate the quality, clarity and completeness of requirements rather than implementation behaviour. Produces a NEW dated checklist file under the requirements directory, items numbered from CHK001 in question form, grouped by quality dimension, with the traceability floor, forbidden leading words and soft cap owned by the methodology page (`.specify/shared/guidelines/checklist-methodology.md`) and the engine constants in `.specify/scripts/python/validate-checklist.py`. Use this when the user mentions ["checklist", "requirements checklist", "质量检查清单", "需求质量", "CHK", "unit tests for english", "spec quality gate", "需求验收清单", "quality dimensions"].
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/create-checklist/SKILL.md>"
 ---
@@ -109,7 +109,7 @@ an item guarding nothing is visible as *untraceable* instead of passing as cover
   (including the `**Overflow**:` declaration syntax) are owned by
   `.specify/shared/guidelines/checklist-methodology.md` and the engine constants
   `TRACEABILITY_FLOOR_PERCENT`, `FORBIDDEN_LEADING` and `SOFT_CAP_ITEMS` in
-  `scripts/python/validate-checklist.py` — follow that owner page; do not duplicate the
+  `.specify/scripts/python/validate-checklist.py` — follow that owner page; do not duplicate the
   thresholds or vocabularies here.
 
 **PROHIBITED**: items whose leading word belongs to `FORBIDDEN_LEADING` followed by

@@ -39,7 +39,7 @@ classification: external
 | 入口缺省 | 解析规则 |
 |----------|----------|
 | 目标项目 | 遵循 `.specify/shared/workflow/target-resolution.md`：**强依赖 `.specify/`**，未给路径且未给 host/ssh 别名 → 从会话 cwd **向上搜索**最近的合法 `.specify/` 根（显式本地路径则从其向上搜索）；找不到 → 拒绝执行并 handoff `sdd-project-setup` / 提示 `specify init`；显式目标优先；拒绝 basename `.specify`；远端先跑 execution-side target-root probe |
-| 执行拓扑 | 未给 ssh 别名/run-user/远端路径 → **本地**（承载为 **fork**：同族 `qodercli` 子进程经 `scripts/stage-runner.sh`；异构 agent 用 **subprocess** 承载——该 agent 自身 CLI 的独立子进程；宿主内建 in-process subagent 路径 **BANNED**，不作为并发承载，见 `references/dispatch-recipes.md` § 本地原生拓扑）；给全 → 远端（外部 CLI）；只给 host 或三元组不完整 → 问一个澄清问题，不猜 |
+| 执行拓扑 | 未给 ssh 别名/run-user/远端路径 → **本地**（承载为 **fork**：同族 `qodercli` 子进程经 `.specify/scripts/stage-runner.sh`；异构 agent 用 **subprocess** 承载——该 agent 自身 CLI 的独立子进程；宿主内建 in-process subagent 路径 **BANNED**，不作为并发承载，见 `references/dispatch-recipes.md` § 本地原生拓扑）；给全 → 远端（外部 CLI）；只给 host 或三元组不完整 → 问一个澄清问题，不猜 |
 | 终态权威文档 | 入口描述 + 现有 `docs/` + 宪法；写入 U0 状态脊 |
 | 断点 | U1 自动探测，禁止猜测 |
 | 特性切片 | 入口描述；未给则按权威文档推导，不自动选题 |
@@ -87,7 +87,7 @@ classification: external
 ```text
 U0 ENTRY     一遍性入口：目标、线、断点（或"探测"）、终态权威文档
 U1 PROBE     每线：断点探测（git 分支 + 近期提交 + specs 目录 + 终态文档）判定续跑阶段
-U2 DISPATCH  本地：fork 承载逐阶段派发（同族 qodercli 子进程经 scripts/stage-runner.sh；异构 agent 用 subprocess 承载）；远端：写 prompt + runner 后台派发（配方见 references/dispatch-recipes.md）
+U2 DISPATCH  本地：fork 承载逐阶段派发（同族 qodercli 子进程经 .specify/scripts/stage-runner.sh；异构 agent 用 subprocess 承载）；远端：写 prompt + runner 后台派发（配方见 references/dispatch-recipes.md）
 U3 WATCH     统一监听：单次调用内长轮询信号（退出记录/哨兵/PID/心跳）至终止判定或窗口到期；fork 子进程与远端 runner 同规；窗口到期只返回 RUNNING 并立即以递增 --iter 重入，只有阶段 deadline 产生 TIMEOUT（见 references/watch-model.md）
 U4 VERIFY    独立校验：哨兵（必要）+ 产物核验 + 纪律抽查 + Wrap-up 记账核验（充分）→ 通过才续环
 U5 STALL     超时/重试上限/预算触顶 → 停线、状态脊落盘、出上送件（绝不静默等待）
@@ -115,18 +115,18 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 3. **卡死处置**：达重试上限（缺省 3 次）或阶段超时（缺省 180 分钟）→ 停环、落状态脊、出上送件四要素（发现了什么 / 为何吃重 / 已产生的中间产物逐项可定位 / 可选处置）。
 4. **状态脊**：每线状态文件在 U2 派发前、U3 终止判定时、U4 校验后、U5 停线时先写后动；续环与重入只认状态脊，不依赖会话记忆。
 5. **驱动者生命周期**：U2 派发与首个 U3 监听窗口 MUST 在同一驱动回合内启动，只派发不监听属生命周期违规；U3 是当前运行内的有界等待（进程承载用窗口——fork 子进程与远端 runner 同规；见 `references/watch-model.md`），驱动者必须存活到全线收束或显式停线上送；独立 `sleep` 回合与「挂监视器后等通知/恢复」均不合法——除非宿主已被探针证明能自动恢复同一运行。驱动者确须结束会话前 MUST 把状态脊写为 `stalled` 或 `reentry-required`（含当前阶段、已试次数、最近判定与证据指针）并显式上报——静默退出不是合法输出。驱动者在每个 U3 窗口开始写 watchbeat 标记（`event=watch-window`）、窗口返回刷新（`event=watch-return`），该标记只证驱动者存在、不是存活证据、不参与完成/存活判定。`check-spine` 在每次 U2 派发前与写 `stalled` 前运行，非零结果阻断该动作并把校验结果记录到状态脊。规则与违规码指针见 `references/state-awareness.md`。
-6. **驱动拓扑**：加载者即驱动者，亲自执行 U0–U6；阶段子代理只收三段骨架提示词；本地拓扑的阶段派发用 **fork 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`）或 **subprocess 承载**（异构 agent 自身 CLI 的独立子进程），宿主内建 in-process subagent 路径 **BANNED**、不作为并发承载；远端用外部 CLI；反嵌套义务真源在 run-agent 派发治理，本手册于 U2 派发前自检。
+6. **驱动拓扑**：加载者即驱动者，亲自执行 U0–U6；阶段子代理只收三段骨架提示词；本地拓扑的阶段派发用 **fork 承载**（同族 `qodercli` 子进程经 `.specify/scripts/stage-runner.sh`）或 **subprocess 承载**（异构 agent 自身 CLI 的独立子进程），宿主内建 in-process subagent 路径 **BANNED**、不作为并发承载；远端用外部 CLI；反嵌套义务真源在 run-agent 派发治理，本手册于 U2 派发前自检。
 7. **流程不可替换**：U0/U1 与阶段计划写出前禁止直接编辑目标仓库；禁止用 improve-skills/create-skills 等维护路径替代 SDD 阶段链（目标为本仓库时同样适用）。唯一例外：入口显式声明「只做技能维护、不走 SDD」。
-8. **快照只读**：`scripts/loop-state.py` 的 snapshot 只读——MUST NOT 写状态脊、四件套、Registry 或工作树（唯一写路径是显式 `--out`，且落在 state dir / repo 内一律拒绝），MUST NOT 杀进程、删证据或移除 worktree；`stop` 在 065a 只是建议。字段面与检测读法 owner 是 `references/state-awareness.md`。
+8. **快照只读**：`.specify/scripts/loop-state.py` 的 snapshot 只读——MUST NOT 写状态脊、四件套、Registry 或工作树（唯一写路径是显式 `--out`，且落在 state dir / repo 内一律拒绝），MUST NOT 杀进程、删证据或移除 worktree；`stop` 在 065a 只是建议。字段面与检测读法 owner 是 `references/state-awareness.md`。
 9. **监听签名唯一**：每个监听窗口的 Shell 调用 MUST 在命令文本中携带字面量迭代标识——watcher 用 `--iter "<run_id>-w<NN>"`，hook 长读传第 6 个参数——`NN` 逐窗口递增，连续两次监听命令不得字节相同。令牌必须写成字面量，不能用 `$(date +%s)`/`$$`/`$RANDOM` 之类运行时展开：宿主（Qoder）在执行前比较签名，同参数连续调用会被判为重复并误报卡死。规则 owner 与重入续号：`references/watch-model.md` §3.2。
 10. **目标项目治理优先（本地与远端同规）**：对目标仓库的任何写动作或目录创建之前，MUST 先读取并遵守目标项目的治理文档——宪法（constitution）与指令（instructions），包括其中的原则、目录规范、命名规则与临时目录纪律；与目标项目既有文档冲突时以目标项目为准。经 ssh 的远端目标同规——远端目录创建同样受目标项目治理约束。目标项目尚无治理框架时委托 sdd-project-setup，不得以本技能的缺省形态替代目标治理。文件清单与兼容符号链接见 References。
-11. **运行期目录唯一**：目标仓 `.specify/` 命名空间是本技能唯一合法落点。临时数据（worktree、cache、tmp）走 `<repo>/.specify/.tmp/sdd-loop/{worktrees,cache,tmp}/<line_id>`，由 `.specify/.gitignore` 的 `.tmp/` 规则覆盖、工作项结束时清理；长期状态（状态脊）走 `<repo>/.specify/state/<line_id>.md`，按 line 一文一件、不随工作项清理（入口显式 `--state-dir` 时以入口为准）。布局 owner：`scripts/line-registry.py` 与 `references/dispatch-recipes.md`；Line Registry 仍缺省在 `$XDG_STATE_HOME/spec-kit/lines/` 或 `~/.local/state/spec-kit/lines/`（环境级，仓库外）。这两类落点由本技能独占；MUST NOT 使用 `.spec-kit/` 或任何其它仓库内 ad-hoc 目录（`tmp/`、`scratch/`、`state/`、`work/` 等）。首次写入前必须完成忽略状态确认（`git check-ignore -q .specify/.tmp`；缺失则先补规则）；目标项目自己的目录治理文档存在时，以目标项目为准。
-12. **嵌套运行是一条写线、且不主张合并权**：被团队席位调用时（§ Invoked-from-Team Entry），本次运行作为**一条写线**注册到既有 line registry 与 worktree-per-write-line（`scripts/line-registry.py`）；领域重叠由该机制串行化或拒绝，MUST NOT 新建第二套 registry / ownership 模型 / integration queue。运行止于 review 并交回 handoff：MUST NOT merge、MUST NOT push——集成归外层按其确认门处置。
+11. **运行期目录唯一**：目标仓 `.specify/` 命名空间是本技能唯一合法落点。临时数据（worktree、cache、tmp）走 `<repo>/.specify/.tmp/sdd-loop/{worktrees,cache,tmp}/<line_id>`，由 `.specify/.gitignore` 的 `.tmp/` 规则覆盖、工作项结束时清理；长期状态（状态脊）走 `<repo>/.specify/state/<line_id>.md`，按 line 一文一件、不随工作项清理（入口显式 `--state-dir` 时以入口为准）。布局 owner：`.specify/scripts/line-registry.py` 与 `references/dispatch-recipes.md`；Line Registry 仍缺省在 `$XDG_STATE_HOME/spec-kit/lines/` 或 `~/.local/state/spec-kit/lines/`（环境级，仓库外）。这两类落点由本技能独占；MUST NOT 使用 `.spec-kit/` 或任何其它仓库内 ad-hoc 目录（`tmp/`、`scratch/`、`state/`、`work/` 等）。首次写入前必须完成忽略状态确认（`git check-ignore -q .specify/.tmp`；缺失则先补规则）；目标项目自己的目录治理文档存在时，以目标项目为准。
+12. **嵌套运行是一条写线、且不主张合并权**：被团队席位调用时（§ Invoked-from-Team Entry），本次运行作为**一条写线**注册到既有 line registry 与 worktree-per-write-line（`.specify/scripts/line-registry.py`）；领域重叠由该机制串行化或拒绝，MUST NOT 新建第二套 registry / ownership 模型 / integration queue。运行止于 review 并交回 handoff：MUST NOT merge、MUST NOT push——集成归外层按其确认门处置。
 13. **类别感知（只换算子与槽位内容）**：阶段派发载荷 MUST 携带类别**四元组**（`flow_class=` / `source=` / `marker=` / `error=`；值域、缺键处置与派发纪律归 `references/stage-prompts.md` § 类别四元组的派发纪律），fork 承载（本地同族 `qodercli` 子进程）与远端 CLI 同规，subprocess 承载（异构 agent）同规；缺任一键即**派发构造缺陷**，U4 不放行。U4 对表达类 MUST 校验门禁证据——算子结果齐备、证据文件存在且非空、载荷与当场解析一致、`stage-status` 在行（校验程序归 `references/stage-prompts.md` § Independent Verification）；载荷 `error` 位非 `-`（即 `owner-unavailable`）时 MUST 走 `owner-unavailable` 分支——记降级观测、保持既有门禁集，MUST NOT 按表达类校验。预算槽位装什么归 `references/efficiency-model.md` §2.8（`selection_basis=docs-gate-full`），时点与槽位数不变。驱动 MUST NOT 因类别改变阶段序列、哨兵字面量、watcher 判定与退出码、卡死处置、快车道判据或 analyze / review 调用率（两者保持 100%）；任何以「本线属表达类」为由跳过或缩短阶段的请求被拒。类别只改变两件事：用哪套算子证明同一不变量、预算槽位里装什么。
 
 14. **方向审计（Direction audit）**：每个检查点 MUST 包含五问方向审计（owner：`references/checkpoint-protocol.md` § Direction audit）；驱动 MUST 按 T0/T1/T2 分层重载方向契约与 Hard Requirements（T0 每检查点、T1 每阶段边界/轮次上限/压缩后、T2 仅在派发形态不清或处置卡死时），审计判定只有 `on-track` / `correction-applied` / `decision-needed` 三值，结论是陈述、MUST NOT 以征求用户「继续」收尾（HR1）。
 15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `.specify/scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
-16. **校验与恢复纪律**：`scripts/loop-state.py --action check-spine` 是只读校验动作（退出码 0/1/2）；`scripts/loop-state.py --action recover` 默认 dry-run（零写、零提交、零移动、零加锁），只有显式 `--apply` 才按裁决动作落盘；两者规则、恢复动作/结果封闭集与锁/隔离/上送件/恢复记录字段的 owner 是 `references/state-awareness.md`，本手册只给调用纪律指针，不复述表。
+16. **校验与恢复纪律**：`.specify/scripts/loop-state.py --action check-spine` 是只读校验动作（退出码 0/1/2）；`.specify/scripts/loop-state.py --action recover` 默认 dry-run（零写、零提交、零移动、零加锁），只有显式 `--apply` 才按裁决动作落盘；两者规则、恢复动作/结果封闭集与锁/隔离/上送件/恢复记录字段的 owner 是 `references/state-awareness.md`，本手册只给调用纪律指针，不复述表。
 17. **上下文预算与阈值前交接（运行期指针）**：driver 上下文预算规则的详细 owner 是 `references/state-awareness.md` § 驱动者生命周期与 watchbeat 写入契约，本手册只给指针与要点、不复述规则表：driver MUST NOT 把 `raw-*.jsonl`、大 `log-*.log` 或整份 evidence 原文读入自身会话（例外仅当前编辑目标或按 `.specify/shared/guidelines/token-efficiency.md` § 升级阶梯记录理由）；只消费脚本摘要、verdict 计数/失败名、`git diff --stat` 或 `loop-state.py --action snapshot` 的字段投影，输出摘要按 `token-efficiency.md` § 小文件阈值指针（不复制阈值表），并以摘要或快照而非重读日志恢复上下文。driver 观测到上下文使用达到配置窗口的 80% 或宿主触发压缩事件（先到为准）时，MUST 在继续下一阶段/下一监听窗口前把交接写入既有状态脊机读 fence：`spine_schema: v1`、`spine_state: reentry-required`（不置 `stalled`）、`spine_stage`、`spine_attempt`、`spine_last_verdict`、`spine_evidence`、`spine_next_action`，写 `reentry-required` 前运行 `check-spine`；规则客户端中性（不要求仓内未定义的客户端专有字段），宿主无可观测读数时在每个阶段/包边界检查点执行同一交接投影；续跑复用既有 `loop-state.py` snapshot / check-spine / recover 与 `reentry-required` 重入通道，保留运行中子进程身份、不重派已完成阶段、不建第二状态存储/第二台账/守护进程。watcher 结果晚到或后台化时用 `watch-target.sh --once` 与 `loop-state.py --action snapshot` 重导权威状态，不误判 TIMEOUT/DONE。HR4、HR5、HR9 原文保持不变。
 ## Discipline Defaults
 
@@ -152,7 +152,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 
 - **入口**：每阶段的决策写入 plan fence（状态脊）——`decomposed` / `single-package` / `disabled` / `fallback`；plan fence 是唯一决策记录，ledger `plan` 事件按 `plan_hash` 引用它。
 - **何时拆解**：`auto` 仅在门返回 `admit`、至少两个包且 WG-13 收益测试成立时拆解；否则 `single-package`（`reason=not-beneficial`）。不可表示、门在唯一一次修复后仍拒绝、或拆解层不可用（exit 2）→ `fallback`，具名原因，且绝不运行部分包集。
-- **门**：`scripts/wp-gate.py --check plan|preflight|retry`——确定性、stdlib-only、不派发、不写脊；拒绝码与退出码以 §12 和 `contracts/wp-gate.md` 为准。
+- **门**：`.specify/scripts/wp-gate.py --check plan|preflight|retry`——确定性、stdlib-only、不派发、不写脊；拒绝码与退出码以 §12 和 `contracts/wp-gate.md` 为准。
 - **调度**：§13——依赖验证后才就绪、写包独占、只读并发受 `slot_cap` 限制、失败隔离、重入不重派。
 - **并行准入与纯证据/文档小包合并（方向 3 指针）**：写包并行准入判据、WG-19（`serial-unjustified`）与纯证据/文档小包合并的闭白名单及有界/无环/覆盖完整判据，owner 是 `references/decomposition-model.md` §13 / §13.6（§12 WG-19；§15 每结果包仍恰一独立 verifier）；093 事实文件 `.specify/shared/declarations/facts/serial-reason.yaml`、`concurrency-slot-and-reserve.yaml`、`effective-concurrency.yaml` 只读引用、本节不复述值域。
 - **先划分后派发（C-073）**：协调者 MUST 先产出包集再派发——每个包命名其范围、输入与输出路径；派发临时包（ad hoc packages）即 `unpartitioned`。协调者自身工具集缺派发能力时，该包集仍是可用的交付物（后到的可派发执行者无需重新推导）。
@@ -161,9 +161,9 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **逐阶段覆盖与逐单元读数（C-069/C-070）**：每个循环阶段 MUST 声明自己的拆解覆盖，MUST NOT 继承上一阶段的覆盖；读数按**推进单元**记录——driver 按阶段/包、`sdd-house-keeping` 按条目、`sdd-project-setup` 按步骤，MUST NOT 写成「每轮」。
 - **独立校验**：§15——每包一个全新上下文 verifier；verdict 缺失/不可读/歧义即 fail；包 verdict 永远不替代阶段 U4。
 - **集成与收尾**：§16——按声明顺序确定性集成，冲突或缺失输出即停，单一 closing commit，阶段哨兵由 integrator 发出；U4 在集成后原样运行。
-- **团队形状**：`templates/stage-team-preset.md` + 运行域 adapter（§17）；每 stage / attempt / run 都不持久化 `team.md`，`create-team` / `run-team` 不变。
+- **团队形状**：`.specify/templates/stage-team-preset.md` + 运行域 adapter（§17）；每 stage / attempt / run 都不持久化 `team.md`，`create-team` / `run-team` 不变。
 - **Checkpoint 协议（085）**：每阶段 U4 后、下一阶段派发前执行四步 checkpoint（产物核验 / Goal 进度 / 至多一条 team 配置提案 / 下一阶段并发与 roster），写 `<spec-dir>/checkpoints/<NN>-<stage>.md`；owner `references/checkpoint-protocol.md`，本节只给指针。
-- **报表**：`scripts/wp-report.py`（§18）；缺失来源一律 `not_evaluated`，绝不以 0 或估计替代。
+- **报表**：`.specify/scripts/wp-report.py`（§18）；缺失来源一律 `not_evaluated`，绝不以 0 或估计替代。
 - **退出开关**：U0 声明 `decomposition: auto|off`、`decomposition_stages`、`decomposition_slot_cap`（缺省值读 `.specify/shared/declarations/facts/concurrency-slot-and-reserve.yaml` 的 `slot_cap_default`——本手册不写数字；状态脊三键是该 fact 的运行期投影）；阶段 attempt 可带 `decomposition_override`。优先级：feature `off`（硬退出）> 阶段 override > 阶段表 > `.specify/shared/declarations/facts/decomposition-coverage.yaml`（`decomposition-coverage`，内置缺省的唯一 owner——本手册不复述各阶段取值）。
 - **analyze 缺省并发（FR-034）**：`analyze` 阶段按 `decomposition-coverage.yaml` 的 `analyze: on` 默认以 N 个并发 SDD Analysis Worker（`agents/sdd-analysis-worker.agent.md`）执行，串行 analyze（N=1）只在 `serial-reason.yaml` 的封闭词表给出具名理由码时成立；读域互斥、确定性归并、读数三元组、增量复检、域与输出预算与承载形态的完整契约见 `references/dispatch-recipes.md` § 本地原生拓扑（analyze 波）。
 - **implement 并发切包**：implement MUST 按有界包集切分（~10 任务/包，每包 ≤16），多写包声明 `write_isolation=worktree`（child line + 独立 worktree）；调度归 decomposition §13、集成归 §16。预算、分段、槽位上限与禁令全文见 `references/dispatch-recipes.md` § 阶段子代理预算与分段。
@@ -171,17 +171,17 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 
 ## References
 
-- **框架声明层（本手册引用的两条取值）**——阶段序列 `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement`、完成哨兵 `.specify/shared/declarations/facts/driver-completion-sentinels.yaml#/statement`：两条取值由声明单一拥有，引擎经 `scripts/loop-state.py` 的共享读取入口读取，本手册与 `references/` 各文件只引用路径，不复述取值。
+- **框架声明层（本手册引用的两条取值）**——阶段序列 `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement`、完成哨兵 `.specify/shared/declarations/facts/driver-completion-sentinels.yaml#/statement`：两条取值由声明单一拥有，引擎经 `.specify/scripts/loop-state.py` 的共享读取入口读取，本手册与 `references/` 各文件只引用路径，不复述取值。
 - `references/dispatch-recipes.md` — 五大执行机制、阶段链与哨兵、hook/SSH 窗口、线路登记。
 - `references/watch-model.md` — 统一监听模型：信号源、判定状态机、窗口/期限、多线 manifest、hook/SSH 与故障矩阵。
 - `references/state-awareness.md` — 状态感知与恢复 owner：入口与调用形态、八类中断形态检测（含 065b 两类）、`check-spine` 规则与违规码指针、恢复程序（动作/结果封闭集、锁、隔离、上送件、恢复记录字段）、生命周期与 watchbeat 写读契约、§Derived Mapping（镜像 FR-004）、§Stage Artifact Map、probe 契约；本手册与其它 references 只引用其章节，不复述整表。
 - `references/stage-prompts.md` — 三段骨架、独立校验、Line/Envelope/Ingress、重接线、变体、并发隔离、卡死处置。
 - `references/nested-invocation.md` — 团队内调用入口的完整契约：入口校验表、handoff schema（字段集封闭、三值 outcome、集成身份四事实）、写线登记、失败与卡死交回、消费方义务。
-- `scripts/loop-state.py` — 状态感知与恢复引擎（只读 `snapshot` / `--probe` / `--self-test` / `--action check-spine`；默认 dry-run 的 `--action recover`，`--apply` 才落盘），字段面、规则与退出码契约见 `references/state-awareness.md`。
-- `scripts/watch-target.sh` — 长轮询 watcher 参考实现（快照、归属过滤、hook、lease、逐窗口 `--iter` 迭代标识）。
-- `scripts/hook-stop.sh` / `watch-hook.sh` — Stop hook 模板与远端同身份长读。
-- `scripts/line-registry.py` — 环境级 Registry、原子写/同线锁、信封分类、消息入口、集成队列。
-- `scripts/decomposition-check.py` / `pre-analyze-check.py` / `overlap-check.py` — 三个确定性门（owner：efficiency-model §5–§7）。
+- `.specify/scripts/loop-state.py` — 状态感知与恢复引擎（只读 `snapshot` / `--probe` / `--self-test` / `--action check-spine`；默认 dry-run 的 `--action recover`，`--apply` 才落盘），字段面、规则与退出码契约见 `references/state-awareness.md`。
+- `.specify/scripts/watch-target.sh` — 长轮询 watcher 参考实现（快照、归属过滤、hook、lease、逐窗口 `--iter` 迭代标识）。
+- `.specify/scripts/hook-stop.sh` / `watch-hook.sh` — Stop hook 模板与远端同身份长读。
+- `.specify/scripts/line-registry.py` — 环境级 Registry、原子写/同线锁、信封分类、消息入口、集成队列。
+- `.specify/scripts/decomposition-check.py` / `pre-analyze-check.py` / `overlap-check.py` — 三个确定性门（owner：efficiency-model §5–§7）。
 - `references/observer-lifecycle.md` — 观察者派发简报模板、引擎调用循环、缺口与失败语义；生命周期条款与记录节形状的 owner 是本文件 § SDD Observer。
 - **目标项目治理文档**（运行时读取，经 ssh 同样适用）：目标项目的 `constitution`（`.specify/constitution.md`）与 `instructions`（`.specify/instructions.md`，含 `AGENTS.md` / `QODER.md` / `CLAUDE.md` 兼容符号链接）；两者不随本技能分发，缺失时按 Hard Requirement 10 处置。
 

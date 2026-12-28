@@ -133,4 +133,4 @@ suggestion: "候选工作；如需 SDD 全流程推进可调用 sdd-loop-driver�
 
 ## Target resolution
 
-唯一 owner：`.specify/shared/workflow/target-resolution.md`（本节只摘录本技能消费的解析要点，规则以该契约为准）。**house-keeping 强依赖 `.specify/`**：显式目标优先；未给 → 从会话 cwd 向上搜索最近的合法 `.specify/` 根（显式本地路径则从其向上搜索）；项目根必须包含 `.specify/`（至少含 `memory/`、`scripts/`、`templates/` 之一）；解析为绝对路径；**拒绝 basename 为 `.specify` 的根**；目标是框架源仓且未显式指定时先警告；找不到 → **拒绝执行**并提示 `sdd-project-setup` install / `specify init`，可 handoff setup。远端先跑 execution-side target-root probe。setup 的规则不同（它不依赖 `.specify/`，由 setup 自己创建基线），见 owner。
+唯一 owner：`.specify/shared/workflow/target-resolution.md`（本节只摘录本技能消费的解析要点，规则以该契约为准）。**house-keeping 强依赖 `.specify/`**：显式目标优先；未给 → 从会话 cwd 向上搜索最近的合法 `.specify/` 根（显式本地路径则从其向上搜索）；项目根必须包含 `.specify/`（至少含 `memory/`、`.specify/scripts/`、`.specify/templates/` 之一）；解析为绝对路径；**拒绝 basename 为 `.specify` 的根**；目标是框架源仓且未显式指定时先警告；找不到 → **拒绝执行**并提示 `sdd-project-setup` install / `specify init`，可 handoff setup。远端先跑 execution-side target-root probe。setup 的规则不同（它不依赖 `.specify/`，由 setup 自己创建基线），见 owner。

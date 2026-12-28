@@ -2,7 +2,7 @@
 # dispatch.sh — visible external-subagent dispatch (Spec Kit reference implementation).
 #
 # Implements the External Dispatch Visibility Contract defined in
-# shared/definitions/subagent-definitions.md. It replaces the silent anti-pattern:
+# .specify/shared/definitions/subagent-definitions.md. It replaces the silent anti-pattern:
 #
 #   qodercli -p "<prompt>" > agent.log 2>&1 &   # buffered until exit -> zero progress signal
 #
@@ -14,7 +14,7 @@
 #   <log-dir>/<label>.status     "<label> exit=<code>" recorded at completion
 #
 # Additive settlement evidence (spec 106; the rule owner is
-# shared/definitions/superagent-definitions.md § Termination):
+# .specify/shared/definitions/superagent-definitions.md § Termination):
 #
 #   <log-dir>/<label>.attempt    start record written before the CLI launches
 #   <log-dir>/<label>.end        termination record on normal exit and TERM/INT/HUP
@@ -33,7 +33,7 @@
 #                       --dangerously-skip-permissions" — valid for qodercli and claude)
 #
 # Channel selection (additive fields; the selection rule itself is owned by
-# shared/definitions/superagent-definitions.md § Communication Channel and is
+# .specify/shared/definitions/superagent-definitions.md § Communication Channel and is
 # never derived here — the dispatching parent decides and passes the values):
 #   DISPATCH_CHANNEL               channel identity (protocol / stdio)
 #   DISPATCH_CHANNEL_REASON        the selected channel_reason
@@ -47,7 +47,7 @@
 #
 # Exit code: the agent CLI's exit code (via PIPESTATUS), also recorded in .status.
 #
-# Emitted by `scripts/python/sync-mirrors.py`; the authority for this block is
+# Emitted by `.specify/scripts/python/sync-mirrors.py`; the authority for this block is
 # `contracts/mirror-projection.contract.md` C-34 / C-36. It depends on nothing
 # that exists only in the source tree: it re-derives its own version line (C-36).
 _script_interface_guard() {
@@ -82,8 +82,8 @@ _script_interface_guard() {
 _script_interface_guard "$@"
 
 # script-interface:86:begin (feature 086 -- generated; the rule is owned by
-# `shared/definitions/script-interface-definitions.md`, its bash half by
-# `scripts/bash/script-interface.sh` and `scripts/python/sync-mirrors.py`. No rule of its own.)
+# `.specify/shared/definitions/script-interface-definitions.md`, its bash half by
+# `.specify/scripts/bash/script-interface.sh` and `.specify/scripts/python/sync-mirrors.py`. No rule of its own.)
 _sig_usage() {
     printf 'usage: %s\n' 'dispatch.sh <label> <workdir> <prompt-file> [-- <extra cli args>]'
     printf 'options:\n'
@@ -142,7 +142,7 @@ shift 3
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLI="${DISPATCH_CLI:-qodercli}"
 # Default to the tracked-repo runtime-log location documented in
-# shared/definitions/agent-definitions.md (git-ignored via .specify/.gitignore), so the
+# .specify/shared/definitions/agent-definitions.md (git-ignored via .specify/.gitignore), so the
 # visibility triplet lands where every consumer expects it. Outside a Spec Kit tree the
 # temp-dir fallback keeps the script usable.
 if [[ -n "${DISPATCH_LOG_DIR:-}" ]]; then
@@ -163,7 +163,7 @@ cd "${WORKDIR}" || exit 1
 # Start/termination records only. The artifact triplet names, the .status line
 # format, the -h/--version guard and the undeclared-option rejection are
 # unchanged; the settlement value set is owned by
-# shared/definitions/superagent-definitions.md § Termination — never restated here.
+# .specify/shared/definitions/superagent-definitions.md § Termination — never restated here.
 _settlement_now() {
   date -u '+%Y-%m-%dT%H:%M:%SZ'
 }

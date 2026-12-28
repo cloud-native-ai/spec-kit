@@ -1,6 +1,6 @@
 # Engine invocations — command forms and payload shapes
 
-Scope: the invocation faces this skill's flows run against `scripts/docs-utils.py`, and the payload
+Scope: the invocation faces this skill's flows run against `.specify/scripts/docs-utils.py`, and the payload
 shapes they hand it. Which step runs which action stays in `SKILL.md` § Workflow, and the engine's
 `--help` is authoritative for every argument. This page relocates detail; it states no rule of its own.
 

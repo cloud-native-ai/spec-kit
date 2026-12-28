@@ -6,12 +6,12 @@ dotted location declared in the facts entry, validates the block (closed field s
 and conditional fields, unit schema), recomputes the canonical graph digest from the
 declared unit fields and reports the documented checks. Every declared token, domain, order,
 margin, ceiling and field list is read at run time from the single declared facts entry
-through ``scripts/python/declaration_reader.py``; only protocol and position schema
+through ``.specify/scripts/python/declaration_reader.py``; only protocol and position schema
 constants live in this file. CPython stdlib only, zero network, zero writes: output goes to
 stdout and stderr only.
 
 Usage:
-  python3 scripts/python/structure-review-check.py --record PATH [--repo PATH] [--json]
+  python3 .specify/scripts/python/structure-review-check.py --record PATH [--repo PATH] [--json]
 
 Options:
   --record PATH   the reading record to judge (required)

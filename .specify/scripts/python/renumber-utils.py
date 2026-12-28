@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
 # The declaration layer's single read entry (Feature 105): the store set is read from
-# `shared/declarations/facts/runtime-store-layout.yaml`, never re-spelled here (C-6).
+# `.specify/shared/declarations/facts/runtime-store-layout.yaml`, never re-spelled here (C-6).
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:  # the reader ships beside the engine; a sandbox copy without it still runs

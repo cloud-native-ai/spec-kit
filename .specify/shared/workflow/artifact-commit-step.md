@@ -30,7 +30,7 @@ At wrap-up — the same lifecycle point as the `## Feedback` and `## Documentati
 steps, and **before** them so the commit contains the artifact rather than the
 reflection about it:
 
-> **Pre-staging gate**: before staging, run `scripts/python/gitignore-gate.py classify` on the candidate paths; full rules: `shared/guidelines/gitignore-discipline.md`.
+> **Pre-staging gate**: before staging, run `.specify/scripts/python/gitignore-gate.py classify` on the candidate paths; full rules: `.specify/shared/guidelines/gitignore-discipline.md`.
 
 1. **Commit the artifact this command produced**, and only that. Stage by explicit
    path; never `git add -A`, which silently carries unrelated working-tree state
@@ -146,7 +146,7 @@ form. It never stashes, resets or cleans a path it does not own.
   derived sequence and nothing else. A **destructive or governance-kept** step stops and presents
   before it runs: the close-out does not execute it, does not treat the strategy as covering it, and
   hands the decision back with the exact command. The gate list is owned by
-  `shared/guidelines/confirmation-gates.md` and is reached **by pointer** — never restated here.
+  `.specify/shared/guidelines/confirmation-gates.md` and is reached **by pointer** — never restated here.
 - **It fails at the first failure.** A failing stage stops the run, is recorded where the run's state
   is kept, and is printed with its exact command. There is no automatic retry, no `--force`, and no
   `--force-with-lease` outside that action's own confirmation.

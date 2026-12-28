@@ -4,13 +4,13 @@
 
 本文件是 MIEB（Bounded Over-Delivery）的唯一含义 owner（single owner）：概念与目的（concept / 概念）、封闭增量集（delta set / 增量集）、小步界（small-step / 小步界）、自主裁定上限（decision ceiling / 裁定上限）、非目标（non-goals / 非目标）、证据门（evidence gate / 证据门）、上下文投影（projection / 投影）、读数 schema（reading schema）、激活判决（verdict / 判决）、降级状态（degradation state / 降级状态）与边界（boundaries / 边界）均只在此处定义含义与谓词，no other document defines these facts。
 
-机器可读值域的唯一 owner 是 `shared/declarations/facts/mieb-activation.yaml`（运行时镜像 `.specify/shared/declarations/facts/mieb-activation.yaml`），经 `scripts/python/declaration_reader.py` 的 `load_fact` 读取；本文件只按路径引用该条目，绝不复述其成员清单、判决令牌集合、理由令牌清单、投影字段名清单、阈值或上限数值。
+机器可读值域的唯一 owner 是 `.specify/shared/declarations/facts/mieb-activation.yaml`（运行时镜像 `.specify/shared/declarations/facts/mieb-activation.yaml`），经 `.specify/scripts/python/declaration_reader.py` 的 `load_fact` 读取；本文件只按路径引用该条目，绝不复述其成员清单、判决令牌集合、理由令牌清单、投影字段名清单、阈值或上限数值。
 
 ## Concept and Purpose（概念与目的）
 
 MIEB（Make It Even Better / 我可以做的更好）是对「agent 在用户陈述之外还可以主动做得更好」这一问题施加有界约束的机制：它把用户提交的投影与 agent 持有的投影放在一起对照，测量 agent 持有的本地证据所开启的接地缺口，再在明确允许的范围内接受至多有限个原子校正增量；无本地可解析证据时，它按用户原话逐字执行并如实披露。
 
-MIEB is a bounded over-delivery policy: it measures the grounding gap the agent holds beyond the user statement, permits only a small closed set of atomic, evidence-grounded corrections, and never expands scope or replaces the user's choices. 概念、词表与机器值域三面分工：含义与谓词归本文件，机器可读值域归 facts 条目，输入 schema、具名度量算法与机械判定行为归只读引擎 `scripts/python/mieb-assessment.py`。
+MIEB is a bounded over-delivery policy: it measures the grounding gap the agent holds beyond the user statement, permits only a small closed set of atomic, evidence-grounded corrections, and never expands scope or replaces the user's choices. 概念、词表与机器值域三面分工：含义与谓词归本文件，机器可读值域归 facts 条目，输入 schema、具名度量算法与机械判定行为归只读引擎 `.specify/scripts/python/mieb-assessment.py`。
 
 ## Allowed Delta Set（封闭增量集）
 
@@ -50,9 +50,9 @@ MIEB is a bounded over-delivery policy: it measures the grounding gap the agent 
 
 ### safety
 
-对用户陈述范围内一个指令元素的有界、可逆改动，移除 `shared/guidelines/confirmation-gates.md` 破坏性动作清单或治理保留清单中枚举的 hazard（在 bearing 理由中按指针引用）且不改变所求任务；清单之外的 hazard 不是 MIEB 增量。
+对用户陈述范围内一个指令元素的有界、可逆改动，移除 `.specify/shared/guidelines/confirmation-gates.md` 破坏性动作清单或治理保留清单中枚举的 hazard（在 bearing 理由中按指针引用）且不改变所求任务；清单之外的 hazard 不是 MIEB 增量。
 
-**Predicate**: 改动移除 `shared/guidelines/confirmation-gates.md` 两份清单之一枚举的 hazard（bearing 理由按指针引用）且不改变所求任务，反转只恢复原元素文本。
+**Predicate**: 改动移除 `.specify/shared/guidelines/confirmation-gates.md` 两份清单之一枚举的 hazard（bearing 理由按指针引用）且不改变所求任务，反转只恢复原元素文本。
 
 **Required evidence**: 指向该 hazard 的清单指针（本地可解析文件）。
 
@@ -62,7 +62,7 @@ MIEB is a bounded over-delivery policy: it measures the grounding gap the agent 
 
 ## Autonomous-Decision Ceiling（自主裁定上限）
 
-MIEB 的自主上限只接纳校正（correction）：每个候选 MUST 声明其 `class`（取值域归 facts 条目的 class 域）；声明为 `decision` 的候选 MUST 被拒 `decision-not-eligible`，并留给既有决策治理 owner `shared/definitions/decision-definitions.md` 的决策类别、档案与传播，或按适用情形走对应路径。一个候选属于校正还是裁定的判据由 `shared/guidelines/fast-fail.md` § 分流判据 拥有——本文件只按路径引用，绝不复述其判据、清单或机械测试正文。语义分类及其理由逐候选披露（disclosed），误分类是评审发现（review finding），绝不静默通过。MIEB 不创建决策类别、编号、档案条目或台账。
+MIEB 的自主上限只接纳校正（correction）：每个候选 MUST 声明其 `class`（取值域归 facts 条目的 class 域）；声明为 `decision` 的候选 MUST 被拒 `decision-not-eligible`，并留给既有决策治理 owner `.specify/shared/definitions/decision-definitions.md` 的决策类别、档案与传播，或按适用情形走对应路径。一个候选属于校正还是裁定的判据由 `.specify/shared/guidelines/fast-fail.md` § 分流判据 拥有——本文件只按路径引用，绝不复述其判据、清单或机械测试正文。语义分类及其理由逐候选披露（disclosed），误分类是评审发现（review finding），绝不静默通过。MIEB 不创建决策类别、编号、档案条目或台账。
 
 ## Non-Goals（非目标）
 
@@ -81,7 +81,7 @@ MIEB 的自主上限只接纳校正（correction）：每个候选 MUST 声明�
 
 ## Context Projections（上下文投影）
 
-评估只比较两个瞬态投影：user-submitted 投影（user projection，得自用户消息及其声明附件）与 agent-held 投影（agent projection，得自活动上下文组合与本地项目证据）。每个投影是 JSON 对象：user 侧携带 `items` 与 `explicit_decisions`（可为空数组），agent 侧携带 `items`；每个 item 携带 `key`、`source`、`state`。投影字段集、item 字段集与 state 取值域归 facts 条目拥有；投影只携带声明字段与来源指针，绝不携带原始对话内容，且永不持久化（never persisted）、不新增存储（不新增存储），并按指针受 `shared/definitions/context-management-definitions.md` 的层模型与无持久化规则约束。
+评估只比较两个瞬态投影：user-submitted 投影（user projection，得自用户消息及其声明附件）与 agent-held 投影（agent projection，得自活动上下文组合与本地项目证据）。每个投影是 JSON 对象：user 侧携带 `items` 与 `explicit_decisions`（可为空数组），agent 侧携带 `items`；每个 item 携带 `key`、`source`、`state`。投影字段集、item 字段集与 state 取值域归 facts 条目拥有；投影只携带声明字段与来源指针，绝不携带原始对话内容，且永不持久化（never persisted）、不新增存储（不新增存储），并按指针受 `.specify/shared/definitions/context-management-definitions.md` 的层模型与无持久化规则约束。
 
 agent item 的有效观察等于其声明的 `observed` 状态，仅当其 `source` 满足上述单一可解析谓词；否则该 item 按未有效观察计并从 degree 排除（读数不回显 item 级状态）。`unreadable` 与 `missing` 状态的 item 永不计入有效观察。user item 的 `source`（如 `user-message` 或附件路径）永不是接地证据，其状态只保留声明值。投影结构缺陷是降级状态而不是有效读数。
 
@@ -115,10 +115,10 @@ degree 0 时的判决：允许量为空，不接受任何候选，运行退回�
 
 MIEB 以本仓实测路径点名五个既有 owner，并声明各自保有的事实；MIEB 不创建决策类别、不创建确认门、不建上下文层、不产出遵从度信号、不向任何既有 store 写入条目，新增表面也不复述它们的规则正文：
 
-- `shared/definitions/decision-definitions.md` — 保有决策类别（classes / 决策类别）、档案（archive）与决策生产者清单及传播（propagation）；class 为 decision 的候选被拒 `decision-not-eligible` 且路由到既有决策治理 owner（routes to the existing decision owner）。
-- `shared/guidelines/confirmation-gates.md` — 保有 two-level 两级判据、destructive 破坏性动作清单、governance-kept 治理保留清单与 doubtful-strict 存疑从严。
-- `shared/guidelines/fast-fail.md` — 保有 correction-versus-decision 校正-裁定分流判据、两份封闭清单与 triage 分流。
-- `shared/definitions/context-management-definitions.md` — 保有 layer model 层模型、no-persistence 无持久化规则与 red line 红线。
-- `shared/definitions/prompt-adherence-definitions.md` — 保有 separate 独立 adherence reading 遵从度读数。
+- `.specify/shared/definitions/decision-definitions.md` — 保有决策类别（classes / 决策类别）、档案（archive）与决策生产者清单及传播（propagation）；class 为 decision 的候选被拒 `decision-not-eligible` 且路由到既有决策治理 owner（routes to the existing decision owner）。
+- `.specify/shared/guidelines/confirmation-gates.md` — 保有 two-level 两级判据、destructive 破坏性动作清单、governance-kept 治理保留清单与 doubtful-strict 存疑从严。
+- `.specify/shared/guidelines/fast-fail.md` — 保有 correction-versus-decision 校正-裁定分流判据、两份封闭清单与 triage 分流。
+- `.specify/shared/definitions/context-management-definitions.md` — 保有 layer model 层模型、no-persistence 无持久化规则与 red line 红线。
+- `.specify/shared/definitions/prompt-adherence-definitions.md` — 保有 separate 独立 adherence reading 遵从度读数。
 
-机器可读值域仍只归 `shared/declarations/facts/mieb-activation.yaml`；五个边界 owner 与两个只读引擎 `scripts/python/context-audit.py`、`scripts/python/prompt-adherence.py` 保持逐字节不变。
+机器可读值域仍只归 `.specify/shared/declarations/facts/mieb-activation.yaml`；五个边界 owner 与两个只读引擎 `.specify/scripts/python/context-audit.py`、`.specify/scripts/python/prompt-adherence.py` 保持逐字节不变。

@@ -53,7 +53,7 @@ So the practical rule when building a roster: decide **what the member writes to
 
 ### 消解条款:「每席皆 Worker」vs canonical 写权(本节为该消解的唯一真源)
 
-一个 pattern 的**每个执行席位都是 Worker**(serial 链的常态,见 `templates/agents/agent-serial-orchestration-template.md`)与上面的写权门并不冲突,因为二者约束的是**不同的写目标**。消解规则:
+一个 pattern 的**每个执行席位都是 Worker**(serial 链的常态,见 `.specify/templates/agents/agent-serial-orchestration-template.md`)与上面的写权门并不冲突,因为二者约束的是**不同的写目标**。消解规则:
 
 - **Worker 只产补丁到工作区** —— 交付物落在业务路径或运行工作区(`.specify/teams/.work/<slug>/`);这是 Worker 的合法写面,不需要 Meta 身份。
 - **交付物本身就是 agent / skill / team 定义时**,花名册 MUST 含**唯一 Meta supervisor**(Team Supervisor),由它把 Worker 产出的补丁落到 canonical 路径;Worker MUST NOT 直接写 canonical 定义文件。

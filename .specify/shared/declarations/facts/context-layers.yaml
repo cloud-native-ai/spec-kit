@@ -5,6 +5,6 @@ statement:
   - project
   - task
 consumers:
-  - scripts/python/context-audit.py
+  - .specify/scripts/python/context-audit.py
   - tests/contract/test_context_management_declarations.py
 former_carriers: []

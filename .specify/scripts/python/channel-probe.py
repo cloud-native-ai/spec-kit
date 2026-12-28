@@ -8,10 +8,10 @@ port and writes nothing; the probe record is written by the caller into the exis
 dispatch log directory.
 
 Usage:
-  python3 scripts/python/channel-probe.py --cli <cli-name-or-path>
+  python3 .specify/scripts/python/channel-probe.py --cli <cli-name-or-path>
       [--declared-fact <declared-fact.json>]
 
-  python3 scripts/python/channel-probe.py -h | --help | --version
+  python3 .specify/scripts/python/channel-probe.py -h | --help | --version
 
 The reading, the reason and the matched protocol identifier are carried in the JSON
 payload on stdout. Exit codes only separate probe completion from parameter or
@@ -23,7 +23,7 @@ environment errors:
 Owner pointers (cited, never restated here):
   * the closed channel classification, the selection rule, the capability readings and
     the named reason domain, and the two closed tables (protocol descriptor sets and
-    carrier-shape decision): `shared/definitions/superagent-definitions.md`
+    carrier-shape decision): `.specify/shared/definitions/superagent-definitions.md`
     § Communication Channel (通信通道);
   * the closed ladder this probe walks (four steps; step ④ carries three named
     sub-branches) and its failure readings: the carrying feature's probe contract,

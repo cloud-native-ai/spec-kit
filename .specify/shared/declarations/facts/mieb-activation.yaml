@@ -1,6 +1,6 @@
 # Declared facts — MIEB activation (Feature 130).
 # Value-domain owner only; member meanings and predicates are owned by
-# shared/definitions/mieb-definitions.md. Calibration: bounded_max_at 3,
+# .specify/shared/definitions/mieb-definitions.md. Calibration: bounded_max_at 3,
 # per_run_cap 3; fixture copies under tests/fixtures/mieb/layer/ follow the
 # entry (direction entry -> fixture).
 fact: mieb-activation
@@ -75,6 +75,6 @@ statement:
     - candidate-input-unreadable
     - candidate-input-incomplete
 consumers:
-  - scripts/python/mieb-assessment.py
+  - .specify/scripts/python/mieb-assessment.py
   - tests/contract/test_mieb_declarations.py
 former_carriers: []

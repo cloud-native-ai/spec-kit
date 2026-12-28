@@ -33,14 +33,14 @@ CLI 缺省 qodercli；SSH 传输细则见 `ssh-utils`。
 **委派职责**（本手册是编排者，bootstrap 动作的执行主体按执行拓扑选择承载形态；承接技能可选——本技能独立
 运行时不强制）：
 
-- **盘点**：`scripts/mechanism-inventory.py` 与 `scripts/logical-framework.py` 由编排者直接运行（只读脚本，无需子代理）；远端盘点经 `ssh + su` 形态执行。
+- **盘点**：`.specify/scripts/mechanism-inventory.py` 与 `.specify/scripts/logical-framework.py` 由编排者直接运行（只读脚本，无需子代理）；远端盘点经 `ssh + su` 形态执行。
 - **本地拓扑（默认）**：`specify init` / bootstrap 内容命令的派发 MUST 按上一段的 fork / subprocess 承载缺省执行；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
 - **远端拓扑**：bootstrap 命令经 **run-agent**（`../../internal/run-agent/SKILL.md`）以拓扑声明派发外部子代理，`ssh + su` 进入执行侧。
 - **职责切分线**：bootstrap（install/refresh + 首批内容 + handoff）= 本技能；周期性维护（reconcile/strengthen/verify/report）= `sdd-house-keeping`；SDD 阶段循环 = `sdd-loop-driver`；创建/派发/修正 = create-agent / run-agent / improve-agent。
 
 ## 机制矩阵维度定义（S1）
 
-`scripts/mechanism-inventory.py` 对 `<project-dir>/.specify/` 输出以下维度（每个 ok/missing）：
+`.specify/scripts/mechanism-inventory.py` 对 `<project-dir>/.specify/` 输出以下维度（每个 ok/missing）：
 
 | 维度 | 判定 | 对应机制 |
 |------|------|----------|

@@ -2,8 +2,8 @@
 """Surface-interface classification checker (Feature 113) — read-only.
 
 The single owner of the criteria and the values' meaning is
-``shared/definitions/surface-interface-definitions.md``; the marker's key and grammar stay
-owned by ``shared/definitions/script-interface-definitions.md``. This engine restates
+``.specify/shared/definitions/surface-interface-definitions.md``; the marker's key and grammar stay
+owned by ``.specify/shared/definitions/script-interface-definitions.md``. This engine restates
 neither: it enumerates the authoritative surface tree at run time and reports what the
 declarations say.
 
@@ -26,7 +26,7 @@ Actions:
 * ``lookup --unit-id <id>`` — return exactly one surface record with the same fields as an
   inventory row; an internal skill carries its declared ``human_entry``.
 
-Two tree modes exist. **framework-source** enumerates ``templates/commands/*.md``,
+Two tree modes exist. **framework-source** enumerates ``.specify/templates/commands/*.md``,
 ``skills/external/*/SKILL.md`` and ``skills/internal/*/SKILL.md``. **client-install**
 enumerates ``.specify/skills/<name>/SKILL.md``, ``.specify/skills/internal/<name>/SKILL.md``
 and the present per-tool command-copy trees (the generated marker line carries the value;
@@ -67,7 +67,7 @@ FINDING_KINDS = (
 FRAMEWORK_SOURCE = "framework-source"
 CLIENT_INSTALL = "client-install"
 
-COMMAND_ROOT = "templates/commands"
+COMMAND_ROOT = ".specify/templates/commands"
 EXTERNAL_SKILL_ROOT = "skills/external"
 INTERNAL_SKILL_ROOT = "skills/internal"
 CLIENT_SKILL_ROOT = ".specify/skills"
@@ -588,7 +588,7 @@ def build_parser() -> argparse.ArgumentParser:
             "Read-only surface-interface checker: --action check judges every command and "
             "skill declaration; --action inventory emits the derived single view; --action "
             "lookup --unit-id <id> returns one surface record. Two tree modes: "
-            "framework-source (templates/commands + skills/external + skills/internal) and "
+            "framework-source (.specify/templates/commands + skills/external + skills/internal) and "
             "client-install (.specify/skills + present per-tool command-copy trees)."),
     )
     _sig_configure(

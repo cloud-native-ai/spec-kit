@@ -29,7 +29,7 @@ from pathlib import Path
 
 
 # The declaration layer's single read entry (Feature 105): the store set is read from
-# `shared/declarations/facts/runtime-store-layout.yaml`, never re-spelled here (C-6).
+# `.specify/shared/declarations/facts/runtime-store-layout.yaml`, never re-spelled here (C-6).
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:  # the reader ships beside the engine; a sandbox copy without it still runs
@@ -477,7 +477,7 @@ def check_dead_references(root: Path) -> list:
             except ValueError:
                 continue
             repo_root_resolved = root / target if _has_prefix(
-                target, MATERIAL_TARGET_PREFIXES + ("scripts/", "shared/", "templates/",
+                target, MATERIAL_TARGET_PREFIXES + (".specify/scripts/", ".specify/shared/", ".specify/templates/",
                                                     "skills/", "agents/", "src/", "tests/")) else None
             if resolved.exists() or (repo_root_resolved and repo_root_resolved.exists()):
                 continue
@@ -649,7 +649,7 @@ def parse_mirror_drift_lines(text: str) -> list:
 
 # Orphan-dir detection is scoped to the skills pairs: `agents/` mirrors only
 # *.agent.md files while `.specify/agents/` additionally carries legitimate
-# runtime structure (templates/instances/execution per agent-definitions),
+# runtime structure (.specify/templates/instances/execution per agent-definitions),
 # so source-less dirs there are not rename residue. Two source layers map to
 # two runtime shapes (external flat, internal nested) — keep in step with
 # sync-mirrors.py MIRROR_PAIRS.
@@ -1033,7 +1033,7 @@ def collect_semantic_candidates(root: Path):
         paths = extract_repo_paths(text)
         # file-like fragments without a rooted prefix still carry locating
         # power as glob pathspecs ("*platforms/opencode.mjs" matches
-        # scripts/js/.../platforms/opencode.mjs) — absence-of-work claims are
+        # .specify/scripts/js/.../platforms/opencode.mjs) — absence-of-work claims are
         # often contradicted by commits that PREDATE the claim date, so the
         # pack carries the latest bounded history instead of a since-window
         fragments = [f for f in FILE_FRAGMENT_RE.findall(text) if f not in paths]

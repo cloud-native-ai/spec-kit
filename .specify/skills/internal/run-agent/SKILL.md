@@ -128,7 +128,7 @@ without a non-empty `channel_reason` is a defect to surface, never a record to w
 `supported` but the protocol surface is unavailable at dispatch time, the parent MUST
 disclose the divergence by name on the existing explicit anomaly line and MUST NOT
 silently re-judge the attempt as completed or failed, nor rewrite the recorded channel
-identity to `stdio`. The anomaly-line form is owned by `shared/guidelines/fast-fail.md`.
+identity to `stdio`. The anomaly-line form is owned by `.specify/shared/guidelines/fast-fail.md`.
 
 **Channel-identity conflict (owner by pointer)**: when the parent's record and the child's
 record disagree on the channel identity, the parent MUST produce a named conflict row

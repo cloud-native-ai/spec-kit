@@ -1,6 +1,6 @@
 # Prompt Adherence Definitions(提示遵从度评价定义·真源)
 
-> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Evaluation)的唯一 owner(所有者),框架源在 `shared/definitions/prompt-adherence-definitions.md`,安装为 `shared/definitions/prompt-adherence-definitions.md`。它拥有受评价的前提链、双层模型、信号目录(行与准入判据)、读取契约字段含义、盲区登记与本特性红线;任何其他承载这些事实的表面 MUST 指向本文件,MUST NOT 复述其表格或枚举。分工(FR-019):本文件拥有**含义**;五个声明事实 `shared/declarations/facts/prompt-adherence-*.yaml` 拥有**值域**,经 `scripts/python/declaration_reader.py` 读取;引擎 `scripts/python/prompt-adherence.py` 拥有 **schema 与行为**;框架地图与任何技能/命令面只携带指针。
+> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Evaluation)的唯一 owner(所有者),框架源在 `.specify/shared/definitions/prompt-adherence-definitions.md`,安装为 `.specify/shared/definitions/prompt-adherence-definitions.md`。它拥有受评价的前提链、双层模型、信号目录(行与准入判据)、读取契约字段含义、盲区登记与本特性红线;任何其他承载这些事实的表面 MUST 指向本文件,MUST NOT 复述其表格或枚举。分工(FR-019):本文件拥有**含义**;五个声明事实 `.specify/shared/declarations/facts/prompt-adherence-*.yaml` 拥有**值域**,经 `.specify/scripts/python/declaration_reader.py` 读取;引擎 `.specify/scripts/python/prompt-adherence.py` 拥有 **schema 与行为**;框架地图与任何技能/命令面只携带指针。
 
 ## Owner Declaration(所有者声明)
 
@@ -19,30 +19,30 @@
 
 宿主提示层(Host Prompt Layer,令牌 `host-prompt`)是运行期拥有的提示面——宿主系统提示加用户直接提示——不由本框架编写;它的原始文本从不被读取(隐私红线见 § Blind-Spot Register 的 `host-prompt-content` 条目)。
 
-项目规则文件层(Project Rule File Layer,令牌 `project-rules`)是本框架发布的指令面:`.specify/instructions.md` 及其受支持兼容符号链接(`AGENTS.md`、`QODER.md`、`HERMES.md`、`.qoder/project_rules.md`、`.qoder/rules/instructions.md`);该指令面的事实 owner 仍是 `shared/workflow/symlink-model.md`,本文件按路径抵达,MUST NOT 另立第二份定义。
+项目规则文件层(Project Rule File Layer,令牌 `project-rules`)是本框架发布的指令面:`.specify/instructions.md` 及其受支持兼容符号链接(`AGENTS.md`、`QODER.md`、`HERMES.md`、`.qoder/project_rules.md`、`.qoder/rules/instructions.md`);该指令面的事实 owner 仍是 `.specify/shared/workflow/symlink-model.md`,本文件按路径抵达,MUST NOT 另立第二份定义。
 
-宿主与项目 harness 的既有辨析按路径抵达 `shared/guidelines/better-harness.md` 的术语消歧段;层令牌的值域由 `shared/declarations/facts/prompt-adherence-layers.yaml` 拥有,核心概念行带双语形态(owner: `shared/guidelines/bilingual-expression.md`)。
+宿主与项目 harness 的既有辨析按路径抵达 `.specify/shared/guidelines/better-harness.md` 的术语消歧段;层令牌的值域由 `.specify/shared/declarations/facts/prompt-adherence-layers.yaml` 拥有,核心概念行带双语形态(owner: `.specify/shared/guidelines/bilingual-expression.md`)。
 
 ## Signal Catalog(信号目录)
 
 ### Admission Criteria(准入判据)
 
-一个信号类只有同时满足以下五条时才进入目录:(a) 既有机制在既有生命周期点产出它并持久化在既有存储中;(b) 携带机器可读的源标识;(c) 其含义可由封闭词表或声明推导判定;(d) 声明其层归属与强度(值域分别为 `shared/declarations/facts/prompt-adherence-layers.yaml` 与 `shared/declarations/facts/prompt-adherence-strengths.yaml`);(e) 能在证据纪律下诚实表达「不可观察」。不满足 (a) 的信号列入 § Blind-Spot Register(盲区登记);本特性 MUST NOT 通过新采集点合成它。
+一个信号类只有同时满足以下五条时才进入目录:(a) 既有机制在既有生命周期点产出它并持久化在既有存储中;(b) 携带机器可读的源标识;(c) 其含义可由封闭词表或声明推导判定;(d) 声明其层归属与强度(值域分别为 `.specify/shared/declarations/facts/prompt-adherence-layers.yaml` 与 `.specify/shared/declarations/facts/prompt-adherence-strengths.yaml`);(e) 能在证据纪律下诚实表达「不可观察」。不满足 (a) 的信号列入 § Blind-Spot Register(盲区登记);本特性 MUST NOT 通过新采集点合成它。
 
-目录的增删 MUST 是一次 owner 修订(含义、目录行与本文件覆盖图中的 `AB-NN` 映射)加 `shared/declarations/facts/prompt-adherence-signals.yaml` 成员的同一次变更:MUST NOT 存在第二张映射表或注册表;仅当被增行的读取面本身变化时才改引擎,否则经既有所有者引擎读取;退役行的既有日期化记录继续作为日期化记录按自身引用可重放,当前读取遵循新声明集并盖其摘要。
+目录的增删 MUST 是一次 owner 修订(含义、目录行与本文件覆盖图中的 `AB-NN` 映射)加 `.specify/shared/declarations/facts/prompt-adherence-signals.yaml` 成员的同一次变更:MUST NOT 存在第二张映射表或注册表;仅当被增行的读取面本身变化时才改引擎,否则经既有所有者引擎读取;退役行的既有日期化记录继续作为日期化记录按自身引用可重放,当前读取遵循新声明集并盖其摘要。
 
 ### Rows(目录行)
 
-本表是信号目录的唯一声明处:行 id 的值域见 `shared/declarations/facts/prompt-adherence-signals.yaml`,以下逐行归因按声明报告、绝不于读时重新指派(FR-009)。`store` 的值是 `shared/declarations/facts/runtime-store-layout.yaml#/statement` 声明的 store 名(根为其 `.specify/<store-name>/` 投影),probe 行读注册表而非 store(`registry`)。`allowed_states` 是正状上限;缺席态(`Unobserved`、`not_evaluated`)对每一行普遍可用。`—` 表示该行不声明该项。
+本表是信号目录的唯一声明处:行 id 的值域见 `.specify/shared/declarations/facts/prompt-adherence-signals.yaml`,以下逐行归因按声明报告、绝不于读时重新指派(FR-009)。`store` 的值是 `.specify/shared/declarations/facts/runtime-store-layout.yaml#/statement` 声明的 store 名(根为其 `.specify/<store-name>/` 投影),probe 行读注册表而非 store(`registry`)。`allowed_states` 是正状上限;缺席态(`Unobserved`、`not_evaluated`)对每一行普遍可用。`—` 表示该行不声明该项。
 
 | row_id | record_predicate | store | read_surface | identity_fields | timestamp_field | layer | strength | allowed_states | deviation_classes |
 |--------|------------------|-------|--------------|-----------------|-----------------|-------|----------|----------------|-------------------|
 | run-determination-record | `.specify/session/` 中 tag `run-determination` 的 run-determination 记忆条目(schema `1`) | session | `run-determination.py::load_determinations` | run_id | determined_at | host-prompt | indirect | Exercised | axis-regression, green-unproven |
 | exec-quant-record | `kind: speckit.exec-quant` 记录(schema 版本由 `quant-record-schema.yaml` 声明) | exec-quant | `exec-quant.py::load_records` | run_id | collected_at | project-rules | indirect | Exercised | — |
 | feedback-entry | `.specify/feedback/` 中 `run_id` 不携带 `gate:` 族前缀的 feedback 条目(仅元数据面) | feedback | `feedback-utils.py::scan_entries` | run_id | created | project-rules | direct | Exercised | — |
-| gate-observation-record | 门控观察族的 feedback 条目:`run_id` = `gate:<gate_id>:<UTC ts>`(前缀协议 owner:`shared/guidelines/confirmation-gates.md`) | feedback | `feedback-utils.py::scan_entries` | run_id | created | project-rules | direct | Exercised | — |
+| gate-observation-record | 门控观察族的 feedback 条目:`run_id` = `gate:<gate_id>:<UTC ts>`(前缀协议 owner:`.specify/shared/guidelines/confirmation-gates.md`) | feedback | `feedback-utils.py::scan_entries` | run_id | created | project-rules | direct | Exercised | — |
 | evidence-finding | 证据运行的 finding 项(`kind: speckit.evidence-findings`,`schemaVersion: 1`;项字段钉在 `FINDINGS_PROJECTION_FIELDS`) | evidence | `evidence-utils.py::load_index` + `run-determination.py::FINDINGS_PROJECTION_FIELDS` | runId | created | project-rules | indirect | Exercised | evidence-missing |
-| probe-registry-declaration | probe 注册表声明对象(`shared/definitions/probe-definitions.md`) | registry | `probe-utils.py::load_probe_registry` | — | — | project-rules | indirect | Wired | — |
+| probe-registry-declaration | probe 注册表声明对象(`.specify/shared/definitions/probe-definitions.md`) | registry | `probe-utils.py::load_probe_registry` | — | — | project-rules | indirect | Wired | — |
 
 偏差类的推导引源引擎自身的裁决值域,含义见 § Reading Contract(读取契约)的偏差真实性规则;不声明任何类的行永不产生负面观察。probe 行是声明行:每次读取对当前状态评价一次,run-identity-exempt 且 window-exempt;`Wired` 是它的正状上限(已配置不等于已演练)。instructions reconcile 观察 MUST NOT 进入目录,直到某 store 持久化它们(今天没有)——它们保持 § Blind-Spot Register 的盲区类。
 
@@ -55,17 +55,17 @@
 | host-prompt-content | 宿主系统提示原文与用户直接提示文本从不被读取(隐私红线),因此宿主层规则级遵从没有传感器。 | 无——隐私红线:原始宿主与用户提示文本永不读取;任何 owner 许可的变更必须先定义一个宿主发出的、结构化的非文本信号。 |
 | host-rule-surfacing | 宿主环境是否真的加载并呈现项目规则文件,不留记录。 | 由宿主在加载/呈现项目规则文件时写出结构化事件记录。 |
 | in-turn-rule-behavior | 某一规则节是否在本回合被遵守,没有把回合行为与规则绑定的结构化记录。 | 一个把规则节与观察到的回合行为绑定、且经持久化存储保留的逐回合记录。 |
-| anomaly-line-persistence | 派发返回时的 fast-fail anomaly 行不被持久化;被 run-determination 所有者放弃的红状态生产器 MUST NOT 在此重新引入,边界仍归 `shared/guidelines/fast-fail.md`。 | 不得重新引入红状态生产器;任何持久化变更必须先取得 run-determination 所有者的许可。 |
+| anomaly-line-persistence | 派发返回时的 fast-fail anomaly 行不被持久化;被 run-determination 所有者放弃的红状态生产器 MUST NOT 在此重新引入,边界仍归 `.specify/shared/guidelines/fast-fail.md`。 | 不得重新引入红状态生产器;任何持久化变更必须先取得 run-determination 所有者的许可。 |
 | gate-breach-and-silent-skip | 未过必需确认门就行动、或静默跳过必需步骤,都不记录事件;缺席 MUST NOT 读成违规。 | 在必需确认门被绕过或必需步骤被跳过时写出事件记录——事件本身被记录时才可进入目录。 |
 | instruction-drift-between-reconciles | 指令节漂移只在 reconcile 运行时可见,且不持久化观察。 | 在 reconcile 运行时把观察持久化到既有存储(经该存储所有者许可)。 |
 
 **`host-prompt-content` privacy red line**:原始宿主系统提示与用户直接提示文本从不被读取,读取输出永不复制原始用户对话文本。
 
-**`anomaly-line-persistence` boundary**:fast-fail anomaly 行的持久化边界由 `shared/guidelines/fast-fail.md` 拥有;本特性只把它的缺席登记为盲区,不重新引入被放弃的红状态生产器。
+**`anomaly-line-persistence` boundary**:fast-fail anomaly 行的持久化边界由 `.specify/shared/guidelines/fast-fail.md` 拥有;本特性只把它的缺席登记为盲区,不重新引入被放弃的红状态生产器。
 
 ## Premise Chain & Coverage Map(前提链与覆盖图)
 
-本框架的每一项机制都建立在一个前提上:智能体确实遵从了它收到的提示。下列前提链把它分解为十二条具名假定行为(`AB-NN`,文档序致密):六条各映射到恰好一个目录行(可观察的传感器半边),六条各映射到恰好一个盲区条目(今天没有持久化传感器的半边)。机器检查双向执行该映射——假定行为目标不解析、无假定行为引用的目录行、无假定行为引用的盲区都是发现——因此一个假定无法悄悄算作成立。检查经 `python3 scripts/python/prompt-adherence.py --check-coverage` 触达(退出 `0` 零发现、`1` 排序后的发现列表、`2` owner 文档不可用)。
+本框架的每一项机制都建立在一个前提上:智能体确实遵从了它收到的提示。下列前提链把它分解为十二条具名假定行为(`AB-NN`,文档序致密):六条各映射到恰好一个目录行(可观察的传感器半边),六条各映射到恰好一个盲区条目(今天没有持久化传感器的半边)。机器检查双向执行该映射——假定行为目标不解析、无假定行为引用的目录行、无假定行为引用的盲区都是发现——因此一个假定无法悄悄算作成立。检查经 `python3 .specify/scripts/python/prompt-adherence.py --check-coverage` 触达(退出 `0` 零发现、`1` 排序后的发现列表、`2` owner 文档不可用)。
 
 | Assumed behavior | Statement | Target kind | Target |
 |---|---|---|---|
@@ -136,7 +136,7 @@
 
 读取状态从范围推导,两种输出形态共用同一推导:解析范围内目录记录数为零 → `no-data`;显式 `--run` 匹配零条记录 → `not-found`;否则任一观察为 `not_evaluated` → `partial`,所有观察均已评价 → `complete`。四种状态都以退出 `0` 产出读取。
 
-退出码封闭(owner:`shared/definitions/script-interface-definitions.md`):`0` 已产出读取(含 `no-data` 与 `not-found`)或覆盖检查干净;`1` 覆盖检查报告发现;`2` 无法产出读取——不可用的声明层或 owner 文档、五个声明集或本文件表格中的未知令牌、命令行上的未知选项、目录行点名未声明的 store、非法参数。记录级的未知值令牌不是退出 `2` 的原因:它进入 `invalid_sources`,读取以退出 `0` 继续。
+退出码封闭(owner:`.specify/shared/definitions/script-interface-definitions.md`):`0` 已产出读取(含 `no-data` 与 `not-found`)或覆盖检查干净;`1` 覆盖检查报告发现;`2` 无法产出读取——不可用的声明层或 owner 文档、五个声明集或本文件表格中的未知令牌、命令行上的未知选项、目录行点名未声明的 store、非法参数。记录级的未知值令牌不是退出 `2` 的原因:它进入 `invalid_sources`,读取以退出 `0` 继续。
 
 ### Ordering, tie-breaks, duplicates and caps(排序、并列决胜、重复与上限)
 
@@ -173,15 +173,15 @@
 - 不读取原始宿主系统提示或原始用户对话文本。
 - 不访问网络、不执行自动传输;读数留在项目内。
 - 宿主层观察只服务本框架的集成决策,绝不包装成关于宿主产品的反馈;feedback 目标仍是框架自身。
-- feedback 红线(仅框架自身为目标、用户数据可选、零自动传输)由 `shared/workflow/feedback-step.md` 拥有,此处只按引用抵达,MUST NOT 复述。
+- feedback 红线(仅框架自身为目标、用户数据可选、零自动传输)由 `.specify/shared/workflow/feedback-step.md` 拥有,此处只按引用抵达,MUST NOT 复述。
 
 ## Entry(入口)
 
 本机制的唯一文档化调用:
 
 ```bash
-python3 scripts/python/prompt-adherence.py
+python3 .specify/scripts/python/prompt-adherence.py
 ```
 
-框架源是 `scripts/python/prompt-adherence.py`,安装副本是 `scripts/python/prompt-adherence.py`。裸调用打印默认范围的按运行读取;`--run <run-id>` 钉住运行身份;`--since` / `--until` 请求纵向读取;`--json` 输出机器可读形态;`--workspace-root PATH` 选择项目;`--check-coverage` 运行 § Premise Chain & Coverage Map 的覆盖检查。`-h` / `--help` / `--version` 按脚本接口契约(owner:`shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。
-钉住方法论(怎么把规则跨层钉住,与本评价的分工边界):`shared/definitions/pinning-definitions.md`。
+框架源是 `.specify/scripts/python/prompt-adherence.py`,安装副本是 `.specify/scripts/python/prompt-adherence.py`。裸调用打印默认范围的按运行读取;`--run <run-id>` 钉住运行身份;`--since` / `--until` 请求纵向读取;`--json` 输出机器可读形态;`--workspace-root PATH` 选择项目;`--check-coverage` 运行 § Premise Chain & Coverage Map 的覆盖检查。`-h` / `--help` / `--version` 按脚本接口契约(owner:`.specify/shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。
+钉住方法论(怎么把规则跨层钉住,与本评价的分工边界):`.specify/shared/definitions/pinning-definitions.md`。

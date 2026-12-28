@@ -16,9 +16,9 @@ classification: external
 | 作用域 | 覆盖 | 细节入口 |
 |--------|------|----------|
 | **A — Spec Kit 框架下的 git workflow** | 框架级 git workflow 治理、四模型可选、同步/合并与强推纪律、选择性合并、`.gitexcludes`；状态面 `.specify/workflow/git.md` 托管块 | 本文件 Workflow + references |
-| **B — 多环境协调** | 跨机器巡检、危险分级、依赖图与依赖优先排序 | `fleet-*` 五页 + `scripts/git_fleet.py` |
-| **C — 子模块编辑** | 子模块改码纪律（`project-<PARENT_SLUG>/*`）+ gitlink 抬升台账 | `submodule-*` 两页 + `scripts/record-bump.sh` + `assets/ledger-template.md` |
-| **D — 服务器置备** | 纯 SSH → Git 服务器（D1–D4 四期望态） | `server-*` 四页 + `scripts/provision-git-server.sh` / `ssh_config_insert.py` |
+| **B — 多环境协调** | 跨机器巡检、危险分级、依赖图与依赖优先排序 | `fleet-*` 五页 + `.specify/scripts/git_fleet.py` |
+| **C — 子模块编辑** | 子模块改码纪律（`project-<PARENT_SLUG>/*`）+ gitlink 抬升台账 | `submodule-*` 两页 + `.specify/scripts/record-bump.sh` + `assets/ledger-template.md` |
+| **D — 服务器置备** | 纯 SSH → Git 服务器（D1–D4 四期望态） | `server-*` 四页 + `.specify/scripts/provision-git-server.sh` / `ssh_config_insert.py` |
 
 跨作用域硬约束：① 环境无关——主机名/绝对路径一律由调用方 inventory 或参数提供；② 高影响动作（写远端、强推等）的分级确认以本文件下方确认表与各作用域规则为准；③ 数据源唯一——分支信息只在 `.specify/workflow/git.md` 托管块，子模块台账只在 `${SKILL_WORKDIR}/submodule-edits.md`。
 
@@ -117,11 +117,11 @@ python3 "${SKILL_HOME}/scripts/git_fleet.py" --inventory <inventory.yaml> --stat
 
 ### 作用域 C — 子模块编辑（原 git-submodule-edit）
 
-两条纪律：① 子模块内每次编辑都在 `project-<PARENT_SLUG>/<topic>` 分支上（自当前 gitlink 检出，绝不 detached HEAD / main）；② 父仓 gitlink 抬升追加一行到 `${SKILL_WORKDIR}/submodule-edits.md` 台账。全流程、台账字段与命令见 `references/submodule-workflow.md` / `submodule-command-recipes.md`；助手 `scripts/record-bump.sh`。
+两条纪律：① 子模块内每次编辑都在 `project-<PARENT_SLUG>/<topic>` 分支上（自当前 gitlink 检出，绝不 detached HEAD / main）；② 父仓 gitlink 抬升追加一行到 `${SKILL_WORKDIR}/submodule-edits.md` 台账。全流程、台账字段与命令见 `references/submodule-workflow.md` / `submodule-command-recipes.md`；助手 `.specify/scripts/record-bump.sh`。
 
 ### 作用域 D — 服务器置备（原 git-server-init）
 
-把只有 SSH 的服务器置备成 Git 服务器——四期望态 D1 git 用户 / D2 裸仓库 / D3 授权公钥 / D4 本机 ssh config Host 条目与可移植契约（MUST NOT 内嵌主机清单/IP/内部主机名/绝对用户目录）见 `references/server-workflow.md`；`first-match-wins` 陷阱见 `server-ssh-config-entry.md`；脚本 `scripts/provision-git-server.sh` / `ssh_config_insert.py`。
+把只有 SSH 的服务器置备成 Git 服务器——四期望态 D1 git 用户 / D2 裸仓库 / D3 授权公钥 / D4 本机 ssh config Host 条目与可移植契约（MUST NOT 内嵌主机清单/IP/内部主机名/绝对用户目录）见 `references/server-workflow.md`；`first-match-wins` 陷阱见 `server-ssh-config-entry.md`；脚本 `.specify/scripts/provision-git-server.sh` / `ssh_config_insert.py`。
 
 ---
 

@@ -194,7 +194,7 @@ def _validate_domains(body):
 def _load_domains(repo):
     if declaration_reader is None:
         raise InputError(
-            "owner-unavailable: scripts/python/declaration_reader.py is unavailable",
+            "owner-unavailable: .specify/scripts/python/declaration_reader.py is unavailable",
             labeled=True)
     try:
         body = declaration_reader.load_fact(str(repo), FACT_SLUG)["body"]

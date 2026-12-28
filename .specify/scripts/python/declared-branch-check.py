@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """declared-branch-check.py — the deterministic declared-branch checker (Feature 118).
 
-Program-First discipline (`shared/guidelines/token-efficiency.md`): the implement gate's
+Program-First discipline (`.specify/shared/guidelines/token-efficiency.md`): the implement gate's
 declared-branch traceability reading has a fixed, decidable shape, so a program produces it.
 Behaviour contract: `.specify/specs/118-implement-branch-traceability/contracts/checker-interface.contract.md`
 (C-101…C-112). Record shapes and their invariants: the same feature's `data-model.md`
 (DM-002…DM-005, I-1…I-10). This script **implements** those schemas; it never redefines them,
 and it never restates the owner skill's obligations (those live in
-`skills/internal/implement-feature/SKILL.md`).
+`.specify/skills/internal/implement-feature/SKILL.md`).
 
 Two actions, and only two (C-103):
 
@@ -27,8 +27,8 @@ the baseline plus `git ls-files --others --exclude-standard`; the C-104 exclusio
 one row of the single `BRANCH_PATTERNS` table become candidates with a stable id (I-4).
 
 Usage:
-  python3 scripts/python/declared-branch-check.py collect --feature-dir <dir> --baseline <sha> [--repo <root>]
-  python3 scripts/python/declared-branch-check.py derive  --feature-dir <dir> --baseline <sha> [--repo <root>]
+  python3 .specify/scripts/python/declared-branch-check.py collect --feature-dir <dir> --baseline <sha> [--repo <root>]
+  python3 .specify/scripts/python/declared-branch-check.py derive  --feature-dir <dir> --baseline <sha> [--repo <root>]
 
 Exit codes (C-111):
   0  the reading is green (untraceable = 0)
@@ -105,7 +105,7 @@ FAMILY_SURFACE = {
 }
 
 #: DM-005 anchor grammars (the resolution sources are `data-model.md` § Anchor resolution
-#: sources; the clause grammar's owner is `shared/definitions/contract-clause-definitions.md`,
+#: sources; the clause grammar's owner is `.specify/shared/definitions/contract-clause-definitions.md`,
 #: consumed through `clause_extract.py` rather than re-implemented here).
 FR_TOKEN_RE = re.compile(r"^FR-\d{3}$")
 CLAUSE_TOKEN_RE = re.compile(r"^C-\d+(?:\.\d+)?$")
@@ -139,7 +139,7 @@ def _git(repo, *args):
 
 def _script_repo_root():
     root = Path(__file__).resolve().parents[2]
-    # Guard: through the `scripts/python/` mirror, parents[2] is `.specify`; a
+    # Guard: through the `.specify/scripts/python/` mirror, parents[2] is `.specify`; a
     # directory named `.specify` is never a repository root.
     if root.name == ".specify":
         root = root.parent

@@ -54,7 +54,7 @@ uname -s   # Darwin → macOS；Linux → linux
 | `references/intents/` | agent-ops / agent-diagnose / agent-setup |
 | `references/setup/` | unified-variables / supported-tuples / available-tuples / permission-modes / usage-examples |
 | `references/agent-page-contract.md` | Agent 知识页结构契约 |
-| `scripts/` | config-agent.sh（统一环境变量装配） |
+| `.specify/scripts/` | config-agent.sh（统一环境变量装配） |
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../manage-agents/SKILL.md` 并遵照正文执行（不经人类聊天入口）

@@ -4,7 +4,7 @@
 principle, the closed vocabulary and its meaning, the classification criterion, the human
 response contract, the programmatic contract, the rollout batches and the completion
 criterion. The `classification` marker's **key and grammar** are owned by
-`shared/definitions/script-interface-definitions.md`; this page owns only what the values
+`.specify/shared/definitions/script-interface-definitions.md`; this page owns only what the values
 mean. Every other document — the constitution, `.specify/instructions.md`, the framework
 map, the skills guide, templates and docs — carries a pointer to this page and MUST NOT
 restate its rules.
@@ -38,7 +38,7 @@ member of the vocabulary.
 
 The `classification` marker carries exactly one meaning — the surface's facing (面向). Any
 older provenance or distribution reading of the same marker is retired; provenance is
-signalled by the distribution layer path alone (`shared/definitions/script-interface-definitions.md` § 1.5).
+signalled by the distribution layer path alone (`.specify/shared/definitions/script-interface-definitions.md` § 1.5).
 
 ## 3. Classification Criterion (Declared, Never Inferred)
 
@@ -48,21 +48,21 @@ convenience and self-description MUST NOT be used to infer, override or repair a
 declaration. The directory layer is used only to raise a conflict finding, never to pick a
 side.
 
-- Every command template (`templates/commands/*.md`) MUST declare `external`; a command
+- Every command template (`.specify/templates/commands/*.md`) MUST declare `external`; a command
   declaring `internal` is a `command-entry-conflict`.
 - A skill under `skills/external/` MUST declare `external`; a skill under `skills/internal/`
   MUST declare `internal`; a contradiction is a `layer-conflict` naming both the value and
   the layer.
 
 A surface declares its classification exactly once, in the YAML frontmatter of its file
-(key and grammar: `shared/definitions/script-interface-definitions.md`). Zero occurrences,
+(key and grammar: `.specify/shared/definitions/script-interface-definitions.md`). Zero occurrences,
 two occurrences, or a value outside the closed set are findings, never defaults.
 
 ## 4. Surface Scope and the Authoritative Tree
 
 Each installation has **exactly one authoritative surface tree**:
 
-- **framework-source mode** enumerates `templates/commands/*.md`, `skills/external/*/SKILL.md`
+- **framework-source mode** enumerates `.specify/templates/commands/*.md`, `skills/external/*/SKILL.md`
   and `skills/internal/*/SKILL.md`;
 - **client-install mode** enumerates `.specify/skills/<name>/SKILL.md`,
   `.specify/skills/internal/<name>/SKILL.md` and the present per-tool command-copy trees.
@@ -75,7 +75,7 @@ deduplicated and required to agree (`copy-disagreement` names the stem and the c
 values, never a silently preferred tool tree).
 
 The single surface inventory is **derived per run** by the read-only checker
-`scripts/python/surface-interface-check.py` (`--action check` / `inventory` / `lookup`). A
+`.specify/scripts/python/surface-interface-check.py` (`--action check` / `inventory` / `lookup`). A
 hand-written per-surface classification table, a second data file and a cached inventory
 used as a gate input MUST NOT exist.
 
@@ -188,16 +188,16 @@ User-facing documentation that presents a surface MUST present its classificatio
 projection of the source marker and MUST NOT teach a programmatic usage block as the primary
 human experience. The projection line form is:
 
-`**接口面向 (Facing)**: \`<value>\`（<synonym>）— 投影自源模板 \`templates/commands/<stem>.md\` 的 \`classification\` 标记。`
+`**接口面向 (Facing)**: \`<value>\`（<synonym>）— 投影自源模板 \`.specify/templates/commands/<stem>.md\` 的 \`classification\` 标记。`
 
 A drift guard compares the presented value with the source marker; a mismatch is a defect.
 
 ## 10. Boundaries
 
 - This axis is distinct from the **`flow_class`** execution/expression axis (owner:
-  `shared/definitions/flow-class-definitions.md`); neither reads the other.
+  `.specify/shared/definitions/flow-class-definitions.md`); neither reads the other.
 - This axis is distinct from the probe **`kind`** collection axis
-  (`shared/definitions/probe-definitions.md`); both concepts keep their own names.
+  (`.specify/shared/definitions/probe-definitions.md`); both concepts keep their own names.
 - This axis is distinct from **tool record** definitions (`.specify/tools/`); a tool record
   is not a surface classification.
 - This contract adds no network behavior, no second dispatch mechanism, no new runtime store,

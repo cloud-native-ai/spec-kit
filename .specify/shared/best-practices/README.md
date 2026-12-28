@@ -35,7 +35,7 @@
 2. **复核(晋升)**:一条观察只有在被证明**通用**时才成为条目——判据 = **反复出现**,或**一次明确的用户纠正**。本节**拥有**该晋升程序与通用判据:满足判据时,按本程序把观察沉淀为条目,落到观察 `--review` 文本所命名的 owner 文件,并遵守「条目形态」节;晋升不改写既有观察记录、不新增 feedback 状态、不建立并行的晋升台账。
 3. **留痕**:每条晋升条目 MUST 携带 `**来源**` 项目符号,至少给出以下之一——feedback 条目 ID / 提交号(hex,≥7 位)/ 会话原话引用——并写明「通用」判定依据(反复出现或一次明确的用户纠正),使条目可回溯到其实证。首条种子豁免来源行。
 4. **知识记录义务**:晋升沉淀之外的知识记录义务与强调升级按指针归 `.specify/shared/guidelines/knowledge-promotion.md`,本节只引用、不复述其取值。
-5. **红线**:干净运行 MUST NOT 追加空洞条目;MUST NOT 编造数值或证据;存量模块由 `scripts/python/sync-mirrors.py` 镜像到 `.specify/shared/best-practices/`,MUST 保持字节一致。
+5. **红线**:干净运行 MUST NOT 追加空洞条目;MUST NOT 编造数值或证据;存量模块由 `.specify/scripts/python/sync-mirrors.py` 镜像到 `.specify/shared/best-practices/`,MUST 保持字节一致。
 
 本模块只承载**内容**;观察的记录按指针复用既有 feedback 引擎,知识记录义务按指针归既有 owner,晋升程序与通用判据为本节自有规则——不新建存储或渲染器。
 

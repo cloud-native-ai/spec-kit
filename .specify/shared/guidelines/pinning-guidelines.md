@@ -1,6 +1,6 @@
 # Pinning Guidelines(钉住行为指导)
 
-> **Owner**: 本页是钉住方法论的行为指导;语义与阈值归定义层 owner `shared/definitions/pinning-definitions.md`(单一定义源),本页只把定义层判据转化为决策分支,以「路径(+ 节锚)」指向 owner,MUST NOT 复述其闭集或数值字面量。
+> **Owner**: 本页是钉住方法论的行为指导;语义与阈值归定义层 owner `.specify/shared/definitions/pinning-definitions.md`(单一定义源),本页只把定义层判据转化为决策分支,以「路径(+ 节锚)」指向 owner,MUST NOT 复述其闭集或数值字面量。
 
 ## Decision Branches(决策分支)
 
@@ -15,7 +15,7 @@
 
 ### (b) Which layer(在哪一层钉)
 
-- 按规则类型与消费时刻选层;层令牌经 owner 指针抵达——`shared/definitions/pinning-definitions.md` § Layer Model(层模型)。本页不复述令牌集合。
+- 按规则类型与消费时刻选层;层令牌经 owner 指针抵达——`.specify/shared/definitions/pinning-definitions.md` § Layer Model(层模型)。本页不复述令牌集合。
 - **动作**:在 owner 的层令牌集合中选定一个令牌并写入放置记录。
 
 ### (c) How many times(钉几次)
@@ -25,13 +25,13 @@
 
 ### (d) Verify no longer ignored(如何验证不再被忽略)
 
-- 按 owner 页的可观测判据取既有读数与既有门的读数——`shared/definitions/pinning-definitions.md` § Observability(可观测判据)。缺席不读为成功。
+- 按 owner 页的可观测判据取既有读数与既有门的读数——`.specify/shared/definitions/pinning-definitions.md` § Observability(可观测判据)。缺席不读为成功。
 - **动作**:记录一次读数(命令 + 结果指针),或在缺席时按 109 的读取状态如实记录。
 
 ### (e) Co-exist with the L1 budget(与 L1 预算共存)
 
 - 先把细节下推到 L2 / L3 并在 L1 保留契约行与指针。
-- 以形状门 owner 裁决收口:`skills/external/improve-skills/scripts/skill-shape.py`;不得静默超出。
+- 以形状门 owner 裁决收口:`.specify/skills/improve-skills/scripts/skill-shape.py`;不得静默超出。
 - **动作**:执行形状门读一次并以退出码收口(或按 improve-skills Hard Constraints 记录例外)。
 
 ### (f) Switch to an L3 executable pin(何时改判为 L3 可执行钉)
@@ -42,4 +42,4 @@
 ## Boundary(边界)
 
 - 决策分支只引用定义层事实,不复制任何闭集表、阈值或枚举;机械扫描(复用定义层 owner 声明的计量单位)是验收证据,人工抽查仅作辅助。
-- 机制与预算归各机制 owner(`skills/external/improve-skills/references/skill-slimming-principles.md`、`skills/external/improve-skills/scripts/skill-shape.py`),本页不复述。
+- 机制与预算归各机制 owner(`.specify/skills/improve-skills/references/skill-slimming-principles.md`、`.specify/skills/improve-skills/scripts/skill-shape.py`),本页不复述。

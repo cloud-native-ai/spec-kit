@@ -4,7 +4,7 @@
 
 ## Stage Prompt Skeleton（三段骨架，每阶段一次）
 
-每阶段把以下三段完整指令交给阶段子代理：远端外部派发写入提示词文件（`prompt-<line>-<stage>.md`）；本地 **fork 承载**经 `scripts/stage-runner.sh` 以 stdio/提示词文件传入（形态见 `dispatch-recipes.md`；同族 `qodercli` 子进程），异构 agent 走 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）。阶段名替换 `<STAGE>`。
+每阶段把以下三段完整指令交给阶段子代理：远端外部派发写入提示词文件（`prompt-<line>-<stage>.md`）；本地 **fork 承载**经 `.specify/scripts/stage-runner.sh` 以 stdio/提示词文件传入（形态见 `dispatch-recipes.md`；同族 `qodercli` 子进程），异构 agent 走 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）。阶段名替换 `<STAGE>`。
 
 **红线（反嵌套拓扑）**：提示词是子代理的**全部输入**，三段骨架之外不得夹带驱动机制本身——反嵌套义务真源已上收 run-agent 派发治理（不引用驱动/循环技能、不指示加载技能、不含循环逻辑；派发前拦截），本行保留提醒并引用、不复述义务全文（analyze C-28）。
 
@@ -95,7 +95,7 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 阶段完成判定由**独立校验步骤**执行——校验者不是该阶段的执行子代理（由主代理自身核验，或另行派发一个校验子代理）。四条件同时成立才判完成：
 
 1. **哨兵（必要条件）**：本次阶段输出的最后一行是 `<STAGE>-DONE`。日志正文中出现的历史回显不算——只认本次输出末尾。
-2. **产物核验（充分条件之一）**：`git log` 出现该阶段的新增提交；该阶段的 spec 产物文件存在（requirements 阶段 → requirements.md；plan 阶段 → plan.md；tasks 阶段 → tasks.md；checklist 阶段 → checklists/ 目录新增清单文件；analyze 阶段 → 产物核验指向 `<spec-dir>/analyze-reports/round-<NN>/` 最新轮次（现存 `round-NN` 最大编号）的持久化 `report.md` 与 `findings.jsonl`（路径/轮次规则归 `shared/definitions/analyze-report-definitions.md` § 1/§ 2/§ 3）；阶段日志可保留为补充而不再是唯一产物，只读命令不产新提交，git log 新增提交对该阶段不作要求（analyze 仍对分析对象产物只读，获准写面仅限该持久化载体与既有 Wrap-up 记账——owner § 5）；implement 阶段 → 代码提交与测试；review 阶段 → review 产物）。
+2. **产物核验（充分条件之一）**：`git log` 出现该阶段的新增提交；该阶段的 spec 产物文件存在（requirements 阶段 → requirements.md；plan 阶段 → plan.md；tasks 阶段 → tasks.md；checklist 阶段 → checklists/ 目录新增清单文件；analyze 阶段 → 产物核验指向 `<spec-dir>/analyze-reports/round-<NN>/` 最新轮次（现存 `round-NN` 最大编号）的持久化 `report.md` 与 `findings.jsonl`（路径/轮次规则归 `.specify/shared/definitions/analyze-report-definitions.md` § 1/§ 2/§ 3）；阶段日志可保留为补充而不再是唯一产物，只读命令不产新提交，git log 新增提交对该阶段不作要求（analyze 仍对分析对象产物只读，获准写面仅限该持久化载体与既有 Wrap-up 记账——owner § 5）；implement 阶段 → 代码提交与测试；review 阶段 → review 产物）。
 3. **纪律合规抽查（充分条件之二）**：第②段的执行要求未被违反——脏文件未被提交/还原、无未授权 push、假设已记录。
 4. **Wrap-up 记账核验（记账条件）**：按该阶段的命令身份（`/speckit.<stage>`）或对应技能身份（`skill:<name>`），在 `session/` 找到 run-determination 记录、在 `feedback/` 找到对应 feedback 条目（引擎返回 `simple-unit` 或 `duplicate` 的跳过同样计入满足）；有特性上下文（spec 目录存在）时，该条目 MUST 带 `--feature` 且与当前 requirement key 一致。阶段输出 `WRAPUP-DEFERRED` 时，驱动者 MUST 在放行前亲自补跑三步（命令取自该阶段命令或技能的 Wrap-up），并把结果指针写入状态脊的 `wrapup` 字段；未补跑即判 INCOMPLETE。
 
@@ -133,7 +133,7 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 | plan U4（tasks 派发前） | `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage plan --repo <repo>` | 同上 |
 | tasks U4（analyze 派发前） | `python3 <skill-dir>/scripts/decomposition-check.py --mode tasks --requirements <spec-dir>/requirements.md --tasks <spec-dir>/tasks.md`，随后 `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage tasks --repo <repo>` | `split-required` 或 `fail` → 不得派发 analyze |
 | checklist U4（implement 派发前） | `python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <spec-dir>/requirements.md --json` | exit 0 且 `status=ok` 为完成条件之一；非 0 或非 ok → 修复 checklist 后重跑 |
-| 每次 U2 派发前 | `scripts/loop-state.py --action check-spine --line-id <line> --spine <spine>` | 非零阻断该派发并把校验结果记录到状态脊；规则/违规码指针与 watchbeat 写入义务见 `references/state-awareness.md` |
+| 每次 U2 派发前 | `.specify/scripts/loop-state.py --action check-spine --line-id <line> --spine <spine>` | 非零阻断该派发并把校验结果记录到状态脊；规则/违规码指针与 watchbeat 写入义务见 `references/state-awareness.md` |
 
 - 预检失败是**阶段门失败**，不是 analyze 的替代：修复后仍必须派发 analyze 并满足其 CRITICAL/HIGH 判据。
 - `--strict` 把 `missing-path` advisory 升级为阻挡；`--waive CHECK:path:line` 只做逐行豁免，理由写入状态脊。
@@ -307,7 +307,7 @@ sleep turn and do not start any resident service.
 
 ### 处置程序
 
-- **U2 派发前与 U5 停线前**：运行 `scripts/loop-state.py --action check-spine --line-id <line> --spine <spine>`（非零阻断该动作并把校验结果记录到状态脊）；watchbeat 写入义务与规则见 `references/state-awareness.md`（窗口开始 `event=watch-window`、窗口返回 `event=watch-return`；只证驱动者存在、不参与完成/存活判定）。
+- **U2 派发前与 U5 停线前**：运行 `.specify/scripts/loop-state.py --action check-spine --line-id <line> --spine <spine>`（非零阻断该动作并把校验结果记录到状态脊）；watchbeat 写入义务与规则见 `references/state-awareness.md`（窗口开始 `event=watch-window`、窗口返回 `event=watch-return`；只证驱动者存在、不参与完成/存活判定）。
 
 1. 终止判定 → 处置：
    - `ANOMALY` / `FAILED` / `DEAD` / `NO_SIGNAL` → 重试（重试前修复可归因原因：环境、提示词、断点判定、启动路径），计一次已试次数；

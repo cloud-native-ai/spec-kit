@@ -2,7 +2,7 @@
 """MIEB assessment engine — deterministic, read-only evaluation of bounded over-delivery.
 
 Reads two transient context projections, a candidate delta array and the one declared
-facts entry under `shared/declarations/facts/`, emits a closed-schema reading, and writes
+facts entry under `.specify/shared/declarations/facts/`, emits a closed-schema reading, and writes
 nothing. All machine-read value domains and closed token sets are read from the facts
 entry through `declaration_reader.load_fact`; the source carries no copy of them besides
 the two-line fail-closed vocabulary block below. CLI surfaces (`-h`, `--help`,

@@ -1,6 +1,6 @@
 # Pinning Definitions(钉住方法论定义·真源)
 
-> **Single source of truth(单一真源)**: 本文件是钉住方法论(Pinning Methodology)的唯一 owner(所有者),框架源在 `shared/definitions/pinning-definitions.md`,安装为 `shared/definitions/pinning-definitions.md`(镜像投影,永不手改)。它拥有本方法论的全部事实面(见下节十二个面);任何其他表面 MUST 以「路径(+ 节锚)」引用本文件,MUST NOT 复述其闭集、表格或阈值。
+> **Single source of truth(单一真源)**: 本文件是钉住方法论(Pinning Methodology)的唯一 owner(所有者),框架源在 `.specify/shared/definitions/pinning-definitions.md`,安装为 `.specify/shared/definitions/pinning-definitions.md`(镜像投影,永不手改)。它拥有本方法论的全部事实面(见下节十二个面);任何其他表面 MUST 以「路径(+ 节锚)」引用本文件,MUST NOT 复述其闭集、表格或阈值。
 
 ## Owner Declaration(所有者声明)
 
@@ -23,7 +23,7 @@
 
 - **被钉对象(pinned object)**:某个既有 owner 页所拥有的**规范性语句**(规则 / 契约行)——可被确定性守卫断言或被执行者遵循的陈述,其 owner 页以定义形态承载。
 - **钉住(Pinning)**:为决定该规则 (a) 在消费链的哪些时刻被披露、(b) 多处承载时何者为准,而对该规则所做的**跨层放置行为**。强调是同一放置行为的合成形态,不是不同的原子。
-- 钉住 MUST NOT 成为规则的首个或唯一定义(a pin MUST NOT be the rule's first or only definition)。无 owner 的规则 MUST 先按 one-source-of-truth 的 owner-selection order(`code → 生成物 → authored 文档`,owner: `shared/guidelines/one-source-of-truth.md`)指定其 owner、把规则先落到该 owner 页,并在钉的 `rule_owner` 字段记录其路径,然后才钉(one-source-of-truth first act)。
+- 钉住 MUST NOT 成为规则的首个或唯一定义(a pin MUST NOT be the rule's first or only definition)。无 owner 的规则 MUST 先按 one-source-of-truth 的 owner-selection order(`code → 生成物 → authored 文档`,owner: `.specify/shared/guidelines/one-source-of-truth.md`)指定其 owner、把规则先落到该 owner 页,并在钉的 `rule_owner` 字段记录其路径,然后才钉(one-source-of-truth first act)。
 
 ## Layer Model(层模型)
 
@@ -33,20 +33,20 @@
 
 | Token | Family | Mechanism owner |
 |-------|--------|-----------------|
-| `skill-l0` | skill disclosure ladder | `skills/external/improve-skills/references/skill-slimming-principles.md` |
-| `skill-l1` | skill disclosure ladder | `skills/external/improve-skills/references/skill-slimming-principles.md` |
-| `skill-l2` | skill disclosure ladder | `skills/external/improve-skills/references/skill-slimming-principles.md` |
-| `skill-l3` | skill disclosure ladder | `skills/external/improve-skills/references/skill-slimming-principles.md` |
-| `instructions-ambient` | project instructions ambient | `shared/workflow/symlink-model.md` + `skills/internal/manage-instructions/` |
-| `owner-page` | concept owner page | `shared/definitions/` + `shared/guidelines/` + `shared/patterns/` |
-| `command-template` | command template body | `templates/commands/` + `scripts/python/regen-command-copies.py` |
+| `skill-l0` | skill disclosure ladder | `.specify/skills/improve-skills/references/skill-slimming-principles.md` |
+| `skill-l1` | skill disclosure ladder | `.specify/skills/improve-skills/references/skill-slimming-principles.md` |
+| `skill-l2` | skill disclosure ladder | `.specify/skills/improve-skills/references/skill-slimming-principles.md` |
+| `skill-l3` | skill disclosure ladder | `.specify/skills/improve-skills/references/skill-slimming-principles.md` |
+| `instructions-ambient` | project instructions ambient | `.specify/shared/workflow/symlink-model.md` + `.specify/skills/internal/manage-instructions/` |
+| `owner-page` | concept owner page | `.specify/shared/definitions/` + `.specify/shared/guidelines/` + `.specify/shared/patterns/` |
+| `command-template` | command template body | `.specify/templates/commands/` + `.specify/scripts/python/regen-command-copies.py` |
 
 一句话披露语义(只到语义,机制与阈值归各族机制 owner):
 
-- **skill disclosure ladder**:L0 描述常驻、L1 触发时载入、L2 按需读取、L3 执行——披露与预算机制归 `skills/external/improve-skills/references/skill-slimming-principles.md`。
-- **project instructions ambient**:常驻于每次会话的指令面——机制归 `shared/workflow/symlink-model.md` 与 `skills/internal/manage-instructions/`。
-- **concept owner page**:读者打开概念 owner 页时——概念 owner 面即 definitions / guidelines / patterns 文档自身(`shared/definitions/`、`shared/guidelines/`、`shared/patterns/`)。
-- **command template body**:命令运行时——每工具副本的再生成机制归 `templates/commands/` 与 `scripts/python/regen-command-copies.py`。
+- **skill disclosure ladder**:L0 描述常驻、L1 触发时载入、L2 按需读取、L3 执行——披露与预算机制归 `.specify/skills/improve-skills/references/skill-slimming-principles.md`。
+- **project instructions ambient**:常驻于每次会话的指令面——机制归 `.specify/shared/workflow/symlink-model.md` 与 `.specify/skills/internal/manage-instructions/`。
+- **concept owner page**:读者打开概念 owner 页时——概念 owner 面即 definitions / guidelines / patterns 文档自身(`.specify/shared/definitions/`、`.specify/shared/guidelines/`、`.specify/shared/patterns/`)。
+- **command template body**:命令运行时——每工具副本的再生成机制归 `.specify/templates/commands/` 与 `.specify/scripts/python/regen-command-copies.py`。
 
 **增长规则(closed-set growth)**:层令牌的增删 MUST 是一次 owner 页修订加同批守卫更新;MUST NOT 存在第二张「规则 → 层」映射表或注册表——任何表或注册表,凡其行把规则标识(owner 路径 / 语句)映射到钉住层令牌和/或钉形态,无论表头措辞,都计入该禁令;dated 记录 MUST NOT 被回溯改写。
 
@@ -78,27 +78,27 @@
 
 「强调」的定义:把规则的**具体契约语句重述在其决策点(problem-time)**,而不是在多个位置复制同一内容。
 
-- 依据只按路径引用:`skills/external/improve-skills/references/constraint-placement.md` § Evidence basis。本页 MUST NOT 复述其数值表(位置主导、泛化提醒无效、块复制可降低遵守度,均只以路径抵达)。
+- 依据只按路径引用:`.specify/skills/improve-skills/references/constraint-placement.md` § Evidence basis。本页 MUST NOT 复述其数值表(位置主导、泛化提醒无效、块复制可降低遵守度,均只以路径抵达)。
 - 重复钉住仅在保持单一 owner 语句、且每处为指针 / 契约行形态时合法;内容复制 MUST 被判为反模式(本页 Anti-Patterns(反模式) 节的 AP-01 / AP-02)。
-- 强调不是膨胀:不得以重复把 L1 躯体推过其预算(预算与形状门归 `skills/external/improve-skills/scripts/skill-shape.py` 与 `skills/external/improve-skills/references/skill-slimming-principles.md`,本页不携带阈值字面量)。
+- 强调不是膨胀:不得以重复把 L1 躯体推过其预算(预算与形状门归 `.specify/skills/improve-skills/scripts/skill-shape.py` 与 `.specify/skills/improve-skills/references/skill-slimming-principles.md`,本页不携带阈值字面量)。
 
 ## Anti-Patterns(反模式)
 
-封闭清单恰五条 AP-01…AP-05,每条携带症状 / 失败原因 / 纠正形态;纠正形态引用模式集(`shared/patterns/pinning-pattern.md`),不内联整段指导;清单的增删 MUST 是一次 owner 页修订加同批守卫更新。
+封闭清单恰五条 AP-01…AP-05,每条携带症状 / 失败原因 / 纠正形态;纠正形态引用模式集(`.specify/shared/patterns/pinning-pattern.md`),不内联整段指导;清单的增删 MUST 是一次 owner 页修订加同批守卫更新。
 
 「散文钉」(prose pin)的定义见 FR-007(5)(本特性的唯一定义声明,本页只作指针):以散文为唯一钉——既无具体契约句、也无 owner 指针;契约行与指针是 FR-004 的合法钉形态,不属于散文钉。
 
 | ID | Anti-pattern | Symptom | Failure cause | Repair form |
 |----|--------------|---------|---------------|-------------|
-| AP-01 | 钉住即复制(Pin-as-copy) | owner 的表 / 阈值 / 枚举逐字出现在另一表面 | 复述内容产生第二定义,并可降低遵守度 | 改为指针 / 契约行形态;`shared/patterns/pinning-pattern.md` Pattern B / E |
-| AP-02 | 强调即膨胀(Emphasis-as-bloat) | 重复块把 L1 躯体推过其承载上限 | 重复只增加载荷,不带来决策点邻近性 | `shared/patterns/pinning-pattern.md` Pattern B / D |
-| AP-03 | 泛化提醒(Generic reminder) | 决策点只有指针式提醒、无具体语句 | 泛化提醒被实测为 no-op | `shared/patterns/pinning-pattern.md` Pattern C |
-| AP-04 | 无 owner 的钉(Pin without owner) | 钉是规则的首个 / 唯一定义 | 后来读者无法判断哪份是最新 | 先按 one-source-of-truth 指定 owner,再以 `shared/patterns/pinning-pattern.md` Pattern B 的指针形态放置 |
-| AP-05 | 散文钉(prose pin) | 位置免疫的琐碎规则或可完全机械判定的规则以散文钉住 | 位置免疫由规则类别决定(实测类别只按路径引用 `skills/external/improve-skills/references/constraint-placement.md`);散文只增加载荷、不改变行为 | 改判为 L3 可执行钉(Program-First),散文至多留契约行 + 指针(`shared/patterns/pinning-pattern.md` Pattern A / D——修复后状态不再是散文钉) |
+| AP-01 | 钉住即复制(Pin-as-copy) | owner 的表 / 阈值 / 枚举逐字出现在另一表面 | 复述内容产生第二定义,并可降低遵守度 | 改为指针 / 契约行形态;`.specify/shared/patterns/pinning-pattern.md` Pattern B / E |
+| AP-02 | 强调即膨胀(Emphasis-as-bloat) | 重复块把 L1 躯体推过其承载上限 | 重复只增加载荷,不带来决策点邻近性 | `.specify/shared/patterns/pinning-pattern.md` Pattern B / D |
+| AP-03 | 泛化提醒(Generic reminder) | 决策点只有指针式提醒、无具体语句 | 泛化提醒被实测为 no-op | `.specify/shared/patterns/pinning-pattern.md` Pattern C |
+| AP-04 | 无 owner 的钉(Pin without owner) | 钉是规则的首个 / 唯一定义 | 后来读者无法判断哪份是最新 | 先按 one-source-of-truth 指定 owner,再以 `.specify/shared/patterns/pinning-pattern.md` Pattern B 的指针形态放置 |
+| AP-05 | 散文钉(prose pin) | 位置免疫的琐碎规则或可完全机械判定的规则以散文钉住 | 位置免疫由规则类别决定(实测类别只按路径引用 `.specify/skills/improve-skills/references/constraint-placement.md`);散文只增加载荷、不改变行为 | 改判为 L3 可执行钉(Program-First),散文至多留契约行 + 指针(`.specify/shared/patterns/pinning-pattern.md` Pattern A / D——修复后状态不再是散文钉) |
 
 ## Pattern Set Membership(模式集成员)
 
-模式集是封闭的五成员集合;成员名册由本页声明,模式体由 `shared/patterns/pinning-pattern.md` 承载:
+模式集是封闭的五成员集合;成员名册由本页声明,模式体由 `.specify/shared/patterns/pinning-pattern.md` 承载:
 
 | ID | Pattern name |
 |----|--------------|
@@ -114,18 +114,18 @@
 
 「钉住是否生效?」由两个既有来源合成,不新造评分:
 
-1. **109 的提示遵从度读数**(按运行 / 纵向;owner: `shared/definitions/prompt-adherence-definitions.md`)。
-2. **既有确定性门**:`skills/external/improve-skills/scripts/skill-shape.py`、`skills/external/improve-skills/scripts/redline-check.py`、既有契约测试(`tests/contract/`)、`scripts/python/surface-interface-check.py`——每个只按路径引用。
+1. **109 的提示遵从度读数**(按运行 / 纵向;owner: `.specify/shared/definitions/prompt-adherence-definitions.md`)。
+2. **既有确定性门**:`.specify/skills/improve-skills/scripts/skill-shape.py`、`.specify/skills/improve-skills/scripts/redline-check.py`、既有契约测试(`tests/contract/`)、`.specify/scripts/python/surface-interface-check.py`——每个只按路径引用。
 
-缺席 MUST 按 109 owner 的读取状态推导——路径指针 `shared/definitions/prompt-adherence-definitions.md` § Observation state derivation(观察状态推导)。任何推导结果 MUST NOT 读为成功;本页 MUST NOT 复述该推导规则。
+缺席 MUST 按 109 owner 的读取状态推导——路径指针 `.specify/shared/definitions/prompt-adherence-definitions.md` § Observation state derivation(观察状态推导)。任何推导结果 MUST NOT 读为成功;本页 MUST NOT 复述该推导规则。
 
 本特性 MUST NOT 新增任何机制:零新增机制的封闭成员集归 FR-019(本页 MUST NOT 枚举其成员),机械判据归容器审计契约(构建规格,安装面不携带)。
 
 ## Boundaries(与相邻纪律的边界)
 
-- **Feature 109(提示遵从度评价)**:分工——109 拥有「怎么评价遵从度」(只读、确定、离线、只消费既有传感器),本方法论拥有「怎么钉」;109 的 owner 页按路径引用:`shared/definitions/prompt-adherence-definitions.md`。两侧互引:109 侧恰有一条指向本页的互引指针(可判定的包含性变更);本页不复述 109 的信号目录、盲区或红线。
-- **Re-Anchoring(不忘初心;宪法 XXII)**:重锚拥有运行时重读环及其分层(owner: `shared/definitions/re-anchoring-definitions.md`);钉住拥有跨层放置。本页 MUST 以路径引用该 owner,MUST NOT 复述其分层或方向问句。
-- **One Source of Truth(宪法 XIV)**:相容形态由本页 Pin Forms(钉形态) 与 Disclosure and Priority(披露与优先级) 两节定义;本页 MUST 以路径引用 `shared/guidelines/one-source-of-truth.md`,MUST NOT 另造「合法重复」的第四种形态(合法重复形态归该 guideline 声明,本页不复述);合法放置形态集(本页的四形态)与合法重复类别数是不同的计量基,MUST NOT 混用。
+- **Feature 109(提示遵从度评价)**:分工——109 拥有「怎么评价遵从度」(只读、确定、离线、只消费既有传感器),本方法论拥有「怎么钉」;109 的 owner 页按路径引用:`.specify/shared/definitions/prompt-adherence-definitions.md`。两侧互引:109 侧恰有一条指向本页的互引指针(可判定的包含性变更);本页不复述 109 的信号目录、盲区或红线。
+- **Re-Anchoring(不忘初心;宪法 XXII)**:重锚拥有运行时重读环及其分层(owner: `.specify/shared/definitions/re-anchoring-definitions.md`);钉住拥有跨层放置。本页 MUST 以路径引用该 owner,MUST NOT 复述其分层或方向问句。
+- **One Source of Truth(宪法 XIV)**:相容形态由本页 Pin Forms(钉形态) 与 Disclosure and Priority(披露与优先级) 两节定义;本页 MUST 以路径引用 `.specify/shared/guidelines/one-source-of-truth.md`,MUST NOT 另造「合法重复」的第四种形态(合法重复形态归该 guideline 声明,本页不复述);合法放置形态集(本页的四形态)与合法重复类别数是不同的计量基,MUST NOT 混用。
 
 ## Terminology Disambiguation(术语消歧)
 
@@ -133,11 +133,11 @@
 
 五个近邻逐项消歧(每项带可解析路径锚):
 
-1. **Anchor(行动级目标档案)**:`shared/definitions/anchor-definitions.md`——锚是短程可执行指引与完成条件,不是规则的跨层放置。
-2. **Re-Anchoring(运行内规则重读)**:`shared/definitions/re-anchoring-definitions.md`——重锚是运行内重读环,不是放置。
+1. **Anchor(行动级目标档案)**:`.specify/shared/definitions/anchor-definitions.md`——锚是短程可执行指引与完成条件,不是规则的跨层放置。
+2. **Re-Anchoring(运行内规则重读)**:`.specify/shared/definitions/re-anchoring-definitions.md`——重锚是运行内重读环,不是放置。
 3. **依赖版本钉住(dependency version pinning)**:`pyproject.toml` 的依赖声明——工具 / 依赖面的版本约束,不是披露层放置。
-4. **Seal Record 的「钉住提交」(pinned commit)**:`scripts/python/seal-utils.py` 的封装回执 schema(`pinned_commit` 字段)——记录提交身份,不是规则放置。
-5. **prompt-adherence 层令牌**:owner `shared/declarations/facts/prompt-adherence-layers.yaml`(成员值域不复述)——与本页的钉住层令牌是两个封闭集,MUST NOT 共用裸词或彼此成员。
+4. **Seal Record 的「钉住提交」(pinned commit)**:`.specify/scripts/python/seal-utils.py` 的封装回执 schema(`pinned_commit` 字段)——记录提交身份,不是规则放置。
+5. **prompt-adherence 层令牌**:owner `.specify/shared/declarations/facts/prompt-adherence-layers.yaml`(成员值域不复述)——与本页的钉住层令牌是两个封闭集,MUST NOT 共用裸词或彼此成员。
 
 第六候选义项——既有 owner 文本中「钉住」的动词用法(test-pinned literal / guard copy):显式不列入近邻;它是本方法论 executable-pin 形态的实例(以确定性检查实现 owner 判据、由测试字面量钉住判据),同义而非异义,不构成需要分名的近邻;此排除 MUST NOT 被读作同义词合并。
 
@@ -157,7 +157,7 @@
 
 ## Audit Declaration and Semantics(审计声明与语义)
 
-本节是 pin audit 的声明语法与语义的唯一定义点。机器值域与扫描面由四份声明事实拥有:`shared/declarations/facts/pinning-declaration-kinds.yaml`（声明种类）、`shared/declarations/facts/pinning-forms.yaml`（声明形态）、`shared/declarations/facts/pinning-finding-labels.yaml`（finding 标签）、`shared/declarations/facts/pinning-scan-surface.yaml`（扫描面）；只读确定性审计引擎为 `scripts/python/pin-audit.py`。写作指导只按指针引用 `shared/guidelines/pinning-guidelines.md`，放置模式只按指针引用 `shared/patterns/pinning-pattern.md`；本节不复制它们的定义。
+本节是 pin audit 的声明语法与语义的唯一定义点。机器值域与扫描面由四份声明事实拥有:`.specify/shared/declarations/facts/pinning-declaration-kinds.yaml`（声明种类）、`.specify/shared/declarations/facts/pinning-forms.yaml`（声明形态）、`.specify/shared/declarations/facts/pinning-finding-labels.yaml`（finding 标签）、`.specify/shared/declarations/facts/pinning-scan-surface.yaml`（扫描面）；只读确定性审计引擎为 `.specify/scripts/python/pin-audit.py`。写作指导只按指针引用 `.specify/shared/guidelines/pinning-guidelines.md`，放置模式只按指针引用 `.specify/shared/patterns/pinning-pattern.md`；本节不复制它们的定义。
 
 ### 声明块语法与键约束(Declaration Grammar and Field Constraints)
 
@@ -219,6 +219,6 @@ locator MUST 采用 `path#Heading` 形态：path 与标题文本都非空；目�
 
 ### 两传感器边界与诚实纪律(Two-Sensor Boundary and Honesty)
 
-pin audit 只是静态披露（交付面）传感器——观测声明存在性、可解析性、站点完整性与预算；它 MUST NOT 观测或表述运行时是否遵守规则。运行时遵从读数归 109 prompt-adherence（owner `shared/definitions/prompt-adherence-definitions.md`）；两传感器互不外推；声明缺席既非遵从也非缺陷。静态读数只可用观察式措辞（declared and resolvable — effect unobserved），不得据此声称有效性；钉住改善的是交付面，规则是否被遵守仍由运行时传感器读取，MUST NOT 声称「钉住导致遵守」或把钉住等同于遵守。审计只读、离线、零写盘；MUST NOT 存在第二注册表、持久存储、评分器、排名或 pin 生命周期状态域（缺陷一律投影为 finding）；MUST NOT 新增 `/speckit.*` 命令或守护进程。
+pin audit 只是静态披露（交付面）传感器——观测声明存在性、可解析性、站点完整性与预算；它 MUST NOT 观测或表述运行时是否遵守规则。运行时遵从读数归 109 prompt-adherence（owner `.specify/shared/definitions/prompt-adherence-definitions.md`）；两传感器互不外推；声明缺席既非遵从也非缺陷。静态读数只可用观察式措辞（declared and resolvable — effect unobserved），不得据此声称有效性；钉住改善的是交付面，规则是否被遵守仍由运行时传感器读取，MUST NOT 声称「钉住导致遵守」或把钉住等同于遵守。审计只读、离线、零写盘；MUST NOT 存在第二注册表、持久存储、评分器、排名或 pin 生命周期状态域（缺陷一律投影为 finding）；MUST NOT 新增 `/speckit.*` 命令或守护进程。
 
 缺席陈述：声明缺席既非遵从也非缺陷；本审计只观测交付面（absence: the absence of pin declarations is neither compliance nor a defect; this audit observes the delivery surface only.）。

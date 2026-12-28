@@ -15,7 +15,7 @@ Own the **transport mechanics** of remote execution: connection options, quoting
 
 | Concern | Owner |
 |---------|-------|
-| SSH options, quoting, stdin, exit codes | this skill (`scripts/ssh-exec.py`) |
+| SSH options, quoting, stdin, exit codes | this skill (`.specify/scripts/ssh-exec.py`) |
 | Topology (orchestration side vs execution side) | `.specify/shared/workflow/execution-topology.md` |
 | Whether to dispatch remotely | the calling skill's carrier rule |
 | Remote user / path / alias values | the caller |
@@ -68,7 +68,7 @@ Per-option behavior (script suffixes and `=`-form arguments, transfers and stdin
 
 ## Resources
 
-- `scripts/ssh-exec.py` — the only execution entry point; `--help` for the full option surface.
+- `.specify/scripts/ssh-exec.py` — the only execution entry point; `--help` for the full option surface.
 - `references/recipes.md` — intent → command recipes, including the SDD stdin-script pattern.
 - `references/pitfalls.md` — symptom-first troubleshooting, starting with the RemoteCommand conflict.
 

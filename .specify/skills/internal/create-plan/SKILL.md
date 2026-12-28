@@ -159,7 +159,7 @@ plan template's `## Success Criteria Acceptance Coverage` section — one valid 
 defined in `requirements.md` (semantics owner:
 `.specify/shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage) —
 then run
-`python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage plan --spec-dir <SPECS_DIR> --repo .`
+`python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --stage plan --spec-dir <SPECS_DIR> --repo .`
 and report its gate reading in the completion report. Then report branch, IMPL_PLAN path, and generated artifacts.
 
 ## Feature Integration

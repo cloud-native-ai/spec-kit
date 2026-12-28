@@ -2,7 +2,7 @@
 
 owns: umbrella-term, categories, layers, forms, landing-contract, layout-table, composition-protocol, trigger-set, composer-roles, concept-pointer-slot, presence-vocabulary, red-lines
 
-本文档是**上下文的声明、组合与只读审计**的唯一含义 owner：术语、两类（category）、三层（layer）、五种物化形态（form）、层级落点（landing contract）、布局表（layout table）、组合协议（composition protocol）、触发集（trigger set）、组合者角色（composer roles）、概念指针槽位（concept pointer slot）、在场词表（presence vocabulary）与红线（red lines）都在这里定义一次；其他表面（四个声明事实、审计引擎、守卫、ambient 指令段、framework map）只按指针抵达，不复制本文件的规则。机器值域（封闭成员与花名册）由 `shared/declarations/facts/context-*.yaml` 拥有，本文件的布局表只拥有逐行数据（source / form / owner / cap reference）。
+本文档是**上下文的声明、组合与只读审计**的唯一含义 owner：术语、两类（category）、三层（layer）、五种物化形态（form）、层级落点（landing contract）、布局表（layout table）、组合协议（composition protocol）、触发集（trigger set）、组合者角色（composer roles）、概念指针槽位（concept pointer slot）、在场词表（presence vocabulary）与红线（red lines）都在这里定义一次；其他表面（四个声明事实、审计引擎、守卫、ambient 指令段、framework map）只按指针抵达，不复制本文件的规则。机器值域（封闭成员与花名册）由 `.specify/shared/declarations/facts/context-*.yaml` 拥有，本文件的布局表只拥有逐行数据（source / form / owner / cap reference）。
 
 ## Terms
 
@@ -30,11 +30,11 @@ owns: umbrella-term, categories, layers, forms, landing-contract, layout-table, 
 - `project`：项目 `.specify/` 工作区内书写或生成的事实，在任务周期内不变；治理基线、词汇、概念定义与解释、能力清单、状态锚点、工作区地图。
 - `task`：当前工作项的事实，逐任务选择并在任务结束时丢弃。
 
-三层的成员与顺序由 `shared/declarations/facts/context-layers.yaml` 机器拥有；本节只声明判据与含义。
+三层的成员与顺序由 `.specify/shared/declarations/facts/context-layers.yaml` 机器拥有；本节只声明判据与含义。
 
 ## Forms
 
-五种物化形态构成封闭集，按层合法性由下表钉死（矩阵的成员由 `shared/declarations/facts/context-forms.yaml` 与 `context-layers.yaml` 机器拥有）：
+五种物化形态构成封闭集，按层合法性由下表钉死（矩阵的成员由 `.specify/shared/declarations/facts/context-forms.yaml` 与 `context-layers.yaml` 机器拥有）：
 
 | form | legal layers |
 |------|--------------|
@@ -80,7 +80,7 @@ cap_required_forms: bounded-index
 
 多来源行按声明来源次序报告**第一个失败来源**；每次缺席都带点名来源（或缺失布局行）的原因——静默省略与编造默认都是缺陷。
 
-**一致性读数**：由某受治理结构导出的**一致性声称**在其承载行并非全部 `present` 时读 `Unobserved`（证据态 owner 按指针抵达 `shared/declarations/facts/evidence-seven-states.yaml#/statement`）；永不一致，永不读作 `present`。该读数的承载是守卫与证据记录（AN-05 裁定：manifest 面不新增派生字段，行集与在场 token 是唯一观测面）。
+**一致性读数**：由某受治理结构导出的**一致性声称**在其承载行并非全部 `present` 时读 `Unobserved`（证据态 owner 按指针抵达 `.specify/shared/declarations/facts/evidence-seven-states.yaml#/statement`）；永不一致，永不读作 `present`。该读数的承载是守卫与证据记录（AN-05 裁定：manifest 面不新增派生字段，行集与在场 token 是唯一观测面）。
 
 ## Terminology Boundary
 
@@ -89,8 +89,8 @@ cap_required_forms: bounded-index
 | neighbour | owner pointer | distinction |
 |-----------|---------------|-------------|
 | Project Context | `src/specify_cli/__init__.py` 的 `render_agents_for_tool`：agent 文件 `## Project Context` 渲染路径 | 那是**渲染进 agent 文件的静态项目上下文块**；本机制是运行期的上下文声明与组合协议，不扩展也不改写该渲染 |
-| super↔sub dispatch payload | `shared/definitions/superagent-definitions.md` § The super↔sub Protocol | 派发载荷的七角色字段与四项注入由该 owner 拥有；本机制只把概念指针槽位映射到既有通道，载荷字段集不变 |
-| ambient instructions | `templates/instructions-template.md` 经 `scripts/bash/generate-instructions.sh` 生成 live 指令 | 那是**每个会话都加载的摘要加指针段**；本文件是其详细 owner，ambient 段只携带三条规则摘要 |
+| super↔sub dispatch payload | `.specify/shared/definitions/superagent-definitions.md` § The super↔sub Protocol | 派发载荷的七角色字段与四项注入由该 owner 拥有；本机制只把概念指针槽位映射到既有通道，载荷字段集不变 |
+| ambient instructions | `.specify/templates/instructions-template.md` 经 `.specify/scripts/bash/generate-instructions.sh` 生成 live 指令 | 那是**每个会话都加载的摘要加指针段**；本文件是其详细 owner，ambient 段只携带三条规则摘要 |
 | model context window | not a framework artifact——模型自身的上下文窗口不是框架工件 | 窗口大小与裁剪由宿主模型决定；本机制只声明“组合什么、以何种形态、何时刷新”，不承诺容量 |
 
 ## Red Lines
@@ -102,7 +102,7 @@ red_lines: no-persistence, no-owner-replacement, no-new-command, no-new-gate, no
 - **No new command / gate / watcher**：不新增 `/speckit.*` 命令、技能包装、门或红线；`source-drift` 是已记录的记录变更，绝无 watcher、daemon 或轮询。
 ## Layout
 
-本表是逐行数据（source / form / owner / cap reference）的唯一书写处；class id 列是 `shared/declarations/facts/context-classes.yaml` 花名册的投影，两层逐层逐行核对，不匹配即审计 finding。`source` 单元格是逗号分隔的 workspace 相对路径列表，或 `runtime-discovery:<probe-id>` 形态；`cap reference` 单元格取 `<path> § <section>` 形态——`bounded-index` 行引用其 cap owner，`read-in-full` 与 `inline-digest` 行引用同一内容承载例外 owner，其余行为 `—`；任何数值 cap 都不出现在本表。安装形态（`.specify/…`）在框架源树与客户项目树上同样解析。
+本表是逐行数据（source / form / owner / cap reference）的唯一书写处；class id 列是 `.specify/shared/declarations/facts/context-classes.yaml` 花名册的投影，两层逐层逐行核对，不匹配即审计 finding。`source` 单元格是逗号分隔的 workspace 相对路径列表，或 `runtime-discovery:<probe-id>` 形态；`cap reference` 单元格取 `<path> § <section>` 形态——`bounded-index` 行引用其 cap owner，`read-in-full` 与 `inline-digest` 行引用同一内容承载例外 owner，其余行为 `—`；任何数值 cap 都不出现在本表。安装形态（`.specify/…`）在框架源树与客户项目树上同样解析。
 
 | class id | layer | form | source | owner | cap reference |
 |----------|-------|------|--------|-------|---------------|
@@ -111,7 +111,7 @@ red_lines: no-persistence, no-owner-replacement, no-new-command, no-new-gate, no
 | `operation-permissions` | system | `runtime-discovery` | runtime-discovery:fs-access | 引擎探针 | — |
 | `reality-constraints` | system | `pointer` | .specify/shared/guidelines/confirmation-gates.md, .specify/shared/guidelines/fast-fail.md, .specify/shared/guidelines/temp-directory-discipline.md, .specify/workflow/git.md | 各 owner 文档 | — |
 | `governance-baseline` | project | `read-in-full` | .specify/constitution.md, .specify/instructions.md | 治理文档生成器 | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
-| `project-vocabulary` | project | `pointer` | .specify/glossary.md | `shared/workflow/glossary.md`（glossary 协议） | — |
+| `project-vocabulary` | project | `pointer` | .specify/glossary.md | `.specify/shared/workflow/glossary.md`（glossary 协议） | — |
 | `concept-definitions` | project | `bounded-index` | .specify/shared/definitions/ | 各定义 owner | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
 | `concept-explanations` | project | `pointer` | .specify/skills.md, .specify/tools.md | 各 guide；`docs/concepts/documentation-model.md` 声明解释型文档 | — |
 | `capability-inventories` | project | `bounded-index` | .specify/skills/, .specify/agents/templates/, .specify/agents/instances/, .specify/tools/, .specify/skills.md, .specify/tools.md | 各 owner | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
@@ -121,7 +121,7 @@ red_lines: no-persistence, no-owner-replacement, no-new-command, no-new-gate, no
 | `task-capabilities` | task | `bounded-index` | .specify/skills/, .specify/agents/templates/ | 各 owner | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
 | `task-shared-docs` | task | `bounded-index` | .specify/shared/ | 共享 owner | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
 | `task-docs` | task | `bounded-index` | docs/ | 文档空间 | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
-| `task-memory` | task | `bounded-index` | .specify/session/, .specify/knowledge/ | `scripts/python/memory-utils.py` | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
+| `task-memory` | task | `bounded-index` | .specify/session/, .specify/knowledge/ | `.specify/scripts/python/memory-utils.py` | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
 | `task-statement` | task | `inline-digest` | .specify/shared/workflow/user-input-protocol.md | .specify/shared/workflow/user-input-protocol.md | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
 | `task-delta` | task | `inline-digest` | .specify/register.md, .specify/state/ | 各 owner | .specify/shared/guidelines/token-efficiency.md § 摘要优先(Summary-First) |
 
@@ -143,7 +143,7 @@ baseline_scope: session, line
 - 在 `task-entry`、`task-switch` 与 `stage-boundary`，持有当前工作项的既有角色选择或刷新任务层；派发边上，superagent 在 `pre-dispatch` 组合每次派发的任务层与基线指针（C-021）。
 - 选择按任务范围与关键词：只带在范围内的制品、任务相关能力、相关共享文档与 docs 索引、记忆召回投影、蒸馏的 `task-statement` 与 `task-delta` 增量。正文按需打开，绝不整体注入。
 - 不变来源只以 pointer 引用；pointer 行绝不整体打开进载荷；组合保持在该行 owner 声明的 cap 之内，绝不加宽形态，也绝不发明上限。
-- 两条常驻 `inline-digest` 行以各自的常驻 owner 路径为在场见证：`task-statement` → `shared/workflow/user-input-protocol.md`；`task-delta` → `.specify/register.md` 加 `.specify/state/`。瞬态输入不构成常驻来源，也绝不使该行变成缺席。
+- 两条常驻 `inline-digest` 行以各自的常驻 owner 路径为在场见证：`task-statement` → `.specify/shared/workflow/user-input-protocol.md`；`task-delta` → `.specify/register.md` 加 `.specify/state/`。瞬态输入不构成常驻来源，也绝不使该行变成缺席。
 - 任务切换只重组任务层，绝不触碰基线。
 
 ### Duplication(不变内容绝不复述)
@@ -156,7 +156,7 @@ baseline_scope: session, line
 
 ### Reentry(重入)
 
-`reentry` 是压缩、交接或停滞重读后被恢复的会话以根会话身份重引基线：它按指针 **re-cite** 基线（仅当基线刷新触发同时命中时才重组），刷新 **task-delta**，并记录 **re-anchoring statement** 作为证据。重锚定层级由 `shared/definitions/re-anchoring-definitions.md` 拥有，本文件只按指针抵达，绝不复述。
+`reentry` 是压缩、交接或停滞重读后被恢复的会话以根会话身份重引基线：它按指针 **re-cite** 基线（仅当基线刷新触发同时命中时才重组），刷新 **task-delta**，并记录 **re-anchoring statement** 作为证据。重锚定层级由 `.specify/shared/definitions/re-anchoring-definitions.md` 拥有，本文件只按指针抵达，绝不复述。
 
 ## Triggers
 
@@ -174,7 +174,7 @@ baseline_scope: session, line
 
 ## Composer Roles
 
-组合者角色经既有相对角色模型解析（owner: `shared/definitions/superagent-definitions.md`）；本文件不引入新角色值、深度规则或授权：
+组合者角色经既有相对角色模型解析（owner: `.specify/shared/definitions/superagent-definitions.md`）；本文件不引入新角色值、深度规则或授权：
 
 - 根会话（root session）在 `session-entry` 组合基线、在 `source-drift` 刷新它、在 `reentry` 以被恢复的会话身份按指针重引。
 - superagent 在 `pre-dispatch` 组装每次派发的载荷与基线指针。
@@ -183,7 +183,7 @@ baseline_scope: session, line
 
 ## Dispatch Mapping
 
-派发边上，任务层与基线指针经既有载荷通道承载（owner: `shared/definitions/superagent-definitions.md` § The super↔sub Protocol）；本文件只按指针映射，绝不复述其规则：
+派发边上，任务层与基线指针经既有载荷通道承载（owner: `.specify/shared/definitions/superagent-definitions.md` § The super↔sub Protocol）；本文件只按指针映射，绝不复述其规则：
 
 role_fields: parent_identity, child_label, role_declaration, dispatch_duty, depth_position, authority_ref, return_channel
 injections: fast-fail clause, concurrency obligation, reporting duty, re-anchoring anchor digest

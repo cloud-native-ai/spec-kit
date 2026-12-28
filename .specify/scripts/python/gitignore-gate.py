@@ -3,7 +3,7 @@
 
 Actions (closed set): ``check-ignore`` and ``classify``. Stdlib only, CPython >= 3.8,
 no network, no disk writes, read-only git subcommands only. Behaviour owner is this
-script; rule semantics owner is ``shared/guidelines/gitignore-discipline.md``;
+script; rule semantics owner is ``.specify/shared/guidelines/gitignore-discipline.md``;
 interface contract is ``contracts/gate-interface.contract.md``.
 """
 from __future__ import annotations

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only deterministic checker for persisted analyze reports and findings ledgers.
 
-Owner of the persistence contract: ``shared/definitions/analyze-report-definitions.md``
+Owner of the persistence contract: ``.specify/shared/definitions/analyze-report-definitions.md``
 (rule body) and this script (checker behaviour, code before prose).
 
 The checker reads one ``<spec-dir>/analyze-reports/round-<NN>/`` carrier
@@ -10,7 +10,7 @@ rounds for cross-round continuity, and emits a deterministic verdict. It is stri
 read-only: no file is written, moved or deleted; no network is used.
 
 Usage:
-  python3 scripts/python/analyze-report-check.py --spec-dir <spec-dir> [--round <NN>] [--repo <repo-root>] [--json]
+  python3 .specify/scripts/python/analyze-report-check.py --spec-dir <spec-dir> [--round <NN>] [--repo <repo-root>] [--json]
 
 Options:
   --spec-dir <spec-dir>  spec directory containing analyze-reports/ (required)

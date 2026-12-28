@@ -1,6 +1,6 @@
 # Stateful Skill（有状态的技能） — Owner Page
 
-> **Owner declaration（所有者声明）**: 本页是「有状态的技能（Stateful Skill）」概念的**唯一 owner**，拥有下列事实面——(a) 有状态/无状态定义与三问判定程序（`## Definition & Three-Question Test`）；(b) 状态种类闭集（`## State Kinds (Closed Set)`）；(c) 状态与技能包本体的边界及与既有 store 的关系（`## State vs Skill Package` / `## Boundaries with Existing Stores`）；(d) `stateful` 属性的键、闭合取值、缺省与状态声明形态（`## Statefulness Attribute` / `## State Declaration`）；(e) 状态 SSOT 问题陈述与「无统一方案」裁决（`## The SSOT Problem & No Unified Solution`）；(f) 运行时同步提示的字面量、触发谓词、形态、落点与禁令（`## State-Sync Notice at Execution End`）；(g) 被本概念感知的流程名册（`## Perceived Flow Roster (Closed)`）与术语消歧（`## Terminology Disambiguation`）；(h)「第二份功能定义数 = 0」的锚定定义计量单位（`## Anchored Definition Counting Unit`）。任何其他表面 MUST 以「路径（+ 节锚）」引用本页，MUST NOT 复述其闭集、判据或字面量；合法重复只有 `shared/guidelines/one-source-of-truth.md` 的三类（机器再生成副本、测试钉住、日期化记录）。
+> **Owner declaration（所有者声明）**: 本页是「有状态的技能（Stateful Skill）」概念的**唯一 owner**，拥有下列事实面——(a) 有状态/无状态定义与三问判定程序（`## Definition & Three-Question Test`）；(b) 状态种类闭集（`## State Kinds (Closed Set)`）；(c) 状态与技能包本体的边界及与既有 store 的关系（`## State vs Skill Package` / `## Boundaries with Existing Stores`）；(d) `stateful` 属性的键、闭合取值、缺省与状态声明形态（`## Statefulness Attribute` / `## State Declaration`）；(e) 状态 SSOT 问题陈述与「无统一方案」裁决（`## The SSOT Problem & No Unified Solution`）；(f) 运行时同步提示的字面量、触发谓词、形态、落点与禁令（`## State-Sync Notice at Execution End`）；(g) 被本概念感知的流程名册（`## Perceived Flow Roster (Closed)`）与术语消歧（`## Terminology Disambiguation`）；(h)「第二份功能定义数 = 0」的锚定定义计量单位（`## Anchored Definition Counting Unit`）。任何其他表面 MUST 以「路径（+ 节锚）」引用本页，MUST NOT 复述其闭集、判据或字面量；合法重复只有 `.specify/shared/guidelines/one-source-of-truth.md` 的三类（机器再生成副本、测试钉住、日期化记录）。
 
 ## Definition & Three-Question Test
 
@@ -17,7 +17,7 @@
 判定 MUST NOT 计入以下非状态输入（各自的边界在本页面内可判定）：
 
 - **框架级簿记**：该单元 wrap-up 的反馈条目、运行判定记录、exec-quant 记录——每个单元每次执行都产生，与技能能力无关；
-- **Execution Subject 身份**：技能作为可被版本化编辑的执行主体（`shared/definitions/self-improvement-definitions.md`），身份不是状态；
+- **Execution Subject 身份**：技能作为可被版本化编辑的执行主体（`.specify/shared/definitions/self-improvement-definitions.md`），身份不是状态；
 - **分发副本数量**：同一技能以无状态包分发多份、镜像与安装副本的多寡，不改变状态性；
 - **一次性交付产物**：某次运行产生、不被该技能后续运行读取的用户交付文件（一次运行结束即失去作用）——它不是跨执行状态。
 
@@ -29,19 +29,19 @@
 
 | Kind ID | 名称 | 一句可判定含义 | 示例落点（按路径引用，不复述其 schema/规则） |
 |---------|------|----------------|----------------------------------------------|
-| `feedback-entry` | feedback 条目 | 技能自身能力产生或消费、供后续执行保留的反馈记录 | `.specify/feedback/`（owner: `shared/workflow/feedback-step.md` + `scripts/python/feedback-utils.py`）；或技能自有的外部运行库 |
-| `learned-knowledge` | 学习到的知识 | 技能从既往执行中提炼、供后续执行读取的知识 | 自我优化飞轮的 caller-owned runtime store（`skills/external/improve-skills/references/self-optimization-grant.md`）；或记忆层 `.specify/knowledge/` |
-| `memory-record` | 记住的记忆 | 技能写入、供后续执行读取的记忆条目 | `.specify/session/` 与 `.specify/knowledge/`（取值域 owner: `shared/declarations/facts/memory-types.yaml`；引擎: `scripts/python/memory-utils.py`） |
+| `feedback-entry` | feedback 条目 | 技能自身能力产生或消费、供后续执行保留的反馈记录 | `.specify/feedback/`（owner: `.specify/shared/workflow/feedback-step.md` + `.specify/scripts/python/feedback-utils.py`）；或技能自有的外部运行库 |
+| `learned-knowledge` | 学习到的知识 | 技能从既往执行中提炼、供后续执行读取的知识 | 自我优化飞轮的 caller-owned runtime store（`.specify/skills/improve-skills/references/self-optimization-grant.md`）；或记忆层 `.specify/knowledge/` |
+| `memory-record` | 记住的记忆 | 技能写入、供后续执行读取的记忆条目 | `.specify/session/` 与 `.specify/knowledge/`（取值域 owner: `.specify/shared/declarations/facts/memory-types.yaml`；引擎: `.specify/scripts/python/memory-utils.py`） |
 
 **状态实例（State Instance）**：某技能在某 store 中的一条持续记录；同一实例只归一个种类。种类是语义分类，不是路径枚举——示例落点按路径引用既有 store，不复述其 schema、阈值或处置规则。
 
 ## State vs Skill Package
 
-**技能包（Skill Package）** = 技能目录整体——`SKILL.md` 与该目录下的全部分发内容（实仓现存的顶层内容种类含 `references/`、`scripts/`、`assets/`、`templates/`、`themes/`、`docs/`、`tests/`、`schema/` 与若干顶层文件；该枚举是当前事实读数，不充当封闭成员集）。技能包是可分发工件。
+**技能包（Skill Package）** = 技能目录整体——`SKILL.md` 与该目录下的全部分发内容（实仓现存的顶层内容种类含 `references/`、`.specify/scripts/`、`assets/`、`.specify/templates/`、`themes/`、`docs/`、`tests/`、`schema/` 与若干顶层文件；该枚举是当前事实读数，不充当封闭成员集）。技能包是可分发工件。
 
 - 对包的编辑是**定义变更**（自我提升 / 版本化编辑），不是状态。
 - 状态数据 MUST NOT 存放在技能目录内；镜像、安装与 `specify init` 只分发技能包，MUST NOT 分发状态。
-- 状态落点 MUST 是运行期策略（owner: `shared/definitions/mechanism-policy-definitions.md` § Consumption Contract）；技能 MUST NOT 硬编码 store 路径；策略缺失时 MUST 停下并询问，MUST NOT 以默认路径填充。
+- 状态落点 MUST 是运行期策略（owner: `.specify/shared/definitions/mechanism-policy-definitions.md` § Consumption Contract）；技能 MUST NOT 硬编码 store 路径；策略缺失时 MUST 停下并询问，MUST NOT 以默认路径填充。
 
 ## Boundaries with Existing Stores
 
@@ -49,10 +49,10 @@
 
 | Store / 机制 | 边界 | Owner（路径指针） |
 |--------------|------|-------------------|
-| `.specify/feedback/` | 反馈 store；技能自身能力产生或消费的条目**可以**是其 feedback 状态；框架级簿记条目**不是**（`## Definition & Three-Question Test`） | `shared/workflow/feedback-step.md` + `scripts/python/feedback-utils.py` |
-| `.specify/session/` 与 `.specify/knowledge/` | 记忆层；可承载记忆 / 学习知识状态 | 取值域 owner: `shared/declarations/facts/memory-types.yaml`；引擎: `scripts/python/memory-utils.py` |
-| `.specify/history/` | 项目级、按工具的时间轴知识库；**不是**技能状态落点，其存在不使技能有状态 | `/speckit.history` + `scripts/python/history-utils.py` |
-| Probe 注册表 | 观测基础设施的**定义**，不是状态 | `shared/definitions/probe-definitions.md` |
+| `.specify/feedback/` | 反馈 store；技能自身能力产生或消费的条目**可以**是其 feedback 状态；框架级簿记条目**不是**（`## Definition & Three-Question Test`） | `.specify/shared/workflow/feedback-step.md` + `.specify/scripts/python/feedback-utils.py` |
+| `.specify/session/` 与 `.specify/knowledge/` | 记忆层；可承载记忆 / 学习知识状态 | 取值域 owner: `.specify/shared/declarations/facts/memory-types.yaml`；引擎: `.specify/scripts/python/memory-utils.py` |
+| `.specify/history/` | 项目级、按工具的时间轴知识库；**不是**技能状态落点，其存在不使技能有状态 | `/speckit.history` + `.specify/scripts/python/history-utils.py` |
+| Probe 注册表 | 观测基础设施的**定义**，不是状态 | `.specify/shared/definitions/probe-definitions.md` |
 
 ## The SSOT Problem & No Unified Solution
 
@@ -70,7 +70,7 @@
 - **闭合取值**：原始文本恰为 `true` 或 `false`。
 - **缺省**：键缺席读作**无状态**。
 - **非法取值**：键出现但取值不属于闭合集——含空值（`stateful:` 后无值）、同一 frontmatter 块内重复键、带引号的字符串（`"true"`）、数字（`1` / `0`）、其他布尔拼写（`True` / `yes`）——一律非法，守卫转红并点名文件；创作面 MUST 停下并修正，MUST NOT 猜测或静默改写。
-- **正交性**：`classification`（接口朝向，owner: `shared/definitions/surface-interface-definitions.md`）的取值与语义不变，与本键正交；MUST NOT 引入第二分类轴。
+- **正交性**：`classification`（接口朝向，owner: `.specify/shared/definitions/surface-interface-definitions.md`）的取值与语义不变，与本键正交；MUST NOT 引入第二分类轴。
 - **消费面**：既有 frontmatter 面只以指针登记该键与缺省（`contracts/attribute-declaration.contract.md` C-020…C-030），MUST NOT 复制本页判据。
 
 ## State Declaration
@@ -88,7 +88,7 @@
 
 ## State-Sync Notice at Execution End
 
-> Handler anchor：probe 注册表 `h-state-sync-notice`（kind=`agent`）的 action 逐字等于本节标题（`shared/definitions/probe-definitions.md`）。
+> Handler anchor：probe 注册表 `h-state-sync-notice`（kind=`agent`）的 action 逐字等于本节标题（`.specify/shared/definitions/probe-definitions.md`）。
 
 **规则**：当且仅当（a）被执行技能声明 `stateful: true`，**且**（b）本次执行执行了该技能 `## State Declaration` 点明的至少一个写入点标题节——则 agent 上下文 MUST 出现**恰好一行** `STATE-SYNC: 当前技能有状态修改，需要进行同步`；任一条件不满足时 MUST 出现零行。「无写入」不得读成「无状态」；「有写入」不得读成「有状态」（无状态技能即使产生状态样写入也不触发）。
 
@@ -99,7 +99,7 @@
 **载体（runtime-mode 互斥，共三形态，一次执行至多一条提示）**：
 
 - **项目模式 + 已编译技能** → probe 注册表 handler + binding 经既有 `compile-embeds` 渲染为每个 `## Wrap-up` 的纯指针行（本页路径 + 本节标题）；
-- **项目模式 + 未编译但带 `## Feedback` 的技能** → `templates/skills-template.md` 的 `## Feedback` 纯指针行；
+- **项目模式 + 未编译但带 `## Feedback` 的技能** → `.specify/templates/skills-template.md` 的 `## Feedback` 纯指针行；
 - **standalone（任何技能形态）** → 技能正文的下列自包含块（反向 runtime-mode 门）。
 
 **Standalone 块模板**（owner 模板；有状态技能正文的块 MUST 与本模板规范化一致——测试钉住的字面量，合法重复 #2）：
@@ -120,34 +120,34 @@ Otherwise emit nothing. The notice is informational only: MUST NOT trigger autom
 
 | # | 面 | 义务（指针落点） |
 |---|----|------------------|
-| CS-1 | `create-skills` | 创建时按三问判定（`## Definition & Three-Question Test`）、登记属性与状态声明（`## Statefulness Attribute` / `## State Declaration`）、按结果写入 standalone 自包含提示块，并在完成报告写明判定；`skills/external/create-skills/SKILL.md` Step 2 / Step 3 / Step 6 / Step 8 |
-| CS-2 | `improve-skills` | 每次优化重新判定，并在同一变更中更新属性 / 状态声明 / standalone 提示块；`skills/external/improve-skills/SKILL.md` Workflow |
-| CS-3 | `merge-skills` | 合并后重新判定目标并登记；不迁移状态数据；报告不宣称继承或丢弃状态能力；`skills/external/merge-skills/SKILL.md` § 8 |
-| CS-4 | `run-skills` | 转述目标产出时保留其状态同步提示，不吞掉、不伪造；`skills/internal/run-skills/SKILL.md` § 3 / Boundaries |
-| CS-5 | `templates/skills-template.md` + `scripts/bash/create-new-skill.sh` | 以指针登记可选属性与缺省；脚手架产物默认无状态 |
-| CS-6 | `skills/external/improve-skills/scripts/skill-shape.py` | 兼容性：合规的 `## State Declaration` MUST NOT 改变其判定；MUST NOT 新增 frontmatter 规则 |
-| CS-7 | `templates/commands/skills.md` | 一条指向本页的入口指针；per-tool 副本经既有 `scripts/python/regen-command-copies.py` 再生成 |
+| CS-1 | `create-skills` | 创建时按三问判定（`## Definition & Three-Question Test`）、登记属性与状态声明（`## Statefulness Attribute` / `## State Declaration`）、按结果写入 standalone 自包含提示块，并在完成报告写明判定；`.specify/skills/create-skills/SKILL.md` Step 2 / Step 3 / Step 6 / Step 8 |
+| CS-2 | `improve-skills` | 每次优化重新判定，并在同一变更中更新属性 / 状态声明 / standalone 提示块；`.specify/skills/improve-skills/SKILL.md` Workflow |
+| CS-3 | `merge-skills` | 合并后重新判定目标并登记；不迁移状态数据；报告不宣称继承或丢弃状态能力；`.specify/skills/merge-skills/SKILL.md` § 8 |
+| CS-4 | `run-skills` | 转述目标产出时保留其状态同步提示，不吞掉、不伪造；`.specify/skills/internal/run-skills/SKILL.md` § 3 / Boundaries |
+| CS-5 | `.specify/templates/skills-template.md` + `.specify/scripts/bash/create-new-skill.sh` | 以指针登记可选属性与缺省；脚手架产物默认无状态 |
+| CS-6 | `.specify/skills/improve-skills/scripts/skill-shape.py` | 兼容性：合规的 `## State Declaration` MUST NOT 改变其判定；MUST NOT 新增 frontmatter 规则 |
+| CS-7 | `.specify/templates/commands/skills.md` | 一条指向本页的入口指针；per-tool 副本经既有 `.specify/scripts/python/regen-command-copies.py` 再生成 |
 | CS-8 | 执行末尾链 | FR-008 的三形态载体（`## State-Sync Notice at Execution End`） |
 
 **不入册（两条判定与理由）**：
 
 - `coaching-skills`——经核对不编辑技能定义（只给执行反馈与微调建议），不承担状态性判定与登记义务；
-- 命令面（`templates/commands/*`）——不承载技能执行提示；提示只在技能最终小节链上出现。
+- 命令面（`.specify/templates/commands/*`）——不承载技能执行提示；提示只在技能最终小节链上出现。
 
 ## Terminology Disambiguation
 
 **Stateful Skill（有状态的技能）** 与下列六个近邻 MUST NOT 被合并为同一含义；「状态」「记忆」「知识」字面在不同领域含义不同：
 
-1. **技能分类标注（`classification`）**——接口朝向（external / internal），owner: `shared/definitions/surface-interface-definitions.md`；与状态性正交（`## Statefulness Attribute`）。
-2. **Execution Subject**——自我提升语境中可被版本化编辑的执行主体，owner: `shared/definitions/self-improvement-definitions.md`；身份不是状态。
-3. **自我优化飞轮的运行期数据**——caller-owned runtime store 中的运行数据（`skills/external/improve-skills/references/self-optimization-grant.md`）；它是本概念的一个实例形态，不是本概念的 owner。
-4. **Probe 体系**——观测基础设施的定义（`shared/definitions/probe-definitions.md`）；观测不是状态。
+1. **技能分类标注（`classification`）**——接口朝向（external / internal），owner: `.specify/shared/definitions/surface-interface-definitions.md`；与状态性正交（`## Statefulness Attribute`）。
+2. **Execution Subject**——自我提升语境中可被版本化编辑的执行主体，owner: `.specify/shared/definitions/self-improvement-definitions.md`；身份不是状态。
+3. **自我优化飞轮的运行期数据**——caller-owned runtime store 中的运行数据（`.specify/skills/improve-skills/references/self-optimization-grant.md`）；它是本概念的一个实例形态，不是本概念的 owner。
+4. **Probe 体系**——观测基础设施的定义（`.specify/shared/definitions/probe-definitions.md`）；观测不是状态。
 5. **Memory Layer 与 History KB**——词汇表中的项目级知识面词条（`.specify/glossary.md`）；记忆层可承载状态，History KB 不是状态落点（`## Boundaries with Existing Stores`）。
 6. **站点记忆 / 触发学习状态**——词汇表中各自的 `proposed` 条目（`.specify/glossary.md`）；它们是各自领域的状态，不是技能状态。
 
 ## Anchored Definition Counting Unit
 
-**计量单位**：一次「功能定义发生」= 在扫描域（`shared/`、`skills/`、`templates/`）内、本页之外，出现下列任一内容且不是路径引用——
+**计量单位**：一次「功能定义发生」= 在扫描域（`.specify/shared/`、`skills/`、`.specify/templates/`）内、本页之外，出现下列任一内容且不是路径引用——
 
 - (i) 三问判定程序的复述：同一段落内出现至少两个判定条件内容（如「跨执行」与「技能包之外」、「后续执行」与「行为或输出」）；
 - (ii) 状态种类闭集：同一表格或同一列表内枚举 ≥ 2 个 kind id（`feedback-entry` / `learned-knowledge` / `memory-record`）；

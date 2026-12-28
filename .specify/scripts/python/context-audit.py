@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Context-management audit engine (Feature 110): one read-only entry, two actions.
 
-Owner of the meanings: `shared/definitions/context-management-definitions.md`.
-Owner of the machine value domains: the four `shared/declarations/facts/context-*.yaml`
-facts, read through `scripts/python/declaration_reader.py` (`load_fact`) — this engine
+Owner of the meanings: `.specify/shared/definitions/context-management-definitions.md`.
+Owner of the machine value domains: the four `.specify/shared/declarations/facts/context-*.yaml`
+facts, read through `.specify/scripts/python/declaration_reader.py` (`load_fact`) — this engine
 carries no second YAML parser and no hard-coded domain member.
 
 Actions
@@ -37,8 +37,8 @@ content reads are the declared inputs (the owner document and the four facts) an
 `--version` identity source; audited sources are consumed as paths and metadata only.
 
 Usage:
-  python3 scripts/python/context-audit.py --action check [--workspace-root PATH] [--json]
-  python3 scripts/python/context-audit.py --action manifest --layer <layer> [--workspace-root PATH] [--json]
+  python3 .specify/scripts/python/context-audit.py --action check [--workspace-root PATH] [--json]
+  python3 .specify/scripts/python/context-audit.py --action manifest --layer <layer> [--workspace-root PATH] [--json]
 
 Exit codes: 0 clean or manifest emitted; 1 integrity findings; 2 usage, unreadable input
 or an unknown or missing declaration member.
@@ -218,7 +218,7 @@ def resolve_workspace(explicit):
 
 
 def _layer_root(workspace: Path):
-    """The audited tree's own declaration layer: `shared/` first, then `.specify/shared/`.
+    """The audited tree's own declaration layer: `.specify/shared/` first, then `.specify/shared/`.
 
     The reader root returned beside it is the directory `declaration_reader.layer_dir`
     resolves against (`<workspace>` for the framework-source shape, `<workspace>/.specify`
@@ -355,11 +355,11 @@ def load_context(workspace: Path) -> dict:
     base, owner_path = _layer_root(workspace)
     if base is None:
         raise InputError(
-            "declaration layer absent: no shared/definitions/context-management-definitions.md "
+            "declaration layer absent: no .specify/shared/definitions/context-management-definitions.md "
             "under %s or its %s/ install" % (workspace, MIRROR_DIR))
     if declaration_reader is None:
         raise InputError(
-            "declaration reader unavailable: scripts/python/declaration_reader.py is not "
+            "declaration reader unavailable: .specify/scripts/python/declaration_reader.py is not "
             "importable beside this engine")
     facts = {}
     for slug in FACT_SLUGS:

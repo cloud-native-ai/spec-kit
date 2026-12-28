@@ -77,8 +77,8 @@ Check if requirements exist for: Primary, Alternate, Exception/Error, Recovery, 
 
 ### Traceability Requirements
 
-- MINIMUM: items MUST meet the traceability floor owned by `TRACEABILITY_FLOOR_PERCENT` in `scripts/python/validate-checklist.py` (the deterministic `traceability` check computes the ratio and flags a rate below the floor)
-- Each item should reference: requirement section `[Req §X]`, or a gap marker from the closed set `TRACE_MARKERS` in `scripts/python/validate-checklist.py` (markers are illustrated in the examples below)
+- MINIMUM: items MUST meet the traceability floor owned by `TRACEABILITY_FLOOR_PERCENT` in `.specify/scripts/python/validate-checklist.py` (the deterministic `traceability` check computes the ratio and flags a rate below the floor)
+- Each item should reference: requirement section `[Req §X]`, or a gap marker from the closed set `TRACE_MARKERS` in `.specify/scripts/python/validate-checklist.py` (markers are illustrated in the examples below)
 - When citing specification artifacts, MUST ask whether the spec decision is traceable to a requirement
 - If no ID system exists: "Is a requirement & acceptance criteria ID scheme established? [Traceability]"
 
@@ -92,13 +92,13 @@ Ask questions about the requirements themselves:
 
 ## Content Consolidation Rules
 
-- Soft cap: the item-count soft cap is owned by `SOFT_CAP_ITEMS` in `scripts/python/validate-checklist.py` — prioritize by risk/impact at the cap, and when covering FR/SC and delivery/task ranges needs more items use the `**Overflow**:` declaration rule in § Validator and Mechanical Lint Rules (a valid declaration passes the `soft-cap` check dimension with zero findings; over the cap without it reports the `soft-cap-overflow-undeclared` warning; no second numeric hard cap)
+- Soft cap: the item-count soft cap is owned by `SOFT_CAP_ITEMS` in `.specify/scripts/python/validate-checklist.py` — prioritize by risk/impact at the cap, and when covering FR/SC and delivery/task ranges needs more items use the `**Overflow**:` declaration rule in § Validator and Mechanical Lint Rules (a valid declaration passes the `soft-cap` check dimension with zero findings; over the cap without it reports the `soft-cap-overflow-undeclared` warning; no second numeric hard cap)
 - Merge near-duplicates checking the same requirement aspect
 - If >5 low-impact edge cases, create one item: "Are edge cases X, Y, Z addressed in requirements? [Coverage]"
 
 ## Prohibited Patterns (makes it an implementation test)
 
-- Any item starting with a word from `FORBIDDEN_LEADING` in `scripts/python/validate-checklist.py` + implementation behavior
+- Any item starting with a word from `FORBIDDEN_LEADING` in `.specify/scripts/python/validate-checklist.py` + implementation behavior
 - References to code execution, user actions, system behavior
 - "Displays correctly", "works properly", "functions as expected"
 - "Click", "navigate", "render", "load", "execute"
@@ -179,7 +179,7 @@ Ask questions about the requirements themselves:
 
 ## Validator and Mechanical Lint Rules
 
-The deterministic engine is `scripts/python/validate-checklist.py` (read-only, standard library only, zero disk writes; exit codes `0` = no error, `1` = at least one error, `2` = input/parse error). Its closed vocabularies and numeric thresholds are owned only by its module-level constants; this page owns the rule narrative, the `**Overflow**:` declaration syntax and red/green examples, and cites the engine constants by path + constant name — it carries no second copy of the vocabularies or thresholds. Invoke the default structural mode with the checklist path (optional `--requirements <path>`, `--repo <root>`, `--json`); invoke the mechanical lints with `--lint <rule|all>`. Both modes share the same interface, exit codes and JSON payload schema (`file`, `status`, `checks`, `errors`, `warnings`, `findings`, `scanned`).
+The deterministic engine is `.specify/scripts/python/validate-checklist.py` (read-only, standard library only, zero disk writes; exit codes `0` = no error, `1` = at least one error, `2` = input/parse error). Its closed vocabularies and numeric thresholds are owned only by its module-level constants; this page owns the rule narrative, the `**Overflow**:` declaration syntax and red/green examples, and cites the engine constants by path + constant name — it carries no second copy of the vocabularies or thresholds. Invoke the default structural mode with the checklist path (optional `--requirements <path>`, `--repo <root>`, `--json`); invoke the mechanical lints with `--lint <rule|all>`. Both modes share the same interface, exit codes and JSON payload schema (`file`, `status`, `checks`, `errors`, `warnings`, `findings`, `scanned`).
 
 ### chk-contiguous
 

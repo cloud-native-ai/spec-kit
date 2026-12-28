@@ -63,7 +63,7 @@ surfaced now (cheap) instead of after deletion (expensive).
   target's own (e.g. `<source-domain>-<topic>.md`), matching sibling names.
 - **Prefer absorbing into an existing target doc** when the content is a natural extension of
   one — only create a new doc when the topic is genuinely distinct.
-- **Scripts** land in the target's `scripts/`; **assets** are dropped unless referenced.
+- **Scripts** land in the target's `.specify/scripts/`; **assets** are dropped unless referenced.
 
 ### Where the triggers and self-references go
 

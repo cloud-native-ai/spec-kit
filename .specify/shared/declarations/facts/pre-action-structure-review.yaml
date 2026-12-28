@@ -1,6 +1,6 @@
 # 131 — machine-read value domains for the pre-action structure review (FR-003).
-# The meaning owner is shared/definitions/pre-action-structure-review-definitions.md; this
-# entry is the single machine-read domain owner. Read through scripts/python/declaration_reader.py
+# The meaning owner is .specify/shared/definitions/pre-action-structure-review-definitions.md; this
+# entry is the single machine-read domain owner. Read through .specify/scripts/python/declaration_reader.py
 # under block-subset/v1; the engine never copies these values.
 fact: pre-action-structure-review
 kind: mapping
@@ -85,7 +85,7 @@ statement:
     - block-unreadable
     - block-field-unexpected
 consumers:
-  - scripts/python/structure-review-check.py
+  - .specify/scripts/python/structure-review-check.py
   - tests/contract/test_structure_review_declarations.py
 former_carriers: []
 note: The single declared machine-read value-domain owner of the pre-action structure review (FR-003): class tokens in priority order, coordination-cost axes, margin and obligation tokens with evidence forms, the unit-count ceiling, refusal reasons, shape-to-serial-code mapping in priority order, the closed structure block shape with supersession fields and change reasons, the digest algorithm and canonicalization with unit fields, and the closed degradation reasons. Loaded through declaration_reader.load_fact; never copied into engine source.

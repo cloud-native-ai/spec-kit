@@ -135,7 +135,7 @@ class NegationTests(unittest.TestCase):
     def test_declared_fixture_exempt_and_reported(self):
         rep = self._scan_tree({
             "SKILL.md": HEAD + PAD,
-            "scripts/test_fixture.py":
+            ".specify/scripts/test_fixture.py":
                 '"""redline-check-fixture: 回归夹具，故意含违规 token。"""\n'
                 'x = "page.bring_to_front()"\n',
         })
@@ -147,7 +147,7 @@ class NegationTests(unittest.TestCase):
     def test_fixture_marker_without_reason_not_exempt(self):
         rep = self._scan_tree({
             "SKILL.md": HEAD + PAD,
-            "scripts/sneaky.py":
+            ".specify/scripts/sneaky.py":
                 '# redline-check-fixture:\nx = "page.bring_to_front()"\n',
         })
         self.assertEqual(rep["waivedFiles"], [], "无理由的夹具标记不得豁免")
@@ -159,9 +159,9 @@ class NegationTests(unittest.TestCase):
         """安全反向：夹具豁免不得掩盖同目录的真实违规。"""
         rep = self._scan_tree({
             "SKILL.md": HEAD + PAD,
-            "scripts/test_fixture.py":
+            ".specify/scripts/test_fixture.py":
                 '"""redline-check-fixture: 回归夹具。"""\nx = "page.bring_to_front()"\n',
-            "scripts/real_code.py": 'def go():\n    page.bring_to_front()\n',
+            ".specify/scripts/real_code.py": 'def go():\n    page.bring_to_front()\n',
         })
         self.assertEqual(rep["verdict"], "triggered", "真实违规必须仍被判")
         r = self.rl(rep)

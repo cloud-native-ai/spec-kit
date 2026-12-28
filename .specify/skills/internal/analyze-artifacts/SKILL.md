@@ -20,7 +20,7 @@ coverage/linkage summaries that make the absence of findings itself an evidenced
 
 The skill is **strictly read-only on artifacts**: it modifies no analysis artifact. (The single
 sanctioned write surface is the persisted analyze-report carrier `<spec-dir>/analyze-reports/round-<NN>/` plus the wrap-up engine entries
-— Run Determination / Exec Quant / Feedback Record — local bookkeeping; rule body: `shared/definitions/analyze-report-definitions.md` § 5.)
+— Run Determination / Exec Quant / Feedback Record — local bookkeeping; rule body: `.specify/shared/definitions/analyze-report-definitions.md` § 5.)
 
 Canonical extraction source: `.specify/templates/commands/analyze.md` — the command template
 keeps entry + delegation only; the executable content (Execution Steps, Operating
@@ -190,7 +190,7 @@ observations, metrics, and the rerun delta when a prior report exists:
 **Persistence output**: persist the report as `<spec-dir>/analyze-reports/round-<NN>/report.md`
 with its ledger `<spec-dir>/analyze-reports/round-<NN>/findings.jsonl` (latest round = maximum
 existing `round-NN`); paths, round rules, digest/round record contract and the sanctioned write
-surface are owned by `shared/definitions/analyze-report-definitions.md` (§ 1–§ 5, § 11–§ 12).
+surface are owned by `.specify/shared/definitions/analyze-report-definitions.md` (§ 1–§ 5, § 11–§ 12).
 
 ### 9. Next actions & remediation
 

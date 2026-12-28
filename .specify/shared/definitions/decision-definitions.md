@@ -21,11 +21,11 @@
 
 | 相邻所有者 | 它拥有什么 | 本文档的抵达方式 |
 |-----------|-----------|-----------------|
-| `shared/guidelines/confirmation-gates.md` | 是否提问、授权级别轴与观察协议 | 指针（P-01 载体） |
-| `shared/guidelines/decision-tension.md` | 承重取舍的六字段与 `T-NNN` 形态 | 指针（承重决策追加记录并交叉引用 `T-NNN`，六字段不复制） |
-| `shared/guidelines/fast-fail.md` | 纠正与裁定的分流及上送件形态 | 指针（P-07 载体） |
+| `.specify/shared/guidelines/confirmation-gates.md` | 是否提问、授权级别轴与观察协议 | 指针（P-01 载体） |
+| `.specify/shared/guidelines/decision-tension.md` | 承重取舍的六字段与 `T-NNN` 形态 | 指针（承重决策追加记录并交叉引用 `T-NNN`，六字段不复制） |
+| `.specify/shared/guidelines/fast-fail.md` | 纠正与裁定的分流及上送件形态 | 指针（P-07 载体） |
 | `.specify/register.md` | 编号登记行 | 指针（编号在此登记，不在本文档声明） |
-| `shared/definitions/superagent-definitions.md` | 角色边、载荷字段与上行 | 指针（决策块随既有载荷同行，不新增角色字段） |
+| `.specify/shared/definitions/superagent-definitions.md` | 角色边、载荷字段与上行 | 指针（决策块随既有载荷同行，不新增角色字段） |
 
 ## 封闭词汇表(Closed Vocabulary)
 
@@ -62,7 +62,7 @@
 呈现 MUST 以可读性为先，逐项携带：
 
 1. **平实语言的问题(plain-language question)**：用读者能理解的话写出正在选择什么，MUST NOT 只给形式化谓词。
-2. **上下文(context)**：为什么现在要选、约束是什么；措辞与上下文规则遵循 `shared/guidelines/user-facing-comprehension.md`。
+2. **上下文(context)**：为什么现在要选、约束是什么；措辞与上下文规则遵循 `.specify/shared/guidelines/user-facing-comprehension.md`。
 3. **逐选项的后果(consequences)与可逆性(reversibility)**：每个选项写明后果与是否可逆。
 4. **默认项(default)**：恰一个选项标为默认。
 5. **完整名称与定位信息(full names and locator)**：主体与每个选项标签用对象的完整名称；同名冲突时按 § 决策文本契约 给出定位信息。
@@ -90,7 +90,7 @@
 
 ### 按类别的强调
 
-- **`human-interactive`**：强调可读性——平实语言、上下文、每个选项的后果与可逆性、默认项、完整名称与定位信息；措辞与上下文遵循 `shared/guidelines/user-facing-comprehension.md`；MUST NOT 只给形式化谓词而无解释。
+- **`human-interactive`**：强调可读性——平实语言、上下文、每个选项的后果与可逆性、默认项、完整名称与定位信息；措辞与上下文遵循 `.specify/shared/guidelines/user-facing-comprehension.md`；MUST NOT 只给形式化谓词而无解释。
 - **`ai-autonomous`**：强调严谨性——封闭选项集、明确的决策谓词/规则、显式假设、可机器核查的证据指针、确定性结论与重开条件；MUST NOT 只有散文而没有判定规则。
 
 ### 评审承接面
@@ -129,7 +129,7 @@
 
 ### 选中项(chosen member)
 
-`chosen_option` MUST 是选项集中的一个具名成员（按 label 匹配；M-03）；不是成员即缺陷。`human-interactive` 决策在 `chosen_option` 中同时记录人的选择信号：取值域归 `shared/guidelines/confirmation-gates.md` § 门控观察协议（指针，不复述；C-108）。
+`chosen_option` MUST 是选项集中的一个具名成员（按 label 匹配；M-03）；不是成员即缺陷。`human-interactive` 决策在 `chosen_option` 中同时记录人的选择信号：取值域归 `.specify/shared/guidelines/confirmation-gates.md` § 门控观察协议（指针，不复述；C-108）。
 
 ### AI 可重放(replayability duty)
 
@@ -161,7 +161,7 @@
 | `chosen_option` | 选项集中的具名成员；`human-interactive` 时同时承载人的选择信号 |
 | `rationale` | 理由；承重决策交叉引用 `T-NNN` 而不复制六字段；`ai-autonomous` 时同时承载判定谓词与记录输入 |
 | `evidence` | 证据指针；每一条 MUST 可解析（M-09） |
-| `actor` | 持有/实施身份（身份形态归 `shared/definitions/superagent-definitions.md`） |
+| `actor` | 持有/实施身份（身份形态归 `.specify/shared/definitions/superagent-definitions.md`） |
 | `created_at` | ISO-8601 UTC 创建时点，必有值 |
 | `transmission_status` | 未传递记录取 `not-transmitted`；值域见 § 状态与时间戳 |
 
@@ -197,11 +197,11 @@
 |----|------|-----------|-----------|
 | 基础 | `decision_id` 形态 | 本节 | `.specify/register.md`（登记） |
 | 基础 | `context` / `options` / `chosen_option` / `rationale` / `evidence` / `created_at` / `transmission_status` | 本节（值形状见各节） | 各载体 |
-| 基础 | `actor` | `shared/definitions/superagent-definitions.md`（边身份）/ run 身份 | 各载体 |
-| 基础 | 承重决策的 `rationale` 六字段内容 | `shared/guidelines/decision-tension.md` | `T-NNN` 记录 |
+| 基础 | `actor` | `.specify/shared/definitions/superagent-definitions.md`（边身份）/ run 身份 | 各载体 |
+| 基础 | 承重决策的 `rationale` 六字段内容 | `.specify/shared/guidelines/decision-tension.md` | `T-NNN` 记录 |
 | 条件 | `same_name_conflict` / `resource_locator` / `superseded_by` / `dispatched_at` / `acknowledged_at` / `implemented_at` | 本节 | 各载体 |
 
-承重决策的决策记录 MUST 交叉引用对应 `T-NNN`，MUST NOT 复制 `antithesis` / `binding_constraints` / `discriminating_evidence` / `expected_sacrifice` / `revision_trigger` 的内容（C-205；六字段归 `shared/guidelines/decision-tension.md`）。
+承重决策的决策记录 MUST 交叉引用对应 `T-NNN`，MUST NOT 复制 `antithesis` / `binding_constraints` / `discriminating_evidence` / `expected_sacrifice` / `revision_trigger` 的内容（C-205；六字段归 `.specify/shared/guidelines/decision-tension.md`）。
 
 ### 旧记录规则(legacy rules)
 
@@ -219,19 +219,19 @@
 
 | ID | 生产者 | 既有载体 | 义务 | 类别(按持有者) | 事实所有者 |
 |----|--------|----------|------|----------------|-----------|
-| P-01 | 确认门 / 用户决策 | 门控执行报告 + 门控观察条目（`.specify/feedback/` 既有条目面） | record-when-decision（门控触发即是决策；可逆动作的自动执行不是决策项） | 交互运行 `human-interactive`；无人值守 `ai-autonomous` | `shared/guidelines/confirmation-gates.md`（是否问）；本页（记录形态） |
-| P-02 | requirements 阶段裁决（无人值守自裁） | `requirements.md` § Clarifications（Session 行）+ 规格 A 表 | record | `ai-autonomous` | `skills/internal/create-requirements/SKILL.md` |
-| P-03 | plan 阶段取舍与承重决策 | `plan.md`（含 § Decision Tensions 的 `T-NNN`） | record（显式呈现的取舍）；承重决策另加 `T-NNN` 并交叉引用 | 通常 `ai-autonomous` | `shared/guidelines/decision-tension.md`（六字段）；本页（决策记录） |
-| P-04 | 阶段检查点裁决 | `<spec-dir>/checkpoints/<NN>-<stage>.md` | record-when-decision（并发/名册/方向裁决是决策；纯事实核验不是） | `ai-autonomous` | `skills/external/sdd-loop-driver/references/checkpoint-protocol.md` |
-| P-05 | analyze 处置 | analyze findings report | record（每个 carried finding 的 fixed/deferred/rejected + 理由） | `ai-autonomous` | `skills/internal/analyze-artifacts/SKILL.md` |
-| P-06 | review 发现处置 | review report（`review.md` 与分段报告） | record-when-decision（接受/修复/拒绝是决策；纯观察不是） | 由持有者定 | `skills/internal/review-feature-quality/SKILL.md`、`skills/internal/review-sdd-process/SKILL.md` |
-| P-07 | fast-fail 裁定 | fast-fail 上送件 + 处置回执（执行报告） | record-when-decision（裁定是决策；异常报告本身不是） | 由持有者定（用户裁定 `human-interactive`；无人值守自裁 `ai-autonomous`） | `shared/guidelines/fast-fail.md` |
-| P-08 | goal / anchor / team 决策 | `.specify/goals/<slug>/goal.md`、`.specify/anchoring/<slug>/anchor.md`、`.specify/teams/<slug>/team.md` 的既有决策/History 面 | record | 由持有者定 | `shared/definitions/goal-definitions.md`、`anchor-definitions.md`、`agent-definitions.md` |
-| P-09 | superagent → subagent 传递决策 | 派发载荷（决策块）+ run report / 角色边载体 | record（被传递决策的唯一记录在其产出载体；传递与回执不生成第二条记录，只更新状态与审计链）+ 传递 + 实施回执 | 随被传递记录的类别 | `shared/definitions/superagent-definitions.md`、`skills/internal/run-agent/SKILL.md`、`skills/internal/run-team/SKILL.md` |
-| P-10 | probe / feedback 处置 | `.specify/feedback/` 条目 + probe 注册面 | record-when-decision（阈值提示不是决策；接受/延后/拒绝处置是决策） | 通常 `ai-autonomous` | `shared/definitions/probe-definitions.md`、`shared/workflow/feedback-step.md` |
-| P-11 | run determination（运行判定） | session 记忆中的判定记录（`run-determination.py`） | exempt —— 对已完成运行的测量/评估，不是选项间选择的决策项 | n/a | `shared/workflow/feedback-step.md` § Run Determination |
-| P-12 | 确定性检查器/门的 verdict | 检查器输出 / 检查点引用 | exempt —— 结果由规则唯一决定，没有选项集；围绕它的处置归 P-04/P-05 | n/a | 各检查器与 `shared/workflow/acceptance-hardening.md` § Gates |
-| P-13 | 批量决策面板（`/speckit.decide` 批次会话） | 批次记录（既有 knowledge 存储中的日期化条目） | record-when-decision（已决项记录；暂缓与不完整不是决策） | 仅 `human-interactive` | 本页 § 批量决策面（`shared/definitions/decision-definitions.md`）；入口面 `templates/commands/decide.md`、`skills/internal/decide-batch/SKILL.md`、`scripts/python/decision-batch.py` |
+| P-01 | 确认门 / 用户决策 | 门控执行报告 + 门控观察条目（`.specify/feedback/` 既有条目面） | record-when-decision（门控触发即是决策；可逆动作的自动执行不是决策项） | 交互运行 `human-interactive`；无人值守 `ai-autonomous` | `.specify/shared/guidelines/confirmation-gates.md`（是否问）；本页（记录形态） |
+| P-02 | requirements 阶段裁决（无人值守自裁） | `requirements.md` § Clarifications（Session 行）+ 规格 A 表 | record | `ai-autonomous` | `.specify/skills/internal/create-requirements/SKILL.md` |
+| P-03 | plan 阶段取舍与承重决策 | `plan.md`（含 § Decision Tensions 的 `T-NNN`） | record（显式呈现的取舍）；承重决策另加 `T-NNN` 并交叉引用 | 通常 `ai-autonomous` | `.specify/shared/guidelines/decision-tension.md`（六字段）；本页（决策记录） |
+| P-04 | 阶段检查点裁决 | `<spec-dir>/checkpoints/<NN>-<stage>.md` | record-when-decision（并发/名册/方向裁决是决策；纯事实核验不是） | `ai-autonomous` | `.specify/skills/sdd-loop-driver/references/checkpoint-protocol.md` |
+| P-05 | analyze 处置 | analyze findings report | record（每个 carried finding 的 fixed/deferred/rejected + 理由） | `ai-autonomous` | `.specify/skills/internal/analyze-artifacts/SKILL.md` |
+| P-06 | review 发现处置 | review report（`review.md` 与分段报告） | record-when-decision（接受/修复/拒绝是决策；纯观察不是） | 由持有者定 | `.specify/skills/internal/review-feature-quality/SKILL.md`、`.specify/skills/internal/review-sdd-process/SKILL.md` |
+| P-07 | fast-fail 裁定 | fast-fail 上送件 + 处置回执（执行报告） | record-when-decision（裁定是决策；异常报告本身不是） | 由持有者定（用户裁定 `human-interactive`；无人值守自裁 `ai-autonomous`） | `.specify/shared/guidelines/fast-fail.md` |
+| P-08 | goal / anchor / team 决策 | `.specify/goals/<slug>/goal.md`、`.specify/anchoring/<slug>/anchor.md`、`.specify/teams/<slug>/team.md` 的既有决策/History 面 | record | 由持有者定 | `.specify/shared/definitions/goal-definitions.md`、`anchor-definitions.md`、`agent-definitions.md` |
+| P-09 | superagent → subagent 传递决策 | 派发载荷（决策块）+ run report / 角色边载体 | record（被传递决策的唯一记录在其产出载体；传递与回执不生成第二条记录，只更新状态与审计链）+ 传递 + 实施回执 | 随被传递记录的类别 | `.specify/shared/definitions/superagent-definitions.md`、`.specify/skills/internal/run-agent/SKILL.md`、`.specify/skills/internal/run-team/SKILL.md` |
+| P-10 | probe / feedback 处置 | `.specify/feedback/` 条目 + probe 注册面 | record-when-decision（阈值提示不是决策；接受/延后/拒绝处置是决策） | 通常 `ai-autonomous` | `.specify/shared/definitions/probe-definitions.md`、`.specify/shared/workflow/feedback-step.md` |
+| P-11 | run determination（运行判定） | session 记忆中的判定记录（`run-determination.py`） | exempt —— 对已完成运行的测量/评估，不是选项间选择的决策项 | n/a | `.specify/shared/workflow/feedback-step.md` § Run Determination |
+| P-12 | 确定性检查器/门的 verdict | 检查器输出 / 检查点引用 | exempt —— 结果由规则唯一决定，没有选项集；围绕它的处置归 P-04/P-05 | n/a | 各检查器与 `.specify/shared/workflow/acceptance-hardening.md` § Gates |
+| P-13 | 批量决策面板（`/speckit.decide` 批次会话） | 批次记录（既有 knowledge 存储中的日期化条目） | record-when-decision（已决项记录；暂缓与不完整不是决策） | 仅 `human-interactive` | 本页 § 批量决策面（`.specify/shared/definitions/decision-definitions.md`）；入口面 `.specify/templates/commands/decide.md`、`.specify/skills/internal/decide-batch/SKILL.md`、`.specify/scripts/python/decision-batch.py` |
 
 
 ## 待决策项来源清单（Pending Source Roster）
@@ -323,7 +323,7 @@
 1. `incomplete` —— 必填字段缺失、块级文法缺陷、类别未知（`class-missing`）、来源行未能联接到唯一块（`authority-unresolved` / `ambiguous-link`），或选项证据指针不可解析（`evidence-unresolvable`）。
 2. `source-conflict` —— 同一身份的多来源块给出的选项标签集不一致；MUST 要求显式选择，MUST NOT 任选一侧默认。
 3. `no-default` —— 默认标记数不是恰一个（`default-missing` / `multiple-defaults`）。
-4. `irreversible-default` —— 唯一默认选项的 `reversibility` 以 `irreversible` 起头（`default-irreversible`）；不可逆/破坏性动作的显式确认义务归 `shared/guidelines/confirmation-gates.md`（指针，不复述）。
+4. `irreversible-default` —— 唯一默认选项的 `reversibility` 以 `irreversible` 起头（`default-irreversible`）；不可逆/破坏性动作的显式确认义务归 `.specify/shared/guidelines/confirmation-gates.md`（指针，不复述）。
 5. `prior-decision-conflict` —— 主体全名逐字命中既往决策记录的 `context`，且既往选中项与当前建议默认不同（§ 建议默认值与依据）。
 6. `eligible` —— 以上皆不命中。
 
@@ -351,7 +351,7 @@
 
 ### 批次级上下文下限(batch-level context floor)
 
-呈现 MUST 一次性回答五个问题，使读者无需打开其他工件：为何这些事项此刻出现；沉默将意味着什么；如何提出异议或暂缓；哪些事项保持待定及各自的具名原因；完备性披露（含缺席来源）。面向用户的措辞 MUST 遵循 `shared/guidelines/user-facing-comprehension.md`（指针）。
+呈现 MUST 一次性回答五个问题，使读者无需打开其他工件：为何这些事项此刻出现；沉默将意味着什么；如何提出异议或暂缓；哪些事项保持待定及各自的具名原因；完备性披露（含缺席来源）。面向用户的措辞 MUST 遵循 `.specify/shared/guidelines/user-facing-comprehension.md`（指针）。
 
 ### 用户面标识边界(identifier boundary)
 
@@ -436,7 +436,7 @@
 
 ### 选择信号(choice signal)
 
-人的选择信号 MUST 复用既有门控观察词表，按下列映射以指针抵达 `shared/guidelines/confirmation-gates.md`（该所有者拥有信号取值域，本节不复述）：`accepted-default` → `approved-as-is`；`objected-alternative` → `modified`；`objected-parked` 不产生选择信号。MUST NOT 另立第二套信号词表。
+人的选择信号 MUST 复用既有门控观察词表，按下列映射以指针抵达 `.specify/shared/guidelines/confirmation-gates.md`（该所有者拥有信号取值域，本节不复述）：`accepted-default` → `approved-as-is`；`objected-alternative` → `modified`；`objected-parked` 不产生选择信号。MUST NOT 另立第二套信号词表。
 
 ## 批次记录契约（Batch Record Contract）
 
@@ -526,7 +526,7 @@
 
 ## 完备性与拒绝（Completeness & Refusal）
 
-本节拥有「完备性凭什么成立、什么情况整批拒绝、空集与缺席如何明说、引擎的退出语义」的规则。完备性是封闭清单声明（判据 owner：`shared/guidelines/closed-set-claims.md`，指针），不是观感。
+本节拥有「完备性凭什么成立、什么情况整批拒绝、空集与缺席如何明说、引擎的退出语义」的规则。完备性是封闭清单声明（判据 owner：`.specify/shared/guidelines/closed-set-claims.md`，指针），不是观感。
 
 ### 完备性声明(completeness claim)
 
@@ -554,7 +554,7 @@
 
 ### 退出语义(exit semantics)
 
-- 引擎退出码闭集：`0` 成功（含 `nothing-pending`）、`1` 文档化拒绝、`2` 用法或环境错误；退出码 MUST 在引擎 `--help` 正文与命令文档（指针：`docs/reference/commands/decide.md`）同批声明，形态遵循 `shared/definitions/script-interface-definitions.md`（指针）。
+- 引擎退出码闭集：`0` 成功（含 `nothing-pending`）、`1` 文档化拒绝、`2` 用法或环境错误；退出码 MUST 在引擎 `--help` 正文与命令文档（指针：`docs/reference/commands/decide.md`）同批声明，形态遵循 `.specify/shared/definitions/script-interface-definitions.md`（指针）。
 
 ## 重决与取代（Redecision & Supersession）
 
@@ -581,7 +581,7 @@
 
 ## 传递与实施(Transmission and Implementation)
 
-决策跨过 superagent→subagent 边时，传递的是既有派发载荷中的**任务权威内容**，不是新的角色字段、消息类别或通道。通道字段、四项既有注入与上行规则归 `shared/definitions/superagent-definitions.md` § The super↔sub Protocol（按指针抵达，本节不复述）。本节拥有决策块、确认与实施回执的形态义务。
+决策跨过 superagent→subagent 边时，传递的是既有派发载荷中的**任务权威内容**，不是新的角色字段、消息类别或通道。通道字段、四项既有注入与上行规则归 `.specify/shared/definitions/superagent-definitions.md` § The super↔sub Protocol（按指针抵达，本节不复述）。本节拥有决策块、确认与实施回执的形态义务。
 
 ### 决策块(decision block)
 
@@ -603,7 +603,7 @@
 
 ### 禁止静默重决(no silent re-decision)
 
-- 子代理 MUST NOT 静默重决：上下文变化使决策失效时，MUST 停在异常点并以 fast-fail 上送件形态报告「证伪了什么预期」（分流判据归 `shared/guidelines/fast-fail.md`，指针）。
+- 子代理 MUST NOT 静默重决：上下文变化使决策失效时，MUST 停在异常点并以 fast-fail 上送件形态报告「证伪了什么预期」（分流判据归 `.specify/shared/guidelines/fast-fail.md`，指针）。
 - 无决策记录/编号的决策 MUST NOT 被派发实施；无法解析的 `decision_id` MUST NOT 被实施。
 
 ### 审计链(audit chain)
@@ -665,5 +665,5 @@
 
 ### 门控中性(gate neutrality)
 
-- 本特性 MUST NOT 新增阻塞式门控：`scripts/python/scan-confirmation-gates.py` 的治理后复扫 MUST 相对**有效基线**零新增命中（基线读数与重定基线裁定记录在实现证据中，FR-025）。
+- 本特性 MUST NOT 新增阻塞式门控：`.specify/scripts/python/scan-confirmation-gates.py` 的治理后复扫 MUST 相对**有效基线**零新增命中（基线读数与重定基线裁定记录在实现证据中，FR-025）。
 - **保全面（containment claim）**：三个受保护所有者产物 MUST 对有效基线逐字节一致，读数由 `git diff --quiet <有效基线>..HEAD -- <三路径>`（零 `--numstat` 行）给出；允许差异集恒为空。任何改动 MUST 与一条记录在案的**重定基线裁定**同批落盘（裁定形态归 requirements FR-025 与其载体）；无裁定的改动由 B-07 承接（评审，永不机器声称）。

@@ -2,8 +2,8 @@
 """``prompt-adherence.py`` — the read-only prompt-adherence reading engine (feature 109).
 
 One deterministic, offline, stdlib-only script over records that already exist. It reads the
-five declaration facts through ``scripts/python/declaration_reader.py``, the owner document
-``shared/definitions/prompt-adherence-definitions.md`` (the machine-parsed catalog, blind-spot
+five declaration facts through ``.specify/scripts/python/declaration_reader.py``, the owner document
+``.specify/shared/definitions/prompt-adherence-definitions.md`` (the machine-parsed catalog, blind-spot
 register and reason tables), the runtime store layout fact, and the six sensor read surfaces
 **through their owning engines, in process** — ``run-determination.py load_determinations``,
 ``exec-quant.py load_records``, ``feedback-utils.py scan_entries`` (metadata only),
@@ -104,7 +104,7 @@ STORE_ROOT_PREFIX = ".specify"
 
 #: Owner document forms: framework-source first for a source-tree copy, installed form first
 #: for a copy carrying a literal ``.specify`` component of its own resolved path (C-036).
-OWNER_SOURCE_REL = "shared/definitions/prompt-adherence-definitions.md"
+OWNER_SOURCE_REL = ".specify/shared/definitions/prompt-adherence-definitions.md"
 OWNER_INSTALLED_REL = ".specify/shared/definitions/prompt-adherence-definitions.md"
 
 #: The gate-observation family prefix (declared by the confirmation-gates protocol; the
@@ -1224,9 +1224,9 @@ def _build_reading(args, engine_home, repo, window=None):
     run_determination = sensors.get("run-determination")
     evidence_utils = sensors.get("evidence-utils")
     if run_determination is None:
-        raise UsageError("sibling engine unavailable: scripts/python/run-determination.py")
+        raise UsageError("sibling engine unavailable: .specify/scripts/python/run-determination.py")
     if evidence_utils is None:
-        raise UsageError("sibling engine unavailable: scripts/python/evidence-utils.py")
+        raise UsageError("sibling engine unavailable: .specify/scripts/python/evidence-utils.py")
     seven_states = [str(state) for state in getattr(evidence_utils, "SEVEN_STATES", ())]
     if not seven_states:
         raise UsageError("the evidence seven-state composition is unavailable (evidence-seven-states)")

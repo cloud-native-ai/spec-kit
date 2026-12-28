@@ -2,7 +2,7 @@
 
 **归属 / Owner**: 本页是 **Commission Fidelity（委托保真）** 完整纪律的单一运行时 owner。它拥有以下五个内容面：① 规范载体（原文保留位置与提示词引用形态）；② 保真台账的字段封闭集（字段成员、取值域、必填条件、落点与排序）；③ 要件四类的成员判据与判别程序；④ 回译程序（四步、行动前时机、两类处置与两跳同规）；⑤ 适用面映射（接触点封闭集与逐行欠/不欠读数）。
 
-本页的框架源是 `shared/definitions/commission-fidelity-definitions.md`；运行时镜像 `.specify/shared/definitions/commission-fidelity-definitions.md` 由 `scripts/python/sync-mirrors.py --only shared` 生成，MUST NOT 手写。其余位置——本规格、原则草案、命令与技能文档——引用这些内容时 MUST 使用路径 + 节锚点，MUST NOT 复述本页的字段表、取值域、判别程序或成员清单正文。本页按名称引用原则，不以编号引用。增长与删除规则：成员集或判据的任何变化须一次 owner 修订，并同批更新守卫模块 `tests/contract/test_commission_fidelity.py`。
+本页的框架源是 `.specify/shared/definitions/commission-fidelity-definitions.md`；运行时镜像 `.specify/shared/definitions/commission-fidelity-definitions.md` 由 `.specify/scripts/python/sync-mirrors.py --only shared` 生成，MUST NOT 手写。其余位置——本规格、原则草案、命令与技能文档——引用这些内容时 MUST 使用路径 + 节锚点，MUST NOT 复述本页的字段表、取值域、判别程序或成员清单正文。本页按名称引用原则，不以编号引用。增长与删除规则：成员集或判据的任何变化须一次 owner 修订，并同批更新守卫模块 `tests/contract/test_commission_fidelity.py`。
 
 ## 1. 规范载体（Canonical Carrier）
 
@@ -107,11 +107,11 @@
 
 | 接触点 | 路径引用 | 欠/不欠 | 判据 |
 |--------|----------|---------|------|
-| run-agent 派发载荷 | `skills/internal/run-agent/SKILL.md` | 欠台账 | 派发载荷以任务 brief 形态转述委托并下发给子代理，载荷自身不附台账，转述处的缺口没有可检出的载体。 |
-| stage-prompts 三段骨架与 brief | `skills/external/sdd-loop-driver/references/stage-prompts.md` | 欠台账 | 三段骨架的任务 brief 是同语压缩的转述发生处，骨架不携带原文锚点或台账形态。 |
-| create-plan | `skills/internal/create-plan/SKILL.md` | 欠台账 | plan 阶段把上游规格整理为设计摘要，摘要处没有台账义务，范围量词可被静默收窄。 |
-| create-tasks | `skills/internal/create-tasks/SKILL.md` | 欠台账 | tasks 阶段把设计产物压缩为任务行，任务 brief 可能丢掉要件且无可复算的台账。 |
-| create-requirements | `skills/internal/create-requirements/SKILL.md` | 不欠 | 其产物 requirements.md 的 Input 字段逐字保留委托原文，规范锚已在位，转述仍有可寻原文。 |
-| review 记录 | `skills/internal/review-feature-quality/SKILL.md` 与命令面 `templates/commands/review.md` | 欠台账 | 评审记录是行动前转述的发生处，记录形态当前没有台账与回译要求。 |
+| run-agent 派发载荷 | `.specify/skills/internal/run-agent/SKILL.md` | 欠台账 | 派发载荷以任务 brief 形态转述委托并下发给子代理，载荷自身不附台账，转述处的缺口没有可检出的载体。 |
+| stage-prompts 三段骨架与 brief | `.specify/skills/sdd-loop-driver/references/stage-prompts.md` | 欠台账 | 三段骨架的任务 brief 是同语压缩的转述发生处，骨架不携带原文锚点或台账形态。 |
+| create-plan | `.specify/skills/internal/create-plan/SKILL.md` | 欠台账 | plan 阶段把上游规格整理为设计摘要，摘要处没有台账义务，范围量词可被静默收窄。 |
+| create-tasks | `.specify/skills/internal/create-tasks/SKILL.md` | 欠台账 | tasks 阶段把设计产物压缩为任务行，任务 brief 可能丢掉要件且无可复算的台账。 |
+| create-requirements | `.specify/skills/internal/create-requirements/SKILL.md` | 不欠 | 其产物 requirements.md 的 Input 字段逐字保留委托原文，规范锚已在位，转述仍有可寻原文。 |
+| review 记录 | `.specify/skills/internal/review-feature-quality/SKILL.md` 与命令面 `.specify/templates/commands/review.md` | 欠台账 | 评审记录是行动前转述的发生处，记录形态当前没有台账与回译要求。 |
 
 **声明语义**：上表的「欠/不欠」是映射时刻的现状读数，不是待办、改动指令或义务施加；接线（在上述接触点内实际嵌入台账与回译）属后续特性，本线只声明、不接线。成员集增补 MUST 回到本节做一次 owner 修订并同批更新守卫模块 `tests/contract/test_commission_fidelity.py`，MUST NOT 删减六项。

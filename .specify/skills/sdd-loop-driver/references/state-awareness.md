@@ -6,14 +6,14 @@
 > - **`loop_state` 派生映射（FR-004 的八条优先级）的唯一 owner 是 FR-004**。§Derived Mapping 只做镜像与指针，不拥有该表；本文件任何位置都不得声称拥有它。
 > - watch 判定（状态机、信号优先级、退出码 10–16）的唯一 owner 是 `references/watch-model.md`；本文件只描述聚合器**消费**其输出的方式。
 > - `提交齐备` 谓词与候选动作的先后次序，owner 是中断与动作契约 C-46（`IA-14`）；§恢复动作建议 只记录引擎落地读法。
-> - 运行时机器权威是 `scripts/loop-state.py`（`STAGE_ARTIFACTS` / `DERIVED_MAPPING` / 动作阶梯 / `VIOLATION_CODES` / 恢复程序），本文件是它的人类可读镜像；契约测试逐项钉住两侧一致（`C-50`、`FR-004` 三向比对）。
-> - 运行时镜像 `.specify/skills/sdd-loop-driver/references/state-awareness.md` 由 `scripts/python/sync-mirrors.py` 生成，**MUST NOT 手改**。
+> - 运行时机器权威是 `.specify/scripts/loop-state.py`（`STAGE_ARTIFACTS` / `DERIVED_MAPPING` / 动作阶梯 / `VIOLATION_CODES` / 恢复程序），本文件是它的人类可读镜像；契约测试逐项钉住两侧一致（`C-50`、`FR-004` 三向比对）。
+> - 运行时镜像 `.specify/skills/sdd-loop-driver/references/state-awareness.md` 由 `.specify/scripts/python/sync-mirrors.py` 生成，**MUST NOT 手改**。
 
 ---
 
 ## 入口与调用形态
 
-入口：`scripts/loop-state.py`（Python ≥ 3.8，仅标准库，无常驻进程、无网络轮询）。一次调用输出一个 `schema_version=1` 的 JSON 信封。`snapshot` 与 `check-spine` **只读**（唯一写路径是显式 `--out`）；`recover` 默认 dry-run 零写，`--apply` 只写文档化表面（状态脊机读段、`attempts/`、锁、上送件、watchbeat、显式 `--out`、resume 的本地提交）。
+入口：`.specify/scripts/loop-state.py`（Python ≥ 3.8，仅标准库，无常驻进程、无网络轮询）。一次调用输出一个 `schema_version=1` 的 JSON 信封。`snapshot` 与 `check-spine` **只读**（唯一写路径是显式 `--out`）；`recover` 默认 dry-run 零写，`--apply` 只写文档化表面（状态脊机读段、`attempts/`、锁、上送件、watchbeat、显式 `--out`、resume 的本地提交）。
 
 | 形态 | 命令 | 用途 |
 |------|------|------|
@@ -31,7 +31,7 @@
 
 **监听读数（114）**：`requested` / `effective` / `effective_reason`；`effective_reason` 取值含 `host-tool-timeout`（owner：`references/watch-model.md` §6）。
 
-**四件套信封**：空格分隔的 `key=value`（首见优先，镜像 `watch-target.sh` 的读法）。阈值 `start-grace` / `deadline-grace` / `heartbeat-max-age` 的缺省值 owner 是 `scripts/watch-target.sh --help` 的 `Defaults:` 行，本引擎不内置第二套数字；发现失败时 `thresholds.value_state=unknown`，依赖该阈值的判定不触发。`retry_limit` 缺省值 owner 是 `references/stage-prompts.md` § Stall Handling。
+**四件套信封**：空格分隔的 `key=value`（首见优先，镜像 `watch-target.sh` 的读法）。阈值 `start-grace` / `deadline-grace` / `heartbeat-max-age` 的缺省值 owner 是 `.specify/scripts/watch-target.sh --help` 的 `Defaults:` 行，本引擎不内置第二套数字；发现失败时 `thresholds.value_state=unknown`，依赖该阈值的判定不触发。`retry_limit` 缺省值 owner 是 `references/stage-prompts.md` § Stall Handling。
 
 **证据源 vs 必需输入**：证据源不可读 → 记 `status=missing`、值用 `null`，仍以退出码 `0` 完成求值；必需输入（`--line-id`、显式 `--probe` 文件）缺失 / 不可解析 → 退出码 `2`，不进入求值。
 
@@ -72,9 +72,9 @@ watchbeat 是**驱动侧写入、本引擎只读消费**的观察标记，字段
 
 ## Stage Artifact Map
 
-> **取值 owner 是 `.specify/shared/declarations/facts/driver-stage-artifacts.yaml#/statement`**（`stages` / `implement_code_pathspec`），`scripts/loop-state.py` 经共享读取入口取用；下表是该声明的渲染，逐项一致由契约测试钉住（`C-50`）。改映射先改声明，本文件与引擎不得各自成为第二个来源。
+> **取值 owner 是 `.specify/shared/declarations/facts/driver-stage-artifacts.yaml#/statement`**（`stages` / `implement_code_pathspec`），`.specify/scripts/loop-state.py` 经共享读取入口取用；下表是该声明的渲染，逐项一致由契约测试钉住（`C-50`）。改映射先改声明，本文件与引擎不得各自成为第二个来源。
 
-本表镜像 `scripts/loop-state.py` 的 `STAGE_ARTIFACTS`，逐项一致由契约测试钉住。路径相对解析后的 `spec_dir`；`owned_paths[]` 是**条件产物**：存在才进入提交路径集合，缺失不判不完整。
+本表镜像 `.specify/scripts/loop-state.py` 的 `STAGE_ARTIFACTS`，逐项一致由契约测试钉住。路径相对解析后的 `spec_dir`；`owned_paths[]` 是**条件产物**：存在才进入提交路径集合，缺失不判不完整。
 
 | 阶段 | `artifacts[]` | `owned_paths[]` | `commit_required` | `no_change_allowed` |
 |------|---------------|-----------------|-------------------|---------------------|
@@ -92,7 +92,7 @@ watchbeat 是**驱动侧写入、本引擎只读消费**的观察标记，字段
 - **产物完整性**只由“文件存在且非空”判定；目录类产物要求目录存在且至少含一个非空文件；`checklist` 另要求自 `stage_base_commit` 起新增/改动的 checklist 文件。
 - `stage_base_commit` 缺失或不可解析 → `artifacts.complete=null`、`value_state=unknown`，**不判不完整**、不计入 `false_completion`；`commits.value_state=unknown` 且不回退 HEAD 猜测。
 - `analyze` 无必需文件产物 → `complete=true`（vacuous truth），`commit_required=false`，`commits.status=na`。
-- `implement` 以**代码/测试路径**的提交证据表达完整性（`src/`、`skills/`、`scripts/`、`tests/`、`templates/`、`agents/`），仅文档提交不算；`artifacts.status=na`。
+- `implement` 以**代码/测试路径**的提交证据表达完整性（`src/`、`skills/`、`.specify/scripts/`、`tests/`、`.specify/templates/`、`agents/`），仅文档提交不算；`artifacts.status=na`。
 - `stage` 未知时映射不可建立：spec 路径可读 → `status=present`/`value_state=unknown`，否则 `status=missing`/`value_state=na`；不拿别的阶段顶替。
 
 ## Derived Mapping
@@ -169,7 +169,7 @@ probe 模式下不执行本地 git 证据计算，因此 `uncommitted_artifacts=
 - **schema 与取值域**：`spine_schema` 必须 `v1`（`schema-unsupported`）；`spine_state` 必填且在封闭集（`state-missing` / `invalid-state`）；`spine_stage` 属于八个已知阶段（`invalid-stage`）。
 - **类型与逐状态必填**：`spine_attempt` 非负整数、epoch 正整数、`spine_last_verdict` 属于 watcher 判定集、`spine_evidence` 至少一个非空指针；逐状态缺必填字段 → `missing-required-field`；`retrying` 要求 `attempt > 0`（`invalid-attempt`）；salvage 一致性（`incomplete-salvage` / `unexpected-salvage-fields`）；状态/判定矛盾 → `verdict-state-conflict`。
 - **身份校验**（仅 `--repo` 可读且键存在时）：`spine_branch` 对 `git rev-parse --abbrev-ref HEAD`（`branch-mismatch`）；`spine_stage_base_commit` 可解析且为 `HEAD` 祖先（`base-commit-mismatch`）。
-- **违规码封闭表**：共 23 码，运行期唯一机器权威是 `scripts/loop-state.py` 的 `VIOLATION_CODES`（含 `machine-segment-missing`、`malformed-fence`、`schema-unsupported`、`verdict-state-conflict`、`branch-mismatch`、`base-commit-mismatch` 等）；输出顺序按规则序 C-03→C-10。
+- **违规码封闭表**：共 23 码，运行期唯一机器权威是 `.specify/scripts/loop-state.py` 的 `VIOLATION_CODES`（含 `machine-segment-missing`、`malformed-fence`、`schema-unsupported`、`verdict-state-conflict`、`branch-mismatch`、`base-commit-mismatch` 等）；输出顺序按规则序 C-03→C-10。
 - **legacy 分工**：legacy 无 fence 脊在 `check-spine` 被拒（`machine-segment-missing`），在 `snapshot` 降级求值（`schema=legacy`）；两者都不改写脊。
 - **只读与 `--out`**：除显式 `--out`（realpath 必须落在 state dir / repo 之外，否则 exit 2 且不留文件；合法目标原子写且与 stdout 相同）外零写。
 
@@ -220,7 +220,7 @@ probe 模式下不执行本地 git 证据计算，因此 `uncommitted_artifacts=
 
 ## 引用关系
 
-- 摘要是本文件入口表的引擎落读；运行入口与参数/退出码契约的机器权威是 `scripts/loop-state.py` 与 `--help`。
+- 摘要是本文件入口表的引擎落读；运行入口与参数/退出码契约的机器权威是 `.specify/scripts/loop-state.py` 与 `--help`。
 - 中断形态与恢复动作条款：本文件 §八类中断形态、§恢复动作建议、§`check-spine` 校验规则、§恢复程序（`recover`）与 §驱动者生命周期与 watchbeat 写入契约。
 - 产物映射与提交证据读法：§Stage Artifact Map；信封字段与不变量：§Derived Mapping 与 §证据读取契约。
 - watch 判定语义：`references/watch-model.md`（owner）。派发与阶段 prompt：`references/stage-prompts.md`。U4 核验清单与 plan-owned 集合：`references/stage-prompts.md` § Independent Verification、`references/efficiency-model.md` §3.1。

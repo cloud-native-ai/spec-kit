@@ -1,6 +1,6 @@
 # skill-delegation declaration fact (contract C-40) — the one minimal declaration fact.
-# Meanings are owned by shared/definitions/skill-delegation-definitions.md;
-# scripts/python/skill-delegation-check.py reads this fact through declaration_reader.py.
+# Meanings are owned by .specify/shared/definitions/skill-delegation-definitions.md;
+# .specify/scripts/python/skill-delegation-check.py reads this fact through declaration_reader.py.
 fact: skill-delegation
 kind: mapping
 statement:
@@ -106,6 +106,6 @@ statement:
       - 命令面回退
       - command-face fallback
 consumers:
-  - scripts/python/skill-delegation-check.py
+  - .specify/scripts/python/skill-delegation-check.py
   - tests/contract/test_skill_delegation_validator_contract.py
 former_carriers: []

@@ -49,7 +49,7 @@ Content guidelines for `.specify/instructions.md` — what the convergence pass 
 - **Map, not manual (地图而非手册)**: the file's job is to answer *what exists* and *where it
   lives*, then point to the owning document — never to teach *how*. Operational detail
   (workflows, step sequences, invocation rules) belongs in the documents the map points to
-  (constitution, `docs/`, `shared/` definitions, skill/command files); when tempted to explain
+  (constitution, `docs/`, `.specify/shared/` definitions, skill/command files); when tempted to explain
   a procedure here, replace it with a pointer to the canonical doc that owns it.
 - If `.specify/instructions.md` already exists, merge intelligently: preserve valuable content
   and update only what is outdated.
@@ -154,7 +154,7 @@ Fallback behavior:
 
 Run `{SCRIPT}` (`.specify/scripts/bash/generate-instructions.sh`, mirrored at
 `.specify/scripts/bash/generate-instructions.sh`) to ensure the basic directory structure,
-the supported ignore template (`.codexignore` from `templates/codexignore-template`), and template `.specify/instructions.md` exist.
+the supported ignore template (`.codexignore` from `.specify/templates/codexignore-template`), and template `.specify/instructions.md` exist.
 
 - This script handles the "heavy lifting" of creating directories, ignoring files,
   establishing the supported instruction-alias symlinks (root `AGENTS.md` / `QODER.md` / `HERMES.md` and `.qoder/` aliases), and cleaning

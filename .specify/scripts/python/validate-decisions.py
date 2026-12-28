@@ -4,7 +4,7 @@
 The propositions judged here are fixed, textual and decidable, so a program judges them and
 prints a verdict. The vocabulary, the class presentation, the option-set contract, the record
 field closure, the transmission obligations and the M/B boundary are owned by
-``shared/definitions/decision-definitions.md`` — this checker consumes them and never
+``.specify/shared/definitions/decision-definitions.md`` — this checker consumes them and never
 restates them.
 
 Actions:
@@ -25,7 +25,7 @@ Actions:
               the repository's own page by default). The observation set is supplied by the
               caller through --fixture: the caller runs the documented code-face scan from
               the repository root —
-                grep -rEl 'shared/definitions/decision-definitions\.md' \
+                grep -rEl '.specify/shared/definitions/decision-definitions\.md' \
                   templates skills agents scripts src \
                   --include='*.md' --include='*.py' --include='*.sh' | sort
               — and passes the output file. A hit maps to a declared producer by that row's
@@ -70,7 +70,7 @@ EXIT_INPUT = 2
 ACTIONS = ("records", "payload", "chain", "inventory")
 
 #: Every option the parser accepts, for the pre-parse guard (an undeclared ``-*`` token is
-#: refused before any action runs — ``shared/definitions/script-interface-definitions.md`` § 4).
+#: refused before any action runs — ``.specify/shared/definitions/script-interface-definitions.md`` § 4).
 DECLARED_OPTIONS = (
     "--action", "--spec", "--carrier", "--fixture", "--register", "--glossary", "--json",
 )
@@ -159,7 +159,7 @@ SUB_FIELD_RE = re.compile(r"^\s{2,}- \*\*([A-Za-z_][A-Za-z0-9_]*)\*\*:\s*(.*)$")
 def repo_root(start=None) -> Path:
     """The enclosing repository root, resolved from this file's own path.
 
-    ``scripts/python/validate-decisions.py`` → the repository root is two levels up. The
+    ``.specify/scripts/python/validate-decisions.py`` → the repository root is two levels up. The
     ``.specify/scripts/python/`` mirror copy would resolve to ``.specify``; a directory
     named ``.specify`` is never a repository root, so the guard steps one level further.
     """
@@ -1014,10 +1014,10 @@ def chain_verdicts(segments: dict[str, list[dict]]) -> list[dict]:
 #: checker's own source (the judge; its verdicts are the exempt P-12 face). Closed set —
 #: extending it is an owner-page inventory revision (FR-003).
 NON_PRODUCER_FACES = frozenset({
-    "templates/instructions-template.md",
-    "skills/external/sdd-loop-driver/references/dispatch-recipes.md",
-    "skills/external/sdd-loop-driver/references/stage-prompts.md",
-    "scripts/python/validate-decisions.py",
+    ".specify/templates/instructions-template.md",
+    ".specify/skills/sdd-loop-driver/references/dispatch-recipes.md",
+    ".specify/skills/sdd-loop-driver/references/stage-prompts.md",
+    ".specify/scripts/python/validate-decisions.py",
 })
 
 INVENTORY_ROW_RE = re.compile(r"^\| (P-\d{2}) \|")

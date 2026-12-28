@@ -28,9 +28,9 @@ other, and neither is optional.
 
 Three entry points share one command surface:
 
-- `scripts/query.py` — the dispatcher. Resolves the entry and routes to a protocol handler.
-- `scripts/query_mysql.py` — the MySQL-protocol handler, also usable on its own.
-- `scripts/query_postgres.py` — the PostgreSQL-protocol handler, also usable on its own.
+- `.specify/scripts/query.py` — the dispatcher. Resolves the entry and routes to a protocol handler.
+- `.specify/scripts/query_mysql.py` — the MySQL-protocol handler, also usable on its own.
+- `.specify/scripts/query_postgres.py` — the PostgreSQL-protocol handler, also usable on its own.
 
 ## Reachable Servers
 
@@ -222,9 +222,9 @@ Every script path above is written against `${SKILL_HOME}` so the skill stays po
 
 ## Resources
 
-- `scripts/query.py` — dispatcher: entry selection and protocol routing.
-- `scripts/query_mysql.py` — MySQL-protocol handler.
-- `scripts/query_postgres.py` — PostgreSQL-protocol handler.
+- `.specify/scripts/query.py` — dispatcher: entry selection and protocol routing.
+- `.specify/scripts/query_mysql.py` — MySQL-protocol handler.
+- `.specify/scripts/query_postgres.py` — PostgreSQL-protocol handler.
 - `references/setup-and-usage.md` — installation, registry authoring and worked invocations.
 - `connections.example.json` — one example entry per reachable server family.
 - `requirements.txt` — the two drivers.

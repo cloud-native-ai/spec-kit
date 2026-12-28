@@ -14,7 +14,7 @@ classification: external
 
 把「让一个项目进入 spec-kit 框架的可用基线」固化为 **bootstrap 程序**：先做确定性盘点定缺口，再安装/刷新，随后完成 constitution 与首批内容，最后把周期性维护 handoff 给 `sdd-house-keeping`。本 skill **不执行**周期性 reconcile/strengthen/verify/report，也不执行任何破坏性清理；这些归 house-keeping 的 H1–H5。
 
-bootstrap 对象是**双层框架**：**物理机制**（`.specify/` 目录/脚本/链接）与**逻辑框架**（instructions / feature / docs 为必选层，anchor / goal / agent / team 按需层）。只把目录铺齐而逻辑资产缺位，不算 bootstrap 完成。两层各有确定性盘点：`scripts/mechanism-inventory.py` 与 `scripts/logical-framework.py`。
+bootstrap 对象是**双层框架**：**物理机制**（`.specify/` 目录/脚本/链接）与**逻辑框架**（instructions / feature / docs 为必选层，anchor / goal / agent / team 按需层）。只把目录铺齐而逻辑资产缺位，不算 bootstrap 完成。两层各有确定性盘点：`.specify/scripts/mechanism-inventory.py` 与 `.specify/scripts/logical-framework.py`。
 
 **幂等契约**：本技能对同一项目可多次执行——每次执行先 S1 盘点定缺口，S2/S2.5 只执行缺口项；稳定态（机制 complete 且首批内容在位）上的重复执行零结构写动作、零内容重建；`specify` 在位即跳过安装。收敛语义见 `references/setup-recipes.md`。
 
@@ -37,8 +37,8 @@ bootstrap 对象是**双层框架**：**物理机制**（`.specify/` 目录/脚�
 
 ```text
 S0 ENTRY     一遍性入口：目标、模式、目标工具
-S1 ASSESS    双盘点：scripts/mechanism-inventory.py 扫物理机制 → absent/partial/
-             degraded/complete + provenance；scripts/logical-framework.py 扫逻辑
+S1 ASSESS    双盘点：.specify/scripts/mechanism-inventory.py 扫物理机制 → absent/partial/
+             degraded/complete + provenance；.specify/scripts/logical-framework.py 扫逻辑
              框架 → required/recommended/conditional 三层判定
 S2 INSTALL   （全部在执行侧=目标项目所在环境运行；编排侧本地宿主无需
              speckit，不误触发安装链——拓扑真源见
@@ -100,8 +100,8 @@ HANDOFF      调用 sdd-house-keeping H0–H4（同一目标/模式）完成首�
 
 - `.specify/shared/workflow/target-resolution.md` — 三技能共享的目标解析唯一契约（显式目标 > git root > cwd；拒绝 `.specify` 根；不向上搜索）。
 - `.specify/shared/workflow/execution-topology.md` — 执行拓扑真源：编排侧/执行侧两侧角色划分、speckit 安装归属（只在执行侧）。
-- `scripts/mechanism-inventory.py` — 物理机制盘点（只读）。
-- `scripts/logical-framework.py` — 逻辑框架盘点（只读；S1 跑一次）。
+- `.specify/scripts/mechanism-inventory.py` — 物理机制盘点（只读）。
+- `.specify/scripts/logical-framework.py` — 逻辑框架盘点（只读；S1 跑一次）。
 - `references/setup-recipes.md` — bootstrap 侧执行细则：机制矩阵、逻辑矩阵、S1/S2 命令、S2.4 migrate 闸门、承载与派发（carrier / 委派职责）、S2.5 首批内容、handoff 与幂等语义。
 - `ssh-utils`（外部技能） — 远端 SSH 传输 owner：`-o RemoteCommand=none`、引号、stdin 脚本推送、su 包装与退出码；setup 的远端命令一律经其 `.specify/scripts/ssh-exec.py`。
 - `sdd-house-keeping`（外部技能） — bootstrap 之后的周期性维护 owner：H1 盘点、H2 调协（含 `/speckit.sanitize --lane retention`）、H3 强化、H4 验证、H5 报告。

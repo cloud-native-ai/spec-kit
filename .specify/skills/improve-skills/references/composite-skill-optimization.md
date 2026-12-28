@@ -84,7 +84,7 @@ rather than assumed.
    feedback (right/wrong, good/bad). The session lane already preserves it:
    `candidates[].request.followUp` (the last user turn of an episode) and
    `result.userCorrectionObserved` / the `user-correction` learning signal
-   (`scripts/js/better-harness/session-analysis/episode-facts.mjs`). The institutional
+   (`.specify/scripts/js/better-harness/session-analysis/episode-facts.mjs`). The institutional
    settle point is `run-determination.py`'s satisfaction axis (`--prev-user-turn-class`:
    `continuation_negative → rejected`, `continuation_non_negative → accepted`). **Do not**
    read the aggregate `workTrace.userCorrections` count as a signal source — it is a known

@@ -10,7 +10,7 @@
 
 ## When this pass runs
 
-Every loop that writes to the target's `SKILL.md`, `references/`, or `scripts/` runs this
+Every loop that writes to the target's `SKILL.md`, `references/`, or `.specify/scripts/` runs this
 pass before the step-8 gates. Treat it as mandatory — not opportunistic — when any holds:
 
 - `skill-shape.py` exits `10`, or reports `oversized-section`, long fences, or example
@@ -24,7 +24,7 @@ Skip only when the loop touched no skill-content file at all — and say so in t
 ## The ladder — one question per content chunk
 
 The disclosure ladder is owned by skill-slimming-principles § *Why this matters*
-(L0 frontmatter → L1 `SKILL.md` → L2 `references/` documents → L3 `scripts/` executables).
+(L0 frontmatter → L1 `SKILL.md` → L2 `references/` documents → L3 `.specify/scripts/` executables).
 For each chunk in `SKILL.md`, decide in this order and stop at the first match:
 
 1. **Contract content?** — the four shapes of Principle 1 (frontmatter, resource index,
@@ -38,7 +38,7 @@ For each chunk in `SKILL.md`, decide in this order and stop at the first match:
    `references/` (the skill's document layer); static templates or samples go to
    `assets/` when the skill ships one.
 4. **Deterministic logic?** — one correct result for a given input (path derivation,
-   validation, counting, transforms, decision trees) → push to `scripts/` per
+   validation, counting, transforms, decision trees) → push to `.specify/scripts/` per
    loop-playbook `## Step 5`; L1 keeps only the invocation line and the branch on its
    output.
 
@@ -72,7 +72,7 @@ L2 is read on demand, so its shape decides whether one read is enough:
 - **Self-contained.** Each reference must read correctly without the prose that used to
   live in `SKILL.md` — assume the reader arrived from a search, not from the top.
 - **No orphan, no empty scaffold.** Every file is reachable from the resource index; never
-  create empty `references/`, `scripts/`, or `assets/` directories "for later".
+  create empty `references/`, `.specify/scripts/`, or `assets/` directories "for later".
 
 ## Pass 3 — L2 → L3 (codify)
 

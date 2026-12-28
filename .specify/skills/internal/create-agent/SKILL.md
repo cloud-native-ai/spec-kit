@@ -15,7 +15,7 @@ classification: internal
 
 Author a **single agent artifact** for the Spec Kit agent system — a **capacity** template, a capacity-scoped **supervisor**, a **custom** `.agent.md`, or a **project-custom** agent. This skill is the single authoring engine invoked by `/speckit.agents` for single-agent work; the command gathers project context and delegates here rather than rendering templates inline. Multi-agent teams (organizing/running several agents) are out of scope — see `/speckit.team` and the `create-team` skill.
 
-> **Class → Instance**: a template here is an **abstract agent Class** — a `agent-capacity-<X>-template.md` with unfilled `{{PLACEHOLDERS}}`. Authoring **instantiates** that Class: `create-agent` fills the placeholders and writes a **concrete agent definition** into its layer's store under `.specify/agents/` (role Templates → `templates/`, responsibility-bound Instances → `instances/`; see § Layer Targeting). At runtime, `/speckit.agents run` spawns a **live instance (object)** from that definition — many instances from one definition, each independent. This skill operates at the Class/definition layer, never on running instances. In the canonical Agent taxonomy (`.specify/shared/definitions/agent-definitions.md`) these three layers are **Agent Template → Agent Instance → Agent Execution**; the Execution layer's dispatch modes are governed by `.specify/shared/definitions/subagent-definitions.md`.
+> **Class → Instance**: a template here is an **abstract agent Class** — a `agent-capacity-<X>-template.md` with unfilled `{{PLACEHOLDERS}}`. Authoring **instantiates** that Class: `create-agent` fills the placeholders and writes a **concrete agent definition** into its layer's store under `.specify/agents/` (role Templates → `.specify/templates/`, responsibility-bound Instances → `instances/`; see § Layer Targeting). At runtime, `/speckit.agents run` spawns a **live instance (object)** from that definition — many instances from one definition, each independent. This skill operates at the Class/definition layer, never on running instances. In the canonical Agent taxonomy (`.specify/shared/definitions/agent-definitions.md`) these three layers are **Agent Template → Agent Instance → Agent Execution**; the Execution layer's dispatch modes are governed by `.specify/shared/definitions/subagent-definitions.md`.
 
 > **Conceptual Model**: the multi-agent Role × Stage × Type + Team/Loop model is defined once in the team domain — see `../create-team/references/conceptual-model.md`. This skill authors the single **capacity** Classes that fill a team's Role seats.
 
@@ -31,7 +31,7 @@ Every operation of this skill MUST declare which **agent layer** it operates on 
 |-------|-------------------|------------------|-------------|
 | `template` | `.specify/agents/templates/` | Agent Templates — the shipped role set installed by `specify init` from the spec-kit source `agents/` directory, plus project-authored role templates | kinds `capacity`, `supervisor` |
 | `instance` | `.specify/agents/instances/` | Agent Instances — responsibility-bound agents referencing a Template | kinds `custom`, `project-custom` |
-| `execution` | `.specify/agents/execution/` | Agent Execution — dispatch `configs/`, wrapper `scripts/`, runtime `logs/` (logs gitignored, never committed) | kind `execution-config` |
+| `execution` | `.specify/agents/execution/` | Agent Execution — dispatch `configs/`, wrapper `.specify/scripts/`, runtime `logs/` (logs gitignored, never committed) | kind `execution-config` |
 
 The `kind` → layer mapping above is fixed; state the resolved layer in the pre-generation disclosure and in the final report.
 
@@ -226,7 +226,7 @@ Field-level schema in [`./references/execution-config.md`](./references/executio
 
 ### Rules
 
-- The config references an existing agent definition; if `<slug>` resolves to neither `templates/` nor `instances/`, stop and report instead of inventing one.
+- The config references an existing agent definition; if `<slug>` resolves to neither `.specify/templates/` nor `instances/`, stop and report instead of inventing one.
 - **Write then validate**: after writing or editing `configs/<slug>.yaml`, run `python3 .specify/scripts/python/execution-config.py --action validate --agent <slug> --workspace-root <project-dir>`. A non-zero exit (2) is a failed write — report the engine's field/support-set errors and do not report success.
 - External-mode configs MUST honor the Visibility Contract — dispatch through the stream-json + filter pipeline (reference implementation `../create-team/scripts/dispatch.sh` with `DISPATCH_LOG_DIR` pointed at `log_dir`); silent `cli -p … > log 2>&1` dispatch is prohibited.
 - Logs are runtime evidence, not deliverables: never commit them, never edit them, and point `log_dir` only inside `execution/logs/`.

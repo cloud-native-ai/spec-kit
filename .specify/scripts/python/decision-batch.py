@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """decision-batch.py — deterministic batch decision panel engine (Feature 112).
 
-The batch capability's rules are owned by ``shared/definitions/decision-definitions.md``
+The batch capability's rules are owned by ``.specify/shared/definitions/decision-definitions.md``
 (batch extension): the closed pending-source roster, the pending-item block grammar, the
 presentation contract, the recommended default and grounding join, the disposition and
 reply contract, the batch record contract, the completeness/refusal rules and the replay
@@ -85,7 +85,7 @@ except ImportError:
 
 
 # --------------------------------------------------------------------------- #
-# Owner-page constants (one owner: shared/definitions/decision-definitions.md)
+# Owner-page constants (one owner: .specify/shared/definitions/decision-definitions.md)
 # --------------------------------------------------------------------------- #
 #: The closed two-source roster, in roster order (C-101).
 SOURCES = ("register-open-decision-row", "authored-pending-item")
@@ -907,7 +907,7 @@ def scan_workspace(root: Path) -> dict:
             "referent": "this-scan",
             "comparison_unit": "per-candidate-classification",
             "allowed_delta": [],
-            "elements_owner": "shared/guidelines/closed-set-claims.md",
+            "elements_owner": ".specify/shared/guidelines/closed-set-claims.md",
             "verdict": "complete",
             "candidates": len(candidates),
             "partition": {

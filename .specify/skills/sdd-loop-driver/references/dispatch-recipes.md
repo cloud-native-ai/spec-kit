@@ -1,6 +1,6 @@
 # Dispatch Recipes — 五大执行机制命令形态（sdd-loop-driver）
 
-> 本文件是宿主 agent 驱动阶段子代理的**操作手册**：本地拓扑用 **fork 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`；异构 agent 用 subprocess 承载），远端拓扑用外部 agent CLI；全部命令形态自包含可用，不依赖任何框架文档（对撰写底稿的引用仅为溯源注解）。所有路径、用户名、别名均为入口参数占位——机制零硬编码。
+> 本文件是宿主 agent 驱动阶段子代理的**操作手册**：本地拓扑用 **fork 承载**（同族 `qodercli` 子进程经 `.specify/scripts/stage-runner.sh`；异构 agent 用 subprocess 承载），远端拓扑用外部 agent CLI；全部命令形态自包含可用，不依赖任何框架文档（对撰写底稿的引用仅为溯源注解）。所有路径、用户名、别名均为入口参数占位——机制零硬编码。
 >
 > **委派化声明（2026-10-16 裁定）**：与配方真源 `.specify/shared/workflow/external-dispatch-recipes.md` 同型的机制段已坍缩为引用；本文件保留 **loop-driver 特有差异面**（心跳机制、脱离形态权威落点、阶段链与收尾编排）与对真源的引用——单一事实落点，重复即漂移。
 
@@ -12,9 +12,9 @@
 
 父方在 U1 派发之前完成一次只读能力探测，并把通道选择落到既有记录上。判据与取值域一律按指针抵达，本段不复述：
 
-- **探测（只读、零副作用）**：`python3 <project-dir>/.specify/scripts/python/channel-probe.py --cli "<cli>"`。输入、判定与失败读法的 owner 是 `shared/definitions/superagent-definitions.md` § Communication Channel (通信通道)；可执行形态与关闭阶梯归探测契约 `contracts/capability-probe.contract.md`（经 owner 页通道节的派发前宿主面指针抵达）。探测先于派发，MUST NOT 以「先失败再回退」替代（该契约 C-020）。
+- **探测（只读、零副作用）**：`python3 <project-dir>/.specify/scripts/python/channel-probe.py --cli "<cli>"`。输入、判定与失败读法的 owner 是 `.specify/shared/definitions/superagent-definitions.md` § Communication Channel (通信通道)；可执行形态与关闭阶梯归探测契约 `contracts/capability-probe.contract.md`（经 owner 页通道节的派发前宿主面指针抵达）。探测先于派发，MUST NOT 以「先失败再回退」替代（该契约 C-020）。
 - **通道选择**：按 owner 页通道节的两步判定规则取得通道身份与 `channel_reason`；`channel_preference`（封闭二值，缺省 `auto`）由发起派发的父方设定。判定规则与理由取值域不在本文件复制。
-- **记录配方（fork 承载）**：探测记录写成既有派发日志目录下的逐件文件 `<label>.channel-probe.json`（一文一件，不新建日志根）；通道选择的附加字段经两个 runner 头部声明的环境接口传入——`scripts/stage-runner.sh` 把它们合并进既有阶段旁路 `prompt-<line>-<stage>.md.meta.json`（原子写、既有键保留），`skills/internal/create-team/scripts/dispatch.sh` 把它们追加进既有 `<label>.attempt` 记录。字段集合与语义归 owner 页通道节与承载特性的设计记录（`data-model.md` E-3）；环境变量名的唯一声明点是两个脚本的头部。
+- **记录配方（fork 承载）**：探测记录写成既有派发日志目录下的逐件文件 `<label>.channel-probe.json`（一文一件，不新建日志根）；通道选择的附加字段经两个 runner 头部声明的环境接口传入——`.specify/scripts/stage-runner.sh` 把它们合并进既有阶段旁路 `prompt-<line>-<stage>.md.meta.json`（原子写、既有键保留），`.specify/skills/internal/create-team/scripts/dispatch.sh` 把它们追加进既有 `<label>.attempt` 记录。字段集合与语义归 owner 页通道节与承载特性的设计记录（`data-model.md` E-3）；环境变量名的唯一声明点是两个脚本的头部。
 - **回退与重试**：`unsupported` / `undetermined` 读数是通道选择的输入——按判定规则落 `stdio` 并具名记录，回退是具名降级而不是失败、不停线派发；重试以新 label 为新尝试，旧尝试的 attempt / sidecar 记录与探测记录保留，旧尝试的通道读数 MUST NOT 被当作当前结果。
 
 ## Recipe 0 — 断点探测（Breakpoint Probe）
@@ -30,7 +30,7 @@
 
 **并发承载（FR-035 / C-094）**：并发的承载 MUST 是**独立子进程**，且仅有两类合法形态；宿主内建 Agent 扇出（in-process subagent）路径 **BANNED**（既不是缺省、也不是降级选项）：
 
-- **FORK 承载（同族缺省）**：每个并发单元/阶段是一个**独立的 `qodercli` 子进程**，经 `scripts/stage-runner.sh` 启动——prompt 经 stdin 传入、输出以 `--output-format stream-json` 流式落盘、完成以阶段哨兵判定。进程池上限取宿主 `nproc` 的**运行期读数**（MUST NOT 写成常量）；请求并发度取阶段/运行声明；实际进程数 = min(请求值, nproc 读数, 槽位上限)。命令形态见本文件 Recipe 2（本地与远端同构）。
+- **FORK 承载（同族缺省）**：每个并发单元/阶段是一个**独立的 `qodercli` 子进程**，经 `.specify/scripts/stage-runner.sh` 启动——prompt 经 stdin 传入、输出以 `--output-format stream-json` 流式落盘、完成以阶段哨兵判定。进程池上限取宿主 `nproc` 的**运行期读数**（MUST NOT 写成常量）；请求并发度取阶段/运行声明；实际进程数 = min(请求值, nproc 读数, 槽位上限)。命令形态见本文件 Recipe 2（本地与远端同构）。
 - **SUBPROCESS 承载（异构 agent）**：当并发单元由与 `qodercli` 不同族的 agent CLI 执行时，由**该 agent 自身 CLI 的独立子进程**承载，并与 FORK 承载满足同一判据：独立进程、逐单元派发/返回区间（最大重叠数即 effective）、完成以哨兵或退出记录判定；MUST NOT 因族差异回落到宿主内建扇出。
 - **in-process 路径不是承载**：同一进程内的 subagent 共享一个进程与一个 CPU 核，扇出只会把单核跑满；该路径 MUST NOT 被计为满足「并行派发」条件，也 MUST NOT 在派发记录中被写成并发机制。无进程承载能力时，登记串行并给出具名理由码（`host-no-parallel`，证据为该次运行的能力探针读数），MUST NOT 声称并行。
 
@@ -72,7 +72,7 @@
 
 > **使用面（FR-035 / C-094）**：`stage-runner.sh` 不只是远端机制——**本地缺省阶段派发同样以它作为 FORK 承载**（同族 `qodercli` 子进程；prompt 经 stdin、`--output-format stream-json`、完成以阶段哨兵判定；进程池上限取运行期 `nproc` 读数，不固化）。宿主内建 in-process subagent 路径 BANNED，不作为并发承载；异构 agent 走 SUBPROCESS 承载（该 agent 自身 CLI 的独立子进程）。
 
-基础 runner 形态见 `.specify/shared/workflow/external-dispatch-recipes.md` § Recipe 3。**2026-10-20 起，逐阶段 `sed` 派生旧形态被 `scripts/stage-runner.sh` 取代**（单点可测试、消除每阶段副本漂移）：runner 是参数化单阶段进程，不自行 detach，由 Recipe 3 的 `nohup` 形态启动。旧 `sed` 形态仅作历史注记，MUST NOT 再用于新派发。本技能差异面——**pid / status / log / heartbeat 正证据四件套**（无人值守长跑的完成判定与存活判定都依赖它们；模型见 `watch-model.md` §2）以及 stream 证据对：
+基础 runner 形态见 `.specify/shared/workflow/external-dispatch-recipes.md` § Recipe 3。**2026-10-20 起，逐阶段 `sed` 派生旧形态被 `.specify/scripts/stage-runner.sh` 取代**（单点可测试、消除每阶段副本漂移）：runner 是参数化单阶段进程，不自行 detach，由 Recipe 3 的 `nohup` 形态启动。旧 `sed` 形态仅作历史注记，MUST NOT 再用于新派发。本技能差异面——**pid / status / log / heartbeat 正证据四件套**（无人值守长跑的完成判定与存活判定都依赖它们；模型见 `watch-model.md` §2）以及 stream 证据对：
 
 ```bash
 bash <skill-dir>/scripts/stage-runner.sh \
@@ -110,7 +110,7 @@ HOOK_EVENT_DIR="$dir" HOOK_STAGE="$stage" HOOK_FIFO="$dir/hook-done-$line-$stage
 ```
 
 - hook 事件只产生 `hook=observed`；退出记录/哨兵仍是权威。正常完成时 hook 缩短等待，API 崩溃时 Stop 不触发、由 status/exit 记录判 FAILED。
-- 模板：`scripts/hook-stop.sh`；本地/远端模型与故障矩阵见 `watch-model.md` §11–§12。
+- 模板：`.specify/scripts/hook-stop.sh`；本地/远端模型与故障矩阵见 `watch-model.md` §11–§12。
 
 ## Recipe 3 — 脱离模式派发 + 统一监听（Detached Dispatch & Unified Watch，远端缺省形态）——**nohup 权威落点**
 
@@ -186,7 +186,7 @@ ssh -o BatchMode=yes <alias> \
 
 - 阶段链固定顺序：`requirements → clarify → plan → tasks → checklist → analyze → implement → review`（2026-10-17 修订：纳入 checklist/analyze 质量门——无人值守循环执行完整版流程，日常手动开发常省略的非必须命令一律必经）；每阶段完成哨兵 = 大写阶段名 + `-DONE`（如 `PLAN-DONE`、`CHECKLIST-DONE`、`ANALYZE-DONE`）。尾标是完成的必要条件，充分条件由独立校验补齐。
 - **U3→U4 接线**：U3 的终止判定决定去向——`DONE` / `INCOMPLETE` 进 U4 独立校验（`INCOMPLETE` 按伪完成处理）；`ANOMALY` / `FAILED` / `DEAD` / `TIMEOUT` / `NO_SIGNAL` 直接进 U5。U4 通过后才派发下一阶段。
-- **快车道裁决点（tasks U4 之后、checklist 派发之前）**：入口携带字面量 `fast-lane=opt-in` 时，驱动在该点调用 `scripts/admission-check.py`（七判据与接口 owner：`references/efficiency-model.md` §1.2），把 E1 准入记录写入状态脊后再决定下一派发：
+- **快车道裁决点（tasks U4 之后、checklist 派发之前）**：入口携带字面量 `fast-lane=opt-in` 时，驱动在该点调用 `.specify/scripts/admission-check.py`（七判据与接口 owner：`references/efficiency-model.md` §1.2），把 E1 准入记录写入状态脊后再决定下一派发：
   - `decision=fast-lane` → 跳过 `checklist`，在状态脊与收尾标记 `checklist=skipped(fast-lane)`，随后派发 `analyze`（快车道保留 analyze 与 review，见 efficiency-model §1.6）；下游 implement/review 提示词携带 `references/stage-prompts.md` 的快车道条件块。
   - `decision=full-chain`（含任一判据 fail 或无法证明）→ 照常派发 `checklist`，完整链不变。
   - **回退序列**：录取后判据失效或后续阶段发现新事实时，写状态脊 `reversion{trigger,evidence,at}` → 回退完整链 → 在适用位置补派 `checklist` → 若 `analyze` 已通过，补派后重过 `analyze` 一次 → 继续完整链；回退不得静默（efficiency-model §1.5）。
@@ -198,7 +198,7 @@ ssh -o BatchMode=yes <alias> \
 - **Plan 只小修约束（owner: efficiency-model §3）**：`plan` U4 通过时在状态脊登记 `plan_constraint=active`、`activated_at`、`plan_commit` 与 `approved_baseline_commit`（初始 = `plan_commit`），下游四阶段提示词携带只小修块。每个下游阶段 U4 先跑 `audit-plan-changes.py --repo --base <stage-base> --head HEAD --plan-owned … --declarations <file>`，按最终 diff 把触碰分类为 `minor`/`substantive`/`undeclared`；`undeclared` 或 `substantive` 先判门失败，再按 (a) 完整 plan 重审 + 一次 U4 复验、或 (b) 四要素上送分流。`requirements.md` 在门内变更时，在下一个依赖基线的 U4 前写 E4 `rebaseline_events[]` 并更新最新 `approved_baseline_commit`；未提交/不可定位不得 re-anchor，受影响改动按 (b)。**重入**：从状态脊恢复 `active`/`activated_at` 后再派发，不得依赖会话记忆。
 - **质量门编排（checklist / analyze 两门位于 tasks 与 implement 之间）**：
   - **checklist 门**：产物 = `REQUIREMENTS_DIR/checklists/` 新增清单文件；清单项的满足判定不在本门裁决——由 implement 阶段的 checklist 豁免门接管（子代理按 G5 默认纪律自行裁决，waiver 记录进 waivers.md）。
-  - **analyze 门**：产物 = `<spec-dir>/analyze-reports/round-<NN>/` 最新轮次（现存 `round-NN` 最大编号）的持久化 `report.md` 与 `findings.jsonl`（路径/轮次与只读写面规则归 `shared/definitions/analyze-report-definitions.md`；analyze 对分析对象产物只读、获准写面仅限该持久化载体与既有 Wrap-up 记账；阶段日志仅作补充）；门判据 = 持久化报告中 CRITICAL/HIGH 发现为零或已处置。
+  - **analyze 门**：产物 = `<spec-dir>/analyze-reports/round-<NN>/` 最新轮次（现存 `round-NN` 最大编号）的持久化 `report.md` 与 `findings.jsonl`（路径/轮次与只读写面规则归 `.specify/shared/definitions/analyze-report-definitions.md`；analyze 对分析对象产物只读、获准写面仅限该持久化载体与既有 Wrap-up 记账；阶段日志仅作补充）；门判据 = 持久化报告中 CRITICAL/HIGH 发现为零或已处置。
   - **回环规则（两门同构，一轮有界）**：门发现的问题回上游阶段修复（checklist 项失败 → 重派 plan 或 tasks；analyze CRITICAL/HIGH → 重派 requirements/plan/tasks 对应修复）后重过该门，同一门最多回环一轮；第二轮 checklist 仍未过 → 豁免放行并记录进状态脊；第二轮 analyze 仍有 CRITICAL/HIGH → **无人值守线自主修复续环**：按该轮裁决建议继续上游修复并重跑 analyze，直至 C/H 归零；该回环只受 U5 卡死处置约束（阶段 deadline / 重试上限 / 预算触顶），不再以「中断等待用户确认」为边界（2026-11-10 用户裁定，规则 owner 见 `confirmation-gates.md` § Decision gate 的 Analyze-gate exception；交互式运行仍可停线上送）。
 - **合并收尾（git 状态判定，不设哨兵）**：本步即收口的执行侧——提交 / 合并 / 推送的**步骤与报告字段**由 `.specify/shared/workflow/artifact-commit-step.md` § Close-out 拥有（按指针抵达，本节不复述）。指针只给出序列，**不授予新权限**：声明的策略未授权推送时，本次收尾仍止于本地合并。review 后合并回 main——判定条件为特性分支的提交已包含于集成分支、且工作树无该分支的未合并/冲突残留；两项齐备即该线合并完成。push 与远程分支操作缺省不执行（确认门控破坏性动作；仅入口显式授权时先推后合）。
 - **脏树合并变体（实测配方）**：工作树存在与集成分支冲突的既有脏文件、`git checkout main` 被终止时，不动工作树——`git push . HEAD:main` 快进本地 main 引用，再 `git push origin HEAD:main` 推远端；工作树留在特性分支无害，重入只认状态脊。**仓含 submodule 时**必须加 `--no-recurse-submodules`（默认 `push.recurseSubmodules` 会尝试推送子模块，在 detached/no-remote 子模块上以「远端意外挂断」失败，main 引用不变）：`git push --no-recurse-submodules . HEAD:main`。
@@ -217,7 +217,7 @@ ssh -o BatchMode=yes <alias> \
 
 ## Recipe 5 — 本地拓扑与远端 runner 变体
 
-> **SDD local default**：本地拓扑的缺省承载是 **FORK 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`，见本文件 `## 本地原生拓扑`）；异构 agent 用 **SUBPROCESS 承载**（该 agent 自身 CLI 的独立子进程）。宿主内建 in-process subagent 路径 **BANNED**。下面的脱离/统一监听形态在本地与远端同构（本地缺省即 fork 子进程 + 窗口监听；远端为 ssh 下的同形 runner）。
+> **SDD local default**：本地拓扑的缺省承载是 **FORK 承载**（同族 `qodercli` 子进程经 `.specify/scripts/stage-runner.sh`，见本文件 `## 本地原生拓扑`）；异构 agent 用 **SUBPROCESS 承载**（该 agent 自身 CLI 的独立子进程）。宿主内建 in-process subagent 路径 **BANNED**。下面的脱离/统一监听形态在本地与远端同构（本地缺省即 fork 子进程 + 窗口监听；远端为 ssh 下的同形 runner）。
 
 - **本地 fork 缺省**：项目在本机时省略 ssh/su；需求上下文先写简报文件（`<repo>/.specify/.tmp/sdd-loop/tmp/<line_id>/brief-<topic>.md`，HR11 唯一落点；shared Recipe 5 的 `~/tmp` 示例不适用于本技能），阶段提示词经 `stage-runner.sh` 的 stdio/文件形态传入；监听按 `watch-model.md`（fork 子进程与远端 runner 同规）。命令形态见 `.specify/shared/workflow/external-dispatch-recipes.md` § Recipe 5 与本节 runner 形态。
 - **远端 runner（缺省形态，与远端同构）**：`setsid` 可用时优先，本机 macOS 无 `setsid` 时用 `nohup + disown`；stdin 接 `/dev/null`，stdout/stderr 重定向到 runner-log：
@@ -258,7 +258,7 @@ ssh -o BatchMode=yes <alias> \
 
 ## Recipe 6 — 线路登记、归属信封与消息入口（064）
 
-**环境级 Line Registry**：同一 OS 用户一份，缺省 `${XDG_STATE_HOME:-$HOME/.local/state}/spec-kit/lines`，`SPECIFY_LINE_REGISTRY_DIR` 可覆盖；每线一个 `<line_id>.json`，同线更新以 `<line_id>.lock` 排他锁串行化，写入为临时文件 + `fsync` + `os.replace` 原子替换。引擎无框架依赖：`scripts/line-registry.py`（Python 3 stdlib-only）。
+**环境级 Line Registry**：同一 OS 用户一份，缺省 `${XDG_STATE_HOME:-$HOME/.local/state}/spec-kit/lines`，`SPECIFY_LINE_REGISTRY_DIR` 可覆盖；每线一个 `<line_id>.json`，同线更新以 `<line_id>.lock` 排他锁串行化，写入为临时文件 + `fsync` + `os.replace` 原子替换。引擎无框架依赖：`.specify/scripts/line-registry.py`（Python 3 stdlib-only）。
 
 **U0.5 注册（首次派发前）**：
 
@@ -338,7 +338,7 @@ python3 <skill-dir>/scripts/line-registry.py --action ownership-check \
 ### Integration Protocol（单一协调者）
 
 1. `integration-plan`：输入 `state=completed` 且 `merge_ready=true` 的条目 + 各线 `integration_depends_on`；拓扑分层，同层按 `(ready_for_merge_at, line_id)`，重放逐字相同；环 → 显式拒绝。
-2. 逐线序列由可执行执行器完成（`scripts/integrate-lines.py`；stdout 输出 JSON 摘要，含每线状态与 `archive_calls`/`mirror_calls` 计数）：
+2. 逐线序列由可执行执行器完成（`.specify/scripts/integrate-lines.py`；stdout 输出 JSON 摘要，含每线状态与 `archive_calls`/`mirror_calls` 计数）：
 
    ```bash
    python3 <skill-dir>/scripts/integrate-lines.py \

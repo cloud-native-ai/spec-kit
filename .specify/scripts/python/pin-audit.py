@@ -2,14 +2,14 @@
 """Read-only pin audit — the methodology's one deterministic audit entry (Feature 132).
 
 The engine answers one question over the delivery surface: do the pin declarations still hold?
-It scans the carrier families declared by `shared/declarations/facts/pinning-scan-surface.yaml`,
+It scans the carrier families declared by `.specify/shared/declarations/facts/pinning-scan-surface.yaml`,
 parses the inline `<!-- pin` declarations, resolves their locators, judges the emphasis groups,
 and delegates the budget reading to the existing skill-shape owner. It writes nothing, keeps no
 index and opens no network connection. It never observes whether a rule was followed: that
 reading belongs to the prompt-adherence engine.
 
 Usage:
-  python3 scripts/python/pin-audit.py [--workspace-root PATH] [--json]
+  python3 .specify/scripts/python/pin-audit.py [--workspace-root PATH] [--json]
 
 Exit codes:
   0  clean (the exceptions class may still be presented)
