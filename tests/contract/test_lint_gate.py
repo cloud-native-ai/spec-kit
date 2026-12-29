@@ -98,7 +98,7 @@ def test_the_gate_selects_exactly_the_shell_execution_rules():
 
 def test_the_gate_targets_the_oldest_python_the_package_supports():
     """`target-version` is derived from `requires-python`, not a second independent guess."""
-    floor = re.search(r'requires-python\s*=\s*">=3\.(\d+)"', _section("project"))
+    floor = re.search(r'requires-python\s*=\s*">=3\.(\d+)', _section("project"))
     assert floor, "pyproject.toml declares no >=3.x requires-python floor"
     expected = "py3%s" % floor.group(1)
     target = re.search(r'target-version\s*=\s*"([^"]+)"', _section("tool.ruff"))

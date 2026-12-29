@@ -1143,14 +1143,16 @@ FORBIDDEN_CALLS = frozenset(
 #: The sanctioned runtime dependency list of ``pyproject.toml``. It was this feature's pre-change list, measured
 #: at its base commit (``git diff 56f3f881..HEAD -- pyproject.toml`` was empty). On 2026-11-19 the P1 upstream port
 #: dropped ``platformdirs`` (Adapted-from: 531712f40 — declared, but imported by no shipped file), so the sanctioned
-#: list is now five entries; the guard below keeps every remaining entry load-bearing. The pin is on the *list*, not
-#: on a count, so a swap that keeps the length but changes a name still goes red, and an added entry still fails C-50.
+#: list is now five entries; the guard below keeps every remaining entry load-bearing. On 2026-12-29 the five entries
+#: were pinned to the coordinated Python-3.11.5+ stack shared with cws-lib-python/lib/vendor.txt (same names, exact
+#: versions), so the list stays byte-for-byte pinned. The pin is on the *list*, not on a count, so a swap that keeps
+#: the length but changes a name still goes red, and an added entry still fails C-50.
 PRE_CHANGE_RUNTIME_DEPENDENCIES = (
-    "typer",
-    "rich",
-    "httpx[socks]",
-    "readchar",
-    "truststore>=0.10.4; python_version >= '3.10'",
+    "typer==0.30.3",
+    "rich==15.0.0",
+    "httpx[socks]==0.29.0",
+    "readchar==4.2.2",
+    "truststore==0.10.5",
 )
 
 

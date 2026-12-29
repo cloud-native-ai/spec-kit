@@ -8,7 +8,7 @@
 - **Linux/macOS** (or Windows)
 - AI coding agent (Tier 1): [Codex CLI](https://github.com/openai/codex), [Qoder CLI](https://qoder.com/zh/cli); (Tier 2): [DeepSeek Harness](https://www.deepseek.com/en/harness/), Hermes Agent, [Qoder Desktop](https://qoder.com/zh/qoder), [Qoder IDE](https://qoder.com/zh/ide)
 - [uv](https://docs.astral.sh/uv/) for package management
-- [Python 3.11+](https://www.python.org/downloads/)
+- [Python 3.11.5+](https://www.python.org/downloads/)
 - [Git](https://git-scm.com/downloads)
 
 ## Installation

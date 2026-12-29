@@ -35,8 +35,8 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 
 # Check Python version
-if sys.version_info < (3, 8):
-    sys.exit("Error: Specify CLI requires Python 3.8 or higher.")
+if sys.version_info < (3, 11, 5):
+    sys.exit("Error: Specify CLI requires Python 3.11.5 or higher.")
 
 # For cross-platform keyboard input
 from pathlib import Path

@@ -22,6 +22,13 @@
 
 set -uo pipefail
 
+# Host PYTHONPATH can shadow the target interpreter's packages (e.g. a shared
+# lib dir vendoring a stale typing_extensions precedes the venv's site-packages)
+# and make pip believe requirements are satisfied while the interpreter cannot
+# import them. The installer targets one environment only, so drop it once for
+# every python/pip/specify child it spawns.
+unset PYTHONPATH
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # ---------------------------------------------------------------- logging --
@@ -48,7 +55,7 @@ DEFAULT_SOURCE_SPECS=(
 DEFAULT_INDEX="https://pypi.org/simple/"
 PROBE_TIMEOUT=10
 PIP_TIMEOUT=20
-MIN_PYTHON="3.8"
+MIN_PYTHON="3.11.5"
 
 # --------------------------------------------------------------- arg parsing
 OPT_DRY_RUN=false
@@ -83,16 +90,15 @@ ensure_dev_toolchain() {
   if ! "${DEV_PY}" -m pip install --quiet -e "${REPO_ROOT}[dev]"; then
     die 5 "declared dev extra could not be installed: ${REPO_ROOT}[dev]"
   fi
-  # A host PYTHONPATH can make pip believe the test deps are satisfied while this interpreter
-  # cannot import them. Verify in an isolated environment; on failure, install the declared dev
-  # set into the venv explicitly and re-verify before failing.
-  if ! env -u PYTHONPATH "${DEV_PY}" -c "import pytest, xdist" >/dev/null 2>&1; then
+  # Verify the declared dev imports in the target environment; on failure, install the declared
+  # dev set explicitly into the venv and re-verify before failing.
+  if ! "${DEV_PY}" -c "import pytest, xdist" >/dev/null 2>&1; then
     log_warn "dev deps not importable in ${DEV_PY}; installing the declared set explicitly"
-    env -u PYTHONPATH "${DEV_PY}" -m pip install --quiet --ignore-installed --no-deps \
+    "${DEV_PY}" -m pip install --quiet --ignore-installed --no-deps \
       pytest pytest-xdist pluggy iniconfig packaging pygments execnet \
       || die 5 "declared dev set could not be installed into ${DEV_PY}"
   fi
-  if ! env -u PYTHONPATH "${DEV_PY}" -c "import pytest, xdist" >/dev/null 2>&1; then
+  if ! "${DEV_PY}" -c "import pytest, xdist" >/dev/null 2>&1; then
     die 5 "dev toolchain incomplete in ${DEV_PY}: pytest-xdist is not importable on this interpreter"
   fi
   log_info "Dev toolchain ready: ${DEV_PY} ($( ${DEV_PY} -c 'import pytest, xdist; print("pytest", pytest.__version__, "+ xdist", xdist.__version__)' ))"
@@ -313,7 +319,7 @@ if ! resolve_python; then
   die 2 "no python interpreter found (ladder: --python / SPECIFY_PYTHON / \$PWD/.venv/bin/python / PATH python3 / system python3*). Python is a ground-layer prerequisite; this script never installs it."
 fi
 
-"${PY_BIN}" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' ||
+"${PY_BIN}" -c 'import sys; need = tuple(map(int, sys.argv[1].split("."))); sys.exit(0 if sys.version_info[:len(need)] >= need else 1)' "${MIN_PYTHON}" ||
   die 2 "python at ${PY_BIN} is older than ${MIN_PYTHON} (specify-cli requires >= ${MIN_PYTHON})"
 
 "${PY_BIN}" -m pip --version >/dev/null 2>&1 ||

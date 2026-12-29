@@ -415,3 +415,58 @@ sys.exit(0)
     assert "--break-system-packages" in uninstalls[0], uninstalls[0]
     assert "specify-cli" in uninstalls[0]
     assert installs and all("--break-system-packages" in c for c in installs)
+
+
+def test_host_pythonpath_never_reaches_pip_or_verification(tmp_path):
+    """A host PYTHONPATH can shadow the target venv's packages (e.g. a shared
+    lib dir vendoring a stale typing_extensions) and fail `specify check` even
+    though the installation is complete. The installer must judge only the
+    target environment: no child it spawns may inherit the caller's PYTHONPATH.
+    """
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    log = tmp_path / "env.log"
+    py = _fake_python(bin_dir, f"""
+import os, sys
+
+args = sys.argv[1:]
+with open({str(log)!r}, "a", encoding="utf-8") as fh:
+    fh.write("python " + " ".join(args[:3]) + " | PYTHONPATH="
+             + repr(os.environ.get("PYTHONPATH")) + "\\n")
+if args[:1] == ["-c"]:
+    sys.exit(0)
+if args[:2] == ["-m", "pip"]:
+    rest = args[2:]
+    if rest[:1] == ["--version"]:
+        print("pip 24.3.1")
+        sys.exit(0)
+    if rest[:2] == ["config", "get"]:
+        sys.exit(1)
+    if rest[:1] == ["install"] and "--help" in rest:
+        sys.exit(0)
+    if rest[:1] == ["show"]:
+        print("Version: 0.0.0")
+    sys.exit(0)
+sys.exit(0)
+""")
+    specify = bin_dir / "specify"
+    specify.write_text(
+        "#!/bin/sh\n"
+        f"printf 'specify %s | PYTHONPATH=%s\\n' \"$*\" \"${{PYTHONPATH-<unset>}}\" >> {str(log)!r}\n"
+        "exit 0\n",
+        encoding="utf-8",
+    )
+    specify.chmod(0o755)
+    shadow = str(tmp_path / "shadow-lib")
+    result = _run(
+        ["--python", str(py), "--no-probe",
+         "--source-url", "git+https://example.invalid/x.git@master"],
+        env_extra={"PYTHONPATH": shadow},
+        cwd=tmp_path,
+    )
+    assert result.returncode == 0, result.stderr
+    lines = log.read_text(encoding="utf-8").splitlines()
+    assert any(line.startswith("python") for line in lines), lines
+    assert any(line.startswith("specify check") for line in lines), lines
+    leaked = [line for line in lines if shadow in line]
+    assert not leaked, f"host PYTHONPATH leaked into installer children: {leaked}"

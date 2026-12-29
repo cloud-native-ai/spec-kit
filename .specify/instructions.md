@@ -284,9 +284,9 @@ Every decision item follows its single owner page — classes, presentation temp
 ## Tech Stack & Resources
 - **Project Name**: spec-kit (published as `specify-cli`)
 - **Root Path**: /storage/project/cloud-native-ai/spec-kit
-- **Languages**: Python `>=3.8` (`pyproject.toml`)
+- **Languages**: Python `>=3.11.5` (`pyproject.toml`)
 - **Build / Packaging**: `hatchling` (PEP 517); entrypoint `specify = "specify_cli:main"`; install via `uv tool install` or `pipx`.
-- **Runtime Dependencies**: `typer` (CLI), `rich` (TTY), `httpx[socks]`, `platformdirs`, `readchar`, `truststore` (Python ≥ 3.10).
+- **Runtime Dependencies**: `typer==0.30.3` (CLI), `rich==15.0.0` (TTY), `httpx[socks]==0.29.0`, `readchar==4.2.2`, `truststore==0.10.5` — pinned to the coordinated Python-3.11.5+ stack shared with `cws-lib-python/lib/vendor.txt`.
 - **Testing**: every test execution goes through `scripts/bash/run-tests.sh` — its default is the parallel form (`-n <effective> --dist load`) and test paths/arguments are forwarded (single-test debugging included, e.g. `bash scripts/bash/run-tests.sh tests/contract/test_x.py -q`); direct interpreter-level test commands (the bare test CLI or its `-m` module entry) are never the entry. The suite carries the `contract` and `integration` markers — select them by passing `-m <marker>` through the runner.
 - **Key Directories**:
   - `src/specify_cli/`: single-module Typer CLI.
